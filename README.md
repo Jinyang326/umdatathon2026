@@ -36,10 +36,13 @@ The preliminary-round submission consists of:
 
 ## Current Status
 
-The project is in the initial data inspection stage.
+Initial data quality checks have been completed on all 10,000,000 records.
 
-The available script, `read_data.py`, loads a small preview
-and displays the dataset structure.
+The notebook `read_data.ipynb` checks dataset structure, blank values, numeric
+values, timestamps, selected categories, surrounding spaces in checked fields,
+and agreement between path gaps and continuity flags.
+No cleaning is indicated by the checks completed so far. The original data
+has not been modified.
 
 Business rules have not yet been validated.
 
@@ -50,13 +53,13 @@ umdatathon2026/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
-├── read_data.py
+├── read_data.ipynb
 └── data/
     └── raw/
         └── swift_umdac_datathon_2026_fictitious_payment_data.zip
 ```
 
-Additional analysis scripts and documentation will be introduced
+Additional analysis notebooks and documentation will be introduced
 as the project develops.
 
 ## Dataset Setup
@@ -75,8 +78,9 @@ containing both competition documents and the dataset ZIP.
 Raw data is excluded from Git through `.gitignore`.
 Keep the original dataset unchanged.
 
-Scripts use project-relative paths, so each team member can store
-the project in a different location on their computer.
+Notebooks locate the dataset relative to the project folder, so each team
+member can store the project in a different location. Start Jupyter from
+the project folder or one of its subfolders.
 
 ## Environment Setup
 
@@ -113,30 +117,51 @@ Install dependencies:
 
 ## Running the Project
 
-### Initial Data Inspection
+### Jupyter Notebooks
 
-On macOS / Linux, with the virtual environment activated:
+Install JupyterLab in the project environment if it is not already available:
 
 ```bash
-python read_data.py
+python -m pip install jupyterlab ipykernel
 ```
 
-On Windows PowerShell:
+On Windows PowerShell, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-```powershell
-.\.venv\Scripts\python.exe read_data.py
+From the project folder, launch JupyterLab:
+
+```bash
+python -m jupyter lab
 ```
 
-The script displays:
+Alternatively, open the notebooks in VS Code with its Jupyter extension and
+select the project's `.venv` Python environment as the kernel.
 
-- The number of loaded records and columns.
-- All column names.
-- A preview of selected fields.
+1. Open `read_data.ipynb` to inspect the full dataset.
+2. Run each code cell in order with **Shift+Enter**, waiting for it to finish.
+3. After running the setup cell in section 1, sections 4–5 can be run
+   independently of the earlier blank-value scan.
 
-It reads only the first 1,000 records to verify that data loading works.
-This preview should not be used to draw conclusions about the full dataset.
+The notebook reads every record in batches of 100,000. It reports:
 
-Further analysis commands will be documented here when available.
+- Total records, total columns, and blank counts and percentages.
+- Numeric parsing failures, nonfinite values, negative values, and fractional counts.
+- Numeric ranges and the timestamp range in UTC.
+- Party types, continuity flags, routing categories, and anomaly labels.
+- Surrounding spaces in the checked numeric and categorical fields.
+- Disagreements between continuity flags and `...` in the route.
+
+Zero currency conversions are valid and require no cleaning.
+The anomaly label `CUSTOMER_RECALL` is present but not defined in the handout;
+its meaning should be clarified with the mentor.
+
+These checks do not establish that every record is correct. Duplicate detection,
+actual currency-code membership, and account/text consistency have not yet been
+checked. Large values, repeated payments, and anomaly labels are retained for
+investigation. The notebook does not modify the original dataset.
+
+The project now uses notebooks in place of the original Python script.
+Summary outputs can be retained to document findings. Review outputs before
+committing to avoid including raw record previews unintentionally.
 
 ## Team Workflow
 
