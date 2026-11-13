@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Competition data and local generated files
+/data/
+/datasets/
+/work/
+*.csv
+*.tsv
+*.parquet
+*.arrow
+*.feather
+*.zip
+*.7z
+*.xlsx
+*.xls
+.DS_Store
