@@ -1,0 +1,66 @@
+{
+  "payments": 10000000,
+  "model_scope_payments": 10000000,
+  "audit": {
+    "records": 10000000,
+    "has_gap": 767204,
+    "flag_n": 767204,
+    "flag_agrees": 10000000,
+    "count_agrees": 10000000,
+    "bank_or_marker_count_agrees": 9232796,
+    "structurally_valid": 10000000,
+    "leading_gap": 0,
+    "trailing_gap": 0,
+    "empty_tokens": 0,
+    "invalid_bank_tokens": 0,
+    "multi_marker_run": 39567,
+    "sender_differs": 498399,
+    "receiver_differs": 499265
+  },
+  "source_before": {
+    "size": 1563561489,
+    "mtime_ns": 1794431544000000000,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "source_after": {
+    "size": 1563561489,
+    "mtime_ns": 1794431544000000000,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "source_unchanged": true,
+  "p_before_July": 0.04988721259347412,
+  "constant_gap_rate_before_July": 0.0766550326368266,
+  "maximum_markers_per_payment": 6,
+  "maximum_consecutive_markers": 5,
+  "July_marker_TV_percentage_points": 0.02034478059232015,
+  "single_marker_TV_percentage_points": 0.37899779513087045,
+  "model_errors": [
+    {
+      "model": "repeated_insertion_prediction",
+      "July_weighted_absolute_error_pp": 0.025978404419070424
+    },
+    {
+      "model": "fixed_005_prediction",
+      "July_weighted_absolute_error_pp": 0.015302882272175614
+    },
+    {
+      "model": "constant_payment_prediction",
+      "July_weighted_absolute_error_pp": 3.3947146768672347
+    },
+    {
+      "model": "single_marker_prediction",
+      "July_weighted_absolute_error_pp": 0.026922453394028552
+    }
+  ],
+  "position_checks": {
+    "eligible_July_position_groups": 36,
+    "eligible_July_slots": 4576547,
+    "weighted_abs_occupied_error_pp": 0.02450521288063587,
+    "largest_abs_occupied_error_pp": 0.8026747477195046
+  },
+  "status": "Supported within scope: exact representation identities and approximate insertion frequencies",
+  "training_payments": 7100721,
+  "July_payments": 2899279,
+  "source_generator_identified": false,
+  "hidden_bank_identities_recovered": false
+}
