@@ -1,0 +1,12 @@
+{
+  "records": 10000000,
+  "eligible_currencies": 120,
+  "ordered_currencies": 120,
+  "core_covered_records": 9975098,
+  "core_coverage_percent": 99.75098,
+  "matched_period_currencies": 86,
+  "minimum_group_size": 100,
+  "exact_multiplier_confirmed": false,
+  "causal_effect_identified": false,
+  "exact_generator_recovered": false
+}
