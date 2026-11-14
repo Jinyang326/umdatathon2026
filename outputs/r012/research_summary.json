@@ -1,0 +1,457 @@
+{
+  "payments": 10000000,
+  "party_records": 20000000,
+  "source_before": {
+    "size": 1563561489,
+    "mtime_ns": 1794431544000000000,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "source_after": {
+    "size": 1563561489,
+    "mtime_ns": 1794431544000000000,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "source_unchanged": true,
+  "profile_counts": [
+    {
+      "role": "ORDERING",
+      "account_keys": 391132,
+      "repeated_keys": 260873,
+      "party_records": 10000000.0,
+      "records_on_repeated_keys": 9869741.0,
+      "cc_observations": 6084595.0,
+      "combined_country_observations": 8149875.0,
+      "repeated_keys_with_present_and_absent_cc": 0,
+      "keys_spanning_months": 237028
+    },
+    {
+      "role": "BENEFICIARY",
+      "account_keys": 2590877,
+      "repeated_keys": 567583,
+      "party_records": 10000000.0,
+      "records_on_repeated_keys": 7976706.0,
+      "cc_observations": 6107358.0,
+      "combined_country_observations": 8171740.0,
+      "repeated_keys_with_present_and_absent_cc": 399491,
+      "keys_spanning_months": 471944
+    }
+  ],
+  "attribute_checks": [
+    {
+      "role": "ORDERING",
+      "attribute": "type",
+      "minimum_observations": 2,
+      "eligible_keys": 260873,
+      "party_records_in_keys": 9869741,
+      "eligible_attribute_observations": 9869741,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "bank",
+      "minimum_observations": 2,
+      "eligible_keys": 260873,
+      "party_records_in_keys": 9869741,
+      "eligible_attribute_observations": 9869741,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "cc",
+      "minimum_observations": 2,
+      "eligible_keys": 158570,
+      "party_records_in_keys": 6005196,
+      "eligible_attribute_observations": 6005196,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "country",
+      "minimum_observations": 2,
+      "eligible_keys": 212800,
+      "party_records_in_keys": 8043396,
+      "eligible_attribute_observations": 8043396,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "details",
+      "minimum_observations": 2,
+      "eligible_keys": 260873,
+      "party_records_in_keys": 9869741,
+      "eligible_attribute_observations": 9869741,
+      "conflicting_keys": 157328,
+      "stable_key_percent": 39.691727392256
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "tokens",
+      "minimum_observations": 2,
+      "eligible_keys": 260873,
+      "party_records_in_keys": 9869741,
+      "eligible_attribute_observations": 9869741,
+      "conflicting_keys": 150072,
+      "stable_key_percent": 42.47315743676042
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "type",
+      "minimum_observations": 2,
+      "eligible_keys": 567583,
+      "party_records_in_keys": 7976706,
+      "eligible_attribute_observations": 7976706,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "bank",
+      "minimum_observations": 2,
+      "eligible_keys": 567583,
+      "party_records_in_keys": 7976706,
+      "eligible_attribute_observations": 7976706,
+      "conflicting_keys": 61606,
+      "stable_key_percent": 89.14590465183066
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "cc",
+      "minimum_observations": 2,
+      "eligible_keys": 374242,
+      "party_records_in_keys": 7526289,
+      "eligible_attribute_observations": 4722962,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "country",
+      "minimum_observations": 2,
+      "eligible_keys": 479239,
+      "party_records_in_keys": 7788113,
+      "eligible_attribute_observations": 6437281,
+      "conflicting_keys": 0,
+      "stable_key_percent": 100.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "details",
+      "minimum_observations": 2,
+      "eligible_keys": 567583,
+      "party_records_in_keys": 7976706,
+      "eligible_attribute_observations": 7976706,
+      "conflicting_keys": 565598,
+      "stable_key_percent": 0.3497285859513058
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "tokens",
+      "minimum_observations": 2,
+      "eligible_keys": 567583,
+      "party_records_in_keys": 7976706,
+      "eligible_attribute_observations": 7976706,
+      "conflicting_keys": 565564,
+      "stable_key_percent": 0.35571889926231054
+    }
+  ],
+  "cross_role": [
+    {
+      "shared_account_strings": 253120,
+      "stable_type_pairs": 253120,
+      "differing_type_pairs": 127584,
+      "comparable_country_pairs": 195729,
+      "differing_country_pairs": 189490,
+      "same_stable_bank_pairs": 252136
+    }
+  ],
+  "parser_audit": [
+    {
+      "role": "ORDERING",
+      "invalid_country_n": 0.0,
+      "multi_country_n": 0.0,
+      "both_country_kinds_n": 4501485.0,
+      "country_kinds_agree_n": 4501485.0,
+      "blank_account_n": 0.0,
+      "invalid_type_n": 0.0,
+      "invalid_bank_n": 0.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "invalid_country_n": 0.0,
+      "multi_country_n": 0.0,
+      "both_country_kinds_n": 4643526.0,
+      "country_kinds_agree_n": 4643526.0,
+      "blank_account_n": 0.0,
+      "invalid_type_n": 0.0,
+      "invalid_bank_n": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "role": "ORDERING",
+      "keys": 391132,
+      "unlabeled_type_bank_eligible_keys": 260402,
+      "unlabeled_country_eligible_keys": 212396,
+      "all_type_conflicts": 0,
+      "unlabeled_type_conflicts": 0,
+      "all_country_conflicts": 0,
+      "unlabeled_country_conflicts": 0,
+      "all_bank_conflicts": 0,
+      "unlabeled_bank_conflicts": 0
+    },
+    {
+      "role": "BENEFICIARY",
+      "keys": 2590877,
+      "unlabeled_type_bank_eligible_keys": 566939,
+      "unlabeled_country_eligible_keys": 478671,
+      "all_type_conflicts": 0,
+      "unlabeled_type_conflicts": 0,
+      "all_country_conflicts": 0,
+      "unlabeled_country_conflicts": 0,
+      "all_bank_conflicts": 61606,
+      "unlabeled_bank_conflicts": 61575
+    }
+  ],
+  "later_period": [
+    {
+      "role": "BENEFICIARY",
+      "attribute": "bank",
+      "July_party_records": 2899279,
+      "eligible_predictions": 1986393,
+      "matches": 1980867,
+      "contradictions": 5526,
+      "match_percent": 99.72180731607492,
+      "coverage_percent_of_all_July": 68.51334417970813
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "cc",
+      "July_party_records": 2899279,
+      "eligible_predictions": 1237381,
+      "matches": 1237381,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 42.678921207651975
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "country",
+      "July_party_records": 2899279,
+      "eligible_predictions": 1699471,
+      "matches": 1699471,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 58.61702168021774
+    },
+    {
+      "role": "BENEFICIARY",
+      "attribute": "type",
+      "July_party_records": 2899279,
+      "eligible_predictions": 2116787,
+      "matches": 2116787,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 73.0108071696446
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "bank",
+      "July_party_records": 2899279,
+      "eligible_predictions": 2806618,
+      "matches": 2806618,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 96.80399851135402
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "cc",
+      "July_party_records": 2899279,
+      "eligible_predictions": 1706406,
+      "matches": 1706406,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 58.85621908067488
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "country",
+      "July_party_records": 2899279,
+      "eligible_predictions": 2286735,
+      "matches": 2286735,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 78.87254037986686
+    },
+    {
+      "role": "ORDERING",
+      "attribute": "type",
+      "July_party_records": 2899279,
+      "eligible_predictions": 2806618,
+      "matches": 2806618,
+      "contradictions": 0,
+      "match_percent": 100.0,
+      "coverage_percent_of_all_July": 96.80399851135402
+    }
+  ],
+  "shuffle_controls": [
+    {
+      "role": "ORDERING",
+      "eligible_account_keys": 180837,
+      "expected_wrong_account_matches": 118227.34072271753,
+      "expected_wrong_account_match_percent": 65.37784895940406,
+      "field": "party_type"
+    },
+    {
+      "role": "BENEFICIARY",
+      "eligible_account_keys": 321779,
+      "expected_wrong_account_matches": 189666.294058486,
+      "expected_wrong_account_match_percent": 58.94303048318442,
+      "field": "party_type"
+    },
+    {
+      "role": "BENEFICIARY",
+      "eligible_account_keys": 321779,
+      "expected_wrong_account_matches": 65282.312468804725,
+      "expected_wrong_account_match_percent": 20.287934411134575,
+      "field": "country"
+    },
+    {
+      "role": "ORDERING",
+      "eligible_account_keys": 180837,
+      "expected_wrong_account_matches": 180837.0,
+      "expected_wrong_account_match_percent": 100.0,
+      "field": "country"
+    }
+  ],
+  "status": "Supported within the stated role/account and observed-field scope",
+  "acceptance_checks": {
+    "All 20M party observations retained": true,
+    "No blank IDs or unsupported type/bank/country syntax": true,
+    "Code-country and city-country evidence agree when both appear": true,
+    "No primary conflicts at any repeated-observation threshold": true,
+    "Unlabeled-only primary checks also have no conflict": true,
+    "Every eligible July type/country prediction agrees": true,
+    "July statuses and every context denominator reconcile": true,
+    "All primary context checks retain zero contradictions": true,
+    "Receiver account history outperforms stronger bank-only models on the common cohort": true,
+    "Source fingerprint unchanged": true
+  },
+  "bank_form_checks": [
+    {
+      "role": "BENEFICIARY",
+      "account_form": "IBAN-shaped identifier",
+      "keys": 1355669,
+      "party_records": 5405035.0,
+      "repeated_keys": 266305,
+      "bank_conflicting_keys": 0,
+      "unlabeled_bank_conflicting_keys": 0,
+      "type_conflicting_keys": 0,
+      "country_conflicting_keys": 0,
+      "keys_with_one_bank": 1355669,
+      "prefix_country_matches_bank": 1355669
+    },
+    {
+      "role": "BENEFICIARY",
+      "account_form": "Other identifier",
+      "keys": 1235208,
+      "party_records": 4594965.0,
+      "repeated_keys": 301278,
+      "bank_conflicting_keys": 61606,
+      "unlabeled_bank_conflicting_keys": 61575,
+      "type_conflicting_keys": 0,
+      "country_conflicting_keys": 0,
+      "keys_with_one_bank": 1173602,
+      "prefix_country_matches_bank": 20396
+    },
+    {
+      "role": "ORDERING",
+      "account_form": "IBAN-shaped identifier",
+      "keys": 111194,
+      "party_records": 5442631.0,
+      "repeated_keys": 89969,
+      "bank_conflicting_keys": 0,
+      "unlabeled_bank_conflicting_keys": 0,
+      "type_conflicting_keys": 0,
+      "country_conflicting_keys": 0,
+      "keys_with_one_bank": 111194,
+      "prefix_country_matches_bank": 111194
+    },
+    {
+      "role": "ORDERING",
+      "account_form": "Other identifier",
+      "keys": 279938,
+      "party_records": 4557369.0,
+      "repeated_keys": 170904,
+      "bank_conflicting_keys": 0,
+      "unlabeled_bank_conflicting_keys": 0,
+      "type_conflicting_keys": 0,
+      "country_conflicting_keys": 0,
+      "keys_with_one_bank": 279938,
+      "prefix_country_matches_bank": 3810
+    }
+  ],
+  "strong_country_baselines": [
+    {
+      "role": "BENEFICIARY",
+      "eligible": 1640094,
+      "matches": 1640094,
+      "model": "Earlier role/account country",
+      "match_percent": 100.0
+    },
+    {
+      "role": "ORDERING",
+      "eligible": 2286735,
+      "matches": 2286735,
+      "model": "Earlier role/account country",
+      "match_percent": 100.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "eligible": 1640094,
+      "matches": 1118528,
+      "model": "Earlier bank-specific majority",
+      "match_percent": 68.19901786117137
+    },
+    {
+      "role": "ORDERING",
+      "eligible": 2286735,
+      "matches": 2286735,
+      "model": "Earlier bank-specific majority",
+      "match_percent": 100.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "eligible": 1640094,
+      "matches": 1089102,
+      "model": "Earlier bank-country majority",
+      "match_percent": 66.40485240480119
+    },
+    {
+      "role": "ORDERING",
+      "eligible": 2286735,
+      "matches": 2286735,
+      "model": "Earlier bank-country majority",
+      "match_percent": 100.0
+    }
+  ],
+  "strong_baseline_scope": [
+    {
+      "role": "ORDERING",
+      "cohort_country_observations": 2286735.0,
+      "common_model_observations": 2286735.0
+    },
+    {
+      "role": "BENEFICIARY",
+      "cohort_country_observations": 1640095.0,
+      "common_model_observations": 1640094.0
+    }
+  ],
+  "exact_source_generator_recovered": false,
+  "real_customer_identity_verified": false,
+  "duckdb_version": "2.0.0"
+}
