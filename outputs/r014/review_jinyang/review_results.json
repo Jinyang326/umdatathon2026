@@ -1,0 +1,290 @@
+{
+  "rows": 10000000,
+  "labelled_rows": 7006,
+  "source_sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96",
+  "role_checks": [
+    {
+      "anomaly_type": "ROMANCE_SCAM",
+      "period": "Before July",
+      "expected_sender": "C",
+      "records": 1691,
+      "contradictions": 0
+    },
+    {
+      "anomaly_type": "ROMANCE_SCAM",
+      "period": "July",
+      "expected_sender": "C",
+      "records": 785,
+      "contradictions": 0
+    },
+    {
+      "anomaly_type": "CEO_SCAM",
+      "period": "Before July",
+      "expected_sender": "B",
+      "records": 682,
+      "contradictions": 0
+    },
+    {
+      "anomaly_type": "CEO_SCAM",
+      "period": "July",
+      "expected_sender": "B",
+      "records": 263,
+      "contradictions": 0
+    }
+  ],
+  "summary": [
+    {
+      "ANOMALY_TYPE": "ACCOUNT_REPLACEMENT_SCAM",
+      "records": 649,
+      "median_usd": 3977.3,
+      "q25_usd": 711.62,
+      "q75_usd": 20618.47,
+      "min_usd": 2.15,
+      "max_observed_usd": 5836230.06,
+      "direct_two_bank_percent": 68.25885978428352
+    },
+    {
+      "ANOMALY_TYPE": "CEO_SCAM",
+      "records": 945,
+      "median_usd": 20602.13,
+      "q25_usd": 2793.55,
+      "q75_usd": 166227.44,
+      "min_usd": 0.12,
+      "max_observed_usd": 88481911.15,
+      "direct_two_bank_percent": 62.645502645502646
+    },
+    {
+      "ANOMALY_TYPE": "FAT_FINGER_MISTAKE",
+      "records": 1940,
+      "median_usd": 260241.22999999998,
+      "q25_usd": 4295.1775,
+      "q75_usd": 6442821.335,
+      "min_usd": 0.03,
+      "max_observed_usd": 15664132213.09,
+      "direct_two_bank_percent": 65.51546391752578
+    },
+    {
+      "ANOMALY_TYPE": "ROMANCE_SCAM",
+      "records": 2476,
+      "median_usd": 109.44999999999999,
+      "q25_usd": 12.2475,
+      "q75_usd": 915.99,
+      "min_usd": 0.01,
+      "max_observed_usd": 123370.39,
+      "direct_two_bank_percent": 60.33925686591276
+    },
+    {
+      "ANOMALY_TYPE": "DUPLICATE_PAYMENT",
+      "records": 679,
+      "median_usd": 2888.63,
+      "q25_usd": 622.23,
+      "q75_usd": 13078.71,
+      "min_usd": 0.58,
+      "max_observed_usd": 10000000.0,
+      "direct_two_bank_percent": 60.08836524300442
+    },
+    {
+      "ANOMALY_TYPE": "CUSTOMER_RECALL",
+      "records": 317,
+      "median_usd": 3163.97,
+      "q25_usd": 587.16,
+      "q75_usd": 21963.13,
+      "min_usd": 1.87,
+      "max_observed_usd": 12855757.01,
+      "direct_two_bank_percent": 58.99053627760252
+    }
+  ],
+  "period_summary": [
+    {
+      "ANOMALY_TYPE": "ACCOUNT_REPLACEMENT_SCAM",
+      "PERIOD": "Before July",
+      "records": 446,
+      "median_usd": 3656.615,
+      "q25_usd": 616.4975,
+      "q75_usd": 20610.555
+    },
+    {
+      "ANOMALY_TYPE": "ACCOUNT_REPLACEMENT_SCAM",
+      "PERIOD": "July",
+      "records": 203,
+      "median_usd": 4726.0,
+      "q25_usd": 922.06,
+      "q75_usd": 20530.665
+    },
+    {
+      "ANOMALY_TYPE": "CEO_SCAM",
+      "PERIOD": "Before July",
+      "records": 682,
+      "median_usd": 23723.765,
+      "q25_usd": 3308.745,
+      "q75_usd": 184358.92
+    },
+    {
+      "ANOMALY_TYPE": "CEO_SCAM",
+      "PERIOD": "July",
+      "records": 263,
+      "median_usd": 19879.11,
+      "q25_usd": 2289.7,
+      "q75_usd": 125286.37
+    },
+    {
+      "ANOMALY_TYPE": "FAT_FINGER_MISTAKE",
+      "PERIOD": "Before July",
+      "records": 1351,
+      "median_usd": 244001.3,
+      "q25_usd": 3708.895,
+      "q75_usd": 6063230.5600000005
+    },
+    {
+      "ANOMALY_TYPE": "FAT_FINGER_MISTAKE",
+      "PERIOD": "July",
+      "records": 589,
+      "median_usd": 310050.57,
+      "q25_usd": 5526.28,
+      "q75_usd": 7031343.89
+    },
+    {
+      "ANOMALY_TYPE": "ROMANCE_SCAM",
+      "PERIOD": "Before July",
+      "records": 1691,
+      "median_usd": 98.94,
+      "q25_usd": 12.344999999999999,
+      "q75_usd": 806.425
+    },
+    {
+      "ANOMALY_TYPE": "ROMANCE_SCAM",
+      "PERIOD": "July",
+      "records": 785,
+      "median_usd": 149.17,
+      "q25_usd": 12.0,
+      "q75_usd": 1208.57
+    },
+    {
+      "ANOMALY_TYPE": "DUPLICATE_PAYMENT",
+      "PERIOD": "Before July",
+      "records": 481,
+      "median_usd": 3205.0,
+      "q25_usd": 644.16,
+      "q75_usd": 15239.61
+    },
+    {
+      "ANOMALY_TYPE": "DUPLICATE_PAYMENT",
+      "PERIOD": "July",
+      "records": 198,
+      "median_usd": 2322.34,
+      "q25_usd": 213.58,
+      "q75_usd": 10459.900000000001
+    },
+    {
+      "ANOMALY_TYPE": "CUSTOMER_RECALL",
+      "PERIOD": "Before July",
+      "records": 228,
+      "median_usd": 3361.465,
+      "q25_usd": 728.4275,
+      "q75_usd": 23944.7275
+    },
+    {
+      "ANOMALY_TYPE": "CUSTOMER_RECALL",
+      "PERIOD": "July",
+      "records": 89,
+      "median_usd": 1903.36,
+      "q25_usd": 325.69,
+      "q75_usd": 20094.89
+    }
+  ],
+  "july_matched_amounts": [
+    {
+      "GROUP": "ACCOUNT_REPLACEMENT_SCAM",
+      "records": 203,
+      "median_reference_ratio": 1.4193194999355587,
+      "above_reference_q95_percent": 4.433497536945813,
+      "above_reference_q99_percent": 0.49261083743842365
+    },
+    {
+      "GROUP": "CEO_SCAM",
+      "records": 263,
+      "median_reference_ratio": 2.769769576512588,
+      "above_reference_q95_percent": 23.954372623574145,
+      "above_reference_q99_percent": 17.490494296577946
+    },
+    {
+      "GROUP": "CUSTOMER_RECALL",
+      "records": 89,
+      "median_reference_ratio": 1.057126910681814,
+      "above_reference_q95_percent": 5.617977528089887,
+      "above_reference_q99_percent": 2.247191011235955
+    },
+    {
+      "GROUP": "DUPLICATE_PAYMENT",
+      "records": 198,
+      "median_reference_ratio": 0.7189794522524284,
+      "above_reference_q95_percent": 4.040404040404041,
+      "above_reference_q99_percent": 2.0202020202020203
+    },
+    {
+      "GROUP": "FAT_FINGER_MISTAKE",
+      "records": 589,
+      "median_reference_ratio": 101.78791503265249,
+      "above_reference_q95_percent": 58.74363327674024,
+      "above_reference_q99_percent": 46.859083191850594
+    },
+    {
+      "GROUP": "ROMANCE_SCAM",
+      "records": 763,
+      "median_reference_ratio": 0.7660759493670887,
+      "above_reference_q95_percent": 3.669724770642202,
+      "above_reference_q99_percent": 0.2621231979030144
+    },
+    {
+      "GROUP": "UNLABELLED",
+      "records": 2895287,
+      "median_reference_ratio": 1.0008550091512698,
+      "above_reference_q95_percent": 5.014287011961163,
+      "above_reference_q99_percent": 1.0115059405164324
+    }
+  ],
+  "july_coverage": [
+    {
+      "GROUP": "ACCOUNT_REPLACEMENT_SCAM",
+      "total_records": 203,
+      "eligible_records": 203,
+      "excluded_records": 0
+    },
+    {
+      "GROUP": "CEO_SCAM",
+      "total_records": 263,
+      "eligible_records": 263,
+      "excluded_records": 0
+    },
+    {
+      "GROUP": "CUSTOMER_RECALL",
+      "total_records": 89,
+      "eligible_records": 89,
+      "excluded_records": 0
+    },
+    {
+      "GROUP": "DUPLICATE_PAYMENT",
+      "total_records": 198,
+      "eligible_records": 198,
+      "excluded_records": 0
+    },
+    {
+      "GROUP": "FAT_FINGER_MISTAKE",
+      "total_records": 589,
+      "eligible_records": 589,
+      "excluded_records": 0
+    },
+    {
+      "GROUP": "ROMANCE_SCAM",
+      "total_records": 785,
+      "eligible_records": 763,
+      "excluded_records": 22
+    },
+    {
+      "GROUP": "UNLABELLED",
+      "total_records": 2897152,
+      "eligible_records": 2895287,
+      "excluded_records": 1865
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+anomaly_type,period,expected_sender,records,contradictions
+ROMANCE_SCAM,Before July,C,1691,0
+ROMANCE_SCAM,July,C,785,0
+CEO_SCAM,Before July,B,682,0
+CEO_SCAM,July,B,263,0
