@@ -1,0 +1,554 @@
+{
+  "payments": 10000000,
+  "source_before": {
+    "size": 1563561489,
+    "mtime_ns": 1794431544000000000,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "source_after": {
+    "size": 1563561489,
+    "mtime_ns": 1794431544000000000,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "source_unchanged": true,
+  "earliest": "2023-04-30 11:22:26+00:00",
+  "latest": "2023-07-31 09:56:01+00:00",
+  "training_weeks": [
+    "2023-05-01 00:00:00+00:00",
+    "2023-05-08 00:00:00+00:00",
+    "2023-05-15 00:00:00+00:00",
+    "2023-05-22 00:00:00+00:00",
+    "2023-05-29 00:00:00+00:00",
+    "2023-06-05 00:00:00+00:00",
+    "2023-06-12 00:00:00+00:00",
+    "2023-06-19 00:00:00+00:00"
+  ],
+  "July_weeks": [
+    "2023-07-03 00:00:00+00:00",
+    "2023-07-10 00:00:00+00:00",
+    "2023-07-17 00:00:00+00:00",
+    "2023-07-24 00:00:00+00:00"
+  ],
+  "training_arrivals": 6250438,
+  "July_arrivals": 2794216,
+  "all_complete_week_arrivals": 9991528,
+  "earlier_weekday_weekend_ratio": 3.1709544635231137,
+  "July_weekday_weekend_ratio": 3.2121866324522252,
+  "peak_hours_UTC": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "comparison_hours_UTC": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "earlier_peak_ratio": 2.113539114745415,
+  "July_peak_ratio": 2.1019145050668606,
+  "shift_reference_country": "US",
+  "shift_summary": [
+    {
+      "model": "Global earlier profile",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 20.494677159130667
+    },
+    {
+      "model": "Own earlier 168-slot profile",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 2.713164405382156
+    },
+    {
+      "model": "Shared template / within-day shift",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 5.759635357493867
+    },
+    {
+      "model": "Shared template / whole-week shift",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 2.8146611926625686
+    }
+  ],
+  "component_summary": [
+    {
+      "factor": "currency",
+      "model": "Global full week",
+      "July_arrivals": 2728626,
+      "weighted_TV_pp": 19.13736201590909
+    },
+    {
+      "factor": "currency",
+      "model": "Group full week",
+      "July_arrivals": 2728626,
+      "weighted_TV_pp": 1.9896783320533582
+    },
+    {
+      "factor": "currency",
+      "model": "Group hour / global weekday",
+      "July_arrivals": 2728626,
+      "weighted_TV_pp": 4.521334591916151
+    },
+    {
+      "factor": "currency",
+      "model": "Group weekday / global hour",
+      "July_arrivals": 2728626,
+      "weighted_TV_pp": 19.502711978184315
+    },
+    {
+      "factor": "currency",
+      "model": "Group weekday \u00d7 hour",
+      "July_arrivals": 2728626,
+      "weighted_TV_pp": 4.625619124864844
+    },
+    {
+      "factor": "party_types",
+      "model": "Global full week",
+      "July_arrivals": 2794216,
+      "weighted_TV_pp": 0.9497756950524506
+    },
+    {
+      "factor": "party_types",
+      "model": "Group full week",
+      "July_arrivals": 2794216,
+      "weighted_TV_pp": 0.7477848441490341
+    },
+    {
+      "factor": "party_types",
+      "model": "Group hour / global weekday",
+      "July_arrivals": 2794216,
+      "weighted_TV_pp": 2.4621622261702445
+    },
+    {
+      "factor": "party_types",
+      "model": "Group weekday / global hour",
+      "July_arrivals": 2794216,
+      "weighted_TV_pp": 2.5791786968200756
+    },
+    {
+      "factor": "party_types",
+      "model": "Group weekday \u00d7 hour",
+      "July_arrivals": 2794216,
+      "weighted_TV_pp": 2.4648322592544796
+    },
+    {
+      "factor": "receiver_country",
+      "model": "Global full week",
+      "July_arrivals": 2710777,
+      "weighted_TV_pp": 2.702145046965468
+    },
+    {
+      "factor": "receiver_country",
+      "model": "Group full week",
+      "July_arrivals": 2710777,
+      "weighted_TV_pp": 2.6436122487709435
+    },
+    {
+      "factor": "receiver_country",
+      "model": "Group hour / global weekday",
+      "July_arrivals": 2710777,
+      "weighted_TV_pp": 3.625196295401106
+    },
+    {
+      "factor": "receiver_country",
+      "model": "Group weekday / global hour",
+      "July_arrivals": 2710777,
+      "weighted_TV_pp": 3.941714692246446
+    },
+    {
+      "factor": "receiver_country",
+      "model": "Group weekday \u00d7 hour",
+      "July_arrivals": 2710777,
+      "weighted_TV_pp": 3.64714851939658
+    },
+    {
+      "factor": "sender_country",
+      "model": "Global full week",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 20.494677159130667
+    },
+    {
+      "factor": "sender_country",
+      "model": "Group full week",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 2.713164405382156
+    },
+    {
+      "factor": "sender_country",
+      "model": "Group hour / global weekday",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 5.023087523998001
+    },
+    {
+      "factor": "sender_country",
+      "model": "Group weekday / global hour",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 20.8520729343886
+    },
+    {
+      "factor": "sender_country",
+      "model": "Group weekday \u00d7 hour",
+      "July_arrivals": 2706200,
+      "weighted_TV_pp": 5.134465283423277
+    }
+  ],
+  "profile_errors": [
+    {
+      "model": "Uniform week",
+      "July_TV_percentage_points": 22.421120049757203
+    },
+    {
+      "model": "Earlier weekday \u00d7 hour",
+      "July_TV_percentage_points": 2.368393239015264
+    },
+    {
+      "model": "Earlier full weekly profile",
+      "July_TV_percentage_points": 0.4587143958501882
+    }
+  ],
+  "segment_results": [
+    {
+      "factor": "amount_band",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 5,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 5,
+      "weighted_global_TV_pp": 1.477535018018896,
+      "weighted_own_TV_pp": 0.8484020658806338,
+      "groups_with_improvement": 4
+    },
+    {
+      "factor": "amount_band",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 5,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 5,
+      "weighted_global_TV_pp": 1.477535018018896,
+      "weighted_own_TV_pp": 0.8484020658806338,
+      "groups_with_improvement": 4
+    },
+    {
+      "factor": "amount_band",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 5,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 5,
+      "weighted_global_TV_pp": 1.477535018018896,
+      "weighted_own_TV_pp": 0.8484020658806338,
+      "groups_with_improvement": 4
+    },
+    {
+      "factor": "continuity",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 2,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 2,
+      "weighted_global_TV_pp": 0.5159822007526503,
+      "weighted_own_TV_pp": 0.5303203037129799,
+      "groups_with_improvement": 0
+    },
+    {
+      "factor": "continuity",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 2,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 2,
+      "weighted_global_TV_pp": 0.5159822007526503,
+      "weighted_own_TV_pp": 0.5303203037129799,
+      "groups_with_improvement": 0
+    },
+    {
+      "factor": "continuity",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 2,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 2,
+      "weighted_global_TV_pp": 0.5159822007526503,
+      "weighted_own_TV_pp": 0.5303203037129799,
+      "groups_with_improvement": 0
+    },
+    {
+      "factor": "currency",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 121,
+      "July_arrivals_in_scope": 2788203,
+      "July_coverage_percent": 99.78480546958431,
+      "groups_with_weekday_ratio_above_one": 121,
+      "weighted_global_TV_pp": 19.309587663583432,
+      "weighted_own_TV_pp": 2.2982889357459646,
+      "groups_with_improvement": 121
+    },
+    {
+      "factor": "currency",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 68,
+      "July_arrivals_in_scope": 2728626,
+      "July_coverage_percent": 97.65265104773574,
+      "groups_with_weekday_ratio_above_one": 68,
+      "weighted_global_TV_pp": 19.13736201590909,
+      "weighted_own_TV_pp": 1.9896783320533582,
+      "groups_with_improvement": 68
+    },
+    {
+      "factor": "currency",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 49,
+      "July_arrivals_in_scope": 2671069,
+      "July_coverage_percent": 95.59278881804413,
+      "groups_with_weekday_ratio_above_one": 49,
+      "weighted_global_TV_pp": 18.99018451461915,
+      "weighted_own_TV_pp": 1.810456050338269,
+      "groups_with_improvement": 49
+    },
+    {
+      "factor": "label",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 2,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 2,
+      "weighted_global_TV_pp": 0.4736931136957604,
+      "weighted_own_TV_pp": 0.47340903339498513,
+      "groups_with_improvement": 1
+    },
+    {
+      "factor": "label",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 1,
+      "July_arrivals_in_scope": 2792168,
+      "July_coverage_percent": 99.92670573785277,
+      "groups_with_weekday_ratio_above_one": 1,
+      "weighted_global_TV_pp": 0.4603728360771515,
+      "weighted_own_TV_pp": 0.45808228758437197,
+      "groups_with_improvement": 1
+    },
+    {
+      "factor": "label",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 1,
+      "July_arrivals_in_scope": 2792168,
+      "July_coverage_percent": 99.92670573785277,
+      "groups_with_weekday_ratio_above_one": 1,
+      "weighted_global_TV_pp": 0.4603728360771515,
+      "weighted_own_TV_pp": 0.45808228758437197,
+      "groups_with_improvement": 1
+    },
+    {
+      "factor": "participants",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 5,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 5,
+      "weighted_global_TV_pp": 0.7094104080423403,
+      "weighted_own_TV_pp": 0.7819849388982302,
+      "groups_with_improvement": 0
+    },
+    {
+      "factor": "participants",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 5,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 5,
+      "weighted_global_TV_pp": 0.7094104080423403,
+      "weighted_own_TV_pp": 0.7819849388982302,
+      "groups_with_improvement": 0
+    },
+    {
+      "factor": "participants",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 5,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 5,
+      "weighted_global_TV_pp": 0.7094104080423403,
+      "weighted_own_TV_pp": 0.7819849388982302,
+      "groups_with_improvement": 0
+    },
+    {
+      "factor": "party_types",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 4,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 4,
+      "weighted_global_TV_pp": 0.9497756950524506,
+      "weighted_own_TV_pp": 0.7477848441490341,
+      "groups_with_improvement": 4
+    },
+    {
+      "factor": "party_types",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 4,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 4,
+      "weighted_global_TV_pp": 0.9497756950524506,
+      "weighted_own_TV_pp": 0.7477848441490341,
+      "groups_with_improvement": 4
+    },
+    {
+      "factor": "party_types",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 4,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 4,
+      "weighted_global_TV_pp": 0.9497756950524506,
+      "weighted_own_TV_pp": 0.7477848441490341,
+      "groups_with_improvement": 4
+    },
+    {
+      "factor": "receiver_country",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 151,
+      "July_arrivals_in_scope": 2781977,
+      "July_coverage_percent": 99.5619880495996,
+      "groups_with_weekday_ratio_above_one": 151,
+      "weighted_global_TV_pp": 3.0368195886786986,
+      "weighted_own_TV_pp": 3.0120462641778505,
+      "groups_with_improvement": 16
+    },
+    {
+      "factor": "receiver_country",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 87,
+      "July_arrivals_in_scope": 2710777,
+      "July_coverage_percent": 97.01386721713712,
+      "groups_with_weekday_ratio_above_one": 87,
+      "weighted_global_TV_pp": 2.702145046965468,
+      "weighted_own_TV_pp": 2.6436122487709435,
+      "groups_with_improvement": 9
+    },
+    {
+      "factor": "receiver_country",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 63,
+      "July_arrivals_in_scope": 2634429,
+      "July_coverage_percent": 94.28150865931624,
+      "groups_with_weekday_ratio_above_one": 63,
+      "weighted_global_TV_pp": 2.518944437398127,
+      "weighted_own_TV_pp": 2.417939201479669,
+      "groups_with_improvement": 9
+    },
+    {
+      "factor": "routing",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 3,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 3,
+      "weighted_global_TV_pp": 0.7818349553165664,
+      "weighted_own_TV_pp": 0.6813792504192717,
+      "groups_with_improvement": 2
+    },
+    {
+      "factor": "routing",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 3,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 3,
+      "weighted_global_TV_pp": 0.7818349553165664,
+      "weighted_own_TV_pp": 0.6813792504192717,
+      "groups_with_improvement": 2
+    },
+    {
+      "factor": "routing",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 3,
+      "July_arrivals_in_scope": 2794216,
+      "July_coverage_percent": 100.0,
+      "groups_with_weekday_ratio_above_one": 3,
+      "weighted_global_TV_pp": 0.7818349553165664,
+      "weighted_own_TV_pp": 0.6813792504192717,
+      "groups_with_improvement": 2
+    },
+    {
+      "factor": "sender_country",
+      "minimum_earlier": 1000,
+      "minimum_July": 300,
+      "groups": 170,
+      "July_arrivals_in_scope": 2785959,
+      "July_coverage_percent": 99.70449671750502,
+      "groups_with_weekday_ratio_above_one": 170,
+      "weighted_global_TV_pp": 20.649971158882156,
+      "weighted_own_TV_pp": 3.1154089740322934,
+      "groups_with_improvement": 170
+    },
+    {
+      "factor": "sender_country",
+      "minimum_earlier": 5000,
+      "minimum_July": 1000,
+      "groups": 97,
+      "July_arrivals_in_scope": 2706200,
+      "July_coverage_percent": 96.85006456193794,
+      "groups_with_weekday_ratio_above_one": 97,
+      "weighted_global_TV_pp": 20.494677159130667,
+      "weighted_own_TV_pp": 2.713164405382156,
+      "groups_with_improvement": 97
+    },
+    {
+      "factor": "sender_country",
+      "minimum_earlier": 10000,
+      "minimum_July": 2000,
+      "groups": 67,
+      "July_arrivals_in_scope": 2614117,
+      "July_coverage_percent": 93.55457845778565,
+      "groups_with_weekday_ratio_above_one": 67,
+      "weighted_global_TV_pp": 20.349489479681655,
+      "weighted_own_TV_pp": 2.4489930538957463,
+      "groups_with_improvement": 67
+    }
+  ],
+  "checks": {
+    "all_records_accounted": true,
+    "complete_weeks_have_equal_exposure": true,
+    "weekday_excess_repeats_in_every_July_week": true,
+    "earlier_selected_peak_repeats_in_every_July_week": true,
+    "earlier_profile_closer_than_uniform_in_July": true,
+    "leave_one_week_out_keeps_weekday_direction": true,
+    "source_unchanged": true,
+    "sender_profiles_improve_all_eligible_country_groups": true,
+    "sender_own_earlier_peak_repeats": true
+  },
+  "status": "Supported for recurring aggregate UTC patterns within the observed complete-week window",
+  "exact_generator_identified": false,
+  "local_time_zones_verified": false
+}
