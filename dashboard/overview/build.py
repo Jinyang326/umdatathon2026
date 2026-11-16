@@ -115,6 +115,7 @@ day, hour = row('Time', 'Within-week daily-count R²'), row('Time', 'Country hou
 acc_type, acc_country = row('Parties', 'Account type'), row('Parties', 'Account observable country')
 details = [r for r in L if r['group'] == 'Party details']
 romance, copies = row('Anomalies', 'Romance series: batch label recall'), row('Anomalies', 'Duplicate groups: batch label recall')
+pool = row('Anomalies', 'Prior scam-receiver pool recall')          # July scam payments whose receiver is on the list learned before July
 found, clean = row('Anomalies', 'Combined retrospective label recall'), row('Anomalies', 'Unlabelled payments left unmarked')
 
 n_july = int(banks['denominator']); n_unlabelled = int(clean['denominator']); n_labelled = int(found['denominator'])
@@ -130,11 +131,11 @@ from_route = [num(banks), num(flag), type_share, num(conv), num(cur)]      # the
 TITLE = 'From the route and the accounts, the recovered rules rebuild most of a July payment'
 SUBTITLE = 'Five columns follow from the route, the duration is almost fully explained, and the amount and the anomaly labels are only partly explained.'
 STRIP = 'RULES LEARNED BEFORE 1 JULY 2023  >  CHECKED ON JULY 2023  |  ROUTE AND ACCOUNTS TAKEN AS RECORDED'
-SUMMARY = ('We use nine overlapping business topics. With the July route and accounts supplied, the rules reconstruct five columns, '
+SUMMARY = ('We use ten overlapping business topics. With the July route and accounts supplied, the rules reconstruct five columns, '
            'most duration variation and timing shapes. Amount values and anomaly labels remain partly explained.')
 STILL_OPEN = ('Who pays whom. Whether a new pair of end banks is Covered or Indirect. The random part of the amount. Anomalies that are a single payment.')
-CARDS = [('9 groups', 'chosen, overlapping business topics',
-          'Routing, institutions, currency, duration, amounts, time, parties, party details and anomalies.'),
+CARDS = [('10 groups', 'chosen, overlapping business topics',
+          'Routing, institutions, currency, duration, amounts, time, parties, party details, scams and payment errors.'),
          (f'{n_july:,}', 'July payments used as the check',
           f'The rules are learned only from the {TOTAL_PAYMENTS - n_july:,} payments before July.'),
          ('5 columns', 'follow from the route',
@@ -159,9 +160,10 @@ ROWS = [('Routing', 'Number of banks, gap flag and payment type follow from the 
          f"Accounts seen before July: {pct(num(acc_type, 'coverage'))} of July records (type), {pct(num(acc_country, 'coverage'))} (country)."),
         ('Party details', 'Account pattern, IBAN length, city length and sender country match the tagged details.', RIGHT, 1.0, None, 'right',
          'Whole file, where the tags state them. Free text is not re-created.'),
-        ('Anomalies', 'Labels leave marks: copies, rising series, known scam receivers, a moved decimal point.', FOUND, num(found), None, 'found',
-         f"Romance {int(float(romance['numerator']))} of {int(romance['denominator'])}, duplicates {int(float(copies['numerator']))} of {int(copies['denominator'])}. "
-         f"Unlabelled left unmarked: {pct(num(clean), 2)}.")]
+        ('Scams', 'A receiver account from the list of earlier scam receivers marks a scam payment.', FOUND, num(pool), None, 'found',
+         f"Romance series: {int(float(romance['numerator']))} of {int(romance['denominator'])}. All labels together: {pct(num(found))} found."),
+        ('Payment errors', 'A duplicate copies a payment within two hours. A typing mistake moves the decimal point.', FOUND, num(copies), None, 'found',
+         f"{int(float(copies['numerator']))} of {int(copies['denominator'])} July duplicates. Payments without a label left unmarked: {pct(num(clean), 2)}.")]
 COLUMNS = [('How to read the scores',
             'Three kinds, not added into one number: payments with the right value, differences between payments explained, labelled payments found.'),
            ('Check on July  |  Confidence: High, within each scope',
@@ -173,7 +175,7 @@ FOOT_1 = (f'Scores from the {n_july:,} July payments: {n_unlabelled:,} without a
 FOOT_2 = 'Source: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.'
 
 
-# ---------------------------------------------------------------- the table of the nine groups
+# ---------------------------------------------------------------- the table of the ten groups
 def groups_table(p, x0, y0, w, h):
     x = x0 + 20
     p.text(x, y0 + 31, '01  What the rules give for a July payment, group by group', 20, bold=True, fit=w - 40)

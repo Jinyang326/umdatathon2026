@@ -1,4 +1,4 @@
-OVERVIEW DASHBOARD | DRAFT 2 | 16 NOV 2026
+OVERVIEW DASHBOARD | DRAFT 3 | 17 NOV 2026
 (The page carries no rule codes, notebook names or file names.)
 
 FILES
@@ -6,10 +6,10 @@ FILES
 - overview_dashboard.pdf: vector one-page dashboard.
 - overview_dashboard.svg: editable vector layout for Figma.
 - data/results_ledger.csv: the results table of the final notebook (the file of the same name in outputs/final/; identical on 16 November 2026). Every number on the page is read from it. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds the page from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The clarified page was rebuilt with Arial. The build stops if a text does not fit its place or if a number no longer fits the wording.
+- build.py: rebuilds the page from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. Draft 3 was built with Liberation Sans. The build stops if a text does not fit its place or if a number no longer fits the wording.
 
 WHAT THIS PAGE IS
-A proposed first page: one line for each of our nine chosen, overlapping business-topic groups, with what the rules say, the July result and what it is compared with. The organiser confirms that groups are team-defined and that columns can appear in multiple dashboards/slides. See ORGANISER_CLARIFICATIONS.md at the repository root. This wording update changes no analytical values.
+A proposed first page: one line for each of our ten chosen, overlapping business-topic groups, with what the rules say, the July result and what it is compared with. The organiser confirms that groups are team-defined and that columns can appear in multiple dashboards/slides. See ORGANISER_CLARIFICATIONS.md at the repository root. The ten groups are: Routing, Institutions, Currency, Duration, Amounts, Time, Parties, Party details, Scams and Payment errors.
 
 TITLE
 From the route and the accounts, the recovered rules rebuild most of a July payment
@@ -18,7 +18,7 @@ HOW TO READ THE RESULT COLUMN
 Three kinds of score are shown and they are not added into one number.
 Blue: share of July payments where the rule gives the recorded value (Routing, Currency, Parties, Party details).
 Orange: share of the differences between July payments that the rule explains (Duration, Amounts, Time).
-Dark grey: share of the labelled July payments that the marks find (Anomalies).
+Dark grey: share of labelled July payments that a mark finds (Scams, Payment errors). Scams: July scam payments whose receiver account is on the list of scam receivers learned before July (715 of 1,251). Payment errors: July duplicate payments found by the duplicate rule (198 of 198).
 Black mark on a bar: a simpler guess, where one was tested (for example the number of banks alone for Duration).
 Institutions has no bar: the result is a share that stays the same before July and in July (about 5% at each end).
 
@@ -30,5 +30,10 @@ WHAT DRAFT 2 CHANGED FROM DRAFT 1
 1. The Party details line no longer names a column of the file ("match the tagged details").
 2. The sentence "no payment file is generated from scratch" is removed from the check column: the repository now also holds a standalone generator. This page does not report on that generator.
 
+WHAT DRAFT 3 CHANGED FROM DRAFT 2
+1. Ten groups in place of nine: the Anomalies line is split into Scams and Payment errors, because each has its own dashboard and the rules allow one dashboard for each group. The team defines the groups itself (see ORGANISER_CLARIFICATIONS.md).
+2. The two new lines use numbers that were already in the results table. The result of all labels together (67.9%) moved into the comparison column of the Scams line. No number changed.
+3. The files README.md, RECONSTRUCTION.md and ORGANISER_CLARIFICATIONS.md at the repository root still speak of nine groups.
+
 NOT ON THIS PAGE
-The anomaly result of 67.9% (1,445 of 2,127 labelled July payments) counts a series once it is complete. The results table also holds how many payments are marked while a series is still arriving (romance scam 624 of 785, duplicate payments 147 of 198). The page does not show these two numbers.
+The result of all labels together, 67.9% (1,445 of 2,127 labelled July payments), counts a series once it is complete. Typing mistakes and customer recalls have no line of their own: a typing mistake is found only when it is very large, and a customer recall leaves no mark. The results table also holds how many payments are marked while a series is still arriving (romance scam 624 of 785, duplicate payments 147 of 198). The page does not show these two numbers.
