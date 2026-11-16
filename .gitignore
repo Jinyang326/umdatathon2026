@@ -249,3 +249,4 @@ __marimo__/
 
 # Aggregate diagnostics only; generated transaction parts remain excluded above.
 !/outputs/generation/*.csv
+!/outputs/generation_v2/*.csv

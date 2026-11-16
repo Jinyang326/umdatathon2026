@@ -11,7 +11,19 @@ import numpy as np
 import pandas as pd
 
 
-def report(runs,output):
+def relationship_metrics(extra):
+    topology={(r['population'],r['role']):r for r in extra['topology']}
+    pools={r['population']:r for r in extra['previous_scam_receiver_share']}
+    iban=next(r for r in extra['source_iban_shares'] if r['july'])
+    return [
+        ('Repeated sender–receiver pairs', 'All payments', topology['source','pair']['repeated_payment_share'],topology['generated','pair']['repeated_payment_share']),
+        ('Repeated receiver accounts', 'All payments', topology['source','receiver']['repeated_payment_share'],topology['generated','receiver']['repeated_payment_share']),
+        ('Previously used scam receivers', 'July scam-labelled payments', pools['source']['share'],pools['generated']['share']),
+        ('Sender IBAN-style tokens', 'July payments', iban['sender_iban_share'],extra['generated_July_iban_shares']['sender']),
+        ('Receiver IBAN-style tokens', 'July payments', iban['receiver_iban_share'],extra['generated_July_iban_shares']['receiver'])]
+
+
+def report(runs,output,baseline=None):
     output.mkdir(parents=True,exist_ok=True)
     results=[json.loads((p/'validation.json').read_text()) for p in runs]
     metrics=[]
@@ -39,9 +51,31 @@ def report(runs,output):
             ax.text(100*a+.6,i-.18,f'{100*a:.1f}%',va='center',fontsize=10)
             ax.text(100*b+.6,i+.18,f'{100*b:.1f}%',va='center',fontsize=10)
         ax.set_yticks(y,[r[0] for r in gap_rows]);ax.invert_yaxis();ax.set_xlim(0,108);ax.set_xlabel('Share within the stated population (%)')
-        ax.set_title('Account relationships and text families still differ substantially',loc='left',weight='bold',fontsize=15)
+        ax.set_title('Account relationships and format coverage: measured residual gaps',loc='left',weight='bold',fontsize=15)
         ax.legend(loc='lower right');ax.spines[['top','right']].set_visible(False)
         fig.savefig(output/'remaining_gaps.png',dpi=150,bbox_inches='tight');plt.close(fig)
+        if baseline:
+            before=relationship_metrics(json.loads((baseline/'additional_diagnostics.json').read_text()))
+            after=relationship_metrics(extra)
+            rows=[]
+            for old,new in zip(before,after):
+                assert old[:3]==new[:3], 'Baseline must use the same source population and definitions'
+                name,scope,source,value=new
+                rows.append(dict(metric=name,population=scope,source_percent=100*source,
+                                 v1_percent=100*old[3],v2_percent=100*value,
+                                 v1_absolute_gap_pp=100*abs(source-old[3]),v2_absolute_gap_pp=100*abs(source-value)))
+            comparison=pd.DataFrame(rows);comparison.to_csv(output/'refinement_comparison.csv',index=False)
+            fig,ax=plt.subplots(figsize=(13,6),layout='constrained');y=np.arange(len(rows))
+            for shift,col,color,label in [(-.25,'source_percent',blue,'Original'),(0,'v1_percent','#a7b0bd','First generator'),(.25,'v2_percent',orange,'Refined generator')]:
+                ax.barh(y+shift,comparison[col],height=.22,color=color,label=label)
+                for i,value in enumerate(comparison[col]):ax.text(value+.5,i+shift,f'{value:.2f}%',va='center',fontsize=9)
+            ax.set_yticks(y,[f'{r["metric"]}\n{r["population"]}' for r in rows]);ax.invert_yaxis();ax.set_xlim(0,110)
+            ax.set_xlabel('Share within the stated population (%)');ax.spines[['top','right']].set_visible(False)
+            ax.set_title('Refinements improve relationships and account-format coverage',loc='left',weight='bold',fontsize=15)
+            ax.legend(loc='lower right');fig.savefig(output/'refinement_comparison.png',dpi=150,bbox_inches='tight');plt.close(fig)
+    if 'cohort_counts' in full:
+        cohorts=pd.DataFrame(full['cohort_counts']);cohorts.to_csv(output/'cohort_counts.csv',index=False)
+        assert cohorts.records.sum()==full['rows']
     d=pd.read_csv(runs[0]/'distributions.csv',keep_default_na=False)
     chosen=['route_length','weekday','hour','currency','party_types','anomaly','duration_band','amount_band']
     marginals=d[(d.period=='July')&d.feature.isin(chosen)].copy()
@@ -101,4 +135,5 @@ def report(runs,output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runs',nargs='+',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();report(a.runs,a.output)
+    p.add_argument('--baseline',type=Path,help='Published v1 aggregate evidence for a before/after comparison')
+    a=p.parse_args();report(a.runs,a.output,a.baseline)

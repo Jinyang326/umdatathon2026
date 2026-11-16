@@ -60,6 +60,11 @@ then compares distributions and relationships with the original data. See
 `standalone_regeneration.ipynb` for the saved results. This generator uses explicit
 approximations for unresolved mechanisms; its existence does not establish complete
 recovery of the original Swift generator. Generated rows and fitted models stay local.
+The [v2 refinement report](reviews/generation_refinements_20261116.md) records the
+new activity-weighted accounts, recurring payees, scam-receiver reuse and account
+format mixtures. `outputs/generation_v2/` contains the new three-seed evidence;
+`outputs/generation/` preserves the first experiment. Party types and anomaly
+labels are separate axes; unlabelled payments are not certified normal.
 
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented

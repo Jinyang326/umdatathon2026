@@ -2,7 +2,15 @@
 
 This experiment extends the conditional reconstruction into a generator for all **21 source-schema columns**. Generation takes a frozen model and a seed; it does not read or resample original transaction rows. Banks, accounts, names, addresses, amounts, timestamps, routes and labels are newly generated. This is a complete-schema simulation with explicit approximations, rather than proof that Swift's original generator has been recovered.
 
-The original 23-notebook audit and its metrics remain a separate result. The newer generator is judged by comparing freshly generated populations with the original population, not by predicting the original row values.
+The original 23-notebook audit and its metrics remain a separate result. The newer generator is judged by comparing freshly generated populations with the original population, not by predicting the original row values. The current version is **v2**; [the refinement report](reviews/generation_refinements_20261116.md) compares it with the preserved v1 baseline.
+
+## Feature groups and labels
+
+The generator composes customer/account attributes, payment-network routes, currency/conversions, amounts, duration, calendar timing, party text and anomaly events. Dependencies connect the groups: customer types affect amounts; routes determine participant and conversion counts; duplicate events share their core payment fields; romance sequences use individual senders and increasing amounts. This is multi-feature construction, with both supported rules and fitted approximations.
+
+**Individual (`C`) and business (`B`) describe each party; anomaly labels describe the payment.** They are separate axes. The generated population includes C→C, C→B, B→C and B→B payments, including unlabelled payments and eligible labelled events. Romance senders are C; CEO-scam senders are B. Empty `ANOMALY_TYPE` means **unlabelled**, not independently verified normal behaviour. The seven output label states are empty, `ROMANCE_SCAM`, `CEO_SCAM`, `ACCOUNT_REPLACEMENT_SCAM`, `DUPLICATE_PAYMENT`, `FAT_FINGER_MISTAKE` and `CUSTOMER_RECALL`. The last three are not all scam categories.
+
+The current interface generates a population at fitted label/type frequencies, then exports its type-by-label counts. It does not yet offer arbitrary class quotas; filtering a generated population is possible, but forcing quotas would require preserving event groups and their constraints.
 
 ## What is fitted and what is approximated
 
@@ -18,17 +26,21 @@ All parameter fitting uses the **7,100,721 records before 1 July 2023**. July wa
 | Duration | R015 fitted bank contributions, length correction, known pair residuals, stable approximate unseen-pair delays and residual noise | Additive mechanism supported; individual times are estimates and long-route pair-delay transfer is approximate |
 | Amount | R001/R005–R008 level, type multipliers, bank effect, log scatter and rounding | NumPy sampling; pre-July currency median mantissas replace unknown future FX dynamics |
 | Timing | Country-specific hourly mixture and complete-week weekday weights | Future weekly volume and changes in activity are not recovered; the requested row count is a run configuration |
-| Accounts | New role/bank/type/residence-specific numbers; counts fitted before July | Uniform reuse within each pool approximates the unresolved account activity distribution |
-| Party text | Seeded Faker 40.54.0 names/companies/addresses, ASCII rendering, 33-character structured chunks, matching engineered tokens | English-language lexical placeholders and one account-pattern family; IBAN variants, original dictionaries, locale choice and full renderer remain unresolved |
+| Accounts | Weighted synthetic actor ranks, a novelty tail and recurring preferred payees within bank/type/residence contexts | Pre-July frequency moments and pair reuse are fitted; global account topology and bank changes remain approximate |
+| Party text | 626 masked account templates, conditional IBAN/chr presentation and structured-format probabilities; seeded Faker 40.54.0 names/companies/addresses | Account-format mixtures are fitted; English-language lexical placeholders, original dictionaries, locale choice and full renderer remain unresolved |
 | Duplicates | Fitted 2–5 payment group sizes; copied fields, up to two hours | Supported group signature; event selection and within-window timing are approximations |
-| Romance scams | Fitted 2–8 payment group sizes; individual sender, fresh victim pair, shared receiver pool, about 1.5× amount growth | Supported sequence structure; victim/pool growth and timing/noise are approximations |
+| Romance scams | Fitted 2–8 payment group sizes; individual sender, fresh victim pair, shared activity-weighted receiver pool, about 1.5× amount growth | Supported sequence structure; victim selection, pool dynamics and timing/noise are approximations |
 | Typing mistakes | Pre-July fitted mixture of decimal shifts, applied to generated base amounts | Supported mixture; intended amount is latent, not observed |
 | CEO/account-replacement scams | Receiver pool plus sender constraint for CEO scams | Partial mechanism; victim selection is approximated |
 | Customer recall | Pre-July label rate, otherwise no special mechanism | Unresolved; rate-only injection is a placeholder |
 
 Faker and NumPy are implementation tools, not evidence of which libraries Swift or Exactpro used. Exactpro's published objective of preserving financial distributions and relationships is a methodological reference; no Exactpro code or outside primary dataset is used here. [Exactpro research description](https://exactpro.com/ideas/research-papers/approach-create-synthetic-financial-transactions-dataset-based-nda-protected).
 
-The prototype's explicit scaffolding choices include approximately 1,200 scam-pool accounts per 10 million requested rows (minimum 32), evenly spaced pool birth times, a recency exponent of 0.4, 75% business receivers in that pool, exponential romance gaps with a 216-second mean, uniform duplicate delays inside two hours, and log-noise of 0.25 around romance growth. These choices are **not recovered business rules**. Their consequences are measured in the topology, pool and timing diagnostics. Faker's four 4,096-entry name/company/address/city pools are likewise placeholders, not inferred source dictionaries.
+V2 replaces v1's uniform account selection and hard-coded scam-pool size, birth/recency weighting and 75% business mixture. It fits discounted activity frequencies and a new-account tail to pre-July occupied-account and singleton counts, then fits a recurring-payee mixture to pre-July pair reuse. The chosen preferred-payee probability is 0.5546875. Receiver counts are fitted within bank/type/residence contexts; a source account appearing in several bank contexts is counted in each, so matching these moments does not establish correct global entity counts. The calibration uses approximate 64-bit pair hashes; final topology diagnostics use exact account pairs.
+
+The shared scam pool is fitted to pre-July receiver event frequencies (romance sequences collapsed by labelled pair), plus the joint bank/type/residence mix. Its fitted novelty probability is about 0.178. This is an empirical event approximation; it does not recover receiver birth times, victim selection or temporal causality. Its roster reserve is a capacity setting, not an inferred population size. Exponential romance gaps with a 216-second mean, uniform duplicate delays inside two hours, and log-noise of 0.25 around romance growth remain **simulation choices**. Faker's four 4,096-entry name/company/address/city pools remain lexical placeholders.
+
+Account templates preserve masked lengths, case and punctuation where identifier capacity permits. A six-character synthetic metadata prefix separates contexts and overflow buckets; very small patterns use a nine-digit surrogate. Uppercase country-prefix bodies may receive `<iban:22>` or matching chr tokens according to fitted context and presentation probabilities. Sender presentation is stable per account; receiver presentation can vary per event while the canonical account remains unchanged. Source IBAN-style tags describe a 22-character pattern and do not establish a valid-IBAN checksum rule. The renderer therefore does not impose real-world IBAN validation.
 
 ## Reproduce
 
@@ -80,7 +92,8 @@ Generated data are Zstandard-compressed Parquet parts in the exact 21-column ord
   --runs /absolute/path/to/local/validation-2026 \
          /absolute/path/to/local/validation-7 \
          /absolute/path/to/local/validation-42 \
-  --output outputs/generation
+  --baseline outputs/generation \
+  --output outputs/generation_v2
 
 .venv/bin/python -m unittest discover -s tests -v
 ```
@@ -93,6 +106,6 @@ The placeholder renderer's line-width contract is **not** an inferred rule for t
 
 Fidelity diagnostics compare full-period and July marginal distributions, six joint distributions, exact amount/duration CDFs, country/type amount medians and amount tails. Joint diagnostics include an independent-column baseline constructed from original marginals: it shows how much relationship information would be lost even if individual distributions matched perfectly. It is a separate analytical baseline, not another generated dataset.
 
-Only aggregate diagnostics and plots belong in `outputs/generation/`. The generated rows, source cache, fitted model and original identifiers are excluded from version control. See the dated execution report under `reviews/` for measured results and remaining mismatches.
+Only aggregate diagnostics and plots belong in `outputs/generation_v2/`. `outputs/generation/` preserves the first experiment for comparison. The generated rows, source cache, fitted model and original identifiers are excluded from version control. See the dated execution report under `reviews/` for measured results and remaining mismatches.
 
 The published country/type median table includes only groups with at least 300 original and 300 generated July records. Smaller-cell medians remain in local validation files and are not published as evidence.

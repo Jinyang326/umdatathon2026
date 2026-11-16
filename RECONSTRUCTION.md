@@ -179,5 +179,8 @@ The later [standalone generator](GENERATION.md) creates fresh values for all 21
 columns from a frozen pre-July model, including newly generated identities and
 explicit approximations for unresolved mechanisms. Its population-comparison
 metrics are distinct from the conditional reconstruction scores above. See
-`standalone_regeneration.ipynb` and `outputs/generation/` for its saved evidence;
+`standalone_regeneration.ipynb` and `outputs/generation_v2/` for its current evidence;
 the experiment does not establish complete recovery of Swift's generator.
+The v1 baseline remains in `outputs/generation/`. The [v2 refinement report](reviews/generation_refinements_20261116.md)
+compares relationship and account-format improvements and retains unresolved
+global account counts, calendar volume, victim selection and recall mechanisms.

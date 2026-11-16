@@ -21,10 +21,14 @@ def main():
     extra=sub.add_parser('extras');extra.add_argument('--work',type=Path,required=True);extra.add_argument('--generated',type=Path,required=True);extra.add_argument('--output',type=Path,required=True)
     run=sub.add_parser('run');run.add_argument('--work',type=Path,required=True);run.add_argument('--model',type=Path,required=True);run.add_argument('--output',type=Path,required=True)
     run.add_argument('--rows',type=int,default=10_000_000);run.add_argument('--secondary-rows',type=int,default=1_000_000);run.add_argument('--chunk-size',type=int,default=200_000)
+    refine=sub.add_parser('refine');refine.add_argument('--base-model',type=Path,required=True);refine.add_argument('--work',type=Path,required=True);refine.add_argument('--output',type=Path,required=True)
+    refine.add_argument('--formats-only',action='store_true')
     args=parser.parse_args()
     if args.command=='fit':
         con,identity=prepare_source(args.source,args.work)
-        model=fit_model(con,identity);summary=save_model(model,args.model)
+        model=fit_model(con,identity)
+        from generation_refinements import fit_refinements
+        model=fit_refinements(con,model,args.work/'official_source.csv');summary=save_model(model,args.model)
         print(json.dumps({k:summary[k] for k in ['version','train_rows','train_end_exclusive_utc','banks','countries','schema_columns','generation_requires_source_rows']},indent=2));con.close()
     elif args.command=='generate':
         from synthetic_generator import generate_dataset
@@ -35,6 +39,14 @@ def main():
     elif args.command=='extras':
         from synthetic_generator import extra_diagnostics
         extra_diagnostics(args.work,args.generated,args.output)
+    elif args.command=='refine':
+        import pickle,duckdb
+        from generation_refinements import fit_refinements,fit_account_formats
+        con=duckdb.connect(str(args.work/'source_profiles.duckdb'));con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
+        model=pickle.loads((args.base_model/'model.pkl').read_bytes())
+        model=(fit_account_formats if args.formats_only else fit_refinements)(con,model,args.work/'official_source.csv')
+        summary=save_model(model,args.output);con.close()
+        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits'] if k in summary},indent=2))
     else:
         from synthetic_generator import generate_dataset,validate_dataset,extra_diagnostics
         results=[]

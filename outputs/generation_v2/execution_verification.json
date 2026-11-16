@@ -1,0 +1,23 @@
+{
+  "primary_rows": 10000000,
+  "secondary_rows_each": 1000000,
+  "total_final_generated_rows": 12000000,
+  "seeds": [
+    2026,
+    7,
+    42
+  ],
+  "structural_checks_per_run": 22,
+  "all_three_runs_pass": true,
+  "unit_tests": 24,
+  "notebook": "standalone_regeneration.ipynb",
+  "executed_code_cells": 5,
+  "notebook_errors": 0,
+  "core_generation_and_refinement_hashes_match_run_manifests": true,
+  "source_hash_unchanged": true,
+  "generation_reads_source": false,
+  "source_transaction_rows_resampled": 0,
+  "figure_review": "Refinement comparison and distribution plot reviewed for labels, denominators and layout.",
+  "baseline": "outputs/generation",
+  "current": "outputs/generation_v2"
+}

@@ -18,7 +18,7 @@ import pandas as pd
 from notebook_support import fingerprint, generate_amounts
 
 CUT = 1688169600
-VERSION = 1
+VERSION = 2
 LABELS = ["", "ROMANCE_SCAM", "CEO_SCAM", "ACCOUNT_REPLACEMENT_SCAM",
           "DUPLICATE_PAYMENT", "FAT_FINGER_MISTAKE", "CUSTOMER_RECALL"]
 COLUMNS = ["DISCLAIMER", "EPOCH_SECONDS", "CURRENCY_CODE", "USD_AMOUNT",
@@ -325,9 +325,9 @@ def fit_model(con, identity):
 
 def save_model(model, path):
     path.mkdir(parents=True,exist_ok=True)
-    model['fit_code_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    model.setdefault('fit_code_sha256',hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     (path/'model.pkl').write_bytes(pickle.dumps(model,protocol=5))
-    summary={'version':VERSION,'source_sha256':model['source_sha256'],'train_rows':model['train_rows'],
+    summary={'version':model['version'],'source_sha256':model['source_sha256'],'train_rows':model['train_rows'],
              'train_end_exclusive_utc':'2023-07-01','banks':model['nb'],
              'countries':len(model['countries']),'schema_columns':len(COLUMNS),
              'fit_code_sha256':model['fit_code_sha256'],
@@ -339,6 +339,15 @@ def save_model(model, path):
                'FX uses pre-July currency medians, not observed July rates.',
                'Faker text and its template probabilities are approximations; original dictionaries and renderer remain unknown.',
                'A complete generated schema is not evidence that every business mechanism has been recovered.']}
+    if 'activity_moment_fits' in model:
+        summary['activity_fit_code_sha256']=model.get('activity_fit_code_sha256')
+        summary['format_fit_code_sha256']=model.get('format_fit_code_sha256')
+        summary['activity_moment_fits']=model['activity_moment_fits']
+        summary['payee_preference_fit']=model['payee_preference_fit']
+        summary['scam_activity_fit']=model['scam_activity_fit']
+        summary['format_fit_summary']=model['format_fit_summary']
+        summary['limitations'][2]='Activity weights, recurring-payee preference and scam-receiver event reuse are fitted approximations; victim selection and recall remain unresolved.'
+        summary['limitations'][4]='Masked account templates and record-level IBAN presentation are fitted; Faker dictionaries and the complete text renderer remain unknown.'
     (path/'model_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
@@ -383,10 +392,23 @@ class PaymentGenerator:
         self.pool_bank=self.rng.choice(model['first_values'],npool,p=model['first_p'])
         self.pool_type=self.rng.random(npool)<.75
         self.pool_birth=np.linspace(self.start,self.end-1,npool).astype(np.int64)
+        if 'scam_activity' in model:
+            finite=int(np.max(model['scam_activity'].sampler.values))+1
+            capacity=finite+max(1000,int(rows*.003))
+            meta=model['scam_metadata'];draw=self.rng.choice(len(meta['p']),capacity,p=meta['p'])
+            self.pool_bank=meta['bank'][draw];self.pool_type=meta['business'][draw]
+            self.pool_residence=meta['residence'][draw];self.pool_tail_next=finite
 
-    def account_ids(self,banks,business,role):
+    def account_ids(self,banks,business,role,offset=0):
         n=len(banks);capacity=self.slots[role,banks,business.astype(int)]
-        slots=(self.rng.random(n)*capacity).astype(np.uint64)
+        if 'sender_activity' in self.m:
+            from generation_refinements import NEW_SLOT
+            if role==0:
+                key=banks.astype(np.int64)*2+business.astype(int)
+                slots=self.m['sender_activity'].draw(key,self.rng)
+                slots=np.where(slots<0,NEW_SLOT+offset+np.arange(n),slots).astype(np.uint64)
+            else:slots=np.uint64(NEW_SLOT)+offset+np.arange(n,dtype=np.uint64)
+        else:slots=(self.rng.random(n)*capacity).astype(np.uint64)
         return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
 
     def duration(self,path,pc):
@@ -431,7 +453,9 @@ class PaymentGenerator:
         dy=rng.choice(self.days,n,p=self.day_p)
         es=dy*86400+m['hour'].draw(m['bank_country'][ob],rng)*3600+rng.integers(0,3600,n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
-        sid=self.account_ids(ob,sb,0);rid=self.account_ids(bb,rb,1)
+        sid=self.account_ids(ob,sb,0,offset);rid=self.account_ids(bb,rb,1,offset)
+        record_tags=np.arange(offset,offset+n,dtype=np.uint64)
+        self.current_pool_index=np.full(n,-1,dtype=np.int64)
         expected=m['levels'][m['bank_country'][ob]]+m['amount']['sender_factor_log10']*sb+m['amount']['receiver_factor_log10']*rb+m['bank_mu'][ob]
         frame=pd.DataFrame({'expected':expected,'rate':m['rates'][cur],'cur':np.array(m['currency_names'])[cur]})
         _,amt=generate_amounts(frame,m['amount'],int(rng.integers(0,2**32)))
@@ -446,7 +470,7 @@ class PaymentGenerator:
             ix=rng.choice(available,k,replace=False);occupied[ix]=True
             return ix
         def copy_core(ix):
-            for array in [path,pc,ob,bb,sb,rb,cur,sid,rid,amt,dur,hidden]:array[ix]=array[ix[0]]
+            for array in [path,pc,ob,bb,sb,rb,cur,sid,rid,amt,dur,hidden,record_tags,self.current_pool_index]:array[ix]=array[ix[0]]
         for kind,sizes,p in [('DUPLICATE_PAYMENT',m['duplicate_sizes'],m['duplicate_size_p']),
                              ('ROMANCE_SCAM',m['romance_sizes'],m['romance_size_p'])]:
             groups=int(rng.poisson(n*m['label_rates'].get(kind,0)/np.dot(sizes,p)))
@@ -457,7 +481,8 @@ class PaymentGenerator:
                 es[base]=min(es[base],self.end-7201)
                 if kind=='ROMANCE_SCAM':
                     sb[base]=False
-                    sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(2**30+offset+base)
+                    victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
+                    sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(victim_slot)
                     self.assign_scam_receiver(base,path,pc,bb,rb,rid,es)
                     dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
                     ob[base]=path[base,0];bb[base]=path[base,pc[base]-1]
@@ -479,7 +504,8 @@ class PaymentGenerator:
                 for base in ix:
                     if kind=='CEO_SCAM':
                         sb[base]=True
-                        sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(2**31+2**30+offset+base)
+                        victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
+                        sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(2**31+victim_slot)
                     self.assign_scam_receiver(base,path,pc,bb,rb,rid,es)
                     dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
                 # Changed sender/receiver attributes must feed the amount model.
@@ -499,8 +525,16 @@ class PaymentGenerator:
             ri[ordinary]=m['joint_residence'].draw_uniform(context,(entity_draw%2**32)/2**32,(mix64(entity_draw)%2**32)/2**32)
             nr=len(m['residence_names'])
             slot_key=bb[ordinary].astype(np.int64)*2*nr+rb[ordinary].astype(int)*nr+ri[ordinary]
-            capacity=sparse_lookup(m['receiver_slot_keys'],m['receiver_slot_values'],slot_key,1).astype(np.uint64)
-            rid[ordinary]=(rid[ordinary]//np.uint64(2**32))*np.uint64(2**32)+rb[ordinary].astype(np.uint64)*np.uint64(2**31)+(mix64(rid[ordinary])%capacity)
+            if 'receiver_activity' in m:
+                from generation_refinements import receiver_slots
+                selected=receiver_slots(m,slot_key,sid[ordinary],record_tags[ordinary],self.seed,m['payee_preference'])
+            else:
+                capacity=sparse_lookup(m['receiver_slot_keys'],m['receiver_slot_values'],slot_key,1).astype(np.uint64)
+                selected=mix64(rid[ordinary])%capacity
+            rid[ordinary]=(rid[ordinary]//np.uint64(2**32))*np.uint64(2**32)+rb[ordinary].astype(np.uint64)*np.uint64(2**31)+selected
+        if 'scam_activity' in m:
+            scam=self.current_pool_index>=0
+            ri[scam]=self.pool_residence[self.current_pool_index[scam]]
         rid=bb.astype(np.uint64)*np.uint64(2**40)+rb.astype(np.uint64)*np.uint64(2**39)+ri.astype(np.uint64)*np.uint64(2**31)+(rid%np.uint64(2**31))
         rc=np.asarray(m['residence_names'],dtype=object)[ri.astype(int)]
         sacc=np.array([f'{c}SYNS{int(i):014d}' for c,i in zip(sc,sid)],dtype=object)
@@ -519,18 +553,30 @@ class PaymentGenerator:
             ob=self.codes[ob],bb=self.codes[bb],route=route,dur=dur,
             flag=np.where(hidden.any(axis=1),'N','Y'),conv=conv,pc=pc,ttype=ttype,
             sacc=sacc,racc=racc,sb=sb,rb=rb,label=label,scountry=sc,rcountry=rc))
+        text_fields={'event_tag':record_tags}
         for side,ids,business,prob in [('s',sid,sb,m['structured_probability'][0]),('r',rid,rb,m['structured_probability'][1])]:
             hh=mix64(ids+np.uint64(self.seed+(side=='r')*31337))
-            out[side+'name']=np.where(business,self.companies[hh%len(self.people)],self.people[hh%len(self.people)])
-            out[side+'addr']=self.addresses[(hh>>np.uint64(13))%len(self.addresses)]
-            out[side+'city']=self.cities[(hh>>np.uint64(26))%len(self.cities)]
-            out[side+'struct']=(hh%1_000_000)<prob*1_000_000
+            text_fields[side+'name']=np.where(business,self.companies[hh%len(self.people)],self.people[hh%len(self.people)])
+            text_fields[side+'addr']=self.addresses[(hh>>np.uint64(13))%len(self.addresses)]
+            text_fields[side+'city']=self.cities[(hh>>np.uint64(26))%len(self.cities)]
+            text_fields[side+'struct']=(hh%1_000_000)<prob*1_000_000
+            if 'account_formats' in m:
+                from generation_refinements import account_representations
+                account,tok,style=account_representations(m,ids,ob if side=='s' else bb,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags)
+                text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
+            else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
-        return out
+        return out.assign(**text_fields)
 
     def assign_scam_receiver(self,base,path,pc,bb,rb,rid,es):
-        eligible=max(1,int(np.searchsorted(self.pool_birth,es[base],side='right')))
-        pool=min(eligible-1,int(self.rng.random()**.4*eligible))
+        if 'scam_activity' in self.m:
+            pool=int(self.m['scam_activity'].draw([0],self.rng)[0])
+            if pool<0:pool=self.pool_tail_next;self.pool_tail_next+=1
+            if pool>=len(self.pool_bank):raise ValueError('Scam pool reserve exhausted; increase its configured capacity')
+            self.current_pool_index[base]=pool
+        else:
+            eligible=max(1,int(np.searchsorted(self.pool_birth,es[base],side='right')))
+            pool=min(eligible-1,int(self.rng.random()**.4*eligible))
         bank=int(self.pool_bank[pool]);business=bool(self.pool_type[pool])
         path[base,pc[base]-1]=bank;bb[base]=bank;rb[base]=business
         rid[base]=np.uint64(bank)*np.uint64(2**32)+np.uint64(business)*np.uint64(2**31)+np.uint64(2**30+pool)
@@ -545,7 +591,7 @@ def rendered_select():
         structured=wrapped('name',33,'1/')+"||chr(10)||"+wrapped('addr',33,'2/')+f"||chr(10)||'3/'||{s}country||'/'||{s}city"
         unstructured=wrapped('name',35,'')+"||chr(10)||"+wrapped('addr',35,'')+f"||chr(10)||{s}city||' '||{s}country"
         details=f"'/'||substr({s}acc,7)||chr(10)||CASE WHEN {s}struct THEN {structured} ELSE {unstructured} END"
-        tokens=(f"'/<chr:'||repeat('9',length({s}acc)-6)||'>'||chr(10)||"
+        tokens=(f"{s}account_token||chr(10)||"
             f"CASE WHEN {s}struct THEN CASE WHEN length({s}name)>33 THEN '<line_break:33>' ELSE '' END||'1/<business:'||length({s}name)||'>'||chr(10)||"
             f"CASE WHEN length({s}addr)>33 THEN '<line_break:33>' ELSE '' END||'2/<street:'||length({s}addr)||'>'||chr(10)||'3/<country_code:'||{s}country||'>/<city:'||{s}country||':'||length({s}city)||'>' "
             f"ELSE '<line_break:35><business:'||length({s}name)||'>'||chr(10)||'<street:'||length({s}addr)||'>'||chr(10)||'<city:'||{s}country||':'||length({s}city)||'> <country_code:'||{s}country||'>' END")
@@ -568,7 +614,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
     model_path=Path(model_dir)/'model.pkl'
     # Only load model.pkl created locally by this project's fit command.
     model=pickle.loads(model_path.read_bytes())
-    if model['version']!=VERSION:raise ValueError('Incompatible frozen model version')
+    if model['version'] not in (1,VERSION):raise ValueError('Incompatible frozen model version')
     generator=PaymentGenerator(model,seed,rows);con=duckdb.connect();con.execute('SET threads=4')
     started=time.monotonic();parts=[]
     for offset in range(0,rows,chunk_size):
@@ -581,11 +627,12 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
         con.unregister('chunk_frame');parts.append({'file':file.name,'rows':n,'bytes':file.stat().st_size})
         print(f'Generated {offset+n:,}/{rows:,} rows ({time.monotonic()-started:.1f}s)',flush=True)
     con.close()
-    manifest={'generator_version':VERSION,'seed':seed,'rows':rows,'chunk_size':chunk_size,
+    manifest={'generator_version':VERSION,'model_version':model['version'],'seed':seed,'rows':rows,'chunk_size':chunk_size,
         'calendar_start_utc':pd.Timestamp(generator.start,unit='s',tz='UTC').isoformat(),
         'calendar_end_exclusive_utc':'2023-08-01T00:00:00+00:00',
         'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),
         'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'refinements_sha256':hashlib.sha256(Path(__file__).with_name('generation_refinements.py').read_bytes()).hexdigest() if model['version']>=2 else None,
         'calibration_source_sha256':model['source_sha256'],'generation_reads_source':False,
         'source_transaction_rows_resampled':0,'schema':COLUMNS,'parts':parts,
         'packages':{p:importlib.metadata.version(p) for p in ['Faker','numpy','pandas','duckdb']},
@@ -617,6 +664,16 @@ def conversion_errors(con,zone_map,table='generated_records'):
     return int(errors)
 
 
+def duplicate_group_errors(con,table='generated_records'):
+    """Check time-local duplicate events; an account pair can have later events."""
+    keys='ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT,CURRENCY_CODE,USD_AMOUNT,BIC8_PATH,TOTAL_DURATION'
+    return int(con.execute(f"""WITH a AS (SELECT *,EPOCH_SECONDS-lag(EPOCH_SECONDS) OVER(PARTITION BY {keys} ORDER BY EPOCH_SECONDS) AS gap
+        FROM {table} WHERE ANOMALY_TYPE='DUPLICATE_PAYMENT'),
+        b AS (SELECT *,sum(CASE WHEN gap IS NULL OR gap>7200 THEN 1 ELSE 0 END) OVER(PARTITION BY {keys} ORDER BY EPOCH_SECONDS) AS event FROM a)
+        SELECT count(*) FROM (SELECT {keys},event,count(*) AS n,max(EPOCH_SECONDS)-min(EPOCH_SECONDS) AS span FROM b GROUP BY ALL)
+        WHERE n NOT BETWEEN 2 AND 5 OR span>7200""").fetchone()[0])
+
+
 def validate_dataset(work,generated,output):
     """Score fresh generated rows against the untouched full source and July.
 
@@ -645,7 +702,11 @@ def validate_dataset(work,generated,output):
         'romance_sender_errors':bad("ANOMALY_TYPE='ROMANCE_SCAM' AND ORDERING_TYPE<>'C'"),
         'ceo_sender_errors':bad("ANOMALY_TYPE='CEO_SCAM' AND ORDERING_TYPE<>'B'")}
     for side in ['ORDERING','BENEFICIARY']:
-        hard[side.lower()+'_account_token_errors']=bad(f"regexp_extract({side}_TOKENS,'^/<chr:([^<>]*)>',1)<>regexp_replace(substr({side}_ACCOUNT,7),'[0-9]','9','g')")
+        hard[side.lower()+'_account_token_errors']=bad(f"""CASE WHEN starts_with({side}_TOKENS,'/<iban:') THEN
+            try_cast(regexp_extract({side}_TOKENS,'^/<iban:([0-9]+)>',1) AS INTEGER)<>length({side}_ACCOUNT)-6
+            OR NOT regexp_full_match(substr({side}_ACCOUNT,7),'[A-Z]{{2}}[0-9]{{20}}')
+            WHEN starts_with({side}_TOKENS,'/<chr:') THEN
+            regexp_extract({side}_TOKENS,'^/<chr:([^<>]*)>',1)<>regexp_replace(regexp_replace(substr({side}_ACCOUNT,7),'[0-9]','9','g'),'[A-Za-z]','A','g') ELSE TRUE END""")
         hard[side.lower()+'_overlong_line_rows']=bad(f"list_max(list_transform(string_split({side}_DETAILS,chr(10)),lambda x:length(x)))>35")
         conflicts=con.execute(f"""SELECT count(*) FROM (SELECT {side}_ACCOUNT FROM generated_records GROUP BY 1
             HAVING count(DISTINCT {side}_TYPE)>1 OR count(DISTINCT regexp_extract({side}_TOKENS,'<country_code:([A-Z]{{2}})>',1))>1)""").fetchone()[0]
@@ -661,10 +722,7 @@ def validate_dataset(work,generated,output):
     hard['source_account_identifier_overlap']=int(con.execute("""SELECT count(*) FROM
         (SELECT md5_number_lower(ORDERING_ACCOUNT) AS id FROM generated_records UNION SELECT md5_number_lower(BENEFICIARY_ACCOUNT) FROM generated_records) g
         JOIN original_accounts USING(id)""").fetchone()[0])
-    hard['duplicate_group_signature_errors']=int(con.execute("""SELECT count(*) FROM
-        (SELECT ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT FROM generated_records WHERE ANOMALY_TYPE='DUPLICATE_PAYMENT'
-         GROUP BY 1,2 HAVING count(*) NOT BETWEEN 2 AND 5 OR count(DISTINCT (USD_AMOUNT,CURRENCY_CODE,BIC8_PATH,TOTAL_DURATION))<>1
-         OR max(EPOCH_SECONDS)-min(EPOCH_SECONDS)>7200)""").fetchone()[0])
+    hard['duplicate_group_signature_errors']=duplicate_group_errors(con)
     hard['romance_group_signature_errors']=int(con.execute("""SELECT count(*) FROM
         (SELECT ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT FROM generated_records WHERE ANOMALY_TYPE='ROMANCE_SCAM'
          GROUP BY 1,2 HAVING count(*) NOT BETWEEN 2 AND 8 OR count(DISTINCT (CURRENCY_CODE,BIC8_PATH,TOTAL_DURATION))<>1
@@ -730,6 +788,7 @@ def validate_dataset(work,generated,output):
     numeric_hard=[v for k,v in hard.items() if k not in ('expected_row_count','same_21_column_schema')]
     all_hard=hard['expected_row_count'] and hard['same_21_column_schema'] and all(v==0 for v in numeric_hard)
     report={'seed':manifest['seed'],'rows':count,'schema_columns':len(schema),'population_sizes':sizes,
+        'cohort_counts':_frame(con,"SELECT ANOMALY_TYPE AS label,ORDERING_TYPE AS sender_type,BENEFICIARY_TYPE AS receiver_type,count(*) AS records FROM generated_records GROUP BY ALL ORDER BY ALL").to_dict(orient='records'),
         'validator_code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'source_sha256':manifest['calibration_source_sha256'],'model_sha256':manifest['model_sha256'],
         'generation_reads_source':False,'hard_checks':hard,'all_hard_checks_passed':bool(all_hard),
