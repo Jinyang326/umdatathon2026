@@ -1,0 +1,97 @@
+[
+  {
+    "file": "R001_payment_amounts.ipynb",
+    "sha256": "2d28e9885678feb01f2275b14076a1e013371d93a4c4e8502671a7b7bb99b5f6",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R003_covered_or_indirect.ipynb",
+    "sha256": "6f02b2710fc0e67a5a80b7ec185e7a7dbe31a3921abc091db705671fa6127282",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R004_currency_conversions.ipynb",
+    "sha256": "db0c78c2d3c1021eaba76f18eea175360b7d5e93daf2058dc886b4810267a807",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R005_sender_country_level.ipynb",
+    "sha256": "2b57702e04f9dc61e3b5973572989403a2dc498bd28d4c7e4d13358d220d251b",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R006_random_remainder.ipynb",
+    "sha256": "cb15a6cee2aa02d97349cd1e6c77cb422748fb8760204f6567a308b13d6c9a56",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R007_rate_of_the_day.ipynb",
+    "sha256": "5bda73fa68557a3c6688f259191cf6270f5376f2e5a116a3d561851b9cefaf10",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R008_round_numbers.ipynb",
+    "sha256": "1e1c85e4ce7a0c9357eac50e5c52198dbd1300d48f3a97620697e4445d7a6ae1",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R011_route_gaps.ipynb",
+    "sha256": "adc5d6ec44da40d471170e9e236097cd643d502f84912fb50a07d1da38fac5ce",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R012_account_profiles.ipynb",
+    "sha256": "1f36321d8b0ff7765ee833842792f01325abd33369bdbebb6ed6abeb0bf73fe6",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R014_anomaly_rules.ipynb",
+    "sha256": "76091aedaf58777158c2c9631fb6fa3ea776ce73483eb7a1fb96b16e97f23a78",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R016_duration_bank_times.ipynb",
+    "sha256": "db6c8e5a299aa6a27a54a0b5aa9021f72a6e086e92740c2e73465e8a860ec76e",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R017_duplicate_and_romance_series.ipynb",
+    "sha256": "1ac2daf5c28056b1ceafd62df5f61f7744732f4b3beb82c71a263fb9865042f2",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R018_missing_customer_bank.ipynb",
+    "sha256": "93cfa3565fe63fb18a237ed37bb57c946e0cce3762e6a3f6912ddbcf238cacd0",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R019_currency_of_first_bank.ipynb",
+    "sha256": "a61a2b17ba28912b3a21af9f61162d31d423aac48df6e1b9384604b82a7c9835",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R020_scam_receiver_pool.ipynb",
+    "sha256": "0d89f35b1c1e0f8f8b70b64857cec2df25dcebc92d1f780ae823ba18228e64cf",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "R021_typing_mistakes_power_of_ten.ipynb",
+    "sha256": "ac8cf7b7c09f71fdd1040052a88ce733bde4c6c32c882abc2c33a67a19b66b52",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "amounts_rebuild_test.ipynb",
+    "sha256": "919a81d2154ec016e26101e544af7c0e2e630619a8358fa7858f06cfd57ed436",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "final_rules_rebuild.ipynb",
+    "sha256": "8ae9fb847cf0914db190523270f010b33bfbea92951dbc0c48fd542ca3d266d9",
+    "saved_error_outputs": 0
+  },
+  {
+    "file": "read_data.ipynb",
+    "sha256": "d4d033ee474df14e515bf9a43f3ba9cecbe57eb0e2a99911a705c7e9df65b652",
+    "saved_error_outputs": 0
+  }
+]

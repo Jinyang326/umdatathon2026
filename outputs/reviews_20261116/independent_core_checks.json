@@ -1,0 +1,35 @@
+{
+  "rows": 10000000,
+  "R003_direct_inconsistencies": 0,
+  "R003_mixed_end_pairs": 0,
+  "R003_july": [
+    {
+      "july_multi": 1065699,
+      "known_pairs": 957725,
+      "correct": 957725.0
+    }
+  ],
+  "R004_pre_zone_july_wrong": 14,
+  "R004_pre_zone_july_unknown_country_rows": 0,
+  "R018_rates": [
+    {
+      "july": false,
+      "n": 7095842,
+      "sender_missing": 0.049602851923704054,
+      "receiver_missing": 0.04974744364375644
+    },
+    {
+      "july": true,
+      "n": 2897152,
+      "sender_missing": 0.04974816647521428,
+      "receiver_missing": 0.04958662852346028
+    }
+  ],
+  "R019_july": [
+    {
+      "n": 2897152,
+      "matches": 2705987.0,
+      "eligible": 2897152
+    }
+  ]
+}
