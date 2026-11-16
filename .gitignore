@@ -237,3 +237,6 @@ __marimo__/
 # Explicit aggregate reconstruction exports, never transaction rows.
 !/outputs/final/*.csv
 !/outputs/amounts_rebuild_test/*.csv
+
+# Aggregate data behind each dashboard page, never transaction rows.
+!/dashboard/*/data/*.csv
