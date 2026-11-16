@@ -1,0 +1,38 @@
+{
+ "banks_with_fitted_time": 5798,
+ "fast_banks": 2665,
+ "slow_banks": 3133,
+ "slow_bank_limit_seconds": 60.0,
+ "slow_payment_limit_seconds": 100.0,
+ "typical_fast_bank_seconds": 5.443532870917636,
+ "typical_slow_bank_seconds": 1327.4216582287281,
+ "fast_bank_5_to_95_percent_seconds": [
+  3.279754593432329,
+  22.27340933517908
+ ],
+ "slow_bank_5_to_95_percent_seconds": [
+  177.11168586225958,
+  3697.5687746224344
+ ],
+ "banks_between_20_and_100_seconds": 225,
+ "known_pairs": 37719,
+ "pairs_with_delay": 4573,
+ "pairs_with_delay_percent": 12.123863304965667,
+ "pair_delay_seconds_min_median_max": [
+  30.047093047957787,
+  316.8259267210094,
+  2028.183270769514
+ ],
+ "pair_delays_above_600_seconds_percent": 0.5029521102121146,
+ "july_payments_in_graph_01": 2884033,
+ "slow_payments_percent_with_slow_bank": 97.3402856145057,
+ "slow_payments_percent_without_slow_bank": 14.575680985948114,
+ "slow_banks_among_banks_met_on_july_two_bank_routes_percent": 20.278104414361003,
+ "same_payments_comparison": {
+  "payments": 2884030,
+  "explained_by_number_of_banks_percent": 2.1902803879871535,
+  "explained_by_bank_times_percent": 98.16249772211609,
+  "within_30_seconds_percent": 83.8598419572612,
+  "july_payments_without_label": 2897152
+ }
+}

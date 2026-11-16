@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F1F6FC"/>
+<rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#0866FF"/>
+<text x="48.00" y="37.00" font-family="Arial, sans-serif" font-size="14" fill="#0866FF" font-weight="700" text-anchor="start">UMDAC DATATHON 2026</text>
+<text x="1552.00" y="37.00" font-family="Arial, sans-serif" font-size="13" fill="#526681" font-weight="700" text-anchor="end">DURATION</text>
+<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">Which banks are on the route, not how many, decides how long a payment takes</text>
+<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">The speed of a route is set by the speed of its banks, not by the number of banks: a fast bank adds seconds, a slow bank adds minutes.</text>
+<text x="48.00" y="149.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="700" text-anchor="start">BANK TIMES WORKED OUT FROM PAYMENTS BEFORE 1 JULY 2023  &gt;  CHECKED ON JULY 2023  |  PAYMENTS WITHOUT AN ANOMALY LABEL</text>
+<rect x="48.00" y="166.00" width="1504.00" height="82.00" rx="7" fill="#E4EEFD"/>
+<text x="67.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">SUMMARY</text>
+<text x="67.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">A payment takes about as long as the times of the banks on its route added together. Each bank is either fast or slow, and about one pair</text>
+<text x="67.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">of neighbouring banks in eight adds a fixed delay.</text>
+<text x="915.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">WHY MORE BANKS USUALLY MEANS A LONGER PAYMENT</text>
+<text x="915.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">With more banks on the route, the typical duration is higher in 394 of 417 comparisons of similar payments.</text>
+<text x="915.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">The reason: 35% of two-bank routes include a slow bank, 64% of routes with seven banks or more.</text>
+<rect x="48.00" y="262.00" width="742.00" height="100.00" rx="9" fill="#FFFFFF"/>
+<text x="67.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#0866FF" font-weight="700" text-anchor="start">98.16%</text>
+<text x="67.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">Explained by which banks are on the route</text>
+<text x="67.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the differences between July durations.</text>
+<line x1="535.52" y1="280.00" x2="535.52" y2="346.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="525.52" y="302.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="end">Which banks</text>
+<rect x="535.52" y="286.00" width="176.69" height="22.00" rx="3" fill="#0866FF"/>
+<text x="720.21" y="302.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">98.16%</text>
+<text x="525.52" y="334.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="end">How many banks</text>
+<rect x="535.52" y="318.00" width="3.94" height="22.00" rx="3" fill="#526681"/>
+<text x="547.46" y="334.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">2.19%</text>
+<rect x="808.00" y="262.00" width="363.00" height="100.00" rx="9" fill="#FFFFFF"/>
+<text x="827.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">5 sec  |  22 min</text>
+<text x="827.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">Typical fast bank and typical slow bank</text>
+<text x="827.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">2,665 fast banks and 3,133 slow banks.</text>
+<rect x="1189.00" y="262.00" width="363.00" height="100.00" rx="9" fill="#FFFFFF"/>
+<text x="1208.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">97.3%</text>
+<text x="1208.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">Slow when a slow bank is on the route</text>
+<text x="1208.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Payments of 100 seconds or more. No slow bank: 14.6%.</text>
+<rect x="48.00" y="376.00" width="600.00" height="384.00" rx="9" fill="#FFFFFF"/>
+<text x="68.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">01  A slow bank makes the payment slow</text>
+<text x="68.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of July payments that take 100 seconds or more, by number of banks on the route.</text>
+<line x1="114.00" y1="672.00" x2="624.00" y2="672.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="106.00" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">0%</text>
+<line x1="114.00" y1="619.00" x2="624.00" y2="619.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="106.00" y="623.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">25%</text>
+<line x1="114.00" y1="566.00" x2="624.00" y2="566.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="106.00" y="570.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">50%</text>
+<line x1="114.00" y1="513.00" x2="624.00" y2="513.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="106.00" y="517.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">75%</text>
+<line x1="114.00" y1="460.00" x2="624.00" y2="460.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="106.00" y="464.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">100%</text>
+<text x="148.00" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">2 banks</text>
+<text x="236.40" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">3 banks</text>
+<text x="324.80" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">4 banks</text>
+<text x="413.20" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">5 banks</text>
+<text x="501.60" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">6 banks</text>
+<text x="590.00" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">7 or more</text>
+<polyline points="148.00,465.17 236.40,466.84 324.80,466.08 413.20,465.04 501.60,464.32 590.00,463.03" fill="none" stroke="#E77C08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="148.00" cy="465.17" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="148.00" y="486.17" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="middle">97.6%</text>
+<circle cx="236.40" cy="466.84" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="324.80" cy="466.08" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="413.20" cy="465.04" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="501.60" cy="464.32" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="590.00" cy="463.03" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="590.00" y="484.03" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="middle">98.6%</text>
+<circle cx="274.49" cy="489.08" r="5" fill="#E77C08" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="284.49" y="494.08" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">A slow bank is on the route</text>
+<polyline points="148.00,649.78 236.40,634.10 324.80,611.75 413.20,591.06 501.60,572.54 590.00,544.59" fill="none" stroke="#0866FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="148.00" cy="649.78" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="148.00" y="637.78" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="middle">10.5%</text>
+<circle cx="236.40" cy="634.10" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="324.80" cy="611.75" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="413.20" cy="591.06" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="501.60" cy="572.54" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="590.00" cy="544.59" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="590.00" y="532.59" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="middle">60.1%</text>
+<circle cx="428.03" cy="604.54" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="438.03" y="609.54" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">No slow bank on the route</text>
+<text x="68.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The lower line rises because a longer route has more pairs of banks, and a pair can add a delay.</text>
+<rect x="666.00" y="376.00" width="420.00" height="384.00" rx="9" fill="#FFFFFF"/>
+<text x="686.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">02  Banks are either fast or slow</text>
+<text x="686.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Number of banks by the time a bank adds (5,798 banks).</text>
+<rect x="686.00" y="445.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="702.00" y="454.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">2,665 fast banks</text>
+<rect x="812.06" y="445.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="828.06" y="454.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">3,133 slow banks</text>
+<line x1="722.00" y1="672.00" x2="1062.00" y2="672.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="714.00" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">0</text>
+<line x1="722.00" y1="622.50" x2="1062.00" y2="622.50" stroke="#DCE6F2" stroke-width="1"/>
+<text x="714.00" y="626.50" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">200</text>
+<line x1="722.00" y1="573.00" x2="1062.00" y2="573.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="714.00" y="577.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">400</text>
+<line x1="722.00" y1="523.50" x2="1062.00" y2="523.50" stroke="#DCE6F2" stroke-width="1"/>
+<text x="714.00" y="527.50" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">600</text>
+<line x1="722.00" y1="474.00" x2="1062.00" y2="474.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="714.00" y="478.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">800</text>
+<rect x="722.50" y="663.59" width="7.50" height="8.41" rx="0" fill="#0866FF"/>
+<rect x="731.00" y="671.01" width="7.50" height="0.99" rx="0" fill="#0866FF"/>
+<rect x="739.50" y="669.77" width="7.50" height="2.23" rx="0" fill="#0866FF"/>
+<rect x="748.00" y="666.06" width="7.50" height="5.94" rx="0" fill="#0866FF"/>
+<rect x="756.50" y="659.13" width="7.50" height="12.87" rx="0" fill="#0866FF"/>
+<rect x="765.00" y="623.00" width="7.50" height="49.00" rx="0" fill="#0866FF"/>
+<rect x="773.50" y="494.05" width="7.50" height="177.95" rx="0" fill="#0866FF"/>
+<rect x="782.00" y="476.48" width="7.50" height="195.52" rx="0" fill="#0866FF"/>
+<rect x="790.50" y="597.75" width="7.50" height="74.25" rx="0" fill="#0866FF"/>
+<rect x="799.00" y="641.06" width="7.50" height="30.94" rx="0" fill="#0866FF"/>
+<rect x="807.50" y="650.47" width="7.50" height="21.53" rx="0" fill="#0866FF"/>
+<rect x="816.00" y="654.67" width="7.50" height="17.33" rx="0" fill="#0866FF"/>
+<rect x="824.50" y="651.71" width="7.50" height="20.29" rx="0" fill="#0866FF"/>
+<rect x="833.00" y="653.19" width="7.50" height="18.81" rx="0" fill="#0866FF"/>
+<rect x="841.50" y="661.61" width="7.50" height="10.39" rx="0" fill="#0866FF"/>
+<rect x="850.00" y="666.80" width="7.50" height="5.20" rx="0" fill="#0866FF"/>
+<rect x="858.50" y="668.29" width="7.50" height="3.71" rx="0" fill="#0866FF"/>
+<rect x="867.00" y="667.79" width="7.50" height="4.21" rx="0" fill="#0866FF"/>
+<rect x="867.00" y="671.01" width="7.50" height="0.99" rx="0" fill="#E77C08"/>
+<rect x="875.50" y="668.53" width="7.50" height="3.47" rx="0" fill="#E77C08"/>
+<rect x="884.00" y="662.84" width="7.50" height="9.16" rx="0" fill="#E77C08"/>
+<rect x="892.50" y="664.08" width="7.50" height="7.92" rx="0" fill="#E77C08"/>
+<rect x="901.00" y="662.10" width="7.50" height="9.90" rx="0" fill="#E77C08"/>
+<rect x="909.50" y="654.92" width="7.50" height="17.08" rx="0" fill="#E77C08"/>
+<rect x="918.00" y="652.94" width="7.50" height="19.06" rx="0" fill="#E77C08"/>
+<rect x="926.50" y="652.45" width="7.50" height="19.55" rx="0" fill="#E77C08"/>
+<rect x="935.00" y="639.83" width="7.50" height="32.17" rx="0" fill="#E77C08"/>
+<rect x="943.50" y="638.34" width="7.50" height="33.66" rx="0" fill="#E77C08"/>
+<rect x="952.00" y="630.42" width="7.50" height="41.58" rx="0" fill="#E77C08"/>
+<rect x="960.50" y="622.25" width="7.50" height="49.75" rx="0" fill="#E77C08"/>
+<rect x="969.00" y="615.32" width="7.50" height="56.68" rx="0" fill="#E77C08"/>
+<rect x="977.50" y="601.96" width="7.50" height="70.04" rx="0" fill="#E77C08"/>
+<rect x="986.00" y="591.56" width="7.50" height="80.44" rx="0" fill="#E77C08"/>
+<rect x="994.50" y="583.89" width="7.50" height="88.11" rx="0" fill="#E77C08"/>
+<rect x="1003.00" y="581.41" width="7.50" height="90.59" rx="0" fill="#E77C08"/>
+<rect x="1011.50" y="599.48" width="7.50" height="72.52" rx="0" fill="#E77C08"/>
+<rect x="1020.00" y="622.25" width="7.50" height="49.75" rx="0" fill="#E77C08"/>
+<rect x="1028.50" y="656.16" width="7.50" height="15.84" rx="0" fill="#E77C08"/>
+<rect x="1037.00" y="666.55" width="7.50" height="5.45" rx="0" fill="#E77C08"/>
+<rect x="1045.50" y="670.27" width="7.50" height="1.73" rx="0" fill="#E77C08"/>
+<line x1="873.14" y1="470.00" x2="873.14" y2="672.00" stroke="#526681" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="722.00" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">1 sec</text>
+<text x="807.00" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">10 sec</text>
+<text x="873.14" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">1 min</text>
+<text x="958.14" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">10 min</text>
+<text x="1024.29" y="692.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">1 hour</text>
+<text x="686.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Dashed line: 60 seconds, the limit between fast and slow. Each axis</text>
+<text x="686.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">step is ten times longer.</text>
+<rect x="1104.00" y="376.00" width="448.00" height="384.00" rx="9" fill="#FFFFFF"/>
+<text x="1124.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">03  The slowest and the fastest banks</text>
+<text x="1124.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Bank code and the time the bank adds. Ranked: 1,288 banks with 1,000 or</text>
+<text x="1124.00" y="447.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">more payments before July and a steady time.</text>
+<rect x="1124.00" y="465.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="1140.00" y="474.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Slowest 10</text>
+<text x="1138.00" y="498.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">1</text>
+<text x="1148.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0630US30</text>
+<text x="1314.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 48 min</text>
+<line x1="1124.00" y1="505.00" x2="1314.00" y2="505.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="520.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">2</text>
+<text x="1148.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0126JPJ0</text>
+<text x="1314.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 47 min</text>
+<line x1="1124.00" y1="527.00" x2="1314.00" y2="527.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="542.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">3</text>
+<text x="1148.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0882US30</text>
+<text x="1314.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 44 min</text>
+<line x1="1124.00" y1="549.00" x2="1314.00" y2="549.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="564.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">4</text>
+<text x="1148.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0038DEF0</text>
+<text x="1314.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 39 min</text>
+<line x1="1124.00" y1="571.00" x2="1314.00" y2="571.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="586.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">5</text>
+<text x="1148.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0141DEF0</text>
+<text x="1314.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 37 min</text>
+<line x1="1124.00" y1="593.00" x2="1314.00" y2="593.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="608.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">6</text>
+<text x="1148.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0015MCM0</text>
+<text x="1314.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 32 min</text>
+<line x1="1124.00" y1="615.00" x2="1314.00" y2="615.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="630.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">7</text>
+<text x="1148.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0285GB20</text>
+<text x="1314.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 26 min</text>
+<line x1="1124.00" y1="637.00" x2="1314.00" y2="637.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="652.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">8</text>
+<text x="1148.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0005LUL0</text>
+<text x="1314.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 23 min</text>
+<line x1="1124.00" y1="659.00" x2="1314.00" y2="659.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="674.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">9</text>
+<text x="1148.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0139HKH0</text>
+<text x="1314.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 20 min</text>
+<line x1="1124.00" y1="681.00" x2="1314.00" y2="681.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1138.00" y="696.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">10</text>
+<text x="1148.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0110GB20</text>
+<text x="1314.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 18 min</text>
+<rect x="1342.00" y="465.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="1358.00" y="474.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Fastest 10</text>
+<text x="1356.00" y="498.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">1</text>
+<text x="1366.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0214FRP0</text>
+<text x="1532.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">0.7 sec</text>
+<line x1="1342.00" y1="505.00" x2="1532.00" y2="505.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="520.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">2</text>
+<text x="1366.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0091HKH0</text>
+<text x="1532.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">2.6 sec</text>
+<line x1="1342.00" y1="527.00" x2="1532.00" y2="527.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="542.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">3</text>
+<text x="1366.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0018KWK0</text>
+<text x="1532.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">2.9 sec</text>
+<line x1="1342.00" y1="549.00" x2="1532.00" y2="549.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="564.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">4</text>
+<text x="1366.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0044KYK0</text>
+<text x="1532.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.1 sec</text>
+<line x1="1342.00" y1="571.00" x2="1532.00" y2="571.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="586.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">5</text>
+<text x="1366.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0011TJ20</text>
+<text x="1532.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.4 sec</text>
+<line x1="1342.00" y1="593.00" x2="1532.00" y2="593.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="608.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">6</text>
+<text x="1366.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0004EE20</text>
+<text x="1532.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.4 sec</text>
+<line x1="1342.00" y1="615.00" x2="1532.00" y2="615.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="630.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">7</text>
+<text x="1366.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0091SAR0</text>
+<text x="1532.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.5 sec</text>
+<line x1="1342.00" y1="637.00" x2="1532.00" y2="637.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="652.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">8</text>
+<text x="1366.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0018OMR0</text>
+<text x="1532.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.5 sec</text>
+<line x1="1342.00" y1="659.00" x2="1532.00" y2="659.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="674.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">9</text>
+<text x="1366.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0089LUL0</text>
+<text x="1532.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.6 sec</text>
+<line x1="1342.00" y1="681.00" x2="1532.00" y2="681.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1356.00" y="696.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">10</text>
+<text x="1366.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0002COB0</text>
+<text x="1532.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.6 sec</text>
+<text x="1124.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">In July each of these 20 banks took the same time as before July, within</text>
+<text x="1124.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">about 1 second.</text>
+<line x1="48.00" y1="776.00" x2="1552.00" y2="776.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Simpler explanations ruled out</text>
+<text x="48.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">July two-bank payments: one bank alone explains 60.8% (first) or 53.2% (last), both</text>
+<text x="48.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">together 98.6%. Currency conversions and the hour of the day: under 0.1%.</text>
+<text x="568.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Check on July  |  Confidence: High</text>
+<text x="568.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Learned before July only. 83.86% of 2,884,030 July durations are within 30 seconds of</text>
+<text x="568.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">the time expected from the route (number of banks alone: 0.75%).</text>
+<text x="1084.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Limits and interpretation</text>
+<text x="1084.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Bank times are worked out, not given in the file, and longer routes are less exact.</text>
+<text x="1084.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Interpretation: a slow payment is expected when a slow bank is on its route.</text>
+<line x1="48.00" y1="851.00" x2="1552.00" y2="851.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="869.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Synthetic data; a payment without an anomaly label is not confirmed as normal. The 98.16%, 2.19% and 83.86% use the same 2,884,030 July payments (99.5% of the 2,897,152 without a label); graph 01 uses 2,884,033.</text>
+<text x="48.00" y="887.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Time expected from the route = sum of the bank times, less 5.16 seconds for each bank after the second (worked out from payments before July). Source: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.</text>
+</svg>

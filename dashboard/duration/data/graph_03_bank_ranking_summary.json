@@ -1,0 +1,14 @@
+{
+ "minimum_two_bank_payments_before_july": 1000,
+ "steady_width_limit_seconds": 30.0,
+ "banks_with_fitted_time": 5798,
+ "banks_with_enough_payments": 1388,
+ "banks_listed_from": 1288,
+ "slow_banks_among_them": 488,
+ "fast_banks_among_them": 800,
+ "largest_july_difference_seconds_in_the_20_listed": 1.0000000022773747,
+ "largest_july_difference_seconds_slowest_10": 1.0000000022773747,
+ "largest_july_difference_seconds_fastest_10": 0.6143678149180865,
+ "share_of_the_listed_from_banks_within_30_seconds_in_july_percent": 100.0,
+ "median_july_difference_seconds_all_listed_from_banks": 0.16778242940961086
+}

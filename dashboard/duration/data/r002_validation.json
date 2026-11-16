@@ -1,0 +1,13 @@
+{
+  "records": 10000000,
+  "core_comparisons": 417,
+  "core_positive_comparisons": 394,
+  "core_positive_percent": 94.48441247002398,
+  "core_covered_records": 3404716,
+  "core_coverage_percent": 34.04716,
+  "minimum_group_size": 100,
+  "nonincreasing_core_comparisons": 23,
+  "original_reversal_unresolved": true,
+  "causal_effect_identified": false,
+  "exact_generator_recovered": false
+}
