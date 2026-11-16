@@ -1,0 +1,12 @@
+{
+  "source_unchanged": true,
+  "three_runs_checked": true,
+  "same_frozen_model": true,
+  "total_generated_records": 12000000,
+  "all_structural_checks_passed": true,
+  "checks_per_run": 22,
+  "review_notebook_executed": true,
+  "review_notebook_code_cells": 4,
+  "unit_tests_passed": 18,
+  "generator_sha256": "5094c0dc0581b41e1ca6d0bb67ada577b8582cab16806137290672badd69eb20"
+}

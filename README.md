@@ -54,7 +54,14 @@ Both use `notebook_support.py` and export aggregate evidence. See
 and validation conditions. Jinyang's completed R009/R010 formatting refinements
 retain **Supported / High within their explicit scopes**.
 
-The complete local audit runs all 23 notebooks in fresh kernels through
+The newer standalone experiment is documented in [GENERATION.md](GENERATION.md).
+It generates all 21 columns using fresh identities and seeded Faker/NumPy values,
+then compares distributions and relationships with the original data. See
+`standalone_regeneration.ipynb` for the saved results. This generator uses explicit
+approximations for unresolved mechanisms; its existence does not establish complete
+recovery of the original Swift generator. Generated rows and fitted models stay local.
+
+The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented
 in [RECONSTRUCTION.md](RECONSTRUCTION.md#complete-local-notebook-audit).
 The [16 November execution record](reviews/local_rerun_20261116.md) verifies
@@ -88,6 +95,7 @@ One line per notebook. R001 to R020 are the rule numbers used in the team's reco
 | `R020_typing_mistakes_power_of_ten.ipynb` | R020 | Anomalies | A typing mistake moves the decimal point of an ordinary amount. |
 | `amounts_rebuild_test.ipynb` | R001, R005 to R008 | Amounts | Re-creates the July amounts from the amount rules. |
 | `final_rules_rebuild.ipynb` | All | All | Re-creates every feature group from its rules, checks each on July, and lists what is not explained. |
+| `standalone_regeneration.ipynb` | All, with explicit approximations | Full generated dataset | Reviews fresh 21-column populations, structural checks, joint-distribution gaps and unresolved account/text mechanisms. |
 
 Charts are saved in `outputs/`, one folder per rule (`outputs/r001/` to
 `outputs/r020/`), plus `outputs/final/` for the ten charts of the final notebook.

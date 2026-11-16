@@ -240,3 +240,12 @@ __marimo__/
 
 # Aggregate data behind each dashboard page, never transaction rows.
 !/dashboard/*/data/*.csv
+
+# Frozen local models and working databases contain fitted structural parameters.
+*.pkl
+*.duckdb
+*.duckdb.wal
+/generation_local/
+
+# Aggregate diagnostics only; generated transaction parts remain excluded above.
+!/outputs/generation/*.csv

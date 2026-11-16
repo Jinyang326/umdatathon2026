@@ -1,0 +1,2 @@
+# Convenience entry point for the generator and its review notebook.
+-r requirements.txt

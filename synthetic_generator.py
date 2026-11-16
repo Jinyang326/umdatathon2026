@@ -1,0 +1,802 @@
+"""Standalone synthetic payment reconstruction, calibrated only before July.
+
+The frozen model stores aggregate parameters and a relabelled bank graph. It does
+not store source transaction rows, source account IDs, names or addresses. New
+identities and text are synthetic approximations, not an identified Swift renderer.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import pickle
+from pathlib import Path
+
+import duckdb
+import numpy as np
+import pandas as pd
+
+from notebook_support import fingerprint, generate_amounts
+
+CUT = 1688169600
+VERSION = 1
+LABELS = ["", "ROMANCE_SCAM", "CEO_SCAM", "ACCOUNT_REPLACEMENT_SCAM",
+          "DUPLICATE_PAYMENT", "FAT_FINGER_MISTAKE", "CUSTOMER_RECALL"]
+COLUMNS = ["DISCLAIMER", "EPOCH_SECONDS", "CURRENCY_CODE", "USD_AMOUNT",
+           "ORDERING_BIC8", "BENEFICIARY_BIC8", "BIC8_PATH", "TOTAL_DURATION",
+           "CONTINUITY_QFLAG", "CURRENCY_CONVERSION_COUNT", "PARTICIPANT_COUNT",
+           "TRANSACTION_TYPE_CODE", "ORDERING_ACCOUNT", "BENEFICIARY_ACCOUNT",
+           "ORDERING_DETAILS", "ORDERING_TOKENS", "BENEFICIARY_DETAILS",
+           "BENEFICIARY_TOKENS", "ORDERING_TYPE", "BENEFICIARY_TYPE", "ANOMALY_TYPE"]
+
+
+def sql_literal(value):
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def probabilities(weights):
+    w = np.asarray(weights, dtype=float)
+    if not len(w) or not np.isfinite(w).all() or (w < 0).any() or w.sum() <= 0:
+        raise ValueError("A probability table needs finite, nonnegative positive mass")
+    return w / w.sum()
+
+
+class RaggedAlias:
+    """Vectorised categorical draws with a different sparse table for each key."""
+    def __init__(self, tables, fallback):
+        n = max(tables, default=0) + 1
+        self.offset = np.zeros(n, dtype=np.int64)
+        self.size = np.zeros(n, dtype=np.int64)
+        values, threshold, alias = [], [], []
+        for key in range(n):
+            v, w = tables.get(key, fallback)
+            p = probabilities(w) * len(v)
+            a = np.arange(len(v), dtype=np.int64)
+            small, large = list(np.flatnonzero(p < 1)), list(np.flatnonzero(p >= 1))
+            while small and large:
+                s, l = small.pop(), large.pop()
+                a[s] = l
+                p[l] -= 1 - p[s]
+                (small if p[l] < 1 else large).append(l)
+            p[small + large] = 1
+            self.offset[key], self.size[key] = len(values), len(v)
+            values.extend(v); threshold.extend(p); alias.extend(a + self.offset[key])
+        self.values = np.asarray(values)
+        self.threshold = np.asarray(threshold)
+        self.alias = np.asarray(alias, dtype=np.int64)
+
+    def draw(self, keys, rng):
+        return self.draw_uniform(keys,rng.random(len(keys)),rng.random(len(keys)))
+
+    def draw_uniform(self, keys, u, v):
+        keys = np.asarray(keys, dtype=np.int64)
+        at = self.offset[keys] + (np.asarray(u) * self.size[keys]).astype(np.int64)
+        at = np.where(np.asarray(v) < self.threshold[at], at, self.alias[at])
+        return self.values[at]
+
+
+class ConditionalAlias:
+    """Sparse multi-feature keys, with an explicit fallback distribution."""
+    def __init__(self,keys,tables,fallback):
+        self.keys=np.asarray(sorted(keys),dtype=np.int64)
+        dense={i:tables[int(k)] for i,k in enumerate(self.keys)}
+        dense[len(self.keys)]=fallback
+        self.sampler=RaggedAlias(dense,fallback)
+
+    def draw(self,keys,rng):
+        return self.draw_uniform(keys,rng.random(len(keys)),rng.random(len(keys)))
+
+    def draw_uniform(self,keys,u,v):
+        keys=np.asarray(keys,dtype=np.int64);at=np.searchsorted(self.keys,keys)
+        safe=np.minimum(at,len(self.keys)-1)
+        dense=np.where((at<len(self.keys))&(self.keys[safe]==keys),at,len(self.keys))
+        return self.sampler.draw_uniform(dense,u,v)
+
+
+def grouped_alias(frame, key, value, count, nkeys, fallback):
+    tables = {int(k): (g[value].to_numpy(), g[count].to_numpy()) for k, g in frame.groupby(key)}
+    tables[nkeys - 1] = tables.get(nkeys - 1, fallback)
+    return RaggedAlias(tables, fallback)
+
+
+def mix64(x):
+    """Stable integer mixing, independent of Python hash randomisation."""
+    x = np.asarray(x, dtype=np.uint64).copy()
+    with np.errstate(over="ignore"):
+        x ^= x >> np.uint64(30); x *= np.uint64(0xbf58476d1ce4e5b9)
+        x ^= x >> np.uint64(27); x *= np.uint64(0x94d049bb133111eb)
+        x ^= x >> np.uint64(31)
+    return x
+
+
+def _frame(con, sql):
+    return con.execute(sql).df()
+
+
+def prepare_source(source: Path, work: Path):
+    """Persist compact observations locally; July is isolated from model fitting."""
+    work.mkdir(parents=True, exist_ok=True)
+    identity = fingerprint(source)
+    db = work / "source_profiles.duckdb"
+    identity_file = work / "source_identity.json"
+    con = duckdb.connect(str(db))
+    con.execute("SET memory_limit='3GB'"); con.execute("SET threads=4")
+    con.execute(f"SET temp_directory={sql_literal(work / 'spill')}")
+    if identity_file.exists():
+        if json.loads(identity_file.read_text()) != identity:
+            raise ValueError("The calibration cache belongs to a different source")
+        return con, identity
+    link = work / "official_source.csv"
+    if link.is_symlink(): link.unlink()
+    link.symlink_to(source.resolve())
+    print("Reading the official source into a local calibration/validation cache", flush=True)
+    csv = f"read_csv({sql_literal(link)}, types={{'EPOCH_SECONDS':'BIGINT','TOTAL_DURATION':'DOUBLE'}})"
+    con.execute(f"""CREATE OR REPLACE TABLE pay AS SELECT
+        EPOCH_SECONDS AS es, floor(EPOCH_SECONDS/86400)::INTEGER AS dy,
+        (floor(EPOCH_SECONDS/86400)::INTEGER+3)%7 AS wd,
+        floor(EPOCH_SECONDS/3600)::INTEGER%24 AS hr,
+        coalesce(ANOMALY_TYPE,'') AS label, CURRENCY_CODE AS cur,
+        USD_AMOUNT AS amt, log10(USD_AMOUNT) AS la,
+        ORDERING_BIC8 AS ob, BENEFICIARY_BIC8 AS bb,
+        replace(BIC8_PATH,';...','') AS route,
+        PARTICIPANT_COUNT::INTEGER AS pc, TOTAL_DURATION AS dur,
+        CONTINUITY_QFLAG AS flag, CURRENCY_CONVERSION_COUNT::INTEGER AS conv,
+        TRANSACTION_TYPE_CODE AS ttype,
+        ORDERING_TYPE='B' AS sb, BENEFICIARY_TYPE='B' AS rb,
+        substr(ORDERING_BIC8,5,2) AS sc, substr(BENEFICIARY_BIC8,5,2) AS bc,
+        coalesce(nullif(regexp_extract(BENEFICIARY_TOKENS,'<country_code:([A-Z]{{2}})>',1),''),
+                 nullif(regexp_extract(BENEFICIARY_TOKENS,'<city:([A-Z]{{2}}):',1),''),
+                 substr(BENEFICIARY_BIC8,5,2)) AS rc,
+        md5_number_lower(ORDERING_ACCOUNT) AS sacct,
+        md5_number_lower(BENEFICIARY_ACCOUNT) AS racct,
+        contains(ORDERING_DETAILS,chr(10)||'1/') AS sfmt,
+        contains(BENEFICIARY_DETAILS,chr(10)||'1/') AS rfmt,
+        length(ORDERING_DETAILS) AS sdlen, length(BENEFICIARY_DETAILS) AS rdlen
+        FROM {csv}""")
+    con.execute(f"CREATE OR REPLACE VIEW train AS SELECT * FROM pay WHERE es<{CUT}")
+    con.execute(f"CREATE OR REPLACE VIEW july AS SELECT * FROM pay WHERE es>={CUT}")
+    con.execute("CHECKPOINT")
+    identity_file.write_text(json.dumps(identity, indent=2)+"\n")
+    return con, identity
+
+
+def fit_model(con, identity):
+    """Fit aggregate mechanisms. Every query below uses the training view only."""
+    print("Fitting pre-July bank universe, flows and timing", flush=True)
+    con.execute("""CREATE OR REPLACE TABLE banks AS SELECT code,
+        (row_number() OVER(ORDER BY code)-1)::INTEGER AS id FROM
+        (SELECT unnest(string_split(route,';')) AS code FROM train UNION SELECT ob FROM train UNION SELECT bb FROM train)""")
+    banks = _frame(con, "SELECT * FROM banks ORDER BY id")
+    nb = len(banks)
+    countries = sorted(set(banks.code.str[4:6])); ci = {x:i for i,x in enumerate(countries)}
+    bank_country = banks.code.str[4:6].map(ci).to_numpy(dtype=np.int32)
+    con.execute("""CREATE OR REPLACE TABLE routes_pre AS SELECT *,string_split(route,';') AS nodes,
+        split_part(route,';',1) AS fb,right(route,8) AS lb FROM train WHERE label=''""")
+    first = _frame(con, "SELECT b.id,count(*) AS n FROM routes_pre p JOIN banks b ON p.fb=b.code GROUP BY b.id ORDER BY b.id")
+    endpoints=_frame(con,"SELECT a.id AS a,b.id AS b,pc,count(*) AS n FROM routes_pre p JOIN banks a ON fb=a.code JOIN banks b ON lb=b.code GROUP BY a.id,b.id,pc")
+    edges = _frame(con, """SELECT a.id AS a,b.id AS b,count(*) AS n FROM routes_pre p,
+        UNNEST(range(1,len(p.nodes))) i(pos),banks a,banks b
+        WHERE a.code=p.nodes[i.pos] AND b.code=p.nodes[i.pos+1] GROUP BY a.id,b.id""")
+    transitions = grouped_alias(edges,"a","b","n",nb,(first.id.to_numpy(),first.n.to_numpy()))
+    lengths = _frame(con, "SELECT b.id,pc,count(*) AS n FROM routes_pre p JOIN banks b ON p.fb=b.code GROUP BY b.id,pc")
+    overall_lengths = lengths.groupby('pc').n.sum()
+    length_alias = grouped_alias(lengths,"id","pc","n",nb,(overall_lengths.index.to_numpy(),overall_lengths.to_numpy()))
+    cur = _frame(con, "SELECT substr(fb,5,2) AS c,cur,count(*) AS n FROM routes_pre GROUP BY ALL")
+    currency_names = sorted(cur.cur.unique()); cui = {x:i for i,x in enumerate(currency_names)}
+    cur=cur.assign(key=cur.c.map(ci),value=cur.cur.map(cui))
+    cur_total = cur.groupby('value').n.sum()
+    currency_alias = grouped_alias(cur,"key","value","n",len(ci),(cur_total.index.to_numpy(),cur_total.to_numpy()))
+    # Types and receiver residence are empirical conditionals; identities are new.
+    roles = _frame(con, "SELECT substr(fb,5,2) AS c,sb,rb,count(*) AS n FROM routes_pre GROUP BY ALL")
+    roles=roles.assign(key=roles.c.map(ci),value=roles.sb.astype(int)*2+roles.rb.astype(int))
+    role_total=roles.groupby('value').n.sum()
+    role_alias=grouped_alias(roles,"key","value","n",len(ci),(role_total.index.to_numpy(),role_total.to_numpy()))
+    residence=_frame(con,"SELECT bc,rc,count(*) AS n FROM train WHERE label='' GROUP BY ALL")
+    # Residence codes outside bank countries are included as separate categories.
+    residence_names=sorted(set(residence.rc));rci={x:i for i,x in enumerate(residence_names)}
+    residence=residence.assign(key=residence.bc.map(ci),value=residence.rc.map(rci))
+    rt=residence.groupby('value').n.sum()
+    residence_alias=grouped_alias(residence,"key","value","n",len(ci),(rt.index.to_numpy(),rt.to_numpy()))
+    joint_residence=_frame(con,"SELECT sc,bc,rc,count(*) AS n FROM train WHERE label='' GROUP BY ALL")
+    joint_residence=joint_residence.assign(key=joint_residence.sc.map(ci)*len(ci)+joint_residence.bc.map(ci),value=joint_residence.rc.map(rci))
+    tables={int(k):(g.value.to_numpy(),g.n.to_numpy()) for k,g in joint_residence.groupby('key')}
+    joint_residence_alias=ConditionalAlias(tables,tables,(rt.index.to_numpy(),rt.to_numpy()))
+    clock=_frame(con,"SELECT sc,hr,count(*) AS n FROM train WHERE label='' GROUP BY ALL")
+    clock=clock.assign(key=clock.sc.map(ci))
+    ht=clock.groupby('hr').n.sum()
+    hour_alias=grouped_alias(clock,"key","hr","n",len(ci),(ht.index.to_numpy(),ht.to_numpy()))
+    daily=_frame(con,"SELECT dy,wd,count(*) AS n FROM train GROUP BY ALL ORDER BY dy")
+    # Complete weeks avoid calibrating a weekday on partial boundary weeks.
+    daily=daily.assign(week=(daily.dy+3)//7)
+    complete=daily[daily.groupby('week').dy.transform('size')==7]
+    weekday=complete.groupby('wd').n.mean().reindex(range(7)).to_numpy()
+    omissions=con.execute("SELECT avg((NOT contains(route,ob))::INT),avg((NOT contains(route,bb))::INT) FROM routes_pre").fetchone()
+    # Original flag supplies the probability that any gap was hidden; fit Bernoulli
+    # per-gap probability by maximum likelihood across lengths.
+    flags=_frame(con,"SELECT pc,count(*) AS n,sum((flag='N')::INT) AS hidden FROM routes_pre GROUP BY pc")
+    from scipy.optimize import minimize_scalar
+    def hidden_nll(p):
+        q=np.clip(1-(1-p)**(flags.pc.to_numpy()-1),1e-12,1-1e-12)
+        return -float((flags.hidden*np.log(q)+(flags.n-flags.hidden)*np.log1p(-q)).sum())
+    gap_prob=float(minimize_scalar(hidden_nll,bounds=(1e-8,.5),method='bounded').x)
+    pairtypes=_frame(con,"SELECT a.id AS a,b.id AS b,min(ttype)='Covered' AS covered FROM routes_pre p JOIN banks a ON fb=a.code JOIN banks b ON lb=b.code WHERE pc>=3 GROUP BY a.id,b.id")
+    pcovered=float(con.execute("SELECT avg((ttype='Covered')::INT) FROM routes_pre WHERE pc>=3").fetchone()[0])
+    zero=_frame(con,"SELECT substr(fb,5,2) AS a,substr(lb,5,2) AS b,max(conv) AS hi FROM routes_pre WHERE pc=2 AND flag<>'N' GROUP BY ALL")
+    parent=list(range(len(ci)))
+    def find(k):
+        while parent[k]!=k: parent[k]=parent[parent[k]];k=parent[k]
+        return k
+    for a,b in zero.loc[zero.hi==0,['a','b']].itertuples(index=False): parent[find(ci[a])]=find(ci[b])
+    zones=np.array([find(k) for k in range(len(ci))])
+
+    print("Fitting recovered duration and amount mechanisms",flush=True)
+    two=_frame(con,"SELECT a.id AS a,b.id AS b,dur FROM routes_pre p JOIN banks a ON fb=a.code JOIN banks b ON lb=b.code WHERE pc=2")
+    a,b,d=two.a.to_numpy(),two.b.to_numpy(),two.dur.to_numpy();who=np.r_[a,b]
+    t=np.zeros(nb);st=pd.Series(np.r_[d,d]/2).groupby(who).median();t[st.index]=st
+    for _ in range(40):
+        v=pd.Series(np.r_[d-t[b],d-t[a]]).groupby(who).median();nxt=t.copy();nxt[v.index]=np.maximum(v,0);t=(t+nxt)/2
+    counts=np.bincount(who,minlength=nb);known=counts>=20
+    global_time=float(np.median(t[known]))
+    t[~known]=[np.median(t[known & (bank_country==c)]) if np.any(known & (bank_country==c)) else global_time for c in bank_country[~known]]
+    pair=pd.DataFrame({'key':a.astype(np.int64)*nb+b,'res':d-t[a]-t[b]})
+    pr=pair.groupby('key').res.agg(['median','count']);pr=pr[pr['count']>=5]
+    delays=np.maximum(pr['median'].to_numpy(),0);delays[delays<30]=0
+    delayed=delays[delays>0]
+    noise=d-t[a]-t[b]-pair.key.map(pd.Series(delays,index=pr.index)).fillna(0).to_numpy()
+    noise=np.quantile(noise,np.linspace(.001,.999,999))
+    correction=5.15968  # R015 fitted correction; recalculated below on training triples.
+    triples=_frame(con,"SELECT a.id AS a,m.id AS m,b.id AS b,dur FROM routes_pre p JOIN banks a ON fb=a.code JOIN banks m ON p.nodes[2]=m.code JOIN banks b ON lb=b.code WHERE pc=3")
+    if len(triples):
+        mid=pd.DataFrame({'id':triples.m,'v':triples.dur.to_numpy()-t[triples.a]-t[triples.b]}).groupby('id').v.agg(['median','count'])
+        mid=mid[(mid['count']>=20)&known[mid.index]]
+        correction=float(np.median(t[mid.index]-mid['median']))
+    cells=_frame(con,"SELECT sc,sb,rb,count(*) AS n,median(la) AS m FROM train WHERE label='' GROUP BY ALL HAVING count(*)>=300")
+    fitted=sorted(cells.sc.unique());pos={x:i for i,x in enumerate(fitted)}
+    x=np.zeros((len(cells),2+len(fitted)));x[:,0]=cells.sb;x[:,1]=cells.rb;x[np.arange(len(cells)),2+cells.sc.map(pos)]=1
+    weight=np.sqrt(cells.n.to_numpy());beta=np.linalg.lstsq(x*weight[:,None],cells.m.to_numpy()*weight,rcond=None)[0]
+    levels={c:float(v) for c,v in zip(fitted,beta[2:])};fallback_level=float(np.average(cells.m,weights=cells.n))
+    lv=pd.DataFrame({'sc':fitted,'lv':beta[2:]});con.register('gen_levels',lv)
+    con.execute(f"CREATE OR REPLACE TEMP VIEW amount_errors AS SELECT p.*,l.lv+{beta[0]}*sb::INT+{beta[1]}*rb::INT AS expected,la-(l.lv+{beta[0]}*sb::INT+{beta[1]}*rb::INT) AS e FROM train p JOIN gen_levels l USING(sc)")
+    mu=_frame(con,"SELECT b.id,avg(e) AS mu FROM amount_errors p JOIN banks b ON p.ob=b.code WHERE label='' GROUP BY b.id HAVING count(*)>=100")
+    bank_mu=np.zeros(nb);bank_mu[mu.id]=mu.mu
+    con.register('gen_mu',mu)
+    spread=float(con.execute("SELECT stddev(e-coalesce(m.mu,0)) FROM amount_errors p JOIN banks b ON p.ob=b.code LEFT JOIN gen_mu m USING(id) WHERE label=''").fetchone()[0])
+    usd=_frame(con,"SELECT amt FROM train WHERE label='' AND cur='USD'").amt.to_numpy()
+    digits=np.char.rstrip(np.rint(usd*100).astype(np.int64).astype(str),'0')
+    nice={'1':1.,'2':2.,'25':2.5,'3':3.,'4':4.,'5':5.,'6':6.,'7':7.,'75':7.5,'8':8.,'9':9.}
+    shares={k:float(np.mean(digits==k)) for k in nice};rest=[k for k in nice if k not in ('1','5')]
+    p15=shares['1']+shares['5'];prest=sum(shares[k] for k in rest)
+    amount={'sender_factor_log10':float(beta[0]),'receiver_factor_log10':float(beta[1]),'spread_log10':spread,
+            'p15':p15,'prest':prest,'pwhole':max(0,float(np.mean(np.rint(usd*100)%100==0))-p15-prest),
+            'other_digits':np.array([nice[k] for k in rest]),'other_weights':probabilities([shares[k] for k in rest])}
+    # Estimate mantissas from training amounts only, then use currency-level
+    # medians for new dates. Daily FX dynamics are an explicit approximation.
+    from notebook_support import infer_rates
+    # infer_rates expects a table named pay and a hashed account parity column;
+    # use a separate in-memory connection containing only training observations.
+    ratecon=duckdb.connect();ratecon.execute("SET threads=4")
+    rinput=_frame(con,"SELECT cur,dy,amt,la,label,sacct FROM train")
+    ratecon.register('rate_training',rinput);ratecon.execute('CREATE VIEW pay AS SELECT * FROM rate_training')
+    rates=infer_rates(ratecon);ratecon.close();del rinput
+    ratemed=rates.groupby('cur').rate.median().to_dict();ratemed['USD']=1.
+    rate_array=np.array([ratemed.get(c,1.) for c in currency_names])
+    print("Fitting account reuse and anomaly injection parameters",flush=True)
+    slot_frames=[]
+    for role,acc,bank,typ in [('sender','sacct','ob','sb'),('receiver','racct','bb','rb')]:
+        accs=_frame(con,f"SELECT b.id,{typ} AS business,count(DISTINCT {acc}) AS slots,count(*) AS n FROM train p JOIN banks b ON p.{bank}=b.code WHERE label='' GROUP BY b.id,{typ}")
+        slot_frames.append(accs.assign(role=role))
+    slots={}
+    for f in slot_frames:
+        for row in f.itertuples(index=False): slots[(row.role,int(row.id),bool(row.business))]=int(row.slots)
+    receiver_slots=_frame(con,"SELECT b.id,rb,rc,count(DISTINCT racct) AS slots FROM train p JOIN banks b ON bb=b.code WHERE label='' GROUP BY b.id,rb,rc")
+    receiver_slots=receiver_slots.assign(key=receiver_slots.id.astype(np.int64)*2*len(rci)+receiver_slots.rb.astype(int)*len(rci)+receiver_slots.rc.map(rci))
+    receiver_slots=receiver_slots.sort_values('key')
+    labels=_frame(con,'SELECT label,count(*) AS n FROM train GROUP BY label')
+    label_rates={r.label:int(r.n)/int(labels.n.sum()) for r in labels.itertuples()}
+    def sizes(label):
+        return _frame(con,f"SELECT n,count(*) AS groups FROM (SELECT sacct,racct,count(*) AS n FROM train WHERE label={sql_literal(label)} GROUP BY sacct,racct) GROUP BY n ORDER BY n")
+    dup=sizes('DUPLICATE_PAYMENT');rom=sizes('ROMANCE_SCAM')
+    hist_edges=np.linspace(-12,12,2401);ordinary=_frame(con,"SELECT e FROM amount_errors WHERE label=''").e.to_numpy()
+    typos=_frame(con,"SELECT e FROM amount_errors WHERE label='FAT_FINGER_MISTAKE'").e.to_numpy()
+    density=np.histogram(ordinary,bins=hist_edges,density=True)[0];centers=(hist_edges[:-1]+hist_edges[1:])/2;ks=np.arange(-4,7);w=np.ones(len(ks))/len(ks)
+    lik=np.array([np.interp(typos-k,centers,density,left=0,right=0)+1e-12 for k in ks])
+    for _ in range(500):
+        weighted=lik*w[:,None];w=(weighted/weighted.sum(0)).mean(1)
+    kindrate=_frame(con,"SELECT avg(sfmt::INT) AS s,avg(rfmt::INT) AS r FROM train").iloc[0]
+    model=dict(version=VERSION,source_sha256=identity['sha256'],train_cut=CUT,train_rows=int(labels.n.sum()),
+        nb=nb,countries=countries,bank_country=bank_country,currency_names=currency_names,
+        first_values=first.id.to_numpy(),first_p=probabilities(first.n),transitions=transitions,lengths=length_alias,
+        endpoint_a=endpoints.a.to_numpy(),endpoint_b=endpoints.b.to_numpy(),endpoint_pc=endpoints.pc.to_numpy(),endpoint_p=probabilities(endpoints.n),
+        currency=currency_alias,roles=role_alias,residence=residence_alias,residence_names=residence_names,
+        joint_residence=joint_residence_alias,receiver_slot_keys=receiver_slots.key.to_numpy(),receiver_slot_values=receiver_slots.slots.to_numpy(),
+        hour=hour_alias,weekday=weekday,omissions=tuple(map(float,omissions)),gap_prob=gap_prob,
+        pair_type_keys=(pairtypes.a.to_numpy(dtype=np.int64)*nb+pairtypes.b).to_numpy(),pair_type_values=pairtypes.covered.to_numpy(),pcovered=pcovered,zones=zones,
+        bank_time=t,pair_delay_keys=pr.index.to_numpy(dtype=np.int64),pair_delay_values=delays,
+        delay_probability=float(np.mean(delays>0)),delay_values=delayed,noise=noise,correction=correction,
+        levels=np.array([levels.get(c,fallback_level) for c in countries]),bank_mu=bank_mu,amount=amount,rates=rate_array,
+        slots=slots,label_rates=label_rates,duplicate_sizes=dup.n.to_numpy(),duplicate_size_p=probabilities(dup.groups),
+        romance_sizes=rom.n.to_numpy(),romance_size_p=probabilities(rom.groups),typo_k=ks,typo_p=probabilities(w),
+        structured_probability=(float(kindrate.s),float(kindrate.r)),
+        source_start=int(con.execute('SELECT min(es) FROM train').fetchone()[0]),
+        source_schema=COLUMNS)
+    # Sort sparse lookups so generation uses vectorised search, not source rows.
+    order=np.argsort(model['pair_type_keys']);model['pair_type_keys']=model['pair_type_keys'][order];model['pair_type_values']=model['pair_type_values'][order]
+    return model
+
+
+def save_model(model, path):
+    path.mkdir(parents=True,exist_ok=True)
+    model['fit_code_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    (path/'model.pkl').write_bytes(pickle.dumps(model,protocol=5))
+    summary={'version':VERSION,'source_sha256':model['source_sha256'],'train_rows':model['train_rows'],
+             'train_end_exclusive_utc':'2023-07-01','banks':model['nb'],
+             'countries':len(model['countries']),'schema_columns':len(COLUMNS),
+             'fit_code_sha256':model['fit_code_sha256'],
+             'currency_zone_by_country':{c:int(z) for c,z in zip(model['countries'],model['zones'])},
+             'generation_requires_source_rows':False,
+             'limitations':['July was previously explored; this is not a blind discovery test.',
+               'Endpoint/length joint frequencies and intermediate Markov walks approximate routing; the routing algorithm is not recovered.',
+               'Account reuse, victim selection and recall injection are approximations.',
+               'FX uses pre-July currency medians, not observed July rates.',
+               'Faker text and its template probabilities are approximations; original dictionaries and renderer remain unknown.',
+               'A complete generated schema is not evidence that every business mechanism has been recovered.']}
+    (path/'model_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
+def sparse_lookup(keys, values, requested, default):
+    """Lookup without assuming every newly generated pair occurred in training."""
+    at=np.searchsorted(keys,requested)
+    safe=np.minimum(at,len(keys)-1)
+    return np.where((at<len(keys)) & (keys[safe]==requested),values[safe],default)
+
+
+class PaymentGenerator:
+    """Generate every output column from a frozen model and a seed, without CSV access."""
+    def __init__(self,model,seed,rows):
+        from faker import Faker
+        import unicodedata
+        self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed)
+        self.start=model['source_start'];self.end=1690848000  # 1 August 2023 UTC, experiment calendar.
+        self.days=np.arange(self.start//86400,(self.end-1)//86400+1)
+        daymass=model['weekday'][(self.days+3)%7].copy()
+        daymass[0]*=(86400-self.start%86400)/86400
+        self.day_p=probabilities(daymass)
+        self.country=np.asarray(model['countries'],dtype=object)[model['bank_country']]
+        def letters(i):
+            out=''
+            for _ in range(4):out=chr(65+i%26)+out;i//=26
+            return out
+        # A bijection gives fresh, unique eight-character codes, retaining country.
+        self.codes=np.array([letters((i+seed*997)%(26**4))+c+'S0' for i,c in enumerate(self.country)],dtype=object)
+        self.by_country=RaggedAlias({i:(np.flatnonzero(model['bank_country']==i),np.ones(np.sum(model['bank_country']==i))) for i in range(len(model['countries']))},([0],[1]))
+        self.slots=np.ones((2,model['nb'],2),dtype=np.int64)
+        for (role,b,business),count in model['slots'].items():self.slots[int(role=='receiver'),b,int(business)]=max(count,1)
+        fake=Faker('en_US');fake.seed_instance(seed)
+        def ascii_text(x):return unicodedata.normalize('NFKD',x).encode('ascii','ignore').decode().replace('\n',' ').strip()
+        ntext=4096
+        self.people=np.array([ascii_text(fake.name())[:66] for _ in range(ntext)],dtype=object)
+        self.companies=np.array([ascii_text(fake.company())[:66] for _ in range(ntext)],dtype=object)
+        self.addresses=np.array([ascii_text(fake.street_address())[:66] for _ in range(ntext)],dtype=object)
+        self.cities=np.array([ascii_text(fake.city())[:27] for _ in range(ntext)],dtype=object)
+        # Account pool identity, growth and recency are declared approximations.
+        npool=max(32,round(rows*1200/10_000_000))
+        self.pool_bank=self.rng.choice(model['first_values'],npool,p=model['first_p'])
+        self.pool_type=self.rng.random(npool)<.75
+        self.pool_birth=np.linspace(self.start,self.end-1,npool).astype(np.int64)
+
+    def account_ids(self,banks,business,role):
+        n=len(banks);capacity=self.slots[role,banks,business.astype(int)]
+        slots=(self.rng.random(n)*capacity).astype(np.uint64)
+        return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
+
+    def duration(self,path,pc):
+        m=self.m;n=len(pc)
+        dur=np.zeros(n)
+        for j in range(path.shape[1]):
+            live=j<pc;dur[live]+=m['bank_time'][path[live,j]]
+        dur-=(pc-2)*m['correction']
+        for j in range(1,path.shape[1]):
+            live=j<pc;key=path[live,j-1].astype(np.int64)*m['nb']+path[live,j]
+            hashed=mix64(key+self.seed)
+            fallback=np.zeros(len(key))
+            yes=(hashed%1_000_000)<m['delay_probability']*1_000_000
+            if len(m['delay_values']):fallback[yes]=m['delay_values'][(hashed[yes]//1_000_000)%len(m['delay_values'])]
+            dur[live]+=sparse_lookup(m['pair_delay_keys'],m['pair_delay_values'],key,fallback)
+        dur+=self.rng.choice(m['noise'],n)
+        return np.maximum(1,np.rint(dur)).astype(np.int64)
+
+    def chunk(self,n,offset):
+        m,rng=self.m,self.rng
+        if 'endpoint_p' in m:
+            route_draw=rng.choice(len(m['endpoint_p']),n,p=m['endpoint_p'])
+            first=m['endpoint_a'][route_draw].astype(np.int32)
+            target=m['endpoint_b'][route_draw].astype(np.int32)
+            pc=m['endpoint_pc'][route_draw].astype(np.int32)
+        else:
+            first=rng.choice(m['first_values'],n,p=m['first_p']).astype(np.int32)
+            pc=m['lengths'].draw(first,rng).astype(np.int32);target=None
+        width=int(pc.max())
+        path=np.full((n,width),-1,dtype=np.int32);path[:,0]=first
+        for j in range(1,width):
+            live=j<pc;path[live,j]=m['transitions'].draw(path[live,j-1],rng)
+        if target is not None:path[np.arange(n),pc-1]=target
+        last=path[np.arange(n),pc-1]
+        ob=first.copy();bb=last.copy()
+        for own,p in [(ob,m['omissions'][0]),(bb,m['omissions'][1])]:
+            omit=rng.random(n)<p
+            own[omit]=self.by_country.draw(m['bank_country'][own[omit]],rng)
+        fc=m['bank_country'][first]
+        roles=m['roles'].draw(fc,rng).astype(int);sb=roles//2==1;rb=roles%2==1
+        cur=m['currency'].draw(fc,rng).astype(np.int32)
+        dy=rng.choice(self.days,n,p=self.day_p)
+        es=dy*86400+m['hour'].draw(m['bank_country'][ob],rng)*3600+rng.integers(0,3600,n)
+        es=np.clip(es,self.start,self.end-1).astype(np.int64)
+        sid=self.account_ids(ob,sb,0);rid=self.account_ids(bb,rb,1)
+        expected=m['levels'][m['bank_country'][ob]]+m['amount']['sender_factor_log10']*sb+m['amount']['receiver_factor_log10']*rb+m['bank_mu'][ob]
+        frame=pd.DataFrame({'expected':expected,'rate':m['rates'][cur],'cur':np.array(m['currency_names'])[cur]})
+        _,amt=generate_amounts(frame,m['amount'],int(rng.integers(0,2**32)))
+        dur=self.duration(path,pc)
+        hidden=rng.random((n,max(width-1,1)))<m['gap_prob']
+        hidden &= np.arange(hidden.shape[1])[None,:] < (pc-1)[:,None]
+        label=np.full(n,'',dtype=object)
+        occupied=np.zeros(n,dtype=bool)
+        def take(k):
+            available=np.flatnonzero(~occupied)
+            if k>len(available):return None
+            ix=rng.choice(available,k,replace=False);occupied[ix]=True
+            return ix
+        def copy_core(ix):
+            for array in [path,pc,ob,bb,sb,rb,cur,sid,rid,amt,dur,hidden]:array[ix]=array[ix[0]]
+        for kind,sizes,p in [('DUPLICATE_PAYMENT',m['duplicate_sizes'],m['duplicate_size_p']),
+                             ('ROMANCE_SCAM',m['romance_sizes'],m['romance_size_p'])]:
+            groups=int(rng.poisson(n*m['label_rates'].get(kind,0)/np.dot(sizes,p)))
+            for _ in range(groups):
+                k=int(rng.choice(sizes,p=p));ix=take(k)
+                if ix is None:continue
+                base=ix[0]
+                es[base]=min(es[base],self.end-7201)
+                if kind=='ROMANCE_SCAM':
+                    sb[base]=False
+                    sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(2**30+offset+base)
+                    self.assign_scam_receiver(base,path,pc,bb,rb,rid,es)
+                    dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
+                    ob[base]=path[base,0];bb[base]=path[base,pc[base]-1]
+                copy_core(ix);label[ix]=kind
+                if kind=='DUPLICATE_PAYMENT':
+                    es[ix]=es[base]+np.r_[0,np.sort(rng.integers(1,7200,k-1))]
+                else:
+                    gaps=np.minimum(rng.exponential(216,k-1).astype(int)+1,2200)
+                    es[ix]=es[base]+np.r_[0,np.cumsum(gaps)]
+                    expected0=m['levels'][m['bank_country'][ob[base]]]+m['amount']['receiver_factor_log10']*rb[base]
+                    amt[ix]=np.maximum(.01,np.round(.44*10**expected0*1.5**np.arange(k)*np.exp(rng.normal(0,.25,k)),2))
+        for kind in ['CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM','FAT_FINGER_MISTAKE','CUSTOMER_RECALL']:
+            ix=take(int(rng.poisson(n*m['label_rates'].get(kind,0))))
+            if ix is None:continue
+            label[ix]=kind
+            if kind=='FAT_FINGER_MISTAKE':
+                amt[ix]=np.maximum(.01,np.round(amt[ix]*10.**rng.choice(m['typo_k'],len(ix),p=m['typo_p']),2))
+            elif kind in ('CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'):
+                for base in ix:
+                    if kind=='CEO_SCAM':
+                        sb[base]=True
+                        sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(2**31+2**30+offset+base)
+                    self.assign_scam_receiver(base,path,pc,bb,rb,rid,es)
+                    dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
+                # Changed sender/receiver attributes must feed the amount model.
+                revised=m['levels'][m['bank_country'][ob[ix]]]+m['amount']['sender_factor_log10']*sb[ix]+m['amount']['receiver_factor_log10']*rb[ix]+m['bank_mu'][ob[ix]]
+                updated=pd.DataFrame({'expected':revised,'rate':m['rates'][cur[ix]],'cur':np.asarray(m['currency_names'])[cur[ix]]})
+                _,amt[ix]=generate_amounts(updated,m['amount'],int(rng.integers(0,2**32)))
+        es=np.minimum(es,self.end-1)
+        sc=self.country[ob];bc=self.country[bb]
+        # Ordinary residence is conditional on sender/bank country. Encode the
+        # selected residence in the synthetic entity key so reuse stays consistent.
+        h=mix64(rid+np.uint64(self.seed));h2=mix64(h)
+        ri=m['residence'].draw_uniform(m['bank_country'][bb],(h%2**32)/2**32,(h2%2**32)/2**32)
+        if 'joint_residence' in m:
+            ordinary=~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'])
+            context=m['bank_country'][ob[ordinary]]*len(m['countries'])+m['bank_country'][bb[ordinary]]
+            entity_draw=mix64(rid[ordinary]+context.astype(np.uint64)*np.uint64(1000003)+np.uint64(self.seed))
+            ri[ordinary]=m['joint_residence'].draw_uniform(context,(entity_draw%2**32)/2**32,(mix64(entity_draw)%2**32)/2**32)
+            nr=len(m['residence_names'])
+            slot_key=bb[ordinary].astype(np.int64)*2*nr+rb[ordinary].astype(int)*nr+ri[ordinary]
+            capacity=sparse_lookup(m['receiver_slot_keys'],m['receiver_slot_values'],slot_key,1).astype(np.uint64)
+            rid[ordinary]=(rid[ordinary]//np.uint64(2**32))*np.uint64(2**32)+rb[ordinary].astype(np.uint64)*np.uint64(2**31)+(mix64(rid[ordinary])%capacity)
+        rid=bb.astype(np.uint64)*np.uint64(2**40)+rb.astype(np.uint64)*np.uint64(2**39)+ri.astype(np.uint64)*np.uint64(2**31)+(rid%np.uint64(2**31))
+        rc=np.asarray(m['residence_names'],dtype=object)[ri.astype(int)]
+        sacc=np.array([f'{c}SYNS{int(i):014d}' for c,i in zip(sc,sid)],dtype=object)
+        racc=np.array([f'{c}SYNR{int(i):014d}' for c,i in zip(rc,rid)],dtype=object)
+        route=self.codes[path[:,0]].copy()
+        conv=np.zeros(n,dtype=np.int32)
+        for j in range(1,width):
+            live=j<pc
+            route[live]=route[live]+np.where(hidden[live,j-1],';...;',';')+self.codes[path[live,j]]
+            conv[live]+=(m['zones'][m['bank_country'][path[live,j-1]]]!=m['zones'][m['bank_country'][path[live,j]]])
+        keys=path[:,0].astype(np.int64)*m['nb']+path[np.arange(n),pc-1]
+        fallback=(mix64(keys+self.seed)%1_000_000)<m['pcovered']*1_000_000
+        covered=sparse_lookup(m['pair_type_keys'],m['pair_type_values'],keys,fallback)
+        ttype=np.where(pc==2,'Direct',np.where(covered,'Covered','Indirect'))
+        out=pd.DataFrame(dict(es=es,cur=np.asarray(m['currency_names'])[cur],amt=amt,
+            ob=self.codes[ob],bb=self.codes[bb],route=route,dur=dur,
+            flag=np.where(hidden.any(axis=1),'N','Y'),conv=conv,pc=pc,ttype=ttype,
+            sacc=sacc,racc=racc,sb=sb,rb=rb,label=label,scountry=sc,rcountry=rc))
+        for side,ids,business,prob in [('s',sid,sb,m['structured_probability'][0]),('r',rid,rb,m['structured_probability'][1])]:
+            hh=mix64(ids+np.uint64(self.seed+(side=='r')*31337))
+            out[side+'name']=np.where(business,self.companies[hh%len(self.people)],self.people[hh%len(self.people)])
+            out[side+'addr']=self.addresses[(hh>>np.uint64(13))%len(self.addresses)]
+            out[side+'city']=self.cities[(hh>>np.uint64(26))%len(self.cities)]
+            out[side+'struct']=(hh%1_000_000)<prob*1_000_000
+        assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
+        return out
+
+    def assign_scam_receiver(self,base,path,pc,bb,rb,rid,es):
+        eligible=max(1,int(np.searchsorted(self.pool_birth,es[base],side='right')))
+        pool=min(eligible-1,int(self.rng.random()**.4*eligible))
+        bank=int(self.pool_bank[pool]);business=bool(self.pool_type[pool])
+        path[base,pc[base]-1]=bank;bb[base]=bank;rb[base]=business
+        rid[base]=np.uint64(bank)*np.uint64(2**32)+np.uint64(business)*np.uint64(2**31)+np.uint64(2**30+pool)
+
+
+def rendered_select():
+    """Construct text and engineered TOKENS together; no source strings are copied."""
+    parts=[]
+    for s,role in [('s','ORDERING'),('r','BENEFICIARY')]:
+        def wrapped(field,width,prefix):
+            return f"'{prefix}'||substr({s}{field},1,{width})||CASE WHEN length({s}{field})>{width} THEN chr(10)||'{prefix}'||substr({s}{field},{width+1},{width}) ELSE '' END"
+        structured=wrapped('name',33,'1/')+"||chr(10)||"+wrapped('addr',33,'2/')+f"||chr(10)||'3/'||{s}country||'/'||{s}city"
+        unstructured=wrapped('name',35,'')+"||chr(10)||"+wrapped('addr',35,'')+f"||chr(10)||{s}city||' '||{s}country"
+        details=f"'/'||substr({s}acc,7)||chr(10)||CASE WHEN {s}struct THEN {structured} ELSE {unstructured} END"
+        tokens=(f"'/<chr:'||repeat('9',length({s}acc)-6)||'>'||chr(10)||"
+            f"CASE WHEN {s}struct THEN CASE WHEN length({s}name)>33 THEN '<line_break:33>' ELSE '' END||'1/<business:'||length({s}name)||'>'||chr(10)||"
+            f"CASE WHEN length({s}addr)>33 THEN '<line_break:33>' ELSE '' END||'2/<street:'||length({s}addr)||'>'||chr(10)||'3/<country_code:'||{s}country||'>/<city:'||{s}country||':'||length({s}city)||'>' "
+            f"ELSE '<line_break:35><business:'||length({s}name)||'>'||chr(10)||'<street:'||length({s}addr)||'>'||chr(10)||'<city:'||{s}country||':'||length({s}city)||'> <country_code:'||{s}country||'>' END")
+        parts.extend([f"{s}acc AS {role}_ACCOUNT",f"{details} AS {role}_DETAILS",f"{tokens} AS {role}_TOKENS"])
+    return ("SELECT 'SYNTHETIC RECONSTRUCTION; not an original Swift record' AS DISCLAIMER,"
+        "es AS EPOCH_SECONDS,cur AS CURRENCY_CODE,amt AS USD_AMOUNT,ob AS ORDERING_BIC8,bb AS BENEFICIARY_BIC8,"
+        "route AS BIC8_PATH,dur AS TOTAL_DURATION,flag AS CONTINUITY_QFLAG,conv AS CURRENCY_CONVERSION_COUNT,"
+        "pc AS PARTICIPANT_COUNT,ttype AS TRANSACTION_TYPE_CODE,"+','.join(parts)+","
+        "CASE WHEN sb THEN 'B' ELSE 'C' END AS ORDERING_TYPE,CASE WHEN rb THEN 'B' ELSE 'C' END AS BENEFICIARY_TYPE,label AS ANOMALY_TYPE FROM chunk_frame")
+
+
+def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_000):
+    """Run from the frozen local model only; fail rather than overwrite an existing run."""
+    import importlib.metadata
+    import time
+    if rows<=0 or chunk_size<1000:raise ValueError('rows must be positive; chunk size at least 1000')
+    output=Path(output)
+    if output.exists():raise FileExistsError(f'Choose a new output directory: {output}')
+    output.mkdir(parents=True)
+    model_path=Path(model_dir)/'model.pkl'
+    # Only load model.pkl created locally by this project's fit command.
+    model=pickle.loads(model_path.read_bytes())
+    if model['version']!=VERSION:raise ValueError('Incompatible frozen model version')
+    generator=PaymentGenerator(model,seed,rows);con=duckdb.connect();con.execute('SET threads=4')
+    started=time.monotonic();parts=[]
+    for offset in range(0,rows,chunk_size):
+        n=min(chunk_size,rows-offset);frame=generator.chunk(n,offset)
+        con.register('chunk_frame',frame)
+        # Explicit column ordering is kept identical to the official 21-column schema.
+        con.execute('CREATE OR REPLACE TEMP VIEW rendered AS '+rendered_select())
+        file=output/f'payments-{offset//chunk_size:05d}.parquet'
+        con.execute(f"COPY (SELECT {','.join(COLUMNS)} FROM rendered ORDER BY EPOCH_SECONDS) TO {sql_literal(file)} (FORMAT PARQUET,COMPRESSION ZSTD)")
+        con.unregister('chunk_frame');parts.append({'file':file.name,'rows':n,'bytes':file.stat().st_size})
+        print(f'Generated {offset+n:,}/{rows:,} rows ({time.monotonic()-started:.1f}s)',flush=True)
+    con.close()
+    manifest={'generator_version':VERSION,'seed':seed,'rows':rows,'chunk_size':chunk_size,
+        'calendar_start_utc':pd.Timestamp(generator.start,unit='s',tz='UTC').isoformat(),
+        'calendar_end_exclusive_utc':'2023-08-01T00:00:00+00:00',
+        'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),
+        'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'calibration_source_sha256':model['source_sha256'],'generation_reads_source':False,
+        'source_transaction_rows_resampled':0,'schema':COLUMNS,'parts':parts,
+        'packages':{p:importlib.metadata.version(p) for p in ['Faker','numpy','pandas','duckdb']},
+        'seconds':round(time.monotonic()-started,2),'reproducibility':'Same model, seed, versions and chunk size; no best seed selection',
+        'model_summary':json.loads((Path(model_dir)/'model_summary.json').read_text())}
+    (output/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    print(f'Complete: {rows:,} new rows, {len(parts)} Parquet parts',flush=True)
+    return manifest
+
+
+def generated_files(folder):
+    """Use the manifest, avoiding macOS ._ resource forks on external volumes."""
+    folder=Path(folder);manifest=json.loads((folder/'run_manifest.json').read_text())
+    files=[str(folder/x['file']) for x in manifest['parts']]
+    if not files or any(not Path(p).is_file() for p in files):raise ValueError('Missing generated Parquet part')
+    return files,manifest
+
+
+def conversion_errors(con,zone_map,table='generated_records'):
+    """Check distinct country sequences once, avoiding a per-row linear map scan."""
+    sequences=_frame(con,f"""SELECT array_to_string(list_transform(string_split(replace(BIC8_PATH,';...',''),';'),x->substr(x,5,2)),';') AS seq,
+        CURRENCY_CONVERSION_COUNT AS conv,count(*) AS n FROM {table} GROUP BY ALL""")
+    errors=0
+    for seq,conv,n in sequences.itertuples(index=False):
+        countries=seq.split(';')
+        if any(c not in zone_map for c in countries):errors+=n;continue
+        zones=[zone_map[c] for c in countries]
+        if conv!=sum(a!=b for a,b in zip(zones,zones[1:])):errors+=n
+    return int(errors)
+
+
+def validate_dataset(work,generated,output):
+    """Score fresh generated rows against the untouched full source and July.
+
+    Hard schema/identity consistency checks and statistical fidelity diagnostics
+    are deliberately separate. Passing the former does not imply the latter.
+    """
+    from notebook_support import exact_cdf_distance
+    import time
+    started=time.monotonic();output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    files,manifest=generated_files(generated)
+    con=duckdb.connect(str(Path(work)/'source_profiles.duckdb'))
+    con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
+    con.execute(f"SET temp_directory={sql_literal(Path(work)/'validation_spill')}")
+    con.read_parquet(files).create_view('generated_records')
+    schema=[r[0] for r in con.execute('DESCRIBE generated_records').fetchall()]
+    count=int(con.execute('SELECT count(*) FROM generated_records').fetchone()[0])
+    def bad(where):return int(con.execute('SELECT count(*) FROM generated_records WHERE '+where).fetchone()[0])
+    hard={'expected_row_count':count==manifest['rows'],'same_21_column_schema':schema==COLUMNS,
+        'null_required_field_rows':bad(' OR '.join(f'{c} IS NULL' for c in COLUMNS if c!='ANOMALY_TYPE')),
+        'invalid_amount_rows':bad('USD_AMOUNT IS NULL OR NOT isfinite(USD_AMOUNT) OR USD_AMOUNT<=0'),
+        'invalid_duration_rows':bad('TOTAL_DURATION IS NULL OR NOT isfinite(TOTAL_DURATION) OR TOTAL_DURATION<0'),
+        'outside_calendar_rows':bad(f'EPOCH_SECONDS<{int(pd.Timestamp(manifest["calendar_start_utc"]).timestamp())} OR EPOCH_SECONDS>=1690848000'),
+        'participant_count_errors':bad("PARTICIPANT_COUNT<>len(string_split(replace(BIC8_PATH,';...',''),';'))"),
+        'continuity_errors':bad("(CONTINUITY_QFLAG='N')<>contains(BIC8_PATH,'...')"),
+        'direct_type_errors':bad("(TRANSACTION_TYPE_CODE='Direct')<>(PARTICIPANT_COUNT=2)"),
+        'romance_sender_errors':bad("ANOMALY_TYPE='ROMANCE_SCAM' AND ORDERING_TYPE<>'C'"),
+        'ceo_sender_errors':bad("ANOMALY_TYPE='CEO_SCAM' AND ORDERING_TYPE<>'B'")}
+    for side in ['ORDERING','BENEFICIARY']:
+        hard[side.lower()+'_account_token_errors']=bad(f"regexp_extract({side}_TOKENS,'^/<chr:([^<>]*)>',1)<>regexp_replace(substr({side}_ACCOUNT,7),'[0-9]','9','g')")
+        hard[side.lower()+'_overlong_line_rows']=bad(f"list_max(list_transform(string_split({side}_DETAILS,chr(10)),lambda x:length(x)))>35")
+        conflicts=con.execute(f"""SELECT count(*) FROM (SELECT {side}_ACCOUNT FROM generated_records GROUP BY 1
+            HAVING count(DISTINCT {side}_TYPE)>1 OR count(DISTINCT regexp_extract({side}_TOKENS,'<country_code:([A-Z]{{2}})>',1))>1)""").fetchone()[0]
+        hard[side.lower()+'_account_attribute_conflicts']=int(conflicts)
+    hard['source_bank_code_overlap']=int(con.execute("""SELECT count(*) FROM
+        (SELECT ORDERING_BIC8 AS code FROM generated_records UNION SELECT BENEFICIARY_BIC8 FROM generated_records) g
+        JOIN (SELECT unnest(string_split(route,';')) AS code FROM pay UNION SELECT ob FROM pay UNION SELECT bb FROM pay) s USING(code)""").fetchone()[0])
+    zone_map=manifest['model_summary'].get('currency_zone_by_country')
+    if zone_map:
+        hard['conversion_count_errors']=conversion_errors(con,zone_map)
+    print('Checking generated identity independence and anomaly groups',flush=True)
+    con.execute('CREATE OR REPLACE TEMP TABLE original_accounts AS SELECT sacct AS id FROM pay UNION SELECT racct FROM pay')
+    hard['source_account_identifier_overlap']=int(con.execute("""SELECT count(*) FROM
+        (SELECT md5_number_lower(ORDERING_ACCOUNT) AS id FROM generated_records UNION SELECT md5_number_lower(BENEFICIARY_ACCOUNT) FROM generated_records) g
+        JOIN original_accounts USING(id)""").fetchone()[0])
+    hard['duplicate_group_signature_errors']=int(con.execute("""SELECT count(*) FROM
+        (SELECT ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT FROM generated_records WHERE ANOMALY_TYPE='DUPLICATE_PAYMENT'
+         GROUP BY 1,2 HAVING count(*) NOT BETWEEN 2 AND 5 OR count(DISTINCT (USD_AMOUNT,CURRENCY_CODE,BIC8_PATH,TOTAL_DURATION))<>1
+         OR max(EPOCH_SECONDS)-min(EPOCH_SECONDS)>7200)""").fetchone()[0])
+    hard['romance_group_signature_errors']=int(con.execute("""SELECT count(*) FROM
+        (SELECT ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT FROM generated_records WHERE ANOMALY_TYPE='ROMANCE_SCAM'
+         GROUP BY 1,2 HAVING count(*) NOT BETWEEN 2 AND 8 OR count(DISTINCT (CURRENCY_CODE,BIC8_PATH,TOTAL_DURATION))<>1
+         OR max(EPOCH_SECONDS)-min(EPOCH_SECONDS)>7200)""").fetchone()[0])
+    columns={
+        'sender_country':"substr(ORDERING_BIC8,5,2)",'receiver_bank_country':"substr(BENEFICIARY_BIC8,5,2)",
+        'receiver_country':"regexp_extract(BENEFICIARY_TOKENS,'<country_code:([A-Z]{2})>',1)",
+        'currency':'CURRENCY_CODE','party_types':"ORDERING_TYPE||BENEFICIARY_TYPE",'route_length':'PARTICIPANT_COUNT',
+        'transaction_type':'TRANSACTION_TYPE_CODE','conversions':'CURRENCY_CONVERSION_COUNT','continuity':'CONTINUITY_QFLAG',
+        'weekday':'(floor(EPOCH_SECONDS/86400)::INTEGER+3)%7','hour':'floor(EPOCH_SECONDS/3600)::INTEGER%24',
+        'anomaly':'ANOMALY_TYPE','duration_band':"CASE WHEN TOTAL_DURATION<10 THEN '1:under10' WHEN TOTAL_DURATION<100 THEN '2:10to100' WHEN TOTAL_DURATION<1000 THEN '3:100to1000' ELSE '4:1000plus' END",
+        'amount_band':"CASE WHEN USD_AMOUNT<10 THEN '1:under10' WHEN USD_AMOUNT<100 THEN '2:10to100' WHEN USD_AMOUNT<1000 THEN '3:100to1000' WHEN USD_AMOUNT<10000 THEN '4:1000to10000' ELSE '5:10000plus' END"}
+    source_columns={'sender_country':'sc','receiver_bank_country':'bc','receiver_country':'rc','currency':'cur',
+        'party_types':"CASE WHEN sb THEN 'B' ELSE 'C' END||CASE WHEN rb THEN 'B' ELSE 'C' END",'route_length':'pc',
+        'transaction_type':'ttype','conversions':'conv','continuity':'flag','weekday':'wd','hour':'hr','anomaly':'label',
+        'duration_band':columns['duration_band'].replace('TOTAL_DURATION','dur'),
+        'amount_band':columns['amount_band'].replace('USD_AMOUNT','amt')}
+    joint=[('sender_country','currency'),('sender_country','receiver_bank_country'),('sender_country','receiver_country'),
+           ('party_types','amount_band'),('route_length','duration_band'),('route_length','conversions')]
+    distributions=[];metrics=[];sizes=[]
+    def distribution(table,exprs,where):
+        selected=','.join(f'CAST({x} AS VARCHAR) AS k{i}' for i,x in enumerate(exprs))
+        return _frame(con,f'SELECT {selected},count(*) AS n FROM {table} WHERE {where} GROUP BY ALL')
+    for phase,sw,gw in [('all','TRUE','TRUE'),('July',f'es>={CUT}',f'EPOCH_SECONDS>={CUT}')]:
+        sn=int(con.execute(f'SELECT count(*) FROM pay WHERE {sw}').fetchone()[0]);gn=int(con.execute(f'SELECT count(*) FROM generated_records WHERE {gw}').fetchone()[0])
+        sizes.append({'period':phase,'source':sn,'generated':gn})
+        print(f'Comparing {phase}: {sn:,} original, {gn:,} generated',flush=True)
+        for keys in [(k,) for k in columns]+joint:
+            s=distribution('pay',[source_columns[k] for k in keys],sw)
+            g=distribution('generated_records',[columns[k] for k in keys],gw)
+            keycols=[f'k{i}' for i in range(len(keys))]
+            joined=s.merge(g,on=keycols,how='outer',suffixes=('_source','_generated')).fillna(0)
+            joined=joined.assign(p_source=joined.n_source/sn,p_generated=joined.n_generated/gn)
+            tv=float(np.abs(joined.p_source-joined.p_generated).sum()/2)
+            row={'period':phase,'feature':' x '.join(keys),'total_variation':tv,'percentage_points':100*tv,
+                 'meaning':'Half the sum of absolute cell-share differences; zero means matching distributions.'}
+            if len(keys)==2:
+                independent=s.assign(p0=s.groupby('k0').n.transform('sum')/sn,
+                                     p1=s.groupby('k1').n.transform('sum')/sn)
+                # Include missing Cartesian cells: independent mass there also contributes.
+                present_independent=float((independent.p0*independent.p1).sum())
+                row['independent_marginals_baseline']=float((np.abs(independent.n/sn-independent.p0*independent.p1).sum()+1-present_independent)/2)
+            metrics.append(row)
+            joined.insert(0,'feature',' x '.join(keys));joined.insert(0,'period',phase)
+            distributions.append(joined)
+        for name,source_col,generated_col in [('amount','amt','USD_AMOUNT'),('duration','dur','TOTAL_DURATION')]:
+            real=con.execute(f"SELECT {source_col} FROM pay WHERE {sw} AND label=''").fetchnumpy()[source_col]
+            made=con.execute(f"SELECT {generated_col} FROM generated_records WHERE {gw} AND ANOMALY_TYPE=''").fetchnumpy()[generated_col]
+            gap=exact_cdf_distance(real,made)
+            metrics.append({'period':phase,'feature':name+'_cdf','exact_cdf_gap':gap,'percentage_points':100*gap,
+                            'source_n':len(real),'generated_n':len(made),'source_median':float(np.median(real)),'generated_median':float(np.median(made))})
+    # Compare group medians and fine amount details, exposing failures hidden by CDFs.
+    sg=_frame(con,f"SELECT sc,sb,rb,count(*) AS n,median(amt) AS median FROM pay WHERE es>={CUT} AND label='' GROUP BY ALL")
+    gg=_frame(con,f"SELECT substr(ORDERING_BIC8,5,2) AS sc,ORDERING_TYPE='B' AS sb,BENEFICIARY_TYPE='B' AS rb,count(*) AS n,median(USD_AMOUNT) AS median FROM generated_records WHERE EPOCH_SECONDS>={CUT} AND ANOMALY_TYPE='' GROUP BY ALL")
+    groups=sg.merge(gg,on=['sc','sb','rb'],how='outer',suffixes=('_source','_generated'))
+    groups=groups.assign(eligible=(groups.n_source>=300)&(groups.n_generated>=300),
+                         generated_to_source_median=groups.median_generated/groups.median_source)
+    eligible=groups[groups.eligible]
+    amount_details=[]
+    for pop,table,where,amt in [('source','pay',f'es>={CUT} AND label=\'\'','amt'),('generated','generated_records',f'EPOCH_SECONDS>={CUT} AND ANOMALY_TYPE=\'\'','USD_AMOUNT')]:
+        result=con.execute(f"SELECT count(*),sum(({amt}=.01)::INT),sum(({amt}>=1000000)::INT),sum((round(100*{amt})%100=0)::INT) FROM {table} WHERE {where}").fetchone()
+        amount_details.append(dict(population=pop,n=result[0],one_cent=result[1],million_plus=result[2],whole_amount=result[3]))
+    numeric_hard=[v for k,v in hard.items() if k not in ('expected_row_count','same_21_column_schema')]
+    all_hard=hard['expected_row_count'] and hard['same_21_column_schema'] and all(v==0 for v in numeric_hard)
+    report={'seed':manifest['seed'],'rows':count,'schema_columns':len(schema),'population_sizes':sizes,
+        'validator_code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'source_sha256':manifest['calibration_source_sha256'],'model_sha256':manifest['model_sha256'],
+        'generation_reads_source':False,'hard_checks':hard,'all_hard_checks_passed':bool(all_hard),
+        'fidelity_metrics':metrics,'amount_detail_checks':amount_details,
+        'country_type_medians':{'eligible_groups':len(eligible),'within_25_percent':int(eligible.generated_to_source_median.between(.75,1.25).sum())},
+        'training':'Pre-July only; July was previously explored during original rule discovery.',
+        'interpretation':'A full-schema standalone simulation with declared approximations, not an identified original generator.',
+        'seconds':round(time.monotonic()-started,2),'limitations':manifest['model_summary']['limitations']}
+    (output/'validation.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+    pd.concat(distributions,ignore_index=True).to_csv(output/'distributions.csv',index=False)
+    groups.to_csv(output/'country_type_amount_medians.csv',index=False)
+    print(json.dumps({'all_hard_checks_passed':all_hard,'hard_checks':hard,'validation_seconds':report['seconds']},indent=2),flush=True)
+    con.close()
+    return report
+
+
+def extra_diagnostics(work,generated,output):
+    """Expose account-network and text-template gaps beyond structural validity."""
+    files,manifest=generated_files(generated);work=Path(work);output=Path(output)
+    con=duckdb.connect(str(work/'source_profiles.duckdb'));con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
+    con.read_parquet(files).create_view('generated_records')
+    topology=[]
+    for pop,table,sidecols in [('source','pay',[('sender','sacct'),('receiver','racct'),('pair','sacct,racct')]),
+                              ('generated','generated_records',[('sender','ORDERING_ACCOUNT'),('receiver','BENEFICIARY_ACCOUNT'),('pair','ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT')])]:
+        for role,keys in sidecols:
+            stats=con.execute(f"""SELECT count(*),sum(n),sum((n=1)::INTEGER),sum(CASE WHEN n>1 THEN n ELSE 0 END),max(n)
+                FROM (SELECT count(*) AS n FROM {table} GROUP BY {keys})""").fetchone()
+            topology.append({'population':pop,'role':role,'distinct_entities_or_pairs':stats[0],'payments':stats[1],
+                'singleton_entities_or_pairs':stats[2],'payments_on_repeated_entities_or_pairs':stats[3],
+                'repeated_payment_share':stats[3]/stats[1],'largest_payment_count':stats[4]})
+    formatting=[]
+    for pop,table,cols in [('source','pay',[('sender','sfmt','sdlen'),('receiver','rfmt','rdlen')]),
+                          ('generated','generated_records',[('sender',"contains(ORDERING_DETAILS,chr(10)||'1/')",'length(ORDERING_DETAILS)'),
+                                                            ('receiver',"contains(BENEFICIARY_DETAILS,chr(10)||'1/')",'length(BENEFICIARY_DETAILS)')])]:
+        for role,fmt,length in cols:
+            es='es' if pop=='source' else 'EPOCH_SECONDS'
+            stats=con.execute(f'SELECT count(*),avg(({fmt})::INTEGER),median({length}),quantile_cont({length},.9) FROM {table} WHERE {es}>={CUT}').fetchone()
+            formatting.append({'population':pop,'period':'July','role':role,'n':stats[0],'structured_share':stats[1],
+                               'median_detail_length':stats[2],'p90_detail_length':stats[3]})
+    source_format_cache=work/'source_iban_shares.json'
+    if not source_format_cache.exists():
+        source=work/'official_source.csv'
+        rows=con.execute(f"""SELECT EPOCH_SECONDS>={CUT} AS july,count(*) AS n,
+            avg(contains(ORDERING_TOKENS,'<iban:')::INTEGER) AS s,
+            avg(contains(BENEFICIARY_TOKENS,'<iban:')::INTEGER) AS r,
+            avg((list_max(list_transform(string_split(ORDERING_DETAILS,chr(10)),lambda x:length(x)))>35)::INTEGER),
+            avg((list_max(list_transform(string_split(BENEFICIARY_DETAILS,chr(10)),lambda x:length(x)))>35)::INTEGER)
+            FROM read_csv({sql_literal(source)}) GROUP BY 1""").fetchall()
+        source_format_cache.write_text(json.dumps([{'july':r[0],'n':r[1],'sender_iban_share':r[2],'receiver_iban_share':r[3],
+                                                   'sender_overlong_line_share':r[4],'receiver_overlong_line_share':r[5]} for r in rows],indent=2)+'\n')
+    source_iban=json.loads(source_format_cache.read_text())
+    generated_iban=con.execute(f"""SELECT count(*),avg(contains(ORDERING_TOKENS,'<iban:')::INTEGER),avg(contains(BENEFICIARY_TOKENS,'<iban:')::INTEGER),
+        avg((list_max(list_transform(string_split(ORDERING_DETAILS,chr(10)),lambda x:length(x)))>35)::INTEGER),
+        avg((list_max(list_transform(string_split(BENEFICIARY_DETAILS,chr(10)),lambda x:length(x)))>35)::INTEGER)
+        FROM generated_records WHERE EPOCH_SECONDS>={CUT}""").fetchone()
+    scam_labels="('ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM')"
+    pool=[]
+    for pop,table,es,label,account in [('source','pay','es','label','racct'),('generated','generated_records','EPOCH_SECONDS','ANOMALY_TYPE','BENEFICIARY_ACCOUNT')]:
+        hit,n=con.execute(f"""WITH pool AS (SELECT DISTINCT {account} AS a FROM {table} WHERE {es}<{CUT} AND {label} IN {scam_labels})
+            SELECT count(*) FILTER (WHERE {account} IN(SELECT a FROM pool)),count(*) FROM {table}
+            WHERE {es}>={CUT} AND {label} IN {scam_labels}""").fetchone()
+        pool.append({'population':pop,'July_scam_payments':n,'to_previous_scam_receiver':hit,'share':hit/n if n else None})
+    result={'seed':manifest['seed'],'rows':manifest['rows'],'topology':topology,'party_text':formatting,
+            'source_iban_shares':source_iban,'generated_July_iban_shares':{'n':generated_iban[0],'sender':generated_iban[1],'receiver':generated_iban[2],
+                'sender_overlong_line_share':generated_iban[3],'receiver_overlong_line_share':generated_iban[4]},
+            'previous_scam_receiver_share':pool,
+            'interpretation':'These diagnose explicitly approximated mechanisms; their mismatch is not hidden by hard-check success.'}
+    (output/'additional_diagnostics.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');con.close()
+    print('Account topology and party-text diagnostics saved',flush=True)
+    return result

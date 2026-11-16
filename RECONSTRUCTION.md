@@ -172,3 +172,12 @@ Routes, identities, contemporaneous daily-rate estimates and timing totals are
 stated conditions, not generated inputs. Unresolved mechanisms include who pays
 whom, unseen Covered-pair assignments, alternative-currency selection, weekly
 volume, complete text rendering, recipient replacement and CUSTOMER_RECALL.
+
+## Separate standalone generation experiment
+
+The later [standalone generator](GENERATION.md) creates fresh values for all 21
+columns from a frozen pre-July model, including newly generated identities and
+explicit approximations for unresolved mechanisms. Its population-comparison
+metrics are distinct from the conditional reconstruction scores above. See
+`standalone_regeneration.ipynb` and `outputs/generation/` for its saved evidence;
+the experiment does not establish complete recovery of Swift's generator.
