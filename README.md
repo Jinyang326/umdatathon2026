@@ -65,6 +65,9 @@ new activity-weighted accounts, recurring payees, scam-receiver reuse and accoun
 format mixtures. `outputs/generation_v2/` contains the new three-seed evidence;
 `outputs/generation/` preserves the first experiment. Party types and anomaly
 labels are separate axes; unlabelled payments are not certified normal.
+The [generator upgrade plan](GENERATOR_UPGRADE_PLAN.md) sets out the next stages,
+proposed fidelity targets and limits requiring additional evidence. Its targets
+are planned work, not completed results.
 
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented
