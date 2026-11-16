@@ -1,0 +1,19 @@
+{
+ "copy_steps": [
+  [
+   "A payment to the same receiver account is repeated\nwithin two hours",
+   198,
+   31629
+  ],
+  [
+   "... with the same amount",
+   198,
+   293
+  ],
+  [
+   "... and with the same currency, route and duration (the rule)",
+   198,
+   202
+  ]
+ ]
+}

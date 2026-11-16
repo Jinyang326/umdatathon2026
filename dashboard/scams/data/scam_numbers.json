@@ -1,0 +1,135 @@
+{
+ "labels_whole_file": {
+  "value": {
+   "Romance scam": 2476,
+   "CEO scam": 945,
+   "Account replacement scam": 649,
+   "Duplicate payment": 679,
+   "Typing mistake": 1940,
+   "Customer recall": 317
+  },
+  "source": "notebook on sender kinds of the anomaly labels (full-file review)",
+  "as_written_in_the_notebook": "records per ANOMALY_TYPE: 649, 945, 1940, 2476, 679, 317; 7,006 labelled"
+ },
+ "pool_july": {
+  "value": [
+   [
+    "Account replacement scam",
+    203,
+    137
+   ],
+   [
+    "CEO scam",
+    263,
+    157
+   ],
+   [
+    "Romance scam",
+    785,
+    421
+   ],
+   [
+    "Typing mistake",
+    589,
+    1
+   ],
+   [
+    "Duplicate payment",
+    198,
+    0
+   ],
+   [
+    "Customer recall",
+    89,
+    0
+   ],
+   [
+    "No anomaly label",
+    2897152,
+    1906
+   ]
+  ],
+  "source": "notebook on the shared receiver accounts of scams",
+  "as_written_in_the_notebook": "table \"July payments / Payments / Go to a pool account\""
+ },
+ "pool_accounts_before_july": {
+  "value": 855,
+  "source": "notebook on the shared receiver accounts of scams",
+  "as_written_in_the_notebook": "The pool learned before July has 855 receiver accounts."
+ },
+ "pool_scam_payments_july": {
+  "value": [
+   715,
+   1251,
+   57.2
+  ],
+  "source": "notebook on the shared receiver accounts of scams",
+  "as_written_in_the_notebook": "715 of the 1,251 July scam payments (57.2%) go to a pool account"
+ },
+ "pool_precision_july": {
+  "value": [
+   2622,
+   27.3,
+   0.043
+  ],
+  "source": "notebook on the shared receiver accounts of scams",
+  "as_written_in_the_notebook": "2,622 July payments go to a pool account, and 27.3% of them are scam payments. Among all July payments only 0.043% are scam payments."
+ },
+ "pool_accounts_whole_file": {
+  "value": [
+   1068,
+   716,
+   298,
+   54,
+   352
+  ],
+  "source": "notebook on the shared receiver accounts of scams",
+  "as_written_in_the_notebook": "1,068 receiver accounts. 716 accounts are used by one scam type, 298 by two and 54 by all three (352 by two or three)."
+ },
+ "sender_exceptions_july": {
+  "value": [
+   785,
+   263,
+   0
+  ],
+  "source": "notebook on sender kinds of the anomaly labels (full-file review)",
+  "as_written_in_the_notebook": "ROMANCE_SCAM July C 785 contradictions 0; CEO_SCAM July B 263 contradictions 0"
+ },
+ "series_before_july": {
+  "value": [
+   341,
+   1691
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "341 labelled series start before July. They hold 1,691 payments."
+ },
+ "series_gap_minutes": {
+  "value": [
+   3.6,
+   85.4,
+   37,
+   18,
+   70
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "typical gap 3.6 minutes; 85.4% of the gaps are ten minutes or shorter; largest gap 37 minutes; typical series over after 18 minutes, longest after 70 minutes"
+ },
+ "series_july": {
+  "value": [
+   785,
+   785,
+   2
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "Rule for romance scams, July (test): 785 with the label, 785 found, 2 marked without the label"
+ },
+ "series_as_payments_arrive": {
+  "value": [
+   624,
+   785,
+   1
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "As payments arrive, with the duration: 624 of 785, 1 other payment marked"
+ }
+}

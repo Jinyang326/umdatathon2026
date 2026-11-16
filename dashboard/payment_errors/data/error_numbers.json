@@ -1,0 +1,77 @@
+{
+ "labels_whole_file": {
+  "value": {
+   "Romance scam": 2476,
+   "CEO scam": 945,
+   "Account replacement scam": 649,
+   "Duplicate payment": 679,
+   "Typing mistake": 1940,
+   "Customer recall": 317
+  },
+  "source": "notebook on sender kinds of the anomaly labels (full-file review)",
+  "as_written_in_the_notebook": "records per ANOMALY_TYPE: 649, 945, 1940, 2476, 679, 317; 7,006 labelled"
+ },
+ "copies_before_july": {
+  "value": [
+   134,
+   347,
+   {
+    "1": 28,
+    "2": 34,
+    "3": 37,
+    "4": 35
+   }
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "134 labelled groups: 134 originals and 347 copies; copies of the original 1: 28, 2: 34, 3: 37, 4: 35 groups"
+ },
+ "copy_minutes": {
+  "value": [
+   45,
+   117,
+   96
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "The typical copy arrives 45 minutes after the original, and the last one after 117 minutes. The largest gap between a copy and the payment before it is 96 minutes."
+ },
+ "copies_july": {
+  "value": [
+   198,
+   198,
+   4
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "Rule for duplicate payments, July (test): 198 with the label, 198 found, 4 marked without the label"
+ },
+ "copies_as_payments_arrive": {
+  "value": [
+   147,
+   198,
+   5
+  ],
+  "source": "notebook on duplicate payments and romance scam series",
+  "as_written_in_the_notebook": "As payments arrive, with the duration: 147 of 198, 5 other payments marked"
+ },
+ "typing_whole_usd": {
+  "value": [
+   77.5,
+   38.6,
+   73.3
+  ],
+  "source": "notebook on typing mistakes",
+  "as_written_in_the_notebook": "77.5% of US dollar typing mistakes are whole amounts, against 38.6% of ordinary US dollar payments. The mix predicts 73.3%."
+ },
+ "typing_limit_1000": {
+  "value": [
+   31.1,
+   12.7
+  ],
+  "source": "notebook on typing mistakes",
+  "as_written_in_the_notebook": "finds 31.1% of the July typing mistakes at 1,000 times the expected amount, where 12.7% of the payments it marks are typing mistakes"
+ },
+ "customer_recall": {
+  "value": 317,
+  "source": "notebook on sender kinds of the anomaly labels (full-file review)",
+  "as_written_in_the_notebook": "CUSTOMER_RECALL 317 records"
+ }
+}
