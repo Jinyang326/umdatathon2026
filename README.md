@@ -25,6 +25,11 @@ We aim to investigate:
 For each proposed rule, we will document its scope, supporting
 evidence, exceptions, and limitations.
 
+The organiser confirms that feature groups are **overlapping business topics**
+chosen by the team. A column can appear on multiple dashboards/slides for its
+structure, meaning or relationships. Our nine current groups are our data-model
+choice. See [organiser clarifications](ORGANISER_CLARIFICATIONS.md).
+
 ## Competition Deliverables
 
 The preliminary-round submission consists of:
@@ -216,8 +221,10 @@ The notebook reads every record in batches of 100,000. It reports:
 - Disagreements between continuity flags and `...` in the route.
 
 Zero currency conversions are valid and require no cleaning.
-The anomaly label `CUSTOMER_RECALL` is present but not defined in the handout;
-its meaning should be clarified with the mentor.
+The organiser has clarified `CUSTOMER_RECALL`: the ordering customer requested
+recall and reimbursement, without having to disclose a reason. The label alone
+does not establish fraud, an input mistake or completed reimbursement. See
+[the recorded clarification](ORGANISER_CLARIFICATIONS.md#customer_recall-is-a-customer-requested-recall).
 
 The initial audit does not establish that every record is correct. Later rule
 notebooks investigate duplicate groups and account/text consistency; their scopes

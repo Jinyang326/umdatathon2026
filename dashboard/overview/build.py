@@ -130,10 +130,10 @@ from_route = [num(banks), num(flag), type_share, num(conv), num(cur)]      # the
 TITLE = 'From the route and the accounts, the recovered rules rebuild most of a July payment'
 SUBTITLE = 'Five columns follow from the route, the duration is almost fully explained, and the amount and the anomaly labels are only partly explained.'
 STRIP = 'RULES LEARNED BEFORE 1 JULY 2023  >  CHECKED ON JULY 2023  |  ROUTE AND ACCOUNTS TAKEN AS RECORDED'
-SUMMARY = ('Nine groups of columns, each with its own rules. Taking the route and the accounts of a July payment as recorded, the rules give five other columns, '
-           'almost all of the duration, and the shape of the payment times. The amount and the anomaly labels are only partly explained.')
+SUMMARY = ('We use nine overlapping business topics. With the July route and accounts supplied, the rules reconstruct five columns, '
+           'most duration variation and timing shapes. Amount values and anomaly labels remain partly explained.')
 STILL_OPEN = ('Who pays whom. Whether a new pair of end banks is Covered or Indirect. The random part of the amount. Anomalies that are a single payment.')
-CARDS = [('9 groups', 'of columns, each with its own rules',
+CARDS = [('9 groups', 'chosen, overlapping business topics',
           'Routing, institutions, currency, duration, amounts, time, parties, party details and anomalies.'),
          (f'{n_july:,}', 'July payments used as the check',
           f'The rules are learned only from the {TOTAL_PAYMENTS - n_july:,} payments before July.'),

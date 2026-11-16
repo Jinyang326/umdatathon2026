@@ -249,8 +249,8 @@ page('payment_errors_dashboard', 'ANOMALIES: PAYMENT ERRORS',
      f'WORKED OUT FROM PAYMENTS BEFORE 1 JULY 2023  >  CHECKED ON JULY 2023  |  {labels["Duplicate payment"]} DUPLICATE PAYMENTS AND {labels["Typing mistake"]:,} TYPING MISTAKES WITH A LABEL',
      (('SUMMARY', 'A duplicate copies every field of an earlier payment: sender, receiver, amount, currency, route and duration. Only the time differs. '
                   'A typing mistake is an ordinary payment whose amount is moved by whole decimal places.'),
-      ('WHAT IS STILL OPEN', f'Which payment gets duplicated or mistyped. The customer recall label ({N["customer_recall"]} payments) is not explained: '
-                             'we found no mark for it.')),
+      ('SELECTION AND CUSTOMER RECALL', f'Duplicate/mistype selection is open. Customer recall ({N["customer_recall"]}): recall and reimbursement requested; '
+                                          'no reason required.')),
      (f'{copies_found} of {copies_labelled}', 'July duplicate payments found', f'{copies_others} others marked. Bars: groups by number of copies.'),
      [(f'{k} cop{"y" if k == "1" else "ies"}', v, f'{v} groups', FILE) for k, v in per_original.items()],
      [(f'{copy_typical} minutes', 'typical copy after the original', f'Every copy within two hours. Last copy: {copy_last} minutes.'),

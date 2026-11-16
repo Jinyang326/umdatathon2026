@@ -1,0 +1,69 @@
+{
+  "base_revision": "3961fec28e73efc73799b58a14c3dcbf5084a13d",
+  "scope": "Organiser semantics and feature-group documentation; no calculation or generator change",
+  "source": "Organiser answers forwarded by user in project conversation; see ORGANISER_CLARIFICATIONS.md",
+  "notebook_execution": "Not rerun for markdown-only edits; existing code and saved outputs verified unchanged",
+  "notebooks": [
+    {
+      "notebook": "read_data.ipynb",
+      "code_sha256": "1564c96e80db404f9ae455c1dbf5574de6f2ec4dc5d5f990a42e945b87e6a22c",
+      "outputs_sha256": "174baf279bb94f15c417f5b7da12ab7bcf10665615ca31e9faeeb02fb10d7570",
+      "code_unchanged": true,
+      "outputs_unchanged": true
+    },
+    {
+      "notebook": "final_rules_rebuild.ipynb",
+      "code_sha256": "e1bc54ce620c751ef076d947be021337b938e6c7ef76993372fd184fc941a881",
+      "outputs_sha256": "d055b7181730d20d57c9e4c3129ac19e830a328d05b13315dd77350d8d69a004",
+      "code_unchanged": true,
+      "outputs_unchanged": true
+    },
+    {
+      "notebook": "standalone_regeneration.ipynb",
+      "code_sha256": "5eb7dfcdb36ad992af33616f9a9b9d5e16151c0eb790c51b9e949664a8cb1e2d",
+      "outputs_sha256": "5f9737460d0406a23bb02416c80002413a8721fde1394c72706d85fb220b55d4",
+      "code_unchanged": true,
+      "outputs_unchanged": true
+    },
+    {
+      "notebook": "R020_typing_mistakes_power_of_ten.ipynb",
+      "code_sha256": "16346d7965167e5bb1289e39e7cf39221381f47009e326e6b4bf598ec778e535",
+      "outputs_sha256": "06e98536e6975bb8830bbbb014f87ecde1723110747b808097202500f5c0c5c7",
+      "code_unchanged": true,
+      "outputs_unchanged": true
+    },
+    {
+      "notebook": "R014_anomaly_rules.ipynb",
+      "code_sha256": "1d3b1fa4ac570fcce3e02714bc76715d0b23a61c5ecc122fe54f9654a39d8971",
+      "outputs_sha256": "2aedd84f50cb5d4c77be01aba512e03e5af0f044f56bd75a94a288a98b8ee50c",
+      "code_unchanged": true,
+      "outputs_unchanged": true
+    }
+  ],
+  "published_numeric_results_changed": false,
+  "historical_run_manifests": "Preserved as execution-time records; full notebook-source hashes include prior markdown",
+  "dashboard": "Payment-errors and Overview pages rebuilt from unchanged aggregate inputs; text and layouts reviewed",
+  "dashboard_aggregate_inputs_unchanged": true,
+  "generator_and_reconstruction_code_unchanged": true,
+  "dashboard_pdf_pages": 1,
+  "dashboard_visual_review": "Passed: two-line clarification fits, labels and charts remain legible",
+  "standalone_graphs": "Previous unchanged graph files retained; only complete page regenerated",
+  "dashboard_pdf_text_check": "Passed after normalizing extracted line breaks",
+  "dashboard_checks": [
+    {
+      "pdf": "dashboard/payment_errors/payment_errors_dashboard.pdf",
+      "pages": 1,
+      "clarified_text_verified": true,
+      "displayed_number_tokens_unchanged": true,
+      "visual_review": "Passed"
+    },
+    {
+      "pdf": "dashboard/overview/overview_dashboard.pdf",
+      "pages": 1,
+      "clarified_text_verified": true,
+      "displayed_number_tokens_unchanged": true,
+      "visual_review": "Passed"
+    }
+  ],
+  "integrated_teammate_revision": "08c0c1559fe3f9f8d02e948d7850d3d48f3bb457"
+}

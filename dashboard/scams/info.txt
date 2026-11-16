@@ -12,7 +12,7 @@ FILES
 - build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place.
 
 WHAT THIS PAGE IS
-A proposed page for the three scam labels: romance scam, CEO scam and account replacement scam. The proposed page for duplicate payments and typing mistakes is in dashboard/payment_errors/. The customer recall label has no rule and is named as open on that other page. The result of all anomaly rules together (67.9% of the 2,127 labelled July payments found) belongs on an overview page, not here.
+A proposed page for the three scam labels: romance scam, CEO scam and account replacement scam. The proposed page for duplicate payments and typing mistakes is in dashboard/payment_errors/. The organiser defines customer recall as an ordering customer's request for recall/reimbursement with no required explanation; it does not establish a scam or mistake and is described separately on the other page. See ORGANISER_CLARIFICATIONS.md at the repository root. The result of all anomaly rules together (67.9% of the 2,127 labelled July payments found) belongs on an overview page, not here. Feature groups can overlap; columns can be reused across coherent business topics.
 
 TITLE
 Scams leave marks in who sends, who receives and how the payments follow

@@ -1,6 +1,9 @@
 # Running and interpreting the reconstruction
 
-`final_rules_rebuild.ipynb` combines the nine feature groups. The dedicated
+`final_rules_rebuild.ipynb` combines our nine overlapping business-topic groups.
+The organiser permits columns to appear in multiple groups and leaves group
+definitions to the team; see [organiser clarifications](ORGANISER_CLARIFICATIONS.md).
+The dedicated
 `amounts_rebuild_test.ipynb` uses the same engine in `notebook_support.py`.
 No downloaded reference code or outside training data enters these calculations.
 
@@ -171,7 +174,11 @@ contain aggregates only.
 Routes, identities, contemporaneous daily-rate estimates and timing totals are
 stated conditions, not generated inputs. Unresolved mechanisms include who pays
 whom, unseen Covered-pair assignments, alternative-currency selection, weekly
-volume, complete text rendering, recipient replacement and CUSTOMER_RECALL.
+volume, complete text rendering, recipient replacement and the selection of
+CUSTOMER_RECALL payments. The organiser now defines CUSTOMER_RECALL as an ordering
+customer's recall/reimbursement request with no required explanation. The reason
+and reimbursement outcome cannot be inferred from the label; a rate-only
+simulation is a baseline rather than a recovered selection process.
 
 ## Separate standalone generation experiment
 

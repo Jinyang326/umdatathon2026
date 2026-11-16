@@ -12,6 +12,8 @@ The generator composes customer/account attributes, payment-network routes, curr
 
 The current interface generates a population at fitted label/type frequencies, then exports its type-by-label counts. It does not yet offer arbitrary class quotas; filtering a generated population is possible, but forcing quotas would require preserving event groups and their constraints.
 
+The organiser permits overlapping business-topic groups: the same field can contribute to account, formatting, amount, routing or anomaly analyses. Our groups are a modelling choice. The organiser also defines `CUSTOMER_RECALL` as an ordering customer's request for recall and reimbursement, with no required explanation. Its meaning is resolved; its reason is unobserved, and the label alone does not imply a scam, error or completed refund. See [the clarification](ORGANISER_CLARIFICATIONS.md).
+
 ## What is fitted and what is approximated
 
 All parameter fitting uses the **7,100,721 records before 1 July 2023**. July was already explored during earlier rule discovery and pilot validation; the later-period comparisons are consistency checks, not blind discovery tests. The pilot exposed missing joint relationships and motivated the endpoint/length and receiver-residence conditionals below. No seed is chosen for the best July score.
@@ -32,7 +34,7 @@ All parameter fitting uses the **7,100,721 records before 1 July 2023**. July wa
 | Romance scams | Fitted 2–8 payment group sizes; individual sender, fresh victim pair, shared activity-weighted receiver pool, about 1.5× amount growth | Supported sequence structure; victim selection, pool dynamics and timing/noise are approximations |
 | Typing mistakes | Pre-July fitted mixture of decimal shifts, applied to generated base amounts | Supported mixture; intended amount is latent, not observed |
 | CEO/account-replacement scams | Receiver pool plus sender constraint for CEO scams | Partial mechanism; victim selection is approximated |
-| Customer recall | Pre-July label rate, otherwise no special mechanism | Unresolved; rate-only injection is a placeholder |
+| Customer recall | Pre-July request-label rate on otherwise base-generated payments | Defined customer-requested recall with an unobserved reason; rate-only selection is an empirical baseline, with dependencies untested |
 
 Faker and NumPy are implementation tools, not evidence of which libraries Swift or Exactpro used. Exactpro's published objective of preserving financial distributions and relationships is a methodological reference; no Exactpro code or outside primary dataset is used here. [Exactpro research description](https://exactpro.com/ideas/research-papers/approach-create-synthetic-financial-transactions-dataset-based-nda-protected).
 

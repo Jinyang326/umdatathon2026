@@ -4,16 +4,18 @@ Baseline: commit `6db2258`, v2 generator and frozen model. Scope: improve fideli
 
 Planning also incorporates the receiver-country follow-up added in commit `3adb903`; its new cells need to be included in the next complete audit.
 
+The subsequent [organiser clarifications](ORGANISER_CLARIFICATIONS.md) confirm that feature groups can overlap and that CUSTOMER_RECALL means an ordering customer's recall/reimbursement request with no required explanation. The definition is resolved. The plan tests observable selection patterns without assigning an unobserved cause or requiring a reason-specific recall mechanism.
+
 ## What can be closed
 
 The supplied fields support further work on global account populations, payment relationships, calendar shapes, route/duration dependencies, amount writing, anomaly event patterns and text representations. These gaps can be measured and potentially reduced without copying original transaction rows.
 
-Some limits require additional evidence: the original random seed and algorithm, original lexical dictionaries, intended amounts before typing mistakes, causal victim selection, independently measured bank service times, the meaning of CUSTOMER_RECALL and a unique absolute scale for ambiguous currencies. A close fitted simulation will not, by itself, establish these facts. Where several mechanisms fit equally well, retain the alternatives and label the result as an approximation.
+Some limits require additional evidence: the original random seed and algorithm, original lexical dictionaries, intended amounts before typing mistakes, causal victim selection, independently measured bank service times, true customer-recall reasons and a unique absolute scale for ambiguous currencies. A close fitted simulation will not, by itself, establish these facts. Where several mechanisms fit equally well, retain the alternatives and label the result as an approximation.
 
 ## 0. Freeze measurement before changing the model
 
 - Preserve v1 and v2 outputs, code and fitted-model hashes. Use `outputs/generation_v2/` as the published baseline; keep raw data, fitted models and generated rows local.
-- Establish a common scorecard covering all nine feature groups. Keep representation accuracy, numerical prediction, distribution gaps, retrospective label agreement and fresh-generation fidelity separate.
+- Establish a common scorecard covering our nine chosen, overlapping business-topic groups. Reuse columns across groups where logically useful; keep representation accuracy, numerical prediction, distribution gaps, retrospective label agreement and fresh-generation fidelity separate, without double-counting reused evidence.
 - Record each metric's period, label filter, role, unit of analysis, denominator, coverage and uncertainty. Use complete event groups for sequence metrics and account/group resampling where dependence matters. Small anomaly counts need intervals, not just point estimates.
 - Fit and select candidates using chronological development splits before July, with cutoff assertions on every fit. Freeze the selected parameters before the July consistency comparison. Those development periods and July have already been explored; neither becomes a new blind test by changing the split.
 - First compare candidates on 1M-row pilots. For final evaluation, run v2 and the candidate at **10M rows for each of seeds 2026, 7 and 42**, with matched configuration and no best-seed selection. The historical 1M secondary runs remain historical evidence.
@@ -88,7 +90,7 @@ Affected studies: R001, R005–R008, R020 and `amounts_rebuild_test.ipynb`.
 
 ## 4. Anomaly event mechanisms
 
-Current evidence: duplicate/romance signatures are strong and prior scam-receiver reuse is close. Victim selection, some within-event timing and CUSTOMER_RECALL remain approximate.
+Current evidence: duplicate/romance signatures are strong and prior scam-receiver reuse is close. Victim selection, some within-event timing and recall-request selection remain approximate. CUSTOMER_RECALL is a defined customer request with an unobserved reason, not a fourth scam type or an unexplained label.
 
 Implementation:
 
@@ -96,7 +98,7 @@ Implementation:
 - Fit romance event starts, gap distributions, amount-growth residuals, receiver reuse and previously observed sender/receiver histories. Separate the first event from subsequent payments and avoid selection based on future group membership.
 - Compare shared scam-receiver activity/first-observation models using complete events, with uncertainty for sparse contexts. Preserve the individual-sender romance and business-sender CEO constraints.
 - For CEO/account replacement, compare selection models using features observable before the event. An association with labels is evidence for a fitted selection model, not identification of why that particular victim was selected.
-- Test explicit hypotheses connecting CUSTOMER_RECALL to earlier payments or mistakes only where the available fields permit it. If no supported relationship emerges, retain the rate-only placeholder and record the missing definition/evidence. Do not invent a recall lifecycle from the label alone.
+- Model CUSTOMER_RECALL as a customer-requested recall/reimbursement label. Keep the fitted pre-July rate as the baseline and assess observable type/amount/calendar associations only where sample sizes permit. The definition supplies no required cause; do not force a link to mistakes or scams. Use a conditional selection model only if earlier/later comparisons support it. Keep true reasons latent and do not invent a recall-request timestamp or completed-reimbursement outcome absent from the schema. The remaining question is selection/dependence, not the label's meaning.
 - Keep label-recovery metrics, synthetic event fidelity and proposed early-monitoring metrics separate. Continue treating unlabelled payments as unknown status.
 
 Acceptance: preserve supported sender and event constraints; improve held-later event-shape/timing diagnostics against v2 where sample sizes support a conclusion. Report results for every anomaly type, including null or inconclusive results. Do not impose a guaranteed detection-recall target or silently redefine an unresolved label.

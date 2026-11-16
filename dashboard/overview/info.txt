@@ -6,10 +6,10 @@ FILES
 - overview_dashboard.pdf: vector one-page dashboard.
 - overview_dashboard.svg: editable vector layout for Figma.
 - data/results_ledger.csv: the results table of the final notebook (the file of the same name in outputs/final/; identical on 16 November 2026). Every number on the page is read from it. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds the page from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place or if a number no longer fits the wording.
+- build.py: rebuilds the page from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The clarified page was rebuilt with Arial. The build stops if a text does not fit its place or if a number no longer fits the wording.
 
 WHAT THIS PAGE IS
-A proposed first page: one line for each of the nine groups of columns, with what the rules of the group say, the July result and what it is compared with.
+A proposed first page: one line for each of our nine chosen, overlapping business-topic groups, with what the rules say, the July result and what it is compared with. The organiser confirms that groups are team-defined and that columns can appear in multiple dashboards/slides. See ORGANISER_CLARIFICATIONS.md at the repository root. This wording update changes no analytical values.
 
 TITLE
 From the route and the accounts, the recovered rules rebuild most of a July payment
