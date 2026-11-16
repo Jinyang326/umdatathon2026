@@ -1,0 +1,85 @@
+{
+ "business_factor": {
+  "value": 7.41,
+  "notebook": "R005",
+  "sentence": "a business sender makes the typical amount about 7.4 times larger (7.41 learned before July), and a business receiver also about 7.4 times (7.41)"
+ },
+ "business_factor_july_sender_receiver": {
+  "value": [
+   7.45,
+   7.38
+  ],
+  "notebook": "R005",
+  "sentence": "Measured on July alone, the two numbers are 7.45 and 7.38"
+ },
+ "country_typical_usd_min_max": {
+  "value": [
+   3,
+   3075
+  ],
+  "notebook": "R005",
+  "sentence": "In the country with the smallest payments, the typical amount is 3 US dollars. In the country with the largest payments, it is 3,075 US dollars."
+ },
+ "sender_countries": {
+  "value": 193,
+  "notebook": "R005",
+  "sentence": "There are 193 sender countries, and half of them have a typical amount between 29 and 280 US dollars."
+ },
+ "euro_countries_typical_usd_min_max": {
+  "value": [
+   54,
+   3075
+  ],
+  "notebook": "R005",
+  "sentence": "From 54 to 3,075 US dollars among the 23 countries that use the euro."
+ },
+ "countries_within_25_percent_in_july": {
+  "value": {
+   "share_percent": 98,
+   "countries": 161
+  },
+  "notebook": "R005",
+  "sentence": "In July, the typical amount of 98% of the 161 countries that could be compared is within 25% of the earlier value."
+ },
+ "receiver_country_explains_percent": {
+  "value": 0.6,
+  "notebook": "R005",
+  "sentence": "The receiver's country explains only 0.6% of the differences between amounts."
+ },
+ "sender_country_and_types_explain_percent": {
+  "value": [
+   13.2,
+   21.7
+  ],
+  "notebook": "R005",
+  "sentence": "The sender's country explains 13.2% of the differences between amounts. The customer types explain another 21.7%."
+ },
+ "within_8_times_share": {
+  "value": "two in three",
+  "notebook": "R006",
+  "sentence": "Two payments in three are within 8 times of their expected amount."
+ },
+ "within_8_times_july_and_expected_percent": {
+  "value": [
+   68.3,
+   68.3
+  ],
+  "notebook": "R006",
+  "sentence": "In July, 68.3% of payments are within 8 times of their expected amount, and the prediction was 68.3%."
+ },
+ "other_features_explain_less_than_percent": {
+  "value": 0.1,
+  "notebook": "R006",
+  "sentence": "The scatter depends on the payment type, the number of banks on the route, the weekday or the hour. | Rejected. Each of these explains less than 0.1% of the scatter."
+ },
+ "no_cents_percent": {
+  "value": 39,
+  "notebook": "R008",
+  "sentence": "about 39% of amounts have no cents"
+ },
+ "round_by_accident_percent": {
+  "value": 0.2,
+  "notebook": "R008",
+  "sentence": "only about 0.2% of payments would look round by accident"
+ }
+}

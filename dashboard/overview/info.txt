@@ -1,0 +1,34 @@
+OVERVIEW DASHBOARD | DRAFT 2 | 16 NOV 2026
+(The page carries no rule codes, notebook names or file names.)
+
+FILES
+- overview_dashboard.png: complete 16:9 preview (2400 x 1350).
+- overview_dashboard.pdf: vector one-page dashboard.
+- overview_dashboard.svg: editable vector layout for Figma.
+- data/results_ledger.csv: the results table of the final notebook (the file of the same name in outputs/final/; identical on 16 November 2026). Every number on the page is read from it. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds the page from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place or if a number no longer fits the wording.
+
+WHAT THIS PAGE IS
+A proposed first page: one line for each of the nine groups of columns, with what the rules of the group say, the July result and what it is compared with.
+
+TITLE
+From the route and the accounts, the recovered rules rebuild most of a July payment
+
+HOW TO READ THE RESULT COLUMN
+Three kinds of score are shown and they are not added into one number.
+Blue: share of July payments where the rule gives the recorded value (Routing, Currency, Parties, Party details).
+Orange: share of the differences between July payments that the rule explains (Duration, Amounts, Time).
+Dark grey: share of the labelled July payments that the marks find (Anomalies).
+Black mark on a bar: a simpler guess, where one was tested (for example the number of banks alone for Duration).
+Institutions has no bar: the result is a share that stays the same before July and in July (about 5% at each end).
+
+SCOPE
+The rules are learned from the 7,100,721 payments before 1 July 2023 and checked on the 2,899,279 July payments (2,897,152 without an anomaly label and 2,127 with one). Each check takes the recorded route and accounts of a payment as given. Party details are checked on the whole file.
+July was seen while the rules were being found, so the July check shows that a rule is stable; it is not a blind test.
+
+WHAT DRAFT 2 CHANGED FROM DRAFT 1
+1. The Party details line no longer names a column of the file ("match the tagged details").
+2. The sentence "no payment file is generated from scratch" is removed from the check column: the repository now also holds a standalone generator. This page does not report on that generator.
+
+NOT ON THIS PAGE
+The anomaly result of 67.9% (1,445 of 2,127 labelled July payments) counts a series once it is complete. The results table also holds how many payments are marked while a series is still arriving (romance scam 624 of 785, duplicate payments 147 of 198). The page does not show these two numbers.

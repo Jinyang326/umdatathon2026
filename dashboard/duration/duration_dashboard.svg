@@ -3,7 +3,7 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#0866FF"/>
 <text x="48.00" y="37.00" font-family="Arial, sans-serif" font-size="14" fill="#0866FF" font-weight="700" text-anchor="start">UMDAC DATATHON 2026</text>
 <text x="1552.00" y="37.00" font-family="Arial, sans-serif" font-size="13" fill="#526681" font-weight="700" text-anchor="end">DURATION</text>
-<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">Which banks are on the route, not how many, decides how long a payment takes</text>
+<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="34.5" fill="#10243E" font-weight="700" text-anchor="start">Which banks are on the route, far more than how many, decides how long a payment takes</text>
 <text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">The speed of a route is set by the speed of its banks, not by the number of banks: a fast bank adds seconds, a slow bank adds minutes.</text>
 <text x="48.00" y="149.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="700" text-anchor="start">BANK TIMES WORKED OUT FROM PAYMENTS BEFORE 1 JULY 2023  &gt;  CHECKED ON JULY 2023  |  PAYMENTS WITHOUT AN ANOMALY LABEL</text>
 <rect x="48.00" y="166.00" width="1504.00" height="82.00" rx="7" fill="#E4EEFD"/>
@@ -141,89 +141,89 @@
 <text x="686.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">step is ten times longer.</text>
 <rect x="1104.00" y="376.00" width="448.00" height="384.00" rx="9" fill="#FFFFFF"/>
 <text x="1124.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">03  The slowest and the fastest banks</text>
-<text x="1124.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Bank code and the time the bank adds. Ranked: 1,288 banks with 1,000 or</text>
-<text x="1124.00" y="447.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">more payments before July and a steady time.</text>
+<text x="1124.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Each row is one bank: its country and the time it adds. Ranked: 1,288 banks</text>
+<text x="1124.00" y="447.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">with 1,000 or more payments before July and a steady time.</text>
 <rect x="1124.00" y="465.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
 <text x="1140.00" y="474.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Slowest 10</text>
 <text x="1138.00" y="498.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">1</text>
-<text x="1148.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0630US30</text>
+<text x="1148.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">United States</text>
 <text x="1314.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 48 min</text>
 <line x1="1124.00" y1="505.00" x2="1314.00" y2="505.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="520.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">2</text>
-<text x="1148.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0126JPJ0</text>
+<text x="1148.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Japan</text>
 <text x="1314.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 47 min</text>
 <line x1="1124.00" y1="527.00" x2="1314.00" y2="527.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="542.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">3</text>
-<text x="1148.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0882US30</text>
+<text x="1148.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">United States</text>
 <text x="1314.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 44 min</text>
 <line x1="1124.00" y1="549.00" x2="1314.00" y2="549.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="564.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">4</text>
-<text x="1148.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0038DEF0</text>
+<text x="1148.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Germany</text>
 <text x="1314.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 39 min</text>
 <line x1="1124.00" y1="571.00" x2="1314.00" y2="571.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="586.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">5</text>
-<text x="1148.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0141DEF0</text>
+<text x="1148.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Germany</text>
 <text x="1314.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 37 min</text>
 <line x1="1124.00" y1="593.00" x2="1314.00" y2="593.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="608.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">6</text>
-<text x="1148.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0015MCM0</text>
+<text x="1148.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Monaco</text>
 <text x="1314.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 32 min</text>
 <line x1="1124.00" y1="615.00" x2="1314.00" y2="615.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="630.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">7</text>
-<text x="1148.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0285GB20</text>
+<text x="1148.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">United Kingdom</text>
 <text x="1314.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 26 min</text>
 <line x1="1124.00" y1="637.00" x2="1314.00" y2="637.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="652.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">8</text>
-<text x="1148.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0005LUL0</text>
+<text x="1148.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Luxembourg</text>
 <text x="1314.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 23 min</text>
 <line x1="1124.00" y1="659.00" x2="1314.00" y2="659.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="674.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">9</text>
-<text x="1148.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0139HKH0</text>
+<text x="1148.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Hong Kong</text>
 <text x="1314.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 20 min</text>
 <line x1="1124.00" y1="681.00" x2="1314.00" y2="681.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1138.00" y="696.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">10</text>
-<text x="1148.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0110GB20</text>
+<text x="1148.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">United Kingdom</text>
 <text x="1314.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">1 h 18 min</text>
 <rect x="1342.00" y="465.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="1358.00" y="474.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Fastest 10</text>
 <text x="1356.00" y="498.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">1</text>
-<text x="1366.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0214FRP0</text>
+<text x="1366.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">France</text>
 <text x="1532.00" y="498.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">0.7 sec</text>
 <line x1="1342.00" y1="505.00" x2="1532.00" y2="505.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="520.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">2</text>
-<text x="1366.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0091HKH0</text>
+<text x="1366.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Hong Kong</text>
 <text x="1532.00" y="520.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">2.6 sec</text>
 <line x1="1342.00" y1="527.00" x2="1532.00" y2="527.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="542.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">3</text>
-<text x="1366.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0018KWK0</text>
+<text x="1366.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Kuwait</text>
 <text x="1532.00" y="542.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">2.9 sec</text>
 <line x1="1342.00" y1="549.00" x2="1532.00" y2="549.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="564.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">4</text>
-<text x="1366.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0044KYK0</text>
+<text x="1366.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Cayman Islands</text>
 <text x="1532.00" y="564.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.1 sec</text>
 <line x1="1342.00" y1="571.00" x2="1532.00" y2="571.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="586.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">5</text>
-<text x="1366.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0011TJ20</text>
+<text x="1366.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Tajikistan</text>
 <text x="1532.00" y="586.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.4 sec</text>
 <line x1="1342.00" y1="593.00" x2="1532.00" y2="593.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="608.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">6</text>
-<text x="1366.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0004EE20</text>
+<text x="1366.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Estonia</text>
 <text x="1532.00" y="608.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.4 sec</text>
 <line x1="1342.00" y1="615.00" x2="1532.00" y2="615.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="630.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">7</text>
-<text x="1366.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0091SAR0</text>
+<text x="1366.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Saudi Arabia</text>
 <text x="1532.00" y="630.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.5 sec</text>
 <line x1="1342.00" y1="637.00" x2="1532.00" y2="637.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="652.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">8</text>
-<text x="1366.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0018OMR0</text>
+<text x="1366.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Oman</text>
 <text x="1532.00" y="652.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.5 sec</text>
 <line x1="1342.00" y1="659.00" x2="1532.00" y2="659.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="674.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">9</text>
-<text x="1366.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0089LUL0</text>
+<text x="1366.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Luxembourg</text>
 <text x="1532.00" y="674.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.6 sec</text>
 <line x1="1342.00" y1="681.00" x2="1532.00" y2="681.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="1356.00" y="696.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="end">10</text>
-<text x="1366.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">0002COB0</text>
+<text x="1366.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Colombia</text>
 <text x="1532.00" y="696.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">3.6 sec</text>
 <text x="1124.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">In July each of these 20 banks took the same time as before July, within</text>
 <text x="1124.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">about 1 second.</text>

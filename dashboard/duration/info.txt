@@ -1,4 +1,4 @@
-DURATION DASHBOARD | HANDOFF, VERSION 4 | 16 NOV 2026
+DURATION DASHBOARD | HANDOFF, VERSION 5 | 16 NOV 2026
 (Rules R015 and R002. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
 
 FILES
@@ -8,33 +8,39 @@ FILES
 - graph_01_slow_bank_by_route_length.png / .svg / .pdf: the first graph on its own.
 - graph_02_bank_time_groups.png / .svg / .pdf: the second graph on its own.
 - graph_03_bank_ranking.png / .svg / .pdf: the third graph on its own.
-- data/: the aggregate files every number on the page is read from. No payment rows. One file (graph_03_bank_ranking.csv) holds 20 bank codes.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
 - build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files in this zip were built with Liberation Sans.
 
-BANK CODES: READ BEFORE SHARING
-Graph 03 prints 20 bank codes from the dataset, and data/graph_03_bank_ranking.csv holds the same 20 codes. Our notebooks print no bank codes, and the competition rules do not allow passing the dataset to third parties (Rules 2.2 and 2.3 as recorded in our notes). The submitted PDF goes to the organisers.
-This folder is in the team repository under dashboard/duration/. The repository is private: on 16 November 2026 it could not be read without signing in. Before the repository is made public or shared outside the team, remove the dashboard files, graph 03 and its CSV, or mask the bank codes.
+BANK CODES
+Since version 5 the page and its data print no bank codes. Graph 03 shows each of its 20 banks by the country of the bank, and the bank code column is removed from data/graph_03_bank_ranking.csv.
+Versions 1 to 4 of graph 03 and of that file held the 20 codes. They are still in the earlier commits of the repository. If the repository is ever made public or shared outside the team, the history has to be cleaned as well.
 
-THE FOUR VERSIONS
+THE FIVE VERSIONS
 Version 1 (first handoff): reports the outcome of the July test. Title "Bank identity predicts duration better than bank count"; four score cards; two graphs of the share within 30 seconds.
 Version 2: same design, content rearranged so that the rule comes first.
 Version 3: version 2 made lighter (fewer words, taller graphs, the headline comparison drawn as two bars).
-Version 4 (this one): version 3 with plain wording and a ranking of banks.
+Version 4: version 3 with plain wording and a ranking of banks.
+Version 5 (this one): version 4 with a more exact title and without bank codes.
+
+WHAT VERSION 5 CHANGED FROM VERSION 4
+1. Title: "not how many" is now "far more than how many". The number of banks is not without effect: on its own it explains 2.19% of the differences between July durations, against 98.16% for which banks are on the route.
+2. Graph 03 shows the country of each bank in place of its bank code. Two banks of one country are two rows. The times are unchanged.
+3. data/graph_03_bank_ranking.csv has no bank code column any more. No other number or file changed.
 
 WHAT VERSION 4 CHANGED FROM VERSION 3
 1. The line under the title is now: "The speed of a route is set by the speed of its banks, not by the number of banks: a fast bank adds seconds, a slow bank adds minutes."
 2. No rule codes on the page. The blue band is labelled "Summary" and "Why more banks usually means a longer payment". The header says "Duration" only. The footer names the data file, not our notebooks.
 3. The word "fitted" is not used on the page. The page says "bank time" or "the time a bank adds". It says in two places that the bank times were worked out by us: the strip under the title ("bank times worked out from payments before 1 July 2023") and the limits column ("worked out, not given in the file").
-4. New graph 03: the 10 slowest and the 10 fastest banks, by bank code.
+4. New graph 03: the 10 slowest and the 10 fastest banks (by bank code in version 4; by country of the bank since version 5).
 5. The graph row now has three cards. Graph 01 is narrower and the names of its two lines are inside the graph.
 "Confidence: High" stays on the page, in plain words, because the judging criteria score the stated confidence of a rule (criterion 1.5 in our notes).
 
 TITLE
-Which banks are on the route, not how many, decides how long a payment takes
+Which banks are on the route, far more than how many, decides how long a payment takes
 
 WHERE THE TITLE IS SHOWN ON THE PAGE
-"Which banks, not how many": the two bars in the first card (98.16% against 2.19%), and graph 01, where payments with the same number of banks end up slow or not depending on whether a slow bank is on the route.
-"Which banks" in detail: graph 02 (a bank is either fast or slow), the second card (5 seconds against 22 minutes) and graph 03 (the slowest and the fastest banks by code).
+"Which banks, far more than how many": the two bars in the first card (98.16% against 2.19%), and graph 01, where payments with the same number of banks end up slow or not depending on whether a slow bank is on the route.
+"Which banks" in detail: graph 02 (a bank is either fast or slow), the second card (5 seconds against 22 minutes) and graph 03 (the slowest and the fastest banks, shown by country).
 
 DOES THE DATASET SAY WHICH BANK IS SLOW?
 No. The file gives, for each payment, the banks on the route (BIC8_PATH), the number of banks (PARTICIPANT_COUNT) and the total duration (TOTAL_DURATION). It has no time or speed for a bank. The time of each bank was worked out from the durations of payments before July; this is the reverse-engineered part.
@@ -106,7 +112,7 @@ SOURCES
 R015_duration_bank_times.ipynb and R002_payment_duration.ipynb in the team repository (as of commit 998aef8 on main, 16 November 2026).
 outputs/r015/review_jinyang/fair_common_cohort_comparison.csv and length_type_and_correction_checks.csv (here: data/r015_fair_comparison.csv and data/r015_type_length_checks.csv).
 outputs/r002/research_summary.json, matched_replication_20261116.json and overall_duration_summary.csv (here: data/r002_validation.json, data/r002_later_check.json, data/duration_by_participants.csv; the last two are not used on the page).
-data/graph_01_slow_bank_by_route_length.csv, data/graph_02_bank_time_groups.csv, data/r015_rule_numbers.json, data/graph_03_bank_ranking.csv and data/graph_03_bank_ranking_summary.json were written by running the code of R015_duration_bank_times.ipynb (sections 1, 3, 5 and 6) on the payment file and saving only aggregates, plus the 20 bank codes of graph 03.
+data/graph_01_slow_bank_by_route_length.csv, data/graph_02_bank_time_groups.csv, data/r015_rule_numbers.json, data/graph_03_bank_ranking.csv and data/graph_03_bank_ranking_summary.json were written by running the code of R015_duration_bank_times.ipynb (sections 1, 3, 5 and 6) on the payment file and saving only aggregates. The bank code column that the notebook code produces for graph 03 was removed from the saved file.
 The bank-time rule is R015 (it was R016 until 16 November). R016 now names the study of duplicate and romance series.
 GitHub: https://github.com/Jinyang326/umdatathon2026
 

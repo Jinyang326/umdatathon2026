@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F1F6FC"/>
+<rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#0866FF"/>
+<text x="48.00" y="37.00" font-family="Arial, sans-serif" font-size="14" fill="#0866FF" font-weight="700" text-anchor="start">UMDAC DATATHON 2026</text>
+<text x="1552.00" y="37.00" font-family="Arial, sans-serif" font-size="13" fill="#526681" font-weight="700" text-anchor="end">OVERVIEW</text>
+<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">From the route and the accounts, the recovered rules rebuild most of a July payment</text>
+<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">Five columns follow from the route, the duration is almost fully explained, and the amount and the anomaly labels are only partly explained.</text>
+<text x="48.00" y="149.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="700" text-anchor="start">RULES LEARNED BEFORE 1 JULY 2023  &gt;  CHECKED ON JULY 2023  |  ROUTE AND ACCOUNTS TAKEN AS RECORDED</text>
+<rect x="48.00" y="166.00" width="1504.00" height="82.00" rx="7" fill="#E4EEFD"/>
+<text x="67.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">SUMMARY</text>
+<text x="67.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Nine groups of columns, each with its own rules. Taking the route and the accounts of a July payment as recorded, the rules give five other</text>
+<text x="67.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">columns, almost all of the duration, and the shape of the payment times. The amount and the anomaly labels are only partly explained.</text>
+<text x="915.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">WHAT IS STILL OPEN</text>
+<text x="915.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Who pays whom. Whether a new pair of end banks is Covered or Indirect. The random part of the amount.</text>
+<text x="915.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Anomalies that are a single payment.</text>
+<rect x="48.00" y="262.00" width="489.33" height="108.00" rx="9" fill="#FFFFFF"/>
+<text x="67.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">9 groups</text>
+<text x="67.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">of columns, each with its own rules</text>
+<text x="67.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Routing, institutions, currency, duration, amounts, time, parties, party details and</text>
+<text x="67.00" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">anomalies.</text>
+<rect x="555.33" y="262.00" width="489.33" height="108.00" rx="9" fill="#FFFFFF"/>
+<text x="574.33" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">2,899,279</text>
+<text x="574.33" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">July payments used as the check</text>
+<text x="574.33" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The rules are learned only from the 7,100,721 payments before July.</text>
+<rect x="1062.67" y="262.00" width="489.33" height="108.00" rx="9" fill="#FFFFFF"/>
+<text x="1081.67" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#0866FF" font-weight="700" text-anchor="start">5 columns</text>
+<text x="1081.67" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">follow from the route</text>
+<text x="1081.67" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Number of banks, gap flag, payment type, conversions and currency: right for 93.4%</text>
+<text x="1081.67" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">to 100% of July payments.</text>
+<rect x="48.00" y="384.00" width="1504.00" height="380.00" rx="9" fill="#FFFFFF"/>
+<text x="68.00" y="415.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">01  What the rules give for a July payment, group by group</text>
+<rect x="68.00" y="433.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="84.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Payments where the rule gives the recorded value</text>
+<rect x="376.81" y="433.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="392.81" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Differences between payments explained</text>
+<rect x="638.28" y="433.00" width="10.00" height="10.00" rx="0" fill="#526681"/>
+<text x="654.28" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Labelled payments found</text>
+<rect x="817.37" y="430.00" width="2.50" height="16.00" rx="0" fill="#10243E"/>
+<text x="828.37" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">A simpler guess, where one was tested</text>
+<text x="68.00" y="472.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">GROUP</text>
+<text x="206.00" y="472.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">WHAT THE RULE SAYS</text>
+<text x="718.00" y="472.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">RESULT</text>
+<text x="1074.00" y="472.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">COMPARED WITH, AND SCOPE</text>
+<line x1="68.00" y1="481.00" x2="1532.00" y2="481.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="512.33" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Routing</text>
+<text x="206.00" y="512.33" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Number of banks, gap flag and payment type follow from the route.</text>
+<rect x="718.00" y="501.33" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="501.33" width="230.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="960.00" y="512.33" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">100% right</text>
+<text x="1074.00" y="512.33" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Payment type: where the pair of end banks was seen before July (96.3%).</text>
+<line x1="68.00" y1="522.67" x2="1532.00" y2="522.67" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="541.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Institutions</text>
+<text x="206.00" y="541.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">The customer&#x27;s bank is missing from the route in about 5% of payments, at each end.</text>
+<text x="718.00" y="541.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">4.97% and 4.96% in July</text>
+<text x="1074.00" y="541.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Before July: 4.96% and 4.97%. Which payments miss a bank is open.</text>
+<line x1="68.00" y1="551.33" x2="1532.00" y2="551.33" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="569.67" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Currency</text>
+<text x="206.00" y="569.67" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Conversions = currency borders crossed on the route. Currency = first bank&#x27;s country.</text>
+<rect x="718.00" y="558.67" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="558.67" width="230.00" height="14.00" rx="3" fill="#0866FF"/>
+<rect x="895.62" y="555.67" width="2.50" height="20.00" rx="0" fill="#10243E"/>
+<text x="960.00" y="569.67" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">100.0% right</text>
+<text x="1074.00" y="569.67" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">All but 14 payments. Guess from route length: 77.8%. Currency: 93.4% right.</text>
+<line x1="68.00" y1="580.00" x2="1532.00" y2="580.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="598.33" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Duration</text>
+<text x="206.00" y="598.33" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">A payment takes about as long as the times of its banks added together.</text>
+<rect x="718.00" y="587.33" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="587.33" width="225.77" height="14.00" rx="3" fill="#E77C08"/>
+<rect x="721.79" y="584.33" width="2.50" height="20.00" rx="0" fill="#10243E"/>
+<text x="960.00" y="598.33" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">98.2% explained</text>
+<text x="1074.00" y="598.33" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Number of banks alone: 2.2%. 83.9% of durations within 30 seconds.</text>
+<line x1="68.00" y1="608.67" x2="1532.00" y2="608.67" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="627.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Amounts</text>
+<text x="206.00" y="627.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Customer types, sender country and sender bank set the typical amount.</text>
+<rect x="718.00" y="616.00" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="616.00" width="88.16" height="14.00" rx="3" fill="#E77C08"/>
+<rect x="766.81" y="613.00" width="2.50" height="20.00" rx="0" fill="#10243E"/>
+<text x="960.00" y="627.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">38.3% explained</text>
+<text x="1074.00" y="627.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Customer types alone: 21.8%. The remaining variation is not explained.</text>
+<line x1="68.00" y1="637.33" x2="1532.00" y2="637.33" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="655.67" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Time</text>
+<text x="206.00" y="655.67" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">A fixed weekday shape, and one daily curve moved by whole hours for each country.</text>
+<rect x="718.00" y="644.67" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="644.67" width="229.81" height="14.00" rx="3" fill="#E77C08"/>
+<rect x="893.86" y="641.67" width="2.50" height="20.00" rx="0" fill="#10243E"/>
+<text x="960.00" y="655.67" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">99.9% explained</text>
+<text x="1074.00" y="655.67" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">One curve for all countries: 77.0%. The total of each week is not explained.</text>
+<line x1="68.00" y1="666.00" x2="1532.00" y2="666.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="684.33" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Parties</text>
+<text x="206.00" y="684.33" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">An account keeps its customer type and its country.</text>
+<rect x="718.00" y="673.33" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="673.33" width="230.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="960.00" y="684.33" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">100% right</text>
+<text x="1074.00" y="684.33" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Accounts seen before July: 84.9% of July records (type), 68.7% (country).</text>
+<line x1="68.00" y1="694.67" x2="1532.00" y2="694.67" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="713.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Party details</text>
+<text x="206.00" y="713.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Account pattern, IBAN length, city length and sender country match the tagged details.</text>
+<rect x="718.00" y="702.00" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="702.00" width="230.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="960.00" y="713.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">100% right</text>
+<text x="1074.00" y="713.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Whole file, where the tags state them. Free text is not re-created.</text>
+<line x1="68.00" y1="723.33" x2="1532.00" y2="723.33" stroke="#DCE6F2" stroke-width="1"/>
+<text x="68.00" y="741.67" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Anomalies</text>
+<text x="206.00" y="741.67" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Labels leave marks: copies, rising series, known scam receivers, a moved decimal point.</text>
+<rect x="718.00" y="730.67" width="230.00" height="14.00" rx="3" fill="#DCE6F2"/>
+<rect x="718.00" y="730.67" width="156.25" height="14.00" rx="3" fill="#526681"/>
+<text x="960.00" y="741.67" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">67.9% found</text>
+<text x="1074.00" y="741.67" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Romance 785 of 785, duplicates 198 of 198. Unlabelled left unmarked: 99.89%.</text>
+<line x1="48.00" y1="778.00" x2="1552.00" y2="778.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="801.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">How to read the scores</text>
+<text x="48.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Three kinds, not added into one number: payments with the right value, differences</text>
+<text x="48.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">between payments explained, labelled payments found.</text>
+<text x="568.00" y="801.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Check on July  |  Confidence: High, within each scope</text>
+<text x="568.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Rules are learned before 1 July 2023 and checked on July. Each check takes the</text>
+<text x="568.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">recorded route and accounts of a payment as given.</text>
+<text x="1084.00" y="801.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Limits</text>
+<text x="1084.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Synthetic data. July was seen while the rules were being found, so it checks stability</text>
+<text x="1084.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">and is not a blind test. No anomaly label does not mean confirmed normal.</text>
+<line x1="48.00" y1="851.00" x2="1552.00" y2="851.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="869.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Scores from the 2,899,279 July payments: 2,897,152 without an anomaly label and 2,127 with one. Amount differences are measured on a logarithmic scale. Party details are checked on the whole file.</text>
+<text x="48.00" y="887.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Source: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.</text>
+</svg>

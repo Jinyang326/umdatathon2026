@@ -142,7 +142,7 @@ assert nums['pair_delays_above_600_seconds_percent'] < 1, 'the wording "about te
 coverage = 100 * n_all / n_july
 
 # ---------------------------------------------------------------- the words on the page
-TITLE = 'Which banks are on the route, not how many, decides how long a payment takes'
+TITLE = 'Which banks are on the route, far more than how many, decides how long a payment takes'
 SUBTITLE = 'The speed of a route is set by the speed of its banks, not by the number of banks: a fast bank adds seconds, a slow bank adds minutes.'
 STRIP = 'BANK TIMES WORKED OUT FROM PAYMENTS BEFORE 1 JULY 2023  >  CHECKED ON JULY 2023  |  PAYMENTS WITHOUT AN ANOMALY LABEL'
 RULE_R015 = ("A payment takes about as long as the times of the banks on its route added together. Each bank is either fast or slow, "
@@ -235,11 +235,15 @@ def bank_groups_chart(p, x0, y0, w, h):
     p.para(x, y0 + h - 38, f'Dashed line: {limit:.0f} seconds, the limit between fast and slow. Each axis step is ten times longer.', w - 40, 12, 16, max_lines=2)
 
 
+BANK_COUNTRY = {'CO': 'Colombia', 'DE': 'Germany', 'EE': 'Estonia', 'FR': 'France', 'GB': 'United Kingdom', 'HK': 'Hong Kong', 'JP': 'Japan', 'KW': 'Kuwait',
+                'KY': 'Cayman Islands', 'LU': 'Luxembourg', 'MC': 'Monaco', 'OM': 'Oman', 'SA': 'Saudi Arabia', 'TJ': 'Tajikistan', 'US': 'United States'}
+
+
 def ranking_chart(p, x0, y0, w, h):
-    """Which banks: the 10 slowest and the 10 fastest, by bank code, among the banks whose time is best supported."""
+    """Which banks: the 10 slowest and the 10 fastest among the banks whose time is best supported. A bank is shown by its country; no bank code is printed."""
     x = x0 + 20
     p.text(x, y0 + 31, '03  The slowest and the fastest banks', 20, bold=True, fit=w - 40)
-    p.para(x, y0 + 55, f"Bank code and the time the bank adds. Ranked: {rank_info['banks_listed_from']:,} banks with "
+    p.para(x, y0 + 55, f"Each row is one bank: its country and the time it adds. Ranked: {rank_info['banks_listed_from']:,} banks with "
                        f"{rank_info['minimum_two_bank_payments_before_july']:,} or more payments before July and a steady time.", w - 40, 12, 16, max_lines=2)
     gap = 28; col_w = (w - 40 - gap) / 2
     for k, (name, col) in enumerate((('slowest', O), ('fastest', B))):
@@ -249,7 +253,7 @@ def ranking_chart(p, x0, y0, w, h):
         for i, r in enumerate(part):
             y = y0 + 122 + i * 22
             p.text(cx + 14, y, r['rank'], 12, M, anchor='end')
-            p.text(cx + 24, y, r['bank_code'], 12.5, INK)
+            p.text(cx + 24, y, BANK_COUNTRY[r['country_code']], 12.5, INK, fit=col_w - 24 - 8 - width(clock(float(r['bank_time_seconds'])), 12.5, True))
             p.text(cx + col_w, y, clock(float(r['bank_time_seconds'])), 12.5, INK, True, 'end')
             if i < len(part) - 1: p.line(cx, y + 7, cx + col_w, y + 7)
     p.para(x, y0 + h - 38, f'In July each of these 20 banks took the same time as before July, within about {worst_july_difference:.0f} second.', w - 40, 12, 16, max_lines=2)
@@ -258,7 +262,7 @@ def ranking_chart(p, x0, y0, w, h):
 # ---------------------------------------------------------------- the dashboard page
 p = Page('duration_dashboard', 1600, 900); p.box(0, 0, 1600, 900, BG); p.box(0, 0, 12, 900, B)
 p.text(48, 37, 'UMDAC DATATHON 2026', 14, B, True); p.text(1552, 37, 'DURATION', 13, M, True, 'end')
-p.text(48, 87, TITLE, 35, bold=True, fit=1504)
+p.text(48, 87, TITLE, 34.5, bold=True, fit=1504)       # half a point smaller than on the other pages: the longer title of version 5 has to fit the width
 p.text(48, 119, SUBTITLE, 18, M, fit=1504)
 p.text(48, 149, STRIP, 11.5, M, True)
 
@@ -309,8 +313,8 @@ p.save(1.5)
 for name, draw, _, w in GRAPHS:
     q = Page(name, w, 384); q.box(0, 0, w, 384, WHITE); draw(q, 0, 0, w, 384); q.save(3)
 
-with zipfile.ZipFile(P / 'duration_handoff_v4.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(P / 'duration_handoff.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(P.rglob('*')):
         if f.is_file() and f.suffix != '.zip' and '__pycache__' not in f.parts:
             z.write(f, f.relative_to(P))
-print(P / 'duration_handoff_v4.zip')
+print(P / 'duration_handoff.zip')
