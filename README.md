@@ -54,6 +54,38 @@ Both use `notebook_support.py` and export aggregate evidence. See
 and validation conditions. Jinyang's completed R009/R010 formatting refinements
 retain **Supported / High within their explicit scopes**.
 
+## Notebooks
+
+One line per notebook. R001 to R020 are the rule numbers used in the team's records.
+
+| Notebook | Rules | Feature group | What it shows |
+|---|---|---|---|
+| `read_data.ipynb` | – | All | Structure and quality checks on all records. |
+| `R001_payment_amounts.ipynb` | R001 | Amounts | Payments between two businesses are the largest, payments between two individuals the smallest. |
+| `R002_payment_duration.ipynb` | R002 | Duration | With more banks on the route, the typical duration is usually longer (a direction, with exceptions). |
+| `R003_covered_or_indirect.ipynb` | R003 | Routing | With three or more banks, the first and the last bank together decide whether a payment is Covered or Indirect. |
+| `R004_currency_conversions.ipynb` | R004 | Currency | The number of conversions is the number of times the route crosses from one currency zone into another. |
+| `R005_sender_country_level.ipynb` | R005 | Amounts | Each sender country has its own typical amount; a business sender or receiver multiplies it by about 7.4. |
+| `R006_random_remainder.ipynb` | R006 | Amounts | Around the expected amount, the real amounts are scattered in one bell curve on a logarithmic scale. |
+| `R007_rate_of_the_day.ipynb` | R007 | Currency | Amounts are chosen in the currency of the payment and converted with one rate per currency and day. |
+| `R008_round_numbers.ipynb` | R008 | Amounts | In the currency of the payment, many amounts have no cents or are round amounts. |
+| `R009_R010_party_text_patterns.ipynb`, `R009_R010_format_followup.ipynb` | R009, R010 | Party details | `TOKENS` states the account pattern, the IBAN length and the city length of the party texts; a limit of 35 characters per line does not hold; structured names and addresses fit one cut after 33 characters. |
+| `R011_route_gaps.ipynb` | R011 | Routing | The mark `...` in a route is not a bank; the flag is N exactly when a route has a mark. |
+| `R012_account_profiles.ipynb` | R012 | Parties | An account keeps its customer type and its country when it appears again in the same role. |
+| `R013_arrival_timing.ipynb` | R013 | Time | Weekdays are busier than weekends, and each sender country has its own busy hours. |
+| `R014_anomaly_rules.ipynb` | R014 | Anomalies | Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts. |
+| `R015_duration_bank_times.ipynb` | R015 | Duration | A fitted time for each bank on the route explains the duration (and the trend of R002). |
+| `R016_duplicate_and_romance_series.ipynb` | R016 | Anomalies | Duplicate payments and romance scams are groups of payments that can be found without the label once a group is complete. |
+| `R017_missing_customer_bank.ipynb` | R017 | Institutions | In about 5% of payments the customer's own bank is missing from the route, at each end and by chance. |
+| `R018_currency_of_first_bank.ipynb` | R018 | Currency | The currency is the home currency of the country of the first bank on the route (93.4% of payments). |
+| `R019_scam_receiver_pool.ipynb` | R019 | Anomalies | The three scam types send their money to one shared pool of receiver accounts. |
+| `R020_typing_mistakes_power_of_ten.ipynb` | R020 | Anomalies | A typing mistake moves the decimal point of an ordinary amount. |
+| `amounts_rebuild_test.ipynb` | R001, R005 to R008 | Amounts | Re-creates the July amounts from the amount rules. |
+| `final_rules_rebuild.ipynb` | All | All | Re-creates every feature group from its rules, checks each on July, and lists what is not explained. |
+
+Charts are saved in `outputs/`, one folder per rule (`outputs/r001/` to
+`outputs/r020/`), plus `outputs/final/` for the ten charts of the final notebook.
+
 ## Project Structure
 
 ```text
