@@ -54,6 +54,12 @@ Both use `notebook_support.py` and export aggregate evidence. See
 and validation conditions. Jinyang's completed R009/R010 formatting refinements
 retain **Supported / High within their explicit scopes**.
 
+The complete local audit runs all 23 notebooks in fresh kernels through
+`scripts/run_all_notebooks.py`; setup and comparison requirements are documented
+in [RECONSTRUCTION.md](RECONSTRUCTION.md#complete-local-notebook-audit).
+The [16 November execution record](reviews/local_rerun_20261116.md) verifies
+23/23 successful notebooks and unchanged analytical results after row alignment.
+
 ## Notebooks
 
 One line per notebook. R001 to R020 are the rule numbers used in the team's records.

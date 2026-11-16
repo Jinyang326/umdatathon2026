@@ -79,6 +79,69 @@ The tests check empirical-CDF ties, unequal sample sizes and tail jumps, plus
 separate accuracy/coverage denominators and invalid ledger counts. Full execution
 also checks the source population and paired evaluation cohorts.
 
+## Complete local notebook audit
+
+`scripts/run_all_notebooks.py` executes all 23 notebooks, including every cell of
+`read_data.ipynb`, in fresh kernels in a separately prepared checkout. It runs the
+formatting follow-up before the original party-text notebook, which reads that
+follow-up's aggregate artifact. Jinja2 is included in the pinned dependencies
+because the individual notebooks use pandas styled tables.
+
+Prepare an isolated checkout with the official CSV linked at its root and both
+the official CSV and inner ZIP linked under `data/raw/`. The initial audit and
+some text studies explicitly read the ZIP. Keep temporary storage on a drive
+with sufficient space. For example, after preparing those links:
+
+```bash
+export AUDIT_DIR="/absolute/path/to/isolated/checkout"
+mkdir -p "$AUDIT_DIR/tmp" "$AUDIT_DIR/scratch"
+export TMPDIR="$AUDIT_DIR/tmp"
+export DATATHON_WORK_DIR="$AUDIT_DIR/scratch"
+export DATATHON_DATA="$AUDIT_DIR/swift_umdac_datathon_2026_fictitious_payment_data.csv"
+export PIP_CONSTRAINT="$PWD/requirements-lock.txt"
+JUPYTER_PATH="$PWD/.venv/share/jupyter" DATATHON_KERNEL=datathon-validation \
+  python scripts/run_all_notebooks.py "$AUDIT_DIR"
+```
+
+The runtime bootstrap enables inline charts and sets default DuckDB resource
+limits (2 GB and four threads); notebooks can set their own limits.
+The original source cells, including legacy installation cells, execute unchanged.
+`PIP_CONSTRAINT` keeps those installation cells on the tested package versions.
+R012 retains its original `1500MB` default; `DATATHON_PROFILE_MEMORY=6GB` selects
+a larger local budget to reduce disk spill during account aggregation. This
+changes a runtime setting, not its grouping, country extraction or comparisons.
+Use fast temporary storage for that profile database; external-drive writes made
+the first two local attempts much slower. The successful audit kept the input on
+the backup drive and the temporary profile database on the local drive.
+Each attempt records status, timing and a hash of the original source cells under
+`rerun_evidence/`. Failures are retained separately and do not replace the last
+successful notebook. Use `--evidence-dir "$AUDIT_DIR/retry_evidence"` for a retry
+batch with selected filenames, preserving the first attempt's evidence.
+Additional retry folders ending in `_retry_evidence` are also included by the
+comparison script.
+
+A successful execution is not by itself numerical agreement: compare aggregate
+JSON and displayed tables against the frozen checkout, inspect any changes, and
+report new checks separately from changed results. Execution evidence does not
+assign another team member's review approval or mark a dashboard Ready.
+
+```bash
+python scripts/compare_notebook_runs.py "$AUDIT_DIR"
+```
+
+The comparison reports whether all expected notebooks have passed, includes
+successful retries, compares displayed HTML tables as unordered rows, and checks
+aggregate JSON numbers with relative tolerance `1e-8` and absolute tolerance
+`1e-10`. File timestamps and run-provenance fields are excluded from the numerical
+comparison; source hashes and dataset identities must be checked separately.
+Record lists with unique semantic keys are aligned by those keys; an unnamed
+display row number is ignored for role/model tables. This reconciles R012's
+changed sender/receiver display order without discarding any count or percentage.
+
+The [16 November audit](reviews/local_rerun_20261116.md) records 23 successful
+notebooks, 168 original code cells and 178 checked displayed tables (171 existing
+tables and seven newly executed quality-audit tables).
+
 ## Generated evidence
 
 The two output folders, `outputs/final/` and `outputs/amounts_rebuild_test/`, contain:

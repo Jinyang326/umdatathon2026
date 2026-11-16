@@ -1,0 +1,349 @@
+{
+  "date": "2026-11-16",
+  "timezone": "Asia/Kuala_Lumpur",
+  "base_revision": "998aef8cd23683cfcac05f70529826e427746be7",
+  "outcome": "23 of 23 notebooks passed",
+  "original_code_cells": 168,
+  "tables_checked": 178,
+  "existing_tables_matched": 171,
+  "new_quality_audit_tables": 7,
+  "aggregate_numeric_changes": [],
+  "normalization": "Record lists compared by unique semantic keys; unnamed display row numbers ignored for role/model tables; DuckDB version differences reported separately",
+  "numeric_tolerance": {
+    "relative": 1e-08,
+    "absolute": 1e-10
+  },
+  "provenance_changes": [
+    {
+      "file": "outputs/r012/research_summary.json",
+      "differences": [
+        {
+          "path": "/duckdb_version",
+          "before": "2.0.0",
+          "after": "1.5.4"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "csv": {
+      "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+      "bytes": 4952194328,
+      "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+      "crc32": "d0c02491"
+    },
+    "zip": {
+      "filename": "swift_umdac_datathon_2026_fictitious_payment_data.zip",
+      "bytes": 1563561489,
+      "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96",
+      "crc32": "01ef1919"
+    }
+  },
+  "python": "3.14.0rc2",
+  "packages": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.6",
+    "duckdb": "1.5.4",
+    "scipy": "1.17.1",
+    "ipython": "9.5.0",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0",
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.4"
+  },
+  "conditions": [
+    "All model eligibility filters and analysis formulas preserved",
+    "Fresh kernels; bootstrap only enabled inline charts and default DuckDB resource limits",
+    "Legacy installation cells constrained by requirements-lock.txt",
+    "R012 retains1500MB default; successful local run used6GB and temporary database on the local drive",
+    "Execution does not assign peer-review agreement or identify a unique generator",
+    "Unlabelled records are not verified legitimate payments"
+  ],
+  "attempt_history": [
+    {
+      "notebooks": [
+        "R001_payment_amounts.ipynb",
+        "R002_payment_duration.ipynb"
+      ],
+      "reason": "Missing optional Jinja2 renderer; added and pinned Jinja2/MarkupSafe, then both passed fresh reruns"
+    },
+    {
+      "notebooks": [
+        "R012_account_profiles.ipynb"
+      ],
+      "reason": "Two deliberately interrupted slow-storage attempts (795.8s at1500MB and500.7s at6GB); fresh6GB run on local temporary storage passed in736.1s"
+    }
+  ],
+  "cross_notebook_variant_note": {
+    "individual_R016_duration_free_other_flags": {
+      "romance": 19,
+      "duplicate": 11
+    },
+    "final_row_ordered_duration_free_other_flags": {
+      "romance": 23,
+      "duplicate": 12
+    },
+    "recall_counts_shared": {
+      "romance": [
+        624,
+        785
+      ],
+      "duplicate": [
+        147,
+        198
+      ]
+    },
+    "condition": "Different prefix window/tie conventions; true within-timestamp ordering unknown; recorded route remains supplied"
+  },
+  "notebooks": [
+    {
+      "notebook": "read_data.ipynb",
+      "status": "passed",
+      "source_sha256": "e5129db024adf03fa0139b1213fd0d52a1cfcebf89003025a7e1ddf87cc3e7d7",
+      "code_cells": 6,
+      "seconds": 90.1,
+      "display_tables": 7,
+      "base_source_sha256": "e5129db024adf03fa0139b1213fd0d52a1cfcebf89003025a7e1ddf87cc3e7d7",
+      "source_change": null
+    },
+    {
+      "notebook": "R009_R010_format_followup.ipynb",
+      "status": "passed",
+      "source_sha256": "75e16f6fe144a3d42004b03627cb2aeb1f9b7e9df56d6f5109dc9a09e27be9d3",
+      "code_cells": 4,
+      "seconds": 77.4,
+      "display_tables": 4,
+      "base_source_sha256": "75e16f6fe144a3d42004b03627cb2aeb1f9b7e9df56d6f5109dc9a09e27be9d3",
+      "source_change": null
+    },
+    {
+      "notebook": "R001_payment_amounts.ipynb",
+      "status": "passed",
+      "source_sha256": "b9f6d3f73f199de574f66319c7c3101507cb21993debb262f61b5a8a997a3b38",
+      "code_cells": 12,
+      "seconds": 66.9,
+      "display_tables": 18,
+      "base_source_sha256": "b9f6d3f73f199de574f66319c7c3101507cb21993debb262f61b5a8a997a3b38",
+      "source_change": null
+    },
+    {
+      "notebook": "R002_payment_duration.ipynb",
+      "status": "passed",
+      "source_sha256": "43d33570a300bcf0223b3ad215b7d8ab4ad4ffe200a954a30b9a4a040abd91fe",
+      "code_cells": 14,
+      "seconds": 81.8,
+      "display_tables": 13,
+      "base_source_sha256": "43d33570a300bcf0223b3ad215b7d8ab4ad4ffe200a954a30b9a4a040abd91fe",
+      "source_change": null
+    },
+    {
+      "notebook": "R003_covered_or_indirect.ipynb",
+      "status": "passed",
+      "source_sha256": "c4be257f2798fb7037078c1701be362b0acf6245e18e7545409ab1eb945f46d3",
+      "code_cells": 6,
+      "seconds": 32.6,
+      "display_tables": 4,
+      "base_source_sha256": "c4be257f2798fb7037078c1701be362b0acf6245e18e7545409ab1eb945f46d3",
+      "source_change": null
+    },
+    {
+      "notebook": "R004_currency_conversions.ipynb",
+      "status": "passed",
+      "source_sha256": "92b49a808b6a82b440d6052e33951fbf0222a78883e2034240b82d05cf14ddb0",
+      "code_cells": 7,
+      "seconds": 91.2,
+      "display_tables": 3,
+      "base_source_sha256": "92b49a808b6a82b440d6052e33951fbf0222a78883e2034240b82d05cf14ddb0",
+      "source_change": null
+    },
+    {
+      "notebook": "R005_sender_country_level.ipynb",
+      "status": "passed",
+      "source_sha256": "7bb0ec479505174ac03aec065356844090b78da10163e67eb90b3201b3cea806",
+      "code_cells": 6,
+      "seconds": 25.7,
+      "display_tables": 2,
+      "base_source_sha256": "7bb0ec479505174ac03aec065356844090b78da10163e67eb90b3201b3cea806",
+      "source_change": null
+    },
+    {
+      "notebook": "R006_random_remainder.ipynb",
+      "status": "passed",
+      "source_sha256": "243a2084e4cb940d8ab104aa375aba9595c0f36ce2224a89dcff411543811d6f",
+      "code_cells": 6,
+      "seconds": 25.7,
+      "display_tables": 4,
+      "base_source_sha256": "243a2084e4cb940d8ab104aa375aba9595c0f36ce2224a89dcff411543811d6f",
+      "source_change": null
+    },
+    {
+      "notebook": "R007_rate_of_the_day.ipynb",
+      "status": "passed",
+      "source_sha256": "ee1b1fc8cdd5d385db17b94c059ba8f1ea101690ea3aa499ccf0424b13362910",
+      "code_cells": 4,
+      "seconds": 24.2,
+      "display_tables": 2,
+      "base_source_sha256": "ee1b1fc8cdd5d385db17b94c059ba8f1ea101690ea3aa499ccf0424b13362910",
+      "source_change": null
+    },
+    {
+      "notebook": "R008_round_numbers.ipynb",
+      "status": "passed",
+      "source_sha256": "d704e5d9ce89164652085bd9dbb4b359b4405c7b35bd76a2a85e44424a37837e",
+      "code_cells": 4,
+      "seconds": 24.4,
+      "display_tables": 2,
+      "base_source_sha256": "d704e5d9ce89164652085bd9dbb4b359b4405c7b35bd76a2a85e44424a37837e",
+      "source_change": null
+    },
+    {
+      "notebook": "R009_R010_party_text_patterns.ipynb",
+      "status": "passed",
+      "source_sha256": "0522b27d1c8146a9e78799f8dfd23de2b7229b5d652c588e8f01a2285f7fb5f4",
+      "code_cells": 12,
+      "seconds": 378.9,
+      "display_tables": 18,
+      "base_source_sha256": "0522b27d1c8146a9e78799f8dfd23de2b7229b5d652c588e8f01a2285f7fb5f4",
+      "source_change": null
+    },
+    {
+      "notebook": "R011_route_gaps.ipynb",
+      "status": "passed",
+      "source_sha256": "7b4c9a14948cb37666e6f1443d3ab4f5d63f3454460cee551f06e4bdcd47b2bc",
+      "code_cells": 11,
+      "seconds": 206.1,
+      "display_tables": 15,
+      "base_source_sha256": "7b4c9a14948cb37666e6f1443d3ab4f5d63f3454460cee551f06e4bdcd47b2bc",
+      "source_change": null
+    },
+    {
+      "notebook": "R012_account_profiles.ipynb",
+      "status": "passed",
+      "source_sha256": "9a800f9ae93305299b68973b385573c60faaa0351eb0b9a73e4a17e44716af53",
+      "code_cells": 11,
+      "seconds": 736.1,
+      "display_tables": 20,
+      "base_source_sha256": "c1a23186f0f236782a42d432f49b0ff23fab74526b080709cb6f35a46cd5f102",
+      "source_change": "Configurable memory limit; no analytical formula changes"
+    },
+    {
+      "notebook": "R013_arrival_timing.ipynb",
+      "status": "passed",
+      "source_sha256": "43122384e56a0897f3b15b25839c6b63816c9d845f80de067ef910f1ed0c2395",
+      "code_cells": 10,
+      "seconds": 48.0,
+      "display_tables": 18,
+      "base_source_sha256": "43122384e56a0897f3b15b25839c6b63816c9d845f80de067ef910f1ed0c2395",
+      "source_change": null
+    },
+    {
+      "notebook": "R014_anomaly_rules.ipynb",
+      "status": "passed",
+      "source_sha256": "52d3f94c9d89708c2f85b52d2f983fef6deacf1936d7e2efb59179937fbdef47",
+      "code_cells": 5,
+      "seconds": 24.7,
+      "display_tables": 7,
+      "base_source_sha256": "52d3f94c9d89708c2f85b52d2f983fef6deacf1936d7e2efb59179937fbdef47",
+      "source_change": null
+    },
+    {
+      "notebook": "R015_duration_bank_times.ipynb",
+      "status": "passed",
+      "source_sha256": "da47f707e624bf05704b37772588c4830d89c74fbce7df2ffbac361b34a0e45f",
+      "code_cells": 7,
+      "seconds": 33.8,
+      "display_tables": 2,
+      "base_source_sha256": "da47f707e624bf05704b37772588c4830d89c74fbce7df2ffbac361b34a0e45f",
+      "source_change": null
+    },
+    {
+      "notebook": "R016_duplicate_and_romance_series.ipynb",
+      "status": "passed",
+      "source_sha256": "a88b0e3f93017bc1cef05a57fec5ab908a32576e3ad6c97f90568632fe2232db",
+      "code_cells": 8,
+      "seconds": 27.9,
+      "display_tables": 3,
+      "base_source_sha256": "a88b0e3f93017bc1cef05a57fec5ab908a32576e3ad6c97f90568632fe2232db",
+      "source_change": null
+    },
+    {
+      "notebook": "R017_missing_customer_bank.ipynb",
+      "status": "passed",
+      "source_sha256": "06722356d9074d1456f24455a5ef13dda153045f34fa6195b10bd773dae4cbe6",
+      "code_cells": 5,
+      "seconds": 25.1,
+      "display_tables": 4,
+      "base_source_sha256": "06722356d9074d1456f24455a5ef13dda153045f34fa6195b10bd773dae4cbe6",
+      "source_change": null
+    },
+    {
+      "notebook": "R018_currency_of_first_bank.ipynb",
+      "status": "passed",
+      "source_sha256": "89172e6a04d6cd78256f0e152572b5ee2fef672eeb6cb831df14ed89b7f6b40d",
+      "code_cells": 5,
+      "seconds": 7.2,
+      "display_tables": 2,
+      "base_source_sha256": "89172e6a04d6cd78256f0e152572b5ee2fef672eeb6cb831df14ed89b7f6b40d",
+      "source_change": null
+    },
+    {
+      "notebook": "R019_scam_receiver_pool.ipynb",
+      "status": "passed",
+      "source_sha256": "387a9a9a06bf9a342092b90a4cec5d0d140f760a0a982d8ddbacc2244f646cb7",
+      "code_cells": 3,
+      "seconds": 4.7,
+      "display_tables": 2,
+      "base_source_sha256": "387a9a9a06bf9a342092b90a4cec5d0d140f760a0a982d8ddbacc2244f646cb7",
+      "source_change": null
+    },
+    {
+      "notebook": "R020_typing_mistakes_power_of_ten.ipynb",
+      "status": "passed",
+      "source_sha256": "05a2242d1666abc10b305e3659999dc0b54f249c2aa8ad84d2b8310b5d170fb1",
+      "code_cells": 4,
+      "seconds": 7.7,
+      "display_tables": 4,
+      "base_source_sha256": "05a2242d1666abc10b305e3659999dc0b54f249c2aa8ad84d2b8310b5d170fb1",
+      "source_change": null
+    },
+    {
+      "notebook": "amounts_rebuild_test.ipynb",
+      "status": "passed",
+      "source_sha256": "15e430720e559e5d57c0cb744153141a7592c6f13e77c652648236af77493a4e",
+      "code_cells": 3,
+      "seconds": 53.4,
+      "display_tables": 7,
+      "base_source_sha256": "15e430720e559e5d57c0cb744153141a7592c6f13e77c652648236af77493a4e",
+      "source_change": null
+    },
+    {
+      "notebook": "final_rules_rebuild.ipynb",
+      "status": "passed",
+      "source_sha256": "94f85e8240b2e40de03d960363040dd32054951002a2e463dd65977db0230cda",
+      "code_cells": 15,
+      "seconds": 165.3,
+      "display_tables": 17,
+      "base_source_sha256": "94f85e8240b2e40de03d960363040dd32054951002a2e463dd65977db0230cda",
+      "source_change": null
+    }
+  ],
+  "source_unchanged_after_audit": true,
+  "shared_document": {
+    "url": "https://docs.google.com/document/d/1aNUEiRKlZCNz4h9MghW2RvuvreEEU3GgSNuaEB6fglU/edit",
+    "updated_tabs": [
+      "Feature Discovery",
+      "Rules",
+      "Tasks"
+    ],
+    "review_votes_unchanged": true,
+    "review_matrix_rows": 21,
+    "updates": [
+      "Current reconstruction amount metrics and covered cohort",
+      "Correct full-file R014 record and percentage",
+      "Known-pair coverage, tested-model scope and High confidence definition",
+      "Distinct prefix variants and recorded-route conditions",
+      "Complete local execution note and current task remarks"
+    ]
+  }
+}

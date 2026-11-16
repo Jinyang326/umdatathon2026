@@ -302,22 +302,22 @@
     {
       "role": "ORDERING",
       "eligible_account_keys": 180837,
-      "expected_wrong_account_matches": 118227.34072271753,
-      "expected_wrong_account_match_percent": 65.37784895940406,
+      "expected_wrong_account_matches": 118227.34072271765,
+      "expected_wrong_account_match_percent": 65.37784895940413,
       "field": "party_type"
     },
     {
       "role": "BENEFICIARY",
       "eligible_account_keys": 321779,
-      "expected_wrong_account_matches": 189666.294058486,
-      "expected_wrong_account_match_percent": 58.94303048318442,
+      "expected_wrong_account_matches": 189666.29405848624,
+      "expected_wrong_account_match_percent": 58.943030483184494,
       "field": "party_type"
     },
     {
       "role": "BENEFICIARY",
       "eligible_account_keys": 321779,
-      "expected_wrong_account_matches": 65282.312468804725,
-      "expected_wrong_account_match_percent": 20.287934411134575,
+      "expected_wrong_account_matches": 65282.31246880482,
+      "expected_wrong_account_match_percent": 20.287934411134604,
       "field": "country"
     },
     {
@@ -397,6 +397,13 @@
   ],
   "strong_country_baselines": [
     {
+      "role": "ORDERING",
+      "eligible": 2286735,
+      "matches": 2286735,
+      "model": "Earlier role/account country",
+      "match_percent": 100.0
+    },
+    {
       "role": "BENEFICIARY",
       "eligible": 1640094,
       "matches": 1640094,
@@ -407,7 +414,7 @@
       "role": "ORDERING",
       "eligible": 2286735,
       "matches": 2286735,
-      "model": "Earlier role/account country",
+      "model": "Earlier bank-specific majority",
       "match_percent": 100.0
     },
     {
@@ -421,7 +428,7 @@
       "role": "ORDERING",
       "eligible": 2286735,
       "matches": 2286735,
-      "model": "Earlier bank-specific majority",
+      "model": "Earlier bank-country majority",
       "match_percent": 100.0
     },
     {
@@ -430,13 +437,6 @@
       "matches": 1089102,
       "model": "Earlier bank-country majority",
       "match_percent": 66.40485240480119
-    },
-    {
-      "role": "ORDERING",
-      "eligible": 2286735,
-      "matches": 2286735,
-      "model": "Earlier bank-country majority",
-      "match_percent": 100.0
     }
   ],
   "strong_baseline_scope": [
@@ -453,5 +453,5 @@
   ],
   "exact_source_generator_recovered": false,
   "real_customer_identity_verified": false,
-  "duckdb_version": "2.0.0"
+  "duckdb_version": "1.5.4"
 }
