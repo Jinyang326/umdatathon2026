@@ -6,7 +6,7 @@ One folder for each dashboard page. A folder holds the page (PDF, PNG and SVG), 
 |---|---|---|
 | `duration/` | Duration | Proposed page, version 4 (16 November 2026) |
 | `scams/` | Anomalies: the three scam labels | Proposed page, draft 1 (16 November 2026) |
-| `payment_errors/` | Anomalies: duplicate payments and typing mistakes | Proposed page, draft 1 (16 November 2026) |
+| `payment_errors/` | Anomalies: duplicate payments and typing mistakes | Proposed page, draft 2, two graphs (16 November 2026) |
 
 `scams/` and `payment_errors/` propose two pages for the anomaly labels. They print no bank codes and no account numbers.
 

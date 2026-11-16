@@ -1,4 +1,4 @@
-PAYMENT ERRORS DASHBOARD | DRAFT 1 | 16 NOV 2026
+PAYMENT ERRORS DASHBOARD | DRAFT 2 | 16 NOV 2026
 (Rules R016 and R020. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
 
 FILES
@@ -6,20 +6,22 @@ FILES
 - payment_errors_dashboard.pdf: vector one-page dashboard.
 - payment_errors_dashboard.svg: editable vector layout for Figma.
 - graph_01_duplicate_rule_steps.png / .svg / .pdf: the first graph on its own.
-- graph_02_decimal_moves.png / .svg / .pdf: the second graph on its own.
-- graph_03_july_check.png / .svg / .pdf: the third graph on its own.
+- graph_02_typing_mistake_sizes.png / .svg / .pdf: the second graph on its own.
 - data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
 - build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place.
 
 WHAT THIS PAGE IS
 A proposed page for the two error labels: duplicate payment and typing mistake (FAT_FINGER_MISTAKE in the file). The proposed page for the three scam labels is in dashboard/scams/. The customer recall label (317 payments) has no rule and is named as open on this page.
 
+WHAT DRAFT 2 CHANGED FROM DRAFT 1
+Two graphs in place of three. The page has two findings, and the third graph of draft 1 was the July check of the second. Draft 2 keeps the July comparison (actual against recovered rule) as graph 02 and lists the five moves with their shares in a small table beside it. The bars of the five moves are gone; no number was changed. The two graphs are wider (742 and 744 against 600, 420 and 448).
+
 TITLE
 A payment error repeats a payment or moves its decimal point
 
 WHERE THE TITLE IS SHOWN ON THE PAGE
 "Repeats a payment": the first two cards and graph 01.
-"Moves its decimal point": the third card, graph 02 and graph 03.
+"Moves its decimal point": the third card and graph 02.
 
 WORDS USED
 Group: all payments with the duplicate payment label from one sender account to one receiver account. Original: the first payment of a group. Copies: the later ones.
@@ -41,16 +43,13 @@ Step 3, with the same currency, route and duration as well (the recovered rule):
 Every step finds all 198 labelled payments. Other payments marked: 31,431, then 95, then 4.
 Source: data/duplicate_rule_steps.json; R016 notebook, section 5.
 
-GRAPH 02 | FIVE MOVES OF THE DECIMAL POINT
-Share of typing mistakes for each move, worked out from the typing mistakes before July: divided by 100: 20.3%; multiplied by 10: 17.3%; by 100: 29.7%; by 1,000: 12.6%; by 10,000: 20.1%.
-These shares are estimates of a mixture. The amount that was meant is not in the file, so no single typing mistake can be assigned to a move with certainty. The other moves that were tried (divided by 10, by 1,000, by 10,000; no change; multiplied by 100,000 or by 1 million) get a share of almost zero.
-Source: data/typing_mistakes.json (weights; the key is the number of decimal places moved); R020 notebook, section 2.
-
-GRAPH 03 | THE SAME MIX HOLDS IN JULY
-The 588 July typing mistakes with an expected amount, by size in times the expected amount. Blue: actual share. Orange: share given by the mix of moves learned before July.
+GRAPH 02 | FIVE MOVES OF THE DECIMAL POINT GIVE THE JULY SIZES
+The graph: the 588 July typing mistakes with an expected amount, by size in times the expected amount. Blue: actual share. Orange: share given by the mix of moves learned before July.
 Below 1/10: 17.0% actual, 17.9% from the rule. 1/10 to 10 times: 16.7%, 15.3%. 10 to 100 times: 15.8%, 19.0%. 100 to 1,000 times: 19.4%, 20.0%. Above 1,000 times: 31.1%, 27.9%.
-Largest difference: 3.2 percentage points. The page prints whole percentages above the bars.
-Source: data/typing_mistakes.json (july, predicted, gap); R020 notebook, section 3.
+Largest difference: 3.2 percentage points.
+The table beside the graph: the recovered rule, as the share of typing mistakes for each move, worked out from the typing mistakes before July: divided by 100: 20.3%; multiplied by 10: 17.3%; by 100: 29.7%; by 1,000: 12.6%; by 10,000: 20.1%.
+These shares are estimates of a mixture. The amount that was meant is not in the file, so no single typing mistake can be assigned to a move with certainty. The other moves that were tried (divided by 10, by 1,000, by 10,000; no change; multiplied by 100,000 or by 1 million) get a share of almost zero.
+Source: data/typing_mistakes.json (july, predicted, gap, and weights, where the key is the number of decimal places moved); R020 notebook, sections 2 and 3.
 
 COLUMN "SIMPLER EXPLANATIONS RULED OUT"
 "Always multiplied by 100" fits the typing mistakes far worse than the mix of five moves (logarithm of the likelihood in July: -2,397 against -1,239; "no change": -3,815). Source: R020 notebook, section 2.
@@ -76,7 +75,7 @@ LIMITS THAT STILL APPLY
 The data is synthetic. A payment without an anomaly label is not confirmed as normal.
 The limit of two hours is a property of this file. It was set above the largest gap seen before July (96 minutes).
 The rules are learned before July, but the first look at these labels used the whole file. Do not present the July check as a test planned in advance.
-Do not mix the groups: 198 July duplicate payments (card 1, graph 01), 134 groups before July (bars of card 1, card 2), 1,937 typing mistakes with an expected amount (card 3), 588 July typing mistakes (graph 03 and the limits), 316 typing mistakes in US dollars (the share without cents).
+Do not mix the groups: 198 July duplicate payments (card 1, graph 01), 134 groups before July (bars of card 1, card 2), 1,937 typing mistakes with an expected amount (card 3), 588 July typing mistakes (graph 02 and the limits), 316 typing mistakes in US dollars (the share without cents).
 
 SOURCES
 R016_duplicate_and_romance_series.ipynb and R020_typing_mistakes_power_of_ten.ipynb in this repository (as of commit 698df2b on main, 16 November 2026).

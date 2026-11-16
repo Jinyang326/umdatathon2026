@@ -1,6 +1,6 @@
 """Rebuild the Payment errors dashboard from the aggregate files in data/. No raw payment data is read.
 
-Same design as the Duration dashboard: page size, colours, type sizes, the band, the number cards, three graph cards, three short columns and the footer.
+Same design as the Duration dashboard: page size, colours, type sizes, the band, the number cards, the graph cards (two on this page), three short columns and the footer.
 Needs reportlab and pypdfium2. Uses Arial when it is installed (macOS); otherwise Liberation Sans, which has the same letter widths."""
 from pathlib import Path
 import json, html, math
@@ -138,7 +138,7 @@ def legend(p, x, y, items):
         p.box(x, y - 9, 10, 10, col); x = p.text(x + 16, y, name, 12, INK) + 22
 
 
-# ---------------------------------------------------------------- the three graphs
+# ---------------------------------------------------------------- the two graphs
 def steps_chart(p, x0, y0, w, h):
     """Duplicate payments in July: share of the marked payments that carry the label, as the parts of the rule are added."""
     x = heading(p, x0, y0, w, '01  The receiver and the time alone are not enough',
@@ -146,7 +146,7 @@ def steps_chart(p, x0, y0, w, h):
     names = ['A payment to the same receiver is repeated within two hours', '... with the same amount', '... and the same currency, route and duration (the recovered rule)']
     track = w - 40 - 250
     for i, (name, (found, marked)) in enumerate(zip(names, copy_steps)):
-        y = y0 + 106 + i * 74
+        y = y0 + 106 + i * 84
         p.text(x, y, name, 12.5, INK, True)
         length = max(track * found / marked, 2)
         p.box(x, y + 10, length, 18, RULES if i == 2 else OTHER, 3)
@@ -156,40 +156,36 @@ def steps_chart(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f'Every step finds all {copies_found} labelled July duplicates. Other payments marked: {others[0]:,}, then {others[1]}, then {others[2]}.')
 
 
-def moves_chart(p, x0, y0, w, h):
-    """The five moves of the decimal point and the share of typing mistakes of each, worked out before July."""
-    x = heading(p, x0, y0, w, '02  Five moves of the decimal point', 'Share of typing mistakes for each move, worked out from payments before July.')
-    name_room = max(width(n, 12, True) for n, _ in moves); bar_x = x + name_room + 12
-    track = x0 + w - 20 - bar_x - 52; top = max(v for _, v in moves)
-    p.line(bar_x, y0 + 96, bar_x, y0 + h - 60)
-    for i, (name, v) in enumerate(moves):
-        y = y0 + 106 + i * 42
-        p.text(bar_x - 12, y + 14, name, 12, INK, True, 'end')
-        p.box(bar_x, y, track * v / top, 19, RULES, 3)
-        p.text(bar_x + track * v / top + 8, y + 15, f'{100 * v:.1f}%', 12.5, INK, True)
-    caption(p, x0, y0, w, h, 'The shares are estimates: the amount that was meant is not in the file. Other moves get no share.')
-
-
-def july_chart(p, x0, y0, w, h):
-    """Size of the July typing mistakes in five ranges: actual against the mix of moves learned before July."""
-    x = heading(p, x0, y0, w, '03  The same mix holds in July', f'Share of the {T["n_july"]} July typing mistakes by size, in times the expected amount.')
+def sizes_chart(p, x0, y0, w, h):
+    """Size of the July typing mistakes in five ranges: actual against the mix of five moves learned before July. The five moves are listed beside the graph."""
+    x = heading(p, x0, y0, w, '02  Five moves of the decimal point give the July sizes',
+                f'Share of the {T["n_july"]} July typing mistakes by size, in times the expected amount, against the mix of moves worked out before July.')
     legend(p, x, y0 + 100, [(FILE, 'Actual'), (RULES, 'Recovered rule')])
-    left, right, top, bottom = x + 34, x0 + w - 20, y0 + 122, y0 + h - 106
+    split = x0 + w - 262                                   # the graph on the left, the recovered rule as a small table on the right
+    left, right, top, bottom = x + 34, split - 26, y0 + 122, y0 + h - 106
     ceiling = 40
     Y = lambda v: bottom - (bottom - top) * v / ceiling
     for v in (0, 10, 20, 30, 40):
         p.line(left, Y(v), right, Y(v)); p.text(left - 8, Y(v) + 4, f'{v}%', 11, M, anchor='end')
     names = ['Below 1/10', '1/10 to 10', '10 to 100', '100 to 1,000', 'Above 1,000']
     assert len(names) == len(T['bands']) == 5
-    slot = (right - left) / 5; bar = 26
+    slot = (right - left) / 5; bar = 30
     for i, name in enumerate(names):
         cx = left + slot * (i + 0.5)
         for k, (col, v) in enumerate(((FILE, 100 * T['july'][i]), (RULES, 100 * T['predicted'][i]))):
             bx = cx - bar - 2 + k * (bar + 4)
             p.box(bx, Y(v), bar, bottom - Y(v), col, 2)
-            p.text(bx + bar / 2, Y(v) - 5, f'{v:.0f}', 11, INK, True, 'middle')
-        p.text(cx, bottom + 17, name, 10.5, M, anchor='middle')
+            p.text(bx + bar / 2, Y(v) - 5, f'{v:.1f}', 11, INK, True, 'middle')
+        p.text(cx, bottom + 17, name, 11, M, anchor='middle')
     p.text((left + right) / 2, bottom + 34, 'Size of the mistake, in times the expected amount', 11, M, anchor='middle')
+    tx, tr, hy = split, x0 + w - 20, y0 + 104
+    p.text(tx, hy, 'THE RECOVERED RULE', 11, M, True); p.text(tr, hy, 'SHARE', 11, M, True, 'end')
+    p.line(tx, hy + 9, tr, hy + 9)
+    for i, (name, v) in enumerate(moves):
+        y = hy + 32 + i * 29
+        p.text(tx, y, name, 12.5, INK); p.text(tr, y, f'{100 * v:.1f}%', 12.5, INK, True, 'end')
+        p.line(tx, y + 10, tr, y + 10)
+    p.para(tx, hy + 32 + len(moves) * 29 + 4, 'Shares worked out before July. They are estimates: the amount that was meant is not in the file.', tr - tx, 11.5, 15, max_lines=3)
     caption(p, x0, y0, w, h, f'Largest difference between actual and recovered rule: {gap:.1f} percentage points.')
 
 
@@ -227,7 +223,8 @@ def page(name, corner, title, subtitle, strip, band, headline, mini, cards, grap
         p.text(x + 19, 328, label, 14, INK, True, fit=325)
         p.text(x + 19, 347, note, 12, M, fit=325)
 
-    for (_, draw), x, w in zip(graphs, (48, 666, 1104), (600, 420, 448)):
+    places = {3: ((48, 666, 1104), (600, 420, 448)), 2: ((48, 808), (742, 744))}[len(graphs)]      # x and width of the graph cards
+    for (_, draw), x, w in zip(graphs, *places):
         p.box(x, 376, w, 384, WHITE, 9); draw(p, x, 376, w, 384)
 
     p.line(48, 776, 1552, 776)
@@ -238,7 +235,7 @@ def page(name, corner, title, subtitle, strip, band, headline, mini, cards, grap
     p.text(48, 869, foot[0], 11, M, fit=1504)
     p.text(48, 887, foot[1], 11, M, fit=1504)
     p.save(1.5)
-    for (graph_name, draw), w in zip(graphs, (600, 420, 448)):
+    for (graph_name, draw), w in zip(graphs, places[1]):
         q = Page(graph_name, w, 384, graph_name); q.box(0, 0, w, 384, WHITE); draw(q, 0, 0, w, 384); q.save(3)
     print(P / (name + '.png'))
 
@@ -258,7 +255,7 @@ page('payment_errors_dashboard', 'ANOMALIES: PAYMENT ERRORS',
      [(f'{k} cop{"y" if k == "1" else "ies"}', v, f'{v} groups', FILE) for k, v in per_original.items()],
      [(f'{copy_typical} minutes', 'typical copy after the original', f'Every copy within two hours. Last copy: {copy_last} minutes.'),
       (f'{typical_times:.0f} times', 'typical typing mistake against expected', 'An ordinary payment: 1.00 times its expected amount.')],
-     [('graph_01_duplicate_rule_steps', steps_chart), ('graph_02_decimal_moves', moves_chart), ('graph_03_july_check', july_chart)],
+     [('graph_01_duplicate_rule_steps', steps_chart), ('graph_02_typing_mistake_sizes', sizes_chart)],
      [('Simpler explanations ruled out',
        f'Typing mistake always multiplied by 100: fits far worse than the five moves. '
        f'Second sign: {whole_typo}% of US dollar typing mistakes have no cents; ordinary payments {whole_ord}%.'),
