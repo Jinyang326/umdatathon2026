@@ -1,0 +1,248 @@
+{
+  "scope": "receiver texts with exactly one distinct country_code value",
+  "eligible_records": 6107358,
+  "tag_equals_own_bank_country": 59826,
+  "tag_equals_sender_bank_country": 88333,
+  "chance_own_bank_percent": 1.7448376452056953,
+  "chance_sender_bank_percent": 1.6251119086402754,
+  "agreement_by_left_side": [
+    {
+      "left side": "Receiver account",
+      "groups": 1758638,
+      "groups with two tags or more": 0,
+      "records with the most common tag of their group (%)": 100.0,
+      "same after shuffling the tags (%)": 20.27583537618977
+    },
+    {
+      "left side": "Country of the receiver's bank",
+      "groups": 228,
+      "groups with two tags or more": 222,
+      "records with the most common tag of their group (%)": 50.17235775552592,
+      "same after shuffling the tags (%)": 14.470011977361722
+    },
+    {
+      "left side": "Country of the sender's bank",
+      "groups": 228,
+      "groups with two tags or more": 228,
+      "records with the most common tag of their group (%)": 17.953638872979116,
+      "same after shuffling the tags (%)": 14.470037616920443
+    }
+  ],
+  "records_with_a_place": 6107344,
+  "places_learned": "before 1 July 2023",
+  "correlation": {
+    "all": 0.6642765524894709,
+    "before_july": 0.6641270856633199,
+    "july": 0.6646416240532476,
+    "after_shuffling": 4.593920525133961e-05,
+    "against_sender_bank_country": 0.17301488142242516
+  },
+  "places_within_3_points_percent": {
+    "all": 55.80813852961287,
+    "july": 55.75776512626028,
+    "after_shuffling": 6.733270632864302
+  },
+  "by_account_activity": [
+    {
+      "records of the receiver account": "1",
+      "records": 1384388,
+      "accounts": 1384388,
+      "correlation": 0.07973532202645493,
+      "places within 3 points (%)": 11.64196742531718
+    },
+    {
+      "records of the receiver account": "2 to 5",
+      "records": 745723,
+      "accounts": 276310,
+      "correlation": 0.36615907619082194,
+      "places within 3 points (%)": 32.728774625430624
+    },
+    {
+      "records of the receiver account": "6 to 50",
+      "records": 1204105,
+      "accounts": 84518,
+      "correlation": 0.7432420429130008,
+      "places within 3 points (%)": 60.000249147707216
+    },
+    {
+      "records of the receiver account": "51 or more",
+      "records": 2773128,
+      "accounts": 13414,
+      "correlation": 0.9808599992197592,
+      "places within 3 points (%)": 82.24261555903658
+    }
+  ],
+  "largest_bank_countries": [
+    {
+      "bank_country": "US",
+      "records": 1173681,
+      "bank_place": 0.1059178205739746,
+      "tag_place": 0.12754843851620826,
+      "low": 0.06810533419066103,
+      "high": 0.2592063785919523,
+      "most_common_tag": "BR"
+    },
+    {
+      "bank_country": "SG",
+      "records": 236917,
+      "bank_place": 0.2481600614546275,
+      "tag_place": 0.2592063785919523,
+      "low": 0.2592063785919523,
+      "high": 0.2592063785919523,
+      "most_common_tag": "CN"
+    },
+    {
+      "bank_country": "NL",
+      "records": 117380,
+      "bank_place": 0.3272771307218037,
+      "tag_place": 0.2592063785919523,
+      "low": 0.2592063785919523,
+      "high": 0.2592063785919523,
+      "most_common_tag": "CN"
+    },
+    {
+      "bank_country": "LU",
+      "records": 179626,
+      "bank_place": 0.3788977728922291,
+      "tag_place": 0.39653139624609435,
+      "low": 0.39653139624609435,
+      "high": 0.39653139624609435,
+      "most_common_tag": "ET"
+    },
+    {
+      "bank_country": "KR",
+      "records": 63931,
+      "bank_place": 0.4193511759860326,
+      "tag_place": 0.39653139624609435,
+      "low": 0.39653139624609435,
+      "high": 0.4260003840914221,
+      "most_common_tag": "ET"
+    },
+    {
+      "bank_country": "JP",
+      "records": 101148,
+      "bank_place": 0.43495690729402525,
+      "tag_place": 0.44021015287806897,
+      "low": 0.4344364472788414,
+      "high": 0.4472789566546145,
+      "most_common_tag": "GB"
+    },
+    {
+      "bank_country": "IT",
+      "records": 206008,
+      "bank_place": 0.46558358726172094,
+      "tag_place": 0.4694421383333153,
+      "low": 0.4582251010891274,
+      "high": 0.47975589214915754,
+      "most_common_tag": "ID"
+    },
+    {
+      "bank_country": "IM",
+      "records": 121171,
+      "bank_place": 0.49916230721365645,
+      "tag_place": 0.5107709286597446,
+      "low": 0.5107709286597446,
+      "high": 0.5107709286597446,
+      "most_common_tag": "IN"
+    },
+    {
+      "bank_country": "HK",
+      "records": 107271,
+      "bank_place": 0.5320083485705736,
+      "tag_place": 0.5436321861234178,
+      "low": 0.5436321861234178,
+      "high": 0.5544304346112019,
+      "most_common_tag": "IT"
+    },
+    {
+      "bank_country": "GB",
+      "records": 404195,
+      "bank_place": 0.5782638145534684,
+      "tag_place": 0.5794694604668255,
+      "low": 0.5794694604668255,
+      "high": 0.6172980851451835,
+      "most_common_tag": "JP"
+    },
+    {
+      "bank_country": "FR",
+      "records": 342482,
+      "bank_place": 0.6394644944828933,
+      "tag_place": 0.6376179277091989,
+      "low": 0.6172980851451835,
+      "high": 0.6631794885036549,
+      "most_common_tag": "KP"
+    },
+    {
+      "bank_country": "FI",
+      "records": 108973,
+      "bank_place": 0.6764890862474291,
+      "tag_place": 0.6631794885036549,
+      "low": 0.6631794885036549,
+      "high": 0.6790948445294293,
+      "most_common_tag": "KR"
+    },
+    {
+      "bank_country": "ES",
+      "records": 81217,
+      "bank_place": 0.6923062292205041,
+      "tag_place": 0.6897599520830966,
+      "low": 0.6897599520830966,
+      "high": 0.6946846680894496,
+      "most_common_tag": "MA"
+    },
+    {
+      "bank_country": "DE",
+      "records": 320135,
+      "bank_place": 0.7355985889597,
+      "tag_place": 0.7242706585738498,
+      "low": 0.7242706585738498,
+      "high": 0.7242706585738498,
+      "most_common_tag": "MX"
+    },
+    {
+      "bank_country": "CN",
+      "records": 211714,
+      "bank_place": 0.7894086213999784,
+      "tag_place": 0.7897245861622421,
+      "low": 0.7242706585738498,
+      "high": 0.8025504961488267,
+      "most_common_tag": "PK"
+    },
+    {
+      "bank_country": "CH",
+      "records": 506188,
+      "bank_place": 0.8526366170075959,
+      "tag_place": 0.8584550487388038,
+      "low": 0.7242706585738498,
+      "high": 0.8584550487388038,
+      "most_common_tag": "UA"
+    },
+    {
+      "bank_country": "CA",
+      "records": 64877,
+      "bank_place": 0.8996364042126485,
+      "tag_place": 0.8584550487388038,
+      "low": 0.7242706585738498,
+      "high": 0.901639858268882,
+      "most_common_tag": "UG"
+    },
+    {
+      "bank_country": "BE",
+      "records": 198304,
+      "bank_place": 0.934789875940315,
+      "tag_place": 0.9295410107506406,
+      "low": 0.7242706585738498,
+      "high": 0.9295410107506406,
+      "most_common_tag": "US"
+    },
+    {
+      "bank_country": "AU",
+      "records": 98686,
+      "bank_place": 0.9640498728648169,
+      "tag_place": 0.9661849692991993,
+      "low": 0.7242706585738498,
+      "high": 0.9661849692991993,
+      "most_common_tag": "VN"
+    }
+  ]
+}
