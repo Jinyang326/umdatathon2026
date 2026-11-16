@@ -1,89 +1,35 @@
-PAYMENT ERRORS DASHBOARD | DRAFT 2 | 16 NOV 2026
-(Rules R016 and R020. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
+PAYMENT ERRORS DASHBOARD | DRAFT 3, LIGHTER LAYOUT | 17 NOV 2026
+(Rules R016 and R020.)
 
 FILES
-- payment_errors_dashboard.png: complete 16:9 preview (2400 x 1350).
-- payment_errors_dashboard.pdf: vector one-page dashboard.
-- payment_errors_dashboard.svg: editable vector layout for Figma.
+- payment_errors_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
 - graph_01_duplicate_rule_steps.png / .svg / .pdf: the first graph on its own.
 - graph_02_typing_mistake_sizes.png / .svg / .pdf: the second graph on its own.
 - data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The clarified complete page was rebuilt with Arial; unchanged standalone graphs retain their previous Liberation Sans rendering. The build stops if a text does not fit its place.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
 
-WHAT THIS PAGE IS
-A proposed page for the two error labels: duplicate payment and typing mistake (FAT_FINGER_MISTAKE in the file). The proposed page for the three scam labels is in dashboard/scams/. The organiser defines customer recall (317 payments) as an ordering customer's request for recall/reimbursement without a required explanation. The page distinguishes it from payment errors; the true reason and recall-selection process remain unobserved. See ORGANISER_CLARIFICATIONS.md at the repository root.
-
-WHAT DRAFT 2 CHANGED FROM DRAFT 1
-Two graphs in place of three. The page has two findings, and the third graph of draft 1 was the July check of the second. Draft 2 keeps the July comparison (actual against recovered rule) as graph 02 and lists the five moves with their shares in a small table beside it. The bars of the five moves are gone; no number was changed. The two graphs are wider (742 and 744 against 600, 420 and 448).
-
-ORGANISER CLARIFICATION UPDATE
-The top-right note now defines customer recall as a customer request with an undisclosed reason, instead of calling the label unexplained. Its count and all analytical values are unchanged. Feature groups may overlap; this page's scope remains duplicate payments and typing mistakes.
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
 A payment error repeats a payment or moves its decimal point
 
-WHERE THE TITLE IS SHOWN ON THE PAGE
-"Repeats a payment": the first two cards and graph 01.
-"Moves its decimal point": the third card and graph 02.
+COLUMN 1 | DUPLICATE PAYMENTS | 198 of 198 | HOLDS IN JULY
+The rule (a payment written again one to four times within two hours, with the same receiver, amount, currency, route and duration) finds all 198 labelled July duplicates and marks 4 payments without the label. The rule was worked out from 134 groups before July (134 first payments and 347 copies).
+Graph 01 (the comparison): receiver and time alone mark 31,629 July payments (0.6% duplicates); with the same amount 293 (67.6%); the full rule 202 (98.0%).
+Source: data/duplicate_rule_steps.json and data/error_numbers.json (copies_july, copies_before_july, copy_minutes); R016 notebook.
 
-WORDS USED
-Group: all payments with the duplicate payment label from one sender account to one receiver account. Original: the first payment of a group. Copies: the later ones.
-Marked: a rule says that the payment is a duplicate payment.
-Expected amount: the typical (median) amount of payments without a label before July that have the same sender country and the same two customer types.
-Move of the decimal point: the amount is multiplied or divided by 10, 100, 1,000 and so on.
-Typical: the middle value (median).
+COLUMN 2 | TYPING MISTAKES | 77.5% | HOLDS IN JULY
+77.5% of US dollar typing mistakes have no cents, against 38.6% of ordinary US dollar payments; the five moves of the decimal point predict 73.3%.
+Graph 02: the 588 July typing mistakes by size, actual against the mix of moves worked out before July (largest difference 3.2 percentage points). Table: divided by 100: 20.3%; multiplied by 10: 17.3%; by 100: 29.7%; by 1,000: 12.6%; by 10,000: 20.1%.
+Source: data/typing_mistakes.json and data/error_numbers.json (typing_whole_usd, typing_limit_1000); R020 notebook.
 
-THE THREE NUMBER CARDS
-198 of 198: the rule for duplicate payments finds all 198 July payments with the label and marks 4 payments without it. The four bars count the 134 groups that start before July by their number of copies: 28 groups have 1 copy, 34 have 2, 37 have 3 and 35 have 4 (347 copies in all). Source: data/error_numbers.json (copies_july, copies_before_july); R016 notebook, sections 1 and 4.
-45 minutes: in the groups before July, the typical copy arrives 45 minutes after the original and the last one after 117 minutes. The largest gap between a copy and the payment before it is 96 minutes. Source: data/error_numbers.json (copy_minutes); R016 notebook, section 1.
-81 times: the typical typing mistake is 81 times its expected amount (1,937 of the 1,940 labelled typing mistakes have an expected amount). A payment without a label is typically 1.00 times its expected amount. Source: data/typing_mistakes.json (typical_times); R020 notebook, section 1.
+LIMITS
+As payments arrive, 147 of 198 duplicates are found (the first payment of a group cannot be marked). Size alone finds 31.1% of July typing mistakes, and 12.7% of the payments it marks are typing mistakes. Customer recall (317 payments) has no rule; the wording follows the organisers' answer in ORGANISER_CLARIFICATIONS.md.
 
-GRAPH 01 | THE RECEIVER AND THE TIME ALONE ARE NOT ENOUGH
-July payments. Each step marks payments by a rule and counts how many of the marked payments carry the duplicate payment label.
-Step 1, a payment to the same receiver account is repeated within two hours: 198 of 31,629 marked payments (0.6%).
-Step 2, with the same amount as well: 198 of 293 (67.6%).
-Step 3, with the same currency, route and duration as well (the recovered rule): 198 of 202 (98.0%).
-Every step finds all 198 labelled payments. Other payments marked: 31,431, then 95, then 4.
-Source: data/duplicate_rule_steps.json; R016 notebook, section 5.
-
-GRAPH 02 | FIVE MOVES OF THE DECIMAL POINT GIVE THE JULY SIZES
-The graph: the 588 July typing mistakes with an expected amount, by size in times the expected amount. Blue: actual share. Orange: share given by the mix of moves learned before July.
-Below 1/10: 17.0% actual, 17.9% from the rule. 1/10 to 10 times: 16.7%, 15.3%. 10 to 100 times: 15.8%, 19.0%. 100 to 1,000 times: 19.4%, 20.0%. Above 1,000 times: 31.1%, 27.9%.
-Largest difference: 3.2 percentage points.
-The table beside the graph: the recovered rule, as the share of typing mistakes for each move, worked out from the typing mistakes before July: divided by 100: 20.3%; multiplied by 10: 17.3%; by 100: 29.7%; by 1,000: 12.6%; by 10,000: 20.1%.
-These shares are estimates of a mixture. The amount that was meant is not in the file, so no single typing mistake can be assigned to a move with certainty. The other moves that were tried (divided by 10, by 1,000, by 10,000; no change; multiplied by 100,000 or by 1 million) get a share of almost zero.
-Source: data/typing_mistakes.json (july, predicted, gap, and weights, where the key is the number of decimal places moved); R020 notebook, sections 2 and 3.
-
-COLUMN "SIMPLER EXPLANATIONS RULED OUT"
-"Always multiplied by 100" fits the typing mistakes far worse than the mix of five moves (logarithm of the likelihood in July: -2,397 against -1,239; "no change": -3,815). Source: R020 notebook, section 2.
-77.5% against 38.6%: share of whole amounts (no cents) among the 316 typing mistakes in US dollars, against payments in US dollars without a label. The mix of moves gives 73.3% without having used the digits. This is measured on the whole file, not on July alone.
-
-COLUMN "CHECK ON JULY | CONFIDENCE: HIGH, WITHIN EACH SCOPE"
-"Within each scope": the duplicate rule finds duplicates. The typing-mistake rule describes how the amounts are changed; it does not find the mistakes (see the limits).
-
-COLUMN "LIMITS AND INTERPRETATION"
-31.1% and 12.7%: marking every July payment above 1,000 times its expected amount finds 31.1% of the 588 July typing mistakes. It also marks 1,217 payments without a label and 41 payments with another label, so 12.7% of the marked payments are typing mistakes. A lower limit finds more and marks many more: 50.5% found at 100 times, where 0.8% of the marked payments are typing mistakes. Source: data/typing_mistakes.json (marks); R020 notebook, section 3.
-The last sentence of the column is an interpretation and is labelled as one on the page.
-
-FOOTER
-147 of 198: a check that runs as payments arrive cannot flag the original of a group, only its copies. In July it flags 147 of the 198 payments with the label (the other 51 are originals) and marks 5 other payments. Source: data/error_numbers.json (copies_as_payments_arrive); R016 notebook, section 6.
-
-NOT ON THE PAGE, FOR THE SLIDES
-- The copies carry 77.5% of the money in the 185 labelled groups of the whole file. This does not show that a bank could have stopped them.
-- Copies are less frequent in the second hour than in the first; no rule was found for the time of a copy inside the two hours.
-- Any payment can be duplicated: 77.6% of the groups are sent by a business, against 78.7% of all payments.
-- About one typing mistake in five divides the amount by 100. These look like small ordinary payments.
-
-LIMITS THAT STILL APPLY
-The data is synthetic. A payment without an anomaly label is not confirmed as normal.
-The limit of two hours is a property of this file. It was set above the largest gap seen before July (96 minutes).
-The rules are learned before July, but the first look at these labels used the whole file. Do not present the July check as a test planned in advance.
-Do not mix the groups: 198 July duplicate payments (card 1, graph 01), 134 groups before July (bars of card 1, card 2), 1,937 typing mistakes with an expected amount (card 3), 588 July typing mistakes (graph 02 and the limits), 316 typing mistakes in US dollars (the share without cents).
-
-SOURCES
-R016_duplicate_and_romance_series.ipynb and R020_typing_mistakes_power_of_ten.ipynb in this repository (as of commit 698df2b on main, 16 November 2026).
-data/error_numbers.json: numbers copied from the saved outputs of these notebooks; each entry carries the sentence or table it was taken from.
-data/duplicate_rule_steps.json and data/typing_mistakes.json: written by running the two notebooks unchanged on the payment file, each with one added cell that saves aggregates only.
-
-HANDOFF
-Content draft for Figma or Tableau. Rebuild graphs from the values in data/, not by measuring the picture. Keep each number with its group of payments. The raw dataset and the notebooks were not changed by this build.
+CHANGED FROM DRAFT 2
+New layout. The comparison for each finding is in the rule text. The closing paragraph holds limits only.

@@ -1,91 +1,44 @@
-SCAMS DASHBOARD | DRAFT 1 | 16 NOV 2026
-(Rules R014, R016 and R019. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
+SCAMS DASHBOARD | DRAFT 5, LIGHTER LAYOUT | 17 NOV 2026
+(Rules R014, R016 and R019.)
 
 FILES
-- scams_dashboard.png: complete 16:9 preview (2400 x 1350).
-- scams_dashboard.pdf: vector one-page dashboard.
-- scams_dashboard.svg: editable vector layout for Figma.
+- scams_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
 - graph_01_receiver_accounts.png / .svg / .pdf: the first graph on its own.
-- graph_02_who_sends.png / .svg / .pdf: the second graph on its own.
+- graph_02_customer_types.png / .svg / .pdf: the second graph on its own.
 - graph_03_romance_series.png / .svg / .pdf: the third graph on its own.
 - data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
 
-WHAT THIS PAGE IS
-A proposed page for the three scam labels: romance scam, CEO scam and account replacement scam. The proposed page for duplicate payments and typing mistakes is in dashboard/payment_errors/. The organiser defines customer recall as an ordering customer's request for recall/reimbursement with no required explanation; it does not establish a scam or mistake and is described separately on the other page. See ORGANISER_CLARIFICATIONS.md at the repository root. The result of all anomaly rules together (67.9% of the 2,127 labelled July payments found) belongs on an overview page, not here. Feature groups can overlap; columns can be reused across coherent business topics.
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
-Scams leave marks in who sends, who receives and how the payments follow
+Scam money goes to the same receiver accounts again and again
 
-WHERE THE TITLE IS SHOWN ON THE PAGE
-"Who receives": the first card and graph 01.
-"Who sends": the third card and graph 02.
-"How the payments follow": the second card and graph 03.
+COLUMN 1 | WHO RECEIVES | 57.2% | HOLDS IN JULY
+715 of the 1,251 July scam payments go to one of the 855 receiver accounts that received a scam payment before 1 July 2023. Comparison: 1,906 of 2,897,152 July payments without a label (0.07%).
+Graph 01: the same share for each label (account replacement scam 137 of 203, CEO scam 157 of 263, romance scam 421 of 785; typing mistake 1 of 589, duplicate 0 of 198, customer recall 0 of 89).
+Line under the graph: 352 of the 1,068 accounts that ever received scam money were used by two or three scam types.
+Source: data/scam_numbers.json (pool_july, pool_scam_payments_july, pool_accounts_before_july, pool_accounts_whole_file); R019 notebook, section 2.
 
-WORDS USED
-Scam payment: a payment with the label ROMANCE_SCAM, CEO_SCAM or ACCOUNT_REPLACEMENT_SCAM. 4,070 in the file (2,476 + 945 + 649), 1,251 of them in July (785 + 263 + 203).
-Listed account (in the notebook: pool account): a receiver account that received at least one scam payment before 1 July 2023. There are 855.
-Individual and business: the kind of sender. ORDERING_TYPE is C for an individual and B for a business.
-Series: the payments of one romance scam, in the order of time: the payments with the romance scam label from one sender account to one receiver account.
-Expected amount: the typical (median) amount of payments without a label before July that have the same sender country and the same two customer types. A group needs 30 payments or more.
-Marked: a rule says that the payment belongs to a romance scam.
-Typical: the middle value (median).
+COLUMN 2 | WHO SENDS AND WHO IS PAID | 0 exceptions | EXACT IN THE FILE
+All 2,476 romance scam payments are sent by an individual and all 945 CEO scam payments by a business (3,421 payments). Who is paid varies: 1,099 of 4,070 scam payments (27.0%) go to a business account, against 2,879,647 of 9,992,994 payments without a label (28.8%).
+Graph 02: every label split by who sends and who is paid.
+Source for the sender: data/senders_by_label.json; R014 notebook, section 2.
+Source for the split by sender and receiver: data/customer_types_by_label.json. NOT YET IN A NOTEBOOK AND NOT YET CHECKED BY A SECOND MEMBER (counted on 17 November 2026 from the provided file; see "status" in the file). The build checks that it agrees with the sender counts of the notebook.
 
-THE THREE NUMBER CARDS
-57.2%: 715 of the 1,251 July scam payments go to a listed account. The two bars compare this with the July payments without a label: 1,906 of 2,897,152, which is 0.07%. Source: data/scam_numbers.json (pool_scam_payments_july, pool_july); R019 notebook, section 2.
-785 of 785: the rule for romance scams finds all 785 July payments with the label and marks 2 payments without it. "Whole series known" means that each series is judged once it is complete. As payments arrive, the first payment of a series cannot be flagged, because the pattern needs a second payment: 624 of 785 are flagged, with 1 other payment marked (without comparing durations: 624, with 19 others). Source: data/scam_numbers.json (series_july, series_as_payments_arrive); R016 notebook, sections 4 and 6.
-0 exceptions: all 2,476 romance scam payments of the file are sent by an individual and all 945 CEO scam payments by a business. In July: 785 and 263, no exception. Source: data/senders_by_label.json and data/scam_numbers.json (sender_exceptions_july); R014 notebook, section 2.
+COLUMN 3 | HOW THE PAYMENTS FOLLOW | 785 of 785 | HOLDS IN JULY
+The rule for a romance scam series (2 to 8 payments to a new receiver, minutes apart, each about 1.5 times the one before) finds all 785 labelled July payments; as payments arrive, 624.
+Graph 03: typical amount of payments 1 to 8 of a series against the expected amount (0.44, 0.61, 1.18, 1.56, 2.41, 4.51, 5.92, 7.98), with the line of 1.5 times.
+Line under the graph (the comparison): the simpler rule "an individual pays the same receiver again within two hours, with a different amount" marks 3,932 July payments, 785 of them romance scams (20.0%); the full rule marks 787, 785 of them romance scams (99.7%).
+Source: data/romance_series.json and data/scam_numbers.json (series_july, series_as_payments_arrive, series_before_july); R016 notebook, sections 2 to 6.
 
-GRAPH 01 | SCAM MONEY GOES TO ACCOUNTS USED FOR SCAMS BEFORE
-Share of July payments that go to one of the 855 listed accounts, by label.
-Account replacement scam 67.49% (137 of 203). CEO scam 59.70% (157 of 263). Romance scam 53.63% (421 of 785).
-For comparison: typing mistake 0.17% (1 of 589), duplicate payment 0 of 198, customer recall 0 of 89, no anomaly label 0.07% (1,906 of 2,897,152).
-Line under the graph: 2,622 July payments go to a listed account, and 27.3% of them are scam payments (715). Among all 2,899,279 July payments, 0.043% are scam payments (1,251).
-Source: data/scam_numbers.json (pool_july, pool_precision_july); R019 notebook, section 2.
+LIMITS
+The list misses 42.8% of the July scam payments (536 of 1,251). 72.7% of the 2,622 July payments it marks carry no scam label. CEO scams and account replacement scams are single payments.
 
-GRAPH 02 | TWO SCAM TYPES HAVE A FIXED SENDER
-Share of payments sent by an individual, over the whole file.
-Romance scam 2,476 of 2,476. CEO scam 0 of 945. Account replacement scam 141 of 649 (21.7%). No anomaly label 2,122,144 of 9,992,994 (21.2%).
-Source: data/senders_by_label.json. The counts by label equal the table of the R014 notebook (section 2), which was made independently.
-
-GRAPH 03 | ROMANCE SCAMS START SMALL AND GROW
-For the 341 series that start before July (1,691 payments): the typical amount of the first, second, ... eighth payment, divided by its expected amount.
-Values for payments 1 to 8: 0.44, 0.61, 1.18, 1.56, 2.41, 4.51, 5.92, 7.98. Number of payments at each position: 341, 341, 295, 240, 193, 145, 90, 46. An expected amount is known for 1,653 of the 1,691 payments.
-Orange line: the first value multiplied by 1.5 for each further payment. The growth of 1.50 times is measured over all series before July (the one factor that fits all series best).
-Dashed line at 1: a payment equal to its expected amount, in other words an ordinary payment of the same sender country and customer types.
-The upright axis is logarithmic: each step doubles.
-Line under the graph: a series has 2 to 8 payments; the typical gap between two payments is 3.6 minutes (85.4% of gaps are ten minutes or shorter; the largest is 37 minutes).
-Source: data/romance_series.json and data/scam_numbers.json (series_before_july, series_gap_minutes); R016 notebook, sections 2 and 3.
-
-COLUMN "SIMPLER EXPLANATIONS RULED OUT"
-352 of 1,068: over the whole file the scam payments go to 1,068 receiver accounts. 716 are used by one scam type, 298 by two and 54 by all three.
-20.0%: in July, 3,932 payments belong to an individual who pays the same receiver account again within two hours with a different amount. 785 of them carry the romance scam label. Adding "same currency, route and duration" gives 785 of 853 (92.0%); adding "the receiver is new" gives 785 of 787 (99.7%), which is the rule.
-
-COLUMN "CHECK ON JULY | CONFIDENCE: HIGH, WITHIN EACH SCOPE"
-1,048 July payments = 785 romance scam payments and 263 CEO scam payments.
-"Within each scope": the kind of sender is a condition that every labelled payment meets; it does not find scams. The list of accounts finds 57.2% of July scam payments. The series rule covers romance scams only.
-
-COLUMN "LIMITS AND INTERPRETATION"
-42.8% = the July scam payments that do not go to a listed account (536 of 1,251).
-The last sentence of the column is an interpretation and is labelled as one on the page.
-
-NOT ON THE PAGE, FOR THE SLIDES
-- 775 of the 1,068 scam receiver accounts (72.6%) first appear in the file through a scam payment.
-- New scam receiver accounts appear in every week of the file.
-- 95.1% of the money of the 500 labelled series is sent after the first payment, 87.4% after the second. This does not show that a bank could have stopped these payments.
-- 122 of the 500 series (24.4%) go to a receiver account that an earlier series had already used.
-- July amounts against a reference group of the same currency and customer types (R014 notebook): CEO scam 2.77 times, account replacement scam 1.42 times, romance scam 0.77 times.
-
-LIMITS THAT STILL APPLY
-The data is synthetic. A payment without an anomaly label is not confirmed as normal: over the whole file 7,828 payments without a label go to a scam receiver account, and the file does not say what they are.
-In the file a romance series is over within about an hour and grows by the same factor in every series. That is a property of this file, not of real cases.
-The rules are learned before July, but the first look at these labels used the whole file. Do not present the July check as a test planned in advance.
-Do not mix the groups: 1,251 July scam payments (cards 1 and graph 01), 4,070 scam payments in the whole file (graph 02), 341 series before July (graph 03), 785 July romance scam payments (card 2).
-
-SOURCES
-R014_anomaly_rules.ipynb, R016_duplicate_and_romance_series.ipynb and R019_scam_receiver_pool.ipynb in this repository (as of commit 698df2b on main, 16 November 2026).
-data/scam_numbers.json: numbers copied from the saved outputs of these notebooks; each entry carries the sentence or table it was taken from.
-data/romance_series.json and data/senders_by_label.json: written by running R016_duplicate_and_romance_series.ipynb unchanged on the payment file, with one added cell that saves aggregates only.
-
-HANDOFF
-Content draft for Figma or Tableau. Rebuild graphs from the values in data/, not by measuring the picture. Keep each number with its group of payments. The raw dataset and the notebooks were not changed by this build.
+CHANGED FROM DRAFT 1
+New layout. Graph 02 now shows the split by sender and receiver for each label. The simpler-rule comparison is under graph 03. The closing paragraph holds limits only.

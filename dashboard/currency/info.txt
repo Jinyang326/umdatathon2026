@@ -1,39 +1,40 @@
-CURRENCY DASHBOARD | DRAFT 1 | 17 NOV 2026
-(Rules R004 and R018. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
+CURRENCY DASHBOARD | DRAFT 2, LIGHTER LAYOUT | 17 NOV 2026
+(Rules R004, R007 and R018.)
 
 FILES
-- currency_dashboard.png / .pdf / .svg: the page (preview 2400 x 1350, vector, editable).
-- graph_01_explanations_for_conversions and graph_02_currency_of_a_payment (.png / .svg / .pdf): the two graphs on their own.
-- data/currency_numbers.json: every number of the page that comes from the two currency notebooks, each with the sentence of the notebook it was copied from. The notebooks save charts but no number files, so the numbers were copied from their printed results.
-- data/results_ledger_currency.csv: the two Currency rows of the results table of the final notebook (July check).
-- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. Built here with Liberation Sans (same letter widths as Arial). The build stops if a text does not fit or if the notebook numbers and the results table disagree.
+- currency_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
+- graph_01_explanations_for_conversions.png / .svg / .pdf: the first graph on its own.
+- graph_02_currency_of_a_payment.png / .svg / .pdf: the second graph on its own.
+- graph_03_rate_of_the_day.png / .svg / .pdf: the third graph on its own.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
-The route decides the conversions and the currency of a payment
+The route explains both the conversions and the currency of a payment
 
-WORDS USED
-Home currency of a country: the most frequent currency of the payments whose route starts in that country (at least 73% in every country). 229 countries have 153 home currencies.
-Zone: countries whose two-bank payments are never converted between each other. Every zone with more than one country turns out to be one home currency.
-First bank: the first bank on the route. It is not always the sender's bank.
+COLUMN 1 | CONVERSIONS | 99.9995% | HOLDS IN JULY
+With home currencies worked out before July, counting the changes of home currency along the route gives the recorded number of conversions for 2,899,265 of 2,899,279 July payments (14 wrong). Comparison: the number of banks alone gives 77.8%.
+Graph 01: payments with three banks or more (3,676,720, whole file): only the two ends 17.9%; each extra bank 68.9%; each country border 81.6%; each change of home currency 99.9996%.
+Source: data/currency_numbers.json and data/results_ledger_currency.csv; R004 notebook.
 
-THE THREE NUMBER CARDS
-10 million of 10 million: counting the changes of home currency between neighbouring banks gives the recorded number of conversions for every payment of the file. Bars: 10.9% of payments have no conversion, 59.0% one, 30.2% two or more.
-93.4%: payments without a label that are in the home currency of the country of the first bank on the route. July, with home currencies learned before July: 93.4%.
-93.5% | 13.8%: the 496,102 payments whose route misses the sender's bank. 93.5% are in the home currency of the first bank's country, 13.8% in that of the sender's bank's country. So the first bank of the route sets the currency, not the customer's bank.
+COLUMN 2 | CURRENCY OF THE PAYMENT | 93.4% | HOLDS IN JULY
+93.4% of payments are in the home currency of the country of the first bank on the route (July: 93.4%). Comparison: for the 496,102 payments whose route leaves out the sender's bank, the first bank's country gives 93.5% and the sender's bank's country 13.8%.
+Graph 02: euro 3.7%, US dollar 1.7%, home currency of the receiver's country 0.6%, any other 0.6%. Line under the graph: by country 1.7% to 27.1% other currencies (113 countries); correlation 0.99 between the shares before July and in July (127 countries).
+Source: data/currency_numbers.json; R018 notebook.
 
-GRAPH 01 | ONLY CURRENCY BORDERS GIVE THE RECORDED CONVERSIONS
-The 3,676,720 payments with three banks or more. Share for which each explanation gives the recorded number: only the two ends matter 17.9%; each extra bank adds one 68.9%; each country border adds one 81.6%; each change of zone adds one 99.9996% (13 payments differ; with the home currency as the zone, none differs).
-Line under the graph: 21,272 pairs of countries are always converted in two-bank payments, 787 never, 0 only sometimes.
+COLUMN 3 | THE EXCHANGE RATE | 13.0% | HOLDS ON UNUSED PAYMENTS
+New on this page. Rates were worked out from one half of the payments (split by sender account) and tested on the other half: 3,674,615 payments in other currencies, converted back with the rate of the same day, are round amounts in 13.0% (US dollar payments: 13.3%); with the rate of the day before 0.5%; with no conversion 0.1%.
+Source: data/rate_of_the_day_numbers.json (each number with the sentence of the notebook); R007 notebook, sections 1 to 3.
 
-GRAPH 02 | THE FIRST BANK'S HOME CURRENCY, THEN EURO AND US DOLLARS
-Payments without a label by currency: home currency of the first bank's country 93.4%; euro where it is not the home currency 3.7%; US dollar where it is not the home currency 1.7%; home currency of the receiver's country 0.6%; any other 0.6%.
-Line under the graph: every pair of customer types uses another currency in 6.4% to 6.7% of payments; across 113 countries the share runs from 1.7% to 27.1%; a country's share before July and in July have a correlation of 0.99 (127 countries).
+LIMITS
+Home currencies and rates are worked out, not given. Which payments are the 6.6% in another currency is not explained. For 32 of 59 currencies only the digits of the rate are known; currencies with few payments a day (3% of payments) have no rate.
 
-COLUMNS
-Ruled out: the payment's own currency plays no part in the conversions; the sender's bank does not set the currency (13.8%).
-Check on July: zones learned before July give the recorded conversions for 2,899,265 of 2,899,279 July payments (from the route length alone: 77.8%); home currencies learned before July give the currency for 93.4%.
-Limits: the home currencies are worked out from the payments; which payment is in another currency is not predicted.
-
-OPEN POINTS
-1. Draft for review; not pushed.
-2. The page joins two notebooks (conversions, currency of the payment) in one group.
+CHANGED FROM DRAFT 1
+New layout. Title: "explains" instead of "decides". Third column added (one exchange rate per day).

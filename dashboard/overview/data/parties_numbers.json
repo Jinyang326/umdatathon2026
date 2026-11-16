@@ -1,0 +1,13 @@
+{
+ "what": "Receiver's country in July, guessed in three ways on the same payments. Copied from the saved summary of the notebook on account profiles (outputs/r012/research_summary.json, strong_country_baselines, role BENEFICIARY).",
+ "receiver_country_july": {
+  "value": {
+   "payments": 1640094,
+   "from_the_account_before_july": 1640094,
+   "from_the_most_common_country_of_the_bank": 1118528,
+   "from_the_most_common_country_of_the_bank_country": 1089102
+  },
+  "notebook": "R012",
+  "sentence": "Earlier role/account country: 1,640,094 of 1,640,094 (100.0%). Earlier bank-specific majority: 1,118,528 (68.2%). Earlier bank-country majority: 1,089,102 (66.4%)."
+ }
+}

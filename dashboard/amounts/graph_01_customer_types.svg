@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 A business on each side multiplies the amount</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Typical amount against a payment between two individuals in the same sender</text>
+<text x="20.00" y="71.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">country (= 1). Middle value of 65 countries, July.</text>
+<rect x="20.00" y="88.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="36.00" y="97.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="89.35" y="88.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="105.35" y="97.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rules</text>
+<text x="20.00" y="138.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Individual to individual</text>
+<rect x="20.00" y="145.00" width="6.59" height="14.00" rx="3" fill="#0866FF"/>
+<text x="34.59" y="156.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">1</text>
+<rect x="20.00" y="162.00" width="6.59" height="14.00" rx="3" fill="#E77C08"/>
+<text x="34.59" y="173.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">1</text>
+<text x="20.00" y="214.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Individual to business</text>
+<rect x="20.00" y="221.00" width="48.39" height="14.00" rx="3" fill="#0866FF"/>
+<text x="76.39" y="232.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">7.3 times</text>
+<rect x="20.00" y="238.00" width="48.13" height="14.00" rx="3" fill="#E77C08"/>
+<text x="76.13" y="249.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">7.3 times</text>
+<text x="20.00" y="290.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Business to individual</text>
+<rect x="20.00" y="297.00" width="50.09" height="14.00" rx="3" fill="#0866FF"/>
+<text x="78.09" y="308.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">7.6 times</text>
+<rect x="20.00" y="314.00" width="48.81" height="14.00" rx="3" fill="#E77C08"/>
+<text x="76.81" y="325.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">7.4 times</text>
+<text x="20.00" y="366.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Business to business</text>
+<rect x="20.00" y="373.00" width="366.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="394.00" y="384.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">55.5 times</text>
+<rect x="20.00" y="390.00" width="356.45" height="14.00" rx="3" fill="#E77C08"/>
+<text x="384.45" y="401.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">54.1 times</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Worked out before July: 7.41 times for a business sender and 7.41 for a business</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">receiver. July alone: 7.45 and 7.38.</text>
+</svg>

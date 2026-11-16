@@ -1,0 +1,12 @@
+{
+ "what": "Payments whose route leaves out the sender's bank: the currency they are in. Copied from the numbers of the Currency page.",
+ "sender_bank_missing": {
+  "value": {
+   "payments": 496102,
+   "first_bank_percent": 93.5,
+   "sender_bank_percent": 13.8
+  },
+  "notebook": "R018",
+  "sentence": "For these 496,102 payments, 93.5% are in the home currency of the first bank's country. Only 13.8% are in the home currency of the sender bank's country."
+ }
+}

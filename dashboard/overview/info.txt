@@ -1,39 +1,36 @@
-OVERVIEW DASHBOARD | DRAFT 3 | 17 NOV 2026
-(The page carries no rule codes, notebook names or file names.)
+OVERVIEW DASHBOARD | DRAFT 4, LIGHTER LAYOUT | 17 NOV 2026
 
 FILES
-- overview_dashboard.png: complete 16:9 preview (2400 x 1350).
-- overview_dashboard.pdf: vector one-page dashboard.
-- overview_dashboard.svg: editable vector layout for Figma.
-- data/results_ledger.csv: the results table of the final notebook (the file of the same name in outputs/final/; identical on 16 November 2026). Every number on the page is read from it. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds the page from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. Draft 3 was built with Liberation Sans. The build stops if a text does not fit its place or if a number no longer fits the wording.
+- overview_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
 
-WHAT THIS PAGE IS
-A proposed first page: one line for each of our ten chosen, overlapping business-topic groups, with what the rules say, the July result and what it is compared with. The organiser confirms that groups are team-defined and that columns can appear in multiple dashboards/slides. See ORGANISER_CLARIFICATIONS.md at the repository root. The ten groups are: Routing, Institutions, Currency, Duration, Amounts, Time, Parties, Party details, Scams and Payment errors.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
 From the route and the accounts, the recovered rules rebuild most of a July payment
 
-HOW TO READ THE RESULT COLUMN
-Three kinds of score are shown and they are not added into one number.
-Blue: share of July payments where the rule gives the recorded value (Routing, Currency, Parties, Party details).
-Orange: share of the differences between July payments that the rule explains (Duration, Amounts, Time).
-Dark grey: share of labelled July payments that a mark finds (Scams, Payment errors). Scams: July scam payments whose receiver account is on the list of scam receivers learned before July (715 of 1,251). Payment errors: July duplicate payments found by the duplicate rule (198 of 198).
-Black mark on a bar: a simpler guess, where one was tested (for example the number of banks alone for Duration).
-Institutions has no bar: the result is a share that stays the same before July and in July (about 5% at each end).
+WHAT THE PAGE IS
+One table for the ten groups: the rule, its result in July, the simpler guess it is compared with, and the confidence tag. Above the table: how to read the pages (the three tags, the colours, the order of a page).
+The black mark on a bar is the simpler guess on the same scale.
 
-SCOPE
-The rules are learned from the 7,100,721 payments before 1 July 2023 and checked on the 2,899,279 July payments (2,897,152 without an anomaly label and 2,127 with one). Each check takes the recorded route and accounts of a payment as given. Party details are checked on the whole file.
-July was seen while the rules were being found, so the July check shows that a rule is stable; it is not a blind test.
+THE ROWS AND THEIR SOURCES
+Routing: now on the base of the R003 notebook. July has 1,065,699 payments with three banks or more; 957,725 (89.9%) use a pair of first and last bank seen before July, and the earlier type is right for all of them; always saying Indirect is right for 87.7%. Source: data/routing_numbers.json (with the sentences of the notebook). Draft 3 said "100% right" for the number of banks and the gap flag as well; these are read off the route itself, so the page now says they are not counted as findings.
+Institutions, Currency, Duration, Amounts, Time, Scams, Payment errors: data/results_ledger.csv (the results table of the final notebook).
+Parties: account type and country right for every July record whose account was seen before July (coverage 84.9% and 68.7%); comparison: the receiver's country guessed from the most common country of its bank is right for 1,118,528 of 1,640,094 (68.2%). Source: data/results_ledger.csv and data/parties_numbers.json (from outputs/r012/research_summary.json).
+Comparison numbers that come from other pages (0.07%, 0.6%, 31.1%, 0.98%, 0.245% and 0.247%): data/page_numbers.json, which names the file each number is copied from.
 
-WHAT DRAFT 2 CHANGED FROM DRAFT 1
-1. The Party details line no longer names a column of the file ("match the tagged details").
-2. The sentence "no payment file is generated from scratch" is removed from the check column: the repository now also holds a standalone generator. This page does not report on that generator.
+LIMITS
+Route and accounts are taken as given. July was seen while the rules were being found. Three kinds of result, not added into one number.
 
-WHAT DRAFT 3 CHANGED FROM DRAFT 2
-1. Ten groups in place of nine: the Anomalies line is split into Scams and Payment errors, because each has its own dashboard and the rules allow one dashboard for each group. The team defines the groups itself (see ORGANISER_CLARIFICATIONS.md).
-2. The two new lines use numbers that were already in the results table. The result of all labels together (67.9%) moved into the comparison column of the Scams line. No number changed.
-3. The files README.md, RECONSTRUCTION.md and ORGANISER_CLARIFICATIONS.md at the repository root still speak of nine groups.
+OPEN POINTS FOR THE TEAM
+The Routing row uses the 89.9% base of the R003 notebook; the results table of the final notebook has 96.3% of all July payments (it counts two-bank payments as covered). The Time row keeps the wording of the results table ("one curve moved by whole hours", moves not checked against time zones). Both points differ from Jinyang's Routing and Time pages and are to be settled by the team.
 
-NOT ON THIS PAGE
-The result of all labels together, 67.9% (1,445 of 2,127 labelled July payments), counts a series once it is complete. Typing mistakes and customer recalls have no line of their own: a typing mistake is found only when it is very large, and a customer recall leaves no mark. The results table also holds how many payments are marked while a series is still arriving (romance scam 624 of 785, duplicate payments 147 of 198). The page does not show these two numbers.
+CHANGED FROM DRAFT 3
+New layout. Every row has its comparison and its confidence tag. The three cards and the "what is still open" box are removed.

@@ -1,0 +1,47 @@
+{
+ "what": "Numbers of the notebook on the exchange rate of the day, each with the sentence of the notebook it is copied from.",
+ "half_test_round_percent": {
+  "value": {
+   "same_day_rate": 13.0,
+   "us_dollar_payments": 13.3,
+   "rate_of_the_day_before": 0.5,
+   "no_conversion": 0.1,
+   "payments_tested": 3674615
+  },
+  "notebook": "R007",
+  "sentence": "3,674,615 payments of the second half are in a currency and on a day that has such a rate (amounts of 100 US dollars or more). Converted back with the rate of the same day, 13.0% of them are round amounts. Among the US dollar payments of the second half, the share is 13.3%. With the rate of the day before, only 0.5% of them are round amounts. With no conversion, 0.1% are."
+ },
+ "rates_worked_out": {
+  "value": {
+   "pairs_of_currency_and_day": 6278,
+   "currencies": 86,
+   "payments_with_a_rate": 9722647,
+   "payments": 9992994,
+   "percent": 97.3
+  },
+  "notebook": "R007",
+  "sentence": "We worked out a rate for 6,278 pairs of a currency and a day, in 86 currencies. Together with the US dollar payments, 9,722,647 of 9,992,994 payments (97.3%) have a known rate."
+ },
+ "size_of_the_rate": {
+  "value": {
+   "fixed": 27,
+   "tested": 59,
+   "digits_only": 32
+  },
+  "notebook": "R007",
+  "sentence": "The size of the rate is fixed for 27 of the 59 currencies with enough payments. For 32 currencies only the digits are known."
+ },
+ "weekend": {
+  "value": {
+   "days": 1297,
+   "percent_with_a_new_rate": 100
+  },
+  "notebook": "R007",
+  "sentence": "The file has 1,297 Saturdays and Sundays with a rate on the day before. On 100% of them, the rate differs from the rate of the day before."
+ },
+ "payments_without_a_rate_percent": {
+  "value": 3,
+  "notebook": "R007",
+  "sentence": "First, for currencies with few payments per day we could not work out a rate. These currencies hold 3% of the payments."
+ }
+}

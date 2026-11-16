@@ -3,244 +3,222 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#0866FF"/>
 <text x="48.00" y="37.00" font-family="Arial, sans-serif" font-size="14" fill="#0866FF" font-weight="700" text-anchor="start">UMDAC DATATHON 2026</text>
 <text x="1552.00" y="37.00" font-family="Arial, sans-serif" font-size="13" fill="#526681" font-weight="700" text-anchor="end">PARTY DETAILS</text>
-<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">The country in a party&#x27;s details follows the country of its bank</text>
-<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">A sender has the country of its bank. A receiver has a partner country, matched to its bank&#x27;s country by place in the alphabet. Long lines are cut after 33 characters.</text>
-<text x="48.00" y="149.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="700" text-anchor="start">10,000,000 PAYMENTS  |  20,000,000 PARTY TEXTS: ONE FOR THE SENDER AND ONE FOR THE RECEIVER OF EVERY PAYMENT  |  JULY 2023 CHECKED SEPARATELY</text>
-<rect x="48.00" y="166.00" width="1504.00" height="82.00" rx="7" fill="#E4EEFD"/>
-<text x="67.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">SUMMARY</text>
-<text x="67.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Sender: the country in the details equals the country of its bank in every checked text. Receiver: almost never equal, yet tied to it: bank</text>
-<text x="67.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">countries listed from Z to A are matched with receiver countries from A to Z, most clearly for accounts with many payments.</text>
-<text x="915.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">WHAT IS STILL OPEN</text>
-<text x="915.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Why the two lists are matched, and the country of receivers with a single payment. The names and streets</text>
-<text x="915.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">themselves are not recovered.</text>
-<rect x="48.00" y="262.00" width="742.00" height="100.00" rx="9" fill="#FFFFFF"/>
-<text x="67.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#0866FF" font-weight="700" text-anchor="start">0.66</text>
-<text x="67.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">link: bank&#x27;s country and receiver&#x27;s country</text>
-<text x="67.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">0 = no link, 1 = perfect. Bars: by payments of the account.</text>
-<line x1="485.36" y1="270.00" x2="485.36" y2="354.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="475.36" y="285.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">1 payment</text>
-<rect x="485.36" y="274.00" width="20.59" height="13.00" rx="3" fill="#0866FF"/>
-<text x="513.95" y="285.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.08</text>
-<text x="475.36" y="306.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">2 to 5</text>
-<rect x="485.36" y="295.00" width="94.56" height="13.00" rx="3" fill="#0866FF"/>
-<text x="587.92" y="306.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.37</text>
-<text x="475.36" y="327.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">6 to 50</text>
-<rect x="485.36" y="316.00" width="191.95" height="13.00" rx="3" fill="#0866FF"/>
-<text x="685.31" y="327.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.74</text>
-<text x="475.36" y="348.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">51 or more</text>
-<rect x="485.36" y="337.00" width="253.31" height="13.00" rx="3" fill="#0866FF"/>
-<text x="746.67" y="348.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.98</text>
-<rect x="808.00" y="262.00" width="363.00" height="100.00" rx="9" fill="#FFFFFF"/>
-<text x="827.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
-<text x="827.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">sender&#x27;s country = its bank&#x27;s country</text>
-<text x="827.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">6,084,595 of 6,084,595 sender texts in scope.</text>
-<rect x="1189.00" y="262.00" width="363.00" height="100.00" rx="9" fill="#FFFFFF"/>
-<text x="1208.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">0.98%</text>
-<text x="1208.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">receiver&#x27;s country = its bank&#x27;s country</text>
-<text x="1208.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">59,826 of 6,107,358. By chance alone: 1.74%.</text>
-<rect x="48.00" y="376.00" width="742.00" height="384.00" rx="9" fill="#FFFFFF"/>
-<text x="68.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">01  Bank countries from Z to A meet receiver countries from A to Z</text>
-<text x="68.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The 16 largest bank countries. Dot: the typical country of the receivers at these banks, by its place in the alphabet. Orange mark:</text>
-<text x="68.00" y="447.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">the place of the bank&#x27;s own country, counted from Z. Right: the most common receiver country and its share of the texts.</text>
-<rect x="68.00" y="467.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="84.00" y="476.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="139.35" y="467.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
-<text x="155.35" y="476.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="258.73" y="467.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
-<text x="274.73" y="476.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Middle half of the receivers</text>
-<text x="68.00" y="495.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="start">RECEIVER&#x27;S BANK IN</text>
-<text x="196.00" y="495.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="middle">A</text>
-<text x="602.00" y="495.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="middle">Z</text>
-<text x="399.00" y="495.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="middle">PLACE OF THE RECEIVER&#x27;S COUNTRY IN THE ALPHABET</text>
-<text x="620.00" y="495.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="start">MOST COMMON</text>
-<text x="770.00" y="495.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="end">SHARE</text>
-<line x1="196.00" y1="501.00" x2="196.00" y2="708.40" stroke="#DCE6F2" stroke-width="1"/>
-<line x1="297.50" y1="501.00" x2="297.50" y2="708.40" stroke="#DCE6F2" stroke-width="1"/>
-<line x1="399.00" y1="501.00" x2="399.00" y2="708.40" stroke="#DCE6F2" stroke-width="1"/>
-<line x1="500.50" y1="501.00" x2="500.50" y2="708.40" stroke="#DCE6F2" stroke-width="1"/>
-<line x1="602.00" y1="501.00" x2="602.00" y2="708.40" stroke="#DCE6F2" stroke-width="1"/>
-<text x="68.00" y="514.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">US</text>
-<text x="87.59" y="514.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">United States</text>
-<rect x="223.65" y="508.45" width="77.59" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="237.50" y="504.95" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="247.78" cy="510.45" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="514.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">BR</text>
-<text x="640.17" y="514.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Brazil</text>
-<text x="770.00" y="514.05" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">40%</text>
-<text x="68.00" y="526.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">SG</text>
-<text x="88.17" y="526.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Singapore</text>
-<rect x="295.25" y="517.85" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="301.24" cy="523.35" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="526.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">CN</text>
-<text x="640.17" y="526.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">China</text>
-<text x="770.00" y="526.95" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">72%</text>
-<text x="68.00" y="539.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">NL</text>
-<text x="87.00" y="539.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Netherlands</text>
-<rect x="327.37" y="530.75" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="301.24" cy="536.25" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="539.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">CN</text>
-<text x="640.17" y="539.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">China</text>
-<text x="770.00" y="539.85" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">71%</text>
-<text x="68.00" y="552.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">LU</text>
-<text x="87.00" y="552.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Luxembourg</text>
-<rect x="348.33" y="543.65" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="356.99" cy="549.15" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="552.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">ET</text>
-<text x="638.42" y="552.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Ethiopia</text>
-<text x="770.00" y="552.75" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">67%</text>
-<text x="68.00" y="565.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">JP</text>
-<text x="85.84" y="565.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Japan</text>
-<rect x="372.38" y="560.05" width="5.21" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="371.09" y="556.55" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="374.73" cy="562.05" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="565.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">GB</text>
-<text x="640.75" y="565.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">United Kingdom</text>
-<text x="770.00" y="565.65" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">23%</text>
-<text x="68.00" y="578.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">IT</text>
-<text x="82.33" y="578.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Italy</text>
-<rect x="382.04" y="572.95" width="8.74" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="383.53" y="569.45" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="386.59" cy="574.95" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="578.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">ID</text>
-<text x="635.50" y="578.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Indonesia</text>
-<text x="770.00" y="578.55" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">22%</text>
-<text x="68.00" y="591.45" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">IM</text>
-<text x="84.66" y="591.45" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Isle of Man</text>
-<rect x="397.16" y="582.35" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="403.37" cy="587.85" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="591.45" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">IN</text>
-<text x="635.50" y="591.45" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">India</text>
-<text x="770.00" y="591.45" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">67%</text>
-<text x="68.00" y="604.35" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">HK</text>
-<text x="88.17" y="604.35" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Hong Kong</text>
-<rect x="416.71" y="598.75" width="4.38" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="410.50" y="595.25" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="416.71" cy="600.75" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="604.35" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">IT</text>
-<text x="634.33" y="604.35" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Italy</text>
-<text x="770.00" y="604.35" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">40%</text>
-<text x="68.00" y="617.25" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">GB</text>
-<text x="88.75" y="617.25" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">United Kingdom</text>
-<rect x="431.26" y="611.65" width="15.36" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="429.28" y="608.15" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="431.26" cy="613.65" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="617.25" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">JP</text>
-<text x="637.84" y="617.25" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Japan</text>
-<text x="770.00" y="617.25" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">41%</text>
-<text x="68.00" y="630.15" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">FR</text>
-<text x="87.00" y="630.15" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">France</text>
-<rect x="446.62" y="624.55" width="18.63" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="454.12" y="621.05" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="454.87" cy="626.55" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="630.15" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">KP</text>
-<text x="639.59" y="630.15" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">North Korea</text>
-<text x="770.00" y="630.15" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">22%</text>
-<text x="68.00" y="643.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">FI</text>
-<text x="82.33" y="643.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Finland</text>
-<rect x="465.25" y="637.45" width="6.46" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="469.15" y="633.95" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="465.25" cy="639.45" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="643.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">KR</text>
-<text x="640.17" y="643.05" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">South Korea</text>
-<text x="770.00" y="643.05" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">37%</text>
-<text x="68.00" y="655.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">DE</text>
-<text x="87.59" y="655.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Germany</text>
-<rect x="493.15" y="646.85" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="490.05" cy="652.35" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="655.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">MX</text>
-<text x="640.75" y="655.95" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Mexico</text>
-<text x="770.00" y="655.95" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">51%</text>
-<text x="68.00" y="668.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">CN</text>
-<text x="88.17" y="668.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">China</text>
-<rect x="490.05" y="663.25" width="31.78" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="515.00" y="659.75" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="516.63" cy="665.25" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="668.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">PK</text>
-<text x="639.59" y="668.85" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Pakistan</text>
-<text x="770.00" y="668.85" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">13%</text>
-<text x="68.00" y="681.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">CH</text>
-<text x="88.17" y="681.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Switzerland</text>
-<rect x="490.05" y="676.15" width="54.48" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="540.67" y="672.65" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="544.53" cy="678.15" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="681.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">UA</text>
-<text x="640.17" y="681.75" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Ukraine</text>
-<text x="770.00" y="681.75" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">67%</text>
-<text x="68.00" y="694.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">BE</text>
-<text x="87.59" y="694.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Belgium</text>
-<rect x="490.05" y="689.05" width="83.34" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="574.02" y="685.55" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="573.39" cy="691.05" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="694.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">US</text>
-<text x="639.59" y="694.65" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">United States</text>
-<text x="770.00" y="694.65" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">66%</text>
-<text x="68.00" y="707.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">AU</text>
-<text x="88.17" y="707.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Australia</text>
-<rect x="490.05" y="701.95" width="98.22" height="4.00" rx="2" fill="#9FB0C6"/>
-<rect x="585.90" y="698.45" width="3.00" height="11.00" rx="0" fill="#E77C08"/>
-<circle cx="588.27" cy="703.95" r="3.6" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="620.00" y="707.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="700" text-anchor="start">VN</text>
-<text x="639.59" y="707.55" font-family="Arial, sans-serif" font-size="10.5" fill="#10243E" font-weight="400" text-anchor="start">Vietnam</text>
-<text x="770.00" y="707.55" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="400" text-anchor="end">66%</text>
-<text x="68.00" y="740.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Link between the two places over all 6,107,344 receiver texts in scope: 0.66. After shuffling the receiver countries: 0.00.</text>
-<rect x="808.00" y="376.00" width="744.00" height="384.00" rx="9" fill="#FFFFFF"/>
-<text x="828.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">02  Only a cut after 33 characters fits every checked name and address</text>
-<text x="828.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Checked name and address blocks whose visible length does not fit when a long line is cut after 32, 33, 34 or 35 characters.</text>
-<rect x="828.00" y="467.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
-<text x="844.00" y="476.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule: cut after 33</text>
-<rect x="1014.08" y="467.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
-<text x="1030.08" y="476.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Other places of the cut</text>
-<text x="828.00" y="512.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Business names</text>
-<text x="938.60" y="512.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">851,993 blocks checked</text>
-<line x1="828.00" y1="522.00" x2="1166.00" y2="522.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="828.00" y="549.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 32</text>
-<rect x="912.00" y="535.00" width="135.47" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1055.47" y="549.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">47,726</text>
-<text x="1099.71" y="549.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">(5.6%)</text>
-<text x="828.00" y="589.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">Cut after 33</text>
-<rect x="912.00" y="575.00" width="3.00" height="18.00" rx="3" fill="#E77C08"/>
-<text x="923.00" y="589.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0</text>
-<text x="935.95" y="589.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">all blocks fit</text>
-<text x="828.00" y="629.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 34</text>
-<rect x="912.00" y="615.00" width="38.00" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="958.00" y="629.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">13,387</text>
-<text x="1002.23" y="629.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">(1.6%)</text>
-<text x="828.00" y="669.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 35</text>
-<rect x="912.00" y="655.00" width="146.00" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1066.00" y="669.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">51,434</text>
-<text x="1110.23" y="669.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">(6.0%)</text>
-<text x="1194.00" y="512.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Addresses</text>
-<text x="1268.48" y="512.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">1,885,225 blocks checked</text>
-<line x1="1194.00" y1="522.00" x2="1532.00" y2="522.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="1194.00" y="549.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 32</text>
-<rect x="1278.00" y="535.00" width="111.65" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1397.65" y="549.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">39,334</text>
-<text x="1441.89" y="549.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">(2.1%)</text>
-<text x="1194.00" y="589.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">Cut after 33</text>
-<rect x="1278.00" y="575.00" width="3.00" height="18.00" rx="3" fill="#E77C08"/>
-<text x="1289.00" y="589.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0</text>
-<text x="1301.95" y="589.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">all blocks fit</text>
-<text x="1194.00" y="629.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 34</text>
-<rect x="1278.00" y="615.00" width="113.66" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1399.66" y="629.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">40,041</text>
-<text x="1443.89" y="629.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">(2.1%)</text>
-<text x="1194.00" y="669.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 35</text>
-<rect x="1278.00" y="655.00" width="118.13" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1404.13" y="669.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">41,615</text>
-<text x="1448.36" y="669.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">(2.2%)</text>
-<text x="828.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">47,497 name blocks (5.6%) and 3,855 address blocks (0.20%) show fewer characters than they state. Example: 40 stated and</text>
-<text x="828.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">character 33 is a space. The line is cut there, the space is dropped, 39 are visible.</text>
-<line x1="48.00" y1="776.00" x2="1552.00" y2="776.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Simpler explanations ruled out</text>
-<text x="48.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The receiver&#x27;s country is its bank&#x27;s country: 0.98% of texts (chance: 1.74%); the</text>
-<text x="48.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">sender&#x27;s bank&#x27;s: 1.45%. No line exceeds 35 characters: 10,371 texts hold one.</text>
-<text x="568.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Check on July  |  Confidence: High; pairing Medium</text>
-<text x="568.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Pairing, with places learned before July: 0.66 in July, 0.66 before. All 244,780 July</text>
-<text x="568.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">name blocks and 540,811 July address blocks fit the cut after 33.</text>
-<text x="1084.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Limits and interpretation</text>
-<text x="1084.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Scope: 6.1 of 10 million receiver texts name one country; the cut is checked on blocks</text>
-<text x="1084.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">with a stated length. Interpretation: this is how the file was built, not a banking pattern.</text>
-<line x1="48.00" y1="851.00" x2="1552.00" y2="851.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="869.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Place = where a country stands in the alphabet, counted in receiver texts before July: 0 = start of the list, 1 = end. Bank countries are listed from Z to A, receiver countries from A to Z. Link = correlation of the two places. Typical = the middle value.</text>
-<text x="48.00" y="887.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">In scope = the details name exactly one country. Block = a name or address part with a stated length. Synthetic data: these are properties of the file, not of real customers. Source: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.</text>
+<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">A sender&#x27;s details always name the country of its bank</text>
+<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">A receiver&#x27;s details name another country, in an order that follows the alphabet, and long lines are cut after 33 characters.</text>
+<text x="48.00" y="810.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">LIMITS OF THESE RULES</text>
+<text x="48.00" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">The cut is checked only where the details have a fixed layout: 4.3% of all party details for names and 9.4% for addresses. For the receiver&#x27;s country, the order by alphabet is strong for accounts with 51 payments or more (link 0.98) and weak for accounts with</text>
+<text x="48.00" y="848.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">one payment (link 0.08). Free text in the details is not re-created.</text>
+<line x1="48.00" y1="863.00" x2="1552.00" y2="863.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Details</text>
+<text x="87.13" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">= the name and address text of a sender or receiver.</text>
+<text x="346.08" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Link</text>
+<text x="371.75" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">= correlation between two places in the alphabet (0 = none, 1 = perfect).</text>
+<text x="725.50" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Block</text>
+<text x="758.51" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">= one name or one address inside the details.</text>
+<text x="984.46" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Source:</text>
+<text x="1028.47" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.</text>
+<rect x="48.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
+<text x="67.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">1   THE SENDER&#x27;S COUNTRY</text>
+<text x="67.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">100%</text>
+<text x="67.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of sender details that name one country name the country of the</text>
+<text x="453.48" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">sender&#x27;s</text>
+<text x="67.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">bank</text>
+<text x="98.51" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">.</text>
+<text x="106.01" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">Receiver</text>
+<text x="166.05" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">details do so in only 0.98%, which is less than the 1.74%</text>
+<text x="67.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">that pairing by chance would give.</text>
+<rect x="67.00" y="273.00" width="109.89" height="17.00" rx="8" fill="#10243E"/>
+<text x="121.95" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
+<text x="185.89" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">all 6,084,595 sender details that name one country</text>
+<rect x="48.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
+<text x="68.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 The sender&#x27;s country is the bank&#x27;s country, the</text>
+<text x="68.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">receiver&#x27;s is not</text>
+<text x="68.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the details that name one country, by which country they name. Whole file.</text>
+<rect x="68.00" y="407.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="84.00" y="416.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="137.35" y="407.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="153.35" y="416.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">If countries were paired by chance</text>
+<text x="68.00" y="453.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Sender details name the country of the sender&#x27;s bank</text>
+<rect x="68.00" y="460.00" width="398.56" height="17.00" rx="3" fill="#0866FF"/>
+<text x="474.56" y="473.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<text x="68.00" y="503.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Receiver details name the country of the receiver&#x27;s bank</text>
+<rect x="68.00" y="510.00" width="3.90" height="17.00" rx="3" fill="#0866FF"/>
+<text x="79.90" y="523.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.98%</text>
+<text x="68.00" y="553.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">The same, if countries were paired by chance</text>
+<rect x="68.00" y="560.00" width="6.95" height="17.00" rx="3" fill="#9FB0C6"/>
+<text x="82.95" y="573.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">1.74%</text>
+<text x="68.00" y="603.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Receiver details name the country of the sender&#x27;s bank</text>
+<rect x="68.00" y="610.00" width="5.76" height="17.00" rx="3" fill="#0866FF"/>
+<text x="81.76" y="623.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">1.45%</text>
+<text x="68.00" y="653.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">The same, if countries were paired by chance</text>
+<rect x="68.00" y="660.00" width="6.48" height="17.00" rx="3" fill="#9FB0C6"/>
+<text x="82.48" y="673.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">1.63%</text>
+<text x="68.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">6,084,595 of 6,084,595 sender details and 59,826 of 6,107,358 receiver details.</text>
+<text x="68.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Each of the 1,758,638 receiver accounts names</text>
+<text x="325.49" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">one country</text>
+<text x="397.50" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">in all its payments.</text>
+<rect x="557.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
+<text x="576.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">2   THE RECEIVER&#x27;S COUNTRY</text>
+<text x="576.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">16 of 16</text>
+<text x="576.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">largest bank countries, read from</text>
+<text x="777.10" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">Z to A</text>
+<text x="815.33" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">, have a most common receiver</text>
+<text x="576.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">country that runs from</text>
+<text x="711.05" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">A to Z</text>
+<text x="749.29" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">. Receivers at banks in the United States are</text>
+<text x="576.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">most often in Brazil, and receivers at banks in Australia in Vietnam.</text>
+<rect x="576.00" y="273.00" width="87.11" height="17.00" rx="8" fill="#E77C08"/>
+<text x="619.56" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">OUR READING</text>
+<text x="672.11" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">the order holds in July (link 0.66); its cause is our reading</text>
+<rect x="557.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
+<text x="577.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">02 Bank countries from Z to A meet receiver</text>
+<text x="577.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">countries from A to Z</text>
+<text x="577.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The 16 largest bank countries and the most common country in the details of their</text>
+<text x="577.00" y="406.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">receivers.</text>
+<text x="577.00" y="434.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="start">RECEIVER&#x27;S BANK IS IN</text>
+<text x="753.00" y="434.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="start">MOST COMMON RECEIVER COUNTRY</text>
+<text x="1023.00" y="434.00" font-family="Arial, sans-serif" font-size="9.5" fill="#526681" font-weight="700" text-anchor="end">SHARE</text>
+<line x1="577.00" y1="441.00" x2="1023.00" y2="441.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="577.00" y="456.00" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">US</text>
+<text x="598.98" y="456.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">United States</text>
+<text x="753.00" y="456.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">BR</text>
+<text x="775.61" y="456.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Brazil</text>
+<text x="1023.00" y="456.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">40%</text>
+<text x="577.00" y="473.60" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">SG</text>
+<text x="599.62" y="473.60" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Singapore</text>
+<text x="753.00" y="473.60" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">CN</text>
+<text x="775.61" y="473.60" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">China</text>
+<text x="1023.00" y="473.60" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">72%</text>
+<text x="577.00" y="491.20" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">NL</text>
+<text x="598.33" y="491.20" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Netherlands</text>
+<text x="753.00" y="491.20" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">CN</text>
+<text x="775.61" y="491.20" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">China</text>
+<text x="1023.00" y="491.20" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">71%</text>
+<text x="577.00" y="508.80" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">LU</text>
+<text x="598.33" y="508.80" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Luxembourg</text>
+<text x="753.00" y="508.80" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">ET</text>
+<text x="773.70" y="508.80" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Ethiopia</text>
+<text x="1023.00" y="508.80" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">67%</text>
+<text x="577.00" y="526.40" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">JP</text>
+<text x="597.07" y="526.40" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Japan</text>
+<text x="753.00" y="526.40" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">GB</text>
+<text x="776.25" y="526.40" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">United Kingdom</text>
+<text x="1023.00" y="526.40" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">23%</text>
+<text x="577.00" y="544.00" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">IT</text>
+<text x="593.22" y="544.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Italy</text>
+<text x="753.00" y="544.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">ID</text>
+<text x="770.50" y="544.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Indonesia</text>
+<text x="1023.00" y="544.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">22%</text>
+<text x="577.00" y="561.60" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">IM</text>
+<text x="595.77" y="561.60" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Isle of Man</text>
+<text x="753.00" y="561.60" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">IN</text>
+<text x="770.50" y="561.60" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">India</text>
+<text x="1023.00" y="561.60" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">67%</text>
+<text x="577.00" y="579.20" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">HK</text>
+<text x="599.61" y="579.20" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Hong Kong</text>
+<text x="753.00" y="579.20" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">IT</text>
+<text x="769.22" y="579.20" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Italy</text>
+<text x="1023.00" y="579.20" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">40%</text>
+<text x="577.00" y="596.80" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">GB</text>
+<text x="600.25" y="596.80" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">United Kingdom</text>
+<text x="753.00" y="596.80" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">JP</text>
+<text x="773.07" y="596.80" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Japan</text>
+<text x="1023.00" y="596.80" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">41%</text>
+<text x="577.00" y="614.40" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">FR</text>
+<text x="598.33" y="614.40" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">France</text>
+<text x="753.00" y="614.40" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">KP</text>
+<text x="774.98" y="614.40" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">North Korea</text>
+<text x="1023.00" y="614.40" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">22%</text>
+<text x="577.00" y="632.00" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">FI</text>
+<text x="593.22" y="632.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Finland</text>
+<text x="753.00" y="632.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">KR</text>
+<text x="775.61" y="632.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">South Korea</text>
+<text x="1023.00" y="632.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">37%</text>
+<text x="577.00" y="649.60" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">DE</text>
+<text x="598.98" y="649.60" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Germany</text>
+<text x="753.00" y="649.60" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">MX</text>
+<text x="776.25" y="649.60" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Mexico</text>
+<text x="1023.00" y="649.60" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">51%</text>
+<text x="577.00" y="667.20" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">CN</text>
+<text x="599.61" y="667.20" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">China</text>
+<text x="753.00" y="667.20" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">PK</text>
+<text x="774.98" y="667.20" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Pakistan</text>
+<text x="1023.00" y="667.20" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">13%</text>
+<text x="577.00" y="684.80" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">CH</text>
+<text x="599.61" y="684.80" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Switzerland</text>
+<text x="753.00" y="684.80" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">UA</text>
+<text x="775.61" y="684.80" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Ukraine</text>
+<text x="1023.00" y="684.80" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">67%</text>
+<text x="577.00" y="702.40" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">BE</text>
+<text x="598.98" y="702.40" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Belgium</text>
+<text x="753.00" y="702.40" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">US</text>
+<text x="774.98" y="702.40" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">United States</text>
+<text x="1023.00" y="702.40" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">66%</text>
+<text x="577.00" y="720.00" font-family="Arial, sans-serif" font-size="11.5" fill="#0866FF" font-weight="700" text-anchor="start">AU</text>
+<text x="599.61" y="720.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Australia</text>
+<text x="753.00" y="720.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E77C08" font-weight="700" text-anchor="start">VN</text>
+<text x="774.98" y="720.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="400" text-anchor="start">Vietnam</text>
+<text x="1023.00" y="720.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="end">66%</text>
+<text x="577.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">Link</text>
+<text x="605.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">between the two places in the alphabet, over all receiver details that name one</text>
+<text x="577.00" y="770.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">country: 0.66. After shuffling the countries: 0.00.</text>
+<rect x="1066.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
+<text x="1085.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">3   LONG LINES</text>
+<text x="1085.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">33 characters</text>
+<text x="1085.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">is where a long line of a name or an address is</text>
+<text x="1367.91" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">cut</text>
+<text x="1388.16" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">. Only this place fits</text>
+<text x="1085.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">every checked block: a cut after 32, 34 or 35 characters leaves 47,726,</text>
+<text x="1085.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">13,387 or 51,434 name blocks that do not fit.</text>
+<rect x="1085.00" y="273.00" width="109.89" height="17.00" rx="8" fill="#10243E"/>
+<text x="1139.95" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
+<text x="1203.89" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">851,993 name and 1,885,225 address blocks</text>
+<rect x="1066.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
+<text x="1086.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">03 Only a cut after 33 characters fits every name</text>
+<text x="1086.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">and address</text>
+<text x="1086.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Checked blocks that do not fit, by the place where a long line is cut.</text>
+<rect x="1086.00" y="407.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="1102.00" y="416.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule: cut after 33</text>
+<rect x="1270.08" y="407.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="1286.08" y="416.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Other places</text>
+<text x="1086.00" y="446.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Business names</text>
+<text x="1192.66" y="446.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">851,993 blocks checked</text>
+<line x1="1086.00" y1="454.00" x2="1532.00" y2="454.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1086.00" y="478.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 32</text>
+<rect x="1172.00" y="466.00" width="224.55" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="1404.55" y="478.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">47,726</text>
+<text x="1447.26" y="478.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(5.6%)</text>
+<text x="1086.00" y="504.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">Cut after 33</text>
+<rect x="1172.00" y="492.00" width="3.00" height="16.00" rx="3" fill="#E77C08"/>
+<text x="1183.00" y="504.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">0</text>
+<text x="1195.67" y="504.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">all blocks fit</text>
+<text x="1086.00" y="530.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 34</text>
+<rect x="1172.00" y="518.00" width="62.99" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="1242.99" y="530.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">13,387</text>
+<text x="1285.69" y="530.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(1.6%)</text>
+<text x="1086.00" y="556.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 35</text>
+<rect x="1172.00" y="544.00" width="242.00" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="1422.00" y="556.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">51,434</text>
+<text x="1464.70" y="556.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(6.0%)</text>
+<text x="1086.00" y="590.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Addresses</text>
+<text x="1157.92" y="590.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">1,885,225 blocks checked</text>
+<line x1="1086.00" y1="598.00" x2="1532.00" y2="598.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="1086.00" y="622.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 32</text>
+<rect x="1172.00" y="610.00" width="185.07" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="1365.07" y="622.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">39,334</text>
+<text x="1407.77" y="622.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(2.1%)</text>
+<text x="1086.00" y="648.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">Cut after 33</text>
+<rect x="1172.00" y="636.00" width="3.00" height="16.00" rx="3" fill="#E77C08"/>
+<text x="1183.00" y="648.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">0</text>
+<text x="1195.67" y="648.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">all blocks fit</text>
+<text x="1086.00" y="674.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 34</text>
+<rect x="1172.00" y="662.00" width="188.40" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="1368.40" y="674.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">40,041</text>
+<text x="1411.10" y="674.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(2.1%)</text>
+<text x="1086.00" y="700.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 35</text>
+<rect x="1172.00" y="688.00" width="195.80" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="1375.80" y="700.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">41,615</text>
+<text x="1418.50" y="700.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(2.2%)</text>
+<text x="1086.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Example: a line states 40 characters and character 33 is a space. The line is cut</text>
+<text x="1086.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">there and the space is dropped, so 39 characters are visible.</text>
 </svg>

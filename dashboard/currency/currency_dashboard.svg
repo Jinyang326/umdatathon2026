@@ -3,95 +3,141 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#0866FF"/>
 <text x="48.00" y="37.00" font-family="Arial, sans-serif" font-size="14" fill="#0866FF" font-weight="700" text-anchor="start">UMDAC DATATHON 2026</text>
 <text x="1552.00" y="37.00" font-family="Arial, sans-serif" font-size="13" fill="#526681" font-weight="700" text-anchor="end">CURRENCY</text>
-<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">The route decides the conversions and the currency of a payment</text>
-<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">One conversion is counted each time the route enters a country with another home currency. The payment is in the home currency of the first bank&#x27;s country.</text>
-<text x="48.00" y="149.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="700" text-anchor="start">CURRENCY ZONES AND HOME CURRENCIES WORKED OUT FROM PAYMENTS BEFORE 1 JULY 2023  &gt;  CHECKED ON JULY 2023</text>
-<rect x="48.00" y="166.00" width="1504.00" height="82.00" rx="7" fill="#E4EEFD"/>
-<text x="67.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">SUMMARY</text>
-<text x="67.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Every country has one home currency (153 currencies for 229 countries). Following the route from bank to bank, each change of home</text>
-<text x="67.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">currency is one conversion. Nothing else on the payment is needed, not even its own currency.</text>
-<text x="915.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">WHAT IS STILL OPEN</text>
-<text x="915.00" y="211.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">Why 6.6% of payments are in a currency other than the home currency of the first bank&#x27;s country, and</text>
-<text x="915.00" y="229.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">which payments these are. Each country has its own share.</text>
-<rect x="48.00" y="262.00" width="742.00" height="100.00" rx="9" fill="#FFFFFF"/>
-<text x="67.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#0866FF" font-weight="700" text-anchor="start">10 million</text>
-<text x="67.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">of 10 million payments: conversions right</text>
-<text x="67.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Whole file. Bars: share of payments by conversions.</text>
-<line x1="496.01" y1="270.00" x2="496.01" y2="354.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="486.01" y="288.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">None</text>
-<rect x="496.01" y="277.50" width="42.78" height="13.00" rx="3" fill="#0866FF"/>
-<text x="546.78" y="288.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">10.9%</text>
-<text x="486.01" y="316.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">One</text>
-<rect x="496.01" y="305.50" width="231.55" height="13.00" rx="3" fill="#0866FF"/>
-<text x="735.56" y="316.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">59.0%</text>
-<text x="486.01" y="344.50" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="end">Two or more</text>
-<rect x="496.01" y="333.50" width="118.52" height="13.00" rx="3" fill="#0866FF"/>
-<text x="622.53" y="344.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">30.2%</text>
-<rect x="808.00" y="262.00" width="363.00" height="100.00" rx="9" fill="#FFFFFF"/>
-<text x="827.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">93.4%</text>
-<text x="827.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">in the home currency of the first bank</text>
-<text x="827.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">July: 93.4%, with currencies learned before July.</text>
-<rect x="1189.00" y="262.00" width="363.00" height="100.00" rx="9" fill="#FFFFFF"/>
-<text x="1208.00" y="302.00" font-family="Arial, sans-serif" font-size="33" fill="#10243E" font-weight="700" text-anchor="start">93.5%  |  13.8%</text>
-<text x="1208.00" y="328.00" font-family="Arial, sans-serif" font-size="14" fill="#10243E" font-weight="700" text-anchor="start">first bank&#x27;s currency  |  sender&#x27;s bank&#x27;s</text>
-<text x="1208.00" y="347.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">496,102 payments whose route misses the sender&#x27;s bank.</text>
-<rect x="48.00" y="376.00" width="742.00" height="384.00" rx="9" fill="#FFFFFF"/>
-<text x="68.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">01  Only currency borders give the recorded conversions</text>
-<text x="68.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the 3,676,720 payments with three banks or more for which an explanation gives the recorded number of conversions.</text>
-<text x="68.00" y="447.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Whole file.</text>
-<rect x="68.00" y="471.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
-<text x="84.00" y="480.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="187.38" y="471.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
-<text x="203.38" y="480.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler explanations</text>
-<text x="68.00" y="529.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Only the two ends of the route matter</text>
-<rect x="386.00" y="516.00" width="55.13" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="449.13" y="529.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">17.9%</text>
-<text x="68.00" y="575.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Each extra bank adds one conversion</text>
-<rect x="386.00" y="562.00" width="212.21" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="606.21" y="575.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">68.9%</text>
-<text x="68.00" y="621.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Each country border adds one conversion</text>
-<rect x="386.00" y="608.00" width="251.33" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="645.33" y="621.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">81.6%</text>
-<text x="68.00" y="667.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each change of currency zone adds one conversion</text>
-<rect x="386.00" y="654.00" width="308.00" height="18.00" rx="3" fill="#E77C08"/>
-<text x="702.00" y="667.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">99.9996%</text>
-<text x="68.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Zone = countries whose two-bank payments are never converted between each other (21,272 pairs of countries are always</text>
-<text x="68.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">converted, 787 never, 0 only sometimes). With the home currency of a country as its zone, the rule is right for every payment.</text>
-<rect x="808.00" y="376.00" width="744.00" height="384.00" rx="9" fill="#FFFFFF"/>
-<text x="828.00" y="407.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">02  The first bank&#x27;s home currency, then euro and US dollars</text>
-<text x="828.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of payments without a label by the currency they are in. Whole file.</text>
-<rect x="828.00" y="471.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
-<text x="844.00" y="480.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="947.38" y="471.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
-<text x="963.38" y="480.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Payments in another currency</text>
-<text x="828.00" y="525.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Home currency of the first bank&#x27;s country</text>
-<rect x="1128.00" y="511.50" width="321.30" height="18.00" rx="3" fill="#E77C08"/>
-<text x="1457.30" y="525.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">93.4%</text>
-<text x="828.00" y="562.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Euro, where it is not the home currency</text>
-<rect x="1128.00" y="548.50" width="12.73" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1148.73" y="562.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">3.7%</text>
-<text x="828.00" y="599.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">US dollar, where it is not the home currency</text>
-<rect x="1128.00" y="585.50" width="5.85" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1141.85" y="599.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">1.7%</text>
-<text x="828.00" y="636.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Home currency of the receiver&#x27;s country</text>
-<rect x="1128.00" y="622.50" width="2.06" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1138.06" y="636.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
-<text x="828.00" y="673.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Any other currency</text>
-<rect x="1128.00" y="659.50" width="2.06" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="1138.06" y="673.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
-<text x="828.00" y="722.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The share of other currencies is 6.4% to 6.7% for every pair of customer types, but 1.7% to 27.1% by country (113 countries). A</text>
-<text x="828.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">country keeps its share in July (correlation 0.99, 127 countries).</text>
-<line x1="48.00" y1="776.00" x2="1552.00" y2="776.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Simpler explanations ruled out</text>
-<text x="48.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The payment&#x27;s own currency: a pair of countries is converted always or never, whatever</text>
-<text x="48.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">the currency. The sender&#x27;s bank sets the currency: 13.8% when the route misses it.</text>
-<text x="568.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Check on July  |  Confidence: High</text>
-<text x="568.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Learned before July: conversions right for 2,899,265 of 2,899,279 July payments (from</text>
-<text x="568.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">the route length alone: 77.8%); currency right for 93.4%.</text>
-<text x="1084.00" y="800.00" font-family="Arial, sans-serif" font-size="16" fill="#10243E" font-weight="700" text-anchor="start">Limits and interpretation</text>
-<text x="1084.00" y="820.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Home currencies are worked out from the payments, not given. Which payment uses</text>
-<text x="1084.00" y="836.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">another currency is open. Interpretation: conversions follow the route.</text>
-<line x1="48.00" y1="851.00" x2="1552.00" y2="851.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="869.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Home currency of a country = the most frequent currency of payments whose route starts there (at least 73% in every country). First bank = the first bank on the route. Conversion = the number recorded on the payment.</text>
-<text x="48.00" y="887.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">Synthetic data; no anomaly label does not mean confirmed normal. Graph 01 and the first card use all payments; graph 02 and the other cards use payments without an anomaly label. Source: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.</text>
+<text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">The route explains both the conversions and the currency of a payment</text>
+<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">One conversion is counted each time the route enters a country with another home currency, and each currency has one exchange rate per day.</text>
+<text x="48.00" y="810.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">LIMITS OF THESE RULES</text>
+<text x="48.00" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Home currencies</text>
+<text x="157.10" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">and</text>
+<text x="182.41" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">exchange rates</text>
+<text x="280.68" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">are worked out from the payments; they are not given in the file. The rule does not say which payments are the 6.6% in another currency, only that each country has its own share. For 32 of 59 currencies only the digits of</text>
+<text x="48.00" y="848.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">the rate are known, not its size, and currencies with few payments a day (3% of payments) have no rate.</text>
+<line x1="48.00" y1="863.00" x2="1552.00" y2="863.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Home currency</text>
+<text x="131.14" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">of a country = the most frequent currency of payments whose route starts there.</text>
+<text x="522.14" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Round amount</text>
+<text x="602.80" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">= one digit followed only by zeros, such as 300 or 5,000.</text>
+<text x="880.11" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="700" text-anchor="start">Source:</text>
+<text x="924.12" y="881.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.</text>
+<rect x="48.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
+<text x="67.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">1   CONVERSIONS</text>
+<text x="67.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">99.9995%</text>
+<text x="67.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of July payments get the recorded number of</text>
+<text x="338.65" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">conversions</text>
+<text x="421.93" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">from one rule:</text>
+<text x="67.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">one conversion each time the route enters a country with another</text>
+<text x="459.48" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">home</text>
+<text x="67.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">currency</text>
+<text x="124.03" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">. The</text>
+<text x="158.55" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">number of banks</text>
+<text x="271.06" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">alone gives 77.8%.</text>
+<rect x="67.00" y="273.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
+<text x="113.06" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<text x="168.12" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">home currencies from before July; 14 of 2,899,279 wrong</text>
+<rect x="48.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
+<text x="68.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 Only currency borders give the recorded</text>
+<text x="68.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">conversions</text>
+<text x="68.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the 3,676,720 payments with three banks or more for which an explanation</text>
+<text x="68.00" y="406.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">gives the recorded number. Whole file.</text>
+<rect x="68.00" y="423.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="84.00" y="432.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="185.38" y="423.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="201.38" y="432.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler explanations</text>
+<text x="68.00" y="469.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Only the two ends of the route matter</text>
+<rect x="68.00" y="476.00" width="67.61" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="143.61" y="490.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">17.9%</text>
+<text x="68.00" y="527.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each extra bank adds one conversion</text>
+<rect x="68.00" y="534.00" width="260.24" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="336.24" y="548.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">68.9%</text>
+<text x="68.00" y="585.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each country border adds one conversion</text>
+<rect x="68.00" y="592.00" width="308.20" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="384.20" y="606.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">81.6%</text>
+<text x="68.00" y="643.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each change of home currency adds one conversion</text>
+<rect x="68.00" y="650.00" width="377.70" height="18.00" rx="3" fill="#E77C08"/>
+<text x="453.70" y="664.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">99.9996%</text>
+<text x="68.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Over all payments the rule gives the recorded number for 10,000,000 of</text>
+<text x="68.00" y="770.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">10,000,000. The 229 countries have 153 home currencies.</text>
+<rect x="557.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
+<text x="576.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">2   CURRENCY OF THE PAYMENT</text>
+<text x="576.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">93.4%</text>
+<text x="576.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of payments are in the</text>
+<text x="713.33" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">home currency</text>
+<text x="813.86" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of the country of the</text>
+<text x="936.94" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">first bank</text>
+<text x="1001.45" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">on</text>
+<text x="576.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">the route. When the route leaves out the sender&#x27;s bank, the first bank still</text>
+<text x="576.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">gives 93.5%, and the</text>
+<text x="705.84" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">sender&#x27;s bank</text>
+<text x="799.84" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">only 13.8%.</text>
+<rect x="576.00" y="273.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
+<text x="622.06" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<text x="677.12" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">July: 93.4%, with home currencies from before July</text>
+<rect x="557.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
+<text x="577.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">02 The first bank&#x27;s home currency, then euro and</text>
+<text x="577.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">US dollars</text>
+<text x="577.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of payments without a label by the currency they are in. Whole file.</text>
+<rect x="577.00" y="407.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="593.00" y="416.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="694.38" y="407.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="710.38" y="416.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Another currency</text>
+<text x="577.00" y="453.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Home currency of the first bank&#x27;s country</text>
+<rect x="577.00" y="460.00" width="372.25" height="18.00" rx="3" fill="#E77C08"/>
+<text x="957.25" y="474.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">93.4%</text>
+<text x="577.00" y="505.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Euro, where it is not the home currency</text>
+<rect x="577.00" y="512.00" width="14.75" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="599.75" y="526.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">3.7%</text>
+<text x="577.00" y="557.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">US dollar, where it is not the home currency</text>
+<rect x="577.00" y="564.00" width="6.78" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="591.78" y="578.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">1.7%</text>
+<text x="577.00" y="609.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Home currency of the receiver&#x27;s country</text>
+<rect x="577.00" y="616.00" width="2.39" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="587.39" y="630.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
+<text x="577.00" y="661.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Any other currency</text>
+<rect x="577.00" y="668.00" width="2.39" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="587.39" y="682.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
+<text x="577.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">By country, the share of other currencies runs from 1.7% to 27.1% (113 countries).</text>
+<text x="577.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">A country keeps its share: before July and in July the shares of 127 countries have</text>
+<text x="577.00" y="770.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">a correlation of 0.99 (1 = a perfect match).</text>
+<rect x="1066.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
+<text x="1085.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">3   THE EXCHANGE RATE</text>
+<text x="1085.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">13.0%</text>
+<text x="1085.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of payments in other currencies are</text>
+<text x="1300.35" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">round amounts</text>
+<text x="1402.35" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">when converted back</text>
+<text x="1085.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">with the rate of the</text>
+<text x="1199.82" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">same day</text>
+<text x="1261.36" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">. With the rate of the</text>
+<text x="1386.67" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">day before</text>
+<text x="1454.94" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">, 0.5% are.</text>
+<text x="1085.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">So each currency has</text>
+<text x="1219.32" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">one exchange rate per day</text>
+<text x="1389.64" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">.</text>
+<rect x="1085.00" y="273.00" width="172.12" height="17.00" rx="8" fill="#0866FF"/>
+<text x="1171.06" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS ON UNUSED PAYMENTS</text>
+<text x="1266.12" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">rates from one half, tested on the other</text>
+<rect x="1066.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
+<text x="1086.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">03 Only the rate of the same day makes the</text>
+<text x="1086.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">amounts round</text>
+<text x="1086.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of round amounts among 3,674,615 payments in other currencies, converted</text>
+<text x="1086.00" y="406.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">back into their own currency.</text>
+<rect x="1086.00" y="423.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="1102.00" y="432.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="1203.38" y="423.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="1219.38" y="432.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="1272.73" y="423.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="1288.73" y="432.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Other rates</text>
+<text x="1086.00" y="469.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">With the rate of the same day</text>
+<rect x="1086.00" y="476.00" width="345.42" height="18.00" rx="3" fill="#E77C08"/>
+<text x="1439.42" y="490.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">13.0%</text>
+<text x="1086.00" y="527.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">US dollar payments, which need no rate</text>
+<rect x="1086.00" y="534.00" width="353.39" height="18.00" rx="3" fill="#0866FF"/>
+<text x="1447.39" y="548.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">13.3%</text>
+<text x="1086.00" y="585.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">With the rate of the day before</text>
+<rect x="1086.00" y="592.00" width="13.29" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="1107.29" y="606.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.5%</text>
+<text x="1086.00" y="643.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">With no conversion</text>
+<rect x="1086.00" y="650.00" width="2.66" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="1096.66" y="664.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.1%</text>
+<text x="1086.00" y="738.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Rates were worked out for 6,278 pairs of a currency and a day, in 86 currencies:</text>
+<text x="1086.00" y="754.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">97.3% of payments have a known rate. The rate also changes on Saturdays and</text>
+<text x="1086.00" y="770.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Sundays.</text>
 </svg>

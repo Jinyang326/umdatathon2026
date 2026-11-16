@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="742" height="384" viewBox="0 0 742 384">
-<rect x="0.00" y="0.00" width="742.00" height="384.00" rx="0" fill="#FFFFFF"/>
-<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">01  Only currency borders give the recorded conversions</text>
-<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the 3,676,720 payments with three banks or more for which an explanation gives the recorded number of conversions.</text>
-<text x="20.00" y="71.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Whole file.</text>
-<rect x="20.00" y="95.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
-<text x="36.00" y="104.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="139.38" y="95.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
-<text x="155.38" y="104.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler explanations</text>
-<text x="20.00" y="153.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Only the two ends of the route matter</text>
-<rect x="338.00" y="140.00" width="55.13" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="401.13" y="153.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">17.9%</text>
-<text x="20.00" y="199.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Each extra bank adds one conversion</text>
-<rect x="338.00" y="186.00" width="212.21" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="558.21" y="199.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">68.9%</text>
-<text x="20.00" y="245.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Each country border adds one conversion</text>
-<rect x="338.00" y="232.00" width="251.33" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="597.33" y="245.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">81.6%</text>
-<text x="20.00" y="291.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each change of currency zone adds one conversion</text>
-<rect x="338.00" y="278.00" width="308.00" height="18.00" rx="3" fill="#E77C08"/>
-<text x="654.00" y="291.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">99.9996%</text>
-<text x="20.00" y="346.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Zone = countries whose two-bank payments are never converted between each other (21,272 pairs of countries are always</text>
-<text x="20.00" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">converted, 787 never, 0 only sometimes). With the home currency of a country as its zone, the rule is right for every payment.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 Only currency borders give the recorded</text>
+<text x="20.00" y="54.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">conversions</text>
+<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the 3,676,720 payments with three banks or more for which an explanation</text>
+<text x="20.00" y="94.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">gives the recorded number. Whole file.</text>
+<rect x="20.00" y="111.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="137.38" y="111.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="153.38" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler explanations</text>
+<text x="20.00" y="157.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Only the two ends of the route matter</text>
+<rect x="20.00" y="164.00" width="67.61" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="95.61" y="178.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">17.9%</text>
+<text x="20.00" y="215.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each extra bank adds one conversion</text>
+<rect x="20.00" y="222.00" width="260.24" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="288.24" y="236.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">68.9%</text>
+<text x="20.00" y="273.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each country border adds one conversion</text>
+<rect x="20.00" y="280.00" width="308.20" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="336.20" y="294.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">81.6%</text>
+<text x="20.00" y="331.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each change of home currency adds one conversion</text>
+<rect x="20.00" y="338.00" width="377.70" height="18.00" rx="3" fill="#E77C08"/>
+<text x="405.70" y="352.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">99.9996%</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Over all payments the rule gives the recorded number for 10,000,000 of</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">10,000,000. The 229 countries have 153 home currencies.</text>
 </svg>

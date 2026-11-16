@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="741" height="472" viewBox="0 0 741 472">
+<rect x="0.00" y="0.00" width="741.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 Customer types and payment types miss their bank equally often</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of payments without a label whose customer bank is missing from the route. Whole file.</text>
+<rect x="20.00" y="72.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="36.00" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Sender&#x27;s bank missing</text>
+<rect x="176.35" y="72.00" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="192.35" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Receiver&#x27;s bank missing</text>
+<rect x="341.36" y="72.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="357.36" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule: about 1 in 20</text>
+<line x1="200.00" y1="97.00" x2="200.00" y2="367.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="200.00" y="382.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">0%</text>
+<line x1="353.67" y1="97.00" x2="353.67" y2="367.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="353.67" y="382.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">2%</text>
+<line x1="507.33" y1="97.00" x2="507.33" y2="367.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="507.33" y="382.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">4%</text>
+<line x1="661.00" y1="97.00" x2="661.00" y2="367.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="661.00" y="382.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">6%</text>
+<line x1="581.09" y1="97.00" x2="581.09" y2="367.00" stroke="#E77C08" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="20.00" y="124.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Business to business</text>
+<rect x="200.00" y="108.00" width="381.86" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.86" y="118.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.97%</text>
+<rect x="200.00" y="121.00" width="382.63" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="589.63" y="131.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.98%</text>
+<text x="20.00" y="162.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Business to individual</text>
+<rect x="200.00" y="146.00" width="381.09" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.09" y="156.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.96%</text>
+<rect x="200.00" y="159.00" width="381.09" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="588.09" y="169.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.96%</text>
+<text x="20.00" y="200.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Individual to business</text>
+<rect x="200.00" y="184.00" width="381.86" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.86" y="194.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.97%</text>
+<rect x="200.00" y="197.00" width="381.86" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="588.86" y="207.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.97%</text>
+<text x="20.00" y="238.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Individual to individual</text>
+<rect x="200.00" y="222.00" width="381.86" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.86" y="232.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.97%</text>
+<rect x="200.00" y="235.00" width="383.40" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="590.40" y="245.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.99%</text>
+<text x="20.00" y="276.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Covered payments</text>
+<rect x="200.00" y="260.00" width="376.48" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.09" y="270.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.90%</text>
+<rect x="200.00" y="273.00" width="379.56" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="588.09" y="283.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.94%</text>
+<text x="20.00" y="314.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Direct payments</text>
+<rect x="200.00" y="298.00" width="381.86" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.86" y="308.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.97%</text>
+<rect x="200.00" y="311.00" width="383.40" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="590.40" y="321.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.99%</text>
+<text x="20.00" y="352.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Indirect payments</text>
+<rect x="200.00" y="336.00" width="381.09" height="11.00" rx="2" fill="#0866FF"/>
+<text x="588.09" y="346.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.96%</text>
+<rect x="200.00" y="349.00" width="379.56" height="11.00" rx="2" fill="#8DB4FF"/>
+<text x="588.09" y="359.00" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="start">4.94%</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">Banks</text>
+<text x="59.35" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">differ no more than chance gives: among 2,450 sender banks the shares lie 0.64 percentage points apart, and one equal</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">share for all banks would also give 0.64.</text>
+</svg>

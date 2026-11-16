@@ -1,120 +1,41 @@
-DURATION DASHBOARD | HANDOFF, VERSION 5 | 16 NOV 2026
-(Rules R015 and R002. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
+DURATION DASHBOARD | VERSION 6, LIGHTER LAYOUT | 17 NOV 2026
+(Rules R002 and R015.)
 
 FILES
-- duration_dashboard.png: complete 16:9 preview (2400 x 1350).
-- duration_dashboard.pdf: vector one-page dashboard.
-- duration_dashboard.svg: editable vector layout for Figma.
+- duration_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
 - graph_01_slow_bank_by_route_length.png / .svg / .pdf: the first graph on its own.
 - graph_02_bank_time_groups.png / .svg / .pdf: the second graph on its own.
-- graph_03_bank_ranking.png / .svg / .pdf: the third graph on its own.
+- graph_03_pair_delay.png / .svg / .pdf: the third graph on its own.
 - data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files in this zip were built with Liberation Sans.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
 
-BANK CODES
-Since version 5 the page and its data print no bank codes. Graph 03 shows each of its 20 banks by the country of the bank, and the bank code column is removed from data/graph_03_bank_ranking.csv.
-Versions 1 to 4 of graph 03 and of that file held the 20 codes. They are still in the earlier commits of the repository. If the repository is ever made public or shared outside the team, the history has to be cleaned as well.
-
-THE FIVE VERSIONS
-Version 1 (first handoff): reports the outcome of the July test. Title "Bank identity predicts duration better than bank count"; four score cards; two graphs of the share within 30 seconds.
-Version 2: same design, content rearranged so that the rule comes first.
-Version 3: version 2 made lighter (fewer words, taller graphs, the headline comparison drawn as two bars).
-Version 4: version 3 with plain wording and a ranking of banks.
-Version 5 (this one): version 4 with a more exact title and without bank codes.
-
-WHAT VERSION 5 CHANGED FROM VERSION 4
-1. Title: "not how many" is now "far more than how many". The number of banks is not without effect: on its own it explains 2.19% of the differences between July durations, against 98.16% for which banks are on the route.
-2. Graph 03 shows the country of each bank in place of its bank code. Two banks of one country are two rows. The times are unchanged.
-3. data/graph_03_bank_ranking.csv has no bank code column any more. No other number or file changed.
-
-WHAT VERSION 4 CHANGED FROM VERSION 3
-1. The line under the title is now: "The speed of a route is set by the speed of its banks, not by the number of banks: a fast bank adds seconds, a slow bank adds minutes."
-2. No rule codes on the page. The blue band is labelled "Summary" and "Why more banks usually means a longer payment". The header says "Duration" only. The footer names the data file, not our notebooks.
-3. The word "fitted" is not used on the page. The page says "bank time" or "the time a bank adds". It says in two places that the bank times were worked out by us: the strip under the title ("bank times worked out from payments before 1 July 2023") and the limits column ("worked out, not given in the file").
-4. New graph 03: the 10 slowest and the 10 fastest banks (by bank code in version 4; by country of the bank since version 5).
-5. The graph row now has three cards. Graph 01 is narrower and the names of its two lines are inside the graph.
-"Confidence: High" stays on the page, in plain words, because the judging criteria score the stated confidence of a rule (criterion 1.5 in our notes).
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
-Which banks are on the route, far more than how many, decides how long a payment takes
+Which banks are on the route, not how many, explains how long a payment takes
 
-WHERE THE TITLE IS SHOWN ON THE PAGE
-"Which banks, far more than how many": the two bars in the first card (98.16% against 2.19%), and graph 01, where payments with the same number of banks end up slow or not depending on whether a slow bank is on the route.
-"Which banks" in detail: graph 02 (a bank is either fast or slow), the second card (5 seconds against 22 minutes) and graph 03 (the slowest and the fastest banks, shown by country).
+COLUMN 1 | WHICH BANKS, NOT HOW MANY | 98.16% | HOLDS IN JULY
+With bank times worked out before July, the sum of the bank times explains 98.16% of the differences between 2,884,030 July durations (R squared); 83.9% are within 30 seconds. Comparison: the number of banks alone explains 2.19%.
+Graph 01: share of July payments of 100 seconds or more, with and without a slow bank on the route, by number of banks; bottom row: share of routes that include a slow bank (35% to 64%). Line under the graph: 394 of 417 comparisons (R002).
+Source: data/r015_fair_comparison.csv, data/graph_01_slow_bank_by_route_length.csv, data/r002_validation.json.
 
-DOES THE DATASET SAY WHICH BANK IS SLOW?
-No. The file gives, for each payment, the banks on the route (BIC8_PATH), the number of banks (PARTICIPANT_COUNT) and the total duration (TOTAL_DURATION). It has no time or speed for a bank. The time of each bank was worked out from the durations of payments before July; this is the reverse-engineered part.
+COLUMN 2 | FAST BANKS AND SLOW BANKS | 5 seconds or 22 minutes | HOLDS IN JULY
+Typical fast bank 5.4 seconds, typical slow bank 1,327 seconds; 2,665 fast and 3,133 slow of 5,798 banks; limit 60 seconds. With a slow bank on the route 97.3% of July payments take 100 seconds or more; without one 14.6%.
+Graph 02: number of banks by bank time. The axis labels are now full words, and the wrong note "each axis step is ten times longer" is removed.
+Source: data/r015_rule_numbers.json, data/graph_02_bank_time_groups.csv.
 
-SUMMARY TEXT ON THE PAGE
-Left (rule R015): A payment takes about as long as the times of the banks on its route added together. Each bank is either fast or slow, and about one pair of neighbouring banks in eight adds a fixed delay.
-Right (rule R002): With more banks on the route, the typical duration is higher in 394 of 417 comparisons of similar payments. The reason: 35% of two-bank routes include a slow bank, 64% of routes with seven banks or more.
+COLUMN 3 | PAIRS OF BANKS | 98.59% | HOLDS IN JULY
+1,013,598 July two-bank payments between pairs seen before July: within 30 seconds of the expected time for 84.75% with the two bank times, 98.59% with the delay of the pair. 4,573 of 37,719 pairs add a delay (30 seconds to 34 minutes, typical 5 minutes).
+Graph 03 (the comparison): number of banks only 0.6%; first bank only 5.1%; last bank only 4.3%; both banks 84.75%; with the pair delay 98.59%.
+Source: data/r015_fair_comparison.csv (rows "Two-bank July, known pairs"), data/r015_rule_numbers.json.
 
-WORDS USED
-Bank time (in the notebook: fitted time): one time for each bank, worked out from the durations of two-bank payments before 1 July 2023 (repeated median of "duration minus the time of the other bank", 40 rounds, never below zero). Only banks with 20 or more two-bank payments before July are used. It is an estimate, not a measured processing time.
-Fast bank: bank time below 60 seconds. Slow bank: bank time of 60 seconds or more.
-Slow payment: duration of 100 seconds or more.
-Pair: a first bank followed by a specific second bank, in that order, on two-bank payments. A pair is "known before July" when it has 20 or more two-bank payments before July and both banks have a bank time. A pair "adds a delay" when the typical (median) duration left over after the two bank times is above 30 seconds.
-Time expected from the route: the sum of the bank times, less 5.15968 seconds for each bank after the second. This correction was worked out from payments before July.
-"Explained": R-squared. It is the share of the differences (variance) between July durations that is accounted for. It is not a share of payments.
+LIMITS
+Bank times and pair delays are worked out, not given. Three-bank payments: 81.0% within 30 seconds; six-bank payments: 55.5% (data/r015_type_length_checks.csv). The pair delay is tested on 55.3% of the July two-bank payments.
 
-THE THREE NUMBER CARDS
-98.16% against 2.19% (card and bars): R-squared 0.98162498 for the time expected from the route, 0.02190280 for the number of banks alone (the average duration for each PARTICIPANT_COUNT, learned before July). Both use the same 2,884,030 July payments without an anomaly label, which is 99.547% of the 2,897,152 such payments. The other 13,122 pass through a bank with too few payments before July or have a number of banks not seen before July. Source: data/r015_fair_comparison.csv, rows "All lengths July, known banks and count reference". The R015 notebook (section 5) gives the same two numbers.
-5 sec | 22 min: the typical (median) bank time is 5.44 seconds for the 2,665 fast banks and 1,327 seconds (22.1 minutes) for the 3,133 slow banks. 5,798 banks have a bank time. Source: data/r015_rule_numbers.json.
-97.3% against 14.6%: share of July payments that take 100 seconds or more, when at least one slow bank is on the route (1,113,879 payments) and when none is (1,770,154 payments). Source: data/graph_01_slow_bank_by_route_length.csv, row "all".
-
-GRAPH 01 | A SLOW BANK MAKES THE PAYMENT SLOW
-2,884,033 July payments without an anomaly label whose banks all have a bank time. For each route length (2, 3, 4, 5, 6, and 7 or more banks) the graph gives the share of payments that take 100 seconds or more, once for payments with a slow bank on the route and once for payments without one.
-With a slow bank: 97.6%, 96.8%, 97.1%, 97.6%, 98.0%, 98.6%. Without: 10.5%, 17.9%, 28.4%, 38.2%, 46.9%, 60.1%. The page prints only the first and the last value of each line.
-This graph counts 2,884,033 payments and the first card counts 2,884,030. The difference is 3 payments whose number of banks never appeared before July: the comparison with the number of banks cannot be made for them.
-The line under the graph ("the lower line rises because ...") is the explanation given in the R015 notebook, section 6: a longer route has more pairs of neighbouring banks and each pair can add a delay. It was not tested separately.
-Source: data/graph_01_slow_bank_by_route_length.csv.
-
-GRAPH 02 | BANKS ARE EITHER FAST OR SLOW
-The 5,798 banks with a bank time, counted in 40 steps of equal width on a logarithmic axis from 1 second to 10,000 seconds. Bank times below 1 second are counted in the first step and those above 9,999 seconds in the last step. Blue: fast banks. Orange: slow banks. Dashed line: 60 seconds.
-Not on the page: 225 of the 5,798 banks have a bank time between 20 and 100 seconds.
-Source: data/graph_02_bank_time_groups.csv.
-
-GRAPH 03 | THE SLOWEST AND THE FASTEST BANKS
-Which banks are ranked: of the 5,798 banks with a bank time, 1,388 have 1,000 or more two-bank payments before July. Of these, 1,288 have a steady time: the middle half of "duration minus the time of the other bank" over the bank's payments before July is at most 30 seconds wide. The 10 slowest and the 10 fastest of these 1,288 banks are listed. Of the 1,288 banks, 488 are slow and 800 are fast.
-Why not all 5,798 banks: with few payments, or an unsteady time, the time of a single bank is less certain. In particular, the smallest bank times of all 5,798 banks come out at about zero, the lowest value the calculation allows, and are not reliable as a ranking.
-Slowest 10: 1 h 48 min (6,450 seconds) down to 1 h 18 min (4,674 seconds). Fastest 10: 0.7 to 3.6 seconds. Differences of a fraction of a second between the fastest banks are too small to carry meaning.
-Check on July: for each listed bank, the same calculation on July payments (typical July duration minus the time of the other bank) gives a time within about 1 second of the time from before July (largest difference 1.0 second). Over all 1,288 banks the typical difference is 0.17 seconds and every bank is within 30 seconds.
-The order of the bank times is ours. The dataset does not rank banks.
-Source: data/graph_03_bank_ranking.csv and data/graph_03_bank_ranking_summary.json, written by running section 1 of the R015 notebook on the payment file.
-
-COLUMN "SIMPLER EXPLANATIONS RULED OUT"
-The same 1,824,987 July two-bank payments for every number. R-squared: both banks together 98.65% (shown as 98.6%), the first bank alone 60.79%, the last bank alone 53.15%, the number of currency conversions 0.02%, the hour of the day 0.00% (the last two are shown as "under 0.1%"). Source: data/r015_fair_comparison.csv, rows "Two-bank July, common records".
-
-COLUMN "CHECK ON JULY | CONFIDENCE: HIGH"
-83.86% against 0.75%: share of the 2,884,030 July durations within 30 seconds of the expected time, for the time expected from the route and for the number of banks alone. Same rows as the first card.
-Confidence High is the level recorded for R015 in the team tracker. R002 is recorded there as High for its stated scope: the direction of the change, not a fixed delay for each extra bank.
-
-COLUMN "LIMITS AND INTERPRETATION"
-"Longer routes are less exact": share within 30 seconds 81.00% with three banks (669,576 payments), 48.57% with seven (12,321 payments), 34.31% with eleven (204 payments). Source: data/r015_type_length_checks.csv.
-The last sentence of the column is an interpretation and is labelled as one on the page.
-
-NOT ON THE PAGE, FOR THE SLIDES
-Pair delay, size: 4,573 of the 37,719 pairs known before July add a delay (12.12%). The delays start at 30 seconds, the typical one is 317 seconds, 0.5% of them are above 600 seconds and the largest is 2,028 seconds. Source: data/r015_rule_numbers.json.
-Pair delay, check: for 1,013,598 July two-bank payments whose pair is known before July (55.32% of the 1,832,242 July two-bank payments without a label), adding the pair delay raises the share within 30 seconds from 84.75% to 98.59%. Do not use 98.59% for all July payments or for longer routes. Source: data/r015_fair_comparison.csv, rows "Two-bank July, known pairs".
-Not explained: why a bank is slow.
-
-R002 NUMBERS IN THE BAND
-394 of 417 comparisons (94.48%). A comparison holds TRANSACTION_TYPE_CODE, CURRENCY_CONVERSION_COUNT, CONTINUITY_QFLAG and CURRENCY_CODE fixed and compares two neighbouring numbers of banks, each with 100 or more payments. The groups in these comparisons hold 3,404,716 of the 10,000,000 payments (34.05%). 23 comparisons do not rise. This is about typical (median) durations of groups, not about single payments. Source: data/r002_validation.json.
-35% and 64%: share of July payments whose route includes at least one slow bank, for two-bank routes (34.99%) and for routes with seven banks or more (63.83%). Source: data/graph_01_slow_bank_by_route_length.csv.
-
-LIMITS THAT STILL APPLY
-The data is synthetic. A payment without an anomaly label is not confirmed as normal.
-The bank times are estimates worked out from the durations. The page does not show how the file was generated, and it does not show that changing a bank would change the duration in reality.
-The bank times are learned before July, but the team looked at July results while choosing what to test. Do not present this as an independent test planned in advance.
-Do not mix the groups: 2,884,030 payments (first card and the 83.86%), 2,884,033 payments (graph 01 and the third card), 1,824,987 payments (ruled-out column), 1,013,598 payments (pair delay), 5,798 banks (graph 02 and the second card), 1,288 banks (graph 03).
-
-SOURCES
-R015_duration_bank_times.ipynb and R002_payment_duration.ipynb in the team repository (as of commit 998aef8 on main, 16 November 2026).
-outputs/r015/review_jinyang/fair_common_cohort_comparison.csv and length_type_and_correction_checks.csv (here: data/r015_fair_comparison.csv and data/r015_type_length_checks.csv).
-outputs/r002/research_summary.json, matched_replication_20261116.json and overall_duration_summary.csv (here: data/r002_validation.json, data/r002_later_check.json, data/duration_by_participants.csv; the last two are not used on the page).
-data/graph_01_slow_bank_by_route_length.csv, data/graph_02_bank_time_groups.csv, data/r015_rule_numbers.json, data/graph_03_bank_ranking.csv and data/graph_03_bank_ranking_summary.json were written by running the code of R015_duration_bank_times.ipynb (sections 1, 3, 5 and 6) on the payment file and saving only aggregates. The bank code column that the notebook code produces for graph 03 was removed from the saved file.
-The bank-time rule is R015 (it was R016 until 16 November). R016 now names the study of duplicate and romance series.
-GitHub: https://github.com/Jinyang326/umdatathon2026
-
-HANDOFF
-Content draft for Figma or Tableau. Rebuild graphs from the CSV values in data/, not by measuring the picture. Keep each number with its group of payments or banks. The raw dataset, the notebooks and the shared tracker were not changed by this build. The folder was added to the team repository under dashboard/duration/ on 16 November 2026; the zip itself is not in the repository.
+CHANGED FROM VERSION 5
+New layout. Title: "explains" instead of "decides". Graph 03 (the list of the 20 slowest and fastest banks) is replaced by the comparison for the pair delay; its two data files are removed.

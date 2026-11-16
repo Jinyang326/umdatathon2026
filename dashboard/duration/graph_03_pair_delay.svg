@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">03 The delay of a pair of banks closes most of the</text>
+<text x="20.00" y="54.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">gap</text>
+<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of 1,013,598 July two-bank payments within 30 seconds of the expected</text>
+<text x="20.00" y="94.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">time, as the parts of the rule are added.</text>
+<rect x="20.00" y="111.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="137.38" y="111.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="153.38" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler explanations</text>
+<text x="20.00" y="157.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Number of banks only</text>
+<rect x="20.00" y="164.00" width="2.21" height="17.00" rx="3" fill="#9FB0C6"/>
+<text x="30.21" y="177.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
+<text x="20.00" y="207.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Time of the first bank only</text>
+<rect x="20.00" y="214.00" width="19.96" height="17.00" rx="3" fill="#9FB0C6"/>
+<text x="47.96" y="227.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">5.1%</text>
+<text x="20.00" y="257.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Time of the last bank only</text>
+<rect x="20.00" y="264.00" width="16.85" height="17.00" rx="3" fill="#9FB0C6"/>
+<text x="44.85" y="277.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">4.3%</text>
+<text x="20.00" y="307.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Times of both banks added together</text>
+<rect x="20.00" y="314.00" width="331.88" height="17.00" rx="3" fill="#9FB0C6"/>
+<text x="359.88" y="327.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">84.75%</text>
+<text x="20.00" y="357.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Both bank times and the delay of the pair</text>
+<rect x="20.00" y="364.00" width="386.09" height="17.00" rx="3" fill="#E77C08"/>
+<text x="414.09" y="377.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">98.59%</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">4,573 of 37,719 pairs of neighbouring banks add a delay. It runs from 30 seconds to</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">34 minutes; the typical delay is about 5 minutes.</text>
+</svg>

@@ -1,18 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="742" height="384" viewBox="0 0 742 384">
-<rect x="0.00" y="0.00" width="742.00" height="384.00" rx="0" fill="#FFFFFF"/>
-<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">01  The receiver and the time alone are not enough</text>
-<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the marked July payments that carry the duplicate label, as the parts of the rule are added.</text>
-<text x="20.00" y="106.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">A payment to the same receiver is repeated within two hours</text>
-<rect x="20.00" y="116.00" width="2.83" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="30.83" y="130.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
-<text x="68.46" y="130.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">198 of 31,629 marked payments</text>
-<text x="20.00" y="190.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">... with the same amount</text>
-<rect x="20.00" y="200.00" width="305.45" height="18.00" rx="3" fill="#9FB0C6"/>
-<text x="333.45" y="214.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">67.6%</text>
-<text x="378.31" y="214.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">198 of 293 marked payments</text>
-<text x="20.00" y="274.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">... and the same currency, route and duration (the recovered rule)</text>
-<rect x="20.00" y="284.00" width="443.05" height="18.00" rx="3" fill="#E77C08"/>
-<text x="471.05" y="298.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">98.0%</text>
-<text x="515.91" y="298.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">198 of 202 marked payments</text>
-<text x="20.00" y="346.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Every step finds all 198 labelled July duplicates. Other payments marked: 31,431, then 95, then 4.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="741" height="472" viewBox="0 0 741 472">
+<rect x="0.00" y="0.00" width="741.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 The receiver and the time alone are not enough</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the July payments a rule marks that carry the duplicate label, as the parts of the rule are added.</text>
+<rect x="20.00" y="72.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="137.38" y="72.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="153.38" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler rules</text>
+<text x="20.00" y="126.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">A payment to the same receiver account is repeated within two hours</text>
+<text x="439.91" y="126.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">198 of 31,629 marked payments</text>
+<rect x="20.00" y="133.00" width="4.09" height="24.00" rx="3" fill="#9FB0C6"/>
+<text x="32.09" y="153.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
+<text x="20.00" y="230.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">... with the same amount</text>
+<text x="173.16" y="230.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">198 of 293 marked payments</text>
+<rect x="20.00" y="237.00" width="441.65" height="24.00" rx="3" fill="#9FB0C6"/>
+<text x="469.65" y="257.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">67.6%</text>
+<text x="20.00" y="334.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">... and with the same currency, route and duration</text>
+<text x="323.89" y="334.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">198 of 202 marked payments</text>
+<rect x="20.00" y="341.00" width="640.62" height="24.00" rx="3" fill="#E77C08"/>
+<text x="668.62" y="361.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">98.0%</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Every step finds all 198 labelled July duplicates. Payments marked without the label: 31,431, then 95, then 4. The typical copy</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">arrives 45 minutes after the first payment.</text>
 </svg>

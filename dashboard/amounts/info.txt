@@ -1,51 +1,40 @@
-AMOUNTS DASHBOARD | DRAFT 5 | 16 NOV 2026
-(Rules R001, R005, R006 and R008. The rule codes are used in this file only; the page itself carries no rule codes, notebook names or file names.)
+AMOUNTS DASHBOARD | DRAFT 6, LIGHTER LAYOUT | 17 NOV 2026
+(Rules R005, R006, R007 and R008.)
 
 FILES
-- amounts_dashboard.png: complete 16:9 preview (2400 x 1350).
-- amounts_dashboard.pdf: vector one-page dashboard.
-- amounts_dashboard.svg: editable vector layout for Figma.
-- graph_01_sender_countries, graph_02_recovered_against_actual, graph_03_round_amounts (.png / .svg / .pdf): the three graphs on their own.
+- amounts_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
+- graph_01_customer_types.png / .svg / .pdf: the first graph on its own.
+- graph_02_sender_countries.png / .svg / .pdf: the second graph on its own.
+- graph_03_round_amounts.png / .svg / .pdf: the third graph on its own.
 - data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
-- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place or if a number no longer fits the wording.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
-Customer types and sender country set the typical amount of a payment
+Customer types and sender country explain the typical amount of a payment
 
-WHERE THE TITLE IS SHOWN ON THE PAGE
-"Customer types": the first card (7.4 times, with the four typical July amounts as bars).
-"Sender country": the second card (3 to 3,075 US dollars) and graph 01.
-The check that the two together give the typical amount: graph 02.
+COLUMN 1 | CUSTOMER TYPES | 7.4 times | HOLDS IN JULY
+Worked out before July: 7.41 for a business sender and 7.41 for a business receiver; July alone 7.45 and 7.38 (R005).
+Graph 01: for the 65 sender countries that have all four groups in data/amount_groups.csv (July), the typical amount of a group divided by the typical amount between two individuals in the same country; the middle value over the countries. Actual: 7.3 (individual to business), 7.6 (business to individual), 55.5 (business to business). From the recovered rules: 7.3, 7.4, 54.1. build.py computes these ratios from the file. They agree with the 7.6, 7.3 and 55.5 on Jinyang's page.
+Source: data/amount_rule_numbers.json, data/amount_groups.csv.
 
-WORDS USED
-Typical amount: the middle (median) amount of a group of payments, in US dollars.
-Group: payments with the same sender country and the same two customer types.
-Actual: the July payments in the provided file. Recovered rules: amounts built only from the rules, in one random draw; the exchange rate of each day is worked out from the July payments themselves.
-Round amount: one digit, then only zeros (1,000 or 5,000).
+COLUMN 2 | SENDER COUNTRY | 3 to 3,075 | HOLDS IN JULY
+Typical amount between two individuals by sender country: 3 to 3,075 US dollars (193 countries; half between 29 and 280). The 23 euro countries: 54 to 3,075. In July 98% of 161 countries stay within 25% of their level.
+Graph 02: one point for each country. Line under the graph: in July the recovered rules give the typical amount of 364 of 379 groups of country and customer types within 25%.
+Source: data/sender_country_levels.json, data/amount_rule_numbers.json, data/amount_groups.csv; R005 notebook.
 
-WHERE THE NUMBERS COME FROM
-data/amount_groups.csv, amount_shape.csv, amount_tails.csv, amount_coverage.csv and results_ledger.csv are the files of the same names in outputs/final/ (written by the final notebook; identical on 16 November 2026).
-data/amount_rule_numbers.json: numbers copied from the notebooks on the sender country level (R005), the random remainder (R006) and round numbers (R008), each with the sentence of the notebook it was taken from.
-data/sender_country_levels.json: the typical amount between two individuals for each of the 193 sender countries, and the 23 countries that use the euro by name. Written by running the first two sections of the notebook on the sender country level.
+COLUMN 3 | ROUND AMOUNTS | 13% | HOLDS IN JULY
+Round amounts among July payments of 100 US dollars or more: US dollar payments 13.2% (from the recovered rules 13.8%); other currencies 13.0% (13.6%); by accident 0.2%. US dollar payments with no cents: 38.6% (39.2%).
+Source: data/amount_shape.csv, data/amount_rule_numbers.json; R008 notebook.
 
-THE THREE NUMBER CARDS
-7.4 times: a business sender makes the typical amount about 7.4 times larger than an individual sender, and a business receiver also about 7.4 times (7.41 for both, learned before July; 7.45 and 7.38 measured on July alone). Measured inside one sender country. The four bars are typical July amounts over all countries together (490; 3,405; 3,320; 24,131 US dollars), so their ratios (6.8 to 7.3) differ slightly from 7.4.
-3 to 3,075: typical amount between two individuals by sender country, whole file. Half of the 193 countries lie between 29 and 280. The 23 euro countries run from 54 to 3,075.
-2 in 3: 68.3% of July payments are within 8 times of the typical amount of their group; the spread learned before July gave 68.3%.
+LIMITS
+38.3% of the differences between single July payments are explained (customer types alone 21.8%) (data/results_ledger.csv). Receiver's country 0.6%; payment type, number of banks, weekday and hour each less than 0.1%. Two in three payments within 8 times of the expected amount (July 68.3%, expected 68.3%). That the rest is a random spread is our reading.
 
-GRAPH 01 | THE COUNTRY SETS THE LEVEL, NOT THE CURRENCY
-One point for each sender country: typical amount between two individuals, US dollars, on a scale where each step is ten times larger. Upper row: all 193 countries. Lower row: the 23 countries that use the euro, from Martinique (54) to Monaco (3,075). If the currency set the level, the 23 points would sit in one place.
-
-GRAPH 02 | CORRELATION 0.998 WITH ACTUAL
-379 groups of sender country and customer types in July: typical amount from the recovered rules against the actual typical amount. 364 of 379 groups differ by less than 25%. This is for the typical amount of a group, not for single payments.
-
-GRAPH 03 | ROUND AMOUNTS: 13% AGAINST 0.2%
-Share of July payments seen in the currency of the payment: round amounts in US dollar payments 13.2% actual and 13.8% from the rules; other currencies 13.0% and 13.6%; 0.2% would be round without a rounding rule. No cents in US dollar payments: 38.6% actual, 39.2% from the rules.
-
-COLUMNS
-Simpler explanations ruled out: the currency (euro countries range from 54 to 3,075); the receiver's country explains 0.6% of the differences; route, payment type, weekday and hour explain under 0.1% of the rest.
-Check on July: in July the typical amount of 98% of the 161 countries that could be compared is within 25% of the earlier value. "Within its scope": the rules give the typical amount of a group; a single amount cannot be predicted.
-Limits: 38.3% of the differences between single payments are explained (customer types alone: 21.8%), measured on a logarithmic scale.
-
-WHAT IS STILL OPEN (ON THE PAGE)
-Why a country has its level. The 62% of the differences between single payments that no tested column explains (read as a random draw). Payments of exactly one cent: 134 actual against 20 from the rules, among the 2,800,320 July payments of graphs 02 and 03.
+CHANGED FROM DRAFT 5
+New layout. Title: "explain" instead of "set". Graph 01 is new (the ratios inside one sender country); the scatter of 379 groups is now one line under graph 02.

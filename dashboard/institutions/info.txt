@@ -1,41 +1,36 @@
-INSTITUTIONS DASHBOARD | DRAFT 1 | 17 NOV 2026
-(Rule R017. The rule code is used in this file only; the page itself carries no rule codes, notebook names or file names.)
+INSTITUTIONS DASHBOARD | DRAFT 2, LIGHTER LAYOUT | 17 NOV 2026
+(Rule R017; one number from R018.)
 
 FILES
-- institutions_dashboard.png / .pdf / .svg: the page (preview 2400 x 1350, vector, editable).
-- graph_01_every_kind_of_payment and graph_02_anomaly_labels (.png / .svg / .pdf): the two graphs on their own.
-- data/institution_numbers.json: every number of the page that comes from the notebook on the missing customer bank, each with the sentence or table of the notebook it was copied from. The notebook saves charts but no number files, so the numbers were copied from its printed results.
-- data/results_ledger_institutions.csv: the two Institutions rows of the results table of the final notebook (July check). The build compares them with the notebook numbers.
-- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. Built here with Liberation Sans (same letter widths as Arial). No bank code and no account number is printed.
+- institutions_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
+- graph_01_customer_and_payment_types.png / .svg / .pdf: the first graph on its own.
+- graph_02_anomaly_labels.png / .svg / .pdf: the second graph on its own.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess.
+Bold words in a sentence are the groups it compares or the term that names the rule.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
 
 TITLE
 At each end, the customer's own bank is missing from one route in twenty
 
-WORDS USED
-Missing: the sender's bank is not the first bank of the route, or the receiver's bank is not the last bank.
-Scam payments: the three scam labels (romance scam, CEO scam, account replacement scam), 4,070 payments in the whole file.
+COLUMN 1 | HOW OFTEN | 1 in 20 | HOLDS IN JULY
+Sender's bank missing in 4.96% of payments without a label, receiver's bank in 4.97%. Both missing: 0.245%; independent ends would give 0.247%. July: 4.97% and 4.96%; both 0.245%.
+Graph 01: the share for every pair of customer types and every payment type, with the line of the rule. Line under the graph: among 2,450 sender banks the shares lie 0.64 percentage points apart (standard deviation), and one equal share for all banks would also give 0.64.
+Source: data/institution_numbers.json and data/results_ledger_institutions.csv; R017 notebook.
 
-THE THREE NUMBER CARDS
-1 in 20: before July the sender's bank is missing in 4.96% of payments without a label and the receiver's bank in 4.97%; in July 4.97% and 4.96% (144,128 and 143,660 of 2,897,152 payments).
-0.245%: payments that miss both banks. If the two ends were independent the share would be 0.247%.
-0 of 4,070: no scam payment misses the receiver's bank. Payments without a label: 4.97%.
+COLUMN 2 | THE EXCEPTION | 0 of 4,070 | EXACT IN THE FILE
+No scam payment has a route without the receiver's bank; at the share of payments without a label about 202 would. Romance scams never miss the sender's bank either (0 of 2,476).
+Graph 02: the share for every anomaly label, with the counts beside the small groups.
+Source: data/institution_numbers.json (labels, july_scam_exception); R017 notebook, section 3.
 
-GRAPH 01 | EVERY KIND OF PAYMENT MISSES ITS BANK EQUALLY OFTEN
-Share missing at the sender's end and at the receiver's end: business to business 4.97% and 4.98%; business to individual 4.96% and 4.96%; individual to business 4.97% and 4.97%; individual to individual 4.97% and 4.99%; Covered 4.90% and 4.94%; Direct 4.97% and 4.99%; Indirect 4.96% and 4.94%. Dashed line: 4.96%.
-Line under the graph: among 2,450 sender banks with 400 payments or more the spread of the share is 0.64%, the same as one equal share for all banks would give (single banks run from 2.5% to 8.0%).
+LIMITS
+The rule gives how often, not for which payment. When the sender's bank is missing, the route starts in another country in 95.2% of payments (R017), and 93.5% of these payments are in the home currency of the first bank's country (R018; data/currency_of_payments_without_sender_bank.json, copied from the Currency page).
 
-GRAPH 02 | A SCAM PAYMENT ALWAYS REACHES THE RECEIVER'S BANK
-Sender's bank missing and receiver's bank missing, by label (whole file): no label 4.96% and 4.97%; typing mistake 5.10% and 5.52% (99 and 107 of 1,940); duplicate payment 5.15% and 4.42% (35 and 30 of 679); customer recall 4.42% and 4.73% (14 and 15 of 317); CEO scam 6.14% and 0 (58 and 0 of 945); account replacement scam 5.24% and 0 (34 and 0 of 649); romance scam 0 and 0 of 2,476.
-Line under the graph: at the ordinary share about 202 of the 4,070 scam payments would miss the receiver's bank.
-
-COLUMNS
-Ruled out: a bank's own habit (a bank's share before July and its share in July have a correlation of 0.02, 2,113 sender banks); a change of bank by the customer (each of the 391,132 sender accounts has exactly one sender bank).
-Check on July: the shares above; both ends in July 0.245%; in July no scam payment misses the receiver's bank.
-Limits: the rule gives how often, not which payment or why.
-
-RELATED RESULT NOT ON THE PAGE
-The follow-up notebook (not pushed yet) adds that ordinary payments to the same receiver banks as the scam payments miss the receiver's bank in 4.38% of cases, so the banks of the scam receivers do not explain the exception.
-
-OPEN POINTS
-1. Draft for review; not pushed.
-2. Graph 02 also belongs to the Scams group. With the organisers' answer that a column may appear in several groups, it can be shown on both pages or referred to from the Scams page.
+CORRECTED IN THIS DRAFT
+"Missing" is now defined as in the notebook: the bank's code appears nowhere on the route. Draft 1 said "not the first bank of the route", which was wrong.
+The subtitle no longer says "every country" (not tested). The sentence "no property of the payment that we tested changes how often this happens" is removed: the currency of the payment does go with a missing sender's bank.

@@ -1,0 +1,39 @@
+{
+ "what": "Comparison numbers shown on the overview, copied from the data files of the other pages (the file is named for each).",
+ "scams_no_label_paid_to_listed_account": {
+  "value": [
+   1906,
+   2897152
+  ],
+  "copied_from": "scams/data/scam_numbers.json, pool_july, row 'No anomaly label'"
+ },
+ "payment_errors_simple_rule": {
+  "value": [
+   198,
+   31629
+  ],
+  "copied_from": "payment_errors/data/duplicate_rule_steps.json, first step"
+ },
+ "payment_errors_typing_found_by_size_percent": {
+  "value": 31.1,
+  "copied_from": "payment_errors/data/error_numbers.json, typing_limit_1000"
+ },
+ "party_details_receiver": {
+  "value": [
+   59826,
+   6107358
+  ],
+  "copied_from": "party_details/data/party_numbers.json, receiver"
+ },
+ "institutions_both_missing_percent_actual_and_if_independent": {
+  "value": [
+   0.245,
+   0.247
+  ],
+  "copied_from": "institutions/data/institution_numbers.json"
+ },
+ "currency_home_currency_july_percent": {
+  "value": 93.4,
+  "copied_from": "currency/data/currency_numbers.json, july_home_currency_percent"
+ }
+}

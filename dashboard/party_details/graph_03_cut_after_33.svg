@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">03 Only a cut after 33 characters fits every name</text>
+<text x="20.00" y="54.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">and address</text>
+<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Checked blocks that do not fit, by the place where a long line is cut.</text>
+<rect x="20.00" y="95.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="104.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule: cut after 33</text>
+<rect x="204.08" y="95.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="220.08" y="104.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Other places</text>
+<text x="20.00" y="134.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Business names</text>
+<text x="126.66" y="134.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">851,993 blocks checked</text>
+<line x1="20.00" y1="142.00" x2="466.00" y2="142.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="20.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 32</text>
+<rect x="106.00" y="154.00" width="224.55" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="338.55" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">47,726</text>
+<text x="381.26" y="166.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(5.6%)</text>
+<text x="20.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">Cut after 33</text>
+<rect x="106.00" y="180.00" width="3.00" height="16.00" rx="3" fill="#E77C08"/>
+<text x="117.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">0</text>
+<text x="129.67" y="192.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">all blocks fit</text>
+<text x="20.00" y="218.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 34</text>
+<rect x="106.00" y="206.00" width="62.99" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="176.99" y="218.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">13,387</text>
+<text x="219.69" y="218.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(1.6%)</text>
+<text x="20.00" y="244.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 35</text>
+<rect x="106.00" y="232.00" width="242.00" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="356.00" y="244.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">51,434</text>
+<text x="398.70" y="244.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(6.0%)</text>
+<text x="20.00" y="278.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Addresses</text>
+<text x="91.92" y="278.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">1,885,225 blocks checked</text>
+<line x1="20.00" y1="286.00" x2="466.00" y2="286.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="20.00" y="310.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 32</text>
+<rect x="106.00" y="298.00" width="185.07" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="299.07" y="310.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">39,334</text>
+<text x="341.77" y="310.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(2.1%)</text>
+<text x="20.00" y="336.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">Cut after 33</text>
+<rect x="106.00" y="324.00" width="3.00" height="16.00" rx="3" fill="#E77C08"/>
+<text x="117.00" y="336.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">0</text>
+<text x="129.67" y="336.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">all blocks fit</text>
+<text x="20.00" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 34</text>
+<rect x="106.00" y="350.00" width="188.40" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="302.40" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">40,041</text>
+<text x="345.10" y="362.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(2.1%)</text>
+<text x="20.00" y="388.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Cut after 35</text>
+<rect x="106.00" y="376.00" width="195.80" height="16.00" rx="3" fill="#9FB0C6"/>
+<text x="309.80" y="388.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">41,615</text>
+<text x="352.50" y="388.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">(2.2%)</text>
+<text x="20.00" y="426.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Example: a line states 40 characters and character 33 is a space. The line is cut</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">there and the space is dropped, so 39 characters are visible.</text>
+</svg>

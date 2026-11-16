@@ -1,0 +1,25 @@
+{
+ "what": "Numbers of the notebook on Covered and Indirect payments, each with the sentence of the notebook it is copied from.",
+ "pairs_with_both_types": {
+  "value": {
+   "pairs_used_more_than_once": 322631,
+   "with_both_types": 0,
+   "expected_if_random": 144643
+  },
+  "notebook": "R003",
+  "sentence": "322,631 start–end pairs were used more than once. Not one pair has both Covered and Indirect payments. Drawn at random, about 144,643 pairs (45%) would."
+ },
+ "july": {
+  "value": {
+   "multi_bank_payments": 1065699,
+   "on_a_pair_seen_before_july": 957725,
+   "share_percent": 89.9,
+   "right": 957725,
+   "always_indirect_percent": 87.7,
+   "pair_not_seen_before": 107974,
+   "not_seen_percent": 10.1
+  },
+  "notebook": "R003",
+  "sentence": "July has 1,065,699 multi-bank payments. 89.9% of them (957,725) use a start–end pair already seen before July. For these, the pair's earlier type is right 957,725 times out of 957,725. Always guessing \"Indirect\" is right 87.7% of the time and finds none of the 117,889 Covered payments. The other 107,974 July payments (10.1%) use a pair not seen before. About these the rule says nothing."
+ }
+}

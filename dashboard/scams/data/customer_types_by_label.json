@@ -1,0 +1,15 @@
+{
+ "what": "Payments by anomaly label and by the kind of sender and receiver (individual or business), counted over all 10,000,000 payments of the provided file.",
+ "status": "Counted on 17 November 2026 for this draft. Not yet in a notebook and not yet checked by a second team member.",
+ "columns": ["label", "payments", "individual to individual", "individual to business", "business to individual", "business to business"],
+ "rows": [
+  ["Romance scam", 2476, 1811, 665, 0, 0],
+  ["CEO scam", 945, 0, 0, 683, 262],
+  ["Account replacement scam", 649, 107, 34, 370, 138],
+  ["Typing mistake", 1940, 296, 101, 1098, 445],
+  ["Duplicate payment", 679, 113, 21, 393, 152],
+  ["Customer recall", 317, 49, 22, 183, 63],
+  ["No anomaly label", 9992994, 1512382, 609762, 5600965, 2269885]
+ ],
+ "romance_series_by_receiver": {"individual": 364, "business": 136}
+}

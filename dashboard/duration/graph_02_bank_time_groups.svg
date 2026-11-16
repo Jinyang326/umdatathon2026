@@ -1,67 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="384" viewBox="0 0 420 384">
-<rect x="0.00" y="0.00" width="420.00" height="384.00" rx="0" fill="#FFFFFF"/>
-<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">02  Banks are either fast or slow</text>
-<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Number of banks by the time a bank adds (5,798 banks).</text>
-<rect x="20.00" y="69.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="36.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">2,665 fast banks</text>
-<rect x="146.06" y="69.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
-<text x="162.06" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">3,133 slow banks</text>
-<line x1="56.00" y1="296.00" x2="396.00" y2="296.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="300.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">0</text>
-<line x1="56.00" y1="246.50" x2="396.00" y2="246.50" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="250.50" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">200</text>
-<line x1="56.00" y1="197.00" x2="396.00" y2="197.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="201.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">400</text>
-<line x1="56.00" y1="147.50" x2="396.00" y2="147.50" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="151.50" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">600</text>
-<line x1="56.00" y1="98.00" x2="396.00" y2="98.00" stroke="#DCE6F2" stroke-width="1"/>
-<text x="48.00" y="102.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">800</text>
-<rect x="56.50" y="287.58" width="7.50" height="8.42" rx="0" fill="#0866FF"/>
-<rect x="65.00" y="295.01" width="7.50" height="0.99" rx="0" fill="#0866FF"/>
-<rect x="73.50" y="293.77" width="7.50" height="2.23" rx="0" fill="#0866FF"/>
-<rect x="82.00" y="290.06" width="7.50" height="5.94" rx="0" fill="#0866FF"/>
-<rect x="90.50" y="283.13" width="7.50" height="12.87" rx="0" fill="#0866FF"/>
-<rect x="99.00" y="247.00" width="7.50" height="49.00" rx="0" fill="#0866FF"/>
-<rect x="107.50" y="118.05" width="7.50" height="177.95" rx="0" fill="#0866FF"/>
-<rect x="116.00" y="100.47" width="7.50" height="195.53" rx="0" fill="#0866FF"/>
-<rect x="124.50" y="221.75" width="7.50" height="74.25" rx="0" fill="#0866FF"/>
-<rect x="133.00" y="265.06" width="7.50" height="30.94" rx="0" fill="#0866FF"/>
-<rect x="141.50" y="274.47" width="7.50" height="21.53" rx="0" fill="#0866FF"/>
-<rect x="150.00" y="278.68" width="7.50" height="17.32" rx="0" fill="#0866FF"/>
-<rect x="158.50" y="275.70" width="7.50" height="20.30" rx="0" fill="#0866FF"/>
-<rect x="167.00" y="277.19" width="7.50" height="18.81" rx="0" fill="#0866FF"/>
-<rect x="175.50" y="285.61" width="7.50" height="10.39" rx="0" fill="#0866FF"/>
-<rect x="184.00" y="290.80" width="7.50" height="5.20" rx="0" fill="#0866FF"/>
-<rect x="192.50" y="292.29" width="7.50" height="3.71" rx="0" fill="#0866FF"/>
-<rect x="201.00" y="291.79" width="7.50" height="4.21" rx="0" fill="#0866FF"/>
-<rect x="201.00" y="295.01" width="7.50" height="0.99" rx="0" fill="#E77C08"/>
-<rect x="209.50" y="292.54" width="7.50" height="3.46" rx="0" fill="#E77C08"/>
-<rect x="218.00" y="286.84" width="7.50" height="9.16" rx="0" fill="#E77C08"/>
-<rect x="226.50" y="288.08" width="7.50" height="7.92" rx="0" fill="#E77C08"/>
-<rect x="235.00" y="286.10" width="7.50" height="9.90" rx="0" fill="#E77C08"/>
-<rect x="243.50" y="278.92" width="7.50" height="17.08" rx="0" fill="#E77C08"/>
-<rect x="252.00" y="276.94" width="7.50" height="19.06" rx="0" fill="#E77C08"/>
-<rect x="260.50" y="276.45" width="7.50" height="19.55" rx="0" fill="#E77C08"/>
-<rect x="269.00" y="263.82" width="7.50" height="32.18" rx="0" fill="#E77C08"/>
-<rect x="277.50" y="262.34" width="7.50" height="33.66" rx="0" fill="#E77C08"/>
-<rect x="286.00" y="254.42" width="7.50" height="41.58" rx="0" fill="#E77C08"/>
-<rect x="294.50" y="246.25" width="7.50" height="49.75" rx="0" fill="#E77C08"/>
-<rect x="303.00" y="239.32" width="7.50" height="56.68" rx="0" fill="#E77C08"/>
-<rect x="311.50" y="225.96" width="7.50" height="70.04" rx="0" fill="#E77C08"/>
-<rect x="320.00" y="215.56" width="7.50" height="80.44" rx="0" fill="#E77C08"/>
-<rect x="328.50" y="207.89" width="7.50" height="88.11" rx="0" fill="#E77C08"/>
-<rect x="337.00" y="205.42" width="7.50" height="90.58" rx="0" fill="#E77C08"/>
-<rect x="345.50" y="223.48" width="7.50" height="72.52" rx="0" fill="#E77C08"/>
-<rect x="354.00" y="246.25" width="7.50" height="49.75" rx="0" fill="#E77C08"/>
-<rect x="362.50" y="280.16" width="7.50" height="15.84" rx="0" fill="#E77C08"/>
-<rect x="371.00" y="290.56" width="7.50" height="5.44" rx="0" fill="#E77C08"/>
-<rect x="379.50" y="294.27" width="7.50" height="1.73" rx="0" fill="#E77C08"/>
-<line x1="207.14" y1="94.00" x2="207.14" y2="296.00" stroke="#526681" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="56.00" y="316.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">1 sec</text>
-<text x="141.00" y="316.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">10 sec</text>
-<text x="207.14" y="316.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">1 min</text>
-<text x="292.14" y="316.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">10 min</text>
-<text x="358.29" y="316.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="middle">1 hour</text>
-<text x="20.00" y="346.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Dashed line: 60 seconds, the limit between fast and slow. Each axis</text>
-<text x="20.00" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">step is ten times longer.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">02 Banks are either fast or slow</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Number of banks by the time a bank adds to a payment (5,798 banks).</text>
+<rect x="20.00" y="72.00" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="36.00" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">2,665 fast banks</text>
+<rect x="144.06" y="72.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="160.06" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">3,133 slow banks</text>
+<line x1="56.00" y1="372.00" x2="458.00" y2="372.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="376.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">0</text>
+<line x1="56.00" y1="306.75" x2="458.00" y2="306.75" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="310.75" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">200</text>
+<line x1="56.00" y1="241.50" x2="458.00" y2="241.50" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="245.50" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">400</text>
+<line x1="56.00" y1="176.25" x2="458.00" y2="176.25" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="180.25" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">600</text>
+<line x1="56.00" y1="111.00" x2="458.00" y2="111.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="48.00" y="115.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">800</text>
+<rect x="56.50" y="360.91" width="9.05" height="11.09" rx="0" fill="#8DB4FF"/>
+<rect x="66.55" y="370.69" width="9.05" height="1.31" rx="0" fill="#8DB4FF"/>
+<rect x="76.60" y="369.06" width="9.05" height="2.94" rx="0" fill="#8DB4FF"/>
+<rect x="86.65" y="364.17" width="9.05" height="7.83" rx="0" fill="#8DB4FF"/>
+<rect x="96.70" y="355.04" width="9.05" height="16.96" rx="0" fill="#8DB4FF"/>
+<rect x="106.75" y="307.40" width="9.05" height="64.60" rx="0" fill="#8DB4FF"/>
+<rect x="116.80" y="137.43" width="9.05" height="234.57" rx="0" fill="#8DB4FF"/>
+<rect x="126.85" y="114.26" width="9.05" height="257.74" rx="0" fill="#8DB4FF"/>
+<rect x="136.90" y="274.12" width="9.05" height="97.88" rx="0" fill="#8DB4FF"/>
+<rect x="146.95" y="331.22" width="9.05" height="40.78" rx="0" fill="#8DB4FF"/>
+<rect x="157.00" y="343.62" width="9.05" height="28.38" rx="0" fill="#8DB4FF"/>
+<rect x="167.05" y="349.16" width="9.05" height="22.84" rx="0" fill="#8DB4FF"/>
+<rect x="177.10" y="345.25" width="9.05" height="26.75" rx="0" fill="#8DB4FF"/>
+<rect x="187.15" y="347.20" width="9.05" height="24.80" rx="0" fill="#8DB4FF"/>
+<rect x="197.20" y="358.30" width="9.05" height="13.70" rx="0" fill="#8DB4FF"/>
+<rect x="207.25" y="365.15" width="9.05" height="6.85" rx="0" fill="#8DB4FF"/>
+<rect x="217.30" y="367.11" width="9.05" height="4.89" rx="0" fill="#8DB4FF"/>
+<rect x="227.35" y="366.45" width="9.05" height="5.55" rx="0" fill="#8DB4FF"/>
+<rect x="227.35" y="370.69" width="9.05" height="1.31" rx="0" fill="#0866FF"/>
+<rect x="237.40" y="367.43" width="9.05" height="4.57" rx="0" fill="#0866FF"/>
+<rect x="247.45" y="359.93" width="9.05" height="12.07" rx="0" fill="#0866FF"/>
+<rect x="257.50" y="361.56" width="9.05" height="10.44" rx="0" fill="#0866FF"/>
+<rect x="267.55" y="358.95" width="9.05" height="13.05" rx="0" fill="#0866FF"/>
+<rect x="277.60" y="349.49" width="9.05" height="22.51" rx="0" fill="#0866FF"/>
+<rect x="287.65" y="346.88" width="9.05" height="25.12" rx="0" fill="#0866FF"/>
+<rect x="297.70" y="346.23" width="9.05" height="25.77" rx="0" fill="#0866FF"/>
+<rect x="307.75" y="329.59" width="9.05" height="42.41" rx="0" fill="#0866FF"/>
+<rect x="317.80" y="327.63" width="9.05" height="44.37" rx="0" fill="#0866FF"/>
+<rect x="327.85" y="317.19" width="9.05" height="54.81" rx="0" fill="#0866FF"/>
+<rect x="337.90" y="306.42" width="9.05" height="65.58" rx="0" fill="#0866FF"/>
+<rect x="347.95" y="297.29" width="9.05" height="74.71" rx="0" fill="#0866FF"/>
+<rect x="358.00" y="279.67" width="9.05" height="92.33" rx="0" fill="#0866FF"/>
+<rect x="368.05" y="265.97" width="9.05" height="106.03" rx="0" fill="#0866FF"/>
+<rect x="378.10" y="255.86" width="9.05" height="116.14" rx="0" fill="#0866FF"/>
+<rect x="388.15" y="252.59" width="9.05" height="119.41" rx="0" fill="#0866FF"/>
+<rect x="398.20" y="276.41" width="9.05" height="95.59" rx="0" fill="#0866FF"/>
+<rect x="408.25" y="306.42" width="9.05" height="65.58" rx="0" fill="#0866FF"/>
+<rect x="418.30" y="351.12" width="9.05" height="20.88" rx="0" fill="#0866FF"/>
+<rect x="428.35" y="364.82" width="9.05" height="7.18" rx="0" fill="#0866FF"/>
+<rect x="438.40" y="369.72" width="9.05" height="2.28" rx="0" fill="#0866FF"/>
+<line x1="234.70" y1="107.00" x2="234.70" y2="372.00" stroke="#526681" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="56.00" y="390.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="start">1 second</text>
+<text x="156.50" y="390.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">10 seconds</text>
+<text x="234.70" y="390.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">1 minute</text>
+<text x="335.20" y="390.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">10 minutes</text>
+<text x="413.41" y="390.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">1 hour</text>
+<text x="257.00" y="408.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">Time a bank adds to a payment</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Dashed line: 60 seconds, the limit between a</text>
+<text x="261.48" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">fast bank</text>
+<text x="317.49" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">and a</text>
+<text x="350.86" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">slow bank</text>
+<text x="408.87" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">. A slow</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">bank is on 35% of two-bank routes.</text>
 </svg>
