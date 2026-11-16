@@ -1,0 +1,863 @@
+{
+ "payments": 10000000,
+ "payments_without_label": 9992994,
+ "payments_in_july": 2899279,
+ "duration": {
+  "banks_with_a_time": 5798,
+  "slow_share_percent": 54.035874439461885,
+  "typical_fast_seconds": 5.443532870917636,
+  "typical_slow_minutes": 22.123694303812137,
+  "july_payments_tested": 2884033,
+  "groups": [
+   {
+    "July payments": "All, with a time for every bank",
+    "payments": 2884033,
+    "share (%)": 100.0,
+    "typical duration (s)": 55.0,
+    "explained by the sum (%)": 98.16248563339472,
+    "explained by the largest alone (%)": 90.26583342564854,
+    "within 30 s, sum (%)": 83.85978939908108,
+    "within 30 s, largest alone (%)": 71.17786100228396
+   },
+   {
+    "July payments": "No slow bank on the route",
+    "payments": 1770154,
+    "share (%)": 61.37773042125385,
+    "typical duration (s)": 30.0,
+    "explained by the sum (%)": -9.03535706880243,
+    "explained by the largest alone (%)": -17.94088514743304,
+    "within 30 s, sum (%)": 84.29215763148291,
+    "within 30 s, largest alone (%)": 79.67877371121382
+   },
+   {
+    "July payments": "One slow bank",
+    "payments": 900626,
+    "share (%)": 31.228006059570053,
+    "typical duration (s)": 1384.0,
+    "explained by the sum (%)": 97.55636021194204,
+    "explained by the largest alone (%)": 97.41011107406283,
+    "within 30 s, sum (%)": 84.3906349583512,
+    "within 30 s, largest alone (%)": 70.5226142705185
+   },
+   {
+    "July payments": "Two or more slow banks",
+    "payments": 213253,
+    "share (%)": 7.394263519176098,
+    "typical duration (s)": 2782.0,
+    "explained by the sum (%)": 98.44600924856007,
+    "explained by the largest alone (%)": 44.92186148207462,
+    "within 30 s, sum (%)": 78.02891401293299,
+    "within 30 s, largest alone (%)": 3.381429569572292
+   },
+   {
+    "July payments": "... of these, two-bank routes",
+    "payments": 101514,
+    "share (%)": 3.519862636800619,
+    "typical duration (s)": 2628.0,
+    "explained by the sum (%)": 99.01192537721924,
+    "explained by the largest alone (%)": 51.63434295539322,
+    "within 30 s, sum (%)": 85.96745276513585,
+    "within 30 s, largest alone (%)": 2.764150757530981
+   },
+   {
+    "July payments": "... of these, three banks or more",
+    "payments": 111739,
+    "share (%)": 3.874400882375479,
+    "typical duration (s)": 2916.0,
+    "explained by the sum (%)": 97.9694719482294,
+    "explained by the largest alone (%)": 38.833348613008745,
+    "within 30 s, sum (%)": 70.81681418305158,
+    "within 30 s, largest alone (%)": 3.9422225006488336
+   }
+  ],
+  "slope_time_above_largest": 1.0181582436736778,
+  "strict_version": {
+   "payments": 73408,
+   "sum": 99.20489668923483,
+   "largest": 42.004838710912885,
+   "sum_30": 80.8140802092415,
+   "largest_30": 2.6250544899738446
+  }
+ },
+ "typing_mistakes": {
+  "before_july": 1349,
+  "july": 588,
+  "shares_of_the_moves": {
+   "-2": 0.20304167512380808,
+   "1": 0.17334146762052025,
+   "2": 0.2967940027892548,
+   "3": 0.12604476169211506,
+   "4": 0.2007604797586282
+  },
+  "bell_centre_times": 35.48133892335775,
+  "sizes": [
+   {
+    "explanation": "Moves by whole decimal places (our rule)",
+    "fit before July": -2834.786800218555,
+    "fit on July": -1239.3685016807635,
+    "largest gap to the actual July size ranges (points)": 3.2629683595704284
+   },
+   {
+    "explanation": "Any factor, bell-shaped spread (rival)",
+    "fit before July": -2978.4910069607586,
+    "fit on July": -1295.6836836710518,
+    "largest gap to the actual July size ranges (points)": 11.232584543498156
+   },
+   {
+    "explanation": "Any factor, even spread (rival)",
+    "fit before July": -2952.9797118696197,
+    "fit on July": -1278.8440196852605,
+    "largest gap to the actual July size ranges (points)": 11.185920801996282
+   },
+   {
+    "explanation": "No change (an ordinary amount)",
+    "fit before July": -8449.803910484708,
+    "fit on July": -3815.4274031398263,
+    "largest gap to the actual July size ranges (points)": 56.619005690343336
+   }
+  ],
+  "size_ranges": [
+   {
+    "size, in times the expected amount": "Below 1/10",
+    "actual, July (%)": 17.006802721088434,
+    "Moves by whole decimal places (our rule) (%)": 17.85346790418341,
+    "Any factor, bell-shaped spread (rival) (%)": 12.327869530854045,
+    "Any factor, even spread (rival) (%)": 20.207610549863865
+   },
+   {
+    "size, in times the expected amount": "1/10 to 10",
+    "actual, July (%)": 16.666666666666664,
+    "Moves by whole decimal places (our rule) (%)": 15.273636709701385,
+    "Any factor, bell-shaped spread (rival) (%)": 27.89925121016482,
+    "Any factor, even spread (rival) (%)": 27.852587468662946
+   },
+   {
+    "size, in times the expected amount": "10 to 100",
+    "actual, July (%)": 15.816326530612246,
+    "Moves by whole decimal places (our rule) (%)": 19.011876153643772,
+    "Any factor, bell-shaped spread (rival) (%)": 18.02167302267619,
+    "Any factor, even spread (rival) (%)": 14.078346305101908
+   },
+   {
+    "size, in times the expected amount": "100 to 1,000",
+    "actual, July (%)": 19.387755102040817,
+    "Moves by whole decimal places (our rule) (%)": 20.001538612450005,
+    "Any factor, bell-shaped spread (rival) (%)": 16.41836201896338,
+    "Any factor, even spread (rival) (%)": 13.935796850453583
+   },
+   {
+    "size, in times the expected amount": "Above 1,000",
+    "actual, July (%)": 31.122448979591837,
+    "Moves by whole decimal places (our rule) (%)": 27.859480620021408,
+    "Any factor, bell-shaped spread (rival) (%)": 25.33275127847378,
+    "Any factor, even spread (rival) (%)": 23.92565882591754
+   }
+  ],
+  "digits": [
+   {
+    "US dollar amounts": "Typing mistakes, actual (316 in the whole file)",
+    "no cents (%)": 77.53164556962025,
+    "round amount (%)": 14.240506329113925
+   },
+   {
+    "US dollar amounts": "Ordinary payments before July",
+    "no cents (%)": 38.64740198411611,
+    "round amount (%)": 14.57668285624337
+   },
+   {
+    "US dollar amounts": "Expected from: Moves by whole decimal places (our rule)",
+    "no cents (%)": 73.3164376950495,
+    "round amount (%)": 14.739068349862647
+   },
+   {
+    "US dollar amounts": "Expected from: Any factor, bell-shaped spread (rival)",
+    "no cents (%)": 1.0273611322237368,
+    "round amount (%)": 0.34470207535912006
+   },
+   {
+    "US dollar amounts": "Expected from: Any factor, even spread (rival)",
+    "no cents (%)": 1.0026905099508996,
+    "round amount (%)": 0.21240681761921615
+   }
+  ]
+ },
+ "sweep": {
+  "payments": 9992994,
+  "single_counts": 506,
+  "single_exact": 26,
+  "double_combinations": 4620,
+  "double_skipped": 619,
+  "double_on_sample": 4001,
+  "double_on_all": 49,
+  "double_exact": 3,
+  "exact_built_here": 17,
+  "exact_new": 0,
+  "exact_rules": [
+   {
+    "rule": "countries along the route  decides  country of the first bank",
+    "groups": 1261505,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "countries along the route  decides  country of the last bank",
+    "groups": 1261505,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "first bank  decides  country of the first bank",
+    "groups": 8386,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "first bank and last bank  decides  pair of end banks",
+    "groups": 963243,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "last bank  decides  country of the last bank",
+    "groups": 8264,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "pair of end banks  decides  country of the first bank",
+    "groups": 963243,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "pair of end banks  decides  country of the last bank",
+    "groups": 963243,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "pair of end banks  decides  first bank",
+    "groups": 963243,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "pair of end banks  decides  last bank",
+    "groups": 963243,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "receiver's bank  decides  country of the receiver's bank",
+    "groups": 8262,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "route  decides  countries along the route",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "route  decides  country of the first bank",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "route  decides  country of the last bank",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "route  decides  first bank",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "route  decides  last bank",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "route  decides  pair of end banks",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "sender's bank  decides  country of the sender's bank",
+    "groups": 8392,
+    "payments outside the rule": 0,
+    "kind": "Built here",
+    "reading": "The right side is made from the left side in this notebook."
+   },
+   {
+    "rule": "countries along the route  decides  number of conversions",
+    "groups": 1261505,
+    "payments outside the rule": 0,
+    "kind": "Currency",
+    "reading": "Same rule, seen through the countries along the route."
+   },
+   {
+    "rule": "route  decides  number of conversions",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Currency",
+    "reading": "The conversions are the currency borders crossed on the route."
+   },
+   {
+    "rule": "receiver account  decides  receiver type",
+    "groups": 2589757,
+    "payments outside the rule": 0,
+    "kind": "Parties",
+    "reading": "An account keeps its customer type."
+   },
+   {
+    "rule": "sender account  decides  country of the sender's bank",
+    "groups": 390725,
+    "payments outside the rule": 0,
+    "kind": "Parties",
+    "reading": "A sender account stays at one bank, so in one country."
+   },
+   {
+    "rule": "sender account  decides  sender type",
+    "groups": 390725,
+    "payments outside the rule": 0,
+    "kind": "Parties",
+    "reading": "An account keeps its customer type."
+   },
+   {
+    "rule": "sender account  decides  sender's bank",
+    "groups": 390725,
+    "payments outside the rule": 0,
+    "kind": "Parties",
+    "reading": "A sender account stays at one bank."
+   },
+   {
+    "rule": "countries along the route  decides  number of banks",
+    "groups": 1261505,
+    "payments outside the rule": 0,
+    "kind": "Routing",
+    "reading": "Same rule, seen through the countries along the route."
+   },
+   {
+    "rule": "countries along the route and pair of end banks  decides  payment type",
+    "groups": 3616417,
+    "payments outside the rule": 0,
+    "kind": "Routing",
+    "reading": "Same rule, with the countries along the route in place of the number of banks."
+   },
+   {
+    "rule": "number of banks and pair of end banks  decides  payment type",
+    "groups": 1842522,
+    "payments outside the rule": 0,
+    "kind": "Routing",
+    "reading": "Two banks: Direct. Otherwise the pair of end banks decides between Covered and Indirect."
+   },
+   {
+    "rule": "route  decides  gap flag",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Routing",
+    "reading": "The gap flag follows from the route."
+   },
+   {
+    "rule": "route  decides  number of banks",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Routing",
+    "reading": "The number of banks is read off the route."
+   },
+   {
+    "rule": "route  decides  payment type",
+    "groups": 4401080,
+    "payments outside the rule": 0,
+    "kind": "Routing",
+    "reading": "The payment type follows from the route."
+   }
+  ],
+  "almost_exact_single": [
+   {
+    "rule": "receiver account  decides  country of the receiver's bank",
+    "payments that share their left side": 7970176,
+    "of these, with the most common right side (%)": 98.89600932275523,
+    "payments outside the rule": 87990
+   },
+   {
+    "rule": "receiver account  decides  receiver's bank",
+    "payments that share their left side": 7970176,
+    "of these, with the most common right side (%)": 98.74339035925932,
+    "payments outside the rule": 100154
+   }
+  ],
+  "closest_double": [
+   {
+    "rule": "pair of end banks and receiver account  decides  country of the receiver's bank",
+    "payments outside the rule": 25,
+    "payments inside the rule (%)": 99.9997498247272
+   },
+   {
+    "rule": "pair of end banks and receiver account  decides  receiver's bank",
+    "payments outside the rule": 26,
+    "payments inside the rule (%)": 99.99973981771629
+   },
+   {
+    "rule": "last bank and receiver account  decides  country of the receiver's bank",
+    "payments outside the rule": 62,
+    "payments inside the rule (%)": 99.99937956532347
+   },
+   {
+    "rule": "last bank and receiver account  decides  receiver's bank",
+    "payments outside the rule": 65,
+    "payments inside the rule (%)": 99.99934954429072
+   },
+   {
+    "rule": "countries along the route and receiver account  decides  country of the receiver's bank",
+    "payments outside the rule": 419,
+    "payments inside the rule (%)": 99.99580706242793
+   },
+   {
+    "rule": "country of the last bank and receiver account  decides  country of the receiver's bank",
+    "payments outside the rule": 1692,
+    "payments inside the rule (%)": 99.98306813753716
+   }
+  ],
+  "july_checks": [
+   {
+    "rule": "route  decides  gap flag",
+    "July payments": 2897152,
+    "left side seen before July (%)": 60.28430679508704,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 469812
+   },
+   {
+    "rule": "route  decides  payment type",
+    "July payments": 2897152,
+    "left side seen before July (%)": 60.28430679508704,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 2126777
+   },
+   {
+    "rule": "sender account  decides  sender type",
+    "July payments": 2897152,
+    "left side seen before July (%)": 98.27040486657242,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 2079878
+   },
+   {
+    "rule": "receiver account  decides  receiver type",
+    "July payments": 2897152,
+    "left side seen before July (%)": 78.07681474772467,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 2206542
+   },
+   {
+    "rule": "countries along the route  decides  number of banks",
+    "July payments": 2897152,
+    "left side seen before July (%)": 89.29365804762746,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 3265614
+   },
+   {
+    "rule": "route  decides  number of banks",
+    "July payments": 2897152,
+    "left side seen before July (%)": 60.28430679508704,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 2178678
+   },
+   {
+    "rule": "countries along the route  decides  number of conversions",
+    "July payments": 2897152,
+    "left side seen before July (%)": 89.29365804762746,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 3646936
+   },
+   {
+    "rule": "route  decides  number of conversions",
+    "July payments": 2897152,
+    "left side seen before July (%)": 60.28430679508704,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 2435056
+   },
+   {
+    "rule": "sender account  decides  sender's bank",
+    "July payments": 2897152,
+    "left side seen before July (%)": 98.27040486657242,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 9444737
+   },
+   {
+    "rule": "number of banks and pair of end banks  decides  payment type",
+    "July payments": 2897152,
+    "left side seen before July (%)": 88.08792220774056,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 3097859
+   },
+   {
+    "rule": "countries along the route and pair of end banks  decides  payment type",
+    "July payments": 2897152,
+    "left side seen before July (%)": 69.21286836175665,
+    "of these, right (%)": 100.0,
+    "payments outside the rule in the file": 0,
+    "payments outside the rule after shuffling": 2431240
+   }
+  ]
+ },
+ "scam_route": {
+  "scam_payments": 4070,
+  "distinct_routes": 2087,
+  "receiver_bank_missing": 0,
+  "romance_sender_bank_missing": 0,
+  "table": [
+   {
+    "": "Payments",
+    "Romance scam": 2476.0,
+    "CEO scam": 945.0,
+    "Account replacement scam": 649.0,
+    "All scam payments": 4070.0,
+    "Ordinary, same receiver accounts": 7828.0,
+    "Ordinary, weighted to the same receiver banks": 3908.0,
+    "All ordinary payments": 9992994.0
+   },
+   {
+    "": "Receiver's bank missing from the route (%)",
+    "Romance scam": 0.0,
+    "CEO scam": 0.0,
+    "Account replacement scam": 0.0,
+    "All scam payments": 0.0,
+    "Ordinary, same receiver accounts": 4.586101175268268,
+    "Ordinary, weighted to the same receiver banks": 4.384211781197835,
+    "All ordinary payments": 4.994629237243613
+   },
+   {
+    "": "Sender's bank missing from the route (%)",
+    "Romance scam": 0.0,
+    "CEO scam": 6.137566137566138,
+    "Account replacement scam": 5.238828967642527,
+    "All scam payments": 2.2604422604422605,
+    "Ordinary, same receiver accounts": 5.250383239652529,
+    "Ordinary, weighted to the same receiver banks": 4.857178254404852,
+    "All ordinary payments": 4.9850725418228015
+   },
+   {
+    "": "Two banks on the route (%)",
+    "Romance scam": 60.33925686591276,
+    "CEO scam": 62.645502645502646,
+    "Account replacement scam": 68.25885978428352,
+    "All scam payments": 62.13759213759214,
+    "Ordinary, same receiver accounts": 63.03014818599898,
+    "Ordinary, weighted to the same receiver banks": 63.305358817710534,
+    "All ordinary payments": 63.233151145692666
+   },
+   {
+    "": "Covered, among routes of three banks or more (%)",
+    "Romance scam": 0.30549898167006106,
+    "CEO scam": 1.9830028328611897,
+    "Account replacement scam": 1.4563106796116505,
+    "All scam payments": 0.8436080467229071,
+    "Ordinary, same receiver accounts": 12.266758811333794,
+    "Ordinary, weighted to the same receiver banks": 12.866888416042075,
+    "All ordinary payments": 11.317437778792083
+   },
+   {
+    "": "No currency conversion (%)",
+    "Romance scam": 2.463651050080775,
+    "CEO scam": 2.1164021164021163,
+    "Account replacement scam": 2.0030816640986133,
+    "All scam payments": 2.30958230958231,
+    "Ordinary, same receiver accounts": 9.478794072560042,
+    "Ordinary, weighted to the same receiver banks": 3.267249634257237,
+    "All ordinary payments": 10.868534495267385
+   },
+   {
+    "": "Both customers' banks in one country (%)",
+    "Romance scam": 3.0290791599353795,
+    "CEO scam": 1.2698412698412698,
+    "Account replacement scam": 0.6163328197226503,
+    "All scam payments": 2.235872235872236,
+    "Ordinary, same receiver accounts": 5.556974961676034,
+    "Ordinary, weighted to the same receiver banks": 1.6414123204440476,
+    "All ordinary payments": 7.113223524401195
+   },
+   {
+    "": "A slow bank on the route (%)",
+    "Romance scam": 73.89844733529165,
+    "CEO scam": 61.30434782608696,
+    "Account replacement scam": 56.62460567823344,
+    "All scam payments": 68.1737363474727,
+    "Ordinary, same receiver accounts": 39.98203054806828,
+    "Ordinary, weighted to the same receiver banks": 58.25207855331725,
+    "All ordinary payments": 38.635661635626356
+   },
+   {
+    "": "The receiver's bank is slow (%)",
+    "Romance scam": 49.4460402133771,
+    "CEO scam": 46.529284164859,
+    "Account replacement scam": 44.75743348982786,
+    "All scam payments": 48.024012006003005,
+    "Ordinary, same receiver accounts": 22.755794595978998,
+    "Ordinary, weighted to the same receiver banks": 47.517911975435005,
+    "All ordinary payments": 18.72706354428157
+   },
+   {
+    "": "Takes 100 seconds or more (%)",
+    "Romance scam": 73.50565428109854,
+    "CEO scam": 63.38624338624339,
+    "Account replacement scam": 60.86286594761171,
+    "All scam payments": 69.14004914004914,
+    "Ordinary, same receiver accounts": 47.853857945835465,
+    "Ordinary, weighted to the same receiver banks": 62.61537834128772,
+    "All ordinary payments": 46.66664465124266
+   }
+  ],
+  "covered_by_pair_size": [
+   {
+    "ordinary payments on the same pair of end banks": "0 (no ordinary payment uses the pair)",
+    "ordinary payments": 0,
+    "of these, Covered (%)": NaN,
+    "scam payments": 1173,
+    "of these, Covered": 4
+   },
+   {
+    "ordinary payments on the same pair of end banks": "1",
+    "ordinary payments": 295963,
+    "of these, Covered (%)": 2.0607305642935096,
+    "scam payments": 88,
+    "of these, Covered": 0
+   },
+   {
+    "ordinary payments on the same pair of end banks": "2 to 5",
+    "ordinary payments": 599363,
+    "of these, Covered (%)": 3.24361029960141,
+    "scam payments": 152,
+    "of these, Covered": 0
+   },
+   {
+    "ordinary payments on the same pair of end banks": "6 to 20",
+    "ordinary payments": 873876,
+    "of these, Covered (%)": 5.987119454018648,
+    "scam payments": 83,
+    "of these, Covered": 2
+   },
+   {
+    "ordinary payments on the same pair of end banks": "21 or more",
+    "ordinary payments": 1904907,
+    "of these, Covered (%)": 17.741286057534566,
+    "scam payments": 45,
+    "of these, Covered": 7
+   }
+  ],
+  "three_banks_or_more": 1541,
+  "covered": 13,
+  "on_a_pair_used_by_ordinary_payments": 368,
+  "same_type_as_the_pair": 368,
+  "on_unused_pairs_covered": 4,
+  "unused_pairs": 535,
+  "unused_pairs_covered": 2,
+  "covered_percent_ordinary_pair_seen_once": 2.0607305642935096
+ },
+ "customer_recall": {
+  "payments": 317,
+  "in_july": 89,
+  "properties_tested": 15,
+  "properties_under_5_percent": 1,
+  "spread": [
+   {
+    "property": "Sender type",
+    "values": 2,
+    "value with the largest difference": "B",
+    "recalled (%)": 77.60252365930599,
+    "ordinary (%)": 78.76368183549395,
+    "random draws that differ at least as much (%)": 62.705
+   },
+   {
+    "property": "Receiver type",
+    "values": 2,
+    "value with the largest difference": "B",
+    "recalled (%)": 26.813880126182966,
+    "ordinary (%)": 28.816658951261253,
+    "random draws that differ at least as much (%)": 46.065
+   },
+   {
+    "property": "Payment type",
+    "values": 3,
+    "value with the largest difference": "Direct",
+    "recalled (%)": 58.99053627760252,
+    "ordinary (%)": 63.233151145692666,
+    "random draws that differ at least as much (%)": 29.13
+   },
+   {
+    "property": "Banks on the route (2, 3, 4 or more)",
+    "values": 3,
+    "value with the largest difference": "2",
+    "recalled (%)": 58.99053627760252,
+    "ordinary (%)": 63.233151145692666,
+    "random draws that differ at least as much (%)": 25.8
+   },
+   {
+    "property": "Currency conversions (0, 1, 2 or more)",
+    "values": 3,
+    "value with the largest difference": "2",
+    "recalled (%)": 33.4384858044164,
+    "ordinary (%)": 30.17452026890039,
+    "random draws that differ at least as much (%)": 44.37
+   },
+   {
+    "property": "Currency (five largest, other)",
+    "values": 6,
+    "value with the largest difference": "other",
+    "recalled (%)": 34.70031545741325,
+    "ordinary (%)": 30.51646983876904,
+    "random draws that differ at least as much (%)": 62.73
+   },
+   {
+    "property": "Gap flag",
+    "values": 2,
+    "value with the largest difference": "Y",
+    "recalled (%)": 88.9589905362776,
+    "ordinary (%)": 92.32799499329231,
+    "random draws that differ at least as much (%)": 2.62
+   },
+   {
+    "property": "Month",
+    "values": 3,
+    "value with the largest difference": "June",
+    "recalled (%)": 42.90220820189275,
+    "ordinary (%)": 40.50219583840439,
+    "random draws that differ at least as much (%)": 68.235
+   },
+   {
+    "property": "Weekday (0 = Sunday)",
+    "values": 7,
+    "value with the largest difference": "4",
+    "recalled (%)": 19.242902208201894,
+    "ordinary (%)": 18.009387376796184,
+    "random draws that differ at least as much (%)": 95.975
+   },
+   {
+    "property": "Hour of the day, UTC (four blocks of six hours, 0 = from midnight)",
+    "values": 4,
+    "value with the largest difference": "0",
+    "recalled (%)": 17.350157728706623,
+    "ordinary (%)": 15.514379374189557,
+    "random draws that differ at least as much (%)": 80.35
+   },
+   {
+    "property": "Amount (four equal groups of ordinary payments, 0 = smallest)",
+    "values": 4,
+    "value with the largest difference": "2",
+    "recalled (%)": 21.13564668769716,
+    "ordinary (%)": 24.999984989483632,
+    "random draws that differ at least as much (%)": 46.19
+   },
+   {
+    "property": "Takes 100 seconds or more",
+    "values": 2,
+    "value with the largest difference": "true",
+    "recalled (%)": 47.3186119873817,
+    "ordinary (%)": 46.66664465124266,
+    "random draws that differ at least as much (%)": 82.31
+   },
+   {
+    "property": "Receiver's bank missing from the route",
+    "values": 2,
+    "value with the largest difference": "true",
+    "recalled (%)": 4.73186119873817,
+    "ordinary (%)": 4.994629237243613,
+    "random draws that differ at least as much (%)": 89.94
+   },
+   {
+    "property": "Sender's bank missing from the route",
+    "values": 2,
+    "value with the largest difference": "false",
+    "recalled (%)": 95.58359621451105,
+    "ordinary (%)": 95.0149274581772,
+    "random draws that differ at least as much (%)": 69.88
+   },
+   {
+    "property": "Both customers' banks in one country",
+    "values": 2,
+    "value with the largest difference": "true",
+    "recalled (%)": 5.3627760252365935,
+    "ordinary (%)": 7.113223524401195,
+    "random draws that differ at least as much (%)": 23.48
+   }
+  ],
+  "repeats": [
+   {
+    "recalled payments beyond the first of their": "sender account",
+    "actual": 11,
+    "typical in random draws": 9.0,
+    "random draws with at least as many (%)": 29.099999999999998
+   },
+   {
+    "recalled payments beyond the first of their": "receiver account",
+    "actual": 6,
+    "typical in random draws": 5.0,
+    "random draws with at least as many (%)": 36.7
+   }
+  ],
+  "traces": [
+   {
+    "trace": "A later payment from the receiver's account back to the sender's account",
+    "recalled payments": 11,
+    "recalled (%)": 3.470031545741325,
+    "ordinary payments, one in fifty (%)": 2.909779443190967,
+    "expected among the recalled, at the ordinary rate": 9.224000834915365
+   },
+   {
+    "trace": "... with the same amount (within 1%)",
+    "recalled payments": 0,
+    "recalled (%)": 0.0,
+    "ordinary payments, one in fifty (%)": 0.030315379339820495,
+    "expected among the recalled, at the ordinary rate": 0.09609975250723096
+   },
+   {
+    "trace": "A twin: same sender, receiver and amount within two hours",
+    "recalled payments": 0,
+    "recalled (%)": 0.0,
+    "ordinary payments, one in fifty (%)": 0.0029818405908020157,
+    "expected among the recalled, at the ordinary rate": 0.00945243467284239
+   },
+   {
+    "trace": "The receiver is one of the scam receiver accounts",
+    "recalled payments": 1,
+    "recalled (%)": 0.31545741324921134,
+    "ordinary payments, one in fifty (%)": 0.0815036428152551,
+    "expected among the recalled, at the ordinary rate": 0.25836654772435863
+   }
+  ],
+  "ordinary_payments_compared": 201218
+ }
+}
