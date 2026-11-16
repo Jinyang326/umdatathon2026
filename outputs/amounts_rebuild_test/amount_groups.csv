@@ -1,0 +1,437 @@
+family,group,n,exact_cdf_gap,real_median_usd,generated_median_usd,median_relative_error
+Customer types,Sender individual; receiver individual,423982,0.005559198267851007,490.01,480.305,-0.01980571825064792
+Customer types,Sender individual; receiver business,171097,0.0037522574913645412,3405.14,3369.2,-0.01055463211497909
+Customer types,Sender business; receiver individual,1568098,0.004740137414880968,3319.51,3254.51,-0.01958120324987722
+Customer types,Sender business; receiver business,637143,0.0034576225431339758,24130.69,24027.32,-0.00428375649432311
+Country and types,AD | Sender individual; receiver individual,533,0.04315196998123827,954.52,820.31,-0.1406047018396681
+Country and types,AE | Sender individual; receiver individual,4176,0.015804597701149448,501.935,529.2,0.05431978244194968
+Country and types,AE | Sender individual; receiver business,1815,0.0253443526170799,3883.24,4050.71,0.04312635840174717
+Country and types,AE | Sender business; receiver individual,17755,0.007603491974091825,3462.47,3445.8,-0.004814482147137644
+Country and types,AE | Sender business; receiver business,6998,0.01700485853100886,26093.355000000003,26364.33,0.010384827861346313
+Country and types,AG | Sender individual; receiver individual,325,0.046153846153846156,326.73,273.61,-0.16258072414531877
+Country and types,AG | Sender business; receiver individual,966,0.06521739130434778,1275.38,883.895,-0.3069555740249965
+Country and types,AG | Sender business; receiver business,437,0.04347826086956519,9698.61,10266.0,0.05850219773761389
+Country and types,AL | Sender individual; receiver individual,495,0.09090909090909088,56.96,81.05,0.4229283707865168
+Country and types,AL | Sender business; receiver individual,5244,0.019069412662090002,542.075,508.02,-0.06282341004473557
+Country and types,AL | Sender business; receiver business,1977,0.029337379868487612,4412.22,4027.83,-0.08711940927696271
+Country and types,AO | Sender business; receiver individual,814,0.06879606879606881,136.42000000000002,112.935,-0.17215217710013198
+Country and types,AO | Sender business; receiver business,314,0.060509554140127486,914.0999999999999,850.69,-0.06936877803303776
+Country and types,AR | Sender individual; receiver individual,1569,0.03059273422562142,133.86,118.8,-0.11250560286866884
+Country and types,AR | Sender individual; receiver business,703,0.05832147937411092,1034.88,841.7,-0.18666898577612867
+Country and types,AR | Sender business; receiver individual,8580,0.01118881118881121,722.665,709.835,-0.017753730981851845
+Country and types,AR | Sender business; receiver business,3833,0.025567440647012774,5759.24,5488.31,-0.047042665351678226
+Country and types,AT | Sender individual; receiver individual,4362,0.016047684548372354,764.62,709.5699999999999,-0.07199654730454352
+Country and types,AT | Sender individual; receiver business,1754,0.02166476624857472,5615.51,5520.52,-0.016915649691657486
+Country and types,AT | Sender business; receiver individual,17414,0.01108303663718846,4963.67,4879.645,-0.016927998839568192
+Country and types,AT | Sender business; receiver business,7160,0.013268156424581012,36823.75,34993.2,-0.04971112393496058
+Country and types,AU | Sender individual; receiver individual,6282,0.011461318051575908,541.025,519.55,-0.039693174991913494
+Country and types,AU | Sender individual; receiver business,2342,0.016652433817250234,3786.745,3754.66,-0.00847297613121556
+Country and types,AU | Sender business; receiver individual,31770,0.0062322946175637495,3838.775,3883.31,0.011601357203795404
+Country and types,AU | Sender business; receiver business,12167,0.012574997945261762,29816.11,29000.27,-0.027362388990381348
+Country and types,AW | Sender business; receiver individual,866,0.036951501154734334,4414.075,4049.375,-0.08262206691096097
+Country and types,BA | Sender business; receiver individual,433,0.0646651270207852,696.16,1000.0,0.4364513904849461
+Country and types,BB | Sender individual; receiver individual,591,0.038917089678510985,140.27,121.71,-0.1323162472374707
+Country and types,BB | Sender individual; receiver business,311,0.045016077170418,1036.95,1287.77,0.2418824437050966
+Country and types,BB | Sender business; receiver individual,4415,0.01359003397508493,1123.48,1090.63,-0.029239505821198386
+Country and types,BB | Sender business; receiver business,2194,0.025068368277119446,9085.265,8429.485,-0.07218061333378811
+Country and types,BD | Sender individual; receiver individual,426,0.035211267605633756,17.104999999999997,16.799999999999997,-0.017831043554516257
+Country and types,BD | Sender business; receiver individual,2738,0.017896274653031452,112.11000000000001,117.965,0.05222549281955202
+Country and types,BD | Sender business; receiver business,1266,0.032385466034755145,902.37,902.12,-0.0002770482174717648
+Country and types,BE | Sender individual; receiver individual,11625,0.019096774193548383,620.12,598.7,-0.03454170160614067
+Country and types,BE | Sender individual; receiver business,4563,0.014902476440938006,4589.38,4652.65,0.013786175910471377
+Country and types,BE | Sender business; receiver individual,49311,0.008395692644643182,5593.69,5475.02,-0.021214976160638055
+Country and types,BE | Sender business; receiver business,20228,0.010529958473403211,37950.0,39741.2,0.047198945981554496
+Country and types,BG | Sender business; receiver individual,1894,0.02745512143611406,1214.31,1231.925,0.01450618046462604
+Country and types,BG | Sender business; receiver business,814,0.04914004914004916,10742.99,10372.650000000001,-0.03447271197310975
+Country and types,BH | Sender individual; receiver individual,1786,0.04535274356103022,275.855,272.71500000000003,-0.011382791684036886
+Country and types,BH | Sender individual; receiver business,1022,0.052837573385518644,1776.915,2216.98,0.2476567534181433
+Country and types,BH | Sender business; receiver individual,5518,0.023196810438564697,2035.06,1853.37,-0.08927992295067466
+Country and types,BH | Sender business; receiver business,2724,0.041483113069016087,16065.365000000002,13677.95,-0.1486063341853734
+Country and types,BM | Sender individual; receiver individual,908,0.027533039647577084,1299.9499999999998,1366.32,0.05105580983884006
+Country and types,BM | Sender individual; receiver business,421,0.06888361045130642,9549.52,7411.14,-0.22392539101441744
+Country and types,BM | Sender business; receiver individual,860,0.03953488372093028,7326.465,8558.3,0.16813497368785613
+Country and types,BM | Sender business; receiver business,360,0.07777777777777783,57633.225,47365.05,-0.17816415791411977
+Country and types,BQ | Sender individual; receiver individual,499,0.06012024048096193,117.13,134.32,0.14676001024502683
+Country and types,BQ | Sender individual; receiver business,470,0.048936170212765945,1000.0,973.635,-0.026364999999999972
+Country and types,BQ | Sender business; receiver individual,744,0.02956989247311828,1001.0,976.94,-0.024035964035963975
+Country and types,BQ | Sender business; receiver business,692,0.07658959537572255,5690.0,7265.719999999999,0.2769279437609842
+Country and types,BR | Sender individual; receiver individual,602,0.039867109634551506,95.285,94.81,-0.004985044865403743
+Country and types,BR | Sender business; receiver individual,3802,0.021830615465544462,699.925,633.385,-0.09506732864235445
+Country and types,BR | Sender business; receiver business,1503,0.024617431803060585,4323.02,4788.68,0.1077163649485775
+Country and types,BS | Sender individual; receiver individual,2587,0.03131039814456904,476.37,525.65,0.10344899972710286
+Country and types,BS | Sender individual; receiver business,1034,0.06866537717601551,3947.09,3033.7799999999997,-0.2313881872468072
+Country and types,BS | Sender business; receiver individual,4644,0.020456503014642635,3621.1499999999996,3857.2799999999997,0.06520856633942262
+Country and types,BS | Sender business; receiver business,2406,0.014546965918536992,24810.625,25631.345,0.03307937627528523
+Country and types,BW | Sender individual; receiver individual,1356,0.03392330383480824,100.25,107.41,0.07142144638403991
+Country and types,BW | Sender individual; receiver business,731,0.028727770177838674,730.92,785.45,0.07460460789142465
+Country and types,BW | Sender business; receiver individual,4152,0.023362235067437398,766.845,767.45,0.0007889469188688825
+Country and types,BW | Sender business; receiver business,1954,0.0394063459570112,5751.0650000000005,6656.5599999999995,0.1574482291540782
+Country and types,CA | Sender individual; receiver individual,6160,0.016720779220779303,562.625,575.725,0.023283714730059968
+Country and types,CA | Sender individual; receiver business,2416,0.024006622516556275,4813.23,4415.715,-0.08258799184747034
+Country and types,CA | Sender business; receiver individual,20102,0.009750273604616444,4326.24,4379.09,0.012216150745219867
+Country and types,CA | Sender business; receiver business,7839,0.012246460007654003,32881.22,33703.73,0.025014582792244333
+Country and types,CH | Sender individual; receiver individual,43248,0.011538105808361121,853.44,815.495,-0.04446123922009759
+Country and types,CH | Sender individual; receiver business,13711,0.011961199037269332,6312.64,6249.18,-0.010052846352714528
+Country and types,CH | Sender business; receiver individual,127709,0.005575174811485506,6015.0,5984.62,-0.0050507065669160855
+Country and types,CH | Sender business; receiver business,42810,0.005162345246437772,43581.524999999994,43242.825,-0.007771641767927995
+Country and types,CI | Sender business; receiver individual,570,0.04210526315789476,134.025,151.26,0.1285954113038612
+Country and types,CK | Sender individual; receiver individual,1342,0.036512667660208664,120.945,141.015,0.1659431973210963
+Country and types,CK | Sender individual; receiver business,1092,0.026556776556776573,1035.575,976.6800000000001,-0.05687178620573108
+Country and types,CK | Sender business; receiver individual,1941,0.021123132405976297,1047.13,1030.68,-0.015709606257102826
+Country and types,CK | Sender business; receiver business,549,0.03642987249544627,7568.93,7784.59,0.02849279885003564
+Country and types,CL | Sender individual; receiver individual,1641,0.029859841560024414,195.05,200.04,0.02558318379902569
+Country and types,CL | Sender individual; receiver business,526,0.07414448669201529,1286.62,1834.77,0.4260387682454805
+Country and types,CL | Sender business; receiver individual,4644,0.020025839793281708,1004.87,985.56,-0.019216416053817964
+Country and types,CL | Sender business; receiver business,1738,0.03394706559263522,8730.285,7656.4400000000005,-0.12300228457604756
+Country and types,CN | Sender individual; receiver individual,9775,0.008388746803069114,116.31,116.82,0.004384833634253127
+Country and types,CN | Sender individual; receiver business,3755,0.01917443408788283,821.82,852.79,0.03768465114015229
+Country and types,CN | Sender business; receiver individual,60191,0.008273662175408258,907.82,878.63,-0.03215395122381093
+Country and types,CN | Sender business; receiver business,24463,0.008052977966725258,6821.26,6885.76,0.009455731052620875
+Country and types,CO | Sender individual; receiver individual,1021,0.03036238981390793,65.72,72.18,0.0982958003651857
+Country and types,CO | Sender individual; receiver business,395,0.048101265822784844,429.34,466.45,0.08643499324544646
+Country and types,CO | Sender business; receiver individual,5365,0.013606710158434288,417.45,432.47,0.03598035692897361
+Country and types,CO | Sender business; receiver business,2248,0.028469750889679735,2890.6,3023.125,0.045846883000069116
+Country and types,CR | Sender business; receiver individual,539,0.053803339517625226,1506.01,1222.47,-0.18827232222893608
+Country and types,CU | Sender business; receiver individual,511,0.04500978473581213,510.01,483.3,-0.05237152212701712
+Country and types,CY | Sender individual; receiver individual,2243,0.030316540347748555,281.34,255.96,-0.0902111324376198
+Country and types,CY | Sender individual; receiver business,814,0.040540540540540515,1878.85,1638.225,-0.1280703621896373
+Country and types,CY | Sender business; receiver individual,6541,0.01681700045864548,1872.4,1784.45,-0.046971800897244176
+Country and types,CY | Sender business; receiver business,2294,0.023975588491717492,13221.369999999999,12694.325,-0.03986311554702715
+Country and types,CZ | Sender individual; receiver individual,1807,0.027116768123962354,392.67,369.55,-0.05887895688491607
+Country and types,CZ | Sender individual; receiver business,698,0.055873925501432664,2826.76,2533.1800000000003,-0.10385741980217633
+Country and types,CZ | Sender business; receiver individual,5498,0.02128046562386321,2200.815,2085.1,-0.05257824942123723
+Country and types,CZ | Sender business; receiver business,2123,0.01271785209609047,14453.2,14600.66,0.0102025848946945
+Country and types,DE | Sender individual; receiver individual,22903,0.012705759070864076,589.58,581.37,-0.013925167068082445
+Country and types,DE | Sender individual; receiver business,9229,0.008018203489002063,4318.57,4272.46,-0.010677145443977909
+Country and types,DE | Sender business; receiver individual,81853,0.006939269177672153,4522.4,4433.85,-0.019580311339111867
+Country and types,DE | Sender business; receiver business,32914,0.00710943671386044,31893.215,31718.645,-0.005473578000838142
+Country and types,DK | Sender individual; receiver individual,2012,0.015904572564612418,667.925,645.635,-0.03337201033050108
+Country and types,DK | Sender individual; receiver business,713,0.030855539971949564,5195.05,5020.41,-0.03361661581697972
+Country and types,DK | Sender business; receiver individual,7014,0.021100655831194748,6142.555,5633.245000000001,-0.08291500849402234
+Country and types,DK | Sender business; receiver business,2819,0.018091521816246958,41685.19,40757.28,-0.02225994411924248
+Country and types,DO | Sender business; receiver individual,1134,0.03703703703703709,1016.895,1150.81,0.13169009583093638
+Country and types,DO | Sender business; receiver business,457,0.045951859956236296,8442.75,7667.02,-0.09188119984602172
+Country and types,DZ | Sender business; receiver individual,457,0.043763676148796504,258.69,270.22,0.04457072171324761
+Country and types,EC | Sender individual; receiver individual,417,0.05515587529976021,100.0,98.08,-0.019199999999999995
+Country and types,EC | Sender business; receiver individual,2117,0.015115729806329803,699.74,700.0,0.00037156658187331715
+Country and types,EC | Sender business; receiver business,821,0.021924482338611467,5102.06,5000.0,-0.020003684786145226
+Country and types,EE | Sender business; receiver individual,816,0.031862745098039214,2896.065,2576.165,-0.11046022792996713
+Country and types,EG | Sender individual; receiver individual,396,0.04040404040404033,45.065,45.93,0.019194496837900754
+Country and types,EG | Sender business; receiver individual,913,0.03614457831325302,200.39,194.65,-0.028644143919357212
+Country and types,EG | Sender business; receiver business,372,0.05107526881720431,1540.915,1655.835,0.07457906503603384
+Country and types,ES | Sender individual; receiver individual,5010,0.03073852295409185,317.835,279.94,-0.11922853052684568
+Country and types,ES | Sender individual; receiver business,2230,0.02556053811659198,2307.1800000000003,2037.495,-0.11688944945777979
+Country and types,ES | Sender business; receiver individual,25548,0.013464850477532486,2218.87,2124.1400000000003,-0.04269290224303346
+Country and types,ES | Sender business; receiver business,11191,0.012152622643195388,15011.49,14867.25,-0.009608639781927053
+Country and types,FI | Sender individual; receiver individual,11959,0.01664018730663097,808.87,735.5,-0.09070678848269809
+Country and types,FI | Sender individual; receiver business,4865,0.019938335046248756,5832.2,5928.73,0.01655121566475759
+Country and types,FI | Sender business; receiver individual,20110,0.00929885629040278,5676.040000000001,5513.965,-0.028554238518403774
+Country and types,FI | Sender business; receiver business,7422,0.01279978442468338,41657.32,42584.05,0.022246510337198933
+Country and types,FR | Sender individual; receiver individual,21539,0.009378336970147227,434.79,451.57,0.03859334391315339
+Country and types,FR | Sender individual; receiver business,9635,0.011312921639854756,3145.49,3176.75,0.00993803827066686
+Country and types,FR | Sender business; receiver individual,86754,0.005602047167853952,3329.3,3292.37,-0.011092421830414922
+Country and types,FR | Sender business; receiver business,37681,0.0045646346965314,24007.42,23747.0,-0.010847479654206849
+Country and types,GB | Sender individual; receiver individual,29023,0.009509699204079514,471.46,468.83,-0.005578415984388907
+Country and types,GB | Sender individual; receiver business,11679,0.007877386762565303,3468.52,3459.11,-0.0027129726799902665
+Country and types,GB | Sender business; receiver individual,106082,0.007277389189494943,3277.0550000000003,3172.05,-0.032042489369266014
+Country and types,GB | Sender business; receiver business,43726,0.008690481635640124,24343.68,23349.9,-0.04082291584509812
+Country and types,GG | Sender individual; receiver individual,480,0.05208333333333337,124.26,121.57,-0.021648157089972697
+Country and types,GG | Sender business; receiver individual,601,0.07154742096505817,623.12,809.98,0.2998780331236359
+Country and types,GG | Sender business; receiver business,323,0.07430340557275543,5156.8,4801.04,-0.06898852001241085
+Country and types,GR | Sender individual; receiver individual,317,0.05362776025236593,318.63,313.48,-0.016162947619495882
+Country and types,GR | Sender business; receiver individual,1353,0.034737620103473754,2244.08,1983.05,-0.11631938255320662
+Country and types,GR | Sender business; receiver business,499,0.06412825651302612,14435.18,16976.59,0.17605668928271068
+Country and types,GT | Sender individual; receiver individual,558,0.06272401433691754,45.370000000000005,38.305,-0.15571963852766157
+Country and types,GT | Sender business; receiver individual,3172,0.02175283732660782,271.905,261.90999999999997,-0.03675916220738862
+Country and types,GT | Sender business; receiver business,1201,0.039134054954204855,2009.37,2021.13,0.005852580659609918
+Country and types,GW | Sender business; receiver individual,528,0.02840909090909094,45.265,43.15,-0.04672484259361542
+Country and types,HK | Sender individual; receiver individual,9818,0.0166021592992463,599.63,578.985,-0.034429564898353915
+Country and types,HK | Sender individual; receiver business,4616,0.01841421143847488,4367.545,4064.95,-0.06928262902843596
+Country and types,HK | Sender business; receiver individual,31360,0.005389030612244883,3999.67,4025.84,0.006543039800783523
+Country and types,HK | Sender business; receiver business,14344,0.010805911879531505,28593.66,30399.0,0.06313777249921837
+Country and types,HR | Sender individual; receiver individual,480,0.03750000000000009,213.1,189.03,-0.11295166588456118
+Country and types,HR | Sender business; receiver individual,1725,0.020869565217391306,1277.23,1333.06,0.04371178252938002
+Country and types,HR | Sender business; receiver business,577,0.03292894280762565,9138.05,10204.37,0.11669010346846442
+Country and types,HU | Sender individual; receiver individual,854,0.05503512880562067,287.53,231.975,-0.19321462108301735
+Country and types,HU | Sender individual; receiver business,474,0.04008438818565396,1890.1100000000001,2115.585,0.11929199887837205
+Country and types,HU | Sender business; receiver individual,4980,0.009236947791164685,2477.9849999999997,2500.83,0.009219184135497382
+Country and types,HU | Sender business; receiver business,2238,0.025469168900804307,18040.45,16859.25,-0.06547508515585809
+Country and types,ID | Sender business; receiver individual,1593,0.044569993722536116,283.74,344.46,0.21399873123281865
+Country and types,ID | Sender business; receiver business,593,0.07925801011804384,3015.23,2310.13,-0.23384617425536358
+Country and types,IE | Sender individual; receiver individual,4182,0.03228120516499278,1199.185,1285.13,0.07166950887477763
+Country and types,IE | Sender individual; receiver business,1905,0.019422572178477704,11538.29,11640.42,0.008851398257454068
+Country and types,IE | Sender business; receiver individual,9972,0.007821901323706387,7879.57,7800.455,-0.010040522515822548
+Country and types,IE | Sender business; receiver business,4246,0.018134715025906745,61554.55,58564.1,-0.04858211131427337
+Country and types,IL | Sender individual; receiver individual,2506,0.027932960893854664,350.575,362.97,0.035356200527704607
+Country and types,IL | Sender individual; receiver business,975,0.050256410256410255,2895.9,2967.03,0.02456231223453842
+Country and types,IL | Sender business; receiver individual,7848,0.020897043832823647,3472.225,3778.45,0.08819272944581646
+Country and types,IL | Sender business; receiver business,3132,0.022988505747126464,29035.61,28798.629999999997,-0.008161702130590753
+Country and types,IM | Sender individual; receiver individual,6999,0.013144734962137528,618.6,602.53,-0.025978014872292343
+Country and types,IM | Sender individual; receiver business,3279,0.017383348581884728,4251.62,4152.2,-0.023384027735310342
+Country and types,IM | Sender business; receiver individual,30824,0.011095250454191546,3835.3599999999997,3939.1400000000003,0.02705873764131672
+Country and types,IM | Sender business; receiver business,10601,0.009904725969248185,31356.92,31658.39,0.009614145777072425
+Country and types,IN | Sender individual; receiver individual,1544,0.03497409326424872,27.36,32.075,0.17233187134502947
+Country and types,IN | Sender individual; receiver business,667,0.06146926536731634,192.77,260.89,0.35337448773149327
+Country and types,IN | Sender business; receiver individual,9536,0.011010906040268463,220.37,224.005,0.01649498570585828
+Country and types,IN | Sender business; receiver business,4066,0.016724053123462923,1550.74,1568.83,0.011665398454931086
+Country and types,IQ | Sender individual; receiver individual,412,0.06310679611650483,61.385000000000005,54.12,-0.11835138877575968
+Country and types,IQ | Sender business; receiver individual,1659,0.04339963833634719,375.26,417.95,0.11376112561957052
+Country and types,IQ | Sender business; receiver business,633,0.04423380726698267,2394.69,2332.77,-0.025857209075078602
+Country and types,IS | Sender individual; receiver individual,649,0.027734976887519358,681.02,663.3,-0.026019793838653826
+Country and types,IS | Sender individual; receiver business,360,0.04166666666666674,5326.6,4650.27,-0.12697217737393462
+Country and types,IS | Sender business; receiver individual,1169,0.03507271171941834,4026.04,4506.06,0.11922882037933058
+Country and types,IS | Sender business; receiver business,499,0.04609218436873752,30391.71,31402.13,0.033246566251125875
+Country and types,IT | Sender individual; receiver individual,11254,0.02079260707304076,352.57,328.58,-0.06804322545877417
+Country and types,IT | Sender individual; receiver business,4789,0.011484652328252243,2584.05,2500.0,-0.03252646040130813
+Country and types,IT | Sender business; receiver individual,48847,0.006632955964542275,2672.5,2715.79,0.016198316183348993
+Country and types,IT | Sender business; receiver business,21082,0.012427663409543599,19582.63,19138.800000000003,-0.022664473566625043
+Country and types,JE | Sender individual; receiver individual,399,0.06516290726817042,58.2,56.68,-0.026116838487972527
+Country and types,JE | Sender business; receiver individual,10456,0.018171384850803385,501.175,469.71500000000003,-0.06277248466104646
+Country and types,JE | Sender business; receiver business,3648,0.021381578947368418,3441.2799999999997,3739.13,0.08655209689417909
+Country and types,JO | Sender business; receiver individual,892,0.030269058295964157,348.63,347.705,-0.0026532426928261854
+Country and types,JO | Sender business; receiver business,306,0.045751633986928164,2288.87,2328.685,0.017395046463975605
+Country and types,JP | Sender individual; receiver individual,7629,0.011797090051120729,278.69,277.18,-0.005418206609494436
+Country and types,JP | Sender individual; receiver business,3308,0.02629987908101572,2046.975,1868.805,-0.08704063312937371
+Country and types,JP | Sender business; receiver individual,31176,0.008692584039004414,2174.385,2143.71,-0.014107437275367563
+Country and types,JP | Sender business; receiver business,13423,0.019667734485584454,15218.96,16335.77,0.07338280670952568
+Country and types,KH | Sender business; receiver individual,1610,0.026708074534161574,134.685,152.485,0.13216022571184616
+Country and types,KH | Sender business; receiver business,602,0.03986710963455148,997.22,1004.995,0.007796674755821131
+Country and types,KN | Sender individual; receiver individual,689,0.027576197387518153,345.64,335.23,-0.030118041893299252
+Country and types,KN | Sender individual; receiver business,464,0.03879310344827591,3183.4849999999997,3137.77,-0.014360048814428095
+Country and types,KR | Sender individual; receiver individual,4232,0.013468809073723997,323.675,333.84,0.03140495867768589
+Country and types,KR | Sender individual; receiver business,1673,0.020322773460848764,2487.82,2602.08,0.04592776004694854
+Country and types,KR | Sender business; receiver individual,20966,0.00939616521987982,2289.0550000000003,2247.92,-0.017970297786641276
+Country and types,KR | Sender business; receiver business,7642,0.020806071708976748,16346.83,15630.08,-0.043846421599784136
+Country and types,KW | Sender individual; receiver individual,1505,0.025913621262458497,256.54,281.8,0.09846417712637412
+Country and types,KW | Sender individual; receiver business,490,0.06326530612244896,2361.69,1720.505,-0.27149414190685484
+Country and types,KW | Sender business; receiver individual,2522,0.03925455987311656,2240.895,2097.75,-0.06387849497633757
+Country and types,KW | Sender business; receiver business,964,0.04149377593360998,15806.54,17172.705,0.08643036363429313
+Country and types,KY | Sender individual; receiver individual,2254,0.0252883762200532,1092.26,1133.7600000000002,0.037994616666361614
+Country and types,KY | Sender individual; receiver business,829,0.043425814234016896,9594.94,10011.64,0.043429140776284125
+Country and types,KY | Sender business; receiver individual,6724,0.014277215942891136,8944.91,8504.455,-0.04924085317795257
+Country and types,KY | Sender business; receiver business,2756,0.0555152394775037,68337.17,54613.06,-0.20082935831261373
+Country and types,KZ | Sender individual; receiver individual,780,0.04615384615384621,200.415,165.575,-0.17383928348676503
+Country and types,KZ | Sender individual; receiver business,310,0.11290322580645162,2099.32,1309.775,-0.3760955928586399
+Country and types,KZ | Sender business; receiver individual,4322,0.012956964368348034,1367.795,1394.9099999999999,0.01982387711608813
+Country and types,KZ | Sender business; receiver business,1834,0.041984732824427495,10664.005000000001,9743.945,-0.08627715384604573
+Country and types,LB | Sender individual; receiver individual,335,0.06865671641791049,35.67,40.41,0.13288477712363322
+Country and types,LB | Sender business; receiver individual,2298,0.02436901653611845,271.05,241.53,-0.10890979524073052
+Country and types,LB | Sender business; receiver business,777,0.057915057915057966,1981.82,1596.82,-0.1942658768202965
+Country and types,LC | Sender individual; receiver individual,406,0.036945812807881784,76.095,69.55,-0.0860109074183587
+Country and types,LC | Sender business; receiver individual,1430,0.02657342657342654,597.05,544.5,-0.08801607905535547
+Country and types,LC | Sender business; receiver business,555,0.028828828828828867,5158.24,4679.84,-0.09274481218400066
+Country and types,LI | Sender individual; receiver individual,5138,0.01245620864149477,2960.965,2782.4449999999997,-0.06029115507950966
+Country and types,LI | Sender individual; receiver business,1405,0.023487544483985823,21754.46,20093.61,-0.07634526437337441
+Country and types,LI | Sender business; receiver individual,7074,0.013712185467910698,12973.8,13084.994999999999,0.008570734865652296
+Country and types,LI | Sender business; receiver business,3117,0.01604106512672443,104041.1,100065.46,-0.03821220652223012
+Country and types,LK | Sender individual; receiver individual,499,0.03406813627254507,50.0,42.24,-0.1552
+Country and types,LK | Sender business; receiver individual,2252,0.021314387211367664,363.75,331.565,-0.08848109965635742
+Country and types,LK | Sender business; receiver business,799,0.04255319148936171,2532.33,2642.29,0.04342246073773959
+Country and types,LT | Sender individual; receiver individual,797,0.033877038895859524,332.48,286.72,-0.13763233878729542
+Country and types,LT | Sender individual; receiver business,305,0.042622950819672156,2258.04,2354.8,0.04285132238578604
+Country and types,LT | Sender business; receiver individual,3490,0.018911174785100293,1527.705,1479.83,-0.031337856457889446
+Country and types,LT | Sender business; receiver business,1043,0.04889741131351871,12365.64,11618.78,-0.06039800608783685
+Country and types,LU | Sender individual; receiver individual,14534,0.011903123709921526,1232.2649999999999,1220.25,-0.009750337792601371
+Country and types,LU | Sender individual; receiver business,4497,0.02735156771180791,10934.48,9651.98,-0.11728952817143568
+Country and types,LU | Sender business; receiver individual,47427,0.00948826617749382,10346.92,9851.41,-0.04788961352750387
+Country and types,LU | Sender business; receiver business,16968,0.007072135785007039,74506.98000000001,73728.595,-0.010447141999313514
+Country and types,LV | Sender business; receiver individual,1727,0.04169079328314995,1159.84,1176.65,0.014493378397020473
+Country and types,LV | Sender business; receiver business,793,0.035308953341740223,9814.0,9231.63,-0.059340737721622294
+Country and types,LY | Sender business; receiver individual,572,0.061188811188811254,640.2950000000001,513.51,-0.198010292130971
+Country and types,MC | Sender individual; receiver individual,1684,0.030878859857482177,4071.9399999999996,3830.375,-0.059324302420958985
+Country and types,MC | Sender individual; receiver business,608,0.07401315789473689,29670.28,25025.489999999998,-0.15654688799701255
+Country and types,MC | Sender business; receiver individual,7374,0.02400325467860051,22896.09,22449.145,-0.01952058189848138
+Country and types,MC | Sender business; receiver business,4607,0.022791404384632064,149554.05,135559.46,-0.09357546652865634
+Country and types,ME | Sender business; receiver individual,502,0.07370517928286852,623.585,504.96000000000004,-0.19023068226464712
+Country and types,MM | Sender business; receiver individual,475,0.0778947368421053,108.73,88.78,-0.18348201968178057
+Country and types,MN | Sender business; receiver individual,683,0.039531478770131745,878.26,921.53,0.04926787056224802
+Country and types,MN | Sender business; receiver business,351,0.07407407407407407,4975.45,5780.86,0.16187681516244767
+Country and types,MO | Sender individual; receiver individual,1268,0.030757097791798138,527.7149999999999,473.485,-0.1027638024312364
+Country and types,MO | Sender individual; receiver business,501,0.055888223552894245,3496.11,3081.7,-0.11853459988387105
+Country and types,MO | Sender business; receiver individual,1631,0.047823421213979145,5575.94,6506.02,0.16680236874858778
+Country and types,MO | Sender business; receiver business,595,0.030252100840336138,35066.26,35926.12,0.024521006802550316
+Country and types,MQ | Sender individual; receiver individual,513,0.07212475633528259,60.25,57.19,-0.050788381742738586
+Country and types,MQ | Sender business; receiver individual,6851,0.010655378776820879,384.34,401.07,0.043529166883488735
+Country and types,MQ | Sender business; receiver business,1839,0.044589450788471985,2717.89,3227.43,0.18747631434679102
+Country and types,MT | Sender individual; receiver individual,2922,0.017796030116358663,339.17999999999995,358.31500000000005,0.056415472610413575
+Country and types,MT | Sender individual; receiver business,1191,0.035264483627204024,2471.81,2771.1,0.12108131288408086
+Country and types,MT | Sender business; receiver individual,5536,0.013005780346820803,2353.88,2354.215,0.0001423182150321889
+Country and types,MT | Sender business; receiver business,2028,0.02120315581854043,19738.055,17910.395,-0.09259574968252948
+Country and types,MU | Sender individual; receiver individual,2944,0.016983695652173947,80.805,79.955,-0.010519151042633568
+Country and types,MU | Sender individual; receiver business,1112,0.03417266187050361,514.655,511.735,-0.005673703743284242
+Country and types,MU | Sender business; receiver individual,1937,0.021166752710376824,766.0,829.45,0.08283289817232387
+Country and types,MU | Sender business; receiver business,596,0.03523489932885905,6581.705,6289.1,-0.04445732526754076
+Country and types,MX | Sender individual; receiver individual,766,0.032637075718015676,81.24000000000001,80.935,-0.0037543082225505175
+Country and types,MX | Sender individual; receiver business,302,0.08940397350993379,736.5,553.19,-0.24889341479972837
+Country and types,MX | Sender business; receiver individual,3391,0.0206428782070186,629.68,599.56,-0.04783382035319528
+Country and types,MX | Sender business; receiver business,1346,0.04606240713224369,5327.5650000000005,5047.985000000001,-0.052478008245793295
+Country and types,MY | Sender individual; receiver individual,1761,0.04258943781942082,130.51,116.94,-0.10397670676576498
+Country and types,MY | Sender individual; receiver business,699,0.040057224606580843,819.81,854.17,0.04191215037630669
+Country and types,MY | Sender business; receiver individual,5086,0.013959889893826127,1115.1399999999999,1083.79,-0.02811306203705355
+Country and types,MY | Sender business; receiver business,1580,0.04936708860759498,7384.639999999999,6138.61,-0.1687326667244442
+Country and types,NC | Sender business; receiver individual,386,0.07512953367875652,1920.415,1243.2649999999999,-0.35260607733224336
+Country and types,NL | Sender individual; receiver individual,7322,0.02198852772466542,637.135,590.81,-0.0727082957301044
+Country and types,NL | Sender individual; receiver business,2756,0.020319303338171335,5179.775,4885.665,-0.05678045861065384
+Country and types,NL | Sender business; receiver individual,36545,0.014311123272677528,4202.54,3964.15,-0.05672521855830037
+Country and types,NL | Sender business; receiver business,14151,0.012225284432195616,29450.94,30405.48,0.03241118959191125
+Country and types,NO | Sender individual; receiver individual,1190,0.02436974789915969,864.28,929.825,0.07583769148886943
+Country and types,NO | Sender individual; receiver business,459,0.037037037037037035,6099.41,6464.21,0.05980906349958448
+Country and types,NO | Sender business; receiver individual,3094,0.011635423400129241,6246.66,6296.065,0.007909026583806433
+Country and types,NO | Sender business; receiver business,1261,0.02061855670103091,40991.7,43444.87,0.059845529704793954
+Country and types,NZ | Sender individual; receiver individual,502,0.047808764940239,449.71000000000004,395.01,-0.12163394187365195
+Country and types,NZ | Sender business; receiver individual,2395,0.02964509394572029,4136.55,3601.38,-0.12937592921637597
+Country and types,NZ | Sender business; receiver business,951,0.028391167192429068,24951.41,28274.87,0.13319728223775718
+Country and types,OM | Sender business; receiver individual,1147,0.04969485614646907,1388.03,1219.85,-0.12116452814420442
+Country and types,OM | Sender business; receiver business,675,0.04296296296296298,11968.72,10186.67,-0.14889227920780157
+Country and types,PA | Sender individual; receiver individual,4354,0.015617822691777694,124.36,126.68,0.01865551624316497
+Country and types,PA | Sender individual; receiver business,1504,0.0478723404255319,995.4000000000001,902.505,-0.0933242917420134
+Country and types,PA | Sender business; receiver individual,9761,0.009425263804938022,980.91,973.56,-0.0074930421751231435
+Country and types,PA | Sender business; receiver business,4391,0.011614666363015225,8841.69,8849.41,0.0008731362443152868
+Country and types,PE | Sender individual; receiver individual,441,0.0884353741496599,59.98,41.61,-0.30626875625208405
+Country and types,PE | Sender business; receiver individual,620,0.06451612903225812,394.42,349.71000000000004,-0.11335632067339374
+Country and types,PG | Sender business; receiver individual,450,0.03555555555555556,304.235,331.37,0.08919092149161001
+Country and types,PH | Sender business; receiver individual,1181,0.03979678238780693,355.18,410.99,0.1571315952474801
+Country and types,PH | Sender business; receiver business,440,0.0840909090909091,2427.315,2443.8149999999996,0.0067976344232205665
+Country and types,PL | Sender individual; receiver individual,1961,0.04283528811830695,218.93,183.08,-0.16375097062988164
+Country and types,PL | Sender individual; receiver business,904,0.03761061946902655,1408.44,1387.73,-0.01470421175200931
+Country and types,PL | Sender business; receiver individual,6672,0.013489208633093552,1774.345,1735.6350000000002,-0.02181650130047974
+Country and types,PL | Sender business; receiver business,3098,0.030342156229825723,13369.935000000001,12358.895,-0.07562041251509455
+Country and types,PR | Sender individual; receiver individual,740,0.05135135135135138,510.435,509.85,-0.0011460812836110446
+Country and types,PR | Sender individual; receiver business,334,0.056886227544910156,3960.3050000000003,3585.5,-0.09464043804706967
+Country and types,PR | Sender business; receiver individual,2102,0.012844909609895372,4285.075,4301.165,0.0037548934382711785
+Country and types,PR | Sender business; receiver business,816,0.033088235294117696,32511.184999999998,29935.18,-0.0792344234761051
+Country and types,PT | Sender individual; receiver individual,937,0.030949839914621136,202.27,210.89,0.04261630493894297
+Country and types,PT | Sender individual; receiver business,411,0.06082725060827254,1238.32,1592.74,0.28621034950578217
+Country and types,PT | Sender business; receiver individual,2515,0.040954274353876774,1425.65,1304.39,-0.08505593939606493
+Country and types,PT | Sender business; receiver business,1015,0.040394088669950756,11691.91,11206.44,-0.041521872816331906
+Country and types,PY | Sender individual; receiver individual,337,0.03264094955489616,81.96,78.83,-0.03818936066373835
+Country and types,PY | Sender business; receiver individual,2227,0.019757521329142325,699.53,673.97,-0.03653881892127564
+Country and types,PY | Sender business; receiver business,817,0.04528763769889843,5517.5,5739.14,0.040170367014046304
+Country and types,QA | Sender individual; receiver individual,4365,0.021764032073310402,625.42,586.42,-0.0623580953599181
+Country and types,QA | Sender individual; receiver business,2365,0.01606765327695564,4586.1,4563.43,-0.0049431979241622015
+Country and types,QA | Sender business; receiver individual,7985,0.016155291170945524,3155.2,3096.92,-0.018471095334685494
+Country and types,QA | Sender business; receiver business,4127,0.015992246183668568,26573.86,25284.57,-0.048517227079543646
+Country and types,RO | Sender individual; receiver individual,1305,0.04750957854406129,202.07,183.8,-0.09041421289652096
+Country and types,RO | Sender individual; receiver business,522,0.04406130268199235,1850.43,1526.24,-0.17519711634593038
+Country and types,RO | Sender business; receiver individual,5559,0.02320561252023745,2047.95,1980.91,-0.032735174198588846
+Country and types,RO | Sender business; receiver business,2216,0.020758122743682383,15496.055,15085.150000000001,-0.026516748940294765
+Country and types,RU | Sender individual; receiver individual,2890,0.01972318339100343,152.885,160.635,0.05069169637309079
+Country and types,RU | Sender individual; receiver business,1158,0.02677029360967187,1160.655,1159.455,-0.0010338989622239447
+Country and types,RU | Sender business; receiver individual,15312,0.01469435736677116,1215.64,1212.79,-0.0023444440788392695
+Country and types,RU | Sender business; receiver business,6170,0.01799027552674226,9733.29,9617.635,-0.011882415914865385
+Country and types,SA | Sender individual; receiver individual,3447,0.022918479837539918,314.15,326.8,0.040267388190355025
+Country and types,SA | Sender individual; receiver business,1510,0.0298013245033113,2423.9449999999997,2364.0950000000003,-0.024691154295992446
+Country and types,SA | Sender business; receiver individual,17201,0.0066275216557177,2678.73,2659.28,-0.007260903487846804
+Country and types,SA | Sender business; receiver business,7484,0.007482629609834368,20056.715,20094.355,0.001876678209766558
+Country and types,SE | Sender individual; receiver individual,1582,0.036662452591656125,585.3199999999999,630.075,0.07646244789175172
+Country and types,SE | Sender individual; receiver business,743,0.02557200538358008,5196.97,4958.15,-0.0459536999443908
+Country and types,SE | Sender business; receiver individual,6273,0.014506615654391875,4184.67,3942.34,-0.05790898684962009
+Country and types,SE | Sender business; receiver business,2835,0.01410934744268083,31754.3,31076.64,-0.02134073180640106
+Country and types,SG | Sender individual; receiver individual,16698,0.00844412504491554,685.86,680.04,-0.00848569678943234
+Country and types,SG | Sender individual; receiver business,6926,0.013716430840311933,4748.21,4869.025,0.025444325335231444
+Country and types,SG | Sender business; receiver individual,63381,0.008425237847304368,5704.59,5496.88,-0.03641103041585814
+Country and types,SG | Sender business; receiver business,25885,0.012053312729379984,42900.3,40709.56,-0.05106584336240083
+Country and types,SI | Sender business; receiver individual,4441,0.027246115739698318,1917.35,1717.88,-0.10403421388896128
+Country and types,SI | Sender business; receiver business,2139,0.027115474520804095,13744.79,15157.73,0.10279822390884097
+Country and types,SK | Sender individual; receiver individual,421,0.061757719714964354,154.85,213.43,0.37830158217629983
+Country and types,SK | Sender business; receiver individual,1321,0.05526116578349738,1876.73,1764.36,-0.059875421610993684
+Country and types,SK | Sender business; receiver business,439,0.08656036446469248,10920.43,8555.74,-0.21653817661026176
+Country and types,SM | Sender individual; receiver individual,617,0.06482982171799023,275.25,313.41,0.13863760217983656
+Country and types,SM | Sender individual; receiver business,398,0.10552763819095473,2066.78,3316.93,0.6048781195869901
+Country and types,SM | Sender business; receiver individual,768,0.04296875,2469.52,2071.635,-0.16111835498396443
+Country and types,SN | Sender business; receiver individual,1999,0.01600800400200103,94.75,96.08,0.014036939313984087
+Country and types,SN | Sender business; receiver business,1022,0.03522504892367906,668.4200000000001,640.605,-0.04161305765835854
+Country and types,SX | Sender individual; receiver individual,342,0.049707602339181256,264.41499999999996,256.58,-0.029631450560671624
+Country and types,SX | Sender business; receiver individual,2161,0.020823692734844967,1623.81,1621.68,-0.0013117298206070105
+Country and types,SX | Sender business; receiver business,626,0.030351437699680517,10263.82,10246.455,-0.0016918652119776167
+Country and types,TH | Sender business; receiver individual,1666,0.04801920768307322,726.19,595.7449999999999,-0.17962929811757278
+Country and types,TH | Sender business; receiver business,707,0.03536067892503536,5046.35,5431.75,0.07637203127012593
+Country and types,TL | Sender business; receiver individual,383,0.041775456919060094,50.0,48.6,-0.028000000000000025
+Country and types,TN | Sender business; receiver individual,346,0.08092485549132955,283.115,273.87,-0.03265457499602642
+Country and types,TR | Sender individual; receiver individual,1879,0.03618946248004251,125.23,119.89,-0.04264153956719641
+Country and types,TR | Sender individual; receiver business,832,0.046875,912.485,780.22,-0.14495032795059648
+Country and types,TR | Sender business; receiver individual,10058,0.013024458142771922,904.795,881.45,-0.02580142463209889
+Country and types,TR | Sender business; receiver business,4082,0.012003919647231742,6553.905000000001,6858.925,0.04654019245014984
+Country and types,TV | Sender business; receiver individual,543,0.036832412523020275,619.79,656.76,0.05964923603155903
+Country and types,TW | Sender individual; receiver individual,1554,0.05148005148005147,49.365,55.135000000000005,0.11688443229008416
+Country and types,TW | Sender individual; receiver business,971,0.0669412976313079,311.16,401.73,0.2910721172387196
+Country and types,TW | Sender business; receiver individual,5861,0.018938747653983956,488.19,511.25,0.04723570740900063
+Country and types,TW | Sender business; receiver business,2937,0.02281239359891052,3903.54,3505.03,-0.10208938553210667
+Country and types,UA | Sender individual; receiver individual,7420,0.010781671159029615,32.93,33.125,0.005921651989067689
+Country and types,UA | Sender individual; receiver business,3098,0.03873466752743704,236.03,232.52,-0.01487099097572342
+Country and types,UA | Sender business; receiver individual,7579,0.01965958569732157,382.98,351.25,-0.08285027938795764
+Country and types,UA | Sender business; receiver business,2960,0.023310810810810823,2330.45,2325.51,-0.002119762277671522
+Country and types,UG | Sender business; receiver individual,1482,0.03306342780026994,59.97,55.495000000000005,-0.07462064365516086
+Country and types,UG | Sender business; receiver business,619,0.03231017770597733,431.77,403.0,-0.06663269796419391
+Country and types,US | Sender individual; receiver individual,63376,0.005806614491290052,784.525,763.0,-0.027436984162391265
+Country and types,US | Sender individual; receiver business,26663,0.00618835089824854,5655.89,5621.98,-0.00599551971484602
+Country and types,US | Sender business; receiver individual,260226,0.005625879043600568,6000.0,5868.53,-0.021911666666666663
+Country and types,US | Sender business; receiver business,111524,0.005550374807216429,46093.82,45729.57,-0.007902360880482462
+Country and types,UY | Sender business; receiver individual,1084,0.024907749077490826,2327.705,2347.13,0.00834512964486489
+Country and types,UY | Sender business; receiver business,625,0.03520000000000001,15829.68,17302.7,0.09305431316362678
+Country and types,VG | Sender individual; receiver individual,669,0.03139013452914807,134.09,125.73,-0.06234618539786707
+Country and types,VG | Sender business; receiver individual,360,0.07777777777777778,991.5,1123.6100000000001,0.1332425617750883
+Country and types,VN | Sender individual; receiver individual,899,0.024471635150166815,37.06,36.27,-0.02131678359417155
+Country and types,VN | Sender individual; receiver business,438,0.07077625570776258,286.77,331.13,0.15468842626495105
+Country and types,VN | Sender business; receiver individual,5130,0.024171539961013677,278.98,301.29,0.0799698903147179
+Country and types,VN | Sender business; receiver business,2394,0.04553049289891403,2348.19,1929.855,-0.17815210864538222
+Country and types,WF | Sender business; receiver individual,392,0.058673469387755195,337.095,371.84000000000003,0.10307183434936729
+Country and types,XK | Sender business; receiver individual,1299,0.02617397998460358,834.9,854.25,0.023176428314768183
+Country and types,XK | Sender business; receiver business,479,0.056367432150313146,9302.74,7492.68,-0.19457278178257154
+Country and types,ZA | Sender individual; receiver individual,1409,0.024130589070262554,60.27,58.72,-0.025717604114816717
+Country and types,ZA | Sender individual; receiver business,598,0.07023411371237454,541.855,413.995,-0.23596718679351492
+Country and types,ZA | Sender business; receiver individual,8119,0.020445867717699184,529.67,569.29,0.07480129137009839
+Country and types,ZA | Sender business; receiver business,3302,0.014233797698364636,4221.71,4252.59,0.007314571583552754
+Currency,AED,27882,0.0060612581593859835,4164.345,4188.0,0.00568036509943326
+Currency,ALL,6974,0.01907083452824776,801.21,731.345,-0.08719936096653813
+Currency,ARS,13557,0.014457475842738154,1115.13,1075.83,-0.03524252777703063
+Currency,AUD,47938,0.00461012140681713,4625.36,4649.280000000001,0.005171489354342418
+Currency,BBD,6875,0.009454545454545438,1941.91,1882.98,-0.030346411522676142
+Currency,BHD,10128,0.021129541864138957,2603.935,2434.71,-0.06498818134861273
+Currency,BRL,5756,0.019284225156358525,957.605,952.565,-0.0052631304138971435
+Currency,BSD,9322,0.009332761210040674,3521.8050000000003,3646.3,0.03534977092712399
+Currency,BWP,7360,0.012771739130434778,956.71,983.1199999999999,0.027605021375338268
+Currency,CAD,32598,0.004938953310018979,4644.120000000001,4725.605,0.017545842915342114
+Currency,CHF,232826,0.004849114789585357,6188.785,6189.02,3.797191209597983e-05
+Currency,CLP,8052,0.009687034277198192,1090.475,1101.81,0.010394552832481363
+Currency,CNY,93411,0.006091359689972264,1367.48,1327.36,-0.029338637493784292
+Currency,COP,7971,0.011165474846317913,618.69,626.69,0.012930546800497877
+Currency,CZK,8941,0.013980539089587296,2512.69,2437.44,-0.029947984033048214
+Currency,DKK,10907,0.02191253323553677,6594.04,6026.26,-0.08610502817695975
+Currency,EUR,925793,0.003912321652896483,4615.42,4564.97,-0.010930749530920214
+Currency,GBP,251839,0.005594844325144233,3606.97,3564.91,-0.011660756812504669
+Currency,HKD,56679,0.005045960585049136,4768.78,4746.21,-0.004732866687077175
+Currency,HUF,7867,0.012584212533367223,3253.96,3229.15,-0.0076245559257027695
+Currency,ILS,14115,0.015586255756287637,3314.37,3530.72,0.0652763571960886
+Currency,INR,14371,0.007863057546447783,357.26,369.34,0.033812909365728006
+Currency,JPY,53101,0.007721135195194073,2768.2,2684.09,-0.030384365291525106
+Currency,KRW,31408,0.009551706571574115,2884.455,2814.02,-0.024418824353300672
+Currency,KWD,5150,0.02097087378640783,1770.895,1750.47,-0.011533716002360417
+Currency,KYD,11734,0.012868587012101584,9272.880000000001,9015.080000000002,-0.027801502877207396
+Currency,KZT,6449,0.016746782446890984,2049.39,1985.04,-0.03139958719423819
+Currency,MUR,6277,0.011470447666082517,324.69,315.68,-0.027749545720533453
+Currency,MXN,5130,0.025925925925925908,939.96,808.41,-0.13995276394740208
+Currency,MYR,7902,0.009491268033409272,1058.915,1044.09,-0.014000179428943826
+Currency,NZD,8136,0.01597836774827921,1859.52,1818.47,-0.022075589399414897
+Currency,PAB,18228,0.011191573403554977,1029.29,996.5699999999999,-0.031788903030244176
+Currency,PLN,11591,0.01250970580622901,2111.35,2000.3,-0.05259667984938543
+Currency,QAR,17278,0.012732955203148544,3395.495,3214.205,-0.05339133174986266
+Currency,RON,8600,0.01604651162790699,2270.3450000000003,2181.5299999999997,-0.03911960517013957
+Currency,RUB,18840,0.009129511677282376,1663.9299999999998,1674.085,0.006103021160746014
+Currency,SAR,28076,0.007515315572018816,3295.575,3305.71,0.0030753358670339015
+Currency,SEK,9507,0.010834122225728327,5300.81,5055.88,-0.04620614585318095
+Currency,SGD,105841,0.0056405362761122735,6416.65,6265.39,-0.023573048241683603
+Currency,TRY,16125,0.00992248062015505,1215.67,1202.86,-0.0105373991296982
+Currency,TWD,10524,0.010547320410490335,687.9300000000001,686.87,-0.001540854447400264
+Currency,UAH,19973,0.012166424673308973,230.76,221.92,-0.03830819899462645
+Currency,USD,497570,0.004218501919327933,6380.225,6211.75,-0.02640580857258179
+Currency,VND,8063,0.010169911943445409,416.08,414.52,-0.003749278984810589
+Currency,XCD,5493,0.020025486983433483,1014.19,971.73,-0.041865922558889435
+Currency,XOF,6059,0.009902624195411769,146.98,151.95,0.03381412437066267
+Currency,ZAR,12512,0.012627877237851692,682.7349999999999,733.9200000000001,0.0749705229701132
+Week,Week starting 2023-06-26 (UTC),99430,0.004405109121995376,3973.76,3975.075,0.0003309208407149544
+Week,Week starting 2023-07-03 (UTC),484541,0.004067767227128344,3916.45,3854.81,-0.01573874299429323
+Week,Week starting 2023-07-10 (UTC),576812,0.004049846397092993,3923.915,3858.81,-0.01659184768273525
+Week,Week starting 2023-07-17 (UTC),725217,0.0036127117814392096,3872.3,3809.28,-0.016274565503705762
+Week,Week starting 2023-07-24 (UTC),912204,0.00416354236552352,3876.9849999999997,3810.8050000000003,-0.017069965449956426
+Week,Week starting 2023-07-31 (UTC),2116,0.042060491493383756,5581.889999999999,5000.0,-0.10424605286023181

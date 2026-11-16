@@ -1,0 +1,4304 @@
+{
+  "metrics": [
+    {
+      "scope": "Full conditional reconstruction",
+      "model": "Level + bank + scatter",
+      "seed": 2026,
+      "n": 2800320,
+      "population": 2897152,
+      "coverage": 0.9665768313157197,
+      "exact_cdf_gap": 0.007062050051422686
+    },
+    {
+      "scope": "Full conditional reconstruction",
+      "model": "Plus FX scale and rounding",
+      "seed": 2026,
+      "n": 2800320,
+      "population": 2897152,
+      "coverage": 0.9665768313157197,
+      "exact_cdf_gap": 0.0038117072334590274
+    },
+    {
+      "scope": "Full conditional reconstruction",
+      "model": "Level + bank + scatter",
+      "seed": 7,
+      "n": 2800320,
+      "population": 2897152,
+      "coverage": 0.9665768313157197,
+      "exact_cdf_gap": 0.007237030053708182
+    },
+    {
+      "scope": "Full conditional reconstruction",
+      "model": "Plus FX scale and rounding",
+      "seed": 7,
+      "n": 2800320,
+      "population": 2897152,
+      "coverage": 0.9665768313157197,
+      "exact_cdf_gap": 0.003497457433436185
+    },
+    {
+      "scope": "Full conditional reconstruction",
+      "model": "Level + bank + scatter",
+      "seed": 42,
+      "n": 2800320,
+      "population": 2897152,
+      "coverage": 0.9665768313157197,
+      "exact_cdf_gap": 0.007348088789852603
+    },
+    {
+      "scope": "Full conditional reconstruction",
+      "model": "Plus FX scale and rounding",
+      "seed": 42,
+      "n": 2800320,
+      "population": 2897152,
+      "coverage": 0.9665768313157197,
+      "exact_cdf_gap": 0.003817777968232211
+    },
+    {
+      "scope": "Held-out rate cohort: all-account rates",
+      "model": "Level + bank + scatter",
+      "seed": 2026,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.007158030953280492
+    },
+    {
+      "scope": "Held-out rate cohort: all-account rates",
+      "model": "Plus FX scale and rounding",
+      "seed": 2026,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.0038474793429875143
+    },
+    {
+      "scope": "Held-out rate cohort: all-account rates",
+      "model": "Level + bank + scatter",
+      "seed": 7,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.007165572073121629
+    },
+    {
+      "scope": "Held-out rate cohort: all-account rates",
+      "model": "Plus FX scale and rounding",
+      "seed": 7,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.003921382317431388
+    },
+    {
+      "scope": "Held-out rate cohort: all-account rates",
+      "model": "Level + bank + scatter",
+      "seed": 42,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.007317148581930111
+    },
+    {
+      "scope": "Held-out rate cohort: all-account rates",
+      "model": "Plus FX scale and rounding",
+      "seed": 42,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.0034349800876730396
+    },
+    {
+      "scope": "Held-out rate cohort: account-half-0 rates",
+      "model": "Level + bank + scatter",
+      "seed": 2026,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.007158030953280492
+    },
+    {
+      "scope": "Held-out rate cohort: account-half-0 rates",
+      "model": "Plus FX scale and rounding",
+      "seed": 2026,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.00391911998147898
+    },
+    {
+      "scope": "Held-out rate cohort: account-half-0 rates",
+      "model": "Level + bank + scatter",
+      "seed": 7,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.007165572073121629
+    },
+    {
+      "scope": "Held-out rate cohort: account-half-0 rates",
+      "model": "Plus FX scale and rounding",
+      "seed": 7,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.0040148922034624335
+    },
+    {
+      "scope": "Held-out rate cohort: account-half-0 rates",
+      "model": "Level + bank + scatter",
+      "seed": 42,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.007317148581930111
+    },
+    {
+      "scope": "Held-out rate cohort: account-half-0 rates",
+      "model": "Plus FX scale and rounding",
+      "seed": 42,
+      "n": 1326063,
+      "population": 1413445,
+      "coverage": 0.938177997728953,
+      "exact_cdf_gap": 0.003518686517910541
+    }
+  ],
+  "groups": [
+    {
+      "family": "Customer types",
+      "group": "Sender individual; receiver individual",
+      "n": 423982,
+      "exact_cdf_gap": 0.005559198267851007,
+      "real_median_usd": 490.01,
+      "generated_median_usd": 480.305,
+      "median_relative_error": -0.01980571825064792
+    },
+    {
+      "family": "Customer types",
+      "group": "Sender individual; receiver business",
+      "n": 171097,
+      "exact_cdf_gap": 0.0037522574913645412,
+      "real_median_usd": 3405.14,
+      "generated_median_usd": 3369.2,
+      "median_relative_error": -0.01055463211497909
+    },
+    {
+      "family": "Customer types",
+      "group": "Sender business; receiver individual",
+      "n": 1568098,
+      "exact_cdf_gap": 0.004740137414880968,
+      "real_median_usd": 3319.51,
+      "generated_median_usd": 3254.51,
+      "median_relative_error": -0.01958120324987722
+    },
+    {
+      "family": "Customer types",
+      "group": "Sender business; receiver business",
+      "n": 637143,
+      "exact_cdf_gap": 0.0034576225431339758,
+      "real_median_usd": 24130.69,
+      "generated_median_usd": 24027.32,
+      "median_relative_error": -0.00428375649432311
+    },
+    {
+      "family": "Country and types",
+      "group": "AD | Sender individual; receiver individual",
+      "n": 533,
+      "exact_cdf_gap": 0.04315196998123827,
+      "real_median_usd": 954.52,
+      "generated_median_usd": 820.31,
+      "median_relative_error": -0.1406047018396681
+    },
+    {
+      "family": "Country and types",
+      "group": "AE | Sender individual; receiver individual",
+      "n": 4176,
+      "exact_cdf_gap": 0.015804597701149448,
+      "real_median_usd": 501.935,
+      "generated_median_usd": 529.2,
+      "median_relative_error": 0.05431978244194968
+    },
+    {
+      "family": "Country and types",
+      "group": "AE | Sender individual; receiver business",
+      "n": 1815,
+      "exact_cdf_gap": 0.0253443526170799,
+      "real_median_usd": 3883.24,
+      "generated_median_usd": 4050.71,
+      "median_relative_error": 0.04312635840174717
+    },
+    {
+      "family": "Country and types",
+      "group": "AE | Sender business; receiver individual",
+      "n": 17755,
+      "exact_cdf_gap": 0.007603491974091825,
+      "real_median_usd": 3462.47,
+      "generated_median_usd": 3445.8,
+      "median_relative_error": -0.004814482147137644
+    },
+    {
+      "family": "Country and types",
+      "group": "AE | Sender business; receiver business",
+      "n": 6998,
+      "exact_cdf_gap": 0.01700485853100886,
+      "real_median_usd": 26093.355000000003,
+      "generated_median_usd": 26364.33,
+      "median_relative_error": 0.010384827861346313
+    },
+    {
+      "family": "Country and types",
+      "group": "AG | Sender individual; receiver individual",
+      "n": 325,
+      "exact_cdf_gap": 0.046153846153846156,
+      "real_median_usd": 326.73,
+      "generated_median_usd": 273.61,
+      "median_relative_error": -0.16258072414531877
+    },
+    {
+      "family": "Country and types",
+      "group": "AG | Sender business; receiver individual",
+      "n": 966,
+      "exact_cdf_gap": 0.06521739130434778,
+      "real_median_usd": 1275.38,
+      "generated_median_usd": 883.895,
+      "median_relative_error": -0.3069555740249965
+    },
+    {
+      "family": "Country and types",
+      "group": "AG | Sender business; receiver business",
+      "n": 437,
+      "exact_cdf_gap": 0.04347826086956519,
+      "real_median_usd": 9698.61,
+      "generated_median_usd": 10266.0,
+      "median_relative_error": 0.05850219773761389
+    },
+    {
+      "family": "Country and types",
+      "group": "AL | Sender individual; receiver individual",
+      "n": 495,
+      "exact_cdf_gap": 0.09090909090909088,
+      "real_median_usd": 56.96,
+      "generated_median_usd": 81.05,
+      "median_relative_error": 0.4229283707865168
+    },
+    {
+      "family": "Country and types",
+      "group": "AL | Sender business; receiver individual",
+      "n": 5244,
+      "exact_cdf_gap": 0.019069412662090002,
+      "real_median_usd": 542.075,
+      "generated_median_usd": 508.02,
+      "median_relative_error": -0.06282341004473557
+    },
+    {
+      "family": "Country and types",
+      "group": "AL | Sender business; receiver business",
+      "n": 1977,
+      "exact_cdf_gap": 0.029337379868487612,
+      "real_median_usd": 4412.22,
+      "generated_median_usd": 4027.83,
+      "median_relative_error": -0.08711940927696271
+    },
+    {
+      "family": "Country and types",
+      "group": "AO | Sender business; receiver individual",
+      "n": 814,
+      "exact_cdf_gap": 0.06879606879606881,
+      "real_median_usd": 136.42000000000002,
+      "generated_median_usd": 112.935,
+      "median_relative_error": -0.17215217710013198
+    },
+    {
+      "family": "Country and types",
+      "group": "AO | Sender business; receiver business",
+      "n": 314,
+      "exact_cdf_gap": 0.060509554140127486,
+      "real_median_usd": 914.0999999999999,
+      "generated_median_usd": 850.69,
+      "median_relative_error": -0.06936877803303776
+    },
+    {
+      "family": "Country and types",
+      "group": "AR | Sender individual; receiver individual",
+      "n": 1569,
+      "exact_cdf_gap": 0.03059273422562142,
+      "real_median_usd": 133.86,
+      "generated_median_usd": 118.8,
+      "median_relative_error": -0.11250560286866884
+    },
+    {
+      "family": "Country and types",
+      "group": "AR | Sender individual; receiver business",
+      "n": 703,
+      "exact_cdf_gap": 0.05832147937411092,
+      "real_median_usd": 1034.88,
+      "generated_median_usd": 841.7,
+      "median_relative_error": -0.18666898577612867
+    },
+    {
+      "family": "Country and types",
+      "group": "AR | Sender business; receiver individual",
+      "n": 8580,
+      "exact_cdf_gap": 0.01118881118881121,
+      "real_median_usd": 722.665,
+      "generated_median_usd": 709.835,
+      "median_relative_error": -0.017753730981851845
+    },
+    {
+      "family": "Country and types",
+      "group": "AR | Sender business; receiver business",
+      "n": 3833,
+      "exact_cdf_gap": 0.025567440647012774,
+      "real_median_usd": 5759.24,
+      "generated_median_usd": 5488.31,
+      "median_relative_error": -0.047042665351678226
+    },
+    {
+      "family": "Country and types",
+      "group": "AT | Sender individual; receiver individual",
+      "n": 4362,
+      "exact_cdf_gap": 0.016047684548372354,
+      "real_median_usd": 764.62,
+      "generated_median_usd": 709.5699999999999,
+      "median_relative_error": -0.07199654730454352
+    },
+    {
+      "family": "Country and types",
+      "group": "AT | Sender individual; receiver business",
+      "n": 1754,
+      "exact_cdf_gap": 0.02166476624857472,
+      "real_median_usd": 5615.51,
+      "generated_median_usd": 5520.52,
+      "median_relative_error": -0.016915649691657486
+    },
+    {
+      "family": "Country and types",
+      "group": "AT | Sender business; receiver individual",
+      "n": 17414,
+      "exact_cdf_gap": 0.01108303663718846,
+      "real_median_usd": 4963.67,
+      "generated_median_usd": 4879.645,
+      "median_relative_error": -0.016927998839568192
+    },
+    {
+      "family": "Country and types",
+      "group": "AT | Sender business; receiver business",
+      "n": 7160,
+      "exact_cdf_gap": 0.013268156424581012,
+      "real_median_usd": 36823.75,
+      "generated_median_usd": 34993.2,
+      "median_relative_error": -0.04971112393496058
+    },
+    {
+      "family": "Country and types",
+      "group": "AU | Sender individual; receiver individual",
+      "n": 6282,
+      "exact_cdf_gap": 0.011461318051575908,
+      "real_median_usd": 541.025,
+      "generated_median_usd": 519.55,
+      "median_relative_error": -0.039693174991913494
+    },
+    {
+      "family": "Country and types",
+      "group": "AU | Sender individual; receiver business",
+      "n": 2342,
+      "exact_cdf_gap": 0.016652433817250234,
+      "real_median_usd": 3786.745,
+      "generated_median_usd": 3754.66,
+      "median_relative_error": -0.00847297613121556
+    },
+    {
+      "family": "Country and types",
+      "group": "AU | Sender business; receiver individual",
+      "n": 31770,
+      "exact_cdf_gap": 0.0062322946175637495,
+      "real_median_usd": 3838.775,
+      "generated_median_usd": 3883.31,
+      "median_relative_error": 0.011601357203795404
+    },
+    {
+      "family": "Country and types",
+      "group": "AU | Sender business; receiver business",
+      "n": 12167,
+      "exact_cdf_gap": 0.012574997945261762,
+      "real_median_usd": 29816.11,
+      "generated_median_usd": 29000.27,
+      "median_relative_error": -0.027362388990381348
+    },
+    {
+      "family": "Country and types",
+      "group": "AW | Sender business; receiver individual",
+      "n": 866,
+      "exact_cdf_gap": 0.036951501154734334,
+      "real_median_usd": 4414.075,
+      "generated_median_usd": 4049.375,
+      "median_relative_error": -0.08262206691096097
+    },
+    {
+      "family": "Country and types",
+      "group": "BA | Sender business; receiver individual",
+      "n": 433,
+      "exact_cdf_gap": 0.0646651270207852,
+      "real_median_usd": 696.16,
+      "generated_median_usd": 1000.0,
+      "median_relative_error": 0.4364513904849461
+    },
+    {
+      "family": "Country and types",
+      "group": "BB | Sender individual; receiver individual",
+      "n": 591,
+      "exact_cdf_gap": 0.038917089678510985,
+      "real_median_usd": 140.27,
+      "generated_median_usd": 121.71,
+      "median_relative_error": -0.1323162472374707
+    },
+    {
+      "family": "Country and types",
+      "group": "BB | Sender individual; receiver business",
+      "n": 311,
+      "exact_cdf_gap": 0.045016077170418,
+      "real_median_usd": 1036.95,
+      "generated_median_usd": 1287.77,
+      "median_relative_error": 0.2418824437050966
+    },
+    {
+      "family": "Country and types",
+      "group": "BB | Sender business; receiver individual",
+      "n": 4415,
+      "exact_cdf_gap": 0.01359003397508493,
+      "real_median_usd": 1123.48,
+      "generated_median_usd": 1090.63,
+      "median_relative_error": -0.029239505821198386
+    },
+    {
+      "family": "Country and types",
+      "group": "BB | Sender business; receiver business",
+      "n": 2194,
+      "exact_cdf_gap": 0.025068368277119446,
+      "real_median_usd": 9085.265,
+      "generated_median_usd": 8429.485,
+      "median_relative_error": -0.07218061333378811
+    },
+    {
+      "family": "Country and types",
+      "group": "BD | Sender individual; receiver individual",
+      "n": 426,
+      "exact_cdf_gap": 0.035211267605633756,
+      "real_median_usd": 17.104999999999997,
+      "generated_median_usd": 16.799999999999997,
+      "median_relative_error": -0.017831043554516257
+    },
+    {
+      "family": "Country and types",
+      "group": "BD | Sender business; receiver individual",
+      "n": 2738,
+      "exact_cdf_gap": 0.017896274653031452,
+      "real_median_usd": 112.11000000000001,
+      "generated_median_usd": 117.965,
+      "median_relative_error": 0.05222549281955202
+    },
+    {
+      "family": "Country and types",
+      "group": "BD | Sender business; receiver business",
+      "n": 1266,
+      "exact_cdf_gap": 0.032385466034755145,
+      "real_median_usd": 902.37,
+      "generated_median_usd": 902.12,
+      "median_relative_error": -0.0002770482174717648
+    },
+    {
+      "family": "Country and types",
+      "group": "BE | Sender individual; receiver individual",
+      "n": 11625,
+      "exact_cdf_gap": 0.019096774193548383,
+      "real_median_usd": 620.12,
+      "generated_median_usd": 598.7,
+      "median_relative_error": -0.03454170160614067
+    },
+    {
+      "family": "Country and types",
+      "group": "BE | Sender individual; receiver business",
+      "n": 4563,
+      "exact_cdf_gap": 0.014902476440938006,
+      "real_median_usd": 4589.38,
+      "generated_median_usd": 4652.65,
+      "median_relative_error": 0.013786175910471377
+    },
+    {
+      "family": "Country and types",
+      "group": "BE | Sender business; receiver individual",
+      "n": 49311,
+      "exact_cdf_gap": 0.008395692644643182,
+      "real_median_usd": 5593.69,
+      "generated_median_usd": 5475.02,
+      "median_relative_error": -0.021214976160638055
+    },
+    {
+      "family": "Country and types",
+      "group": "BE | Sender business; receiver business",
+      "n": 20228,
+      "exact_cdf_gap": 0.010529958473403211,
+      "real_median_usd": 37950.0,
+      "generated_median_usd": 39741.2,
+      "median_relative_error": 0.047198945981554496
+    },
+    {
+      "family": "Country and types",
+      "group": "BG | Sender business; receiver individual",
+      "n": 1894,
+      "exact_cdf_gap": 0.02745512143611406,
+      "real_median_usd": 1214.31,
+      "generated_median_usd": 1231.925,
+      "median_relative_error": 0.01450618046462604
+    },
+    {
+      "family": "Country and types",
+      "group": "BG | Sender business; receiver business",
+      "n": 814,
+      "exact_cdf_gap": 0.04914004914004916,
+      "real_median_usd": 10742.99,
+      "generated_median_usd": 10372.650000000001,
+      "median_relative_error": -0.03447271197310975
+    },
+    {
+      "family": "Country and types",
+      "group": "BH | Sender individual; receiver individual",
+      "n": 1786,
+      "exact_cdf_gap": 0.04535274356103022,
+      "real_median_usd": 275.855,
+      "generated_median_usd": 272.71500000000003,
+      "median_relative_error": -0.011382791684036886
+    },
+    {
+      "family": "Country and types",
+      "group": "BH | Sender individual; receiver business",
+      "n": 1022,
+      "exact_cdf_gap": 0.052837573385518644,
+      "real_median_usd": 1776.915,
+      "generated_median_usd": 2216.98,
+      "median_relative_error": 0.2476567534181433
+    },
+    {
+      "family": "Country and types",
+      "group": "BH | Sender business; receiver individual",
+      "n": 5518,
+      "exact_cdf_gap": 0.023196810438564697,
+      "real_median_usd": 2035.06,
+      "generated_median_usd": 1853.37,
+      "median_relative_error": -0.08927992295067466
+    },
+    {
+      "family": "Country and types",
+      "group": "BH | Sender business; receiver business",
+      "n": 2724,
+      "exact_cdf_gap": 0.041483113069016087,
+      "real_median_usd": 16065.365000000002,
+      "generated_median_usd": 13677.95,
+      "median_relative_error": -0.1486063341853734
+    },
+    {
+      "family": "Country and types",
+      "group": "BM | Sender individual; receiver individual",
+      "n": 908,
+      "exact_cdf_gap": 0.027533039647577084,
+      "real_median_usd": 1299.9499999999998,
+      "generated_median_usd": 1366.32,
+      "median_relative_error": 0.05105580983884006
+    },
+    {
+      "family": "Country and types",
+      "group": "BM | Sender individual; receiver business",
+      "n": 421,
+      "exact_cdf_gap": 0.06888361045130642,
+      "real_median_usd": 9549.52,
+      "generated_median_usd": 7411.14,
+      "median_relative_error": -0.22392539101441744
+    },
+    {
+      "family": "Country and types",
+      "group": "BM | Sender business; receiver individual",
+      "n": 860,
+      "exact_cdf_gap": 0.03953488372093028,
+      "real_median_usd": 7326.465,
+      "generated_median_usd": 8558.3,
+      "median_relative_error": 0.16813497368785613
+    },
+    {
+      "family": "Country and types",
+      "group": "BM | Sender business; receiver business",
+      "n": 360,
+      "exact_cdf_gap": 0.07777777777777783,
+      "real_median_usd": 57633.225,
+      "generated_median_usd": 47365.05,
+      "median_relative_error": -0.17816415791411977
+    },
+    {
+      "family": "Country and types",
+      "group": "BQ | Sender individual; receiver individual",
+      "n": 499,
+      "exact_cdf_gap": 0.06012024048096193,
+      "real_median_usd": 117.13,
+      "generated_median_usd": 134.32,
+      "median_relative_error": 0.14676001024502683
+    },
+    {
+      "family": "Country and types",
+      "group": "BQ | Sender individual; receiver business",
+      "n": 470,
+      "exact_cdf_gap": 0.048936170212765945,
+      "real_median_usd": 1000.0,
+      "generated_median_usd": 973.635,
+      "median_relative_error": -0.026364999999999972
+    },
+    {
+      "family": "Country and types",
+      "group": "BQ | Sender business; receiver individual",
+      "n": 744,
+      "exact_cdf_gap": 0.02956989247311828,
+      "real_median_usd": 1001.0,
+      "generated_median_usd": 976.94,
+      "median_relative_error": -0.024035964035963975
+    },
+    {
+      "family": "Country and types",
+      "group": "BQ | Sender business; receiver business",
+      "n": 692,
+      "exact_cdf_gap": 0.07658959537572255,
+      "real_median_usd": 5690.0,
+      "generated_median_usd": 7265.719999999999,
+      "median_relative_error": 0.2769279437609842
+    },
+    {
+      "family": "Country and types",
+      "group": "BR | Sender individual; receiver individual",
+      "n": 602,
+      "exact_cdf_gap": 0.039867109634551506,
+      "real_median_usd": 95.285,
+      "generated_median_usd": 94.81,
+      "median_relative_error": -0.004985044865403743
+    },
+    {
+      "family": "Country and types",
+      "group": "BR | Sender business; receiver individual",
+      "n": 3802,
+      "exact_cdf_gap": 0.021830615465544462,
+      "real_median_usd": 699.925,
+      "generated_median_usd": 633.385,
+      "median_relative_error": -0.09506732864235445
+    },
+    {
+      "family": "Country and types",
+      "group": "BR | Sender business; receiver business",
+      "n": 1503,
+      "exact_cdf_gap": 0.024617431803060585,
+      "real_median_usd": 4323.02,
+      "generated_median_usd": 4788.68,
+      "median_relative_error": 0.1077163649485775
+    },
+    {
+      "family": "Country and types",
+      "group": "BS | Sender individual; receiver individual",
+      "n": 2587,
+      "exact_cdf_gap": 0.03131039814456904,
+      "real_median_usd": 476.37,
+      "generated_median_usd": 525.65,
+      "median_relative_error": 0.10344899972710286
+    },
+    {
+      "family": "Country and types",
+      "group": "BS | Sender individual; receiver business",
+      "n": 1034,
+      "exact_cdf_gap": 0.06866537717601551,
+      "real_median_usd": 3947.09,
+      "generated_median_usd": 3033.7799999999997,
+      "median_relative_error": -0.2313881872468072
+    },
+    {
+      "family": "Country and types",
+      "group": "BS | Sender business; receiver individual",
+      "n": 4644,
+      "exact_cdf_gap": 0.020456503014642635,
+      "real_median_usd": 3621.1499999999996,
+      "generated_median_usd": 3857.2799999999997,
+      "median_relative_error": 0.06520856633942262
+    },
+    {
+      "family": "Country and types",
+      "group": "BS | Sender business; receiver business",
+      "n": 2406,
+      "exact_cdf_gap": 0.014546965918536992,
+      "real_median_usd": 24810.625,
+      "generated_median_usd": 25631.345,
+      "median_relative_error": 0.03307937627528523
+    },
+    {
+      "family": "Country and types",
+      "group": "BW | Sender individual; receiver individual",
+      "n": 1356,
+      "exact_cdf_gap": 0.03392330383480824,
+      "real_median_usd": 100.25,
+      "generated_median_usd": 107.41,
+      "median_relative_error": 0.07142144638403991
+    },
+    {
+      "family": "Country and types",
+      "group": "BW | Sender individual; receiver business",
+      "n": 731,
+      "exact_cdf_gap": 0.028727770177838674,
+      "real_median_usd": 730.92,
+      "generated_median_usd": 785.45,
+      "median_relative_error": 0.07460460789142465
+    },
+    {
+      "family": "Country and types",
+      "group": "BW | Sender business; receiver individual",
+      "n": 4152,
+      "exact_cdf_gap": 0.023362235067437398,
+      "real_median_usd": 766.845,
+      "generated_median_usd": 767.45,
+      "median_relative_error": 0.0007889469188688825
+    },
+    {
+      "family": "Country and types",
+      "group": "BW | Sender business; receiver business",
+      "n": 1954,
+      "exact_cdf_gap": 0.0394063459570112,
+      "real_median_usd": 5751.0650000000005,
+      "generated_median_usd": 6656.5599999999995,
+      "median_relative_error": 0.1574482291540782
+    },
+    {
+      "family": "Country and types",
+      "group": "CA | Sender individual; receiver individual",
+      "n": 6160,
+      "exact_cdf_gap": 0.016720779220779303,
+      "real_median_usd": 562.625,
+      "generated_median_usd": 575.725,
+      "median_relative_error": 0.023283714730059968
+    },
+    {
+      "family": "Country and types",
+      "group": "CA | Sender individual; receiver business",
+      "n": 2416,
+      "exact_cdf_gap": 0.024006622516556275,
+      "real_median_usd": 4813.23,
+      "generated_median_usd": 4415.715,
+      "median_relative_error": -0.08258799184747034
+    },
+    {
+      "family": "Country and types",
+      "group": "CA | Sender business; receiver individual",
+      "n": 20102,
+      "exact_cdf_gap": 0.009750273604616444,
+      "real_median_usd": 4326.24,
+      "generated_median_usd": 4379.09,
+      "median_relative_error": 0.012216150745219867
+    },
+    {
+      "family": "Country and types",
+      "group": "CA | Sender business; receiver business",
+      "n": 7839,
+      "exact_cdf_gap": 0.012246460007654003,
+      "real_median_usd": 32881.22,
+      "generated_median_usd": 33703.73,
+      "median_relative_error": 0.025014582792244333
+    },
+    {
+      "family": "Country and types",
+      "group": "CH | Sender individual; receiver individual",
+      "n": 43248,
+      "exact_cdf_gap": 0.011538105808361121,
+      "real_median_usd": 853.44,
+      "generated_median_usd": 815.495,
+      "median_relative_error": -0.04446123922009759
+    },
+    {
+      "family": "Country and types",
+      "group": "CH | Sender individual; receiver business",
+      "n": 13711,
+      "exact_cdf_gap": 0.011961199037269332,
+      "real_median_usd": 6312.64,
+      "generated_median_usd": 6249.18,
+      "median_relative_error": -0.010052846352714528
+    },
+    {
+      "family": "Country and types",
+      "group": "CH | Sender business; receiver individual",
+      "n": 127709,
+      "exact_cdf_gap": 0.005575174811485506,
+      "real_median_usd": 6015.0,
+      "generated_median_usd": 5984.62,
+      "median_relative_error": -0.0050507065669160855
+    },
+    {
+      "family": "Country and types",
+      "group": "CH | Sender business; receiver business",
+      "n": 42810,
+      "exact_cdf_gap": 0.005162345246437772,
+      "real_median_usd": 43581.524999999994,
+      "generated_median_usd": 43242.825,
+      "median_relative_error": -0.007771641767927995
+    },
+    {
+      "family": "Country and types",
+      "group": "CI | Sender business; receiver individual",
+      "n": 570,
+      "exact_cdf_gap": 0.04210526315789476,
+      "real_median_usd": 134.025,
+      "generated_median_usd": 151.26,
+      "median_relative_error": 0.1285954113038612
+    },
+    {
+      "family": "Country and types",
+      "group": "CK | Sender individual; receiver individual",
+      "n": 1342,
+      "exact_cdf_gap": 0.036512667660208664,
+      "real_median_usd": 120.945,
+      "generated_median_usd": 141.015,
+      "median_relative_error": 0.1659431973210963
+    },
+    {
+      "family": "Country and types",
+      "group": "CK | Sender individual; receiver business",
+      "n": 1092,
+      "exact_cdf_gap": 0.026556776556776573,
+      "real_median_usd": 1035.575,
+      "generated_median_usd": 976.6800000000001,
+      "median_relative_error": -0.05687178620573108
+    },
+    {
+      "family": "Country and types",
+      "group": "CK | Sender business; receiver individual",
+      "n": 1941,
+      "exact_cdf_gap": 0.021123132405976297,
+      "real_median_usd": 1047.13,
+      "generated_median_usd": 1030.68,
+      "median_relative_error": -0.015709606257102826
+    },
+    {
+      "family": "Country and types",
+      "group": "CK | Sender business; receiver business",
+      "n": 549,
+      "exact_cdf_gap": 0.03642987249544627,
+      "real_median_usd": 7568.93,
+      "generated_median_usd": 7784.59,
+      "median_relative_error": 0.02849279885003564
+    },
+    {
+      "family": "Country and types",
+      "group": "CL | Sender individual; receiver individual",
+      "n": 1641,
+      "exact_cdf_gap": 0.029859841560024414,
+      "real_median_usd": 195.05,
+      "generated_median_usd": 200.04,
+      "median_relative_error": 0.02558318379902569
+    },
+    {
+      "family": "Country and types",
+      "group": "CL | Sender individual; receiver business",
+      "n": 526,
+      "exact_cdf_gap": 0.07414448669201529,
+      "real_median_usd": 1286.62,
+      "generated_median_usd": 1834.77,
+      "median_relative_error": 0.4260387682454805
+    },
+    {
+      "family": "Country and types",
+      "group": "CL | Sender business; receiver individual",
+      "n": 4644,
+      "exact_cdf_gap": 0.020025839793281708,
+      "real_median_usd": 1004.87,
+      "generated_median_usd": 985.56,
+      "median_relative_error": -0.019216416053817964
+    },
+    {
+      "family": "Country and types",
+      "group": "CL | Sender business; receiver business",
+      "n": 1738,
+      "exact_cdf_gap": 0.03394706559263522,
+      "real_median_usd": 8730.285,
+      "generated_median_usd": 7656.4400000000005,
+      "median_relative_error": -0.12300228457604756
+    },
+    {
+      "family": "Country and types",
+      "group": "CN | Sender individual; receiver individual",
+      "n": 9775,
+      "exact_cdf_gap": 0.008388746803069114,
+      "real_median_usd": 116.31,
+      "generated_median_usd": 116.82,
+      "median_relative_error": 0.004384833634253127
+    },
+    {
+      "family": "Country and types",
+      "group": "CN | Sender individual; receiver business",
+      "n": 3755,
+      "exact_cdf_gap": 0.01917443408788283,
+      "real_median_usd": 821.82,
+      "generated_median_usd": 852.79,
+      "median_relative_error": 0.03768465114015229
+    },
+    {
+      "family": "Country and types",
+      "group": "CN | Sender business; receiver individual",
+      "n": 60191,
+      "exact_cdf_gap": 0.008273662175408258,
+      "real_median_usd": 907.82,
+      "generated_median_usd": 878.63,
+      "median_relative_error": -0.03215395122381093
+    },
+    {
+      "family": "Country and types",
+      "group": "CN | Sender business; receiver business",
+      "n": 24463,
+      "exact_cdf_gap": 0.008052977966725258,
+      "real_median_usd": 6821.26,
+      "generated_median_usd": 6885.76,
+      "median_relative_error": 0.009455731052620875
+    },
+    {
+      "family": "Country and types",
+      "group": "CO | Sender individual; receiver individual",
+      "n": 1021,
+      "exact_cdf_gap": 0.03036238981390793,
+      "real_median_usd": 65.72,
+      "generated_median_usd": 72.18,
+      "median_relative_error": 0.0982958003651857
+    },
+    {
+      "family": "Country and types",
+      "group": "CO | Sender individual; receiver business",
+      "n": 395,
+      "exact_cdf_gap": 0.048101265822784844,
+      "real_median_usd": 429.34,
+      "generated_median_usd": 466.45,
+      "median_relative_error": 0.08643499324544646
+    },
+    {
+      "family": "Country and types",
+      "group": "CO | Sender business; receiver individual",
+      "n": 5365,
+      "exact_cdf_gap": 0.013606710158434288,
+      "real_median_usd": 417.45,
+      "generated_median_usd": 432.47,
+      "median_relative_error": 0.03598035692897361
+    },
+    {
+      "family": "Country and types",
+      "group": "CO | Sender business; receiver business",
+      "n": 2248,
+      "exact_cdf_gap": 0.028469750889679735,
+      "real_median_usd": 2890.6,
+      "generated_median_usd": 3023.125,
+      "median_relative_error": 0.045846883000069116
+    },
+    {
+      "family": "Country and types",
+      "group": "CR | Sender business; receiver individual",
+      "n": 539,
+      "exact_cdf_gap": 0.053803339517625226,
+      "real_median_usd": 1506.01,
+      "generated_median_usd": 1222.47,
+      "median_relative_error": -0.18827232222893608
+    },
+    {
+      "family": "Country and types",
+      "group": "CU | Sender business; receiver individual",
+      "n": 511,
+      "exact_cdf_gap": 0.04500978473581213,
+      "real_median_usd": 510.01,
+      "generated_median_usd": 483.3,
+      "median_relative_error": -0.05237152212701712
+    },
+    {
+      "family": "Country and types",
+      "group": "CY | Sender individual; receiver individual",
+      "n": 2243,
+      "exact_cdf_gap": 0.030316540347748555,
+      "real_median_usd": 281.34,
+      "generated_median_usd": 255.96,
+      "median_relative_error": -0.0902111324376198
+    },
+    {
+      "family": "Country and types",
+      "group": "CY | Sender individual; receiver business",
+      "n": 814,
+      "exact_cdf_gap": 0.040540540540540515,
+      "real_median_usd": 1878.85,
+      "generated_median_usd": 1638.225,
+      "median_relative_error": -0.1280703621896373
+    },
+    {
+      "family": "Country and types",
+      "group": "CY | Sender business; receiver individual",
+      "n": 6541,
+      "exact_cdf_gap": 0.01681700045864548,
+      "real_median_usd": 1872.4,
+      "generated_median_usd": 1784.45,
+      "median_relative_error": -0.046971800897244176
+    },
+    {
+      "family": "Country and types",
+      "group": "CY | Sender business; receiver business",
+      "n": 2294,
+      "exact_cdf_gap": 0.023975588491717492,
+      "real_median_usd": 13221.369999999999,
+      "generated_median_usd": 12694.325,
+      "median_relative_error": -0.03986311554702715
+    },
+    {
+      "family": "Country and types",
+      "group": "CZ | Sender individual; receiver individual",
+      "n": 1807,
+      "exact_cdf_gap": 0.027116768123962354,
+      "real_median_usd": 392.67,
+      "generated_median_usd": 369.55,
+      "median_relative_error": -0.05887895688491607
+    },
+    {
+      "family": "Country and types",
+      "group": "CZ | Sender individual; receiver business",
+      "n": 698,
+      "exact_cdf_gap": 0.055873925501432664,
+      "real_median_usd": 2826.76,
+      "generated_median_usd": 2533.1800000000003,
+      "median_relative_error": -0.10385741980217633
+    },
+    {
+      "family": "Country and types",
+      "group": "CZ | Sender business; receiver individual",
+      "n": 5498,
+      "exact_cdf_gap": 0.02128046562386321,
+      "real_median_usd": 2200.815,
+      "generated_median_usd": 2085.1,
+      "median_relative_error": -0.05257824942123723
+    },
+    {
+      "family": "Country and types",
+      "group": "CZ | Sender business; receiver business",
+      "n": 2123,
+      "exact_cdf_gap": 0.01271785209609047,
+      "real_median_usd": 14453.2,
+      "generated_median_usd": 14600.66,
+      "median_relative_error": 0.0102025848946945
+    },
+    {
+      "family": "Country and types",
+      "group": "DE | Sender individual; receiver individual",
+      "n": 22903,
+      "exact_cdf_gap": 0.012705759070864076,
+      "real_median_usd": 589.58,
+      "generated_median_usd": 581.37,
+      "median_relative_error": -0.013925167068082445
+    },
+    {
+      "family": "Country and types",
+      "group": "DE | Sender individual; receiver business",
+      "n": 9229,
+      "exact_cdf_gap": 0.008018203489002063,
+      "real_median_usd": 4318.57,
+      "generated_median_usd": 4272.46,
+      "median_relative_error": -0.010677145443977909
+    },
+    {
+      "family": "Country and types",
+      "group": "DE | Sender business; receiver individual",
+      "n": 81853,
+      "exact_cdf_gap": 0.006939269177672153,
+      "real_median_usd": 4522.4,
+      "generated_median_usd": 4433.85,
+      "median_relative_error": -0.019580311339111867
+    },
+    {
+      "family": "Country and types",
+      "group": "DE | Sender business; receiver business",
+      "n": 32914,
+      "exact_cdf_gap": 0.00710943671386044,
+      "real_median_usd": 31893.215,
+      "generated_median_usd": 31718.645,
+      "median_relative_error": -0.005473578000838142
+    },
+    {
+      "family": "Country and types",
+      "group": "DK | Sender individual; receiver individual",
+      "n": 2012,
+      "exact_cdf_gap": 0.015904572564612418,
+      "real_median_usd": 667.925,
+      "generated_median_usd": 645.635,
+      "median_relative_error": -0.03337201033050108
+    },
+    {
+      "family": "Country and types",
+      "group": "DK | Sender individual; receiver business",
+      "n": 713,
+      "exact_cdf_gap": 0.030855539971949564,
+      "real_median_usd": 5195.05,
+      "generated_median_usd": 5020.41,
+      "median_relative_error": -0.03361661581697972
+    },
+    {
+      "family": "Country and types",
+      "group": "DK | Sender business; receiver individual",
+      "n": 7014,
+      "exact_cdf_gap": 0.021100655831194748,
+      "real_median_usd": 6142.555,
+      "generated_median_usd": 5633.245000000001,
+      "median_relative_error": -0.08291500849402234
+    },
+    {
+      "family": "Country and types",
+      "group": "DK | Sender business; receiver business",
+      "n": 2819,
+      "exact_cdf_gap": 0.018091521816246958,
+      "real_median_usd": 41685.19,
+      "generated_median_usd": 40757.28,
+      "median_relative_error": -0.02225994411924248
+    },
+    {
+      "family": "Country and types",
+      "group": "DO | Sender business; receiver individual",
+      "n": 1134,
+      "exact_cdf_gap": 0.03703703703703709,
+      "real_median_usd": 1016.895,
+      "generated_median_usd": 1150.81,
+      "median_relative_error": 0.13169009583093638
+    },
+    {
+      "family": "Country and types",
+      "group": "DO | Sender business; receiver business",
+      "n": 457,
+      "exact_cdf_gap": 0.045951859956236296,
+      "real_median_usd": 8442.75,
+      "generated_median_usd": 7667.02,
+      "median_relative_error": -0.09188119984602172
+    },
+    {
+      "family": "Country and types",
+      "group": "DZ | Sender business; receiver individual",
+      "n": 457,
+      "exact_cdf_gap": 0.043763676148796504,
+      "real_median_usd": 258.69,
+      "generated_median_usd": 270.22,
+      "median_relative_error": 0.04457072171324761
+    },
+    {
+      "family": "Country and types",
+      "group": "EC | Sender individual; receiver individual",
+      "n": 417,
+      "exact_cdf_gap": 0.05515587529976021,
+      "real_median_usd": 100.0,
+      "generated_median_usd": 98.08,
+      "median_relative_error": -0.019199999999999995
+    },
+    {
+      "family": "Country and types",
+      "group": "EC | Sender business; receiver individual",
+      "n": 2117,
+      "exact_cdf_gap": 0.015115729806329803,
+      "real_median_usd": 699.74,
+      "generated_median_usd": 700.0,
+      "median_relative_error": 0.00037156658187331715
+    },
+    {
+      "family": "Country and types",
+      "group": "EC | Sender business; receiver business",
+      "n": 821,
+      "exact_cdf_gap": 0.021924482338611467,
+      "real_median_usd": 5102.06,
+      "generated_median_usd": 5000.0,
+      "median_relative_error": -0.020003684786145226
+    },
+    {
+      "family": "Country and types",
+      "group": "EE | Sender business; receiver individual",
+      "n": 816,
+      "exact_cdf_gap": 0.031862745098039214,
+      "real_median_usd": 2896.065,
+      "generated_median_usd": 2576.165,
+      "median_relative_error": -0.11046022792996713
+    },
+    {
+      "family": "Country and types",
+      "group": "EG | Sender individual; receiver individual",
+      "n": 396,
+      "exact_cdf_gap": 0.04040404040404033,
+      "real_median_usd": 45.065,
+      "generated_median_usd": 45.93,
+      "median_relative_error": 0.019194496837900754
+    },
+    {
+      "family": "Country and types",
+      "group": "EG | Sender business; receiver individual",
+      "n": 913,
+      "exact_cdf_gap": 0.03614457831325302,
+      "real_median_usd": 200.39,
+      "generated_median_usd": 194.65,
+      "median_relative_error": -0.028644143919357212
+    },
+    {
+      "family": "Country and types",
+      "group": "EG | Sender business; receiver business",
+      "n": 372,
+      "exact_cdf_gap": 0.05107526881720431,
+      "real_median_usd": 1540.915,
+      "generated_median_usd": 1655.835,
+      "median_relative_error": 0.07457906503603384
+    },
+    {
+      "family": "Country and types",
+      "group": "ES | Sender individual; receiver individual",
+      "n": 5010,
+      "exact_cdf_gap": 0.03073852295409185,
+      "real_median_usd": 317.835,
+      "generated_median_usd": 279.94,
+      "median_relative_error": -0.11922853052684568
+    },
+    {
+      "family": "Country and types",
+      "group": "ES | Sender individual; receiver business",
+      "n": 2230,
+      "exact_cdf_gap": 0.02556053811659198,
+      "real_median_usd": 2307.1800000000003,
+      "generated_median_usd": 2037.495,
+      "median_relative_error": -0.11688944945777979
+    },
+    {
+      "family": "Country and types",
+      "group": "ES | Sender business; receiver individual",
+      "n": 25548,
+      "exact_cdf_gap": 0.013464850477532486,
+      "real_median_usd": 2218.87,
+      "generated_median_usd": 2124.1400000000003,
+      "median_relative_error": -0.04269290224303346
+    },
+    {
+      "family": "Country and types",
+      "group": "ES | Sender business; receiver business",
+      "n": 11191,
+      "exact_cdf_gap": 0.012152622643195388,
+      "real_median_usd": 15011.49,
+      "generated_median_usd": 14867.25,
+      "median_relative_error": -0.009608639781927053
+    },
+    {
+      "family": "Country and types",
+      "group": "FI | Sender individual; receiver individual",
+      "n": 11959,
+      "exact_cdf_gap": 0.01664018730663097,
+      "real_median_usd": 808.87,
+      "generated_median_usd": 735.5,
+      "median_relative_error": -0.09070678848269809
+    },
+    {
+      "family": "Country and types",
+      "group": "FI | Sender individual; receiver business",
+      "n": 4865,
+      "exact_cdf_gap": 0.019938335046248756,
+      "real_median_usd": 5832.2,
+      "generated_median_usd": 5928.73,
+      "median_relative_error": 0.01655121566475759
+    },
+    {
+      "family": "Country and types",
+      "group": "FI | Sender business; receiver individual",
+      "n": 20110,
+      "exact_cdf_gap": 0.00929885629040278,
+      "real_median_usd": 5676.040000000001,
+      "generated_median_usd": 5513.965,
+      "median_relative_error": -0.028554238518403774
+    },
+    {
+      "family": "Country and types",
+      "group": "FI | Sender business; receiver business",
+      "n": 7422,
+      "exact_cdf_gap": 0.01279978442468338,
+      "real_median_usd": 41657.32,
+      "generated_median_usd": 42584.05,
+      "median_relative_error": 0.022246510337198933
+    },
+    {
+      "family": "Country and types",
+      "group": "FR | Sender individual; receiver individual",
+      "n": 21539,
+      "exact_cdf_gap": 0.009378336970147227,
+      "real_median_usd": 434.79,
+      "generated_median_usd": 451.57,
+      "median_relative_error": 0.03859334391315339
+    },
+    {
+      "family": "Country and types",
+      "group": "FR | Sender individual; receiver business",
+      "n": 9635,
+      "exact_cdf_gap": 0.011312921639854756,
+      "real_median_usd": 3145.49,
+      "generated_median_usd": 3176.75,
+      "median_relative_error": 0.00993803827066686
+    },
+    {
+      "family": "Country and types",
+      "group": "FR | Sender business; receiver individual",
+      "n": 86754,
+      "exact_cdf_gap": 0.005602047167853952,
+      "real_median_usd": 3329.3,
+      "generated_median_usd": 3292.37,
+      "median_relative_error": -0.011092421830414922
+    },
+    {
+      "family": "Country and types",
+      "group": "FR | Sender business; receiver business",
+      "n": 37681,
+      "exact_cdf_gap": 0.0045646346965314,
+      "real_median_usd": 24007.42,
+      "generated_median_usd": 23747.0,
+      "median_relative_error": -0.010847479654206849
+    },
+    {
+      "family": "Country and types",
+      "group": "GB | Sender individual; receiver individual",
+      "n": 29023,
+      "exact_cdf_gap": 0.009509699204079514,
+      "real_median_usd": 471.46,
+      "generated_median_usd": 468.83,
+      "median_relative_error": -0.005578415984388907
+    },
+    {
+      "family": "Country and types",
+      "group": "GB | Sender individual; receiver business",
+      "n": 11679,
+      "exact_cdf_gap": 0.007877386762565303,
+      "real_median_usd": 3468.52,
+      "generated_median_usd": 3459.11,
+      "median_relative_error": -0.0027129726799902665
+    },
+    {
+      "family": "Country and types",
+      "group": "GB | Sender business; receiver individual",
+      "n": 106082,
+      "exact_cdf_gap": 0.007277389189494943,
+      "real_median_usd": 3277.0550000000003,
+      "generated_median_usd": 3172.05,
+      "median_relative_error": -0.032042489369266014
+    },
+    {
+      "family": "Country and types",
+      "group": "GB | Sender business; receiver business",
+      "n": 43726,
+      "exact_cdf_gap": 0.008690481635640124,
+      "real_median_usd": 24343.68,
+      "generated_median_usd": 23349.9,
+      "median_relative_error": -0.04082291584509812
+    },
+    {
+      "family": "Country and types",
+      "group": "GG | Sender individual; receiver individual",
+      "n": 480,
+      "exact_cdf_gap": 0.05208333333333337,
+      "real_median_usd": 124.26,
+      "generated_median_usd": 121.57,
+      "median_relative_error": -0.021648157089972697
+    },
+    {
+      "family": "Country and types",
+      "group": "GG | Sender business; receiver individual",
+      "n": 601,
+      "exact_cdf_gap": 0.07154742096505817,
+      "real_median_usd": 623.12,
+      "generated_median_usd": 809.98,
+      "median_relative_error": 0.2998780331236359
+    },
+    {
+      "family": "Country and types",
+      "group": "GG | Sender business; receiver business",
+      "n": 323,
+      "exact_cdf_gap": 0.07430340557275543,
+      "real_median_usd": 5156.8,
+      "generated_median_usd": 4801.04,
+      "median_relative_error": -0.06898852001241085
+    },
+    {
+      "family": "Country and types",
+      "group": "GR | Sender individual; receiver individual",
+      "n": 317,
+      "exact_cdf_gap": 0.05362776025236593,
+      "real_median_usd": 318.63,
+      "generated_median_usd": 313.48,
+      "median_relative_error": -0.016162947619495882
+    },
+    {
+      "family": "Country and types",
+      "group": "GR | Sender business; receiver individual",
+      "n": 1353,
+      "exact_cdf_gap": 0.034737620103473754,
+      "real_median_usd": 2244.08,
+      "generated_median_usd": 1983.05,
+      "median_relative_error": -0.11631938255320662
+    },
+    {
+      "family": "Country and types",
+      "group": "GR | Sender business; receiver business",
+      "n": 499,
+      "exact_cdf_gap": 0.06412825651302612,
+      "real_median_usd": 14435.18,
+      "generated_median_usd": 16976.59,
+      "median_relative_error": 0.17605668928271068
+    },
+    {
+      "family": "Country and types",
+      "group": "GT | Sender individual; receiver individual",
+      "n": 558,
+      "exact_cdf_gap": 0.06272401433691754,
+      "real_median_usd": 45.370000000000005,
+      "generated_median_usd": 38.305,
+      "median_relative_error": -0.15571963852766157
+    },
+    {
+      "family": "Country and types",
+      "group": "GT | Sender business; receiver individual",
+      "n": 3172,
+      "exact_cdf_gap": 0.02175283732660782,
+      "real_median_usd": 271.905,
+      "generated_median_usd": 261.90999999999997,
+      "median_relative_error": -0.03675916220738862
+    },
+    {
+      "family": "Country and types",
+      "group": "GT | Sender business; receiver business",
+      "n": 1201,
+      "exact_cdf_gap": 0.039134054954204855,
+      "real_median_usd": 2009.37,
+      "generated_median_usd": 2021.13,
+      "median_relative_error": 0.005852580659609918
+    },
+    {
+      "family": "Country and types",
+      "group": "GW | Sender business; receiver individual",
+      "n": 528,
+      "exact_cdf_gap": 0.02840909090909094,
+      "real_median_usd": 45.265,
+      "generated_median_usd": 43.15,
+      "median_relative_error": -0.04672484259361542
+    },
+    {
+      "family": "Country and types",
+      "group": "HK | Sender individual; receiver individual",
+      "n": 9818,
+      "exact_cdf_gap": 0.0166021592992463,
+      "real_median_usd": 599.63,
+      "generated_median_usd": 578.985,
+      "median_relative_error": -0.034429564898353915
+    },
+    {
+      "family": "Country and types",
+      "group": "HK | Sender individual; receiver business",
+      "n": 4616,
+      "exact_cdf_gap": 0.01841421143847488,
+      "real_median_usd": 4367.545,
+      "generated_median_usd": 4064.95,
+      "median_relative_error": -0.06928262902843596
+    },
+    {
+      "family": "Country and types",
+      "group": "HK | Sender business; receiver individual",
+      "n": 31360,
+      "exact_cdf_gap": 0.005389030612244883,
+      "real_median_usd": 3999.67,
+      "generated_median_usd": 4025.84,
+      "median_relative_error": 0.006543039800783523
+    },
+    {
+      "family": "Country and types",
+      "group": "HK | Sender business; receiver business",
+      "n": 14344,
+      "exact_cdf_gap": 0.010805911879531505,
+      "real_median_usd": 28593.66,
+      "generated_median_usd": 30399.0,
+      "median_relative_error": 0.06313777249921837
+    },
+    {
+      "family": "Country and types",
+      "group": "HR | Sender individual; receiver individual",
+      "n": 480,
+      "exact_cdf_gap": 0.03750000000000009,
+      "real_median_usd": 213.1,
+      "generated_median_usd": 189.03,
+      "median_relative_error": -0.11295166588456118
+    },
+    {
+      "family": "Country and types",
+      "group": "HR | Sender business; receiver individual",
+      "n": 1725,
+      "exact_cdf_gap": 0.020869565217391306,
+      "real_median_usd": 1277.23,
+      "generated_median_usd": 1333.06,
+      "median_relative_error": 0.04371178252938002
+    },
+    {
+      "family": "Country and types",
+      "group": "HR | Sender business; receiver business",
+      "n": 577,
+      "exact_cdf_gap": 0.03292894280762565,
+      "real_median_usd": 9138.05,
+      "generated_median_usd": 10204.37,
+      "median_relative_error": 0.11669010346846442
+    },
+    {
+      "family": "Country and types",
+      "group": "HU | Sender individual; receiver individual",
+      "n": 854,
+      "exact_cdf_gap": 0.05503512880562067,
+      "real_median_usd": 287.53,
+      "generated_median_usd": 231.975,
+      "median_relative_error": -0.19321462108301735
+    },
+    {
+      "family": "Country and types",
+      "group": "HU | Sender individual; receiver business",
+      "n": 474,
+      "exact_cdf_gap": 0.04008438818565396,
+      "real_median_usd": 1890.1100000000001,
+      "generated_median_usd": 2115.585,
+      "median_relative_error": 0.11929199887837205
+    },
+    {
+      "family": "Country and types",
+      "group": "HU | Sender business; receiver individual",
+      "n": 4980,
+      "exact_cdf_gap": 0.009236947791164685,
+      "real_median_usd": 2477.9849999999997,
+      "generated_median_usd": 2500.83,
+      "median_relative_error": 0.009219184135497382
+    },
+    {
+      "family": "Country and types",
+      "group": "HU | Sender business; receiver business",
+      "n": 2238,
+      "exact_cdf_gap": 0.025469168900804307,
+      "real_median_usd": 18040.45,
+      "generated_median_usd": 16859.25,
+      "median_relative_error": -0.06547508515585809
+    },
+    {
+      "family": "Country and types",
+      "group": "ID | Sender business; receiver individual",
+      "n": 1593,
+      "exact_cdf_gap": 0.044569993722536116,
+      "real_median_usd": 283.74,
+      "generated_median_usd": 344.46,
+      "median_relative_error": 0.21399873123281865
+    },
+    {
+      "family": "Country and types",
+      "group": "ID | Sender business; receiver business",
+      "n": 593,
+      "exact_cdf_gap": 0.07925801011804384,
+      "real_median_usd": 3015.23,
+      "generated_median_usd": 2310.13,
+      "median_relative_error": -0.23384617425536358
+    },
+    {
+      "family": "Country and types",
+      "group": "IE | Sender individual; receiver individual",
+      "n": 4182,
+      "exact_cdf_gap": 0.03228120516499278,
+      "real_median_usd": 1199.185,
+      "generated_median_usd": 1285.13,
+      "median_relative_error": 0.07166950887477763
+    },
+    {
+      "family": "Country and types",
+      "group": "IE | Sender individual; receiver business",
+      "n": 1905,
+      "exact_cdf_gap": 0.019422572178477704,
+      "real_median_usd": 11538.29,
+      "generated_median_usd": 11640.42,
+      "median_relative_error": 0.008851398257454068
+    },
+    {
+      "family": "Country and types",
+      "group": "IE | Sender business; receiver individual",
+      "n": 9972,
+      "exact_cdf_gap": 0.007821901323706387,
+      "real_median_usd": 7879.57,
+      "generated_median_usd": 7800.455,
+      "median_relative_error": -0.010040522515822548
+    },
+    {
+      "family": "Country and types",
+      "group": "IE | Sender business; receiver business",
+      "n": 4246,
+      "exact_cdf_gap": 0.018134715025906745,
+      "real_median_usd": 61554.55,
+      "generated_median_usd": 58564.1,
+      "median_relative_error": -0.04858211131427337
+    },
+    {
+      "family": "Country and types",
+      "group": "IL | Sender individual; receiver individual",
+      "n": 2506,
+      "exact_cdf_gap": 0.027932960893854664,
+      "real_median_usd": 350.575,
+      "generated_median_usd": 362.97,
+      "median_relative_error": 0.035356200527704607
+    },
+    {
+      "family": "Country and types",
+      "group": "IL | Sender individual; receiver business",
+      "n": 975,
+      "exact_cdf_gap": 0.050256410256410255,
+      "real_median_usd": 2895.9,
+      "generated_median_usd": 2967.03,
+      "median_relative_error": 0.02456231223453842
+    },
+    {
+      "family": "Country and types",
+      "group": "IL | Sender business; receiver individual",
+      "n": 7848,
+      "exact_cdf_gap": 0.020897043832823647,
+      "real_median_usd": 3472.225,
+      "generated_median_usd": 3778.45,
+      "median_relative_error": 0.08819272944581646
+    },
+    {
+      "family": "Country and types",
+      "group": "IL | Sender business; receiver business",
+      "n": 3132,
+      "exact_cdf_gap": 0.022988505747126464,
+      "real_median_usd": 29035.61,
+      "generated_median_usd": 28798.629999999997,
+      "median_relative_error": -0.008161702130590753
+    },
+    {
+      "family": "Country and types",
+      "group": "IM | Sender individual; receiver individual",
+      "n": 6999,
+      "exact_cdf_gap": 0.013144734962137528,
+      "real_median_usd": 618.6,
+      "generated_median_usd": 602.53,
+      "median_relative_error": -0.025978014872292343
+    },
+    {
+      "family": "Country and types",
+      "group": "IM | Sender individual; receiver business",
+      "n": 3279,
+      "exact_cdf_gap": 0.017383348581884728,
+      "real_median_usd": 4251.62,
+      "generated_median_usd": 4152.2,
+      "median_relative_error": -0.023384027735310342
+    },
+    {
+      "family": "Country and types",
+      "group": "IM | Sender business; receiver individual",
+      "n": 30824,
+      "exact_cdf_gap": 0.011095250454191546,
+      "real_median_usd": 3835.3599999999997,
+      "generated_median_usd": 3939.1400000000003,
+      "median_relative_error": 0.02705873764131672
+    },
+    {
+      "family": "Country and types",
+      "group": "IM | Sender business; receiver business",
+      "n": 10601,
+      "exact_cdf_gap": 0.009904725969248185,
+      "real_median_usd": 31356.92,
+      "generated_median_usd": 31658.39,
+      "median_relative_error": 0.009614145777072425
+    },
+    {
+      "family": "Country and types",
+      "group": "IN | Sender individual; receiver individual",
+      "n": 1544,
+      "exact_cdf_gap": 0.03497409326424872,
+      "real_median_usd": 27.36,
+      "generated_median_usd": 32.075,
+      "median_relative_error": 0.17233187134502947
+    },
+    {
+      "family": "Country and types",
+      "group": "IN | Sender individual; receiver business",
+      "n": 667,
+      "exact_cdf_gap": 0.06146926536731634,
+      "real_median_usd": 192.77,
+      "generated_median_usd": 260.89,
+      "median_relative_error": 0.35337448773149327
+    },
+    {
+      "family": "Country and types",
+      "group": "IN | Sender business; receiver individual",
+      "n": 9536,
+      "exact_cdf_gap": 0.011010906040268463,
+      "real_median_usd": 220.37,
+      "generated_median_usd": 224.005,
+      "median_relative_error": 0.01649498570585828
+    },
+    {
+      "family": "Country and types",
+      "group": "IN | Sender business; receiver business",
+      "n": 4066,
+      "exact_cdf_gap": 0.016724053123462923,
+      "real_median_usd": 1550.74,
+      "generated_median_usd": 1568.83,
+      "median_relative_error": 0.011665398454931086
+    },
+    {
+      "family": "Country and types",
+      "group": "IQ | Sender individual; receiver individual",
+      "n": 412,
+      "exact_cdf_gap": 0.06310679611650483,
+      "real_median_usd": 61.385000000000005,
+      "generated_median_usd": 54.12,
+      "median_relative_error": -0.11835138877575968
+    },
+    {
+      "family": "Country and types",
+      "group": "IQ | Sender business; receiver individual",
+      "n": 1659,
+      "exact_cdf_gap": 0.04339963833634719,
+      "real_median_usd": 375.26,
+      "generated_median_usd": 417.95,
+      "median_relative_error": 0.11376112561957052
+    },
+    {
+      "family": "Country and types",
+      "group": "IQ | Sender business; receiver business",
+      "n": 633,
+      "exact_cdf_gap": 0.04423380726698267,
+      "real_median_usd": 2394.69,
+      "generated_median_usd": 2332.77,
+      "median_relative_error": -0.025857209075078602
+    },
+    {
+      "family": "Country and types",
+      "group": "IS | Sender individual; receiver individual",
+      "n": 649,
+      "exact_cdf_gap": 0.027734976887519358,
+      "real_median_usd": 681.02,
+      "generated_median_usd": 663.3,
+      "median_relative_error": -0.026019793838653826
+    },
+    {
+      "family": "Country and types",
+      "group": "IS | Sender individual; receiver business",
+      "n": 360,
+      "exact_cdf_gap": 0.04166666666666674,
+      "real_median_usd": 5326.6,
+      "generated_median_usd": 4650.27,
+      "median_relative_error": -0.12697217737393462
+    },
+    {
+      "family": "Country and types",
+      "group": "IS | Sender business; receiver individual",
+      "n": 1169,
+      "exact_cdf_gap": 0.03507271171941834,
+      "real_median_usd": 4026.04,
+      "generated_median_usd": 4506.06,
+      "median_relative_error": 0.11922882037933058
+    },
+    {
+      "family": "Country and types",
+      "group": "IS | Sender business; receiver business",
+      "n": 499,
+      "exact_cdf_gap": 0.04609218436873752,
+      "real_median_usd": 30391.71,
+      "generated_median_usd": 31402.13,
+      "median_relative_error": 0.033246566251125875
+    },
+    {
+      "family": "Country and types",
+      "group": "IT | Sender individual; receiver individual",
+      "n": 11254,
+      "exact_cdf_gap": 0.02079260707304076,
+      "real_median_usd": 352.57,
+      "generated_median_usd": 328.58,
+      "median_relative_error": -0.06804322545877417
+    },
+    {
+      "family": "Country and types",
+      "group": "IT | Sender individual; receiver business",
+      "n": 4789,
+      "exact_cdf_gap": 0.011484652328252243,
+      "real_median_usd": 2584.05,
+      "generated_median_usd": 2500.0,
+      "median_relative_error": -0.03252646040130813
+    },
+    {
+      "family": "Country and types",
+      "group": "IT | Sender business; receiver individual",
+      "n": 48847,
+      "exact_cdf_gap": 0.006632955964542275,
+      "real_median_usd": 2672.5,
+      "generated_median_usd": 2715.79,
+      "median_relative_error": 0.016198316183348993
+    },
+    {
+      "family": "Country and types",
+      "group": "IT | Sender business; receiver business",
+      "n": 21082,
+      "exact_cdf_gap": 0.012427663409543599,
+      "real_median_usd": 19582.63,
+      "generated_median_usd": 19138.800000000003,
+      "median_relative_error": -0.022664473566625043
+    },
+    {
+      "family": "Country and types",
+      "group": "JE | Sender individual; receiver individual",
+      "n": 399,
+      "exact_cdf_gap": 0.06516290726817042,
+      "real_median_usd": 58.2,
+      "generated_median_usd": 56.68,
+      "median_relative_error": -0.026116838487972527
+    },
+    {
+      "family": "Country and types",
+      "group": "JE | Sender business; receiver individual",
+      "n": 10456,
+      "exact_cdf_gap": 0.018171384850803385,
+      "real_median_usd": 501.175,
+      "generated_median_usd": 469.71500000000003,
+      "median_relative_error": -0.06277248466104646
+    },
+    {
+      "family": "Country and types",
+      "group": "JE | Sender business; receiver business",
+      "n": 3648,
+      "exact_cdf_gap": 0.021381578947368418,
+      "real_median_usd": 3441.2799999999997,
+      "generated_median_usd": 3739.13,
+      "median_relative_error": 0.08655209689417909
+    },
+    {
+      "family": "Country and types",
+      "group": "JO | Sender business; receiver individual",
+      "n": 892,
+      "exact_cdf_gap": 0.030269058295964157,
+      "real_median_usd": 348.63,
+      "generated_median_usd": 347.705,
+      "median_relative_error": -0.0026532426928261854
+    },
+    {
+      "family": "Country and types",
+      "group": "JO | Sender business; receiver business",
+      "n": 306,
+      "exact_cdf_gap": 0.045751633986928164,
+      "real_median_usd": 2288.87,
+      "generated_median_usd": 2328.685,
+      "median_relative_error": 0.017395046463975605
+    },
+    {
+      "family": "Country and types",
+      "group": "JP | Sender individual; receiver individual",
+      "n": 7629,
+      "exact_cdf_gap": 0.011797090051120729,
+      "real_median_usd": 278.69,
+      "generated_median_usd": 277.18,
+      "median_relative_error": -0.005418206609494436
+    },
+    {
+      "family": "Country and types",
+      "group": "JP | Sender individual; receiver business",
+      "n": 3308,
+      "exact_cdf_gap": 0.02629987908101572,
+      "real_median_usd": 2046.975,
+      "generated_median_usd": 1868.805,
+      "median_relative_error": -0.08704063312937371
+    },
+    {
+      "family": "Country and types",
+      "group": "JP | Sender business; receiver individual",
+      "n": 31176,
+      "exact_cdf_gap": 0.008692584039004414,
+      "real_median_usd": 2174.385,
+      "generated_median_usd": 2143.71,
+      "median_relative_error": -0.014107437275367563
+    },
+    {
+      "family": "Country and types",
+      "group": "JP | Sender business; receiver business",
+      "n": 13423,
+      "exact_cdf_gap": 0.019667734485584454,
+      "real_median_usd": 15218.96,
+      "generated_median_usd": 16335.77,
+      "median_relative_error": 0.07338280670952568
+    },
+    {
+      "family": "Country and types",
+      "group": "KH | Sender business; receiver individual",
+      "n": 1610,
+      "exact_cdf_gap": 0.026708074534161574,
+      "real_median_usd": 134.685,
+      "generated_median_usd": 152.485,
+      "median_relative_error": 0.13216022571184616
+    },
+    {
+      "family": "Country and types",
+      "group": "KH | Sender business; receiver business",
+      "n": 602,
+      "exact_cdf_gap": 0.03986710963455148,
+      "real_median_usd": 997.22,
+      "generated_median_usd": 1004.995,
+      "median_relative_error": 0.007796674755821131
+    },
+    {
+      "family": "Country and types",
+      "group": "KN | Sender individual; receiver individual",
+      "n": 689,
+      "exact_cdf_gap": 0.027576197387518153,
+      "real_median_usd": 345.64,
+      "generated_median_usd": 335.23,
+      "median_relative_error": -0.030118041893299252
+    },
+    {
+      "family": "Country and types",
+      "group": "KN | Sender individual; receiver business",
+      "n": 464,
+      "exact_cdf_gap": 0.03879310344827591,
+      "real_median_usd": 3183.4849999999997,
+      "generated_median_usd": 3137.77,
+      "median_relative_error": -0.014360048814428095
+    },
+    {
+      "family": "Country and types",
+      "group": "KR | Sender individual; receiver individual",
+      "n": 4232,
+      "exact_cdf_gap": 0.013468809073723997,
+      "real_median_usd": 323.675,
+      "generated_median_usd": 333.84,
+      "median_relative_error": 0.03140495867768589
+    },
+    {
+      "family": "Country and types",
+      "group": "KR | Sender individual; receiver business",
+      "n": 1673,
+      "exact_cdf_gap": 0.020322773460848764,
+      "real_median_usd": 2487.82,
+      "generated_median_usd": 2602.08,
+      "median_relative_error": 0.04592776004694854
+    },
+    {
+      "family": "Country and types",
+      "group": "KR | Sender business; receiver individual",
+      "n": 20966,
+      "exact_cdf_gap": 0.00939616521987982,
+      "real_median_usd": 2289.0550000000003,
+      "generated_median_usd": 2247.92,
+      "median_relative_error": -0.017970297786641276
+    },
+    {
+      "family": "Country and types",
+      "group": "KR | Sender business; receiver business",
+      "n": 7642,
+      "exact_cdf_gap": 0.020806071708976748,
+      "real_median_usd": 16346.83,
+      "generated_median_usd": 15630.08,
+      "median_relative_error": -0.043846421599784136
+    },
+    {
+      "family": "Country and types",
+      "group": "KW | Sender individual; receiver individual",
+      "n": 1505,
+      "exact_cdf_gap": 0.025913621262458497,
+      "real_median_usd": 256.54,
+      "generated_median_usd": 281.8,
+      "median_relative_error": 0.09846417712637412
+    },
+    {
+      "family": "Country and types",
+      "group": "KW | Sender individual; receiver business",
+      "n": 490,
+      "exact_cdf_gap": 0.06326530612244896,
+      "real_median_usd": 2361.69,
+      "generated_median_usd": 1720.505,
+      "median_relative_error": -0.27149414190685484
+    },
+    {
+      "family": "Country and types",
+      "group": "KW | Sender business; receiver individual",
+      "n": 2522,
+      "exact_cdf_gap": 0.03925455987311656,
+      "real_median_usd": 2240.895,
+      "generated_median_usd": 2097.75,
+      "median_relative_error": -0.06387849497633757
+    },
+    {
+      "family": "Country and types",
+      "group": "KW | Sender business; receiver business",
+      "n": 964,
+      "exact_cdf_gap": 0.04149377593360998,
+      "real_median_usd": 15806.54,
+      "generated_median_usd": 17172.705,
+      "median_relative_error": 0.08643036363429313
+    },
+    {
+      "family": "Country and types",
+      "group": "KY | Sender individual; receiver individual",
+      "n": 2254,
+      "exact_cdf_gap": 0.0252883762200532,
+      "real_median_usd": 1092.26,
+      "generated_median_usd": 1133.7600000000002,
+      "median_relative_error": 0.037994616666361614
+    },
+    {
+      "family": "Country and types",
+      "group": "KY | Sender individual; receiver business",
+      "n": 829,
+      "exact_cdf_gap": 0.043425814234016896,
+      "real_median_usd": 9594.94,
+      "generated_median_usd": 10011.64,
+      "median_relative_error": 0.043429140776284125
+    },
+    {
+      "family": "Country and types",
+      "group": "KY | Sender business; receiver individual",
+      "n": 6724,
+      "exact_cdf_gap": 0.014277215942891136,
+      "real_median_usd": 8944.91,
+      "generated_median_usd": 8504.455,
+      "median_relative_error": -0.04924085317795257
+    },
+    {
+      "family": "Country and types",
+      "group": "KY | Sender business; receiver business",
+      "n": 2756,
+      "exact_cdf_gap": 0.0555152394775037,
+      "real_median_usd": 68337.17,
+      "generated_median_usd": 54613.06,
+      "median_relative_error": -0.20082935831261373
+    },
+    {
+      "family": "Country and types",
+      "group": "KZ | Sender individual; receiver individual",
+      "n": 780,
+      "exact_cdf_gap": 0.04615384615384621,
+      "real_median_usd": 200.415,
+      "generated_median_usd": 165.575,
+      "median_relative_error": -0.17383928348676503
+    },
+    {
+      "family": "Country and types",
+      "group": "KZ | Sender individual; receiver business",
+      "n": 310,
+      "exact_cdf_gap": 0.11290322580645162,
+      "real_median_usd": 2099.32,
+      "generated_median_usd": 1309.775,
+      "median_relative_error": -0.3760955928586399
+    },
+    {
+      "family": "Country and types",
+      "group": "KZ | Sender business; receiver individual",
+      "n": 4322,
+      "exact_cdf_gap": 0.012956964368348034,
+      "real_median_usd": 1367.795,
+      "generated_median_usd": 1394.9099999999999,
+      "median_relative_error": 0.01982387711608813
+    },
+    {
+      "family": "Country and types",
+      "group": "KZ | Sender business; receiver business",
+      "n": 1834,
+      "exact_cdf_gap": 0.041984732824427495,
+      "real_median_usd": 10664.005000000001,
+      "generated_median_usd": 9743.945,
+      "median_relative_error": -0.08627715384604573
+    },
+    {
+      "family": "Country and types",
+      "group": "LB | Sender individual; receiver individual",
+      "n": 335,
+      "exact_cdf_gap": 0.06865671641791049,
+      "real_median_usd": 35.67,
+      "generated_median_usd": 40.41,
+      "median_relative_error": 0.13288477712363322
+    },
+    {
+      "family": "Country and types",
+      "group": "LB | Sender business; receiver individual",
+      "n": 2298,
+      "exact_cdf_gap": 0.02436901653611845,
+      "real_median_usd": 271.05,
+      "generated_median_usd": 241.53,
+      "median_relative_error": -0.10890979524073052
+    },
+    {
+      "family": "Country and types",
+      "group": "LB | Sender business; receiver business",
+      "n": 777,
+      "exact_cdf_gap": 0.057915057915057966,
+      "real_median_usd": 1981.82,
+      "generated_median_usd": 1596.82,
+      "median_relative_error": -0.1942658768202965
+    },
+    {
+      "family": "Country and types",
+      "group": "LC | Sender individual; receiver individual",
+      "n": 406,
+      "exact_cdf_gap": 0.036945812807881784,
+      "real_median_usd": 76.095,
+      "generated_median_usd": 69.55,
+      "median_relative_error": -0.0860109074183587
+    },
+    {
+      "family": "Country and types",
+      "group": "LC | Sender business; receiver individual",
+      "n": 1430,
+      "exact_cdf_gap": 0.02657342657342654,
+      "real_median_usd": 597.05,
+      "generated_median_usd": 544.5,
+      "median_relative_error": -0.08801607905535547
+    },
+    {
+      "family": "Country and types",
+      "group": "LC | Sender business; receiver business",
+      "n": 555,
+      "exact_cdf_gap": 0.028828828828828867,
+      "real_median_usd": 5158.24,
+      "generated_median_usd": 4679.84,
+      "median_relative_error": -0.09274481218400066
+    },
+    {
+      "family": "Country and types",
+      "group": "LI | Sender individual; receiver individual",
+      "n": 5138,
+      "exact_cdf_gap": 0.01245620864149477,
+      "real_median_usd": 2960.965,
+      "generated_median_usd": 2782.4449999999997,
+      "median_relative_error": -0.06029115507950966
+    },
+    {
+      "family": "Country and types",
+      "group": "LI | Sender individual; receiver business",
+      "n": 1405,
+      "exact_cdf_gap": 0.023487544483985823,
+      "real_median_usd": 21754.46,
+      "generated_median_usd": 20093.61,
+      "median_relative_error": -0.07634526437337441
+    },
+    {
+      "family": "Country and types",
+      "group": "LI | Sender business; receiver individual",
+      "n": 7074,
+      "exact_cdf_gap": 0.013712185467910698,
+      "real_median_usd": 12973.8,
+      "generated_median_usd": 13084.994999999999,
+      "median_relative_error": 0.008570734865652296
+    },
+    {
+      "family": "Country and types",
+      "group": "LI | Sender business; receiver business",
+      "n": 3117,
+      "exact_cdf_gap": 0.01604106512672443,
+      "real_median_usd": 104041.1,
+      "generated_median_usd": 100065.46,
+      "median_relative_error": -0.03821220652223012
+    },
+    {
+      "family": "Country and types",
+      "group": "LK | Sender individual; receiver individual",
+      "n": 499,
+      "exact_cdf_gap": 0.03406813627254507,
+      "real_median_usd": 50.0,
+      "generated_median_usd": 42.24,
+      "median_relative_error": -0.1552
+    },
+    {
+      "family": "Country and types",
+      "group": "LK | Sender business; receiver individual",
+      "n": 2252,
+      "exact_cdf_gap": 0.021314387211367664,
+      "real_median_usd": 363.75,
+      "generated_median_usd": 331.565,
+      "median_relative_error": -0.08848109965635742
+    },
+    {
+      "family": "Country and types",
+      "group": "LK | Sender business; receiver business",
+      "n": 799,
+      "exact_cdf_gap": 0.04255319148936171,
+      "real_median_usd": 2532.33,
+      "generated_median_usd": 2642.29,
+      "median_relative_error": 0.04342246073773959
+    },
+    {
+      "family": "Country and types",
+      "group": "LT | Sender individual; receiver individual",
+      "n": 797,
+      "exact_cdf_gap": 0.033877038895859524,
+      "real_median_usd": 332.48,
+      "generated_median_usd": 286.72,
+      "median_relative_error": -0.13763233878729542
+    },
+    {
+      "family": "Country and types",
+      "group": "LT | Sender individual; receiver business",
+      "n": 305,
+      "exact_cdf_gap": 0.042622950819672156,
+      "real_median_usd": 2258.04,
+      "generated_median_usd": 2354.8,
+      "median_relative_error": 0.04285132238578604
+    },
+    {
+      "family": "Country and types",
+      "group": "LT | Sender business; receiver individual",
+      "n": 3490,
+      "exact_cdf_gap": 0.018911174785100293,
+      "real_median_usd": 1527.705,
+      "generated_median_usd": 1479.83,
+      "median_relative_error": -0.031337856457889446
+    },
+    {
+      "family": "Country and types",
+      "group": "LT | Sender business; receiver business",
+      "n": 1043,
+      "exact_cdf_gap": 0.04889741131351871,
+      "real_median_usd": 12365.64,
+      "generated_median_usd": 11618.78,
+      "median_relative_error": -0.06039800608783685
+    },
+    {
+      "family": "Country and types",
+      "group": "LU | Sender individual; receiver individual",
+      "n": 14534,
+      "exact_cdf_gap": 0.011903123709921526,
+      "real_median_usd": 1232.2649999999999,
+      "generated_median_usd": 1220.25,
+      "median_relative_error": -0.009750337792601371
+    },
+    {
+      "family": "Country and types",
+      "group": "LU | Sender individual; receiver business",
+      "n": 4497,
+      "exact_cdf_gap": 0.02735156771180791,
+      "real_median_usd": 10934.48,
+      "generated_median_usd": 9651.98,
+      "median_relative_error": -0.11728952817143568
+    },
+    {
+      "family": "Country and types",
+      "group": "LU | Sender business; receiver individual",
+      "n": 47427,
+      "exact_cdf_gap": 0.00948826617749382,
+      "real_median_usd": 10346.92,
+      "generated_median_usd": 9851.41,
+      "median_relative_error": -0.04788961352750387
+    },
+    {
+      "family": "Country and types",
+      "group": "LU | Sender business; receiver business",
+      "n": 16968,
+      "exact_cdf_gap": 0.007072135785007039,
+      "real_median_usd": 74506.98000000001,
+      "generated_median_usd": 73728.595,
+      "median_relative_error": -0.010447141999313514
+    },
+    {
+      "family": "Country and types",
+      "group": "LV | Sender business; receiver individual",
+      "n": 1727,
+      "exact_cdf_gap": 0.04169079328314995,
+      "real_median_usd": 1159.84,
+      "generated_median_usd": 1176.65,
+      "median_relative_error": 0.014493378397020473
+    },
+    {
+      "family": "Country and types",
+      "group": "LV | Sender business; receiver business",
+      "n": 793,
+      "exact_cdf_gap": 0.035308953341740223,
+      "real_median_usd": 9814.0,
+      "generated_median_usd": 9231.63,
+      "median_relative_error": -0.059340737721622294
+    },
+    {
+      "family": "Country and types",
+      "group": "LY | Sender business; receiver individual",
+      "n": 572,
+      "exact_cdf_gap": 0.061188811188811254,
+      "real_median_usd": 640.2950000000001,
+      "generated_median_usd": 513.51,
+      "median_relative_error": -0.198010292130971
+    },
+    {
+      "family": "Country and types",
+      "group": "MC | Sender individual; receiver individual",
+      "n": 1684,
+      "exact_cdf_gap": 0.030878859857482177,
+      "real_median_usd": 4071.9399999999996,
+      "generated_median_usd": 3830.375,
+      "median_relative_error": -0.059324302420958985
+    },
+    {
+      "family": "Country and types",
+      "group": "MC | Sender individual; receiver business",
+      "n": 608,
+      "exact_cdf_gap": 0.07401315789473689,
+      "real_median_usd": 29670.28,
+      "generated_median_usd": 25025.489999999998,
+      "median_relative_error": -0.15654688799701255
+    },
+    {
+      "family": "Country and types",
+      "group": "MC | Sender business; receiver individual",
+      "n": 7374,
+      "exact_cdf_gap": 0.02400325467860051,
+      "real_median_usd": 22896.09,
+      "generated_median_usd": 22449.145,
+      "median_relative_error": -0.01952058189848138
+    },
+    {
+      "family": "Country and types",
+      "group": "MC | Sender business; receiver business",
+      "n": 4607,
+      "exact_cdf_gap": 0.022791404384632064,
+      "real_median_usd": 149554.05,
+      "generated_median_usd": 135559.46,
+      "median_relative_error": -0.09357546652865634
+    },
+    {
+      "family": "Country and types",
+      "group": "ME | Sender business; receiver individual",
+      "n": 502,
+      "exact_cdf_gap": 0.07370517928286852,
+      "real_median_usd": 623.585,
+      "generated_median_usd": 504.96000000000004,
+      "median_relative_error": -0.19023068226464712
+    },
+    {
+      "family": "Country and types",
+      "group": "MM | Sender business; receiver individual",
+      "n": 475,
+      "exact_cdf_gap": 0.0778947368421053,
+      "real_median_usd": 108.73,
+      "generated_median_usd": 88.78,
+      "median_relative_error": -0.18348201968178057
+    },
+    {
+      "family": "Country and types",
+      "group": "MN | Sender business; receiver individual",
+      "n": 683,
+      "exact_cdf_gap": 0.039531478770131745,
+      "real_median_usd": 878.26,
+      "generated_median_usd": 921.53,
+      "median_relative_error": 0.04926787056224802
+    },
+    {
+      "family": "Country and types",
+      "group": "MN | Sender business; receiver business",
+      "n": 351,
+      "exact_cdf_gap": 0.07407407407407407,
+      "real_median_usd": 4975.45,
+      "generated_median_usd": 5780.86,
+      "median_relative_error": 0.16187681516244767
+    },
+    {
+      "family": "Country and types",
+      "group": "MO | Sender individual; receiver individual",
+      "n": 1268,
+      "exact_cdf_gap": 0.030757097791798138,
+      "real_median_usd": 527.7149999999999,
+      "generated_median_usd": 473.485,
+      "median_relative_error": -0.1027638024312364
+    },
+    {
+      "family": "Country and types",
+      "group": "MO | Sender individual; receiver business",
+      "n": 501,
+      "exact_cdf_gap": 0.055888223552894245,
+      "real_median_usd": 3496.11,
+      "generated_median_usd": 3081.7,
+      "median_relative_error": -0.11853459988387105
+    },
+    {
+      "family": "Country and types",
+      "group": "MO | Sender business; receiver individual",
+      "n": 1631,
+      "exact_cdf_gap": 0.047823421213979145,
+      "real_median_usd": 5575.94,
+      "generated_median_usd": 6506.02,
+      "median_relative_error": 0.16680236874858778
+    },
+    {
+      "family": "Country and types",
+      "group": "MO | Sender business; receiver business",
+      "n": 595,
+      "exact_cdf_gap": 0.030252100840336138,
+      "real_median_usd": 35066.26,
+      "generated_median_usd": 35926.12,
+      "median_relative_error": 0.024521006802550316
+    },
+    {
+      "family": "Country and types",
+      "group": "MQ | Sender individual; receiver individual",
+      "n": 513,
+      "exact_cdf_gap": 0.07212475633528259,
+      "real_median_usd": 60.25,
+      "generated_median_usd": 57.19,
+      "median_relative_error": -0.050788381742738586
+    },
+    {
+      "family": "Country and types",
+      "group": "MQ | Sender business; receiver individual",
+      "n": 6851,
+      "exact_cdf_gap": 0.010655378776820879,
+      "real_median_usd": 384.34,
+      "generated_median_usd": 401.07,
+      "median_relative_error": 0.043529166883488735
+    },
+    {
+      "family": "Country and types",
+      "group": "MQ | Sender business; receiver business",
+      "n": 1839,
+      "exact_cdf_gap": 0.044589450788471985,
+      "real_median_usd": 2717.89,
+      "generated_median_usd": 3227.43,
+      "median_relative_error": 0.18747631434679102
+    },
+    {
+      "family": "Country and types",
+      "group": "MT | Sender individual; receiver individual",
+      "n": 2922,
+      "exact_cdf_gap": 0.017796030116358663,
+      "real_median_usd": 339.17999999999995,
+      "generated_median_usd": 358.31500000000005,
+      "median_relative_error": 0.056415472610413575
+    },
+    {
+      "family": "Country and types",
+      "group": "MT | Sender individual; receiver business",
+      "n": 1191,
+      "exact_cdf_gap": 0.035264483627204024,
+      "real_median_usd": 2471.81,
+      "generated_median_usd": 2771.1,
+      "median_relative_error": 0.12108131288408086
+    },
+    {
+      "family": "Country and types",
+      "group": "MT | Sender business; receiver individual",
+      "n": 5536,
+      "exact_cdf_gap": 0.013005780346820803,
+      "real_median_usd": 2353.88,
+      "generated_median_usd": 2354.215,
+      "median_relative_error": 0.0001423182150321889
+    },
+    {
+      "family": "Country and types",
+      "group": "MT | Sender business; receiver business",
+      "n": 2028,
+      "exact_cdf_gap": 0.02120315581854043,
+      "real_median_usd": 19738.055,
+      "generated_median_usd": 17910.395,
+      "median_relative_error": -0.09259574968252948
+    },
+    {
+      "family": "Country and types",
+      "group": "MU | Sender individual; receiver individual",
+      "n": 2944,
+      "exact_cdf_gap": 0.016983695652173947,
+      "real_median_usd": 80.805,
+      "generated_median_usd": 79.955,
+      "median_relative_error": -0.010519151042633568
+    },
+    {
+      "family": "Country and types",
+      "group": "MU | Sender individual; receiver business",
+      "n": 1112,
+      "exact_cdf_gap": 0.03417266187050361,
+      "real_median_usd": 514.655,
+      "generated_median_usd": 511.735,
+      "median_relative_error": -0.005673703743284242
+    },
+    {
+      "family": "Country and types",
+      "group": "MU | Sender business; receiver individual",
+      "n": 1937,
+      "exact_cdf_gap": 0.021166752710376824,
+      "real_median_usd": 766.0,
+      "generated_median_usd": 829.45,
+      "median_relative_error": 0.08283289817232387
+    },
+    {
+      "family": "Country and types",
+      "group": "MU | Sender business; receiver business",
+      "n": 596,
+      "exact_cdf_gap": 0.03523489932885905,
+      "real_median_usd": 6581.705,
+      "generated_median_usd": 6289.1,
+      "median_relative_error": -0.04445732526754076
+    },
+    {
+      "family": "Country and types",
+      "group": "MX | Sender individual; receiver individual",
+      "n": 766,
+      "exact_cdf_gap": 0.032637075718015676,
+      "real_median_usd": 81.24000000000001,
+      "generated_median_usd": 80.935,
+      "median_relative_error": -0.0037543082225505175
+    },
+    {
+      "family": "Country and types",
+      "group": "MX | Sender individual; receiver business",
+      "n": 302,
+      "exact_cdf_gap": 0.08940397350993379,
+      "real_median_usd": 736.5,
+      "generated_median_usd": 553.19,
+      "median_relative_error": -0.24889341479972837
+    },
+    {
+      "family": "Country and types",
+      "group": "MX | Sender business; receiver individual",
+      "n": 3391,
+      "exact_cdf_gap": 0.0206428782070186,
+      "real_median_usd": 629.68,
+      "generated_median_usd": 599.56,
+      "median_relative_error": -0.04783382035319528
+    },
+    {
+      "family": "Country and types",
+      "group": "MX | Sender business; receiver business",
+      "n": 1346,
+      "exact_cdf_gap": 0.04606240713224369,
+      "real_median_usd": 5327.5650000000005,
+      "generated_median_usd": 5047.985000000001,
+      "median_relative_error": -0.052478008245793295
+    },
+    {
+      "family": "Country and types",
+      "group": "MY | Sender individual; receiver individual",
+      "n": 1761,
+      "exact_cdf_gap": 0.04258943781942082,
+      "real_median_usd": 130.51,
+      "generated_median_usd": 116.94,
+      "median_relative_error": -0.10397670676576498
+    },
+    {
+      "family": "Country and types",
+      "group": "MY | Sender individual; receiver business",
+      "n": 699,
+      "exact_cdf_gap": 0.040057224606580843,
+      "real_median_usd": 819.81,
+      "generated_median_usd": 854.17,
+      "median_relative_error": 0.04191215037630669
+    },
+    {
+      "family": "Country and types",
+      "group": "MY | Sender business; receiver individual",
+      "n": 5086,
+      "exact_cdf_gap": 0.013959889893826127,
+      "real_median_usd": 1115.1399999999999,
+      "generated_median_usd": 1083.79,
+      "median_relative_error": -0.02811306203705355
+    },
+    {
+      "family": "Country and types",
+      "group": "MY | Sender business; receiver business",
+      "n": 1580,
+      "exact_cdf_gap": 0.04936708860759498,
+      "real_median_usd": 7384.639999999999,
+      "generated_median_usd": 6138.61,
+      "median_relative_error": -0.1687326667244442
+    },
+    {
+      "family": "Country and types",
+      "group": "NC | Sender business; receiver individual",
+      "n": 386,
+      "exact_cdf_gap": 0.07512953367875652,
+      "real_median_usd": 1920.415,
+      "generated_median_usd": 1243.2649999999999,
+      "median_relative_error": -0.35260607733224336
+    },
+    {
+      "family": "Country and types",
+      "group": "NL | Sender individual; receiver individual",
+      "n": 7322,
+      "exact_cdf_gap": 0.02198852772466542,
+      "real_median_usd": 637.135,
+      "generated_median_usd": 590.81,
+      "median_relative_error": -0.0727082957301044
+    },
+    {
+      "family": "Country and types",
+      "group": "NL | Sender individual; receiver business",
+      "n": 2756,
+      "exact_cdf_gap": 0.020319303338171335,
+      "real_median_usd": 5179.775,
+      "generated_median_usd": 4885.665,
+      "median_relative_error": -0.05678045861065384
+    },
+    {
+      "family": "Country and types",
+      "group": "NL | Sender business; receiver individual",
+      "n": 36545,
+      "exact_cdf_gap": 0.014311123272677528,
+      "real_median_usd": 4202.54,
+      "generated_median_usd": 3964.15,
+      "median_relative_error": -0.05672521855830037
+    },
+    {
+      "family": "Country and types",
+      "group": "NL | Sender business; receiver business",
+      "n": 14151,
+      "exact_cdf_gap": 0.012225284432195616,
+      "real_median_usd": 29450.94,
+      "generated_median_usd": 30405.48,
+      "median_relative_error": 0.03241118959191125
+    },
+    {
+      "family": "Country and types",
+      "group": "NO | Sender individual; receiver individual",
+      "n": 1190,
+      "exact_cdf_gap": 0.02436974789915969,
+      "real_median_usd": 864.28,
+      "generated_median_usd": 929.825,
+      "median_relative_error": 0.07583769148886943
+    },
+    {
+      "family": "Country and types",
+      "group": "NO | Sender individual; receiver business",
+      "n": 459,
+      "exact_cdf_gap": 0.037037037037037035,
+      "real_median_usd": 6099.41,
+      "generated_median_usd": 6464.21,
+      "median_relative_error": 0.05980906349958448
+    },
+    {
+      "family": "Country and types",
+      "group": "NO | Sender business; receiver individual",
+      "n": 3094,
+      "exact_cdf_gap": 0.011635423400129241,
+      "real_median_usd": 6246.66,
+      "generated_median_usd": 6296.065,
+      "median_relative_error": 0.007909026583806433
+    },
+    {
+      "family": "Country and types",
+      "group": "NO | Sender business; receiver business",
+      "n": 1261,
+      "exact_cdf_gap": 0.02061855670103091,
+      "real_median_usd": 40991.7,
+      "generated_median_usd": 43444.87,
+      "median_relative_error": 0.059845529704793954
+    },
+    {
+      "family": "Country and types",
+      "group": "NZ | Sender individual; receiver individual",
+      "n": 502,
+      "exact_cdf_gap": 0.047808764940239,
+      "real_median_usd": 449.71000000000004,
+      "generated_median_usd": 395.01,
+      "median_relative_error": -0.12163394187365195
+    },
+    {
+      "family": "Country and types",
+      "group": "NZ | Sender business; receiver individual",
+      "n": 2395,
+      "exact_cdf_gap": 0.02964509394572029,
+      "real_median_usd": 4136.55,
+      "generated_median_usd": 3601.38,
+      "median_relative_error": -0.12937592921637597
+    },
+    {
+      "family": "Country and types",
+      "group": "NZ | Sender business; receiver business",
+      "n": 951,
+      "exact_cdf_gap": 0.028391167192429068,
+      "real_median_usd": 24951.41,
+      "generated_median_usd": 28274.87,
+      "median_relative_error": 0.13319728223775718
+    },
+    {
+      "family": "Country and types",
+      "group": "OM | Sender business; receiver individual",
+      "n": 1147,
+      "exact_cdf_gap": 0.04969485614646907,
+      "real_median_usd": 1388.03,
+      "generated_median_usd": 1219.85,
+      "median_relative_error": -0.12116452814420442
+    },
+    {
+      "family": "Country and types",
+      "group": "OM | Sender business; receiver business",
+      "n": 675,
+      "exact_cdf_gap": 0.04296296296296298,
+      "real_median_usd": 11968.72,
+      "generated_median_usd": 10186.67,
+      "median_relative_error": -0.14889227920780157
+    },
+    {
+      "family": "Country and types",
+      "group": "PA | Sender individual; receiver individual",
+      "n": 4354,
+      "exact_cdf_gap": 0.015617822691777694,
+      "real_median_usd": 124.36,
+      "generated_median_usd": 126.68,
+      "median_relative_error": 0.01865551624316497
+    },
+    {
+      "family": "Country and types",
+      "group": "PA | Sender individual; receiver business",
+      "n": 1504,
+      "exact_cdf_gap": 0.0478723404255319,
+      "real_median_usd": 995.4000000000001,
+      "generated_median_usd": 902.505,
+      "median_relative_error": -0.0933242917420134
+    },
+    {
+      "family": "Country and types",
+      "group": "PA | Sender business; receiver individual",
+      "n": 9761,
+      "exact_cdf_gap": 0.009425263804938022,
+      "real_median_usd": 980.91,
+      "generated_median_usd": 973.56,
+      "median_relative_error": -0.0074930421751231435
+    },
+    {
+      "family": "Country and types",
+      "group": "PA | Sender business; receiver business",
+      "n": 4391,
+      "exact_cdf_gap": 0.011614666363015225,
+      "real_median_usd": 8841.69,
+      "generated_median_usd": 8849.41,
+      "median_relative_error": 0.0008731362443152868
+    },
+    {
+      "family": "Country and types",
+      "group": "PE | Sender individual; receiver individual",
+      "n": 441,
+      "exact_cdf_gap": 0.0884353741496599,
+      "real_median_usd": 59.98,
+      "generated_median_usd": 41.61,
+      "median_relative_error": -0.30626875625208405
+    },
+    {
+      "family": "Country and types",
+      "group": "PE | Sender business; receiver individual",
+      "n": 620,
+      "exact_cdf_gap": 0.06451612903225812,
+      "real_median_usd": 394.42,
+      "generated_median_usd": 349.71000000000004,
+      "median_relative_error": -0.11335632067339374
+    },
+    {
+      "family": "Country and types",
+      "group": "PG | Sender business; receiver individual",
+      "n": 450,
+      "exact_cdf_gap": 0.03555555555555556,
+      "real_median_usd": 304.235,
+      "generated_median_usd": 331.37,
+      "median_relative_error": 0.08919092149161001
+    },
+    {
+      "family": "Country and types",
+      "group": "PH | Sender business; receiver individual",
+      "n": 1181,
+      "exact_cdf_gap": 0.03979678238780693,
+      "real_median_usd": 355.18,
+      "generated_median_usd": 410.99,
+      "median_relative_error": 0.1571315952474801
+    },
+    {
+      "family": "Country and types",
+      "group": "PH | Sender business; receiver business",
+      "n": 440,
+      "exact_cdf_gap": 0.0840909090909091,
+      "real_median_usd": 2427.315,
+      "generated_median_usd": 2443.8149999999996,
+      "median_relative_error": 0.0067976344232205665
+    },
+    {
+      "family": "Country and types",
+      "group": "PL | Sender individual; receiver individual",
+      "n": 1961,
+      "exact_cdf_gap": 0.04283528811830695,
+      "real_median_usd": 218.93,
+      "generated_median_usd": 183.08,
+      "median_relative_error": -0.16375097062988164
+    },
+    {
+      "family": "Country and types",
+      "group": "PL | Sender individual; receiver business",
+      "n": 904,
+      "exact_cdf_gap": 0.03761061946902655,
+      "real_median_usd": 1408.44,
+      "generated_median_usd": 1387.73,
+      "median_relative_error": -0.01470421175200931
+    },
+    {
+      "family": "Country and types",
+      "group": "PL | Sender business; receiver individual",
+      "n": 6672,
+      "exact_cdf_gap": 0.013489208633093552,
+      "real_median_usd": 1774.345,
+      "generated_median_usd": 1735.6350000000002,
+      "median_relative_error": -0.02181650130047974
+    },
+    {
+      "family": "Country and types",
+      "group": "PL | Sender business; receiver business",
+      "n": 3098,
+      "exact_cdf_gap": 0.030342156229825723,
+      "real_median_usd": 13369.935000000001,
+      "generated_median_usd": 12358.895,
+      "median_relative_error": -0.07562041251509455
+    },
+    {
+      "family": "Country and types",
+      "group": "PR | Sender individual; receiver individual",
+      "n": 740,
+      "exact_cdf_gap": 0.05135135135135138,
+      "real_median_usd": 510.435,
+      "generated_median_usd": 509.85,
+      "median_relative_error": -0.0011460812836110446
+    },
+    {
+      "family": "Country and types",
+      "group": "PR | Sender individual; receiver business",
+      "n": 334,
+      "exact_cdf_gap": 0.056886227544910156,
+      "real_median_usd": 3960.3050000000003,
+      "generated_median_usd": 3585.5,
+      "median_relative_error": -0.09464043804706967
+    },
+    {
+      "family": "Country and types",
+      "group": "PR | Sender business; receiver individual",
+      "n": 2102,
+      "exact_cdf_gap": 0.012844909609895372,
+      "real_median_usd": 4285.075,
+      "generated_median_usd": 4301.165,
+      "median_relative_error": 0.0037548934382711785
+    },
+    {
+      "family": "Country and types",
+      "group": "PR | Sender business; receiver business",
+      "n": 816,
+      "exact_cdf_gap": 0.033088235294117696,
+      "real_median_usd": 32511.184999999998,
+      "generated_median_usd": 29935.18,
+      "median_relative_error": -0.0792344234761051
+    },
+    {
+      "family": "Country and types",
+      "group": "PT | Sender individual; receiver individual",
+      "n": 937,
+      "exact_cdf_gap": 0.030949839914621136,
+      "real_median_usd": 202.27,
+      "generated_median_usd": 210.89,
+      "median_relative_error": 0.04261630493894297
+    },
+    {
+      "family": "Country and types",
+      "group": "PT | Sender individual; receiver business",
+      "n": 411,
+      "exact_cdf_gap": 0.06082725060827254,
+      "real_median_usd": 1238.32,
+      "generated_median_usd": 1592.74,
+      "median_relative_error": 0.28621034950578217
+    },
+    {
+      "family": "Country and types",
+      "group": "PT | Sender business; receiver individual",
+      "n": 2515,
+      "exact_cdf_gap": 0.040954274353876774,
+      "real_median_usd": 1425.65,
+      "generated_median_usd": 1304.39,
+      "median_relative_error": -0.08505593939606493
+    },
+    {
+      "family": "Country and types",
+      "group": "PT | Sender business; receiver business",
+      "n": 1015,
+      "exact_cdf_gap": 0.040394088669950756,
+      "real_median_usd": 11691.91,
+      "generated_median_usd": 11206.44,
+      "median_relative_error": -0.041521872816331906
+    },
+    {
+      "family": "Country and types",
+      "group": "PY | Sender individual; receiver individual",
+      "n": 337,
+      "exact_cdf_gap": 0.03264094955489616,
+      "real_median_usd": 81.96,
+      "generated_median_usd": 78.83,
+      "median_relative_error": -0.03818936066373835
+    },
+    {
+      "family": "Country and types",
+      "group": "PY | Sender business; receiver individual",
+      "n": 2227,
+      "exact_cdf_gap": 0.019757521329142325,
+      "real_median_usd": 699.53,
+      "generated_median_usd": 673.97,
+      "median_relative_error": -0.03653881892127564
+    },
+    {
+      "family": "Country and types",
+      "group": "PY | Sender business; receiver business",
+      "n": 817,
+      "exact_cdf_gap": 0.04528763769889843,
+      "real_median_usd": 5517.5,
+      "generated_median_usd": 5739.14,
+      "median_relative_error": 0.040170367014046304
+    },
+    {
+      "family": "Country and types",
+      "group": "QA | Sender individual; receiver individual",
+      "n": 4365,
+      "exact_cdf_gap": 0.021764032073310402,
+      "real_median_usd": 625.42,
+      "generated_median_usd": 586.42,
+      "median_relative_error": -0.0623580953599181
+    },
+    {
+      "family": "Country and types",
+      "group": "QA | Sender individual; receiver business",
+      "n": 2365,
+      "exact_cdf_gap": 0.01606765327695564,
+      "real_median_usd": 4586.1,
+      "generated_median_usd": 4563.43,
+      "median_relative_error": -0.0049431979241622015
+    },
+    {
+      "family": "Country and types",
+      "group": "QA | Sender business; receiver individual",
+      "n": 7985,
+      "exact_cdf_gap": 0.016155291170945524,
+      "real_median_usd": 3155.2,
+      "generated_median_usd": 3096.92,
+      "median_relative_error": -0.018471095334685494
+    },
+    {
+      "family": "Country and types",
+      "group": "QA | Sender business; receiver business",
+      "n": 4127,
+      "exact_cdf_gap": 0.015992246183668568,
+      "real_median_usd": 26573.86,
+      "generated_median_usd": 25284.57,
+      "median_relative_error": -0.048517227079543646
+    },
+    {
+      "family": "Country and types",
+      "group": "RO | Sender individual; receiver individual",
+      "n": 1305,
+      "exact_cdf_gap": 0.04750957854406129,
+      "real_median_usd": 202.07,
+      "generated_median_usd": 183.8,
+      "median_relative_error": -0.09041421289652096
+    },
+    {
+      "family": "Country and types",
+      "group": "RO | Sender individual; receiver business",
+      "n": 522,
+      "exact_cdf_gap": 0.04406130268199235,
+      "real_median_usd": 1850.43,
+      "generated_median_usd": 1526.24,
+      "median_relative_error": -0.17519711634593038
+    },
+    {
+      "family": "Country and types",
+      "group": "RO | Sender business; receiver individual",
+      "n": 5559,
+      "exact_cdf_gap": 0.02320561252023745,
+      "real_median_usd": 2047.95,
+      "generated_median_usd": 1980.91,
+      "median_relative_error": -0.032735174198588846
+    },
+    {
+      "family": "Country and types",
+      "group": "RO | Sender business; receiver business",
+      "n": 2216,
+      "exact_cdf_gap": 0.020758122743682383,
+      "real_median_usd": 15496.055,
+      "generated_median_usd": 15085.150000000001,
+      "median_relative_error": -0.026516748940294765
+    },
+    {
+      "family": "Country and types",
+      "group": "RU | Sender individual; receiver individual",
+      "n": 2890,
+      "exact_cdf_gap": 0.01972318339100343,
+      "real_median_usd": 152.885,
+      "generated_median_usd": 160.635,
+      "median_relative_error": 0.05069169637309079
+    },
+    {
+      "family": "Country and types",
+      "group": "RU | Sender individual; receiver business",
+      "n": 1158,
+      "exact_cdf_gap": 0.02677029360967187,
+      "real_median_usd": 1160.655,
+      "generated_median_usd": 1159.455,
+      "median_relative_error": -0.0010338989622239447
+    },
+    {
+      "family": "Country and types",
+      "group": "RU | Sender business; receiver individual",
+      "n": 15312,
+      "exact_cdf_gap": 0.01469435736677116,
+      "real_median_usd": 1215.64,
+      "generated_median_usd": 1212.79,
+      "median_relative_error": -0.0023444440788392695
+    },
+    {
+      "family": "Country and types",
+      "group": "RU | Sender business; receiver business",
+      "n": 6170,
+      "exact_cdf_gap": 0.01799027552674226,
+      "real_median_usd": 9733.29,
+      "generated_median_usd": 9617.635,
+      "median_relative_error": -0.011882415914865385
+    },
+    {
+      "family": "Country and types",
+      "group": "SA | Sender individual; receiver individual",
+      "n": 3447,
+      "exact_cdf_gap": 0.022918479837539918,
+      "real_median_usd": 314.15,
+      "generated_median_usd": 326.8,
+      "median_relative_error": 0.040267388190355025
+    },
+    {
+      "family": "Country and types",
+      "group": "SA | Sender individual; receiver business",
+      "n": 1510,
+      "exact_cdf_gap": 0.0298013245033113,
+      "real_median_usd": 2423.9449999999997,
+      "generated_median_usd": 2364.0950000000003,
+      "median_relative_error": -0.024691154295992446
+    },
+    {
+      "family": "Country and types",
+      "group": "SA | Sender business; receiver individual",
+      "n": 17201,
+      "exact_cdf_gap": 0.0066275216557177,
+      "real_median_usd": 2678.73,
+      "generated_median_usd": 2659.28,
+      "median_relative_error": -0.007260903487846804
+    },
+    {
+      "family": "Country and types",
+      "group": "SA | Sender business; receiver business",
+      "n": 7484,
+      "exact_cdf_gap": 0.007482629609834368,
+      "real_median_usd": 20056.715,
+      "generated_median_usd": 20094.355,
+      "median_relative_error": 0.001876678209766558
+    },
+    {
+      "family": "Country and types",
+      "group": "SE | Sender individual; receiver individual",
+      "n": 1582,
+      "exact_cdf_gap": 0.036662452591656125,
+      "real_median_usd": 585.3199999999999,
+      "generated_median_usd": 630.075,
+      "median_relative_error": 0.07646244789175172
+    },
+    {
+      "family": "Country and types",
+      "group": "SE | Sender individual; receiver business",
+      "n": 743,
+      "exact_cdf_gap": 0.02557200538358008,
+      "real_median_usd": 5196.97,
+      "generated_median_usd": 4958.15,
+      "median_relative_error": -0.0459536999443908
+    },
+    {
+      "family": "Country and types",
+      "group": "SE | Sender business; receiver individual",
+      "n": 6273,
+      "exact_cdf_gap": 0.014506615654391875,
+      "real_median_usd": 4184.67,
+      "generated_median_usd": 3942.34,
+      "median_relative_error": -0.05790898684962009
+    },
+    {
+      "family": "Country and types",
+      "group": "SE | Sender business; receiver business",
+      "n": 2835,
+      "exact_cdf_gap": 0.01410934744268083,
+      "real_median_usd": 31754.3,
+      "generated_median_usd": 31076.64,
+      "median_relative_error": -0.02134073180640106
+    },
+    {
+      "family": "Country and types",
+      "group": "SG | Sender individual; receiver individual",
+      "n": 16698,
+      "exact_cdf_gap": 0.00844412504491554,
+      "real_median_usd": 685.86,
+      "generated_median_usd": 680.04,
+      "median_relative_error": -0.00848569678943234
+    },
+    {
+      "family": "Country and types",
+      "group": "SG | Sender individual; receiver business",
+      "n": 6926,
+      "exact_cdf_gap": 0.013716430840311933,
+      "real_median_usd": 4748.21,
+      "generated_median_usd": 4869.025,
+      "median_relative_error": 0.025444325335231444
+    },
+    {
+      "family": "Country and types",
+      "group": "SG | Sender business; receiver individual",
+      "n": 63381,
+      "exact_cdf_gap": 0.008425237847304368,
+      "real_median_usd": 5704.59,
+      "generated_median_usd": 5496.88,
+      "median_relative_error": -0.03641103041585814
+    },
+    {
+      "family": "Country and types",
+      "group": "SG | Sender business; receiver business",
+      "n": 25885,
+      "exact_cdf_gap": 0.012053312729379984,
+      "real_median_usd": 42900.3,
+      "generated_median_usd": 40709.56,
+      "median_relative_error": -0.05106584336240083
+    },
+    {
+      "family": "Country and types",
+      "group": "SI | Sender business; receiver individual",
+      "n": 4441,
+      "exact_cdf_gap": 0.027246115739698318,
+      "real_median_usd": 1917.35,
+      "generated_median_usd": 1717.88,
+      "median_relative_error": -0.10403421388896128
+    },
+    {
+      "family": "Country and types",
+      "group": "SI | Sender business; receiver business",
+      "n": 2139,
+      "exact_cdf_gap": 0.027115474520804095,
+      "real_median_usd": 13744.79,
+      "generated_median_usd": 15157.73,
+      "median_relative_error": 0.10279822390884097
+    },
+    {
+      "family": "Country and types",
+      "group": "SK | Sender individual; receiver individual",
+      "n": 421,
+      "exact_cdf_gap": 0.061757719714964354,
+      "real_median_usd": 154.85,
+      "generated_median_usd": 213.43,
+      "median_relative_error": 0.37830158217629983
+    },
+    {
+      "family": "Country and types",
+      "group": "SK | Sender business; receiver individual",
+      "n": 1321,
+      "exact_cdf_gap": 0.05526116578349738,
+      "real_median_usd": 1876.73,
+      "generated_median_usd": 1764.36,
+      "median_relative_error": -0.059875421610993684
+    },
+    {
+      "family": "Country and types",
+      "group": "SK | Sender business; receiver business",
+      "n": 439,
+      "exact_cdf_gap": 0.08656036446469248,
+      "real_median_usd": 10920.43,
+      "generated_median_usd": 8555.74,
+      "median_relative_error": -0.21653817661026176
+    },
+    {
+      "family": "Country and types",
+      "group": "SM | Sender individual; receiver individual",
+      "n": 617,
+      "exact_cdf_gap": 0.06482982171799023,
+      "real_median_usd": 275.25,
+      "generated_median_usd": 313.41,
+      "median_relative_error": 0.13863760217983656
+    },
+    {
+      "family": "Country and types",
+      "group": "SM | Sender individual; receiver business",
+      "n": 398,
+      "exact_cdf_gap": 0.10552763819095473,
+      "real_median_usd": 2066.78,
+      "generated_median_usd": 3316.93,
+      "median_relative_error": 0.6048781195869901
+    },
+    {
+      "family": "Country and types",
+      "group": "SM | Sender business; receiver individual",
+      "n": 768,
+      "exact_cdf_gap": 0.04296875,
+      "real_median_usd": 2469.52,
+      "generated_median_usd": 2071.635,
+      "median_relative_error": -0.16111835498396443
+    },
+    {
+      "family": "Country and types",
+      "group": "SN | Sender business; receiver individual",
+      "n": 1999,
+      "exact_cdf_gap": 0.01600800400200103,
+      "real_median_usd": 94.75,
+      "generated_median_usd": 96.08,
+      "median_relative_error": 0.014036939313984087
+    },
+    {
+      "family": "Country and types",
+      "group": "SN | Sender business; receiver business",
+      "n": 1022,
+      "exact_cdf_gap": 0.03522504892367906,
+      "real_median_usd": 668.4200000000001,
+      "generated_median_usd": 640.605,
+      "median_relative_error": -0.04161305765835854
+    },
+    {
+      "family": "Country and types",
+      "group": "SX | Sender individual; receiver individual",
+      "n": 342,
+      "exact_cdf_gap": 0.049707602339181256,
+      "real_median_usd": 264.41499999999996,
+      "generated_median_usd": 256.58,
+      "median_relative_error": -0.029631450560671624
+    },
+    {
+      "family": "Country and types",
+      "group": "SX | Sender business; receiver individual",
+      "n": 2161,
+      "exact_cdf_gap": 0.020823692734844967,
+      "real_median_usd": 1623.81,
+      "generated_median_usd": 1621.68,
+      "median_relative_error": -0.0013117298206070105
+    },
+    {
+      "family": "Country and types",
+      "group": "SX | Sender business; receiver business",
+      "n": 626,
+      "exact_cdf_gap": 0.030351437699680517,
+      "real_median_usd": 10263.82,
+      "generated_median_usd": 10246.455,
+      "median_relative_error": -0.0016918652119776167
+    },
+    {
+      "family": "Country and types",
+      "group": "TH | Sender business; receiver individual",
+      "n": 1666,
+      "exact_cdf_gap": 0.04801920768307322,
+      "real_median_usd": 726.19,
+      "generated_median_usd": 595.7449999999999,
+      "median_relative_error": -0.17962929811757278
+    },
+    {
+      "family": "Country and types",
+      "group": "TH | Sender business; receiver business",
+      "n": 707,
+      "exact_cdf_gap": 0.03536067892503536,
+      "real_median_usd": 5046.35,
+      "generated_median_usd": 5431.75,
+      "median_relative_error": 0.07637203127012593
+    },
+    {
+      "family": "Country and types",
+      "group": "TL | Sender business; receiver individual",
+      "n": 383,
+      "exact_cdf_gap": 0.041775456919060094,
+      "real_median_usd": 50.0,
+      "generated_median_usd": 48.6,
+      "median_relative_error": -0.028000000000000025
+    },
+    {
+      "family": "Country and types",
+      "group": "TN | Sender business; receiver individual",
+      "n": 346,
+      "exact_cdf_gap": 0.08092485549132955,
+      "real_median_usd": 283.115,
+      "generated_median_usd": 273.87,
+      "median_relative_error": -0.03265457499602642
+    },
+    {
+      "family": "Country and types",
+      "group": "TR | Sender individual; receiver individual",
+      "n": 1879,
+      "exact_cdf_gap": 0.03618946248004251,
+      "real_median_usd": 125.23,
+      "generated_median_usd": 119.89,
+      "median_relative_error": -0.04264153956719641
+    },
+    {
+      "family": "Country and types",
+      "group": "TR | Sender individual; receiver business",
+      "n": 832,
+      "exact_cdf_gap": 0.046875,
+      "real_median_usd": 912.485,
+      "generated_median_usd": 780.22,
+      "median_relative_error": -0.14495032795059648
+    },
+    {
+      "family": "Country and types",
+      "group": "TR | Sender business; receiver individual",
+      "n": 10058,
+      "exact_cdf_gap": 0.013024458142771922,
+      "real_median_usd": 904.795,
+      "generated_median_usd": 881.45,
+      "median_relative_error": -0.02580142463209889
+    },
+    {
+      "family": "Country and types",
+      "group": "TR | Sender business; receiver business",
+      "n": 4082,
+      "exact_cdf_gap": 0.012003919647231742,
+      "real_median_usd": 6553.905000000001,
+      "generated_median_usd": 6858.925,
+      "median_relative_error": 0.04654019245014984
+    },
+    {
+      "family": "Country and types",
+      "group": "TV | Sender business; receiver individual",
+      "n": 543,
+      "exact_cdf_gap": 0.036832412523020275,
+      "real_median_usd": 619.79,
+      "generated_median_usd": 656.76,
+      "median_relative_error": 0.05964923603155903
+    },
+    {
+      "family": "Country and types",
+      "group": "TW | Sender individual; receiver individual",
+      "n": 1554,
+      "exact_cdf_gap": 0.05148005148005147,
+      "real_median_usd": 49.365,
+      "generated_median_usd": 55.135000000000005,
+      "median_relative_error": 0.11688443229008416
+    },
+    {
+      "family": "Country and types",
+      "group": "TW | Sender individual; receiver business",
+      "n": 971,
+      "exact_cdf_gap": 0.0669412976313079,
+      "real_median_usd": 311.16,
+      "generated_median_usd": 401.73,
+      "median_relative_error": 0.2910721172387196
+    },
+    {
+      "family": "Country and types",
+      "group": "TW | Sender business; receiver individual",
+      "n": 5861,
+      "exact_cdf_gap": 0.018938747653983956,
+      "real_median_usd": 488.19,
+      "generated_median_usd": 511.25,
+      "median_relative_error": 0.04723570740900063
+    },
+    {
+      "family": "Country and types",
+      "group": "TW | Sender business; receiver business",
+      "n": 2937,
+      "exact_cdf_gap": 0.02281239359891052,
+      "real_median_usd": 3903.54,
+      "generated_median_usd": 3505.03,
+      "median_relative_error": -0.10208938553210667
+    },
+    {
+      "family": "Country and types",
+      "group": "UA | Sender individual; receiver individual",
+      "n": 7420,
+      "exact_cdf_gap": 0.010781671159029615,
+      "real_median_usd": 32.93,
+      "generated_median_usd": 33.125,
+      "median_relative_error": 0.005921651989067689
+    },
+    {
+      "family": "Country and types",
+      "group": "UA | Sender individual; receiver business",
+      "n": 3098,
+      "exact_cdf_gap": 0.03873466752743704,
+      "real_median_usd": 236.03,
+      "generated_median_usd": 232.52,
+      "median_relative_error": -0.01487099097572342
+    },
+    {
+      "family": "Country and types",
+      "group": "UA | Sender business; receiver individual",
+      "n": 7579,
+      "exact_cdf_gap": 0.01965958569732157,
+      "real_median_usd": 382.98,
+      "generated_median_usd": 351.25,
+      "median_relative_error": -0.08285027938795764
+    },
+    {
+      "family": "Country and types",
+      "group": "UA | Sender business; receiver business",
+      "n": 2960,
+      "exact_cdf_gap": 0.023310810810810823,
+      "real_median_usd": 2330.45,
+      "generated_median_usd": 2325.51,
+      "median_relative_error": -0.002119762277671522
+    },
+    {
+      "family": "Country and types",
+      "group": "UG | Sender business; receiver individual",
+      "n": 1482,
+      "exact_cdf_gap": 0.03306342780026994,
+      "real_median_usd": 59.97,
+      "generated_median_usd": 55.495000000000005,
+      "median_relative_error": -0.07462064365516086
+    },
+    {
+      "family": "Country and types",
+      "group": "UG | Sender business; receiver business",
+      "n": 619,
+      "exact_cdf_gap": 0.03231017770597733,
+      "real_median_usd": 431.77,
+      "generated_median_usd": 403.0,
+      "median_relative_error": -0.06663269796419391
+    },
+    {
+      "family": "Country and types",
+      "group": "US | Sender individual; receiver individual",
+      "n": 63376,
+      "exact_cdf_gap": 0.005806614491290052,
+      "real_median_usd": 784.525,
+      "generated_median_usd": 763.0,
+      "median_relative_error": -0.027436984162391265
+    },
+    {
+      "family": "Country and types",
+      "group": "US | Sender individual; receiver business",
+      "n": 26663,
+      "exact_cdf_gap": 0.00618835089824854,
+      "real_median_usd": 5655.89,
+      "generated_median_usd": 5621.98,
+      "median_relative_error": -0.00599551971484602
+    },
+    {
+      "family": "Country and types",
+      "group": "US | Sender business; receiver individual",
+      "n": 260226,
+      "exact_cdf_gap": 0.005625879043600568,
+      "real_median_usd": 6000.0,
+      "generated_median_usd": 5868.53,
+      "median_relative_error": -0.021911666666666663
+    },
+    {
+      "family": "Country and types",
+      "group": "US | Sender business; receiver business",
+      "n": 111524,
+      "exact_cdf_gap": 0.005550374807216429,
+      "real_median_usd": 46093.82,
+      "generated_median_usd": 45729.57,
+      "median_relative_error": -0.007902360880482462
+    },
+    {
+      "family": "Country and types",
+      "group": "UY | Sender business; receiver individual",
+      "n": 1084,
+      "exact_cdf_gap": 0.024907749077490826,
+      "real_median_usd": 2327.705,
+      "generated_median_usd": 2347.13,
+      "median_relative_error": 0.00834512964486489
+    },
+    {
+      "family": "Country and types",
+      "group": "UY | Sender business; receiver business",
+      "n": 625,
+      "exact_cdf_gap": 0.03520000000000001,
+      "real_median_usd": 15829.68,
+      "generated_median_usd": 17302.7,
+      "median_relative_error": 0.09305431316362678
+    },
+    {
+      "family": "Country and types",
+      "group": "VG | Sender individual; receiver individual",
+      "n": 669,
+      "exact_cdf_gap": 0.03139013452914807,
+      "real_median_usd": 134.09,
+      "generated_median_usd": 125.73,
+      "median_relative_error": -0.06234618539786707
+    },
+    {
+      "family": "Country and types",
+      "group": "VG | Sender business; receiver individual",
+      "n": 360,
+      "exact_cdf_gap": 0.07777777777777778,
+      "real_median_usd": 991.5,
+      "generated_median_usd": 1123.6100000000001,
+      "median_relative_error": 0.1332425617750883
+    },
+    {
+      "family": "Country and types",
+      "group": "VN | Sender individual; receiver individual",
+      "n": 899,
+      "exact_cdf_gap": 0.024471635150166815,
+      "real_median_usd": 37.06,
+      "generated_median_usd": 36.27,
+      "median_relative_error": -0.02131678359417155
+    },
+    {
+      "family": "Country and types",
+      "group": "VN | Sender individual; receiver business",
+      "n": 438,
+      "exact_cdf_gap": 0.07077625570776258,
+      "real_median_usd": 286.77,
+      "generated_median_usd": 331.13,
+      "median_relative_error": 0.15468842626495105
+    },
+    {
+      "family": "Country and types",
+      "group": "VN | Sender business; receiver individual",
+      "n": 5130,
+      "exact_cdf_gap": 0.024171539961013677,
+      "real_median_usd": 278.98,
+      "generated_median_usd": 301.29,
+      "median_relative_error": 0.0799698903147179
+    },
+    {
+      "family": "Country and types",
+      "group": "VN | Sender business; receiver business",
+      "n": 2394,
+      "exact_cdf_gap": 0.04553049289891403,
+      "real_median_usd": 2348.19,
+      "generated_median_usd": 1929.855,
+      "median_relative_error": -0.17815210864538222
+    },
+    {
+      "family": "Country and types",
+      "group": "WF | Sender business; receiver individual",
+      "n": 392,
+      "exact_cdf_gap": 0.058673469387755195,
+      "real_median_usd": 337.095,
+      "generated_median_usd": 371.84000000000003,
+      "median_relative_error": 0.10307183434936729
+    },
+    {
+      "family": "Country and types",
+      "group": "XK | Sender business; receiver individual",
+      "n": 1299,
+      "exact_cdf_gap": 0.02617397998460358,
+      "real_median_usd": 834.9,
+      "generated_median_usd": 854.25,
+      "median_relative_error": 0.023176428314768183
+    },
+    {
+      "family": "Country and types",
+      "group": "XK | Sender business; receiver business",
+      "n": 479,
+      "exact_cdf_gap": 0.056367432150313146,
+      "real_median_usd": 9302.74,
+      "generated_median_usd": 7492.68,
+      "median_relative_error": -0.19457278178257154
+    },
+    {
+      "family": "Country and types",
+      "group": "ZA | Sender individual; receiver individual",
+      "n": 1409,
+      "exact_cdf_gap": 0.024130589070262554,
+      "real_median_usd": 60.27,
+      "generated_median_usd": 58.72,
+      "median_relative_error": -0.025717604114816717
+    },
+    {
+      "family": "Country and types",
+      "group": "ZA | Sender individual; receiver business",
+      "n": 598,
+      "exact_cdf_gap": 0.07023411371237454,
+      "real_median_usd": 541.855,
+      "generated_median_usd": 413.995,
+      "median_relative_error": -0.23596718679351492
+    },
+    {
+      "family": "Country and types",
+      "group": "ZA | Sender business; receiver individual",
+      "n": 8119,
+      "exact_cdf_gap": 0.020445867717699184,
+      "real_median_usd": 529.67,
+      "generated_median_usd": 569.29,
+      "median_relative_error": 0.07480129137009839
+    },
+    {
+      "family": "Country and types",
+      "group": "ZA | Sender business; receiver business",
+      "n": 3302,
+      "exact_cdf_gap": 0.014233797698364636,
+      "real_median_usd": 4221.71,
+      "generated_median_usd": 4252.59,
+      "median_relative_error": 0.007314571583552754
+    },
+    {
+      "family": "Currency",
+      "group": "AED",
+      "n": 27882,
+      "exact_cdf_gap": 0.0060612581593859835,
+      "real_median_usd": 4164.345,
+      "generated_median_usd": 4188.0,
+      "median_relative_error": 0.00568036509943326
+    },
+    {
+      "family": "Currency",
+      "group": "ALL",
+      "n": 6974,
+      "exact_cdf_gap": 0.01907083452824776,
+      "real_median_usd": 801.21,
+      "generated_median_usd": 731.345,
+      "median_relative_error": -0.08719936096653813
+    },
+    {
+      "family": "Currency",
+      "group": "ARS",
+      "n": 13557,
+      "exact_cdf_gap": 0.014457475842738154,
+      "real_median_usd": 1115.13,
+      "generated_median_usd": 1075.83,
+      "median_relative_error": -0.03524252777703063
+    },
+    {
+      "family": "Currency",
+      "group": "AUD",
+      "n": 47938,
+      "exact_cdf_gap": 0.00461012140681713,
+      "real_median_usd": 4625.36,
+      "generated_median_usd": 4649.280000000001,
+      "median_relative_error": 0.005171489354342418
+    },
+    {
+      "family": "Currency",
+      "group": "BBD",
+      "n": 6875,
+      "exact_cdf_gap": 0.009454545454545438,
+      "real_median_usd": 1941.91,
+      "generated_median_usd": 1882.98,
+      "median_relative_error": -0.030346411522676142
+    },
+    {
+      "family": "Currency",
+      "group": "BHD",
+      "n": 10128,
+      "exact_cdf_gap": 0.021129541864138957,
+      "real_median_usd": 2603.935,
+      "generated_median_usd": 2434.71,
+      "median_relative_error": -0.06498818134861273
+    },
+    {
+      "family": "Currency",
+      "group": "BRL",
+      "n": 5756,
+      "exact_cdf_gap": 0.019284225156358525,
+      "real_median_usd": 957.605,
+      "generated_median_usd": 952.565,
+      "median_relative_error": -0.0052631304138971435
+    },
+    {
+      "family": "Currency",
+      "group": "BSD",
+      "n": 9322,
+      "exact_cdf_gap": 0.009332761210040674,
+      "real_median_usd": 3521.8050000000003,
+      "generated_median_usd": 3646.3,
+      "median_relative_error": 0.03534977092712399
+    },
+    {
+      "family": "Currency",
+      "group": "BWP",
+      "n": 7360,
+      "exact_cdf_gap": 0.012771739130434778,
+      "real_median_usd": 956.71,
+      "generated_median_usd": 983.1199999999999,
+      "median_relative_error": 0.027605021375338268
+    },
+    {
+      "family": "Currency",
+      "group": "CAD",
+      "n": 32598,
+      "exact_cdf_gap": 0.004938953310018979,
+      "real_median_usd": 4644.120000000001,
+      "generated_median_usd": 4725.605,
+      "median_relative_error": 0.017545842915342114
+    },
+    {
+      "family": "Currency",
+      "group": "CHF",
+      "n": 232826,
+      "exact_cdf_gap": 0.004849114789585357,
+      "real_median_usd": 6188.785,
+      "generated_median_usd": 6189.02,
+      "median_relative_error": 3.797191209597983e-05
+    },
+    {
+      "family": "Currency",
+      "group": "CLP",
+      "n": 8052,
+      "exact_cdf_gap": 0.009687034277198192,
+      "real_median_usd": 1090.475,
+      "generated_median_usd": 1101.81,
+      "median_relative_error": 0.010394552832481363
+    },
+    {
+      "family": "Currency",
+      "group": "CNY",
+      "n": 93411,
+      "exact_cdf_gap": 0.006091359689972264,
+      "real_median_usd": 1367.48,
+      "generated_median_usd": 1327.36,
+      "median_relative_error": -0.029338637493784292
+    },
+    {
+      "family": "Currency",
+      "group": "COP",
+      "n": 7971,
+      "exact_cdf_gap": 0.011165474846317913,
+      "real_median_usd": 618.69,
+      "generated_median_usd": 626.69,
+      "median_relative_error": 0.012930546800497877
+    },
+    {
+      "family": "Currency",
+      "group": "CZK",
+      "n": 8941,
+      "exact_cdf_gap": 0.013980539089587296,
+      "real_median_usd": 2512.69,
+      "generated_median_usd": 2437.44,
+      "median_relative_error": -0.029947984033048214
+    },
+    {
+      "family": "Currency",
+      "group": "DKK",
+      "n": 10907,
+      "exact_cdf_gap": 0.02191253323553677,
+      "real_median_usd": 6594.04,
+      "generated_median_usd": 6026.26,
+      "median_relative_error": -0.08610502817695975
+    },
+    {
+      "family": "Currency",
+      "group": "EUR",
+      "n": 925793,
+      "exact_cdf_gap": 0.003912321652896483,
+      "real_median_usd": 4615.42,
+      "generated_median_usd": 4564.97,
+      "median_relative_error": -0.010930749530920214
+    },
+    {
+      "family": "Currency",
+      "group": "GBP",
+      "n": 251839,
+      "exact_cdf_gap": 0.005594844325144233,
+      "real_median_usd": 3606.97,
+      "generated_median_usd": 3564.91,
+      "median_relative_error": -0.011660756812504669
+    },
+    {
+      "family": "Currency",
+      "group": "HKD",
+      "n": 56679,
+      "exact_cdf_gap": 0.005045960585049136,
+      "real_median_usd": 4768.78,
+      "generated_median_usd": 4746.21,
+      "median_relative_error": -0.004732866687077175
+    },
+    {
+      "family": "Currency",
+      "group": "HUF",
+      "n": 7867,
+      "exact_cdf_gap": 0.012584212533367223,
+      "real_median_usd": 3253.96,
+      "generated_median_usd": 3229.15,
+      "median_relative_error": -0.0076245559257027695
+    },
+    {
+      "family": "Currency",
+      "group": "ILS",
+      "n": 14115,
+      "exact_cdf_gap": 0.015586255756287637,
+      "real_median_usd": 3314.37,
+      "generated_median_usd": 3530.72,
+      "median_relative_error": 0.0652763571960886
+    },
+    {
+      "family": "Currency",
+      "group": "INR",
+      "n": 14371,
+      "exact_cdf_gap": 0.007863057546447783,
+      "real_median_usd": 357.26,
+      "generated_median_usd": 369.34,
+      "median_relative_error": 0.033812909365728006
+    },
+    {
+      "family": "Currency",
+      "group": "JPY",
+      "n": 53101,
+      "exact_cdf_gap": 0.007721135195194073,
+      "real_median_usd": 2768.2,
+      "generated_median_usd": 2684.09,
+      "median_relative_error": -0.030384365291525106
+    },
+    {
+      "family": "Currency",
+      "group": "KRW",
+      "n": 31408,
+      "exact_cdf_gap": 0.009551706571574115,
+      "real_median_usd": 2884.455,
+      "generated_median_usd": 2814.02,
+      "median_relative_error": -0.024418824353300672
+    },
+    {
+      "family": "Currency",
+      "group": "KWD",
+      "n": 5150,
+      "exact_cdf_gap": 0.02097087378640783,
+      "real_median_usd": 1770.895,
+      "generated_median_usd": 1750.47,
+      "median_relative_error": -0.011533716002360417
+    },
+    {
+      "family": "Currency",
+      "group": "KYD",
+      "n": 11734,
+      "exact_cdf_gap": 0.012868587012101584,
+      "real_median_usd": 9272.880000000001,
+      "generated_median_usd": 9015.080000000002,
+      "median_relative_error": -0.027801502877207396
+    },
+    {
+      "family": "Currency",
+      "group": "KZT",
+      "n": 6449,
+      "exact_cdf_gap": 0.016746782446890984,
+      "real_median_usd": 2049.39,
+      "generated_median_usd": 1985.04,
+      "median_relative_error": -0.03139958719423819
+    },
+    {
+      "family": "Currency",
+      "group": "MUR",
+      "n": 6277,
+      "exact_cdf_gap": 0.011470447666082517,
+      "real_median_usd": 324.69,
+      "generated_median_usd": 315.68,
+      "median_relative_error": -0.027749545720533453
+    },
+    {
+      "family": "Currency",
+      "group": "MXN",
+      "n": 5130,
+      "exact_cdf_gap": 0.025925925925925908,
+      "real_median_usd": 939.96,
+      "generated_median_usd": 808.41,
+      "median_relative_error": -0.13995276394740208
+    },
+    {
+      "family": "Currency",
+      "group": "MYR",
+      "n": 7902,
+      "exact_cdf_gap": 0.009491268033409272,
+      "real_median_usd": 1058.915,
+      "generated_median_usd": 1044.09,
+      "median_relative_error": -0.014000179428943826
+    },
+    {
+      "family": "Currency",
+      "group": "NZD",
+      "n": 8136,
+      "exact_cdf_gap": 0.01597836774827921,
+      "real_median_usd": 1859.52,
+      "generated_median_usd": 1818.47,
+      "median_relative_error": -0.022075589399414897
+    },
+    {
+      "family": "Currency",
+      "group": "PAB",
+      "n": 18228,
+      "exact_cdf_gap": 0.011191573403554977,
+      "real_median_usd": 1029.29,
+      "generated_median_usd": 996.5699999999999,
+      "median_relative_error": -0.031788903030244176
+    },
+    {
+      "family": "Currency",
+      "group": "PLN",
+      "n": 11591,
+      "exact_cdf_gap": 0.01250970580622901,
+      "real_median_usd": 2111.35,
+      "generated_median_usd": 2000.3,
+      "median_relative_error": -0.05259667984938543
+    },
+    {
+      "family": "Currency",
+      "group": "QAR",
+      "n": 17278,
+      "exact_cdf_gap": 0.012732955203148544,
+      "real_median_usd": 3395.495,
+      "generated_median_usd": 3214.205,
+      "median_relative_error": -0.05339133174986266
+    },
+    {
+      "family": "Currency",
+      "group": "RON",
+      "n": 8600,
+      "exact_cdf_gap": 0.01604651162790699,
+      "real_median_usd": 2270.3450000000003,
+      "generated_median_usd": 2181.5299999999997,
+      "median_relative_error": -0.03911960517013957
+    },
+    {
+      "family": "Currency",
+      "group": "RUB",
+      "n": 18840,
+      "exact_cdf_gap": 0.009129511677282376,
+      "real_median_usd": 1663.9299999999998,
+      "generated_median_usd": 1674.085,
+      "median_relative_error": 0.006103021160746014
+    },
+    {
+      "family": "Currency",
+      "group": "SAR",
+      "n": 28076,
+      "exact_cdf_gap": 0.007515315572018816,
+      "real_median_usd": 3295.575,
+      "generated_median_usd": 3305.71,
+      "median_relative_error": 0.0030753358670339015
+    },
+    {
+      "family": "Currency",
+      "group": "SEK",
+      "n": 9507,
+      "exact_cdf_gap": 0.010834122225728327,
+      "real_median_usd": 5300.81,
+      "generated_median_usd": 5055.88,
+      "median_relative_error": -0.04620614585318095
+    },
+    {
+      "family": "Currency",
+      "group": "SGD",
+      "n": 105841,
+      "exact_cdf_gap": 0.0056405362761122735,
+      "real_median_usd": 6416.65,
+      "generated_median_usd": 6265.39,
+      "median_relative_error": -0.023573048241683603
+    },
+    {
+      "family": "Currency",
+      "group": "TRY",
+      "n": 16125,
+      "exact_cdf_gap": 0.00992248062015505,
+      "real_median_usd": 1215.67,
+      "generated_median_usd": 1202.86,
+      "median_relative_error": -0.0105373991296982
+    },
+    {
+      "family": "Currency",
+      "group": "TWD",
+      "n": 10524,
+      "exact_cdf_gap": 0.010547320410490335,
+      "real_median_usd": 687.9300000000001,
+      "generated_median_usd": 686.87,
+      "median_relative_error": -0.001540854447400264
+    },
+    {
+      "family": "Currency",
+      "group": "UAH",
+      "n": 19973,
+      "exact_cdf_gap": 0.012166424673308973,
+      "real_median_usd": 230.76,
+      "generated_median_usd": 221.92,
+      "median_relative_error": -0.03830819899462645
+    },
+    {
+      "family": "Currency",
+      "group": "USD",
+      "n": 497570,
+      "exact_cdf_gap": 0.004218501919327933,
+      "real_median_usd": 6380.225,
+      "generated_median_usd": 6211.75,
+      "median_relative_error": -0.02640580857258179
+    },
+    {
+      "family": "Currency",
+      "group": "VND",
+      "n": 8063,
+      "exact_cdf_gap": 0.010169911943445409,
+      "real_median_usd": 416.08,
+      "generated_median_usd": 414.52,
+      "median_relative_error": -0.003749278984810589
+    },
+    {
+      "family": "Currency",
+      "group": "XCD",
+      "n": 5493,
+      "exact_cdf_gap": 0.020025486983433483,
+      "real_median_usd": 1014.19,
+      "generated_median_usd": 971.73,
+      "median_relative_error": -0.041865922558889435
+    },
+    {
+      "family": "Currency",
+      "group": "XOF",
+      "n": 6059,
+      "exact_cdf_gap": 0.009902624195411769,
+      "real_median_usd": 146.98,
+      "generated_median_usd": 151.95,
+      "median_relative_error": 0.03381412437066267
+    },
+    {
+      "family": "Currency",
+      "group": "ZAR",
+      "n": 12512,
+      "exact_cdf_gap": 0.012627877237851692,
+      "real_median_usd": 682.7349999999999,
+      "generated_median_usd": 733.9200000000001,
+      "median_relative_error": 0.0749705229701132
+    },
+    {
+      "family": "Week",
+      "group": "Week starting 2023-06-26 (UTC)",
+      "n": 99430,
+      "exact_cdf_gap": 0.004405109121995376,
+      "real_median_usd": 3973.76,
+      "generated_median_usd": 3975.075,
+      "median_relative_error": 0.0003309208407149544
+    },
+    {
+      "family": "Week",
+      "group": "Week starting 2023-07-03 (UTC)",
+      "n": 484541,
+      "exact_cdf_gap": 0.004067767227128344,
+      "real_median_usd": 3916.45,
+      "generated_median_usd": 3854.81,
+      "median_relative_error": -0.01573874299429323
+    },
+    {
+      "family": "Week",
+      "group": "Week starting 2023-07-10 (UTC)",
+      "n": 576812,
+      "exact_cdf_gap": 0.004049846397092993,
+      "real_median_usd": 3923.915,
+      "generated_median_usd": 3858.81,
+      "median_relative_error": -0.01659184768273525
+    },
+    {
+      "family": "Week",
+      "group": "Week starting 2023-07-17 (UTC)",
+      "n": 725217,
+      "exact_cdf_gap": 0.0036127117814392096,
+      "real_median_usd": 3872.3,
+      "generated_median_usd": 3809.28,
+      "median_relative_error": -0.016274565503705762
+    },
+    {
+      "family": "Week",
+      "group": "Week starting 2023-07-24 (UTC)",
+      "n": 912204,
+      "exact_cdf_gap": 0.00416354236552352,
+      "real_median_usd": 3876.9849999999997,
+      "generated_median_usd": 3810.8050000000003,
+      "median_relative_error": -0.017069965449956426
+    },
+    {
+      "family": "Week",
+      "group": "Week starting 2023-07-31 (UTC)",
+      "n": 2116,
+      "exact_cdf_gap": 0.042060491493383756,
+      "real_median_usd": 5581.889999999999,
+      "generated_median_usd": 5000.0,
+      "median_relative_error": -0.10424605286023181
+    }
+  ],
+  "tails": [
+    {
+      "check": "Quantile 0.001",
+      "real": 1.1231899999999997,
+      "generated": 1.08,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Quantile 0.01",
+      "real": 8.84,
+      "generated": 8.76,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Quantile 0.1",
+      "real": 132.37,
+      "generated": 130.5,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Quantile 0.5",
+      "real": 3898.1800000000003,
+      "generated": 3835.6949999999997,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Quantile 0.9",
+      "real": 98439.29000000001,
+      "generated": 97582.22100000005,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Quantile 0.99",
+      "real": 1244745.6063000048,
+      "generated": 1250634.8286000006,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Quantile 0.999",
+      "real": 8095972.766889858,
+      "generated": 8523858.0,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Exactly USD 0.01",
+      "real": 134.0,
+      "generated": 20.0,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "Below USD 1",
+      "real": 2334.0,
+      "generated": 2420.0,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    },
+    {
+      "check": "At least USD 1 million",
+      "real": 37324.0,
+      "generated": 37648.0,
+      "real_n": 2800320,
+      "generated_n": 2800320
+    }
+  ],
+  "shape": [
+    {
+      "check": "One significant digit, USD >= 100",
+      "real": 0.13238161559888578,
+      "generated": 0.13809029053634556,
+      "real_n": 473880,
+      "generated_n": 473538
+    },
+    {
+      "check": "One significant digit, non-USD >= 100",
+      "real": 0.1301685027011485,
+      "generated": 0.13622121996556089,
+      "real_n": 2107622,
+      "generated_n": 2104584
+    },
+    {
+      "check": "Whole USD amounts",
+      "real": 0.38612054585284483,
+      "generated": 0.39237293245171534,
+      "real_n": 497570,
+      "generated_n": 497570
+    }
+  ],
+  "spikes": [
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 1,
+      "real": 102,
+      "generated": 123,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 10,
+      "real": 818,
+      "generated": 680,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 100,
+      "real": 3883,
+      "generated": 3536,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 500,
+      "real": 4495,
+      "generated": 4159,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 1000,
+      "real": 9599,
+      "generated": 9109,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 5000,
+      "real": 6378,
+      "generated": 7066,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 10000,
+      "real": 10376,
+      "generated": 10256,
+      "n": 497570
+    },
+    {
+      "currency": "USD",
+      "local_amount_using_rate_mantissa": 50000,
+      "real": 3856,
+      "generated": 5111,
+      "n": 497570
+    },
+    {
+      "currency": "EUR",
+      "local_amount_using_rate_mantissa": 1000,
+      "real": 19297,
+      "generated": 18401,
+      "n": 925793
+    },
+    {
+      "currency": "EUR",
+      "local_amount_using_rate_mantissa": 5000,
+      "real": 11321,
+      "generated": 13140,
+      "n": 925793
+    },
+    {
+      "currency": "EUR",
+      "local_amount_using_rate_mantissa": 10000,
+      "real": 17360,
+      "generated": 16809,
+      "n": 925793
+    }
+  ],
+  "coverage": [
+    {
+      "reason": "Unlabelled July population",
+      "payments": 2897152
+    },
+    {
+      "reason": "No fitted sender-country level",
+      "payments": 3639
+    },
+    {
+      "reason": "No rate mantissa (among known country levels)",
+      "payments": 93193
+    },
+    {
+      "reason": "Full conditional cohort",
+      "payments": 2800320
+    },
+    {
+      "reason": "All account-half-1 July payments",
+      "payments": 1413445
+    },
+    {
+      "reason": "Paired rate robustness cohort",
+      "payments": 1326063
+    }
+  ],
+  "rate_pairs": {
+    "all_accounts": 6278,
+    "calibration_half": 4656
+  },
+  "held_out_rate_population": 1413445,
+  "conditions": [
+    "Observed July currency/day and customer/bank attributes",
+    "Rate mantissas estimated from contemporaneous amounts",
+    "Whole-unit rounding applied only to USD; absolute non-USD units remain unresolved",
+    "July already explored: robustness checks, not a new blind holdout",
+    "The full and account-split rate models share an identical paired comparison cohort"
+  ]
+}

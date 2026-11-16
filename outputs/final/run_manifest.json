@@ -1,0 +1,34 @@
+{
+  "notebook": "final_rules_rebuild.ipynb",
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491",
+    "archive_sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96"
+  },
+  "python": "3.14.0rc2",
+  "packages": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.6",
+    "duckdb": "1.5.4",
+    "ipython": "9.5.0"
+  },
+  "parent_revision": "3f476cd20e61c876748c3d8c6e8d3696c24ad0a7",
+  "notebook_source_sha256": "bf1d10f243438f6d894d45cdf0748ac2045c03cbf8a65dcfcc3d6523a72ec779",
+  "notebook_hash_scope": "Ordered cell types and sources; execution outputs excluded",
+  "helper_sha256": "4332f293085abe6c15852133ef3f5c027e35ca447a8694697f2e1597b901779a",
+  "train_end_exclusive_utc": "2023-07-01",
+  "evaluation": "July 2023, previously explored",
+  "seeds": [
+    2026,
+    7,
+    42
+  ],
+  "payments": 10000000,
+  "july_payments": 2899279,
+  "unlabelled_july": 2897152,
+  "format_followup_source_sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96",
+  "format_followup_validation": "Committed Jinyang artifact; its full scan was not independently rerun here"
+}

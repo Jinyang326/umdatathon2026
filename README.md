@@ -44,7 +44,15 @@ and agreement between path gaps and continuity flags.
 No cleaning is indicated by the checks completed so far. The original data
 has not been modified.
 
-Business rules have not yet been validated.
+Individual studies now support scoped structural and statistical rules. The final
+reconstruction reports accuracy, coverage, baselines, exceptions and unresolved
+mechanisms separately; it does not claim the complete generator is recovered.
+
+Start with `final_rules_rebuild.ipynb` and `amounts_rebuild_test.ipynb`.
+Both use `notebook_support.py` and export aggregate evidence. See
+[RECONSTRUCTION.md](RECONSTRUCTION.md) for the reproducible run, output definitions
+and validation conditions. Jinyang's completed R009/R010 formatting refinements
+retain **Supported / High within their explicit scopes**.
 
 ## Project Structure
 
@@ -59,8 +67,10 @@ umdatathon2026/
         └── swift_umdac_datathon_2026_fictitious_payment_data.zip
 ```
 
-Additional analysis notebooks and documentation will be introduced
-as the project develops.
+The repository also contains the R001–R020 studies, the R009/R010 formatting
+follow-up, the combined amount reconstruction, the final reconstruction and
+aggregate charts/results under `outputs/`. See `reviews/RULE_NUMBERS.md` for the
+16 November renumbering; dated reviews retain their original IDs.
 
 ## Dataset Setup
 
@@ -78,9 +88,10 @@ containing both competition documents and the dataset ZIP.
 Raw data is excluded from Git through `.gitignore`.
 Keep the original dataset unchanged.
 
-Notebooks locate the dataset relative to the project folder, so each team
-member can store the project in a different location. Start Jupyter from
-the project folder or one of its subfolders.
+The reconstruction notebooks also accept `DATATHON_DATA` pointing to the official
+CSV or ZIP. Set `DATATHON_WORK_DIR` to a scratch drive if necessary. Their shared
+loader fingerprints the source and verifies ZIP caches instead of silently using
+an old temporary CSV. Start those notebooks at the repository root.
 
 ## Environment Setup
 
@@ -95,7 +106,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+Install the pinned dependencies (the reconstruction run is tested with Python 3.14.0rc2):
 
 ```bash
 python -m pip install -r requirements.txt
@@ -154,10 +165,10 @@ Zero currency conversions are valid and require no cleaning.
 The anomaly label `CUSTOMER_RECALL` is present but not defined in the handout;
 its meaning should be clarified with the mentor.
 
-These checks do not establish that every record is correct. Duplicate detection,
-actual currency-code membership, and account/text consistency have not yet been
-checked. Large values, repeated payments, and anomaly labels are retained for
-investigation. The notebook does not modify the original dataset.
+The initial audit does not establish that every record is correct. Later rule
+notebooks investigate duplicate groups and account/text consistency; their scopes
+and exclusions are documented separately. Large values, repeated payments and
+anomaly labels are retained. Source data is not modified.
 
 The project now uses notebooks in place of the original Python script.
 Summary outputs can be retained to document findings. Review outputs before

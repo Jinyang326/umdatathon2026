@@ -1,0 +1,19 @@
+scope,model,seed,n,population,coverage,exact_cdf_gap
+Full conditional reconstruction,Level + bank + scatter,2026,2800320,2897152,0.9665768313157197,0.007062050051422686
+Full conditional reconstruction,Plus FX scale and rounding,2026,2800320,2897152,0.9665768313157197,0.0038117072334590274
+Full conditional reconstruction,Level + bank + scatter,7,2800320,2897152,0.9665768313157197,0.007237030053708182
+Full conditional reconstruction,Plus FX scale and rounding,7,2800320,2897152,0.9665768313157197,0.003497457433436185
+Full conditional reconstruction,Level + bank + scatter,42,2800320,2897152,0.9665768313157197,0.007348088789852603
+Full conditional reconstruction,Plus FX scale and rounding,42,2800320,2897152,0.9665768313157197,0.003817777968232211
+Held-out rate cohort: all-account rates,Level + bank + scatter,2026,1326063,1413445,0.938177997728953,0.007158030953280492
+Held-out rate cohort: all-account rates,Plus FX scale and rounding,2026,1326063,1413445,0.938177997728953,0.0038474793429875143
+Held-out rate cohort: all-account rates,Level + bank + scatter,7,1326063,1413445,0.938177997728953,0.007165572073121629
+Held-out rate cohort: all-account rates,Plus FX scale and rounding,7,1326063,1413445,0.938177997728953,0.003921382317431388
+Held-out rate cohort: all-account rates,Level + bank + scatter,42,1326063,1413445,0.938177997728953,0.007317148581930111
+Held-out rate cohort: all-account rates,Plus FX scale and rounding,42,1326063,1413445,0.938177997728953,0.0034349800876730396
+Held-out rate cohort: account-half-0 rates,Level + bank + scatter,2026,1326063,1413445,0.938177997728953,0.007158030953280492
+Held-out rate cohort: account-half-0 rates,Plus FX scale and rounding,2026,1326063,1413445,0.938177997728953,0.00391911998147898
+Held-out rate cohort: account-half-0 rates,Level + bank + scatter,7,1326063,1413445,0.938177997728953,0.007165572073121629
+Held-out rate cohort: account-half-0 rates,Plus FX scale and rounding,7,1326063,1413445,0.938177997728953,0.0040148922034624335
+Held-out rate cohort: account-half-0 rates,Level + bank + scatter,42,1326063,1413445,0.938177997728953,0.007317148581930111
+Held-out rate cohort: account-half-0 rates,Plus FX scale and rounding,42,1326063,1413445,0.938177997728953,0.003518686517910541

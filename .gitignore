@@ -233,3 +233,7 @@ __marimo__/
 *.xlsx
 *.xls
 .DS_Store
+
+# Explicit aggregate reconstruction exports, never transaction rows.
+!/outputs/final/*.csv
+!/outputs/amounts_rebuild_test/*.csv
