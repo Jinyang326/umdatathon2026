@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="384" viewBox="0 0 744 384">
+<rect x="0.00" y="0.00" width="744.00" height="384.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="20" fill="#10243E" font-weight="700" text-anchor="start">02  The first bank&#x27;s home currency, then euro and US dollars</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of payments without a label by the currency they are in. Whole file.</text>
+<rect x="20.00" y="95.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="104.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="139.38" y="95.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="155.38" y="104.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Payments in another currency</text>
+<text x="20.00" y="149.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Home currency of the first bank&#x27;s country</text>
+<rect x="320.00" y="135.50" width="321.30" height="18.00" rx="3" fill="#E77C08"/>
+<text x="649.30" y="149.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">93.4%</text>
+<text x="20.00" y="186.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Euro, where it is not the home currency</text>
+<rect x="320.00" y="172.50" width="12.73" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="340.73" y="186.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">3.7%</text>
+<text x="20.00" y="223.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">US dollar, where it is not the home currency</text>
+<rect x="320.00" y="209.50" width="5.85" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="333.85" y="223.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">1.7%</text>
+<text x="20.00" y="260.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Home currency of the receiver&#x27;s country</text>
+<rect x="320.00" y="246.50" width="2.06" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="330.06" y="260.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
+<text x="20.00" y="297.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Any other currency</text>
+<rect x="320.00" y="283.50" width="2.06" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="330.06" y="297.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">0.6%</text>
+<text x="20.00" y="346.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">The share of other currencies is 6.4% to 6.7% for every pair of customer types, but 1.7% to 27.1% by country (113 countries). A</text>
+<text x="20.00" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">country keeps its share in July (correlation 0.99, 127 countries).</text>
+</svg>

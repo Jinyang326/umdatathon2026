@@ -1,0 +1,131 @@
+{
+  "payments": 10000000,
+  "party_texts": 20000000,
+  "sender": {
+    "texts_with_one_country": 6084595,
+    "country_equals_bank_country": 6084595
+  },
+  "receiver": {
+    "texts_with_one_country": 6107358,
+    "country_equals_bank_country": 59826
+  },
+  "texts_with_a_line_over_35": 10371,
+  "name_blocks": {
+    "checked": 851993,
+    "visible_length_differs": 47497,
+    "fit_cut_32": 804267,
+    "fit_cut_33": 851993,
+    "fit_cut_34": 838606,
+    "fit_cut_35": 800559,
+    "checked_july": 244780,
+    "fit_cut_33_july": 244780
+  },
+  "address_blocks": {
+    "checked": 1885225,
+    "visible_length_differs": 3855,
+    "fit_cut_32": 1845891,
+    "fit_cut_33": 1885225,
+    "fit_cut_34": 1845184,
+    "fit_cut_35": 1843610,
+    "checked_july": 540811,
+    "fit_cut_33_july": 540811
+  },
+  "partners_16_largest_bank_countries": [
+    {
+      "bank_country": "US",
+      "records": 1173686,
+      "most_common": "BR",
+      "share_percent": 39.6
+    },
+    {
+      "bank_country": "CH",
+      "records": 506188,
+      "most_common": "UA",
+      "share_percent": 66.72
+    },
+    {
+      "bank_country": "GB",
+      "records": 404195,
+      "most_common": "JP",
+      "share_percent": 41.31
+    },
+    {
+      "bank_country": "FR",
+      "records": 342482,
+      "most_common": "KP",
+      "share_percent": 21.92
+    },
+    {
+      "bank_country": "DE",
+      "records": 320135,
+      "most_common": "MX",
+      "share_percent": 50.85
+    },
+    {
+      "bank_country": "SG",
+      "records": 236918,
+      "most_common": "CN",
+      "share_percent": 71.6
+    },
+    {
+      "bank_country": "CN",
+      "records": 211714,
+      "most_common": "PK",
+      "share_percent": 12.53
+    },
+    {
+      "bank_country": "IT",
+      "records": 206008,
+      "most_common": "ID",
+      "share_percent": 21.76
+    },
+    {
+      "bank_country": "BE",
+      "records": 198304,
+      "most_common": "US",
+      "share_percent": 66.24
+    },
+    {
+      "bank_country": "LU",
+      "records": 179626,
+      "most_common": "ET",
+      "share_percent": 66.74
+    },
+    {
+      "bank_country": "IM",
+      "records": 121171,
+      "most_common": "IN",
+      "share_percent": 67.45
+    },
+    {
+      "bank_country": "NL",
+      "records": 117380,
+      "most_common": "CN",
+      "share_percent": 70.93
+    },
+    {
+      "bank_country": "FI",
+      "records": 108973,
+      "most_common": "KR",
+      "share_percent": 36.79
+    },
+    {
+      "bank_country": "HK",
+      "records": 107271,
+      "most_common": "IT",
+      "share_percent": 40.11
+    },
+    {
+      "bank_country": "JP",
+      "records": 101149,
+      "most_common": "GB",
+      "share_percent": 22.87
+    },
+    {
+      "bank_country": "AU",
+      "records": 98686,
+      "most_common": "VN",
+      "share_percent": 65.83
+    }
+  ]
+}

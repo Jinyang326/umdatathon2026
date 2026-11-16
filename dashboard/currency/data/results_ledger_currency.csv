@@ -1,0 +1,3 @@
+group,metric,value,unit,population,eligible,excluded,coverage,numerator,denominator,baseline,validation,conditions,confidence,errors,mae_seconds,median_absolute_error_seconds,p90_absolute_error_seconds,negative_control_matches,other_marked
+Currency,Conversion-count accuracy,0.9999951712132568,fraction,2899279,2899279,0,1.0,2899265.0,2899279,0.7777162298449682,Pre-July currency zones applied to July,Recorded route; unseen country treated as separate zone,High within stated scope,14.0,,,,,
+Currency,First-bank currency accuracy,0.9340162338738182,fraction,2897152,2897152,0,1.0,2705987.0,2897152,0.8942568425819564,Pre-July majority currency applied to July,Unlabelled records; observed first-route-bank country,High within stated scope,,,,,,

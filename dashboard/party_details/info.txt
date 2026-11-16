@@ -1,0 +1,71 @@
+PARTY DETAILS DASHBOARD | DRAFT 1 | 16 NOV 2026
+(Rules R009 and R010. The rule codes are used in this file only; the page itself carries no rule codes, notebook names, file names or field names.)
+
+FILES
+- party_details_dashboard.png: complete 16:9 preview (2400 x 1350).
+- party_details_dashboard.pdf: vector one-page dashboard.
+- party_details_dashboard.svg: editable vector layout for Figma.
+- graph_01_alphabet_pairing.png / .svg / .pdf: the first graph on its own.
+- graph_02_cut_after_33.png / .svg / .pdf: the second graph on its own.
+- data/: the two aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes. The two-letter codes on graph 01 are country codes.
+- build.py: rebuilds everything from data/. Needs reportlab and pypdfium2. It uses Arial when Arial is installed (macOS); otherwise Liberation Sans, which has the same letter widths. The files here were built with Liberation Sans. The build stops if a text does not fit its place.
+
+WHAT THIS PAGE IS
+A proposed page for the Party details group, in the same blue design as the Duration, Scams and Payment errors pages. It is a second proposal next to the first draft of the page (title "Shorter text can fit formatting; receiver tags rarely match bank country"). It uses the same numbers as that draft and adds the follow-up on the receiver's country (section 12 of the party text notebook).
+
+TITLE
+The country in a party's details follows the country of its bank
+
+WHERE THE TITLE IS SHOWN ON THE PAGE
+Sender: the second card (100%).
+Receiver: the first card (0.66 with its four bars), the third card (0.98%) and graph 01.
+The cut after 33 characters is the second finding of the group. It is named in the line under the title and shown in graph 02.
+
+WORDS USED
+Party text: the name and address details of the sender or of the receiver of one payment. 10,000,000 payments give 20,000,000 party texts.
+In scope: the details name exactly one country (TOKENS holds exactly one distinct country_code value). Sender: 6,084,595 texts. Receiver: 6,107,358 texts.
+Country of the bank: letters 5 and 6 of the bank's code on the same side.
+Place: where a country stands in the alphabet, counted in receiver texts before July. Place of a country = share of texts whose country comes earlier in the list, plus half of its own share. Receiver countries are listed from A to Z, bank countries from Z to A.
+Link: the correlation of the two places. 0 = no link, 1 = perfect.
+Block: a name or address part whose length is stated in the text (business name, street, post code, city and so on).
+Typical: the middle value (median).
+
+THE THREE NUMBER CARDS
+0.66: correlation between the place of the receiver's country (A to Z) and the place of the country of the receiver's bank (Z to A), over 6,107,344 receiver texts in scope. After shuffling the receiver countries: 0.00. The four bars: the same correlation by the number of payments in scope that the receiver account has: 0.08 (1 payment; 1,384,388 accounts), 0.37 (2 to 5), 0.74 (6 to 50), 0.98 (51 or more; 13,414 accounts with 2,773,128 texts). Source: data/receiver_country_followup.json (correlation, by_account_activity); party text notebook, section 12.
+100%: the country in the sender's details equals the country of the sender's bank in 6,084,595 of 6,084,595 sender texts in scope. Source: data/party_numbers.json (sender); party text notebook, section 6b.
+0.98%: the country in the receiver's details equals the country of the receiver's bank in 59,826 of 6,107,358 receiver texts in scope. If the two were unrelated, 1.74% would be equal. Source: data/party_numbers.json (receiver) and data/receiver_country_followup.json (chance_own_bank_percent); party text notebook, sections 6b and 12.
+
+GRAPH 01 | BANK COUNTRIES FROM Z TO A MEET RECEIVER COUNTRIES FROM A TO Z
+Rows: the 16 bank countries with the most receiver texts in scope, in order from Z to A.
+Track: the alphabet of receiver countries from A (left) to Z (right), counted in texts.
+Blue dot (actual): the typical (median) place of the receiver countries at the banks of that country. Grey bar: the middle half of those receivers (lower to upper quarter).
+Orange mark (recovered rule): the place of the bank's own country on the list from Z to A. The rule says the two places are equal.
+Right columns: the most common receiver country of that bank country and its share of the texts. Read from top to bottom, the bank countries run from U to A and the most common receiver countries from B to V.
+Largest gap between dot and mark among the 16: Netherlands (0.26 against 0.33).
+Line under the graph: correlation 0.66 over all 6,107,344 receiver texts in scope; 0.00 after shuffling.
+Source: data/receiver_country_followup.json (largest_bank_countries) and data/party_numbers.json (partners_16_largest_bank_countries); party text notebook, section 12.
+
+GRAPH 02 | ONLY A CUT AFTER 33 CHARACTERS FITS EVERY CHECKED NAME AND ADDRESS
+Each bar counts the checked blocks whose visible length does not fit if a long line is cut after that many characters and the space at the cut is dropped.
+Business names, 851,993 blocks checked: cut after 32: 47,726 do not fit; after 33: 0; after 34: 13,387; after 35: 51,434.
+Addresses, 1,885,225 blocks checked: cut after 32: 39,334; after 33: 0; after 34: 40,041; after 35: 41,615.
+Line under the graph: 47,497 name blocks (5.6%) and 3,855 address blocks (0.20%) show fewer characters than they state. The example: a block states 40 characters, character 33 is a space; the line is cut after it and the space is dropped, so 39 characters are visible and no letter is missing.
+Source: data/party_numbers.json (name_blocks, address_blocks), which adds up the saved evidence of the format follow-up notebook; the totals are printed in the party text notebook, section 12.
+
+COLUMN "SIMPLER EXPLANATIONS RULED OUT"
+"The receiver's country is its bank's country": 0.98% of texts, below the 1.74% that chance alone gives. "It is the sender's bank's country": 1.45% (88,333 of 6,107,358).
+"No line is longer than 35 characters": 10,371 of 20,000,000 party texts hold a longer line.
+The cuts after 32, 34 and 35 characters are in graph 02.
+
+COLUMN "CHECK ON JULY | CONFIDENCE: HIGH; PAIRING MEDIUM"
+Pairing: the places were learned from the payments before July. Correlation in July: 0.6646; before July: 0.6641.
+Cut after 33: all 244,780 July name blocks and all 540,811 July address blocks fit.
+Why "pairing Medium": the pairing was seen in the full file before the check was designed, it is strong only for receiver accounts with many payments, and we have not shown why the two lists are matched. The sender result and the cut are exact within their scope.
+
+COLUMN "LIMITS AND INTERPRETATION"
+The receiver result covers the 6.1 of 10 million receiver texts that name exactly one country. The cut is checked only on blocks that state their length; other name forms are outside the check, and fitting every block does not prove that the generator used this cut. The names, streets and cities themselves are not recovered.
+Interpretation: the pairing looks like two sorted lists matched to each other when the file was built. It is not read as a banking pattern.
+
+OPEN POINTS FOR THE TEAM
+1. This page and the first draft of the Party details page show the same group. The team decides which one is kept, or whether graph 01 of this page is added to the first draft.
+2. The follow-up on the receiver's country is exploratory and has had no second check by a teammate yet.

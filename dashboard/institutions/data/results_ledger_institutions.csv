@@ -1,0 +1,3 @@
+group,metric,value,unit,population,eligible,excluded,coverage,numerator,denominator,baseline,validation,conditions,confidence,errors,mae_seconds,median_absolute_error_seconds,p90_absolute_error_seconds,negative_control_matches,other_marked
+Institutions,Sender-bank omission share,0.04974816647521428,fraction,2897152,2897152,0,1.0,144128.0,2897152,0.049602851923704054,Later-period frequency replication,Observed route versus customer-bank field; approximate process,High within stated scope,,,,,,
+Institutions,Receiver-bank omission share,0.04958662852346028,fraction,2897152,2897152,0,1.0,143660.0,2897152,0.04974744364375644,Later-period frequency replication,Observed route versus customer-bank field; approximate process,High within stated scope,,,,,,

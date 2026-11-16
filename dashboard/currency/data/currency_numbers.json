@@ -1,0 +1,133 @@
+{
+ "conversions_none_one_more_percent": {
+  "value": [
+   10.9,
+   59.0,
+   30.2
+  ],
+  "notebook": "R004",
+  "sentence": "10.9% have no conversion, 59.0% have one, and 30.2% have two or more."
+ },
+ "country_pairs_always_never_sometimes": {
+  "value": [
+   21272,
+   787,
+   0
+  ],
+  "notebook": "R004",
+  "sentence": "21,272 pairs are always converted once, 787 pairs are never converted, and 0 pairs are converted only sometimes."
+ },
+ "right_with_home_currencies": {
+  "value": [
+   10000000,
+   10000000
+  ],
+  "notebook": "R004",
+  "sentence": "Counting the changes of home currency between neighbouring banks gives the recorded number for 10,000,000 of 10,000,000 payments."
+ },
+ "countries_and_home_currencies": {
+  "value": [
+   229,
+   153
+  ],
+  "notebook": "R004",
+  "sentence": "The 229 countries have 153 home currencies."
+ },
+ "home_currency_least_share_percent": {
+  "value": 73,
+  "notebook": "R004",
+  "sentence": "The home currency of a country is clear-cut: in every country it covers at least 73% of the payments that start there."
+ },
+ "payments_three_banks_or_more": {
+  "value": 3676720,
+  "notebook": "R004",
+  "sentence": "3,676,720 payments have three or more banks."
+ },
+ "simpler_explanations_right_percent": {
+  "value": [
+   [
+    "Only the two ends of the route matter",
+    17.9
+   ],
+   [
+    "Each extra bank adds one conversion",
+    68.9
+   ],
+   [
+    "Each country border adds one conversion",
+    81.6
+   ],
+   [
+    "Each change of currency zone adds one conversion",
+    99.9996
+   ]
+  ],
+  "notebook": "R004",
+  "sentence": "H1 right for 68.9%; H2 right for 17.9%; H3 right for 81.6%; H4 right for 99.9996%."
+ },
+ "currency_of_payment_percent": {
+  "value": [
+   [
+    "Home currency of the first bank's country",
+    93.4
+   ],
+   [
+    "Euro, where it is not the home currency",
+    3.7
+   ],
+   [
+    "US dollar, where it is not the home currency",
+    1.7
+   ],
+   [
+    "Home currency of the receiver's country",
+    0.6
+   ],
+   [
+    "Any other currency",
+    0.6
+   ]
+  ],
+  "notebook": "R018",
+  "sentence": "93.4% of payments are in the home currency of the country of the first bank on the route. 3.7% are in euro and 1.7% are in US dollars. 0.6% are in the home currency of the receiver's country. Only 0.6% are in any other currency."
+ },
+ "sender_bank_missing": {
+  "value": {
+   "payments": 496102,
+   "first_bank_percent": 93.5,
+   "sender_bank_percent": 13.8
+  },
+  "notebook": "R018",
+  "sentence": "For these 496,102 payments, 93.5% are in the home currency of the first bank's country. Only 13.8% are in the home currency of the sender bank's country."
+ },
+ "other_currency_by_customer_types_percent": {
+  "value": [
+   6.4,
+   6.7
+  ],
+  "notebook": "R018",
+  "sentence": "Every pair of customer types uses another currency in 6.4% to 6.7% of payments."
+ },
+ "other_currency_by_country_percent": {
+  "value": [
+   1.7,
+   27.1,
+   113
+  ],
+  "notebook": "R018",
+  "sentence": "Across the 113 countries with 5,000 payments or more, the share of other currencies runs from 1.7% to 27.1%."
+ },
+ "july_home_currency_percent": {
+  "value": 93.4,
+  "notebook": "R018",
+  "sentence": "With the home currencies learned before July, 93.4% of July payments are in the home currency of the first bank's country."
+ },
+ "july_country_habit": {
+  "value": [
+   127,
+   0.99
+  ],
+  "notebook": "R018",
+  "sentence": "The chart shows 127 countries. Their share of other currencies before July and in July have a correlation of 0.99."
+ }
+}

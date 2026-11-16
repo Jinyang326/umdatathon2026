@@ -1,0 +1,165 @@
+{
+ "payments_without_label": {
+  "value": 9992994,
+  "notebook": "R017",
+  "sentence": "The calculation uses 9,992,994 payments without an anomaly label."
+ },
+ "missing_percent_sender_receiver": {
+  "value": [
+   4.96,
+   4.97
+  ],
+  "notebook": "R017",
+  "sentence": "The sender's bank is missing from the route in 4.96% of payments, and the receiver's bank in 4.97%."
+ },
+ "both_missing_percent_actual_and_if_independent": {
+  "value": [
+   0.245,
+   0.247
+  ],
+  "notebook": "R017",
+  "sentence": "Both banks are missing in 0.245% of payments. If the two ends had nothing to do with each other, the share would be 0.247%."
+ },
+ "groups": {
+  "value": [
+   [
+    "Business to business",
+    2269885,
+    4.97,
+    4.98
+   ],
+   [
+    "Business to individual",
+    5600965,
+    4.96,
+    4.96
+   ],
+   [
+    "Individual to business",
+    609762,
+    4.97,
+    4.97
+   ],
+   [
+    "Individual to individual",
+    1512382,
+    4.97,
+    4.99
+   ],
+   [
+    "Covered payments",
+    415815,
+    4.9,
+    4.94
+   ],
+   [
+    "Direct payments",
+    6318885,
+    4.97,
+    4.99
+   ],
+   [
+    "Indirect payments",
+    3258294,
+    4.96,
+    4.94
+   ]
+  ],
+  "notebook": "R017",
+  "sentence": "Table of section 2: group, payments, sender's bank missing (%), receiver's bank missing (%)."
+ },
+ "spread_between_sender_banks": {
+  "value": {
+   "banks": 2450,
+   "actual_percent": 0.64,
+   "by_chance_percent": 0.64,
+   "range": "2.5% to 8.0%"
+  },
+  "notebook": "R017",
+  "sentence": "Sender banks with 400 payments or more: 2,450; spread 0.64%, by chance 0.64%; 2.5% to 8.0%."
+ },
+ "labels": {
+  "value": [
+   [
+    "No anomaly label",
+    9992994,
+    496102,
+    496660
+   ],
+   [
+    "Typing mistake",
+    1940,
+    99,
+    107
+   ],
+   [
+    "Duplicate payment",
+    679,
+    35,
+    30
+   ],
+   [
+    "Customer recall",
+    317,
+    14,
+    15
+   ],
+   [
+    "CEO scam",
+    945,
+    58,
+    0
+   ],
+   [
+    "Account replacement scam",
+    649,
+    34,
+    0
+   ],
+   [
+    "Romance scam",
+    2476,
+    0,
+    0
+   ]
+  ],
+  "notebook": "R017",
+  "sentence": "Table of section 3: label, payments, payments whose sender's bank is missing, payments whose receiver's bank is missing."
+ },
+ "sender_accounts_with_one_bank": {
+  "value": 391132,
+  "notebook": "R017",
+  "sentence": "Each of the 391,132 sender accounts has exactly one sender bank in the whole file."
+ },
+ "route_starts_in_another_country_percent": {
+  "value": 95.2,
+  "notebook": "R017",
+  "sentence": "When the sender's bank is missing, the route starts at a bank in another country in 95.2% of payments."
+ },
+ "july_missing_percent_sender_receiver": {
+  "value": [
+   4.97,
+   4.96
+  ],
+  "notebook": "R017",
+  "sentence": "In July: 4.97% and 4.96%."
+ },
+ "july_both_missing_percent": {
+  "value": 0.245,
+  "notebook": "R017",
+  "sentence": "Both banks are missing in 0.245% of July payments, close to the 0.247% that independent ends give."
+ },
+ "banks_compared_and_correlation": {
+  "value": [
+   2113,
+   0.02
+  ],
+  "notebook": "R017",
+  "sentence": "The chart shows 2,113 sender banks. Their share before July and their share in July have a correlation of 0.02."
+ },
+ "july_scam_exception": {
+  "value": 0,
+  "notebook": "R017",
+  "sentence": "In July, romance scams miss 0 banks, and CEO scams and account replacement scams miss 0 receiver banks."
+ }
+}

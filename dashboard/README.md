@@ -7,6 +7,9 @@ One folder for each dashboard page. A folder holds the page (PDF, PNG and SVG), 
 | `overview/` | Our nine business-topic groups on one page | Proposed page, draft 2 (16 November 2026) |
 | `duration/` | Duration | Proposed page, version 5: corrected title, no bank codes (16 November 2026) |
 | `amounts/` | Amounts | Proposed page, draft 5 (16 November 2026) |
+| `institutions/` | Institutions | Proposed page, draft 1 (17 November 2026) |
+| `currency/` | Currency | Proposed page, draft 1 (17 November 2026) |
+| `party_details/` | Party details | Proposed page, draft 1 (16 November 2026); a second proposal next to the first draft of this page |
 | `scams/` | Anomalies: the three scam labels | Proposed page, draft 1 (16 November 2026) |
 | `payment_errors/` | Anomalies: duplicate payments and typing mistakes | Proposed page, draft 2, two graphs (16 November 2026) |
 
