@@ -46,3 +46,6 @@ Hours are UTC. The moves are not checked against time zones or opening hours (th
 WORDS CHANGED FROM HIS DRAFT
 "3.21x" is "3.21 times"; "97 / 97" is "97 of 97"; "global" is "worldwide"; "earlier" is "before July". Not on the page: "exposure", "normalized", "baseline".
 Not carried over: his graph 02 (hour shares of the United States and Switzerland). The hourly shares by country are not among the saved outputs in the repository, so the graph could not be rebuilt from them; graph 03 shows the country finding instead.
+
+Changes of 17 November 2026, evening
+Graph 03, caption: the 99.9% and 77.0% come from a separate check on the 24 hours of the day (102 sender countries, each country's July total given; results ledger row "Country hourly-profile R²"). The caption now says so; before, it read as a result of the weekly patterns of the 97 countries in the graph.

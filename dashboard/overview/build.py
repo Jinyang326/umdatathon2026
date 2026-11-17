@@ -72,7 +72,7 @@ ROWS = [('Routing', 'The first and the last bank of a route with three banks or 
         ('Amounts', "The customer types and the sender's country set the typical amount.", num(amt), num(amt, 'baseline'), f'{pct(num(amt))} explained',
          f"Customer types alone: {pct(num(amt, 'baseline'))}. The rest is not explained by any column we tested; we read it as a random spread.", 'holds'),
         ('Time', 'A fixed weekday shape, and one daily curve that is moved by whole hours for each country.', num(hour), num(hour, 'baseline'), f'{pct(num(hour))} explained',
-         f"One curve without the move: {pct(num(hour, 'baseline'))}. The moves are worked out from the payments, not checked against time zones.", 'holds'),
+         f"Hourly numbers of payments, each country's July total given. One curve without the move: {pct(num(hour, 'baseline'))}. The moves are not checked against time zones.", 'holds'),
         ('Parties', 'An account keeps its customer type and its country in every payment.', num(acc_type), None, '100% right',
          f"Receiver's country guessed from its bank: {pct(bank_guess)}. Accounts seen before July: {pct(num(acc_type, 'coverage'))} of July records (type), {pct(num(acc_country, 'coverage'))} (country).", 'holds'),
         ('Party details', "Sender details name the country of the sender's bank. Long lines are cut after 33 characters.", 1.0, None, '100% right',

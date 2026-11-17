@@ -43,5 +43,16 @@
   "value": 3,
   "notebook": "R007",
   "sentence": "First, for currencies with few payments per day we could not work out a rate. These currencies hold 3% of the payments."
+ },
+ "half_test_on_the_same_payments": {
+  "value": {
+   "payments_tested": 3607321,
+   "same_day_rate": 13.0,
+   "rate_of_the_day_before": 0.5,
+   "same_day_round_payments": 469165,
+   "day_before_round_payments": 17762
+  },
+  "notebook": "review of 17 November 2026, with the split of the R007 notebook",
+  "sentence": "On the 3,607,321 payments of the second half that have both the rate of the same day and the rate of the day before, 469,165 (13.0%) are round amounts with the rate of the same day and 17,762 (0.5%) with the rate of the day before. Source: outputs/refutation_20261117/rate_cohort_audit.json. In the notebook the two rates were tried on 3,674,615 and 3,647,990 payments."
  }
 }

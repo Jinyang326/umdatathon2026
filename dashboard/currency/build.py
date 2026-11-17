@@ -28,6 +28,9 @@ missing = N['sender_bank_missing']; low_c, high_c, n_c = N['other_currency_by_co
 habit_countries, habit_corr = N['july_country_habit']
 right_all, n_all = N['right_with_home_currencies']
 half = R['half_test_round_percent']; rates = R['rates_worked_out']; size = R['size_of_the_rate']
+same = R['half_test_on_the_same_payments']                 # the two rates tried on the same payments
+assert round(100 * same['same_day_round_payments'] / same['payments_tested'], 1) == same['same_day_rate'] == half['same_day_rate'], 'the same-day share on the same payments does not fit'
+assert round(100 * same['day_before_round_payments'] / same['payments_tested'], 1) == same['rate_of_the_day_before'] == half['rate_of_the_day_before'], 'the day-before share on the same payments does not fit'
 assert size['fixed'] + size['digits_only'] == size['tested']
 
 
@@ -58,7 +61,7 @@ def currency_chart(p, x0, y0, w, h):
 def rate_chart(p, x0, y0, w, h):
     """Share of round amounts when payments are converted back into their own currency: with the rate of the same day, of the day before, and with no conversion."""
     x, y = heading(p, x0, y0, w, '03  Only the rate of the same day makes the amounts round',
-                   f"Share of round amounts among {half['payments_tested']:,} payments in other currencies, converted back into their own currency.")
+                   f"Share of round amounts among payments in other currencies, converted back into their own currency. Both rates are tried on the same {same['payments_tested']:,} payments.")
     legend(p, x, y + 10, [(RULES, 'Recovered rule'), (FILE, 'Actual'), (OTHER, 'Other rates')])
     rows = [('With the rate of the same day', half['same_day_rate'], f"{half['same_day_rate']:.1f}%", RULES),
             ('US dollar payments, which need no rate', half['us_dollar_payments'], f"{half['us_dollar_payments']:.1f}%", FILE),
@@ -72,7 +75,7 @@ def rate_chart(p, x0, y0, w, h):
 # ---------------------------------------------------------------- the page
 dashboard(P, 'currency_dashboard', 'CURRENCY',
           'The route explains both the conversions and the currency of a payment',
-          'One conversion is counted each time the route enters a country with another home currency, and each currency has one exchange rate per day.',
+          'One conversion is counted each time the route enters a country with another home currency, and the amounts fit one exchange rate per day for each currency.',
           [dict(head='1   CONVERSIONS',
                 number=f'{conv_share:.4f}%',
                 rule='of July payments get the recorded number of **conversions** from one rule: one conversion each time the route enters a country with another '
@@ -88,7 +91,7 @@ dashboard(P, 'currency_dashboard', 'CURRENCY',
            dict(head='3   THE EXCHANGE RATE',
                 number=f"{half['same_day_rate']:.1f}%",
                 rule='of payments in other currencies are **round amounts** when converted back with the rate of the **same day**. With the rate of the **day before**, '
-                     f"{half['rate_of_the_day_before']}% are. So each currency has **one exchange rate per day**.",
+                     f"{half['rate_of_the_day_before']}% are. This fits **one exchange rate per day** for each currency.",
                 tag=('holds', 'HOLDS ON UNUSED PAYMENTS', 'rates from one half, tested on the other'),
                 graph=('graph_03_rate_of_the_day', rate_chart))],
           f"**Home currencies** and **exchange rates** are worked out from the payments; they are not given in the file. The rule does not say which payments are the "

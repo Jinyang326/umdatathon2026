@@ -161,5 +161,17 @@
   "value": 0,
   "notebook": "R017",
   "sentence": "In July, romance scams miss 0 banks, and CEO scams and account replacement scams miss 0 receiver banks."
+ },
+ "sender_banks_tested_and_all": {
+  "value": {
+   "tested": 2450,
+   "all": 8392,
+   "not_tested": 5942,
+   "payments_in_tested_banks": 9533732,
+   "payments": 9992994,
+   "percent_of_payments": 95.4
+  },
+  "notebook": "R017 for the 2,450 banks; review of 17 November 2026 for the other numbers",
+  "sentence": "The comparison between banks includes 2,450 of 8,392 sender banks (400 payments or more). They hold 9,533,732 of 9,992,994 payments without a label. Source of the count of all banks and of the payments: outputs/refutation_20261117/institution_scope_audit.json."
  }
 }

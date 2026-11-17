@@ -40,3 +40,6 @@ REVIEW CORRECTIONS, 17 NOVEMBER 2026
 The Scams row says flag for review, rather than treating a flag as a proven scam. It names both denominators: 715 of 1,251 scam-labelled July payments found; 715 of 2,622 flagged payments labelled scam. The Payment errors score names duplicates, not all error labels. No combined-label score is presented as a single-topic result.
 The black comparison mark is used only when the measures have the same scope. Parties compares an account rule to a receiver-only bank guess; Party details compares senders to receivers; Scams compares recall to an unlabelled-payment flag share. Those comparisons remain in prose, without a shared bar mark. Routing's 87.7% baseline was independently verified on the same 957,725 eligible July records (839,836 Indirect), so its comparison mark remains.
 Ten topics split the ledger's Anomalies group into Scams and Payment errors. They are overlapping team-defined business topics, not fixed or exclusive organiser categories. CUSTOMER_RECALL remains a customer-requested recall with unobserved reason, not proof of scam, payment error or completed reimbursement.
+
+Changes of 17 November 2026, evening
+Time row: the comparison now names what the 99.9% measures (hourly numbers of payments, each country's July total given).

@@ -34,3 +34,6 @@ The rule gives how often, not for which payment. When the sender's bank is missi
 CORRECTED IN THIS DRAFT
 "Missing" is now defined as in the notebook: the bank's code appears nowhere on the route. Draft 1 said "not the first bank of the route", which was wrong.
 The subtitle no longer says "every country" (not tested). The sentence "no property of the payment that we tested changes how often this happens" is removed: the currency of the payment does go with a missing sender's bank.
+
+Changes of 17 November 2026, evening
+The comparison between banks includes the 2,450 sender banks with 400 payments or more (notebook on the missing customer bank). The subtitle, the caption of graph 01 and the limits now name them; 8,392 sender banks in all and 9,533,732 of 9,992,994 payments in the banks compared come from the review of 17 November (outputs/refutation_20261117/institution_scope_audit.json). "The two ends are independent" now reads "behave as independent".

@@ -46,3 +46,6 @@ Not carried over: the card "5.0% | 33.1%" as two numbers with a bar (now the hea
 
 REVIEW CORRECTION, 17 NOVEMBER 2026
 The 100% headline now explicitly names routes with three or more banks and a pair seen before July. Its denominator is 957,725, not all 1,065,699 July routes with three or more banks. Independent source-cache SQL confirms the same-scope Indirect baseline: 839,836 / 957,725 = 87.6907%. Numeric inputs are unchanged.
+
+Changes of 17 November 2026, evening
+Column 2: "3+ banks" now reads "three or more banks".

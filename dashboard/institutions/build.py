@@ -22,6 +22,9 @@ assert [round(before_s, 2), round(before_r, 2)] == N['missing_percent_sender_rec
 miss_s, miss_r = N['missing_percent_sender_receiver']
 assert 4.5 < miss_s < 5.5 and 4.5 < miss_r < 5.5, 'the wording "1 in 20" no longer fits'
 both, independent = N['both_missing_percent_actual_and_if_independent']
+TESTED = N['sender_banks_tested_and_all']
+assert TESTED['tested'] == N['spread_between_sender_banks']['banks'] and TESTED['tested'] + TESTED['not_tested'] == TESTED['all'], 'the count of sender banks compared does not add up'
+assert round(100 * TESTED['payments_in_tested_banks'] / TESTED['payments'], 1) == TESTED['percent_of_payments'], 'the share of payments in the banks compared does not fit'
 labels = N['labels']; scam = [r for r in labels if 'scam' in r[0].lower()]
 n_scam = sum(r[1] for r in scam); assert sum(r[3] for r in scam) == 0 and n_scam == 4070
 plain = labels[0]; assert plain[0] == 'No anomaly label' and plain[1] == N['payments_without_label'] and plain[2] == CUR['payments']
@@ -63,7 +66,7 @@ def groups_chart(p, x0, y0, w, h):
     legend(p, x, y + 10, [(FILE, "Sender's bank missing"), (LIGHT, "Receiver's bank missing"), (RULES, 'Recovered rule: about 1 in 20')])
     rows = [(name, a, b, None, None) for name, _, a, b in N['groups']]
     paired_rows(p, x, y + 30, 38, rows, 180, x0 + w - 20 - 60, 6, (0, 2, 4, 6), rule=miss_s)
-    caption(p, x0, y0, w, h, f"**Banks** differ no more than chance gives: among {spread['banks']:,} sender banks the shares lie {spread['actual_percent']:.2f} percentage points apart, "
+    caption(p, x0, y0, w, h, f"**Banks** differ no more than chance gives: among the {spread['banks']:,} sender banks with 400 payments or more the shares lie {spread['actual_percent']:.2f} percentage points apart, "
                              f"and one equal share for all banks would also give {spread['by_chance_percent']:.2f}.", 2)
 
 
@@ -81,11 +84,11 @@ def labels_chart(p, x0, y0, w, h):
 # ---------------------------------------------------------------- the page
 dashboard(P, 'institutions_dashboard', 'INSTITUTIONS',
           "At each end, the customer's own bank is missing from one route in twenty",
-          'The share is the same for every customer type, payment type and bank, and the two ends are independent. Scam payments are the exception.',
+          f"The share is about the same for every customer type and payment type and among the {spread['banks']:,} sender banks large enough to compare. Scam payments are the exception.",
           [dict(head='1   HOW OFTEN',
                 number='1 in 20',
                 rule=f"payments has a route that leaves out the **sender's bank** ({miss_s}%), and 1 in 20 a route that leaves out the **receiver's bank** ({miss_r}%). "
-                     f'The two ends are **independent**: both banks are missing in {both}% of payments, and independent ends would give {independent}%.',
+                     f'The two ends behave as **independent**: both banks are missing in {both}% of payments, and independent ends would give {independent}%.',
                 tag=('holds', 'HOLDS IN JULY', f"July: {july_s:.2f}% and {july_r:.2f}%; both banks: {N['july_both_missing_percent']}%"),
                 graph=('graph_01_customer_and_payment_types', groups_chart)),
            dict(head='2   THE EXCEPTION',
@@ -96,6 +99,7 @@ dashboard(P, 'institutions_dashboard', 'INSTITUTIONS',
                 graph=('graph_02_anomaly_labels', labels_chart))],
           f"The rule gives **how often** a bank is left out; it does not say for which payment. When the sender's bank is missing, the route starts at a bank in another country in "
           f"{N['route_starts_in_another_country_percent']}% of payments, and {CUR['first_bank_percent']}% of these payments are in the home currency of that first bank's country "
-          f"(see the Currency page). Why a route leaves out the customer's bank is not in the file.",
+          f"(see the Currency page). Why a route leaves out the customer's bank is not in the file. Banks were compared among the {TESTED['tested']:,} sender banks with 400 payments or more "
+          f"({TESTED['percent_of_payments']}% of payments without a label); the {TESTED['not_tested']:,} smaller sender banks and the receiver's banks were not compared.",
           "**Missing** = the bank's code appears nowhere on the route. **Scam payment** = a payment labelled romance scam, CEO scam or account replacement scam. "
-          "**Independent** = one end tells nothing about the other. " + SOURCE)
+          "**Independent** = one end tells nothing about the other. " + SOURCE, limit_lines=3)

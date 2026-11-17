@@ -44,6 +44,10 @@ C = N['country_patterns_july_distance_points']; n_countries_july = RAW['country_
 assert RAW['country_patterns_july_distance_points']['reference_country'] == 'US'
 weeks = N['weeks']; assert len(weeks['before_july']) == 8 and len(weeks['july']) == 4
 explained, explained_one = 100 * float(L['Country hourly-profile R²']['value']), 100 * float(L['Country hourly-profile R²']['baseline'])
+cells_of_day_check = int(float(L['Country hourly-profile R²']['population']))        # one cell for each sender country and hour of the day
+assert cells_of_day_check % 24 == 0, 'the check on the hours of the day no longer has 24 cells for each country'
+countries_of_day_check = cells_of_day_check // 24
+assert 'country totals supplied' in L['Country hourly-profile R²']['conditions'], 'the check on the hours of the day no longer uses the July totals'
 
 COUNTRY = {'US': 'United States', 'CH': 'Switzerland', 'GB': 'United Kingdom', 'FR': 'France', 'DE': 'Germany', 'SG': 'Singapore', 'CN': 'China', 'IT': 'Italy',
            'BE': 'Belgium', 'LU': 'Luxembourg'}
@@ -118,8 +122,8 @@ def countries_chart(p, x0, y0, w, h):
         yy += 18
         end = p.text(x, yy, f'{hours_earlier} hours earlier', 12, INK, True)
         p.text(end + 8, yy, ', '.join(earlier[hours_earlier]), 11.5, M, fit=x0 + w - 20 - end - 8)
-    caption(p, x0, y0, w, h, f'In the rebuild of July, the moved pattern explains {explained:.1f}% of the differences between the hour shares of the countries. '
-                             f'One pattern without the move explains {explained_one:.1f}%.', 2)
+    caption(p, x0, y0, w, h, f"Separate check on the 24 hours of the day, {countries_of_day_check} sender countries, each country's July total given: the moved "
+                             f'pattern explains {explained:.1f}% of the differences between the hourly numbers of payments; without the move, {explained_one:.1f}%.', 3)
 
 
 # ---------------------------------------------------------------- the page

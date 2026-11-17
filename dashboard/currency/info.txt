@@ -38,3 +38,6 @@ Home currencies and rates are worked out, not given. Which payments are the 6.6%
 
 CHANGED FROM DRAFT 1
 New layout. Title: "explains" instead of "decides". Third column added (one exchange rate per day).
+
+Changes of 17 November 2026, evening
+Graph 03 and column 3: the rate of the same day and the rate of the day before are now compared on the same 3,607,321 payments (469,165 and 17,762 round amounts; review of 17 November, outputs/refutation_20261117/rate_cohort_audit.json, with the split of the notebook on the rate of the day). In the notebook the two rates were tried on 3,674,615 and 3,647,990 payments. The shares to one decimal are unchanged (13.0% and 0.5%). "So each currency has one exchange rate per day" now reads "This fits one exchange rate per day".
