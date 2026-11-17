@@ -1,0 +1,48 @@
+TIME DASHBOARD | DRAFT 1 IN THE SHARED LAYOUT | 17 NOV 2026
+(Rule R013.)
+
+FILES
+- time_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
+- graph_01_days_of_the_week.png / .svg / .pdf: the first graph on its own.
+- graph_02_hours_of_the_day.png / .svg / .pdf: the second graph on its own.
+- graph_03_sender_countries.png / .svg / .pdf: the third graph on its own.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+WHERE THIS PAGE COMES FROM
+This is a proposal for Jinyang to check. It keeps the findings and the numbers of his draft, dashboard/by jinyang/time_dashboard.png (commit 30d9baa), and puts them in the layout of the other eight pages. His picture is unchanged.
+data/time_numbers.json was copied by a script from the saved outputs of his notebook(s) in the repository at commit e840f17; each entry names the notebook and the section. No number was typed by hand and nothing was counted again from the payment file.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess. Light blue is a second actual series.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
+
+TITLE
+Payments follow one weekly pattern, moved by whole hours for each sender country
+(His title: "Weekdays are busier; the busiest UTC hours differ by sender-bank country". FOR JINYANG TO AGREE: the new title uses the result of section 6c of his notebook, see column 3. His caution is kept in the line under the title and in the limits: the moves are not checked against time zones.)
+
+COLUMN 1 | DAYS OF THE WEEK | 3.21 times | HOLDS IN JULY
+Payments on an average weekday against an average weekend day: 3.17 in the eight full weeks before July, 3.21 in the four full July weeks; single July weeks 3.09 to 3.42.
+Graph 01: each weekday against the average weekend day of the same period. July: 3.32, 3.09, 3.09, 3.26, 3.31, 0.79, 1.21. Before July: 3.27, 3.05, 3.04, 3.22, 3.28, 0.78, 1.22. The same numbers as on his graph 01.
+Source: data/time_numbers.json (weekday_against_weekend, payments_per_day_by_weekday); R013 notebook, section 3.
+
+COLUMN 2 | HOURS OF THE DAY | 2.10 times | HOLDS IN JULY
+Payments between 12:00 and 18:00 UTC against 00:00 to 06:00 UTC: 2.11 before July, 2.10 in July; single July weeks 2.07 to 2.12. The two windows were chosen from the weeks before July.
+Graph 02: share of a day's payments in each hour, before July and July. Line under the graph: one pattern for the whole week from before July is 0.46 percentage points from the July week (total variation distance); a week with equal hours 22.4.
+Source: data/time_numbers.json (noon_against_midnight, payments_per_hour, whole_week_pattern_july_distance_points); R013 notebook, section 4.
+
+COLUMN 3 | SENDER COUNTRIES | 97 of 97 | HOLDS IN JULY
+97 sender countries have at least 5,000 payments before July and 1,000 in July (96.9% of the July payments in full weeks). All 97 are closer in July to their own earlier weekly pattern than to the worldwide pattern.
+Graph 03: distance of July from four patterns worked out before July, weighted by payments (2,706,200 July payments): worldwide pattern 20.5; shared pattern moved inside the day 5.8; shared pattern moved along the week 2.8; own pattern 2.7. On the page the distance is worded as "the share of July payments that a pattern places in another hour of the week" (total variation distance in percentage points).
+List in the graph: the move of the shared pattern against the United States for the ten largest sender countries (162, 163 or 155 hours of the week, which is 6, 5 or 13 hours earlier). build.py checks each move against the start of the busiest six hours of the country.
+Line under the graph: 99.9% against 77.0%, from the two Time rows of the results table of the final notebook (data/results_ledger_time.csv). The same numbers are on the Overview page.
+Source: data/time_numbers.json (sender_country_groups, country_patterns_july_distance_points, moves_of_the_ten_largest_sender_countries); R013 notebook, sections 5, 6b and 6c.
+
+LIMITS
+Hours are UTC. The moves are not checked against time zones or opening hours (the notebook says so; its saved summary has local_time_zones_verified = false, and build.py stops if that changes). For 19 of the 97 sender countries the window 12:00 to 18:00 is not busier than 00:00 to 06:00. The number of payments in a week is not explained.
+
+WORDS CHANGED FROM HIS DRAFT
+"3.21x" is "3.21 times"; "97 / 97" is "97 of 97"; "global" is "worldwide"; "earlier" is "before July". Not on the page: "exposure", "normalized", "baseline".
+Not carried over: his graph 02 (hour shares of the United States and Switzerland). The hourly shares by country are not among the saved outputs in the repository, so the graph could not be rebuilt from them; graph 03 shows the country finding instead.

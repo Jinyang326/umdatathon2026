@@ -1,0 +1,268 @@
+{
+ "what": "Numbers behind the Parties page, copied by script from the saved summary of the account profiles notebook (R012, outputs/r012/research_summary.json). Aggregates only.",
+ "accounts": {
+  "value": [
+   {
+    "role": "ORDERING",
+    "account_keys": 391132,
+    "repeated_keys": 260873,
+    "party_records": 10000000.0,
+    "records_on_repeated_keys": 9869741.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "account_keys": 2590877,
+    "repeated_keys": 567583,
+    "party_records": 10000000.0,
+    "records_on_repeated_keys": 7976706.0
+   }
+  ],
+  "notebook": "R012"
+ },
+ "what_stays_the_same": {
+  "value": [
+   {
+    "role": "ORDERING",
+    "attribute": "type",
+    "eligible_keys": 260873,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "bank",
+    "eligible_keys": 260873,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "cc",
+    "eligible_keys": 158570,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "country",
+    "eligible_keys": 212800,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "details",
+    "eligible_keys": 260873,
+    "conflicting_keys": 157328,
+    "stable_key_percent": 39.691727392256
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "tokens",
+    "eligible_keys": 260873,
+    "conflicting_keys": 150072,
+    "stable_key_percent": 42.47315743676042
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "type",
+    "eligible_keys": 567583,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "bank",
+    "eligible_keys": 567583,
+    "conflicting_keys": 61606,
+    "stable_key_percent": 89.14590465183066
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "cc",
+    "eligible_keys": 374242,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "country",
+    "eligible_keys": 479239,
+    "conflicting_keys": 0,
+    "stable_key_percent": 100.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "details",
+    "eligible_keys": 567583,
+    "conflicting_keys": 565598,
+    "stable_key_percent": 0.3497285859513058
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "tokens",
+    "eligible_keys": 567583,
+    "conflicting_keys": 565564,
+    "stable_key_percent": 0.35571889926231054
+   }
+  ],
+  "notebook": "R012: accounts seen at least twice; an account conflicts when the attribute takes two values"
+ },
+ "july_from_history": {
+  "value": [
+   {
+    "role": "BENEFICIARY",
+    "attribute": "bank",
+    "July_party_records": 2899279,
+    "eligible_predictions": 1986393,
+    "matches": 1980867,
+    "contradictions": 5526,
+    "coverage_percent_of_all_July": 68.51334417970813
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "cc",
+    "July_party_records": 2899279,
+    "eligible_predictions": 1237381,
+    "matches": 1237381,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 42.678921207651975
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "country",
+    "July_party_records": 2899279,
+    "eligible_predictions": 1699471,
+    "matches": 1699471,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 58.61702168021774
+   },
+   {
+    "role": "BENEFICIARY",
+    "attribute": "type",
+    "July_party_records": 2899279,
+    "eligible_predictions": 2116787,
+    "matches": 2116787,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 73.0108071696446
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "bank",
+    "July_party_records": 2899279,
+    "eligible_predictions": 2806618,
+    "matches": 2806618,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 96.80399851135402
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "cc",
+    "July_party_records": 2899279,
+    "eligible_predictions": 1706406,
+    "matches": 1706406,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 58.85621908067488
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "country",
+    "July_party_records": 2899279,
+    "eligible_predictions": 2286735,
+    "matches": 2286735,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 78.87254037986686
+   },
+   {
+    "role": "ORDERING",
+    "attribute": "type",
+    "July_party_records": 2899279,
+    "eligible_predictions": 2806618,
+    "matches": 2806618,
+    "contradictions": 0,
+    "coverage_percent_of_all_July": 96.80399851135402
+   }
+  ],
+  "notebook": "R012: July records whose account was seen before July"
+ },
+ "country_in_july_three_ways": {
+  "value": [
+   {
+    "role": "ORDERING",
+    "eligible": 2286735,
+    "matches": 2286735,
+    "model": "Earlier role/account country",
+    "match_percent": 100.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "eligible": 1640094,
+    "matches": 1640094,
+    "model": "Earlier role/account country",
+    "match_percent": 100.0
+   },
+   {
+    "role": "ORDERING",
+    "eligible": 2286735,
+    "matches": 2286735,
+    "model": "Earlier bank-specific majority",
+    "match_percent": 100.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "eligible": 1640094,
+    "matches": 1118528,
+    "model": "Earlier bank-specific majority",
+    "match_percent": 68.19901786117137
+   },
+   {
+    "role": "ORDERING",
+    "eligible": 2286735,
+    "matches": 2286735,
+    "model": "Earlier bank-country majority",
+    "match_percent": 100.0
+   },
+   {
+    "role": "BENEFICIARY",
+    "eligible": 1640094,
+    "matches": 1089102,
+    "model": "Earlier bank-country majority",
+    "match_percent": 66.40485240480119
+   }
+  ],
+  "notebook": "R012: the same July records, country given in three ways"
+ },
+ "bank_by_form_of_account_number": {
+  "value": [
+   {
+    "role": "BENEFICIARY",
+    "account_form": "IBAN-shaped identifier",
+    "keys": 1355669,
+    "repeated_keys": 266305,
+    "bank_conflicting_keys": 0
+   },
+   {
+    "role": "BENEFICIARY",
+    "account_form": "Other identifier",
+    "keys": 1235208,
+    "repeated_keys": 301278,
+    "bank_conflicting_keys": 61606
+   },
+   {
+    "role": "ORDERING",
+    "account_form": "IBAN-shaped identifier",
+    "keys": 111194,
+    "repeated_keys": 89969,
+    "bank_conflicting_keys": 0
+   },
+   {
+    "role": "ORDERING",
+    "account_form": "Other identifier",
+    "keys": 279938,
+    "repeated_keys": 170904,
+    "bank_conflicting_keys": 0
+   }
+  ],
+  "notebook": "R012"
+ }
+}

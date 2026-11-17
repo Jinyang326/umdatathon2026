@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">03 More banks, more places for a hidden part</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of July routes with a hidden part, by number of banks on the route.</text>
+<rect x="20.00" y="72.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="36.00" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="89.35" y="72.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="105.35" y="81.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="20.00" y="90.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="36.00" y="99.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">One fixed share for every payment</text>
+<line x1="58.00" y1="380.00" x2="456.00" y2="380.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="50.00" y="384.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">0%</text>
+<line x1="58.00" y1="315.75" x2="456.00" y2="315.75" stroke="#DCE6F2" stroke-width="1"/>
+<text x="50.00" y="319.75" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">10%</text>
+<line x1="58.00" y1="251.50" x2="456.00" y2="251.50" stroke="#DCE6F2" stroke-width="1"/>
+<text x="50.00" y="255.50" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">20%</text>
+<line x1="58.00" y1="187.25" x2="456.00" y2="187.25" stroke="#DCE6F2" stroke-width="1"/>
+<text x="50.00" y="191.25" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">30%</text>
+<line x1="58.00" y1="123.00" x2="456.00" y2="123.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="50.00" y="127.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">40%</text>
+<line x1="58.00" y1="330.75" x2="456.00" y2="330.75" stroke="#9FB0C6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="456.00" y="345.75" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="end">7.7% for every payment</text>
+<polyline points="72.00,347.95 124.86,317.49 177.71,288.56 230.57,261.07 283.43,234.95 336.29,210.13 389.14,186.55 442.00,164.15" fill="none" stroke="#E77C08" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.00" cy="347.88" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="72.00" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">2</text>
+<circle cx="124.86" cy="317.32" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="124.86" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">3</text>
+<circle cx="177.71" cy="288.73" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="177.71" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">4</text>
+<circle cx="230.57" cy="260.09" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="230.57" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">5</text>
+<circle cx="283.43" cy="233.83" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="283.43" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">6</text>
+<circle cx="336.29" cy="206.42" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="336.29" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">7</text>
+<circle cx="389.14" cy="187.25" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="389.14" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">8</text>
+<circle cx="442.00" cy="167.45" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="442.00" y="398.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">9</text>
+<text x="72.00" y="368.88" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="middle">5.0%</text>
+<text x="442.00" y="155.45" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="end">33.1%</text>
+<text x="257.00" y="415.00" font-family="Arial, sans-serif" font-size="11" fill="#526681" font-weight="400" text-anchor="middle">Number of banks on the route</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Route lengths with fewer than 1,000 July payments (965 payments, ten banks or</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">more) are not drawn. A hidden part is not counted as a bank.</text>
+</svg>

@@ -30,7 +30,8 @@ LIMITS
 Route and accounts are taken as given. July was seen while the rules were being found. Three kinds of result, not added into one number.
 
 OPEN POINTS FOR THE TEAM
-The Routing row uses the 89.9% base of the R003 notebook; the results table of the final notebook has 96.3% of all July payments (it counts two-bank payments as covered). The Time row keeps the wording of the results table ("one curve moved by whole hours", moves not checked against time zones). Both points differ from Jinyang's Routing and Time pages and are to be settled by the team.
+The Routing row uses the 89.9% base of the R003 notebook; the results table of the final notebook has 96.3% of all July payments (it counts two-bank payments as covered). The Time row keeps the wording of the results table ("one curve moved by whole hours", moves not checked against time zones).
+The pages rebuilt in the shared layout on 17 November (dashboard/routing/ and dashboard/time/) use the same base and the same wording as these two rows. Jinyang's picture of the Time page (dashboard/by jinyang/) says only that the busiest hours differ by country; the wording is for Jinyang to agree.
 
 CHANGED FROM DRAFT 3
 New layout. Every row has its comparison and its confidence tag. The three cards and the "what is still open" box are removed.

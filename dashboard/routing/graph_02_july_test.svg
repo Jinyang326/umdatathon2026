@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">02 The earlier type of the pair is right every time</text>
+<text x="20.00" y="55.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of the 957,725 July payments on a pair seen before July that get the right</text>
+<text x="20.00" y="71.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">type.</text>
+<rect x="20.00" y="88.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="97.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="137.38" y="88.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="153.38" y="97.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler guess</text>
+<text x="20.00" y="134.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">The type of the earlier payments of the pair</text>
+<rect x="20.00" y="141.00" width="398.56" height="18.00" rx="3" fill="#E77C08"/>
+<text x="426.56" y="155.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<text x="20.00" y="192.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Always saying Indirect</text>
+<rect x="20.00" y="199.00" width="349.53" height="18.00" rx="3" fill="#9FB0C6"/>
+<text x="377.53" y="213.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">87.7%</text>
+<line x1="20.00" y1="245.00" x2="466.00" y2="245.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="20.00" y="269.00" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="700" text-anchor="start">HOW MANY JULY PAYMENTS THE RULE COVERS</text>
+<rect x="20.00" y="283.00" width="400.81" height="22.00" rx="0" fill="#0866FF"/>
+<rect x="420.81" y="283.00" width="45.19" height="22.00" rx="0" fill="#9FB0C6"/>
+<text x="220.41" y="298.50" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">89.9%</text>
+<text x="443.41" y="298.50" font-family="Arial, sans-serif" font-size="11.5" fill="#10243E" font-weight="700" text-anchor="middle">10.1%</text>
+<rect x="20.00" y="316.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="36.00" y="325.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Pair seen before July: 957,725</text>
+<rect x="20.00" y="334.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="36.00" y="343.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Pair not seen before: 107,974</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">All 1,065,699 July payments with three banks or more. A payment with two banks is</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">always</text>
+<text x="60.01" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">Direct</text>
+<text x="94.03" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">, so it needs no rule.</text>
+</svg>

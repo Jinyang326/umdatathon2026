@@ -1,0 +1,503 @@
+{
+ "what": "Numbers behind the Time page, copied by script from the saved outputs of the arrival timing notebook (R013). Aggregates only.",
+ "weeks": {
+  "value": {
+   "before_july": [
+    "2023-05-01 00:00:00+00:00",
+    "2023-05-08 00:00:00+00:00",
+    "2023-05-15 00:00:00+00:00",
+    "2023-05-22 00:00:00+00:00",
+    "2023-05-29 00:00:00+00:00",
+    "2023-06-05 00:00:00+00:00",
+    "2023-06-12 00:00:00+00:00",
+    "2023-06-19 00:00:00+00:00"
+   ],
+   "july": [
+    "2023-07-03 00:00:00+00:00",
+    "2023-07-10 00:00:00+00:00",
+    "2023-07-17 00:00:00+00:00",
+    "2023-07-24 00:00:00+00:00"
+   ],
+   "payments_before_july": 6250438,
+   "payments_july": 2794216
+  },
+  "notebook": "R013, outputs/r013/research_summary.json"
+ },
+ "weekday_against_weekend": {
+  "value": {
+   "before_july": 3.1709544635231137,
+   "july": 3.2121866324522252,
+   "by_week": [
+    {
+     "week_starting": "2023-05-01",
+     "period": "Earlier",
+     "ratio": 3.2147
+    },
+    {
+     "week_starting": "2023-05-08",
+     "period": "Earlier",
+     "ratio": 3.2003
+    },
+    {
+     "week_starting": "2023-05-15",
+     "period": "Earlier",
+     "ratio": 3.0311
+    },
+    {
+     "week_starting": "2023-05-22",
+     "period": "Earlier",
+     "ratio": 3.1738
+    },
+    {
+     "week_starting": "2023-05-29",
+     "period": "Earlier",
+     "ratio": 3.2244
+    },
+    {
+     "week_starting": "2023-06-05",
+     "period": "Earlier",
+     "ratio": 3.1625
+    },
+    {
+     "week_starting": "2023-06-12",
+     "period": "Earlier",
+     "ratio": 3.0888
+    },
+    {
+     "week_starting": "2023-06-19",
+     "period": "Earlier",
+     "ratio": 3.2197
+    },
+    {
+     "week_starting": "2023-07-03",
+     "period": "July",
+     "ratio": 3.1407
+    },
+    {
+     "week_starting": "2023-07-10",
+     "period": "July",
+     "ratio": 3.0892
+    },
+    {
+     "week_starting": "2023-07-17",
+     "period": "July",
+     "ratio": 3.1158
+    },
+    {
+     "week_starting": "2023-07-24",
+     "period": "July",
+     "ratio": 3.4228
+    }
+   ]
+  },
+  "notebook": "R013, section 3"
+ },
+ "payments_per_day_by_weekday": {
+  "value": [
+   {
+    "period": "Earlier",
+    "weekday": "Monday",
+    "payments": 1143695,
+    "days": 8,
+    "payments_per_day": 142961.875
+   },
+   {
+    "period": "Earlier",
+    "weekday": "Tuesday",
+    "payments": 1068285,
+    "days": 8,
+    "payments_per_day": 133535.625
+   },
+   {
+    "period": "Earlier",
+    "weekday": "Wednesday",
+    "payments": 1065255,
+    "days": 8,
+    "payments_per_day": 133156.875
+   },
+   {
+    "period": "Earlier",
+    "weekday": "Thursday",
+    "payments": 1126542,
+    "days": 8,
+    "payments_per_day": 140817.75
+   },
+   {
+    "period": "Earlier",
+    "weekday": "Friday",
+    "payments": 1146519,
+    "days": 8,
+    "payments_per_day": 143314.875
+   },
+   {
+    "period": "Earlier",
+    "weekday": "Saturday",
+    "payments": 271462,
+    "days": 8,
+    "payments_per_day": 33932.75
+   },
+   {
+    "period": "Earlier",
+    "weekday": "Sunday",
+    "payments": 428680,
+    "days": 8,
+    "payments_per_day": 53585.0
+   },
+   {
+    "period": "July",
+    "weekday": "Monday",
+    "payments": 513055,
+    "days": 4,
+    "payments_per_day": 128263.75
+   },
+   {
+    "period": "July",
+    "weekday": "Tuesday",
+    "payments": 477749,
+    "days": 4,
+    "payments_per_day": 119437.25
+   },
+   {
+    "period": "July",
+    "weekday": "Wednesday",
+    "payments": 477626,
+    "days": 4,
+    "payments_per_day": 119406.5
+   },
+   {
+    "period": "July",
+    "weekday": "Thursday",
+    "payments": 503783,
+    "days": 4,
+    "payments_per_day": 125945.75
+   },
+   {
+    "period": "July",
+    "weekday": "Friday",
+    "payments": 512582,
+    "days": 4,
+    "payments_per_day": 128145.5
+   },
+   {
+    "period": "July",
+    "weekday": "Saturday",
+    "payments": 121738,
+    "days": 4,
+    "payments_per_day": 30434.5
+   },
+   {
+    "period": "July",
+    "weekday": "Sunday",
+    "payments": 187683,
+    "days": 4,
+    "payments_per_day": 46920.75
+   }
+  ],
+  "notebook": "R013, section 3 (table)"
+ },
+ "noon_against_midnight": {
+  "value": {
+   "noon_hours_utc": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "midnight_hours_utc": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "before_july": 2.113539114745415,
+   "july": 2.1019145050668606,
+   "by_week": [
+    {
+     "week_starting": "2023-05-01",
+     "period": "Earlier",
+     "ratio": 2.143
+    },
+    {
+     "week_starting": "2023-05-08",
+     "period": "Earlier",
+     "ratio": 2.0982
+    },
+    {
+     "week_starting": "2023-05-15",
+     "period": "Earlier",
+     "ratio": 2.1013
+    },
+    {
+     "week_starting": "2023-05-22",
+     "period": "Earlier",
+     "ratio": 2.121
+    },
+    {
+     "week_starting": "2023-05-29",
+     "period": "Earlier",
+     "ratio": 2.1051
+    },
+    {
+     "week_starting": "2023-06-05",
+     "period": "Earlier",
+     "ratio": 2.1059
+    },
+    {
+     "week_starting": "2023-06-12",
+     "period": "Earlier",
+     "ratio": 2.1112
+    },
+    {
+     "week_starting": "2023-06-19",
+     "period": "Earlier",
+     "ratio": 2.1141
+    },
+    {
+     "week_starting": "2023-07-03",
+     "period": "July",
+     "ratio": 2.0742
+    },
+    {
+     "week_starting": "2023-07-10",
+     "period": "July",
+     "ratio": 2.1045
+    },
+    {
+     "week_starting": "2023-07-17",
+     "period": "July",
+     "ratio": 2.1204
+    },
+    {
+     "week_starting": "2023-07-24",
+     "period": "July",
+     "ratio": 2.1006
+    }
+   ]
+  },
+  "notebook": "R013, section 4"
+ },
+ "payments_per_hour": {
+  "value": [
+   {
+    "hour_utc": 0,
+    "before_july_per_hour": 3432.4821,
+    "july_per_hour": 3076.8214
+   },
+   {
+    "hour_utc": 1,
+    "before_july_per_hour": 2875.1964,
+    "july_per_hour": 2588.7857
+   },
+   {
+    "hour_utc": 2,
+    "before_july_per_hour": 2594.0714,
+    "july_per_hour": 2334.5714
+   },
+   {
+    "hour_utc": 3,
+    "before_july_per_hour": 2426.9107,
+    "july_per_hour": 2175.6071
+   },
+   {
+    "hour_utc": 4,
+    "before_july_per_hour": 2491.0536,
+    "july_per_hour": 2266.0
+   },
+   {
+    "hour_utc": 5,
+    "before_july_per_hour": 3440.8571,
+    "july_per_hour": 3086.2857
+   },
+   {
+    "hour_utc": 6,
+    "before_july_per_hour": 5452.1607,
+    "july_per_hour": 4895.5357
+   },
+   {
+    "hour_utc": 7,
+    "before_july_per_hour": 5610.7321,
+    "july_per_hour": 5008.2143
+   },
+   {
+    "hour_utc": 8,
+    "before_july_per_hour": 5219.8393,
+    "july_per_hour": 4660.75
+   },
+   {
+    "hour_utc": 9,
+    "before_july_per_hour": 5228.0,
+    "july_per_hour": 4661.25
+   },
+   {
+    "hour_utc": 10,
+    "before_july_per_hour": 4949.0357,
+    "july_per_hour": 4386.8929
+   },
+   {
+    "hour_utc": 11,
+    "before_july_per_hour": 4822.0536,
+    "july_per_hour": 4340.9643
+   },
+   {
+    "hour_utc": 12,
+    "before_july_per_hour": 6202.0714,
+    "july_per_hour": 5535.8929
+   },
+   {
+    "hour_utc": 13,
+    "before_july_per_hour": 5628.2857,
+    "july_per_hour": 5043.1786
+   },
+   {
+    "hour_utc": 14,
+    "before_july_per_hour": 5610.625,
+    "july_per_hour": 5011.1786
+   },
+   {
+    "hour_utc": 15,
+    "before_july_per_hour": 6543.6071,
+    "july_per_hour": 5851.2143
+   },
+   {
+    "hour_utc": 16,
+    "before_july_per_hour": 6367.5357,
+    "july_per_hour": 5716.0714
+   },
+   {
+    "hour_utc": 17,
+    "before_july_per_hour": 6128.7679,
+    "july_per_hour": 5481.1429
+   },
+   {
+    "hour_utc": 18,
+    "before_july_per_hour": 5716.3929,
+    "july_per_hour": 5100.6071
+   },
+   {
+    "hour_utc": 19,
+    "before_july_per_hour": 4702.0893,
+    "july_per_hour": 4200.8214
+   },
+   {
+    "hour_utc": 20,
+    "before_july_per_hour": 4102.125,
+    "july_per_hour": 3680.1786
+   },
+   {
+    "hour_utc": 21,
+    "before_july_per_hour": 4074.1429,
+    "july_per_hour": 3622.2857
+   },
+   {
+    "hour_utc": 22,
+    "before_july_per_hour": 3732.2857,
+    "july_per_hour": 3307.3571
+   },
+   {
+    "hour_utc": 23,
+    "before_july_per_hour": 4264.6429,
+    "july_per_hour": 3761.8214
+   }
+  ],
+  "notebook": "R013, section 4 (table)"
+ },
+ "whole_week_pattern_july_distance_points": {
+  "value": {
+   "Uniform week": 22.421120049757203,
+   "Earlier weekday × hour": 2.368393239015264,
+   "Earlier full weekly profile": 0.4587143958501882
+  },
+  "notebook": "R013, section 4: total variation distance between the July week and a pattern, in percentage points"
+ },
+ "sender_country_groups": {
+  "value": {
+   "groups": 97,
+   "closer_to_own_pattern": 97,
+   "july_coverage_percent": 96.85006456193794,
+   "noon_window_does_not_lead": 19
+  },
+  "notebook": "R013, sections 5 and 6b",
+  "sentence": "Sender-country groups where the global noon window does not dominate: 19"
+ },
+ "country_patterns_july_distance_points": {
+  "value": {
+   "Global earlier profile": 20.494677159130667,
+   "Own earlier 168-slot profile": 2.713164405382156,
+   "Shared template / within-day shift": 5.759635357493867,
+   "Shared template / whole-week shift": 2.8146611926625686
+  },
+  "july_payments": 2706200,
+  "reference_country": "US",
+  "notebook": "R013, section 6c: July distance, weighted by payments, of the sender countries from four patterns worked out before July"
+ },
+ "moves_of_the_ten_largest_sender_countries": {
+  "value": [
+   {
+    "sender_country": "US",
+    "july_payments": 442631,
+    "move_in_hours_of_the_week": 0,
+    "busiest_six_hours_start_utc_before_july": 20
+   },
+   {
+    "sender_country": "CH",
+    "july_payments": 220340,
+    "move_in_hours_of_the_week": 162,
+    "busiest_six_hours_start_utc_before_july": 14
+   },
+   {
+    "sender_country": "GB",
+    "july_payments": 184866,
+    "move_in_hours_of_the_week": 163,
+    "busiest_six_hours_start_utc_before_july": 15
+   },
+   {
+    "sender_country": "FR",
+    "july_payments": 150833,
+    "move_in_hours_of_the_week": 162,
+    "busiest_six_hours_start_utc_before_july": 14
+   },
+   {
+    "sender_country": "DE",
+    "july_payments": 142403,
+    "move_in_hours_of_the_week": 162,
+    "busiest_six_hours_start_utc_before_july": 14
+   },
+   {
+    "sender_country": "SG",
+    "july_payments": 109211,
+    "move_in_hours_of_the_week": 155,
+    "busiest_six_hours_start_utc_before_july": 7
+   },
+   {
+    "sender_country": "CN",
+    "july_payments": 95030,
+    "move_in_hours_of_the_week": 155,
+    "busiest_six_hours_start_utc_before_july": 7
+   },
+   {
+    "sender_country": "IT",
+    "july_payments": 83371,
+    "move_in_hours_of_the_week": 162,
+    "busiest_six_hours_start_utc_before_july": 14
+   },
+   {
+    "sender_country": "BE",
+    "july_payments": 83069,
+    "move_in_hours_of_the_week": 162,
+    "busiest_six_hours_start_utc_before_july": 14
+   },
+   {
+    "sender_country": "LU",
+    "july_payments": 80966,
+    "move_in_hours_of_the_week": 162,
+    "busiest_six_hours_start_utc_before_july": 14
+   }
+  ],
+  "notebook": "R013, section 6c (table): move of the shared pattern in hours of the week (0 to 167), against the reference country; section 6b (table): start of the busiest six hours of each country, chosen before July"
+ },
+ "local_time_zones_verified": false
+}

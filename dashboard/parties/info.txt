@@ -1,0 +1,46 @@
+PARTIES DASHBOARD | DRAFT 1 IN THE SHARED LAYOUT | 17 NOV 2026
+(Rule R012.)
+
+FILES
+- parties_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
+- graph_01_what_stays_the_same.png / .svg / .pdf: the first graph on its own.
+- graph_02_country_three_ways.png / .svg / .pdf: the second graph on its own.
+- graph_03_more_than_one_bank.png / .svg / .pdf: the third graph on its own.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+WHERE THIS PAGE COMES FROM
+This is a proposal for Jinyang to check. It keeps the findings and the numbers of his draft, dashboard/by jinyang/parties_dashboard.png (commit 30d9baa), and puts them in the layout of the other eight pages. His picture is unchanged.
+data/parties_numbers.json was copied by a script from the saved outputs of his notebook(s) in the repository at commit e840f17; each entry names the notebook and the section. No number was typed by hand and nothing was counted again from the payment file.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess. Light blue is a second actual series.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
+
+TITLE
+An account keeps its customer type and its country in every payment
+(His title joined two findings: "Accounts keep type and detail country; banks and displayed text may change". The second finding is in graph 01 and column 3.)
+
+COLUMN 1 | WHAT AN ACCOUNT KEEPS | 0 changes | EXACT IN THE FILE
+Accounts seen at least twice: 260,873 as a sender and 567,583 as a receiver (828,456 together) with 0 changes of customer type; 212,800 and 479,239 (692,039 together) with 0 changes of the country named in the details.
+Graph 01: share with no change. Customer type 100% and 100%; country 100% and 100%; bank 100% and 89.1%; exact text of the details 39.7% and 0.3%. His graph 01 shows the same shares with two decimals.
+Source: data/parties_numbers.json (what_stays_the_same); R012 saved summary, attribute_checks.
+
+COLUMN 2 | THE RECEIVER'S COUNTRY IN JULY | 100% | HOLDS IN JULY
+1,640,094 July receiver records, country given in three ways from payments before July: the account's earlier payments 1,640,094 right (100%); the most common country at the receiver's bank 1,118,528 (68.2%); the most common country in the bank's country 1,089,102 (66.4%). For 2,286,735 sender records all three ways are right.
+Source: data/parties_numbers.json (country_in_july_three_ways); R012 saved summary, strong_country_baselines.
+
+COLUMN 3 | THE BANK OF A RECEIVER ACCOUNT | 61,606 | EXACT IN THE FILE
+61,606 of 567,583 receiver accounts seen at least twice appear with more than one bank (10.9%); 0 of 260,873 sender accounts.
+Graph 03: by the form of the account number. Receiver accounts with another form of account number: 61,606 of 301,278 (20.4%); receiver accounts with an international account number (IBAN): 0 of 266,305; sender accounts: 0 of 170,904 and 0 of 89,969.
+Line under the graph: in July the bank of the account's earlier payments is right for 1,980,867 of 1,986,393 receiver records (99.7%) and for all 2,806,618 sender records.
+Source: data/parties_numbers.json (bank_by_form_of_account_number, july_from_history); R012 saved summary, bank_form_checks and later_period.
+
+LIMITS
+July records whose account was seen before July: customer type 96.8% (sender) and 73.0% (receiver); country 78.9% and 58.6%. An account is an account number as written, counted separately in each role; it is not checked to be one real customer.
+
+WORDS CHANGED FROM HIS DRAFT
+"keys" and "role/account keys" are "accounts"; "lookups" is "the earlier payments of the account"; "bank majority" is "the most common country at its bank"; "detail country" is "the country named in the details"; "cohort" is not used.
+New against his draft: graph 03 (the split by the form of the account number), from the same saved summary.

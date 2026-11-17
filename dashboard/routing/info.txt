@@ -1,0 +1,45 @@
+ROUTING DASHBOARD | DRAFT 1 IN THE SHARED LAYOUT | 17 NOV 2026
+(Rules R003 and R011.)
+
+FILES
+- routing_dashboard.png / .pdf / .svg: the page (16:9; the PNG is 2400 x 1350).
+- graph_01_ways_of_grouping.png / .svg / .pdf: the first graph on its own.
+- graph_02_july_test.png / .svg / .pdf: the second graph on its own.
+- graph_03_hidden_part_by_number_of_banks.png / .svg / .pdf: the third graph on its own.
+- data/: the aggregate files every number on the page is read from. No payment rows, no account numbers and no bank codes.
+- build.py: rebuilds everything from data/ with the shared layout in ../layout.py. Needs reportlab and pypdfium2. The build stops if a text does not fit its place or if a number in data/ no longer fits the wording.
+
+WHERE THIS PAGE COMES FROM
+This is a proposal for Jinyang to check. It keeps the findings and the numbers of his draft, dashboard/by jinyang/routing_dashboard.png (commit 30d9baa), and puts them in the layout of the other eight pages. His picture is unchanged.
+data/routing_numbers.json was copied by a script from the saved outputs of his notebook(s) in the repository at commit e840f17; each entry names the notebook and the section. No number was typed by hand and nothing was counted again from the payment file.
+
+LAYOUT (the same on every page, see ../layout.py)
+Title (the main finding) and one line under it. Then one column for each finding: the headline number, the rule in full sentences with its comparison, a confidence tag, and the graph that shows the rule. Then one paragraph with the limits of the rules, and one footer line with the words used and the source.
+Confidence tags: EXACT IN THE FILE (true for every payment of the named group, whole file); HOLDS IN JULY (worked out from payments before 1 July 2023, tested on July); OUR READING (an interpretation that fits the numbers but is not proved by them).
+Colours: blue = actual (the provided file); orange = the recovered rule; grey = the comparison group or a simpler guess. Light blue is a second actual series.
+The page carries no rule codes, notebook names, file names, column names or bank codes. The rule codes below are for this file only.
+
+TITLE
+The first and the last bank of a route give its payment type
+(His title joined two findings: "Route endpoints fix the type; longer routes show more visibility gaps". The second finding is now in the line under the title.)
+
+COLUMN 1 | THE PAIR OF END BANKS | 0 of 322,631 | EXACT IN THE FILE
+322,631 pairs of first and last bank were used more than once; they carry 3,380,397 of the 3,676,720 payments with three banks or more. None has payments of both types; with the type drawn at random about 144,643 would.
+Graph 01: share of groups with one type only, actual against random: first bank alone 46.2% against 16.1%; last bank alone 25.7% against 17.3%; first and second bank 79.3% against 60.8%; the two customers' own banks 93.9% against 56.3%; first and last bank 100% against 55.2%. The same ten numbers as on his graph 01.
+Source: data/routing_numbers.json (groupings); R003 notebook, section 3.
+
+COLUMN 2 | THE JULY TEST | 100% | HOLDS IN JULY
+July has 1,065,699 payments with three banks or more; 957,725 (89.9%) are on a pair seen before July, and the earlier type is right for all of them. Always saying Indirect is right for 87.7% and finds none of the 117,889 Covered payments. 107,974 payments (10.1%) are on a pair not seen before.
+Source: data/routing_numbers.json (july_test, with the sentence of the notebook); R003 notebook, section 4.
+
+COLUMN 3 | HIDDEN PARTS OF A ROUTE | 5.0% to 33.1% | HOLDS IN JULY
+Share of July routes with a hidden part (the mark ... on the route) by number of banks: 5.0%, 9.8%, 14.2%, 18.7%, 22.8%, 27.0%, 30.0%, 33.1% for two to nine banks. The orange line is the rule: with a chance of 4.99% at each place between two banks, a route with n banks has a hidden part with the chance 1 - (1 - 0.0499) to the power n - 1. build.py computes the line and stops if it is more than one percentage point from an actual share.
+Comparison: one fixed share for every payment (7.7%) is off by 3.4 percentage points in July (weighted by payments); the rule by 0.03.
+Source: data/routing_numbers.json (hidden_part, hidden_part_by_number_of_banks_july); R011 notebook, sections 4 and 5, and outputs/r011/research_summary.json.
+
+LIMITS
+89.9% of July payments with three banks or more are covered. Why a pair is Covered or Indirect is not in the file. The chance of 5% says how often, not which banks are hidden. The gap flag and the number of banks agree with the route in all 10,000,000 payments (R011); they are read off the route and are not counted as findings.
+
+WORDS CHANGED FROM HIS DRAFT
+"gap marker" is "hidden part"; "endpoints" is "the first and the last bank"; "3+ banks" is "three banks or more"; "~5% per slot" is "a chance of about 5% at each place between two banks". "Fix" is "give".
+Not carried over: the card "5.0% | 33.1%" as two numbers with a bar (now the headline of column 3) and the note on a six-bank group in Belgium.

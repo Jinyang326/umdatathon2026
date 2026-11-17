@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">03 One shared pattern, moved for each country, fits</text>
+<text x="20.00" y="54.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">almost as well as its own</text>
+<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of July payments that a pattern places in another hour of the week. Lower is</text>
+<text x="20.00" y="94.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">better. 97 sender countries.</text>
+<rect x="20.00" y="111.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
+<text x="36.00" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="137.38" y="111.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>
+<text x="153.38" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Simpler patterns</text>
+<rect x="260.74" y="111.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="276.74" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Own pattern</text>
+<text x="20.00" y="153.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">One worldwide pattern for all countries</text>
+<rect x="20.00" y="160.00" width="340.35" height="15.00" rx="3" fill="#9FB0C6"/>
+<text x="368.35" y="171.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">20.5%</text>
+<text x="20.00" y="195.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">One shared pattern, moved inside the day only</text>
+<rect x="20.00" y="202.00" width="95.65" height="15.00" rx="3" fill="#9FB0C6"/>
+<text x="123.65" y="213.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">5.8%</text>
+<text x="20.00" y="237.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">One shared pattern, moved along the week</text>
+<rect x="20.00" y="244.00" width="46.74" height="15.00" rx="3" fill="#E77C08"/>
+<text x="74.74" y="255.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">2.8%</text>
+<text x="20.00" y="279.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Each country&#x27;s own earlier pattern</text>
+<rect x="20.00" y="286.00" width="45.06" height="15.00" rx="3" fill="#0866FF"/>
+<text x="73.06" y="297.50" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">2.7%</text>
+<line x1="20.00" y1="312.00" x2="466.00" y2="312.00" stroke="#DCE6F2" stroke-width="1"/>
+<text x="20.00" y="330.00" font-family="Arial, sans-serif" font-size="10.5" fill="#526681" font-weight="700" text-anchor="start">THE PATTERN OF A COUNTRY AGAINST THE UNITED STATES</text>
+<text x="20.00" y="348.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">5 hours earlier</text>
+<text x="110.71" y="348.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">United Kingdom</text>
+<text x="20.00" y="366.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">6 hours earlier</text>
+<text x="110.71" y="366.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">Switzerland, France, Germany, Italy, Belgium, Luxembourg</text>
+<text x="20.00" y="384.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">13 hours earlier</text>
+<text x="117.38" y="384.00" font-family="Arial, sans-serif" font-size="11.5" fill="#526681" font-weight="400" text-anchor="start">Singapore, China</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">In the rebuild of July, the moved pattern explains 99.9% of the differences between</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">the hour shares of the countries. One pattern without the move explains 77.0%.</text>
+</svg>

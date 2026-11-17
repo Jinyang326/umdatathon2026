@@ -12,8 +12,13 @@ One folder for each dashboard page. A folder holds the page (PDF, PNG and SVG), 
 | `party_details/` | Party details | Proposed page, draft 2: lighter layout; the exact finding on the sender's country leads (17 November 2026) |
 | `scams/` | Scams: the three scam labels | Proposed page, draft 5: lighter layout; graph 02 splits each label by sender and receiver (17 November 2026) |
 | `payment_errors/` | Payment errors: duplicate payments and typing mistakes | Proposed page, draft 3: lighter layout, two graphs (17 November 2026) |
+| `routing/` | Routing | Proposed page, draft 1 in the shared layout (17 November 2026): rebuilt from Jinyang's draft and the saved outputs of his notebooks; for Jinyang to check |
+| `time/` | Time | Proposed page, draft 1 in the shared layout (17 November 2026): rebuilt from Jinyang's draft and the saved outputs of his notebook; the title is for Jinyang to agree |
+| `parties/` | Parties | Proposed page, draft 1 in the shared layout (17 November 2026): rebuilt from Jinyang's draft and the saved summary of his notebook; for Jinyang to check |
 
-These eight pages share one layout, in `layout.py`: the title is the main finding; each finding has its own column with the headline number, the rule in full sentences with its comparison, a confidence tag (EXACT IN THE FILE, HOLDS IN JULY or OUR READING) and the graph that shows the rule; one closing paragraph holds the limits of the rules. Blue is actual, orange is the recovered rule, grey is the comparison. The `info.txt` of a page says what changed and names what is not yet checked: on the Scams page, the split of each label by sender and receiver (`scams/data/customer_types_by_label.json`) is not yet in a notebook and not yet checked by a second member.
+These eleven pages share one layout, in `layout.py`: the title is the main finding; each finding has its own column with the headline number, the rule in full sentences with its comparison, a confidence tag (EXACT IN THE FILE, HOLDS IN JULY or OUR READING) and the graph that shows the rule; one closing paragraph holds the limits of the rules. Blue is actual, orange is the recovered rule, grey is the comparison. The `info.txt` of a page says what changed and names what is not yet checked: on the Scams page, the split of each label by sender and receiver (`scams/data/customer_types_by_label.json`) is not yet in a notebook and not yet checked by a second member.
+
+Jinyang's drafts of the Routing, Time and Parties pages are the pictures in `by jinyang/`; they are unchanged. The three pages in `routing/`, `time/` and `parties/` keep his findings and numbers and read every number from a data file that a script copied from the saved outputs of his notebooks.
 
 `scams/` and `payment_errors/` are two of our ten groups: the anomaly labels are split into scams and payment errors. Customer recall is a note on the Payment errors page.
 

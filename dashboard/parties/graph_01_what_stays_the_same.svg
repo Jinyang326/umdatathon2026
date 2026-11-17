@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="472" viewBox="0 0 486 472">
+<rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
+<text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">01 Type and country stay the same, the bank and</text>
+<text x="20.00" y="54.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">the text do not</text>
+<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of accounts seen at least twice with no change, counted as a sender and as</text>
+<text x="20.00" y="94.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">a receiver. Whole file.</text>
+<rect x="20.00" y="111.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="36.00" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Sender accounts</text>
+<rect x="146.06" y="111.00" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="162.06" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Receiver accounts</text>
+<text x="20.00" y="153.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Customer type</text>
+<rect x="20.00" y="159.00" width="382.00" height="13.00" rx="3" fill="#0866FF"/>
+<text x="410.00" y="170.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<rect x="20.00" y="175.00" width="382.00" height="13.00" rx="3" fill="#8DB4FF"/>
+<text x="410.00" y="186.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<text x="20.00" y="215.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Country named in the details</text>
+<rect x="20.00" y="221.00" width="382.00" height="13.00" rx="3" fill="#0866FF"/>
+<text x="410.00" y="232.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<rect x="20.00" y="237.00" width="382.00" height="13.00" rx="3" fill="#8DB4FF"/>
+<text x="410.00" y="248.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<text x="20.00" y="277.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Bank of the customer</text>
+<rect x="20.00" y="283.00" width="382.00" height="13.00" rx="3" fill="#0866FF"/>
+<text x="410.00" y="294.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">100%</text>
+<rect x="20.00" y="299.00" width="340.54" height="13.00" rx="3" fill="#8DB4FF"/>
+<text x="368.54" y="310.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">89.1%</text>
+<text x="20.00" y="339.00" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="700" text-anchor="start">Exact text of the details</text>
+<rect x="20.00" y="345.00" width="151.62" height="13.00" rx="3" fill="#0866FF"/>
+<text x="179.62" y="356.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">39.7%</text>
+<rect x="20.00" y="361.00" width="2.00" height="13.00" rx="3" fill="#8DB4FF"/>
+<text x="30.00" y="372.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="700" text-anchor="start">0.3%</text>
+<text x="20.00" y="442.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">260,873 sender accounts and 567,583 receiver accounts were seen at least twice.</text>
+<text x="20.00" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">For most accounts the</text>
+<text x="142.05" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="700" text-anchor="start">text</text>
+<text x="166.72" y="458.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">of the details changes from one payment to the next.</text>
+</svg>

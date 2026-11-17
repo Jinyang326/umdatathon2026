@@ -1,0 +1,3 @@
+group,metric,value,unit,population,eligible,excluded,coverage,numerator,denominator,baseline,validation,conditions,confidence,errors,mae_seconds,median_absolute_error_seconds,p90_absolute_error_seconds,negative_control_matches,other_marked
+Time,Within-week daily-count R²,0.9987977039911656,r_squared,28,28,0,1.0,,28,0.2578174931955991,Pre-July shape; conditional July count reconstruction,Observed July weekly totals supplied,High within stated scope,,,,,,
+Time,Country hourly-profile R²,0.9991764345115233,r_squared,2448,2448,0,1.0,,2448,0.7700241340056482,Pre-July shifted shape; conditional July profile reconstruction,Observed July country totals supplied; learned offsets are not verified time zones,High within stated scope,,,,,,

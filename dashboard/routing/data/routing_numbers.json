@@ -1,0 +1,187 @@
+{
+ "what": "Numbers behind the Routing page, copied by script from the saved outputs of the two routing notebooks (R003, R011). Aggregates only.",
+ "payment_types_whole_file": {
+  "value": [
+   {
+    "type": "Direct",
+    "payments": 6323280,
+    "fewest_banks": 2,
+    "most_banks": 2
+   },
+   {
+    "type": "Indirect",
+    "payments": 3260758,
+    "fewest_banks": 3,
+    "most_banks": 22
+   },
+   {
+    "type": "Covered",
+    "payments": 415962,
+    "fewest_banks": 3,
+    "most_banks": 15
+   }
+  ],
+  "notebook": "R003, section 1 (table)"
+ },
+ "groupings": {
+  "value": [
+   {
+    "grouped_by": "Start bank alone",
+    "groups_with_two_payments_or_more": 7263,
+    "payments_in_them": 3676139,
+    "groups_with_both_types": 3904,
+    "expected_if_random": 6092
+   },
+   {
+    "grouped_by": "End bank alone",
+    "groups_with_two_payments_or_more": 7109,
+    "payments_in_them": 3676116,
+    "groups_with_both_types": 5279,
+    "expected_if_random": 5881
+   },
+   {
+    "grouped_by": "Start bank and second bank",
+    "groups_with_two_payments_or_more": 431525,
+    "payments_in_them": 2956532,
+    "groups_with_both_types": 89462,
+    "expected_if_random": 169224
+   },
+   {
+    "grouped_by": "The two customers' own banks",
+    "groups_with_two_payments_or_more": 332241,
+    "payments_in_them": 3254453,
+    "groups_with_both_types": 20251,
+    "expected_if_random": 145327
+   },
+   {
+    "grouped_by": "Start bank and end bank",
+    "groups_with_two_payments_or_more": 322631,
+    "payments_in_them": 3380397,
+    "groups_with_both_types": 0,
+    "expected_if_random": 144643
+   }
+  ],
+  "notebook": "R003, section 3 (table): groups of payments with three banks or more that were used at least twice; how many contain both Covered and Indirect payments, and how many would if the type were drawn at random"
+ },
+ "july_test": {
+  "value": {
+   "payments_three_banks_or_more": 1065699,
+   "on_a_pair_seen_before_july": 957725,
+   "right": 957725,
+   "always_indirect_percent": 87.7,
+   "covered_payments_found": 117889,
+   "pair_not_seen_before": 107974
+  },
+  "notebook": "R003, section 4",
+  "sentence": "**Reading.**\n\n- July has 1,065,699 multi-bank payments. **89.9% of them (957,725) use a start–end pair already seen before July.**\n- For these, the pair's earlier type is right **957,725 times out of 957,725**. Always guessing \"Indirect\" is right 87.7% of the time and finds none of the 117,889 Covered payments. The rule finds all of them.\n- The other 107,974 July payments (10.1%) use a pair not seen before. About these the rule says nothing.\n\n**So what.** With the earlier payments as history, the type of 90% of multi-bank payments is known before the payment is sent."
+ },
+ "hidden_part": {
+  "value": {
+   "payments": 10000000,
+   "with_hidden_part": 767204,
+   "flag_agrees": 10000000,
+   "count_agrees": 10000000,
+   "chance_at_each_place_before_july": 0.04988721259347412,
+   "one_share_for_every_payment_before_july": 0.0766550326368266,
+   "july_error_points": {
+    "repeated_insertion_prediction": 0.025978404419070424,
+    "fixed_005_prediction": 0.015302882272175614,
+    "constant_payment_prediction": 3.3947146768672347,
+    "single_marker_prediction": 0.026922453394028552
+   },
+   "payments_before_july": 7100721,
+   "july_payments": 2899279
+  },
+  "notebook": "R011, outputs/r011/research_summary.json"
+ },
+ "hidden_part_by_number_of_banks_july": {
+  "value": [
+   {
+    "banks": 2,
+    "july_payments": 1833580,
+    "with_hidden_part": 91669
+   },
+   {
+    "banks": 3,
+    "july_payments": 673414,
+    "with_hidden_part": 65701
+   },
+   {
+    "banks": 4,
+    "july_payments": 247840,
+    "with_hidden_part": 35206
+   },
+   {
+    "banks": 5,
+    "july_payments": 91267,
+    "with_hidden_part": 17033
+   },
+   {
+    "banks": 6,
+    "july_payments": 33617,
+    "with_hidden_part": 7648
+   },
+   {
+    "banks": 7,
+    "july_payments": 12426,
+    "with_hidden_part": 3357
+   },
+   {
+    "banks": 8,
+    "july_payments": 4450,
+    "with_hidden_part": 1335
+   },
+   {
+    "banks": 9,
+    "july_payments": 1720,
+    "with_hidden_part": 569
+   },
+   {
+    "banks": 10,
+    "july_payments": 630,
+    "with_hidden_part": 238
+   },
+   {
+    "banks": 11,
+    "july_payments": 207,
+    "with_hidden_part": 89
+   },
+   {
+    "banks": 12,
+    "july_payments": 79,
+    "with_hidden_part": 33
+   },
+   {
+    "banks": 13,
+    "july_payments": 33,
+    "with_hidden_part": 13
+   },
+   {
+    "banks": 14,
+    "july_payments": 6,
+    "with_hidden_part": 1
+   },
+   {
+    "banks": 15,
+    "july_payments": 6,
+    "with_hidden_part": 4
+   },
+   {
+    "banks": 16,
+    "july_payments": 1,
+    "with_hidden_part": 1
+   },
+   {
+    "banks": 17,
+    "july_payments": 2,
+    "with_hidden_part": 0
+   },
+   {
+    "banks": 19,
+    "july_payments": 1,
+    "with_hidden_part": 1
+   }
+  ],
+  "notebook": "R011, section 5 (table): July payments by number of banks on the route, and how many have a hidden part"
+ }
+}
