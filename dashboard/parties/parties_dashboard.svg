@@ -4,7 +4,7 @@
 <text x="48.00" y="37.00" font-family="Arial, sans-serif" font-size="14" fill="#0866FF" font-weight="700" text-anchor="start">UMDAC DATATHON 2026</text>
 <text x="1552.00" y="37.00" font-family="Arial, sans-serif" font-size="13" fill="#526681" font-weight="700" text-anchor="end">PARTIES</text>
 <text x="48.00" y="87.00" font-family="Arial, sans-serif" font-size="35" fill="#10243E" font-weight="700" text-anchor="start">An account keeps its customer type and its country in every payment</text>
-<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">The receiver&#x27;s country follows the account and not the bank, and one receiver account in nine appears with more than one bank.</text>
+<text x="48.00" y="119.00" font-family="Arial, sans-serif" font-size="18" fill="#526681" font-weight="400" text-anchor="start">The receiver&#x27;s country follows the account; one in nine receiver accounts seen at least twice appears with more than one bank.</text>
 <text x="48.00" y="810.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">LIMITS OF THESE RULES</text>
 <text x="48.00" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="400" text-anchor="start">The rules need an account that was seen before. In July that holds for 96.8% of sender records and 73.0% of receiver records (customer type), and for 78.9% and 58.6% (country). An</text>
 <text x="1101.58" y="830.00" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">account</text>
@@ -72,23 +72,19 @@
 <rect x="557.00" y="142.00" width="486.00" height="158.00" rx="7" fill="#E4EEFD"/>
 <text x="576.00" y="166.00" font-family="Arial, sans-serif" font-size="12" fill="#0866FF" font-weight="700" text-anchor="start">2   THE RECEIVER&#x27;S COUNTRY IN JULY</text>
 <text x="576.00" y="203.00" font-family="Arial, sans-serif" font-size="31" fill="#0866FF" font-weight="700" text-anchor="start">100%</text>
-<text x="576.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of July receiver records get the right</text>
-<text x="794.35" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">country</text>
-<text x="847.60" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">from the</text>
-<text x="900.87" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">earlier payments</text>
-<text x="576.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">of the account</text>
-<text x="668.25" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">. The most common country at the receiver&#x27;s</text>
-<text x="937.93" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">bank</text>
-<text x="973.19" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">is right</text>
-<text x="576.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">for 68.2%, and the most common country in the bank&#x27;s country for 66.4%.</text>
+<text x="576.00" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">of July receiver records</text>
+<text x="719.30" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="700" text-anchor="start">with earlier account-country history</text>
+<text x="952.60" y="226.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">get the right</text>
+<text x="576.00" y="244.50" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">country. The bank&#x27;s most common country gives 68.2%; its country&#x27;s most</text>
+<text x="576.00" y="263.00" font-family="Arial, sans-serif" font-size="13.5" fill="#10243E" font-weight="400" text-anchor="start">common country gives 66.4%.</text>
 <rect x="576.00" y="273.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
 <text x="622.06" y="285.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
 <text x="677.12" y="286.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">account histories taken from payments before July</text>
 <rect x="557.00" y="312.00" width="486.00" height="472.00" rx="9" fill="#FFFFFF"/>
 <text x="577.00" y="343.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">02 The account, not the bank, gives the receiver&#x27;s</text>
 <text x="577.00" y="366.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">country</text>
-<text x="577.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of July records with the right country, for three ways of giving it. Each way</text>
-<text x="577.00" y="406.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">uses payments before July only.</text>
+<text x="577.00" y="390.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of eligible July records with the right country. All three ways require an earlier</text>
+<text x="577.00" y="406.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">account-country observation.</text>
 <rect x="577.00" y="423.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
 <text x="593.00" y="432.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="694.38" y="423.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>

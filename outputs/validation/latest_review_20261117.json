@@ -1,0 +1,24 @@
+{
+  "reviewed_through": "3aac2b758c0859f72bf67108521a489ee620aef6",
+  "followup_setup": "Executed against official source, 10000000 records",
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "full_followup_sweep_rerun": false,
+  "full_notebook_audit_rerun": false,
+  "followup_aggregate_json_unchanged": true,
+  "duration_typo_scam_calculation_cells_unchanged": true,
+  "overview_ledger_unchanged": true,
+  "overview_pdf_pages": 1,
+  "overview_visual_review": "Passed",
+  "audit_inventory_notebooks": 25,
+  "reviewed_commits_after_660d2f7": 7,
+  "visual_review_pages": [
+    "Overview",
+    "Routing",
+    "Parties"
+  ],
+  "audit_inventory_scope": "25 top-level notebooks; separate reviews/R001_payment_amounts.ipynb copy excluded",
+  "additional_review_notebooks": 1,
+  "r001_review_end_to_end_rerun": false,
+  "independent_r001_headline_checks": "Passed",
+  "routing_same_scope_baseline_check": "839836 / 957725"
+}

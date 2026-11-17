@@ -62,7 +62,7 @@ def same_chart(p, x0, y0, w, h):
 def country_chart(p, x0, y0, w, h):
     """The country in the details of a July record, given in three ways on the same records, for receivers and for senders."""
     x, y = heading(p, x0, y0, w, "02  The account, not the bank, gives the receiver's country",
-                   'Share of July records with the right country, for three ways of giving it. Each way uses payments before July only.')
+                   'Share of eligible July records with the right country. All three ways require an earlier account-country observation.')
     legend(p, x, y + 10, [(RULES, 'Recovered rule'), (OTHER, 'Simpler guesses')])
     yy = y + 32; track_w = w - 40
     for title, rows in ((f"Receiver ({r_account['eligible']:,} July records)", (r_account, r_bank, r_bank_country)), (f"Sender ({s_account['eligible']:,} July records)", (s_account, s_bank, s_bank_country))):
@@ -96,7 +96,7 @@ def bank_chart(p, x0, y0, w, h):
 # ---------------------------------------------------------------- the page
 dashboard(P, 'parties_dashboard', 'PARTIES',
           'An account keeps its customer type and its country in every payment',
-          "The receiver's country follows the account and not the bank, and one receiver account in nine appears with more than one bank.",
+          "The receiver's country follows the account; one in nine receiver accounts seen at least twice appears with more than one bank.",
           [dict(head='1   WHAT AN ACCOUNT KEEPS',
                 number='0 changes',
                 rule=f'of **customer type** in {n_type:,} accounts seen at least twice, and 0 changes of **country** in {n_country:,}. The **exact text** of the details '
@@ -105,8 +105,8 @@ dashboard(P, 'parties_dashboard', 'PARTIES',
                 graph=('graph_01_what_stays_the_same', same_chart)),
            dict(head="2   THE RECEIVER'S COUNTRY IN JULY",
                 number='100%',
-                rule='of July receiver records get the right **country** from the **earlier payments of the account**. The most common country at the receiver\'s '
-                     f"**bank** is right for {r_bank['match_percent']:.1f}%, and the most common country in the bank's country for {r_bank_country['match_percent']:.1f}%.",
+                rule='of July receiver records **with earlier account-country history** get the right country. The bank\'s most common country gives '
+                     f"{r_bank['match_percent']:.1f}%; its country's most common country gives {r_bank_country['match_percent']:.1f}%.",
                 tag=('holds', 'HOLDS IN JULY', 'account histories taken from payments before July'),
                 graph=('graph_02_country_three_ways', country_chart)),
            dict(head='3   THE BANK OF A RECEIVER ACCOUNT',

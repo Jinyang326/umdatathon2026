@@ -44,3 +44,6 @@ July records whose account was seen before July: customer type 96.8% (sender) an
 WORDS CHANGED FROM HIS DRAFT
 "keys" and "role/account keys" are "accounts"; "lookups" is "the earlier payments of the account"; "bank majority" is "the most common country at its bank"; "detail country" is "the country named in the details"; "cohort" is not used.
 New against his draft: graph 03 (the split by the form of the account number), from the same saved summary.
+
+REVIEW CORRECTION, 17 NOVEMBER 2026
+The 100% receiver-country headline and graph subtitle now name the earlier account-country observation needed for eligibility. This is the 1,640,094-record common comparison population, not every July receiver record. The subtitle's one-in-nine multi-bank statement now names receiver accounts seen at least twice. Numeric inputs are unchanged.

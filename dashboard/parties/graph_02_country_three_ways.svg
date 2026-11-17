@@ -2,8 +2,8 @@
 <rect x="0.00" y="0.00" width="486.00" height="472.00" rx="0" fill="#FFFFFF"/>
 <text x="20.00" y="31.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">02 The account, not the bank, gives the receiver&#x27;s</text>
 <text x="20.00" y="54.00" font-family="Arial, sans-serif" font-size="18" fill="#10243E" font-weight="700" text-anchor="start">country</text>
-<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of July records with the right country, for three ways of giving it. Each way</text>
-<text x="20.00" y="94.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">uses payments before July only.</text>
+<text x="20.00" y="78.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Share of eligible July records with the right country. All three ways require an earlier</text>
+<text x="20.00" y="94.00" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">account-country observation.</text>
 <rect x="20.00" y="111.00" width="10.00" height="10.00" rx="0" fill="#E77C08"/>
 <text x="36.00" y="120.00" font-family="Arial, sans-serif" font-size="12" fill="#10243E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="137.38" y="111.00" width="10.00" height="10.00" rx="0" fill="#9FB0C6"/>

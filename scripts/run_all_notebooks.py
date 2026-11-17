@@ -50,7 +50,11 @@ def main():
     evidence.mkdir(exist_ok=True)
     order = ["read_data.ipynb", "R009_R010_format_followup.ipynb"]
     order += sorted(p.name for p in root.glob("R*.ipynb") if p.name not in order)
-    order += ["amounts_rebuild_test.ipynb", "final_rules_rebuild.ipynb"]
+    order += ["rival_tests_and_column_sweep.ipynb", "amounts_rebuild_test.ipynb", "final_rules_rebuild.ipynb", "standalone_regeneration.ipynb"]
+    expected={p.name for p in root.glob('*.ipynb') if not p.name.startswith('._')}
+    missing=expected-set(order)
+    if missing:raise ValueError(f'Add notebook dependencies to the audit order: {sorted(missing)}')
+    if not args.notebooks and set(order)!=expected:raise ValueError('The default audit inventory does not match the workspace')
     order = args.notebooks or order
     report_path = evidence / "execution_report.json"
     report = {

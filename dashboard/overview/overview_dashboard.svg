@@ -127,7 +127,6 @@
 <text x="192.00" y="618.75" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">payment.</text>
 <rect x="574.00" y="599.25" width="120.00" height="14.00" rx="3" fill="#DCE6F2"/>
 <rect x="574.00" y="599.25" width="120.00" height="14.00" rx="3" fill="#E77C08"/>
-<rect x="654.59" y="596.25" width="2.50" height="20.00" rx="0" fill="#10243E"/>
 <text x="704.00" y="610.75" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">100% right</text>
 <text x="854.00" y="602.75" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Receiver&#x27;s country guessed from its bank: 68.2%. Accounts seen before July: 84.9% of July records</text>
 <text x="854.00" y="618.75" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">(type), 68.7% (country).</text>
@@ -139,7 +138,6 @@
 <text x="192.00" y="667.25" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">are cut after 33 characters.</text>
 <rect x="574.00" y="647.75" width="120.00" height="14.00" rx="3" fill="#DCE6F2"/>
 <rect x="574.00" y="647.75" width="120.00" height="14.00" rx="3" fill="#E77C08"/>
-<rect x="573.93" y="644.75" width="2.50" height="20.00" rx="0" fill="#10243E"/>
 <text x="704.00" y="659.25" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">100% right</text>
 <text x="854.00" y="651.25" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Receiver details name the country of their own bank in 0.98%. A cut after 32, 34 or 35 characters</text>
 <text x="854.00" y="667.25" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">does not fit every block.</text>
@@ -147,13 +145,12 @@
 <text x="1468.95" y="658.75" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
 <line x1="68.00" y1="679.00" x2="1532.00" y2="679.00" stroke="#DCE6F2" stroke-width="1"/>
 <text x="68.00" y="707.75" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">Scams</text>
-<text x="192.00" y="699.75" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">Scam money goes to receiver accounts that received scam</text>
-<text x="192.00" y="715.75" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">money before.</text>
+<text x="192.00" y="699.75" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">A receiver that previously received scam money flags a payment</text>
+<text x="192.00" y="715.75" font-family="Arial, sans-serif" font-size="12.5" fill="#10243E" font-weight="400" text-anchor="start">for review.</text>
 <rect x="574.00" y="696.25" width="120.00" height="14.00" rx="3" fill="#DCE6F2"/>
 <rect x="574.00" y="696.25" width="68.59" height="14.00" rx="3" fill="#E77C08"/>
-<rect x="572.83" y="693.25" width="2.50" height="20.00" rx="0" fill="#10243E"/>
 <text x="704.00" y="707.75" font-family="Arial, sans-serif" font-size="13" fill="#10243E" font-weight="700" text-anchor="start">57.2% found</text>
-<text x="854.00" y="707.75" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">Payments without a label paid to these accounts: 0.07%. Romance scam series: 785 of 785 found.</text>
+<text x="854.00" y="707.75" font-family="Arial, sans-serif" font-size="12" fill="#526681" font-weight="400" text-anchor="start">715 of 1,251 labelled scams found; 715 of 2,622 flags labelled scam.</text>
 <rect x="1414.00" y="695.25" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
 <text x="1460.06" y="707.25" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
 <line x1="68.00" y1="727.50" x2="1532.00" y2="727.50" stroke="#DCE6F2" stroke-width="1"/>

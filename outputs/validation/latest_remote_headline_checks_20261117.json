@@ -1,0 +1,20 @@
+{
+  "currency": {
+    "eligible_strata": 120,
+    "comparisons": 480,
+    "ratios_above_one": 480,
+    "unique_covered_records": 9975098
+  },
+  "customer_bank_pair": {
+    "eligible_strata": null,
+    "comparisons": 2629,
+    "ratios_above_one": 2629,
+    "unique_covered_records": 1404685
+  },
+  "july_routing_previously_seen_pairs": {
+    "records": 957725,
+    "indirect": 839836,
+    "covered": 117889,
+    "always_indirect_percent": 87.69072541700383
+  }
+}

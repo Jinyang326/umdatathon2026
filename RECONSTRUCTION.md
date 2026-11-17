@@ -5,6 +5,9 @@ The organiser permits columns to appear in multiple groups and leaves group
 definitions to the team; see [organiser clarifications](ORGANISER_CLARIFICATIONS.md).
 The dedicated
 `amounts_rebuild_test.ipynb` uses the same engine in `notebook_support.py`.
+The overview dashboard presents ten topics by separating Scams and Payment errors;
+the analytical ledger retains its combined Anomalies group. This is a presentation
+mapping, not an additional recovered rule.
 No downloaded reference code or outside training data enters these calculations.
 
 ## Evaluation scope

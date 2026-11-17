@@ -43,3 +43,6 @@ LIMITS
 WORDS CHANGED FROM HIS DRAFT
 "gap marker" is "hidden part"; "endpoints" is "the first and the last bank"; "3+ banks" is "three banks or more"; "~5% per slot" is "a chance of about 5% at each place between two banks". "Fix" is "give".
 Not carried over: the card "5.0% | 33.1%" as two numbers with a bar (now the headline of column 3) and the note on a six-bank group in Belgium.
+
+REVIEW CORRECTION, 17 NOVEMBER 2026
+The 100% headline now explicitly names routes with three or more banks and a pair seen before July. Its denominator is 957,725, not all 1,065,699 July routes with three or more banks. Independent source-cache SQL confirms the same-scope Indirect baseline: 839,836 / 957,725 = 87.6907%. Numeric inputs are unchanged.

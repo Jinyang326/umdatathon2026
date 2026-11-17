@@ -40,6 +40,7 @@ sender_details = row('Party details', "Sender: country in the details = country 
 cut_names, cut_addresses = row('Party details', 'Structured names: 33-cut compatibility'), row('Party details', 'Structured addresses: 33-cut compatibility')
 romance, copies = row('Anomalies', 'Romance series: batch label recall'), row('Anomalies', 'Duplicate groups: batch label recall')
 pool = row('Anomalies', 'Prior scam-receiver pool recall')          # July scam payments whose receiver is on the list worked out before July
+pool_precision = row('Anomalies', 'Prior pool labelled-scam share')
 found, clean = row('Anomalies', 'Combined retrospective label recall'), row('Anomalies', 'Unlabelled payments left unmarked')
 
 n_july = int(conv['denominator']); n_unlabelled = int(clean['denominator']); n_labelled = int(found['denominator'])
@@ -72,12 +73,12 @@ ROWS = [('Routing', 'The first and the last bank of a route with three banks or 
          f"Customer types alone: {pct(num(amt, 'baseline'))}. The rest is not explained by any column we tested; we read it as a random spread.", 'holds'),
         ('Time', 'A fixed weekday shape, and one daily curve that is moved by whole hours for each country.', num(hour), num(hour, 'baseline'), f'{pct(num(hour))} explained',
          f"One curve without the move: {pct(num(hour, 'baseline'))}. The moves are worked out from the payments, not checked against time zones.", 'holds'),
-        ('Parties', 'An account keeps its customer type and its country in every payment.', num(acc_type), bank_guess, '100% right',
+        ('Parties', 'An account keeps its customer type and its country in every payment.', num(acc_type), None, '100% right',
          f"Receiver's country guessed from its bank: {pct(bank_guess)}. Accounts seen before July: {pct(num(acc_type, 'coverage'))} of July records (type), {pct(num(acc_country, 'coverage'))} (country).", 'holds'),
-        ('Party details', "Sender details name the country of the sender's bank. Long lines are cut after 33 characters.", 1.0, r_match / r_scope, '100% right',
+        ('Party details', "Sender details name the country of the sender's bank. Long lines are cut after 33 characters.", 1.0, None, '100% right',
          f"Receiver details name the country of their own bank in {share(r_match, r_scope)}. A cut after 32, 34 or 35 characters does not fit every block.", 'exact'),
-        ('Scams', 'Scam money goes to receiver accounts that received scam money before.', num(pool), plain_hit / plain_n, f'{pct(num(pool))} found',
-         f"Payments without a label paid to these accounts: {share(plain_hit, plain_n)}. Romance scam series: {int(float(romance['numerator']))} of {int(romance['denominator'])} found.", 'holds'),
+        ('Scams', 'A receiver that previously received scam money flags a payment for review.', num(pool), None, f'{pct(num(pool))} found',
+         f"{int(float(pool['numerator'])):,} of {int(pool['denominator']):,} labelled scams found; {int(float(pool_precision['numerator'])):,} of {int(pool_precision['denominator']):,} flags labelled scam.", 'holds'),
         ('Payment errors', 'A duplicate repeats a payment within two hours. A typing mistake moves the decimal point.', num(copies), None,
          f"{int(float(copies['numerator']))} of {int(copies['denominator'])} duplicates",
          f"Receiver and time alone: {100 * simple_found / simple_marked:.1f}% of the marked payments are duplicates. Typing mistakes found by size alone: "

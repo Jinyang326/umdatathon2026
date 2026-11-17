@@ -27,8 +27,10 @@ evidence, exceptions, and limitations.
 
 The organiser confirms that feature groups are **overlapping business topics**
 chosen by the team. A column can appear on multiple dashboards/slides for its
-structure, meaning or relationships. Our nine current groups are our data-model
-choice. See [organiser clarifications](ORGANISER_CLARIFICATIONS.md).
+structure, meaning or relationships. The analysis ledger combines anomalies in
+one of nine groups; the overview dashboard splits Scams and Payment errors into
+ten topics. Both are our data-model/presentation choices. See
+[organiser clarifications](ORGANISER_CLARIFICATIONS.md).
 
 ## Competition Deliverables
 

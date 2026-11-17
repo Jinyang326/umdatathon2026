@@ -103,8 +103,8 @@ dashboard(P, 'routing_dashboard', 'ROUTING',
                 graph=('graph_01_ways_of_grouping', groupings_chart)),
            dict(head='2   THE JULY TEST',
                 number='100%',
-                rule='of July payments with three banks or more get the right type from the **earlier payments of their pair**. Always saying **Indirect** is right for '
-                     f"{J['always_indirect_percent']}% and finds none of the {J['covered_payments_found']:,} Covered payments.",
+                rule='of July routes with **3+ banks** and a **pair seen before July** get the right type from that pair\'s history. Always saying **Indirect** gets '
+                     f"{J['always_indirect_percent']}% right and finds none of the {J['covered_payments_found']:,} Covered payments.",
                 tag=('holds', 'HOLDS IN JULY', 'the type of each pair taken from payments before July'),
                 graph=('graph_02_july_test', july_chart)),
            dict(head='3   HIDDEN PARTS OF A ROUTE',
