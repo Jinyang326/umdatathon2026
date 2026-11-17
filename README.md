@@ -75,6 +75,11 @@ labels are separate axes; unlabelled payments are not certified normal.
 The [generator upgrade plan](GENERATOR_UPGRADE_PLAN.md) sets out the next stages,
 proposed fidelity targets and limits requiring additional evidence. Its targets
 are planned work, not completed results.
+The [November 17 population report](reviews/population_upgrade_20261117.md)
+evaluates the opt-in v3 actor candidate against v2 using six 10M-row runs.
+Account-count targets pass; reuse, concentration and calendar limits remain.
+V2 stays the default. The standalone notebook shows the matched comparison,
+failed calendar experiment and remaining targets.
 
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented

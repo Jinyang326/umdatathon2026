@@ -1,0 +1,558 @@
+{
+  "seed": 7,
+  "rows": 10000000,
+  "schema_columns": 21,
+  "population_sizes": [
+    {
+      "period": "all",
+      "source": 10000000,
+      "generated": 10000000
+    },
+    {
+      "period": "July",
+      "source": 2899279,
+      "generated": 3249098
+    }
+  ],
+  "cohort_counts": [
+    {
+      "label": "",
+      "sender_type": "B",
+      "receiver_type": "B",
+      "records": 2269140
+    },
+    {
+      "label": "",
+      "sender_type": "B",
+      "receiver_type": "C",
+      "records": 5604690
+    },
+    {
+      "label": "",
+      "sender_type": "C",
+      "receiver_type": "B",
+      "records": 608952
+    },
+    {
+      "label": "",
+      "sender_type": "C",
+      "receiver_type": "C",
+      "records": 1510404
+    },
+    {
+      "label": "ACCOUNT_REPLACEMENT_SCAM",
+      "sender_type": "B",
+      "receiver_type": "B",
+      "records": 123
+    },
+    {
+      "label": "ACCOUNT_REPLACEMENT_SCAM",
+      "sender_type": "B",
+      "receiver_type": "C",
+      "records": 361
+    },
+    {
+      "label": "ACCOUNT_REPLACEMENT_SCAM",
+      "sender_type": "C",
+      "receiver_type": "B",
+      "records": 40
+    },
+    {
+      "label": "ACCOUNT_REPLACEMENT_SCAM",
+      "sender_type": "C",
+      "receiver_type": "C",
+      "records": 97
+    },
+    {
+      "label": "CEO_SCAM",
+      "sender_type": "B",
+      "receiver_type": "B",
+      "records": 272
+    },
+    {
+      "label": "CEO_SCAM",
+      "sender_type": "B",
+      "receiver_type": "C",
+      "records": 663
+    },
+    {
+      "label": "CUSTOMER_RECALL",
+      "sender_type": "B",
+      "receiver_type": "B",
+      "records": 74
+    },
+    {
+      "label": "CUSTOMER_RECALL",
+      "sender_type": "B",
+      "receiver_type": "C",
+      "records": 153
+    },
+    {
+      "label": "CUSTOMER_RECALL",
+      "sender_type": "C",
+      "receiver_type": "B",
+      "records": 12
+    },
+    {
+      "label": "CUSTOMER_RECALL",
+      "sender_type": "C",
+      "receiver_type": "C",
+      "records": 57
+    },
+    {
+      "label": "DUPLICATE_PAYMENT",
+      "sender_type": "B",
+      "receiver_type": "B",
+      "records": 171
+    },
+    {
+      "label": "DUPLICATE_PAYMENT",
+      "sender_type": "B",
+      "receiver_type": "C",
+      "records": 326
+    },
+    {
+      "label": "DUPLICATE_PAYMENT",
+      "sender_type": "C",
+      "receiver_type": "B",
+      "records": 27
+    },
+    {
+      "label": "DUPLICATE_PAYMENT",
+      "sender_type": "C",
+      "receiver_type": "C",
+      "records": 74
+    },
+    {
+      "label": "FAT_FINGER_MISTAKE",
+      "sender_type": "B",
+      "receiver_type": "B",
+      "records": 422
+    },
+    {
+      "label": "FAT_FINGER_MISTAKE",
+      "sender_type": "B",
+      "receiver_type": "C",
+      "records": 1065
+    },
+    {
+      "label": "FAT_FINGER_MISTAKE",
+      "sender_type": "C",
+      "receiver_type": "B",
+      "records": 115
+    },
+    {
+      "label": "FAT_FINGER_MISTAKE",
+      "sender_type": "C",
+      "receiver_type": "C",
+      "records": 294
+    },
+    {
+      "label": "ROMANCE_SCAM",
+      "sender_type": "C",
+      "receiver_type": "B",
+      "records": 688
+    },
+    {
+      "label": "ROMANCE_SCAM",
+      "sender_type": "C",
+      "receiver_type": "C",
+      "records": 1780
+    }
+  ],
+  "validator_code_sha256": "bf806f75f033643871c783e470c34142c7338cb6d2ca55f14a76f70e5a0980df",
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+  "generation_reads_source": false,
+  "hard_checks": {
+    "expected_row_count": true,
+    "same_21_column_schema": true,
+    "null_required_field_rows": 0,
+    "invalid_amount_rows": 0,
+    "invalid_duration_rows": 0,
+    "outside_calendar_rows": 0,
+    "participant_count_errors": 0,
+    "continuity_errors": 0,
+    "direct_type_errors": 0,
+    "romance_sender_errors": 0,
+    "ceo_sender_errors": 0,
+    "ordering_account_token_errors": 0,
+    "ordering_overlong_line_rows": 0,
+    "ordering_account_attribute_conflicts": 0,
+    "beneficiary_account_token_errors": 0,
+    "beneficiary_overlong_line_rows": 0,
+    "beneficiary_account_attribute_conflicts": 0,
+    "source_bank_code_overlap": 0,
+    "conversion_count_errors": 0,
+    "source_account_identifier_overlap": 0,
+    "duplicate_group_signature_errors": 0,
+    "romance_group_signature_errors": 0
+  },
+  "all_hard_checks_passed": true,
+  "fidelity_metrics": [
+    {
+      "period": "all",
+      "feature": "sender_country",
+      "total_variation": 0.0018186000000000148,
+      "percentage_points": 0.1818600000000015,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "receiver_bank_country",
+      "total_variation": 0.0014686999999999942,
+      "percentage_points": 0.14686999999999942,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "receiver_country",
+      "total_variation": 0.001467400000000006,
+      "percentage_points": 0.14674000000000062,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "currency",
+      "total_variation": 0.0014550000000000025,
+      "percentage_points": 0.14550000000000024,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "party_types",
+      "total_variation": 0.00035660000000001246,
+      "percentage_points": 0.035660000000001246,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "route_length",
+      "total_variation": 0.00024530000000001296,
+      "percentage_points": 0.024530000000001294,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "transaction_type",
+      "total_variation": 0.00018029999999998741,
+      "percentage_points": 0.01802999999999874,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "conversions",
+      "total_variation": 0.010512699999999979,
+      "percentage_points": 1.051269999999998,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "continuity",
+      "total_variation": 0.00010339999999998267,
+      "percentage_points": 0.010339999999998267,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "weekday",
+      "total_variation": 0.012329800000000002,
+      "percentage_points": 1.2329800000000002,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "hour",
+      "total_variation": 0.002239900000000008,
+      "percentage_points": 0.22399000000000083,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "anomaly",
+      "total_variation": 1.9199999999998512e-05,
+      "percentage_points": 0.001919999999999851,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "duration_band",
+      "total_variation": 0.037328299999999995,
+      "percentage_points": 3.7328299999999994,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "amount_band",
+      "total_variation": 0.0018750000000000103,
+      "percentage_points": 0.18750000000000103,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x currency",
+      "total_variation": 0.004249900000000002,
+      "percentage_points": 0.4249900000000002,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.7542012658678299
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x receiver_bank_country",
+      "total_variation": 0.0114842,
+      "percentage_points": 1.14842,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.11154217992925008
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x receiver_country",
+      "total_variation": 0.012288499999999999,
+      "percentage_points": 1.22885,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.15722380387103008
+    },
+    {
+      "period": "all",
+      "feature": "party_types x amount_band",
+      "total_variation": 0.002488800000000001,
+      "percentage_points": 0.2488800000000001,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.15347586094394994
+    },
+    {
+      "period": "all",
+      "feature": "route_length x duration_band",
+      "total_variation": 0.038128499999999996,
+      "percentage_points": 3.8128499999999996,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.0708094307246
+    },
+    {
+      "period": "all",
+      "feature": "route_length x conversions",
+      "total_variation": 0.0109867,
+      "percentage_points": 1.09867,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.4147523879655999
+    },
+    {
+      "period": "all",
+      "feature": "amount_cdf",
+      "exact_cdf_gap": 0.0059763500244910395,
+      "percentage_points": 0.597635002449104,
+      "source_n": 9992994,
+      "generated_n": 9993186,
+      "source_median": 3662.58,
+      "generated_median": 3646.28
+    },
+    {
+      "period": "all",
+      "feature": "duration_cdf",
+      "exact_cdf_gap": 0.029183890731366957,
+      "percentage_points": 2.9183890731366957,
+      "source_n": 9992994,
+      "generated_n": 9993186,
+      "source_median": 56.0,
+      "generated_median": 85.0
+    },
+    {
+      "period": "July",
+      "feature": "sender_country",
+      "total_variation": 0.0049382275791978675,
+      "percentage_points": 0.49382275791978675,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "receiver_bank_country",
+      "total_variation": 0.0034671426024078496,
+      "percentage_points": 0.34671426024078494,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "receiver_country",
+      "total_variation": 0.003720773343052697,
+      "percentage_points": 0.3720773343052697,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "currency",
+      "total_variation": 0.0038609817111295427,
+      "percentage_points": 0.38609817111295425,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "party_types",
+      "total_variation": 0.0005560518260142172,
+      "percentage_points": 0.05560518260142172,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "route_length",
+      "total_variation": 0.00041739714725435055,
+      "percentage_points": 0.041739714725435056,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "transaction_type",
+      "total_variation": 0.0003053968597012749,
+      "percentage_points": 0.03053968597012749,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "conversions",
+      "total_variation": 0.011149737631857871,
+      "percentage_points": 1.1149737631857872,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "continuity",
+      "total_variation": 0.0005590035504522972,
+      "percentage_points": 0.05590035504522972,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "weekday",
+      "total_variation": 0.03560568540215605,
+      "percentage_points": 3.560568540215605,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "hour",
+      "total_variation": 0.005308236001227918,
+      "percentage_points": 0.5308236001227918,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "anomaly",
+      "total_variation": 4.2136338759404274e-05,
+      "percentage_points": 0.0042136338759404274,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "duration_band",
+      "total_variation": 0.03718739184095344,
+      "percentage_points": 3.718739184095344,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "amount_band",
+      "total_variation": 0.0016784147756232675,
+      "percentage_points": 0.16784147756232676,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions."
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x currency",
+      "total_variation": 0.010139122608177481,
+      "percentage_points": 1.0139122608177482,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.753904591055334
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x receiver_bank_country",
+      "total_variation": 0.02612946183550439,
+      "percentage_points": 2.6129461835504393,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.1131934312350954
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x receiver_country",
+      "total_variation": 0.02904952366707861,
+      "percentage_points": 2.9049523667078607,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.1593800947488601
+    },
+    {
+      "period": "July",
+      "feature": "party_types x amount_band",
+      "total_variation": 0.0026093167205448143,
+      "percentage_points": 0.2609316720544814,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.1535659178959093
+    },
+    {
+      "period": "July",
+      "feature": "route_length x duration_band",
+      "total_variation": 0.03814328335290526,
+      "percentage_points": 3.814328335290526,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.07077823181728737
+    },
+    {
+      "period": "July",
+      "feature": "route_length x conversions",
+      "total_variation": 0.011599428622696662,
+      "percentage_points": 1.1599428622696661,
+      "meaning": "Half the sum of absolute cell-share differences; zero means matching distributions.",
+      "independent_marginals_baseline": 0.4149100640927181
+    },
+    {
+      "period": "July",
+      "feature": "amount_cdf",
+      "exact_cdf_gap": 0.007879959921009039,
+      "percentage_points": 0.7879959921009039,
+      "source_n": 2897152,
+      "generated_n": 3246838,
+      "source_median": 3660.7650000000003,
+      "generated_median": 3654.935
+    },
+    {
+      "period": "July",
+      "feature": "duration_cdf",
+      "exact_cdf_gap": 0.029185595582368107,
+      "percentage_points": 2.9185595582368107,
+      "source_n": 2897152,
+      "generated_n": 3246838,
+      "source_median": 56.0,
+      "generated_median": 84.0
+    }
+  ],
+  "amount_detail_checks": [
+    {
+      "population": "source",
+      "n": 2897152,
+      "one_cent": 147,
+      "million_plus": 37619,
+      "whole_amount": 215828
+    },
+    {
+      "population": "generated",
+      "n": 3246838,
+      "one_cent": 30,
+      "million_plus": 43000,
+      "whole_amount": 248934
+    }
+  ],
+  "country_type_medians": {
+    "eligible_groups": 441,
+    "within_25_percent": 413
+  },
+  "training": "Pre-July only; July was previously explored during original rule discovery.",
+  "interpretation": "A full-schema standalone simulation with declared approximations, not an identified original generator.",
+  "seconds": 25.97,
+  "limitations": [
+    "July was previously explored; this is not a blind discovery test.",
+    "Endpoint/length joint frequencies and intermediate Markov walks approximate routing; the routing algorithm is not recovered.",
+    "Global actor profiles, affiliations and recurring payees are fitted approximations; first observations are not account births. Recall-request reasons remain unobserved.",
+    "FX uses pre-July currency medians, not observed July rates.",
+    "Masked account templates and record-level IBAN presentation are fitted; Faker dictionaries and the complete text renderer remain unknown.",
+    "A complete generated schema is not evidence that every business mechanism has been recovered.",
+    "Historical weekly activity is fitted; future weekly intensity is simulated with uncertainty, not known future volume."
+  ]
+}

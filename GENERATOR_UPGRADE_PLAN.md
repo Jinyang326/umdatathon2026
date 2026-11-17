@@ -6,6 +6,12 @@ Planning also incorporates the receiver-country follow-up added in commit `3adb9
 
 The subsequent [organiser clarifications](ORGANISER_CLARIFICATIONS.md) confirm that feature groups can overlap and that CUSTOMER_RECALL means an ordering customer's recall/reimbursement request with no required explanation. The definition is resolved. The plan tests observable selection patterns without assigning an unobserved cause or requiring a reason-specific recall mechanism.
 
+## Progress — 17 November 2026
+
+The [population candidate report](reviews/population_upgrade_20261117.md) records the implemented first-stage experiment. V2 and v3 each ran three fixed seeds at 10M rows: 60M generated records, 22 structural checks passed per run, and 34 tests passed. Both 5% account-count targets pass; pair and receiver reuse miss their 1 pp targets. Receiver concentration and scam-pool fidelity remain imperfect. The weekly calendar experiment was not promoted. V3 is opt-in and v2 remains the default. This does not mark the full upgrade plan complete.
+
+The latest follow-up and standalone notebook bring the top-level audit inventory to **25**. The runner now includes them; a new complete audit remains outstanding. There is also a separate R001 review copy under `reviews/`, outside that default inventory. The standalone review is refreshed, and the revised follow-up setup was tested separately.
+
 ## What can be closed
 
 The supplied fields support further work on global account populations, payment relationships, calendar shapes, route/duration dependencies, amount writing, anomaly event patterns and text representations. These gaps can be measured and potentially reduced without copying original transaction rows.
@@ -20,7 +26,7 @@ Some limits require additional evidence: the original random seed and algorithm,
 - Fit and select candidates using chronological development splits before July, with cutoff assertions on every fit. Freeze the selected parameters before the July consistency comparison. Those development periods and July have already been explored; neither becomes a new blind test by changing the split.
 - First compare candidates on 1M-row pilots. For final evaluation, run v2 and the candidate at **10M rows for each of seeds 2026, 7 and 42**, with matched configuration and no best-seed selection. The historical 1M secondary runs remain historical evidence.
 - Keep record-count-conditioned simulation separate from prediction of future volume. Matching a monthly share after choosing total N does not establish that the model can forecast N.
-- Update the complete-notebook audit and comparison inventory to include `standalone_regeneration.ipynb`; the existing default full-audit order contains the original 23 notebooks.
+- Keep the notebook audit inventory aligned with the workspace. It now includes both the follow-up and standalone notebook (25 top-level files); review copies are tracked separately. Compare a new full rerun separately from the historical 23-notebook audit.
 
 Deliverable: a frozen evaluation configuration, denominator-aware scorecard and repeatable v2/candidate comparison. Proposed targets below are engineering objectives, not statistical guarantees or discovered business rules.
 
@@ -125,7 +131,7 @@ Affected studies: R009/R010 and R012.
 
 - Integrate independently accepted changes in dependency order: global actors → calendar → routes/duration → amounts/FX → anomaly events → text. Evaluate each component against the frozen baseline and its immediate predecessor; include simple ablations to show which relationships it improves.
 - Expand integrity checks only when new contracts require them. Preserve existing invariants and source protection. Any intentionally changed validator contract needs a version, rationale, denominator and negative control.
-- Rerun all **24 notebooks** in fresh kernels with an explicit complete inventory. Compare aggregate numbers and table outputs, investigate every change, and fingerprint the unchanged source before/after.
+- Rerun all **25 top-level notebooks** in fresh kernels with an explicit complete inventory, and track the separate R001 review copy. Compare aggregate numbers and table outputs, investigate every change, and fingerprint the unchanged source before/after.
 - Update the overview, both reconstruction notebooks, standalone notebook, README, methods and dashboard content from the same aggregate results. Describe historical lookups, supplied routes/totals and contemporary FX assumptions wherever they apply.
 - Publish the common-size three-seed comparison, improvement/regression table, cohort counts, remaining gaps and run provenance. Do not publish raw generated rows, fitted models or original identifiers.
 - Keep arbitrary class quotas as a later usability feature. If added, allocate complete events before generating rows so class targets cannot split duplicate/romance groups or violate sender-type constraints.
@@ -134,4 +140,4 @@ Release condition: structural checks pass; source identity is unchanged; improve
 
 ## Execution boundary
 
-The next implementation starts with measurement, global actors and calendar activity. That is the first separately reviewable upgrade. Remaining stages depend on its results, particularly because changes to the actor population and calendar affect amount, duration and anomaly cohorts. The plan aims to close measurable fidelity gaps and make unresolved mechanisms explicit; it does not promise exact recovery of an unobserved original program.
+The first separately reviewable actor/calendar experiment is now implemented and evaluated, with unresolved targets recorded above. It remains an opt-in candidate. Further actor concentration/affiliation work, route/duration refinements and the later stages remain necessary before claiming completion. Changes to the actor population and calendar affect amount, duration and anomaly cohorts, so each stage retains the matched comparison and regression checks. The plan aims to close measurable fidelity gaps and make unresolved mechanisms explicit; it does not promise exact recovery of an unobserved original program.

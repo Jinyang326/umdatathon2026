@@ -2,7 +2,7 @@
 
 This experiment extends the conditional reconstruction into a generator for all **21 source-schema columns**. Generation takes a frozen model and a seed; it does not read or resample original transaction rows. Banks, accounts, names, addresses, amounts, timestamps, routes and labels are newly generated. This is a complete-schema simulation with explicit approximations, rather than proof that Swift's original generator has been recovered.
 
-The original 23-notebook audit and its metrics remain a separate result. The newer generator is judged by comparing freshly generated populations with the original population, not by predicting the original row values. The current version is **v2**; [the refinement report](reviews/generation_refinements_20261116.md) compares it with the preserved v1 baseline.
+The original 23-notebook audit and its metrics remain a separate result. The newer generator is judged by comparing freshly generated populations with the original population, not by predicting the original row values. The default fitted model remains **v2**; [the refinement report](reviews/generation_refinements_20261116.md) compares it with the preserved v1 baseline. The opt-in **v3 actor candidate** is evaluated in the [population upgrade report](reviews/population_upgrade_20261117.md), using six matched 10M-row runs. It is not the default because important fidelity targets remain unmet.
 
 ## Feature groups and labels
 
@@ -46,6 +46,8 @@ Account templates preserve masked lengths, case and punctuation where identifier
 
 ## Reproduce
 
+The default `fit` command below produces v2. Add `--population` to opt into the v3 actor candidate. Its account identity is global within a role, with fitted affiliation profiles and recurring payees; novelty is separate from preferred-payee reuse. This is a fitted anonymous structural model, not identification of the original account-selection program. V3 retains the v2 calendar by default; `--experimental-weekly` additionally enables the weekly model that did not meet the monthly-fidelity objective.
+
 Install the pinned base environment and Faker:
 
 ```bash
@@ -78,6 +80,23 @@ Keep the source read-only. Put calibration databases, frozen models and generate
 
 Run the additional seeds with separate output directories. The recorded experiment uses 10 million rows for seed 2026 and 1 million each for seeds 7 and 42. Those smaller runs demonstrate simulation variation with larger sampling error; they are not equal-size confidence intervals. Reproducibility requires the same frozen model, package versions, seed and chunk size. Existing output directories are never overwritten.
 
+The November 17 matched benchmark instead uses **10 million rows for all three seeds, in both v2 and v3**. Preserve the original mixed-size evidence. Refine a local frozen v2 model without refitting its inherited mechanisms:
+
+```bash
+.venv/bin/python scripts/regenerate_dataset.py refine --population \
+  --base-model /absolute/path/to/local/model-v2 \
+  --work /absolute/path/to/local/calibration \
+  --output /absolute/path/to/local/model-v3
+
+.venv/bin/python scripts/regenerate_dataset.py run \
+  --work /absolute/path/to/local/calibration \
+  --model /absolute/path/to/local/model-v3 \
+  --output /absolute/path/to/local/v3-experiment \
+  --secondary-rows 10000000
+```
+
+Run the same three-seed command with the frozen v2 model and another output directory for a matched baseline. Refinement checks both model/cache source identity and the actual CSV fingerprint. Validation opens the calibration database read-only and uses temporary views and separate spill directories.
+
 After fitting, this single command runs that entire three-seed experiment, including primary topology/text diagnostics, in order:
 
 ```bash
@@ -108,6 +127,8 @@ The placeholder renderer's line-width contract is **not** an inferred rule for t
 
 Fidelity diagnostics compare full-period and July marginal distributions, six joint distributions, exact amount/duration CDFs, country/type amount medians and amount tails. Joint diagnostics include an independent-column baseline constructed from original marginals: it shows how much relationship information would be lost even if individual distributions matched perfectly. It is a separate analytical baseline, not another generated dataset.
 
-Only aggregate diagnostics and plots belong in `outputs/generation_v2/`. `outputs/generation/` preserves the first experiment for comparison. The generated rows, source cache, fitted model and original identifiers are excluded from version control. See the dated execution report under `reviews/` for measured results and remaining mismatches.
+Only aggregate diagnostics and plots belong in `outputs/generation_v2/`, `outputs/generation_v2_matched/` and `outputs/generation_v3/`. `outputs/generation/` preserves the first experiment for comparison. The generated rows, source cache, fitted model and original identifiers are excluded from version control. See the dated execution reports under `reviews/` for measured results and remaining mismatches.
+
+Expanded diagnostics can be regenerated with `scripts/report_population.py --work ... --generated ... --output ...` for a run. After exporting the distribution reports, `scripts/compare_population.py --baseline /local/v2-experiment --candidate /local/v3-experiment --output outputs/generation_v3` compares the three equal-size populations; `--calendar-experiment /local/prototype-experiment` optionally includes the rejected calendar results. No overall accuracy score is computed.
 
 The published country/type median table includes only groups with at least 300 original and 300 generated July records. Smaller-cell medians remain in local validation files and are not published as evidence.

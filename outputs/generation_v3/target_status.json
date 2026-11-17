@@ -1,0 +1,126 @@
+{
+  "targets": [
+    {
+      "seed": 2026,
+      "metric": "sender_entities",
+      "gap": 0.5095466492130551,
+      "unit": "relative_percent",
+      "proposed_limit": 5.0,
+      "met": true
+    },
+    {
+      "seed": 2026,
+      "metric": "receiver_entities",
+      "gap": 3.0387007951361733,
+      "unit": "relative_percent",
+      "proposed_limit": 5.0,
+      "met": true
+    },
+    {
+      "seed": 2026,
+      "metric": "repeated_pair_share",
+      "gap": 1.0687399999999982,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 2026,
+      "metric": "receiver_repeated_payment_share",
+      "gap": 1.63579,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 2026,
+      "metric": "July_share",
+      "gap": 3.5085999999999977,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 7,
+      "metric": "sender_entities",
+      "gap": 0.5154270169661412,
+      "unit": "relative_percent",
+      "proposed_limit": 5.0,
+      "met": true
+    },
+    {
+      "seed": 7,
+      "metric": "receiver_entities",
+      "gap": 3.0117987075418906,
+      "unit": "relative_percent",
+      "proposed_limit": 5.0,
+      "met": true
+    },
+    {
+      "seed": 7,
+      "metric": "repeated_pair_share",
+      "gap": 1.0852799999999974,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 7,
+      "metric": "receiver_repeated_payment_share",
+      "gap": 1.635710000000003,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 7,
+      "metric": "July_share",
+      "gap": 3.4981899999999975,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 42,
+      "metric": "sender_entities",
+      "gap": 0.6205066320321473,
+      "unit": "relative_percent",
+      "proposed_limit": 5.0,
+      "met": true
+    },
+    {
+      "seed": 42,
+      "metric": "receiver_entities",
+      "gap": 3.0044652833770114,
+      "unit": "relative_percent",
+      "proposed_limit": 5.0,
+      "met": true
+    },
+    {
+      "seed": 42,
+      "metric": "repeated_pair_share",
+      "gap": 1.088989999999999,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 42,
+      "metric": "receiver_repeated_payment_share",
+      "gap": 1.632630000000006,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    },
+    {
+      "seed": 42,
+      "metric": "July_share",
+      "gap": 3.480039999999999,
+      "unit": "percentage_points",
+      "proposed_limit": 1.0,
+      "met": false
+    }
+  ],
+  "all_proposed_targets_met": false,
+  "interpretation": "Proposed limits are engineering objectives; matching them does not identify the original generator."
+}

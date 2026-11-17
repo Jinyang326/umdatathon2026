@@ -1,0 +1,74 @@
+{
+  "benchmark_generated_rows": 60000000,
+  "v2_generated_rows": 30000000,
+  "v3_generated_rows": 30000000,
+  "runs": [
+    {
+      "folder": "outputs/generation_v2_matched",
+      "seed": 2026,
+      "rows": 10000000,
+      "structural_checks_passed": true
+    },
+    {
+      "folder": "outputs/generation_v2_matched",
+      "seed": 7,
+      "rows": 10000000,
+      "structural_checks_passed": true
+    },
+    {
+      "folder": "outputs/generation_v2_matched",
+      "seed": 42,
+      "rows": 10000000,
+      "structural_checks_passed": true
+    },
+    {
+      "folder": "outputs/generation_v3",
+      "seed": 2026,
+      "rows": 10000000,
+      "structural_checks_passed": true
+    },
+    {
+      "folder": "outputs/generation_v3",
+      "seed": 7,
+      "rows": 10000000,
+      "structural_checks_passed": true
+    },
+    {
+      "folder": "outputs/generation_v3",
+      "seed": 42,
+      "rows": 10000000,
+      "structural_checks_passed": true
+    }
+  ],
+  "checks_per_run": 22,
+  "unit_tests": 34,
+  "standalone_executed_code_cells": 6,
+  "standalone_notebook_errors": 0,
+  "source_unchanged": true,
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "generation_reads_source": false,
+  "source_transaction_rows_resampled": 0,
+  "core_and_population_code_hashes_match_executed_snapshots": true,
+  "v2_primary_reproduction": {
+    "exact_count_cohort_hard_check_agreement": true,
+    "fidelity_absolute_tolerance": 1e-12,
+    "fidelity_relative_tolerance": 1e-10,
+    "maximum_numeric_difference": 1.1102230246251565e-16
+  },
+  "v3_opt_in": true,
+  "default_fit_model": "v2",
+  "weekly_calendar_promoted": false,
+  "all_proposed_fidelity_targets_met": false,
+  "full_25_notebook_audit_rerun": false,
+  "complete_column_sweep_rerun": false,
+  "followup_setup_tested": true,
+  "figures_reviewed": [
+    "population_upgrade.png",
+    "standalone_validation.png",
+    "Overview PDF"
+  ],
+  "prototypes_and_failures": "Retained locally, outside final benchmark folders; see dated report",
+  "audit_inventory_scope": "25 top-level notebooks; additional R001 review copy tracked separately",
+  "full_notebook_audit_rerun": false,
+  "latest_teammate_revision_reviewed": "3aac2b7"
+}

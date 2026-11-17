@@ -1,0 +1,33 @@
+{
+  "primary_seed": 2026,
+  "primary_generated_rows": 10000000,
+  "seed_runs": [
+    {
+      "seed": 2026,
+      "rows": 10000000,
+      "all_hard_checks_passed": true
+    },
+    {
+      "seed": 7,
+      "rows": 10000000,
+      "all_hard_checks_passed": true
+    },
+    {
+      "seed": 42,
+      "rows": 10000000,
+      "all_hard_checks_passed": true
+    }
+  ],
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+  "interpretation": "A full-schema standalone simulation with declared approximations, not an identified original generator.",
+  "limitations": [
+    "July was previously explored; this is not a blind discovery test.",
+    "Endpoint/length joint frequencies and intermediate Markov walks approximate routing; the routing algorithm is not recovered.",
+    "Global actor profiles, affiliations and recurring payees are fitted approximations; first observations are not account births. Recall-request reasons remain unobserved.",
+    "FX uses pre-July currency medians, not observed July rates.",
+    "Masked account templates and record-level IBAN presentation are fitted; Faker dictionaries and the complete text renderer remain unknown.",
+    "A complete generated schema is not evidence that every business mechanism has been recovered.",
+    "Historical weekly activity is fitted; future weekly intensity is simulated with uncertainty, not known future volume."
+  ]
+}

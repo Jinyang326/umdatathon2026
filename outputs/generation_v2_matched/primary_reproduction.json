@@ -1,0 +1,6 @@
+{
+  "exact_count_cohort_hard_check_agreement": true,
+  "fidelity_absolute_tolerance": 1e-12,
+  "fidelity_relative_tolerance": 1e-10,
+  "maximum_numeric_difference": 1.1102230246251565e-16
+}

@@ -18,7 +18,7 @@ import pandas as pd
 from notebook_support import fingerprint, generate_amounts
 
 CUT = 1688169600
-VERSION = 2
+VERSION = 3
 LABELS = ["", "ROMANCE_SCAM", "CEO_SCAM", "ACCOUNT_REPLACEMENT_SCAM",
           "DUPLICATE_PAYMENT", "FAT_FINGER_MISTAKE", "CUSTOMER_RECALL"]
 COLUMNS = ["DISCLAIMER", "EPOCH_SECONDS", "CURRENCY_CODE", "USD_AMOUNT",
@@ -348,6 +348,15 @@ def save_model(model, path):
         summary['format_fit_summary']=model['format_fit_summary']
         summary['limitations'][2]='Activity weights, recurring-payee preference and scam-receiver event reuse are fitted approximations; victim selection and recall remain unresolved.'
         summary['limitations'][4]='Masked account templates and record-level IBAN presentation are fitted; Faker dictionaries and the complete text renderer remain unknown.'
+    if 'global_sender' in model:
+        summary['population_fit_code_sha256']=model['population_fit_code_sha256']
+        summary['global_actor_fits']={side:{**model['global_'+side]['fit'],
+            'sampling_tail_probability':model['global_'+side].get('sampling_tail_probability',model['global_'+side]['fit']['tail_probability'])} for side in ['sender','receiver']}
+        summary['global_preference_fit']=model['global_preference_fit']
+        summary['calendar_fit']={k:v for k,v in model['calendar_v3'].items() if k not in ['weekday_shape','weeks','levels','observed_days','predictive_levels']}
+        summary['calendar_mode']=model.get('calendar_mode','weekly')
+        summary['limitations'][2]='Global actor profiles, affiliations and recurring payees are fitted approximations; first observations are not account births. Recall-request reasons remain unobserved.'
+        summary['limitations'].append('Historical weekly activity is fitted; future weekly intensity is simulated with uncertainty, not known future volume.')
     (path/'model_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
@@ -370,6 +379,10 @@ class PaymentGenerator:
         daymass=model['weekday'][(self.days+3)%7].copy()
         daymass[0]*=(86400-self.start%86400)/86400
         self.day_p=probabilities(daymass)
+        self.calendar_levels=None
+        if 'calendar_v3' in model and model.get('calendar_mode','weekly')=='weekly':
+            from population_refinements import calendar_probabilities
+            self.day_p,self.calendar_levels=calendar_probabilities(model['calendar_v3'],self.days,self.start,seed)
         self.country=np.asarray(model['countries'],dtype=object)[model['bank_country']]
         def letters(i):
             out=''
@@ -401,6 +414,9 @@ class PaymentGenerator:
 
     def account_ids(self,banks,business,role,offset=0):
         n=len(banks);capacity=self.slots[role,banks,business.astype(int)]
+        if role==0 and 'global_sender' in self.m:
+            from population_refinements import sender_ids
+            return sender_ids(self.m,banks,business,np.arange(offset,offset+n,dtype=np.uint64),self.seed)
         if 'sender_activity' in self.m:
             from generation_refinements import NEW_SLOT
             if role==0:
@@ -444,11 +460,15 @@ class PaymentGenerator:
         if target is not None:path[np.arange(n),pc-1]=target
         last=path[np.arange(n),pc-1]
         ob=first.copy();bb=last.copy()
-        for own,p in [(ob,m['omissions'][0]),(bb,m['omissions'][1])]:
+        for side,own,p in [('sender',ob,m['omissions'][0]),('receiver',bb,m['omissions'][1])]:
             omit=rng.random(n)<p
-            own[omit]=self.by_country.draw(m['bank_country'][own[omit]],rng)
+            if 'omission_'+side in m:own[omit]=m['omission_'+side].draw(own[omit],rng)
+            else:own[omit]=self.by_country.draw(m['bank_country'][own[omit]],rng)
         fc=m['bank_country'][first]
         roles=m['roles'].draw(fc,rng).astype(int);sb=roles//2==1;rb=roles%2==1
+        if 'role_probability_by_bank' in m:
+            sb=rng.random(n)<m['role_probability_by_bank']['sender'][ob]
+            rb=rng.random(n)<m['role_probability_by_bank']['receiver'][bb]
         cur=m['currency'].draw(fc,rng).astype(np.int32)
         dy=rng.choice(self.days,n,p=self.day_p)
         es=dy*86400+m['hour'].draw(m['bank_country'][ob],rng)*3600+rng.integers(0,3600,n)
@@ -536,6 +556,12 @@ class PaymentGenerator:
             scam=self.current_pool_index>=0
             ri[scam]=self.pool_residence[self.current_pool_index[scam]]
         rid=bb.astype(np.uint64)*np.uint64(2**40)+rb.astype(np.uint64)*np.uint64(2**39)+ri.astype(np.uint64)*np.uint64(2**31)+(rid%np.uint64(2**31))
+        receiver_format_bank=bb
+        if 'global_receiver' in m:
+            from population_refinements import receiver_ids
+            ordinary=~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'])
+            receiver_format_bank=bb.copy()
+            rid[ordinary],ri[ordinary],receiver_format_bank[ordinary]=receiver_ids(m,bb[ordinary],rb[ordinary],ri[ordinary],sid[ordinary],record_tags[ordinary],self.seed)
         rc=np.asarray(m['residence_names'],dtype=object)[ri.astype(int)]
         sacc=np.array([f'{c}SYNS{int(i):014d}' for c,i in zip(sc,sid)],dtype=object)
         racc=np.array([f'{c}SYNR{int(i):014d}' for c,i in zip(rc,rid)],dtype=object)
@@ -562,7 +588,7 @@ class PaymentGenerator:
             text_fields[side+'struct']=(hh%1_000_000)<prob*1_000_000
             if 'account_formats' in m:
                 from generation_refinements import account_representations
-                account,tok,style=account_representations(m,ids,ob if side=='s' else bb,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags)
+                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags)
                 text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
             else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
@@ -614,7 +640,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
     model_path=Path(model_dir)/'model.pkl'
     # Only load model.pkl created locally by this project's fit command.
     model=pickle.loads(model_path.read_bytes())
-    if model['version'] not in (1,VERSION):raise ValueError('Incompatible frozen model version')
+    if model['version'] not in (1,2,VERSION):raise ValueError('Incompatible frozen model version')
     generator=PaymentGenerator(model,seed,rows);con=duckdb.connect();con.execute('SET threads=4')
     started=time.monotonic();parts=[]
     for offset in range(0,rows,chunk_size):
@@ -633,6 +659,8 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
         'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),
         'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'refinements_sha256':hashlib.sha256(Path(__file__).with_name('generation_refinements.py').read_bytes()).hexdigest() if model['version']>=2 else None,
+        'population_code_sha256':hashlib.sha256(Path(__file__).with_name('population_refinements.py').read_bytes()).hexdigest() if model['version']>=3 else None,
+        'calendar_week_levels':generator.calendar_levels,
         'calibration_source_sha256':model['source_sha256'],'generation_reads_source':False,
         'source_transaction_rows_resampled':0,'schema':COLUMNS,'parts':parts,
         'packages':{p:importlib.metadata.version(p) for p in ['Faker','numpy','pandas','duckdb']},
@@ -684,10 +712,10 @@ def validate_dataset(work,generated,output):
     import time
     started=time.monotonic();output=Path(output);output.mkdir(parents=True,exist_ok=True)
     files,manifest=generated_files(generated)
-    con=duckdb.connect(str(Path(work)/'source_profiles.duckdb'))
+    con=duckdb.connect(str(Path(work)/'source_profiles.duckdb'),read_only=True)
     con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
-    con.execute(f"SET temp_directory={sql_literal(Path(work)/'validation_spill')}")
-    con.read_parquet(files).create_view('generated_records')
+    con.execute(f"SET temp_directory={sql_literal(output/'validation_spill')}")
+    con.register('generated_records',con.read_parquet(files))
     schema=[r[0] for r in con.execute('DESCRIBE generated_records').fetchall()]
     count=int(con.execute('SELECT count(*) FROM generated_records').fetchone()[0])
     def bad(where):return int(con.execute('SELECT count(*) FROM generated_records WHERE '+where).fetchone()[0])
@@ -808,8 +836,9 @@ def validate_dataset(work,generated,output):
 def extra_diagnostics(work,generated,output):
     """Expose account-network and text-template gaps beyond structural validity."""
     files,manifest=generated_files(generated);work=Path(work);output=Path(output)
-    con=duckdb.connect(str(work/'source_profiles.duckdb'));con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
-    con.read_parquet(files).create_view('generated_records')
+    con=duckdb.connect(str(work/'source_profiles.duckdb'),read_only=True);con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
+    con.execute(f"SET temp_directory={sql_literal(output/'extras_spill')}")
+    con.register('generated_records',con.read_parquet(files))
     topology=[]
     for pop,table,sidecols in [('source','pay',[('sender','sacct'),('receiver','racct'),('pair','sacct,racct')]),
                               ('generated','generated_records',[('sender','ORDERING_ACCOUNT'),('receiver','BENEFICIARY_ACCOUNT'),('pair','ORDERING_ACCOUNT,BENEFICIARY_ACCOUNT')])]:

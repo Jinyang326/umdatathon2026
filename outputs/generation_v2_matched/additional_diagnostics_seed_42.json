@@ -1,0 +1,144 @@
+{
+  "seed": 42,
+  "rows": 10000000,
+  "topology": [
+    {
+      "population": "source",
+      "role": "sender",
+      "distinct_entities_or_pairs": 391132,
+      "payments": 10000000,
+      "singleton_entities_or_pairs": 130259,
+      "payments_on_repeated_entities_or_pairs": 9869741,
+      "repeated_payment_share": 0.9869741,
+      "largest_payment_count": 75803
+    },
+    {
+      "population": "source",
+      "role": "receiver",
+      "distinct_entities_or_pairs": 2590877,
+      "payments": 10000000,
+      "singleton_entities_or_pairs": 2023294,
+      "payments_on_repeated_entities_or_pairs": 7976706,
+      "repeated_payment_share": 0.7976706,
+      "largest_payment_count": 53350
+    },
+    {
+      "population": "source",
+      "role": "pair",
+      "distinct_entities_or_pairs": 8262434,
+      "payments": 10000000,
+      "singleton_entities_or_pairs": 7633020,
+      "payments_on_repeated_entities_or_pairs": 2366980,
+      "repeated_payment_share": 0.236698,
+      "largest_payment_count": 2311
+    },
+    {
+      "population": "generated",
+      "role": "sender",
+      "distinct_entities_or_pairs": 525379,
+      "payments": 10000000,
+      "singleton_entities_or_pairs": 278527,
+      "payments_on_repeated_entities_or_pairs": 9721473,
+      "repeated_payment_share": 0.9721473,
+      "largest_payment_count": 71159
+    },
+    {
+      "population": "generated",
+      "role": "receiver",
+      "distinct_entities_or_pairs": 3236498,
+      "payments": 10000000,
+      "singleton_entities_or_pairs": 2629831,
+      "payments_on_repeated_entities_or_pairs": 7370169,
+      "repeated_payment_share": 0.7370169,
+      "largest_payment_count": 44579
+    },
+    {
+      "population": "generated",
+      "role": "pair",
+      "distinct_entities_or_pairs": 8496911,
+      "payments": 10000000,
+      "singleton_entities_or_pairs": 7942768,
+      "payments_on_repeated_entities_or_pairs": 2057232,
+      "repeated_payment_share": 0.2057232,
+      "largest_payment_count": 4477
+    }
+  ],
+  "party_text": [
+    {
+      "population": "source",
+      "period": "July",
+      "role": "sender",
+      "n": 2899279,
+      "structured_share": 0.1551854788725059,
+      "median_detail_length": 69.0,
+      "p90_detail_length": 90.0
+    },
+    {
+      "population": "source",
+      "period": "July",
+      "role": "receiver",
+      "n": 2899279,
+      "structured_share": 0.14415584012438953,
+      "median_detail_length": 69.0,
+      "p90_detail_length": 92.0
+    },
+    {
+      "population": "generated",
+      "period": "July",
+      "role": "sender",
+      "n": 3249552,
+      "structured_share": 0.1526333476122247,
+      "median_detail_length": 76.0,
+      "p90_detail_length": 90.0
+    },
+    {
+      "population": "generated",
+      "period": "July",
+      "role": "receiver",
+      "n": 3249552,
+      "structured_share": 0.14347670078829328,
+      "median_detail_length": 74.0,
+      "p90_detail_length": 86.0
+    }
+  ],
+  "source_iban_shares": [
+    {
+      "july": false,
+      "n": 7100721,
+      "sender_iban_share": 0.50518362853575,
+      "receiver_iban_share": 0.49785578112419854,
+      "sender_overlong_line_share": 0.0003070110767624865,
+      "receiver_overlong_line_share": 0.0007390798765364813
+    },
+    {
+      "july": true,
+      "n": 2899279,
+      "sender_iban_share": 0.5038749289047381,
+      "receiver_iban_share": 0.4973446846612554,
+      "sender_overlong_line_share": 0.00030110934477157943,
+      "receiver_overlong_line_share": 0.0007139706113140543
+    }
+  ],
+  "generated_July_iban_shares": {
+    "n": 3249552,
+    "sender": 0.506232551440937,
+    "receiver": 0.4992134300358942,
+    "sender_overlong_line_share": 0.0,
+    "receiver_overlong_line_share": 0.0
+  },
+  "previous_scam_receiver_share": [
+    {
+      "population": "source",
+      "July_scam_payments": 1251,
+      "to_previous_scam_receiver": 715,
+      "share": 0.5715427657873701
+    },
+    {
+      "population": "generated",
+      "July_scam_payments": 1406,
+      "to_previous_scam_receiver": 810,
+      "share": 0.5761024182076814
+    }
+  ],
+  "interpretation": "These diagnose explicitly approximated mechanisms; their mismatch is not hidden by hard-check success."
+}

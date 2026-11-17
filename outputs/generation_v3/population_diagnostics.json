@@ -1,0 +1,347 @@
+{
+  "seed": 2026,
+  "rows": 10000000,
+  "actors": [
+    {
+      "population": "source",
+      "role": "sender",
+      "entities": 391132,
+      "payments": 10000000,
+      "singletons": 130259,
+      "repeated_payment_share": 0.9869741,
+      "largest_count": 75803,
+      "activity_quantiles": [
+        3.0,
+        33.0,
+        404.0
+      ],
+      "counterparty_quantiles": [
+        3.0,
+        30.0,
+        324.0
+      ],
+      "observed_span_days_quantiles": [
+        40.44984953703704,
+        87.24354166666666,
+        90.5439855324074
+      ],
+      "multi_bank_accounts": 0,
+      "first_observed_in_july": 43351,
+      "top_10_payment_share": 0.0276312
+    },
+    {
+      "population": "source",
+      "role": "receiver",
+      "entities": 2590877,
+      "payments": 10000000,
+      "singletons": 2023294,
+      "repeated_payment_share": 0.7976706,
+      "largest_count": 53350,
+      "activity_quantiles": [
+        1.0,
+        3.0,
+        40.0
+      ],
+      "counterparty_quantiles": [
+        1.0,
+        3.0,
+        33.0
+      ],
+      "observed_span_days_quantiles": [
+        0.0,
+        51.98314583333332,
+        88.0114
+      ],
+      "multi_bank_accounts": 61606,
+      "first_observed_in_july": 609208,
+      "top_10_payment_share": 0.0203231
+    },
+    {
+      "population": "generated",
+      "role": "sender",
+      "entities": 393125,
+      "payments": 10000000,
+      "singletons": 134905,
+      "repeated_payment_share": 0.9865095,
+      "largest_count": 75000,
+      "activity_quantiles": [
+        3.0,
+        33.0,
+        401.0
+      ],
+      "counterparty_quantiles": [
+        3.0,
+        31.0,
+        324.0
+      ],
+      "observed_span_days_quantiles": [
+        43.85055555555556,
+        88.85483564814815,
+        92.30420462962964
+      ],
+      "multi_bank_accounts": 0,
+      "first_observed_in_july": 50431,
+      "top_10_payment_share": 0.0274212
+    },
+    {
+      "population": "generated",
+      "role": "receiver",
+      "entities": 2669606,
+      "payments": 10000000,
+      "singletons": 2186873,
+      "repeated_payment_share": 0.7813127,
+      "largest_count": 38480,
+      "activity_quantiles": [
+        1.0,
+        4.0,
+        48.0
+      ],
+      "counterparty_quantiles": [
+        1.0,
+        4.0,
+        38.0
+      ],
+      "observed_span_days_quantiles": [
+        0.0,
+        62.65579282407407,
+        90.49970543981483
+      ],
+      "multi_bank_accounts": 23699,
+      "first_observed_in_july": 725364,
+      "top_10_payment_share": 0.0132021
+    }
+  ],
+  "monthly": [
+    {
+      "population": "generated",
+      "month": "2023-04",
+      "records": 27386,
+      "share": 0.0027386
+    },
+    {
+      "population": "generated",
+      "month": "2023-05",
+      "records": 3423502,
+      "share": 0.3423502
+    },
+    {
+      "population": "generated",
+      "month": "2023-06",
+      "records": 3298973,
+      "share": 0.3298973
+    },
+    {
+      "population": "generated",
+      "month": "2023-07",
+      "records": 3250139,
+      "share": 0.3250139
+    },
+    {
+      "population": "source",
+      "month": "2023-04",
+      "records": 6161,
+      "share": 0.0006161
+    },
+    {
+      "population": "source",
+      "month": "2023-05",
+      "records": 3044400,
+      "share": 0.30444
+    },
+    {
+      "population": "source",
+      "month": "2023-06",
+      "records": 4050160,
+      "share": 0.405016
+    },
+    {
+      "population": "source",
+      "month": "2023-07",
+      "records": 2899279,
+      "share": 0.2899279
+    }
+  ],
+  "weekly": [
+    {
+      "population": "generated",
+      "week": 2782,
+      "records": 27386,
+      "days": 1
+    },
+    {
+      "population": "generated",
+      "week": 2783,
+      "records": 756677,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2784,
+      "records": 756817,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2785,
+      "records": 756505,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2786,
+      "records": 756219,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2787,
+      "records": 756399,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2788,
+      "records": 755304,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2789,
+      "records": 757131,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2790,
+      "records": 755706,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2791,
+      "records": 756455,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2792,
+      "records": 754709,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2793,
+      "records": 756916,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2794,
+      "records": 758018,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2795,
+      "records": 757143,
+      "days": 7
+    },
+    {
+      "population": "generated",
+      "week": 2796,
+      "records": 138615,
+      "days": 1
+    },
+    {
+      "population": "source",
+      "week": 2782,
+      "records": 6161,
+      "days": 1
+    },
+    {
+      "population": "source",
+      "week": 2783,
+      "records": 745342,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2784,
+      "records": 500252,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2785,
+      "records": 503176,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2786,
+      "records": 849087,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2787,
+      "records": 849665,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2788,
+      "records": 750832,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2789,
+      "records": 854063,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2790,
+      "records": 1198021,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2791,
+      "records": 946874,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2792,
+      "records": 500516,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2793,
+      "records": 600413,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2794,
+      "records": 751584,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2795,
+      "records": 941703,
+      "days": 7
+    },
+    {
+      "population": "source",
+      "week": 2796,
+      "records": 2311,
+      "days": 1
+    }
+  ],
+  "interpretation": "Same-size populations required for account counts; spans and first observations are observation-window statistics, not lifetimes or births."
+}

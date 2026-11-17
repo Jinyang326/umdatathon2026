@@ -11,6 +11,13 @@ import numpy as np
 import pandas as pd
 
 
+def load_country_groups(path):
+    """Preserve literal country code NA while retaining missing numeric cells."""
+    frame=pd.read_csv(path,keep_default_na=False)
+    return frame.assign(**{column:pd.to_numeric(frame[column],errors='coerce') for column in frame.columns
+                           if column not in ['sc','sb','rb','eligible']})
+
+
 def relationship_metrics(extra):
     topology={(r['population'],r['role']):r for r in extra['topology']}
     pools={r['population']:r for r in extra['previous_scam_receiver_share']}
@@ -23,7 +30,7 @@ def relationship_metrics(extra):
         ('Receiver IBAN-style tokens', 'July payments', iban['receiver_iban_share'],extra['generated_July_iban_shares']['receiver'])]
 
 
-def report(runs,output,baseline=None):
+def report(runs,output,baseline=None,baseline_label='V1',candidate_label='V2'):
     output.mkdir(parents=True,exist_ok=True)
     results=[json.loads((p/'validation.json').read_text()) for p in runs]
     metrics=[]
@@ -57,21 +64,21 @@ def report(runs,output,baseline=None):
         if baseline:
             before=relationship_metrics(json.loads((baseline/'additional_diagnostics.json').read_text()))
             after=relationship_metrics(extra)
-            rows=[]
+            rows=[];base_col=baseline_label.lower()+'_percent';candidate_col=candidate_label.lower()+'_percent'
             for old,new in zip(before,after):
                 assert old[:3]==new[:3], 'Baseline must use the same source population and definitions'
                 name,scope,source,value=new
                 rows.append(dict(metric=name,population=scope,source_percent=100*source,
-                                 v1_percent=100*old[3],v2_percent=100*value,
-                                 v1_absolute_gap_pp=100*abs(source-old[3]),v2_absolute_gap_pp=100*abs(source-value)))
+                                 **{base_col:100*old[3],candidate_col:100*value,
+                                    baseline_label.lower()+'_absolute_gap_pp':100*abs(source-old[3]),candidate_label.lower()+'_absolute_gap_pp':100*abs(source-value)}))
             comparison=pd.DataFrame(rows);comparison.to_csv(output/'refinement_comparison.csv',index=False)
             fig,ax=plt.subplots(figsize=(13,6),layout='constrained');y=np.arange(len(rows))
-            for shift,col,color,label in [(-.25,'source_percent',blue,'Original'),(0,'v1_percent','#a7b0bd','First generator'),(.25,'v2_percent',orange,'Refined generator')]:
+            for shift,col,color,label in [(-.25,'source_percent',blue,'Original'),(0,base_col,'#a7b0bd',baseline_label),(.25,candidate_col,orange,candidate_label)]:
                 ax.barh(y+shift,comparison[col],height=.22,color=color,label=label)
                 for i,value in enumerate(comparison[col]):ax.text(value+.5,i+shift,f'{value:.2f}%',va='center',fontsize=9)
             ax.set_yticks(y,[f'{r["metric"]}\n{r["population"]}' for r in rows]);ax.invert_yaxis();ax.set_xlim(0,110)
             ax.set_xlabel('Share within the stated population (%)');ax.spines[['top','right']].set_visible(False)
-            ax.set_title('Refinements improve relationships and account-format coverage',loc='left',weight='bold',fontsize=15)
+            ax.set_title('Component comparison: relationships and account-format coverage',loc='left',weight='bold',fontsize=15)
             ax.legend(loc='lower right');fig.savefig(output/'refinement_comparison.png',dpi=150,bbox_inches='tight');plt.close(fig)
     if 'cohort_counts' in full:
         cohorts=pd.DataFrame(full['cohort_counts']);cohorts.to_csv(output/'cohort_counts.csv',index=False)
@@ -80,7 +87,7 @@ def report(runs,output,baseline=None):
     chosen=['route_length','weekday','hour','currency','party_types','anomaly','duration_band','amount_band']
     marginals=d[(d.period=='July')&d.feature.isin(chosen)].copy()
     marginals.to_csv(output/'comparison_marginals.csv',index=False)
-    country_groups=pd.read_csv(runs[0]/'country_type_amount_medians.csv')
+    country_groups=load_country_groups(runs[0]/'country_type_amount_medians.csv')
     country_groups.loc[(country_groups.n_source>=300)&(country_groups.n_generated>=300)].to_csv(output/'country_type_amount_medians.csv',index=False)
     blue,orange,grey='#0868dc','#cc6900','#b1b9c5'
     plt.rcParams.update({'font.size':10,'axes.titlesize':13,'axes.titleweight':'bold','axes.spines.top':False,'axes.spines.right':False})
@@ -136,4 +143,5 @@ def report(runs,output,baseline=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runs',nargs='+',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--baseline',type=Path,help='Published v1 aggregate evidence for a before/after comparison')
-    a=p.parse_args();report(a.runs,a.output,a.baseline)
+    p.add_argument('--baseline-label',default='V1');p.add_argument('--candidate-label',default='V2')
+    a=p.parse_args();report(a.runs,a.output,a.baseline,a.baseline_label,a.candidate_label)
