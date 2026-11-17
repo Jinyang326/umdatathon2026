@@ -229,7 +229,7 @@ def duplicates_graph(s, gx, gy, gw, gh):
           f'Every step finds all {_steps[0][1]} labelled July duplicates. Payments marked without the label: {others[0]:,}, then {others[1]}, then {others[2]}.', 100, name_above=True)
 
 # ------------------------------------------------------------------ 1  headline
-s, y = frame('UMDAC Datathon 2026  |  Swift payments  |  Team PEARSEN',
+s, y = frame('UMDAC Datathon 2026  |  Swift payments  |  Team PEARSEN: Eugene, Jinyang, Wee Ming',
              'From the route and the accounts, twenty recovered rules rebuild most of a July payment',
              'Source: Overview dashboard. Results of three kinds (right, explained, found) are not added into one number.')
 text(s, LEFT, 1.72, 5.6, 'Reverse-engineering the rules behind 10,000,000 fictitious payments. Each rule was worked out on the payments before July 2023 and '
@@ -530,6 +530,8 @@ yy = grid(s, x2, 1.66, [4.05, 1.55, 1.55, 0.83],
            ['Receiver accounts seen at more than one bank', '61,606', '23,699', 'open'],
            ['July scam payments to an earlier scam account', '57.15%', '63.00%', 'open'],
            ["Account numbers in the international format whose country differs from the bank's", '0', '154,763 (10.8%)', 'open']], size=12.5, pad=0.09)
+text(s, x2, yy + 0.16, RIGHT - x2, 'The table shows the newest version of the generator. The version before it is closer on scam payments (56.09%) but creates too many accounts: '
+                                   '523,909 sender accounts and 3,237,074 receiver accounts.', 11, MUTED, h=6.86 - yy - 0.16)
 notes(s, 'reviews/population_upgrade_20261117.md (version 3 candidate, primary seed 2026; amount gap is the range over three seeds). '
          'Last row: reviews/refutation_20261117.md, finding F02 (not yet pushed when this deck was built).')
 
@@ -581,12 +583,13 @@ cw = 3.75
 text(s, LEFT, 1.4, cw, 'TOOLS', 10, ACCENT, True)
 text(s, LEFT, 1.66, cw, ['Python and Jupyter notebooks; DuckDB, pandas and NumPy for counting; SciPy and scikit-learn for the fits; Matplotlib for notebook graphs.',
                          'ReportLab for the dashboards and python-pptx for these slides, both built from saved results. Git for the shared repository.',
-                         '**AI assistants** were used for code, checks, wording and layout. Every number was computed from the provided file by our notebooks and scripts.'], 11, gap=6)
-text(s, LEFT, 4.1, cw, 'LIMITS', 10, ACCENT, True)
-text(s, LEFT, 4.36, cw, ['Only the provided fictitious file is data. Country volumes and levels need not reflect reality.',
+                         '**AI assistants** were used for code, checks, wording and layout. Every number was computed from the provided file by our notebooks and scripts.',
+                         '**No pre-existing code** was used: all code was written during the datathon.'], 11, gap=6)
+text(s, LEFT, 4.42, cw, 'LIMITS', 10, ACCENT, True)
+text(s, LEFT, 4.68, cw, ['Only the provided fictitious file is data. Country volumes and levels need not reflect reality.',
                          'July was seen while the rules were found: a check on July is not a blind test.',
                          'No payment row, bank code or account number is shown on any slide or dashboard.',
-                         'Outside reading was used only for the expected order of generation (slide 2).'], 11, gap=6, h=2.5)
+                         'Outside reading was used only for the expected order of generation (slide 2).'], 11, gap=6, h=2.2)
 x2 = 4.75; w2 = RIGHT - x2
 text(s, x2, 1.4, w2, 'REFERENCES', 10, ACCENT, True)
 refs = ['Swift. (2026). *UMDAC Datathon 2026: Swift payments* [Case study]. https://drive.google.com/file/d/15xjre50-Pa7RU_eOH5JCGj6HOy9inJeE/view',

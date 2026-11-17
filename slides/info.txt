@@ -25,8 +25,13 @@ Where the numbers come from
 Colours
   The frame uses the colours of the earlier draft (navy, teal, grey). Graphs and confidence tags keep the colours of the dashboards.
 
+Decided on 17 November (evening)
+  Slide 1 names the team members as the team writes them in the tracker.
+  Slide 16 shows the newest version of the generator and says, under the table, where the version before it is closer (scam payments) and where it is
+  further (number of accounts).
+  Slide 19 states that no pre-existing code was used: all code was written during the datathon.
+
 Not agreed yet
-  Which generator version slide 16 shows (version 2 is the default, version 3 a candidate).
   Whether slides 15 and 16 are allowed beside "at most one slide for each feature group" (question for the mentor).
   The title of the Time slide (it is the title of the Time dashboard, which Jinyang has not agreed yet).
-  Slide 19 does not yet say whether pre-existing code was used.
+  No second member has checked the slides.
