@@ -1,0 +1,32 @@
+Slide deck, version 3 (17 November 2026)
+
+Files
+  UMDAC_2026_Presentation_v3.pptx   the deck, editable
+  UMDAC_2026_Presentation_v3.pdf    the same deck as a PDF (19 slides)
+  build.py                          writes the .pptx from the dashboards' graphs and data files
+
+Flow (agreed on 16 November)
+  1 headline for the whole work; 2 what we expected; 3 one loop for every rule; 4 data problems and decisions;
+  5 Parties; 6 Party details; 7 Time; 8 Routing; 9 Institutions; 10 Currency; 11 Amounts; 12 Duration; 13 Scams; 14 Payment errors
+  (the ten groups in the order of the recovered path);
+  15 the recovered path; 16 a file generated from the rules alone; 17 rejected and unexplained; 18 conclusion and proposed uses; 19 tools, sources and limits.
+
+Each group slide
+  the rule; how we got there (what we expected or the simplest guess, the recovered rule, what was ruled out, July);
+  the confidence tag of the dashboard; an interpretation with one thing it does not show; a graph of that group's dashboard.
+
+Where the numbers come from
+  Slides 1 and 5 to 14: the dashboards under ../dashboard/ (same numbers, same graphs).
+  Slide 2: counts of hypotheses from the team's hypothesis list. Slide 3: split date and counts of the final notebook.
+  Slide 16: reviews/population_upgrade_20261117.md (generator, version 3 candidate, seed 2026); the last row of its table is finding F02 of the
+  review of 17 November (reviews/refutation_20261117.md, not in the repository when this deck was built).
+  Slide 17: the rule notebooks; the last row answers the review of the notebook on the random part of the amount.
+
+Colours
+  The frame uses the colours of the earlier draft (navy, teal, grey). Graphs and confidence tags keep the colours of the dashboards.
+
+Not agreed yet
+  Which generator version slide 16 shows (version 2 is the default, version 3 a candidate).
+  Whether slides 15 and 16 are allowed beside "at most one slide for each feature group" (question for the mentor).
+  The title of the Time slide (it is the title of the Time dashboard, which Jinyang has not agreed yet).
+  Slide 19 does not yet say whether pre-existing code was used.
