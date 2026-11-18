@@ -42,7 +42,7 @@ def one(s, x, y, w, h, cats, vals, cols, labs, vmax, gap=55):
 # ================================================================ 1  headline
 def s01():
     s = frame('UMDAC Datathon 2026  ·  Swift payments  ·  Team PEARSEN: Eugene, Jinyang, Wee Ming',
-              'From the route and the accounts, twenty recovered rules rebuild most of a July payment')
+              'From the route and the accounts, twenty-one recovered rules rebuild most of a July payment')
     text(s, LEFT, TOP, 5.6, f'We reverse-engineered the business rules behind 10,000,000 fictitious payments. Each rule was worked out on the payments before July 2023 and then '
                            f'checked on the {2899279:,} July payments, against a baseline.', 12.5, MUTED, max_h=0.85)
     yy = 2.46
@@ -217,8 +217,21 @@ def party_details_slide():
 
 def time_slide():
     def c1(s, x, y, w, h):
-        days = [d[:3] for d in TI.DAYS]
-        bars(s, x, y, w, h, days, [('Before July: the pattern of the rule', TI.before, ORANGE), ('July: the file', TI.july, BLUE)], [[''] * 7, [f'{v:.2f}' for v in TI.july]], vmax=4.3, gap=35)
+        ly = legend_row(s, x + 0.12, y, w - 0.24, [('The rule: round target', ORANGE), ('The file', BLUE)]); h -= ly - y; y = ly
+        cd = CategoryChartData(); cd.categories = [str(i + 1) for i in range(13)]
+        cd.add_series('The rule: round target', [v / 1000 for v in PM.WV['targets']]); cd.add_series('The file', [v / 1000 for v in PM.WV['weeks']])
+        ch = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
+        ch.has_title = False; ch.has_legend = False; ch.font.size = Pt(10); ch.font.name = 'Arial'; ch.font.color.rgb = RGBColor.from_string(INK)
+        plot = ch.plots[0]; plot.gap_width = 35; plot.overlap = -5; plot.vary_by_categories = False
+        for ser, col in zip(plot.series, (ORANGE, BLUE)):
+            ser.format.fill.solid(); ser.format.fill.fore_color.rgb = RGBColor.from_string(col)
+        for i, v in enumerate(PM.WV['targets']):                             # the round target above each orange bar
+            dl = plot.series[0].points[i].data_label; dl.position = XL_LABEL_POSITION.OUTSIDE_END
+            tf = dl.text_frame; tf.text = f'{v // 1000:,}'
+            r = tf.paragraphs[0].runs[0]; r.font.size = Pt(10); r.font.bold = True; r.font.color.rgb = RGBColor.from_string(INK)
+        va = ch.value_axis; va.maximum_scale = 1400; va.minimum_scale = 0; va.visible = False; va.has_major_gridlines = False
+        ca = ch.category_axis; ca.format.line.color.rgb = RGBColor.from_string(RULE); ca.has_major_gridlines = False
+        ca.tick_labels.font.size = Pt(10); ca.tick_labels.font.color.rgb = RGBColor.from_string(INK)
     def c2(s, x, y, w, h):
         C = TI.C; keys = ['Global earlier profile', 'Shared template / within-day shift', 'Shared template / whole-week shift', 'Own earlier 168-slot profile']
         v = [C[k] for k in keys]
@@ -226,19 +239,19 @@ def time_slide():
     group_slide('Feature group  ·  Time', f'One weekly pattern, moved by whole hours for each sender country, explains {TI.explained:.1f}%',
                 'When in the week are payments sent?',
                 ["**1  Hypotheses.** One worldwide pattern; one pattern moved inside the day; one moved along the week; each country its own.",
-                 "**2  Fit.** Learn each pattern and each country's move from the 8 full weeks before July.",
-                 f"**3  July check.** Share of each country's July payments that a pattern places in another hour of the week ({TI.G['groups']} countries).",
-                 f"**4  Hourly test.** With each country's July total given, the share of the differences between hourly counts explained ({TI.countries_of_day_check} countries)."],
+                 "**2  Fit.** Learn each pattern, each country's move and the week boundary from the weeks before July.",
+                 f"**3  July check.** July payments placed in another hour of the week ({TI.G['groups']} countries); hourly counts explained, July totals given.",
+                 f"**4  Weekly totals.** Each week against the nearest 50,000, and against 7-day windows that start on another weekday ({min(PM.WV_OTHER):,.0f} to {max(PM.WV_OTHER):,.0f} off)."],
                 f'{TI.explained:.1f}%  against  {TI.explained_one:.1f}%',
-                f"of the hourly differences explained, with the move and, as the baseline, without it. A weekday has {TI.W['july']:.2f} times the payments of a weekend day.",
+                f"of the hourly differences explained, with the move and, as the baseline, without it. Each week holds a round total: within {PM.WV['max_pct_before_july']:.2f}% before July, {PM.WV['max_pct_july']:.2f}% in July.",
                 ['holds'], 'patterns and moves learned before July',
-                [(f"Every weekday is about {TI.W['july']:.1f} times a weekend day", 'Payments per day; 1 = an average weekend day of the same period. Full weeks.', c1),
+                [('Each week holds a round number of payments', f"Thousands of payments in weeks 1 to 13 (10 to 13: July); the targets add up to {PM.WV['targets_sum']:,}.", c1),
                  ('One shared pattern, moved along the week, fits almost as well as each own', 'July payments placed in another hour of the week. Lower is better.', c2)],
-                chips_strip([('one weekly pattern', ACCENT), ('+ move per country', ORANGE)]),
+                chips_strip([('round weeks', ACCENT), ('one pattern', ACCENT), ('+ country move', ORANGE)]),
                 "People and firms pay in working hours on working days, and each country's day starts at its own hour. **Alternative ruled out:** one worldwide clock "
                 f"({TI.C['Global earlier profile']:.1f}% of July payments in another hour, against {TI.C['Shared template / whole-week shift']:.1f}%).",
                 f"Fedwire is closed at weekends (Federal Reserve Financial Services, n.d.). The file still has one weekend payment for every {TI.W['july']:.1f} on a weekday.",
-                f"Moves are not checked against time zones; for {TI.G['noon_window_does_not_lead']} of {TI.G['groups']} countries the afternoon is not busier.",
+                f"Moves are not checked against time zones. Which round total a week gets follows no order we found.",
                 'Data: provided file; Time dashboard. Source: Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
                 'https://frbservices.org/resources/financial-services/wires/operating-hours.html')
 
@@ -446,8 +459,8 @@ def s17():
                ["A sender's account has its own level of amounts", 'Not found beyond its bank. Once the sender\'s bank has its level, a level for each account makes the July fit 0.5% worse. This is not proof that there is none.']],
               size=11, head=10, pad=0.06)
     text(s, LEFT, yy + 0.16, 12, 'STILL OPEN', 10, ACCENT, True)
-    text(s, LEFT, yy + 0.4, RIGHT - LEFT, "What makes a pair of end banks Covered. Who pays whom. The number of payments in a week. Why a bank is slow. Why a route leaves out the customer's bank. "
-                                          'Which payments use another currency. How the victim of a scam is chosen. Why a customer asks for a recall. The random part of the amount.', 11.5,
+    text(s, LEFT, yy + 0.4, RIGHT - LEFT, "What makes a pair of end banks Covered. Who pays whom. Why a bank is slow. Why a route leaves out the customer's bank. "
+                                          'Which payments use another currency. How the victim of a scam is chosen. Why a customer asks for a recall. The random part of the amount. Which round total a week gets.', 11.5,
          max_h=BOT - yy - 0.4)
     footer(s, 'Sources: Duration, Amounts I, Party details, Currency and Payment errors dashboards.')
 

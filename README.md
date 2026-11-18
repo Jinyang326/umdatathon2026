@@ -136,6 +136,7 @@ R001 to R020 are the original rule numbers used in the team's records. R021 is t
 | `R019_scam_receiver_pool.ipynb` | R019 | Anomalies | The three scam types send their money to one shared pool of receiver accounts. |
 | `R020_typing_mistakes_power_of_ten.ipynb` | R020 | Anomalies | A typing mistake moves the decimal point of an ordinary amount. |
 | `R021_route_currency_and_account_checks.ipynb` | Follow-up to R003/R015/R018 and the Parties study | Routing, currency, accounts | Compares earlier and July visible-route currency matches and bank positions, and checks synthetic account-body prefixes against customer-bank country. |
+| `R022_weekly_volume.ipynb` | R022 | Time | Each of the 13 weeks holds a round number of payments (500,000 to 1,200,000, a multiple of 50,000); the 13 targets add up to exactly 10,000,000, and every sender country follows the same weekly level. The week boundary is chosen before July and checked on July. |
 | `amounts_rebuild_test.ipynb` | R001, R005 to R008 | Amounts | Re-creates the July amounts from the amount rules. |
 | `final_rules_rebuild.ipynb` | All | All | Re-creates every feature group from its rules, checks each on July, and lists what is not explained. |
 | `standalone_regeneration.ipynb` | All, with explicit approximations | Full generated dataset | Reviews fresh 21-column populations, structural checks, joint-distribution gaps and unresolved account/text mechanisms. |

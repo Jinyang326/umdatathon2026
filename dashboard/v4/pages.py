@@ -384,7 +384,7 @@ def overview():
     text(p, x + 14, FY - 36, 'the bank count and the continuity flag follow from the route (10,000,000 of 10,000,000); the token fields match every details text that states them. '
          'Every one of the 20 columns is used by at least one rule.', 13, NAVY, fit=1552 - x - 14)
     x = text(p, 48, FY - 12, 'NOT RECOVERED', 11.5, TEAL, True)
-    text(p, x + 14, FY - 12, 'who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY, fit=1552 - x - 14)
+    text(p, x + 14, FY - 12, 'who pays whom; which round total a week gets; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY, fit=1552 - x - 14)
     p.line(48, FY, 1552, FY, RULE, 1)
     para(p, 48, FY + 18, 'Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps '
          'holding, not a blind test. Time: each country\'s July total given. ' + FILE_SRC, 1504, 10, 12.6, GREY_T, max_lines=2)

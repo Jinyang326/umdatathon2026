@@ -6,27 +6,30 @@
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">When in the week are payments sent?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">One weekly pattern, moved by whole hours for each country, explains 99.9%</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">That is the share of the differences between hourly July numbers by country (without the move: 77.0%). A weekday has 3.21 times a weekend day.</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">That is the share of the differences between hourly July numbers by country (without the move: 77.0%). Each week holds a round number of payments; the 8 largest sender countries follow its level within 0.016.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
 <text x="119.77" y="210.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
-<text x="68.00" y="236.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">patterns and moves learned</text>
-<text x="68.00" y="251.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">before July</text>
+<text x="68.00" y="236.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">patterns, moves and week</text>
+<text x="68.00" y="251.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">boundary learned before</text>
+<text x="68.00" y="266.55" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">July</text>
 <text x="246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
 <text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a payment is sent from a</text>
 <text x="403.18" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">sender country</text>
 <text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
-<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">its hour of the week follows</text>
-<text x="737.97" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">one shared weekly</text>
-<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">pattern</text>
-<text x="613.45" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, moved by</text>
-<text x="685.81" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">whole hours</text>
-<text x="772.15" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">for that country</text>
+<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">its hour follows</text>
+<text x="662.48" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">one shared weekly pattern</text>
+<text x="838.32" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, moved</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">by</text>
+<text x="584.68" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">whole hours</text>
+<text x="671.01" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">per country; each week holds a</text>
+<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">round total</text>
 <text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
 <text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">99.9%</text>
-<text x="969.59" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of the hourly differences explained, 102</text>
-<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">countries, July totals given</text>
+<text x="969.59" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of hourly differences explained (102</text>
+<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">countries); July weeks within 0.19% of a round</text>
+<text x="926.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">total</text>
 <text x="1246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
 <text x="1246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the same pattern without the move: 77.0%</text>
 <line x1="230.00" y1="170.00" x2="230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
@@ -83,36 +86,78 @@
 <line x1="88.00" y1="576.96" x2="516.00" y2="576.96" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="66.00" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Full weeks only. Before July 3.17; each July week 3.09 to 3.42.</text>
 <rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The hours of the day repeat in July</text>
-<text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of a day&#x27;s payments in each hour (UTC), all sender countries together.</text>
+<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Each week holds a round number of payments</text>
+<text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Thousands of payments per week; week boundary chosen before July.</text>
 <rect x="575.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="591.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July</text>
-<rect x="722.95" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="738.95" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
-<rect x="779.18" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="795.18" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If every hour were equal</text>
-<rect x="599.00" y="399.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
-<rect x="817.09" y="399.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
-<line x1="605.00" y1="614.00" x2="1023.00" y2="614.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="597.00" y="618.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0%</text>
-<line x1="605.00" y1="552.81" x2="1023.00" y2="552.81" stroke="#D9E3E7" stroke-width="1"/>
-<text x="597.00" y="556.81" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">2%</text>
-<line x1="605.00" y1="491.62" x2="1023.00" y2="491.62" stroke="#D9E3E7" stroke-width="1"/>
-<text x="597.00" y="495.62" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">4%</text>
-<line x1="605.00" y1="430.43" x2="1023.00" y2="430.43" stroke="#D9E3E7" stroke-width="1"/>
-<text x="597.00" y="434.43" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">6%</text>
-<line x1="605.00" y1="486.52" x2="1023.00" y2="486.52" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
-<polyline points="605.00,519.91 623.17,535.19 641.35,542.89 659.52,547.47 677.70,545.72 695.87,519.68 714.04,464.55 732.22,460.20 750.39,470.92 768.57,470.69 786.74,478.34 804.91,481.82 823.09,443.99 841.26,459.72 859.43,460.20 877.61,434.63 895.78,439.46 913.96,446.00 932.13,457.31 950.30,485.11 968.48,501.55 986.65,502.32 1004.83,511.69 1023.00,497.10" fill="none" stroke="#E8780A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="605.00,519.67 623.17,534.63 641.35,542.43 659.52,547.30 677.70,544.53 695.87,519.38 714.04,463.91 732.22,460.46 750.39,471.11 768.57,471.09 786.74,479.50 804.91,480.91 823.09,444.28 841.26,459.38 859.43,460.36 877.61,434.61 895.78,438.75 913.96,445.96 932.13,457.62 950.30,485.21 968.48,501.17 986.65,502.95 1004.83,512.60 1023.00,498.67" fill="none" stroke="#0866FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="605.00" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">00:00</text>
-<text x="714.04" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">06:00</text>
-<text x="823.09" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">12:00</text>
-<text x="932.13" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">18:00</text>
-<text x="1023.00" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">23:00</text>
-<text x="650.43" y="413.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="700" text-anchor="middle">00:00 to 06:00</text>
-<text x="868.52" y="413.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="700" text-anchor="middle">12:00 to 18:00</text>
-<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">12:00 to 18:00 against 00:00 to 06:00: 2.10 times in July, 2.11 before. One</text>
-<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">weekly pattern misplaces 0.46% of July payments; equal hours 22.4%.</text>
+<text x="591.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: round target</text>
+<rect x="729.21" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="745.21" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The file</text>
+<rect x="804.20" y="362.83" width="10.00" height="10.00" rx="0" fill="#E9F4F6"/>
+<text x="820.20" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July weeks</text>
+<rect x="897.15" y="399.83" width="129.85" height="214.17" rx="0" fill="#E9F4F6"/>
+<line x1="605.00" y1="614.00" x2="1027.00" y2="614.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="597.00" y="618.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0</text>
+<line x1="605.00" y1="549.95" x2="1027.00" y2="549.95" stroke="#D9E3E7" stroke-width="1"/>
+<text x="597.00" y="553.95" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">400</text>
+<line x1="605.00" y1="485.90" x2="1027.00" y2="485.90" stroke="#D9E3E7" stroke-width="1"/>
+<text x="597.00" y="489.90" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">800</text>
+<line x1="605.00" y1="421.85" x2="1027.00" y2="421.85" stroke="#D9E3E7" stroke-width="1"/>
+<text x="597.00" y="425.85" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">1200</text>
+<rect x="608.23" y="493.90" width="11.00" height="120.10" rx="2" fill="#E8780A"/>
+<text x="613.73" y="488.90" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">750</text>
+<rect x="621.23" y="494.08" width="11.00" height="119.92" rx="2" fill="#0866FF"/>
+<text x="621.23" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1</text>
+<rect x="640.69" y="533.94" width="11.00" height="80.06" rx="2" fill="#E8780A"/>
+<text x="646.19" y="528.94" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">500</text>
+<rect x="653.69" y="533.87" width="11.00" height="80.13" rx="2" fill="#0866FF"/>
+<text x="653.69" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">2</text>
+<rect x="673.15" y="533.94" width="11.00" height="80.06" rx="2" fill="#E8780A"/>
+<text x="678.65" y="528.94" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">500</text>
+<rect x="686.15" y="533.62" width="11.00" height="80.38" rx="2" fill="#0866FF"/>
+<text x="686.15" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">3</text>
+<rect x="705.62" y="477.89" width="11.00" height="136.11" rx="2" fill="#E8780A"/>
+<text x="711.12" y="472.89" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">850</text>
+<rect x="718.62" y="478.10" width="11.00" height="135.90" rx="2" fill="#0866FF"/>
+<text x="718.62" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">4</text>
+<rect x="738.08" y="477.89" width="11.00" height="136.11" rx="2" fill="#E8780A"/>
+<text x="743.58" y="472.89" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">850</text>
+<rect x="751.08" y="477.88" width="11.00" height="136.12" rx="2" fill="#0866FF"/>
+<text x="751.08" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">5</text>
+<rect x="770.54" y="493.90" width="11.00" height="120.10" rx="2" fill="#E8780A"/>
+<text x="776.04" y="488.90" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">750</text>
+<rect x="783.54" y="493.83" width="11.00" height="120.17" rx="2" fill="#0866FF"/>
+<text x="783.54" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">6</text>
+<rect x="803.00" y="477.89" width="11.00" height="136.11" rx="2" fill="#E8780A"/>
+<text x="808.50" y="472.89" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">850</text>
+<rect x="816.00" y="477.43" width="11.00" height="136.57" rx="2" fill="#0866FF"/>
+<text x="816.00" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">7</text>
+<rect x="835.46" y="421.85" width="11.00" height="192.15" rx="2" fill="#E8780A"/>
+<text x="840.96" y="416.85" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">1,200</text>
+<rect x="848.46" y="422.08" width="11.00" height="191.92" rx="2" fill="#0866FF"/>
+<text x="848.46" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">8</text>
+<rect x="867.92" y="461.88" width="11.00" height="152.12" rx="2" fill="#E8780A"/>
+<text x="873.42" y="456.88" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">950</text>
+<rect x="880.92" y="462.06" width="11.00" height="151.94" rx="2" fill="#0866FF"/>
+<text x="880.92" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">9</text>
+<rect x="900.38" y="533.94" width="11.00" height="80.06" rx="2" fill="#E8780A"/>
+<text x="905.88" y="528.94" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">500</text>
+<rect x="913.38" y="533.86" width="11.00" height="80.14" rx="2" fill="#0866FF"/>
+<text x="913.38" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">10</text>
+<rect x="932.85" y="517.92" width="11.00" height="96.08" rx="2" fill="#E8780A"/>
+<text x="938.35" y="512.92" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">600</text>
+<rect x="945.85" y="517.96" width="11.00" height="96.04" rx="2" fill="#0866FF"/>
+<text x="945.85" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">11</text>
+<rect x="965.31" y="493.90" width="11.00" height="120.10" rx="2" fill="#E8780A"/>
+<text x="970.81" y="488.90" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">750</text>
+<rect x="978.31" y="493.78" width="11.00" height="120.22" rx="2" fill="#0866FF"/>
+<text x="978.31" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">12</text>
+<rect x="997.77" y="461.88" width="11.00" height="152.12" rx="2" fill="#E8780A"/>
+<text x="1003.27" y="456.88" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">950</text>
+<rect x="1010.77" y="462.16" width="11.00" height="151.84" rx="2" fill="#0866FF"/>
+<text x="1010.77" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">13</text>
+<text x="816.00" y="646.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Week (10 to 13 in July)</text>
+<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Within 0.39% before July, 0.19% in July; targets add up to 10,000,000. Weeks</text>
+<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">from another weekday: 8,761 to 13,008 off (chance 12,500).</text>
 <rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 One shared pattern, moved by whole hours, fits almost</text>
 <text x="1084.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">as well as each country&#x27;s own</text>
@@ -146,8 +191,9 @@
 <text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">People and firms pay in working hours on working days, and each country&#x27;s</text>
 <text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">working day starts at its own hour.</text>
 <text x="266.14" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="399.76" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator draws</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">a time from one weekly template, moved per country.</text>
+<text x="399.76" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator fills</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">each week with a round number of payments from one weekly template,</text>
+<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">moved per country.</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The Fedwire Funds Service does not run on Saturdays or Sundays (Federal</text>
@@ -156,14 +202,16 @@
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
 <text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Moves are worked out from the payments, not checked against time zones.</text>
-<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">For 19 of 97 countries 12:00 to 18:00 is not the busier window. How many</text>
-<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">payments come in a week is not explained.</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">For 19 of 97 countries 12:00 to 18:00 is not the busier window. Which round</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">total a week gets follows no order we found.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">UTC</text>
 <text x="74.83" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the world standard time.</text>
 <text x="210.66" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Full weeks</text>
-<text x="272.02" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= 1 May to 25 June and 3 to 30 July 2023. The check on hours is given each country&#x27;s July total. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
-<text x="1150.98" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
-<text x="1257.70" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Federal Reserve Financial Services. (n.d.). Fedwire</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Funds Service and National Settlement Service operating hours. https://frbservices.org/resources/financial-services/wires/operating-hours.html</text>
+<text x="272.02" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">(chart 01) = 1 May to 25 June and 3 to 30 July 2023.</text>
+<text x="542.12" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Week</text>
+<text x="575.35" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">(chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The check on hours is given each country&#x27;s July total. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
+<text x="1490.09" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">source:</text>
+<text x="92.74" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. https://frbservices.org/resources/financial-services/wires/operating-hours.html</text>
 </svg>

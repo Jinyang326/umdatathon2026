@@ -145,8 +145,11 @@ page(OUT, 'party_details_v4', 'PARTY DETAILS',
      ' **Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
      'Deutsche Bank AG. (2022). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf')
 
-# ================================================================ TIME (R013)
+# ================================================================ TIME (R013, R022)
 TI = NM.time(SRC2)
+import json as _json
+WV = _json.loads((REPO / 'outputs' / 'r022' / 'weekly_volume.json').read_text())          # R022: weekly round totals
+WV_OTHER = [v for k, v in WV['other_weekday_mean_abs'].items() if not k.startswith('The rule')]
 def ti_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, f"01  Every weekday is about {TI.W['july']:.1f} times a weekend day",
                    'Payments per day; 1 = an average weekend day.', 1)
@@ -159,20 +162,17 @@ def ti_chart1(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"Full weeks only. Before July {TI.W['before_july']:.2f}; each July week {min(jw):.2f} to {max(jw):.2f}.", 1)
 
 def ti_chart2(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '02  The hours of the day repeat in July',
-                   "Share of a day's payments in each hour (UTC), all sender countries together.", 1)
-    legend(p, x, y + 12, [(ORANGE, 'The rule: before July'), (BLUE, 'July'), (SOFT, 'If every hour were equal')], 11.5)
-    left, right, top, bottom = x + 30, x0 + w - 20, y + 40, y0 + h - 82
-    X = lambda hr: left + (right - left) * hr / 23; Y = lambda v: bottom - (bottom - top) * v / 7
-    for a, b in ((0, 5), (12, 17)): p.box(X(a) - 6, top, X(b) - X(a) + 12, bottom - top, LIGHT)
-    axis_y(p, left, right, Y, (0, 2, 4, 6), lambda t: f'{t}%')
-    p.line(left, Y(100 / 24), right, Y(100 / 24), SOFT, 2, [5, 4])
-    p.poly([(X(i), Y(v)) for i, v in enumerate(TI.share_of_day('before_july_per_hour'))], ORANGE, 5)
-    p.poly([(X(i), Y(v)) for i, v in enumerate(TI.share_of_day('july_per_hour'))], BLUE, 2)
-    for hr in (0, 6, 12, 18, 23): text(p, X(hr), bottom + 17, f'{hr:02d}:00', 11, GREY_T, anchor='middle')
-    text(p, (X(0) + X(5)) / 2, top + 14, '00:00 to 06:00', 10.5, GREY_T, True, 'middle'); text(p, (X(12) + X(17)) / 2, top + 14, '12:00 to 18:00', 10.5, GREY_T, True, 'middle')
-    caption(p, x0, y0, w, h, f"12:00 to 18:00 against 00:00 to 06:00: {TI.H['july']:.2f} times in July, {TI.H['before_july']:.2f} before. "
-                             f"One weekly pattern misplaces {TI.week_pattern['Earlier full weekly profile']:.2f}% of July payments; equal hours {TI.week_pattern['Uniform week']:.1f}%.", 2)
+    x, y = heading(p, x0, y0, w, '02  Each week holds a round number of payments',
+                   'Thousands of payments per week; week boundary chosen before July.', 1)
+    legend(p, x, y + 12, [(ORANGE, 'The rule: round target'), (BLUE, 'The file'), (LIGHT, 'July weeks')], 11.5)
+    left, right, top, bottom = x + 30, x0 + w - 16, y + 46, y0 + h - 82
+    slot = (right - left) / 13
+    p.box(left + slot * 9, top - 6, slot * 4, bottom - top + 6, LIGHT)
+    Y = vbars(p, left, right, top, bottom, [str(i + 1) for i in range(13)], [(ORANGE, [v / 1000 for v in WV['targets']]), (BLUE, [v / 1000 for v in WV['weeks']])],
+              1300, (0, 400, 800, 1200), str, bar=11, label=lambda v: f'{v:,.0f}', label_series=(0,))
+    text(p, (left + right) / 2, bottom + 32, 'Week (10 to 13 in July)', 11, GREY_T, anchor='middle')
+    caption(p, x0, y0, w, h, f"Within {WV['max_pct_before_july']:.2f}% before July, {WV['max_pct_july']:.2f}% in July; targets add up to {WV['targets_sum']:,}. "
+                             f"Weeks from another weekday: {min(WV_OTHER):,.0f} to {max(WV_OTHER):,.0f} off (chance 12,500).", 2)
 
 def ti_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  One shared pattern, moved by whole hours, fits almost as well as each country\'s own',
@@ -192,20 +192,20 @@ def ti_chart3(p, x0, y0, w, h):
 page(OUT, 'time_v4', 'TIME',
      'When in the week are payments sent?',
      f"One weekly pattern, moved by whole hours for each country, explains {TI.explained:.1f}%",
-     f"That is the share of the differences between hourly July numbers by country (without the move: {TI.explained_one:.1f}%). A weekday has {TI.W['july']:.2f} times a weekend day.",
+     f"That is the share of the differences between hourly July numbers by country (without the move: {TI.explained_one:.1f}%). Each week holds a round number of payments; the 8 largest sender countries follow its level within {WV['country_level_max_gap']:.3f}.",
      [('WHEN', 'a payment is sent from a **sender country**'),
-      ('THEN', 'its hour of the week follows **one shared weekly pattern**, moved by **whole hours** for that country'),
-      ('JULY TEST', f"**{TI.explained:.1f}%** of the hourly differences explained, {TI.countries_of_day_check} countries, July totals given"),
+      ('THEN', 'its hour follows **one shared weekly pattern**, moved by **whole hours** per country; each week holds a **round total**'),
+      ('JULY TEST', f"**{TI.explained:.1f}%** of hourly differences explained ({TI.countries_of_day_check} countries); July weeks within {WV['max_pct_july']:.2f}% of a round total"),
       ('BASELINE', f'the same pattern without the move: {TI.explained_one:.1f}%')],
-     (['holds'], 'patterns and moves learned before July'),
+     (['holds'], 'patterns, moves and week boundary learned before July'),
      [('time_v4_chart_01', ti_chart1), ('time_v4_chart_02', ti_chart2), ('time_v4_chart_03', ti_chart3)],
      [('OUR READING', "People and firms pay in working hours on working days, and each country's working day starts at its own hour. "
-                      '**Another explanation:** the generator draws a time from one weekly template, moved per country.'),
+                      '**Another explanation:** the generator fills each week with a round number of payments from one weekly template, moved per country.'),
       ('WHERE THE FILE DIFFERS FROM REALITY', 'The Fedwire Funds Service does not run on Saturdays or Sundays (Federal Reserve Financial Services, n.d.). '
                                               f"The file still sends about one payment on a weekend day for every {TI.W['july']:.1f} on a weekday."),
       ('LIMITS', f"Moves are worked out from the payments, not checked against time zones. For {TI.G['noon_window_does_not_lead']} of {TI.G['groups']} countries 12:00 to 18:00 "
-                 'is not the busier window. How many payments come in a week is not explained.')],
-     "**UTC** = the world standard time. **Full weeks** = 1 May to 25 June and 3 to 30 July 2023. The check on hours is given each country's July total. " + FILE_SRC +
+                 'is not the busier window. Which round total a week gets follows no order we found.')],
+     "**UTC** = the world standard time. **Full weeks** (chart 01) = 1 May to 25 June and 3 to 30 July 2023. **Week** (chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The check on hours is given each country's July total. " + FILE_SRC +
      ' **Real-world source:** Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
      'https://frbservices.org/resources/financial-services/wires/operating-hours.html')
 
