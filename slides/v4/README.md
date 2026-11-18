@@ -1,6 +1,6 @@
 # Slides, version 4 (18 November 2026)
 
-The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PEARSEN_slides.pdf) and the editable [`out/UMDAC_2026_PEARSEN_slides.pptx`](out/UMDAC_2026_PEARSEN_slides.pptx). The deck has 20 slides and no speaker notes: every source is on its slide.
+The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PEARSEN_slides.pdf) and the editable [`out/UMDAC_2026_PEARSEN_slides.pptx`](out/UMDAC_2026_PEARSEN_slides.pptx). The deck has 19 slides and no speaker notes: every source is on its slide.
 
 | Slides | Content |
 |---|---|
@@ -8,13 +8,12 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 | 2 | What we expected and what the file changed |
 | 3 | The method loop, the three kinds of result and the confidence tags |
 | 4 | Data problems and decisions |
-| 5 to 14 | One slide per feature group: Parties, Party details, Time, Routing, Institutions, Currency, Amounts, Duration, Scams, Payment errors |
-| 15 | The rules together, in the order a payment is built |
-| 16 | The generated file: original against generator versions 3 to 6 (seed 2026), and the currency match by version |
-| 17 | What we rejected, and what is still open |
-| 18 | Conclusion and proposed uses |
-| 19 | Tools, code and limits |
-| 20 | References |
+| 5 to 14 | One slide per feature group, in the order of slide 1 and the Overview: Parties, Party details, Routing, Institutions, Currency, Amounts, Time, Duration, Scams, Payment errors |
+| 15 | The generated file: original against Steps 1 to 4 (generator versions 3 to 6, seed 2026), and the currency match by step |
+| 16 | What we rejected, and what is still open |
+| 17 | Conclusion and proposed uses |
+| 18 | Tools, code and limits |
+| 19 | References |
 
 **Sizes and margins (18 November):** body text is at least 11 pt, and chart labels and footers are 10 pt. At least 0.45 in is left above the kicker and below the footer.
 
@@ -43,3 +42,4 @@ The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v
 - Internal references removed: notebook names, rule numbers, file paths and review notes. Kickers read "Feature group · <group>".
 - Rubric words: "baseline" replaces "simpler guess"; comparison bars are labelled "Baseline:", "Simpler rule:" or "Rival:"; each reading ends with "Alternative ruled out:" and the number that rejects it.
 - Slide 16 names the generator versions Step 1 to Step 4. Slide 17: the account level is "not found beyond its bank". Slide 14: the Irish Times example states only what the article says.
+- Polish: the rules-together slide is removed, because it repeated the table of slide 1. Its two unique changes (currency and round amounts) moved to slide 2, which now shows four hypotheses the file changed. Time follows Amounts, as on slide 1 and the Overview. The PDF carries a title and the team as author.

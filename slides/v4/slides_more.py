@@ -1,5 +1,5 @@
-"""Version 4 slide deck, all 19 slides: headline, expectations, method, data decisions, the ten group slides, the rules together,
-the generated file, rejected and unexplained, conclusion, tools and sources. No speaker notes: every source is on its slide.
+"""Version 4 slide deck, 19 slides: headline, expectations, method, data decisions, the ten group slides (in the order of slide 1),
+the generated file, rejected and unexplained, conclusion, tools and limits, references. No speaker notes: every source is on its slide.
 Numbers come from pages.py and pages_more.py (the dashboard data) and from outputs/generation_v4 (generator comparison).
 Run: python slides_more.py -> out/UMDAC_2026_PEARSEN_slides.pptx"""
 import json
@@ -59,8 +59,8 @@ def s01():
     yy = grid(s, x2, TOP + 0.28, [1.45, 2.15, 2.53], [['Group', 'Recovered rule', 'Baseline or comparison']] + [[g, num, guess] for g, _, num, guess, _ in P.STEPS],
               size=11, head=10, pad=0.05)
     box(s, x2, yy + 0.22, RIGHT - x2, 0.9, fill=LIGHT); box(s, x2, yy + 0.22, 0.05, 0.9, fill=ACCENT)
-    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'A file generated from models fitted before July repeats most patterns of the original; its misses show what is open (slide 16). '
-                                                   'Not recovered: who pays whom, and what makes a pair of banks Covered (slide 17).', 11, max_h=0.72)
+    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'A file generated from models fitted before July repeats most patterns of the original; its misses show what is open (slide 15). '
+                                                   'Not recovered: who pays whom, and what makes a pair of banks Covered (slide 16).', 11, max_h=0.72)
     footer(s, 'Source: Overview dashboard. Results of three kinds (right, explained, found) are not added into one number. '
               'Flags right: share of the payments a rule marks that carry the label. Baseline: a simpler rule, scored on the same July payments.')
 
@@ -78,17 +78,20 @@ def s02():
         if i < 4: line(s, bx + bw + 0.02, by + 0.47, bx + bw + 0.18, by + 0.47, ACCENT, 1.5, arrow=True)
     text(s, LEFT, by + 1.15, RIGHT - LEFT, '**35 hypotheses** were written before the file was opened: 11 were supported in full or in part, 10 were revised, 5 were rejected and 9 were not tested. '
                                           '**12 more** were added from the data. The expected order comes from outside reading on how such files are built; it is not evidence for any rule.', 12, max_h=0.65)
-    text(s, LEFT, by + 1.95, 12, 'THREE HYPOTHESES AND HOW THE FILE CHANGED THEM', 10, ACCENT, True)
+    text(s, LEFT, by + 1.95, 12, 'FOUR HYPOTHESES AND HOW THE FILE CHANGED THEM', 10, ACCENT, True)
     grid(s, LEFT, by + 2.23, [3.6, 4.35, 4.18],
          [['What we expected', 'What the file showed', 'The rule after the change'],
           ['More banks on the route mean a longer payment', f'The direction holds, but which banks are on the route explains far more ({P.r2(P.bsum):.1f}% against {P.r2(P.cnt):.1f}%)',
            'Add up a time for each bank on the route'],
           ['Businesses make larger payments, and the currency sets the level', 'Sender countries differ widely inside one currency: the euro countries run from 54 to 3,075 US dollars',
            'Compare customer types inside each sender country'],
-          ['No line of a name or an address is longer than 35 characters', '10,371 party texts have a longer line', 'Long lines are cut after 33 characters in the formats we could check']],
-         size=12, head=10)
+          ["The customer's bank sets the currency", f"The first bank on the route does: {P.miss['first_bank_percent']}% against {P.miss['sender_bank_percent']}% "
+           "when the route leaves out the sender's bank", 'Use the home currency of the first bank on the route'],
+          ['Amounts are chosen in US dollars', f"Converted back at that day's rate, {PM.same_pct:.1f}% of amounts are round in their own currency; at the previous day's rate, {PM.before_pct:.1f}%",
+           'Choose a round amount in its own currency, then convert at one rate per day']],
+         size=11.5, head=10, pad=0.06)
     footer(s, 'Source: Swift case study, pages 1 and 2. Expected order only: Konnova et al. (2021), TMPA-2021 conference presentation '
-              '(reference on slide 20).')
+              '(reference on slide 19).')
 
 # ================================================================ 3  method
 def s03():
@@ -472,7 +475,7 @@ def s19():
                                      'July was seen while the rules were found: a check on July is not a blind test.',
                                      'No payment row, bank code or account number is shown on any slide or dashboard.',
                                      'A reading names a real-world mechanism that would produce a rule; the file may simply have been generated that way.',
-                                     'Outside sources only explain a rule or say where the file differs from reality; no outside number is evidence for a rule (references on slide 20).'],
+                                     'Outside sources only explain a rule or say where the file differs from reality; no outside number is evidence for a rule (references on slide 19).'],
               13, gap=10)
     if max(e1, e2) > BOT + 0.02: PROBLEMS.append(f'slide 19 ends at {max(e1, e2):.2f}')
     footer(s, 'Each slide names the dashboard its numbers come from.')
@@ -507,10 +510,12 @@ def s20():
         if end > BOT + 0.05: PROBLEMS.append(f'slide 20 column {k + 1} ends at {end:.2f}')
     footer(s, 'References of the slides and the dashboards, APA style, with the address of each source. The outside sources were read again on 18 November 2026.')
 
-ORDER = [s01, s02, s03, s04, parties_slide, party_details_slide, time_slide, SL.routing_slide, institutions_slide, SL.currency_slide, SL.amounts_slide,
-         SL.duration_slide, scams_slide, payment_errors_slide, s15, s16, s17, s18, s19, s20]
+ORDER = [s01, s02, s03, s04, parties_slide, party_details_slide, SL.routing_slide, institutions_slide, SL.currency_slide, SL.amounts_slide, time_slide,
+         SL.duration_slide, scams_slide, payment_errors_slide, s16, s17, s18, s19, s20]
 for fn in ORDER: fn()
-assert len(prs.slides) == 20
+assert len(prs.slides) == 19
+cp = prs.core_properties; cp.title = 'UMDAC Datathon 2026, Swift payments: slides of Team PEARSEN'; cp.author = 'Team PEARSEN: Eugene, Jinyang, Wee Ming'
+cp.subject = 'Reconstructed business rules of the provided payment file'; cp.keywords = ''; cp.comments = ''; cp.last_modified_by = 'Team PEARSEN'
 if PROBLEMS: print('PROBLEMS:', *PROBLEMS, sep='\n  ')
 OUT = Path(__file__).resolve().parent / 'out'; OUT.mkdir(exist_ok=True)
 dest = OUT / 'UMDAC_2026_PEARSEN_slides.pptx'; prs.save(dest); print(dest, len(prs.slides), 'slides')

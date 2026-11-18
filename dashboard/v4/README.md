@@ -1,16 +1,16 @@
 # Dashboards, version 4 (18 November 2026)
 
-The submission file is [`out/UMDAC_2026_PEARSEN_dashboards.pdf`](out/UMDAC_2026_PEARSEN_dashboards.pdf). It has 12 pages, one feature group per page, in the order of the slides:
+The submission file is [`out/UMDAC_2026_PEARSEN_dashboards.pdf`](out/UMDAC_2026_PEARSEN_dashboards.pdf). It has 12 pages, one feature group per page, in the order of the slides and of the Overview numbering:
 
 1. Overview
 2. Parties (R012)
 3. Party details (R009, R010)
-4. Time (R013)
-5. Routing (R003, R011)
-6. Institutions (R017)
-7. Currency (R004, R018)
-8. Amounts I (R001, R005, R006)
-9. Amounts II (R007, R008)
+4. Routing (R003, R011)
+5. Institutions (R017)
+6. Currency (R004, R018)
+7. Amounts I (R001, R005, R006)
+8. Amounts II (R007, R008)
+9. Time (R013)
 10. Duration (R002, R015)
 11. Scams (R014, R016, R019)
 12. Payment errors (R014, R016, R020)
@@ -63,3 +63,4 @@ The outside sources were read again on 18 November 2026. They only explain a rul
 - Notebook names removed from every footer, and "Results ledger of the final notebook" from the Overview.
 - Legends: "baseline" replaces "simpler guess"; comparisons are named "Baseline:" or "Rival:". On Time 03 each country's own pattern is a grey rival.
 - Payment errors: the Irish Times example states only what the article says.
+- Order: Time now follows Amounts II, as on the Overview and in the slides. The PDF carries a title and the team as author.
