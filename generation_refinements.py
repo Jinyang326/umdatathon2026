@@ -272,6 +272,9 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     presentation_ids=ids if role==0 else np.asarray(record_tags,dtype=np.uint64)
     record_hash=mix64(presentation_ids+np.uint64(seed+role*31337))
     structured=((record_hash%2**32)/2**32)<probability
+    if 'style_transfer' in model:
+        from party_city_fidelity import calibrated_style
+        structured=calibrated_style(model,role,business,country,structured,presentation_ids,seed)
     presentation=sparse_lookup(model['iban_presentation_keys'],model['iban_presentation_probabilities'],keys*2+structured.astype(int),model['iban_presentation_fallback'])
     iban_draw=(mix64(record_hash)%2**32)/2**32
     result=np.empty(len(ids),dtype=object);tokens=np.empty(len(ids),dtype=object)

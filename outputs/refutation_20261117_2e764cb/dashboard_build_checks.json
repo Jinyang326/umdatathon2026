@@ -1,0 +1,32 @@
+[
+  {
+    "page": "overview",
+    "exit_code": 0,
+    "stdout": "/Volumes/Backup/Datathon-refutation-20261117/latest-2e764cb/dashboard-rebuild/overview/overview_dashboard.png | words on the page: 687\n",
+    "stderr": ""
+  },
+  {
+    "page": "currency",
+    "exit_code": 0,
+    "stdout": "/Volumes/Backup/Datathon-refutation-20261117/latest-2e764cb/dashboard-rebuild/currency/currency_dashboard.png | words on the page: 607\n",
+    "stderr": ""
+  },
+  {
+    "page": "institutions",
+    "exit_code": 0,
+    "stdout": "/Volumes/Backup/Datathon-refutation-20261117/latest-2e764cb/dashboard-rebuild/institutions/institutions_dashboard.png | words on the page: 547\n",
+    "stderr": ""
+  },
+  {
+    "page": "time",
+    "exit_code": 0,
+    "stdout": "/Volumes/Backup/Datathon-refutation-20261117/latest-2e764cb/dashboard-rebuild/time/time_dashboard.png | words on the page: 623\n",
+    "stderr": ""
+  },
+  {
+    "page": "routing",
+    "exit_code": 0,
+    "stdout": "/Volumes/Backup/Datathon-refutation-20261117/latest-2e764cb/dashboard-rebuild/routing/routing_dashboard.png | words on the page: 625\n",
+    "stderr": ""
+  }
+]

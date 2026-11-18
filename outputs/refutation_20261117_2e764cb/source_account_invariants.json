@@ -1,0 +1,14 @@
+[
+  {
+    "role": "ORDERING",
+    "iban_shaped_accounts": 111194,
+    "prefix_bank_country_mismatch_accounts": 0,
+    "multi_bank_iban_accounts": 0
+  },
+  {
+    "role": "BENEFICIARY",
+    "iban_shaped_accounts": 1355669,
+    "prefix_bank_country_mismatch_accounts": 0,
+    "multi_bank_iban_accounts": 0
+  }
+]

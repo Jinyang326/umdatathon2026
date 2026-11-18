@@ -1,0 +1,73 @@
+{
+  "source_notebook": "R019_scam_receiver_pool.ipynb",
+  "notebook_sha256": "a78cf7ed54160925840d71d857e966320e88dd8dd221d12c7a9b8bd174ae1af8",
+  "numeric_cells_executed": [
+    4,
+    6
+  ],
+  "headline_assertion": "Passed",
+  "pool_accounts": 1068,
+  "pre_July_pool_accounts": 855,
+  "first_observed_scam_accounts": 775,
+  "unlabelled_payments_to_pool": 7828,
+  "July_scam_payments": 1251,
+  "July_scam_hits": 715,
+  "weekly": [
+    {
+      "week": -9,
+      "new_accounts": 126
+    },
+    {
+      "week": -8,
+      "new_accounts": 92
+    },
+    {
+      "week": -7,
+      "new_accounts": 77
+    },
+    {
+      "week": -6,
+      "new_accounts": 113
+    },
+    {
+      "week": -5,
+      "new_accounts": 93
+    },
+    {
+      "week": -4,
+      "new_accounts": 81
+    },
+    {
+      "week": -3,
+      "new_accounts": 78
+    },
+    {
+      "week": -2,
+      "new_accounts": 104
+    },
+    {
+      "week": -1,
+      "new_accounts": 91
+    },
+    {
+      "week": 0,
+      "new_accounts": 51
+    },
+    {
+      "week": 1,
+      "new_accounts": 49
+    },
+    {
+      "week": 2,
+      "new_accounts": 49
+    },
+    {
+      "week": 3,
+      "new_accounts": 55
+    },
+    {
+      "week": 4,
+      "new_accounts": 9
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "rows": 10000000,
+  "seed": 2026,
+  "parent_sha256": "de8cf02a121b94a1bcce9e8b8258ed48595f7c388b5a152a180fd597c436ef19",
+  "model_sha256": "10284bce7a46787b20bee806932d43d2c5077a58ba7e28443864884e95b2a78a",
+  "june_observed_route_duration": {
+    "all": {
+      "n": 252327,
+      "source_median": 56.0,
+      "v6": {
+        "r2": 0.9850296103985942,
+        "median_absolute_error": 7.0,
+        "median": 65.0
+      },
+      "v7": {
+        "r2": 0.9852526791966864,
+        "median_absolute_error": 10.0,
+        "median": 56.0
+      }
+    },
+    "2": {
+      "n": 159639,
+      "source_median": 39.0,
+      "v6": {
+        "r2": 0.9875995763497762,
+        "median_absolute_error": 7.0,
+        "median": 41.0
+      },
+      "v7": {
+        "r2": 0.9876172754878216,
+        "median_absolute_error": 8.0,
+        "median": 39.0
+      }
+    },
+    "3": {
+      "n": 58507,
+      "source_median": 128.0,
+      "v6": {
+        "r2": 0.9862505001092039,
+        "median_absolute_error": 7.0,
+        "median": 173.0
+      },
+      "v7": {
+        "r2": 0.9862141036346721,
+        "median_absolute_error": 10.0,
+        "median": 129.0
+      }
+    },
+    "4+": {
+      "n": 34181,
+      "source_median": 515.0,
+      "v6": {
+        "r2": 0.974925127468983,
+        "median_absolute_error": 9.0,
+        "median": 563.0
+      },
+      "v7": {
+        "r2": 0.9760664894607082,
+        "median_absolute_error": 53.0,
+        "median": 514.0
+      }
+    }
+  },
+  "currency_day_mantissas": {
+    "v6": {
+      "earlier": {
+        "currency_days": 2602,
+        "median_absolute_log10_mantissa_error": 0.009743295497403826,
+        "share_within_0_1_percent": 0.03920061491160646
+      },
+      "july": {
+        "currency_days": 1157,
+        "median_absolute_log10_mantissa_error": 0.022347762413028216,
+        "share_within_0_1_percent": 0.01296456352636128
+      }
+    },
+    "v7": {
+      "earlier": {
+        "currency_days": 2456,
+        "median_absolute_log10_mantissa_error": 1.1102230246251565e-16,
+        "share_within_0_1_percent": 0.7308631921824105
+      },
+      "july": {
+        "currency_days": 1096,
+        "median_absolute_log10_mantissa_error": 0.024568511011104688,
+        "share_within_0_1_percent": 0.011861313868613138
+      },
+      "internal_recovery": {
+        "currency_days": 4295,
+        "share_within_0_1_percent": 0.7334109429569267
+      }
+    }
+  },
+  "scope": "Timing on 1/16 deterministic sample of actual June routes. Frozen parameters include June. Each FX comparison uses supported intersecting currency-days. July rates are simulated."
+}

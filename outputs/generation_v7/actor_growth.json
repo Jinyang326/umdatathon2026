@@ -1,0 +1,97 @@
+{
+  "scope": "Unlabelled, cumulative earlier windows, expected common row exposure after Bernoulli thinning.",
+  "model_sha256": "10284bce7a46787b20bee806932d43d2c5077a58ba7e28443864884e95b2a78a",
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "windows": {
+    "1685577600": {
+      "receiver": {
+        "source": {
+          "rows": 2898784.0,
+          "distinct": 974214.2619095615,
+          "singletons": 777256.5869259082,
+          "repeat_pct": 73.18680567693528
+        },
+        "generated": {
+          "rows": 2898784.0,
+          "distinct": 1013783.0,
+          "singletons": 765434.0,
+          "repeat_pct": 73.5946521023988
+        }
+      },
+      "pair": {
+        "source": {
+          "rows": 2898784.0,
+          "distinct": 2591003.350291639,
+          "singletons": 2456555.104084764,
+          "repeat_pct": 15.255669132823824
+        },
+        "generated": {
+          "rows": 2898784.0,
+          "distinct": 2616514.0,
+          "singletons": 2485709.0,
+          "repeat_pct": 14.249940664775295
+        }
+      }
+    },
+    "1686873600": {
+      "receiver": {
+        "source": {
+          "rows": 4563775.0,
+          "distinct": 1397746.626989306,
+          "singletons": 1106381.9536253617,
+          "repeat_pct": 75.75730719359825
+        },
+        "generated": {
+          "rows": 4563775.0,
+          "distinct": 1432726.0,
+          "singletons": 1107686.0,
+          "repeat_pct": 75.72873334027204
+        }
+      },
+      "pair": {
+        "source": {
+          "rows": 4563775.0,
+          "distinct": 3977852.635419191,
+          "singletons": 3738583.9356224723,
+          "repeat_pct": 18.08132662932611
+        },
+        "generated": {
+          "rows": 4563775.0,
+          "distinct": 4018812.0,
+          "singletons": 3784569.0,
+          "repeat_pct": 17.073716386105797
+        }
+      }
+    },
+    "1688169600": {
+      "receiver": {
+        "source": {
+          "rows": 6745153.0,
+          "distinct": 1903428.9381685595,
+          "singletons": 1496601.7520123455,
+          "repeat_pct": 77.81218970107356
+        },
+        "generated": {
+          "rows": 6745153.0,
+          "distinct": 1945849.0,
+          "singletons": 1545485.0,
+          "repeat_pct": 77.08747303434036
+        }
+      },
+      "pair": {
+        "source": {
+          "rows": 6745153.0,
+          "distinct": 5734604.168219135,
+          "singletons": 5345376.591192668,
+          "repeat_pct": 20.752329988768704
+        },
+        "generated": {
+          "rows": 6745153.0,
+          "distinct": 5797492.0,
+          "singletons": 5414920.0,
+          "repeat_pct": 19.7213169219438
+        }
+      }
+    }
+  }
+}

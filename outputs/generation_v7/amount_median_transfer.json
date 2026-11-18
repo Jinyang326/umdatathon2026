@@ -1,0 +1,26 @@
+{
+  "extra_scale_control": {
+    "groups": 437,
+    "parent_within_25pct": 435,
+    "extra_may_ratio_within_25pct": 393,
+    "parent_median_abs_log_error": 0.03054377165273521,
+    "extra_ratio_median_abs_log_error": 0.07113976828040228,
+    "scope": "June evaluated with or without a further multiplier estimated before June. Parent parameters include June."
+  },
+  "model_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "cohorts": 441,
+  "v6_within_25pct": 412,
+  "v7_within_25pct": 408,
+  "earlier_source_median_within_25pct": 421,
+  "v7_failures_also_missed_by_earlier_source": 12,
+  "v7_failures_where_earlier_source_passed": 21,
+  "v7_only_passes": 3,
+  "v6_only_passes": 7,
+  "scope": "Unlabelled July country and both party types with at least 300 records in the earlier source and both July comparisons."
+}

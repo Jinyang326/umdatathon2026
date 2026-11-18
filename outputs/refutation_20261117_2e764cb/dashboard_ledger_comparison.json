@@ -1,0 +1,32 @@
+[
+  {
+    "file": "dashboard/amounts/data/results_ledger.csv",
+    "rows": 38,
+    "differences": [],
+    "unmatched_keys": []
+  },
+  {
+    "file": "dashboard/currency/data/results_ledger_currency.csv",
+    "rows": 2,
+    "differences": [],
+    "unmatched_keys": []
+  },
+  {
+    "file": "dashboard/institutions/data/results_ledger_institutions.csv",
+    "rows": 2,
+    "differences": [],
+    "unmatched_keys": []
+  },
+  {
+    "file": "dashboard/overview/data/results_ledger.csv",
+    "rows": 38,
+    "differences": [],
+    "unmatched_keys": []
+  },
+  {
+    "file": "dashboard/time/data/results_ledger_time.csv",
+    "rows": 2,
+    "differences": [],
+    "unmatched_keys": []
+  }
+]

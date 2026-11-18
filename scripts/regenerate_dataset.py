@@ -18,6 +18,7 @@ def main():
     gen=sub.add_parser('generate');gen.add_argument('--model',type=Path,required=True);gen.add_argument('--output',type=Path,required=True)
     gen.add_argument('--rows',type=int,default=10_000_000);gen.add_argument('--seed',type=int,default=2026)
     gen.add_argument('--chunk-size',type=int,default=200_000)
+    gen.add_argument('--window-total',type=int,help='Optional known full-period population size for the V7 conditional calendar')
     check=sub.add_parser('validate');check.add_argument('--work',type=Path,required=True);check.add_argument('--generated',type=Path,required=True)
     check.add_argument('--output',type=Path,required=True)
     extra=sub.add_parser('extras');extra.add_argument('--work',type=Path,required=True);extra.add_argument('--generated',type=Path,required=True);extra.add_argument('--output',type=Path,required=True)
@@ -26,11 +27,17 @@ def main():
     refine=sub.add_parser('refine');refine.add_argument('--base-model',type=Path,required=True);refine.add_argument('--work',type=Path,required=True);refine.add_argument('--output',type=Path,required=True)
     refine.add_argument('--formats-only',action='store_true')
     refine.add_argument('--population',action='store_true',help='Fit v3 global actors and calendar from a frozen v2 model')
-    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts'],help='Fit isolated V4 changes from a frozen V3 model')
+    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout'],help='Fit an isolated route refinement from its frozen predecessor')
+    refine.add_argument('--baseline-run',type=Path,help='Frozen simulation used for the selected V7 calibration stage')
+    refine.add_argument('--two-bank-v5-share',type=float,default=0.,help='Share of two-bank draws that retain the frozen V5 currency')
     refine.add_argument('--experimental-weekly',action='store_true',help='Enable the experimental uncertain future-week calendar')
     args=parser.parse_args()
     if args.command in ('fit','refine') and args.experimental_weekly and not args.population:
         parser.error('--experimental-weekly requires --population')
+    if args.command=='refine' and args.two_bank_v5_share and args.route_candidate!='two-bank-currency':
+        parser.error('--two-bank-v5-share requires --route-candidate two-bank-currency')
+    if args.command=='refine' and bool(args.baseline_run)!=(args.route_candidate in ('payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout')):
+        parser.error('V7 calibration stages require --baseline-run; other stages do not accept it')
     if args.command=='fit':
         con,identity=prepare_source(args.source,args.work)
         model=fit_model(con,identity)
@@ -43,7 +50,7 @@ def main():
         print(json.dumps({k:summary[k] for k in ['version','train_rows','train_end_exclusive_utc','banks','countries','schema_columns','generation_requires_source_rows']},indent=2));con.close()
     elif args.command=='generate':
         from synthetic_generator import generate_dataset
-        generate_dataset(args.model,args.output,args.rows,args.seed,args.chunk_size)
+        generate_dataset(args.model,args.output,args.rows,args.seed,args.chunk_size,args.window_total)
     elif args.command=='validate':
         from synthetic_generator import validate_dataset
         validate_dataset(args.work,args.generated,args.output)
@@ -66,10 +73,42 @@ def main():
         if args.route_candidate:
             if args.population or args.formats_only:parser.error('--route-candidate is a separate refinement')
             if args.output.exists():raise FileExistsError(f'Choose a new model directory: {args.output}')
-            from route_refinements import fit_route_candidate
-            components=('currency','middle','accounts') if args.route_candidate=='all' else (args.route_candidate,)
-            model=fit_route_candidate(con,model,components)
-            model['base_model_sha256']=hashlib.sha256(base_model).hexdigest()
+            parent_hash=hashlib.sha256(base_model).hexdigest()
+            if args.route_candidate=='party-layout':
+                from party_city_fidelity import fit_party_layout
+                model=fit_party_layout(con,model,args.baseline_run,parent_hash,args.work/'official_source.csv')
+            elif args.route_candidate=='receiver-affiliations':
+                from receiver_affiliations import fit_affiliations
+                model=fit_affiliations(con,model,args.baseline_run,parent_hash)
+            elif args.route_candidate=='receiver-identity':
+                from supported_fidelity import fit_identity
+                model=fit_identity(con,model,args.baseline_run,parent_hash)
+            elif args.route_candidate=='bounded-fidelity':
+                from additive_fidelity import fit_bounded
+                model=fit_bounded(con,model,args.baseline_run,parent_hash)
+            elif args.route_candidate=='additive-fidelity':
+                from additive_fidelity import fit_additive
+                model=fit_additive(con,model,args.baseline_run,parent_hash)
+            elif args.route_candidate=='supported-fidelity':
+                from supported_fidelity import fit_supported
+                model=fit_supported(con,model,args.baseline_run,parent_hash)
+            elif args.route_candidate=='payment-fidelity':
+                from payment_fidelity import fit_fidelity
+                model=fit_fidelity(con,model,args.baseline_run,parent_hash)
+            elif args.route_candidate=='two-bank-currency':
+                from two_bank_currency import fit_two_bank_currency
+                model=fit_two_bank_currency(con,model,v5_share=args.two_bank_v5_share)
+                model['two_bank_currency_parent_sha256']=parent_hash
+            elif args.route_candidate.startswith('three-bank-'):
+                from three_bank_routes import fit_three_bank_routes
+                model=fit_three_bank_routes(con,model,joint=args.route_candidate!='three-bank-middle')
+                model['three_bank_parent_sha256']=parent_hash
+                model['three_bank_known_delays_only']=args.route_candidate=='three-bank-joint-known-delays'
+            else:
+                from route_refinements import fit_route_candidate
+                components=('currency','middle','accounts') if args.route_candidate=='all' else (args.route_candidate,)
+                model=fit_route_candidate(con,model,components)
+                model['base_model_sha256']=parent_hash
         elif args.population:
             if args.formats_only:parser.error('--population and --formats-only are mutually exclusive')
             from population_refinements import fit_population

@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "configured_population_rows": 10000000,
+  "rows_checked": 200000,
+  "symmetric_row_differences": [
+    0,
+    0
+  ]
+}

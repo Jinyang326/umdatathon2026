@@ -91,6 +91,16 @@ isolated route and account changes on three matched 10M runs. V4 remains opt-in;
 the [R021 notebook](R021_route_currency_and_account_checks.ipynb) provides the
 source evidence for those changes.
 
+The [V5 three-bank experiment](reviews/three_bank_routes_20261118.md) tests joint
+middle-bank/currency selection and a separate duration change. The final opt-in
+candidate passed the comparison across three matched 10M runs.
+
+The [V6 two-bank currency experiment](reviews/two_bank_currency_20261118.md)
+improves currency matching while keeping routes and duration fixed. The opt-in
+candidate passed all gates across three matched 10M runs.
+
+The [V7 payment benchmark](reviews/payment_fidelity_20261118.md) compares fresh simulations with V6 and the source on route currency, individual payment delays, account relationships, daily activity, amounts and text. The [standalone notebook](standalone_regeneration.ipynb) shows the measured gaps.
+
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented
 in [RECONSTRUCTION.md](RECONSTRUCTION.md#complete-local-notebook-audit).

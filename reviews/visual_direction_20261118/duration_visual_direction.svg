@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1036.8pt" height="583.2pt" viewBox="0 0 1036.8 583.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-18T00:07:48.012644</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 583.2 
+L 1036.8 583.2 
+L 1036.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 57.024 507.384 
+L 969.408 507.384 
+L 969.408 443.8152 
+L 57.024 443.8152 
+z
+" style="fill: #edf6f6"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_3">
+    <path d="M 81.2592 263.0232 
+L 123.12 243.486 
+L 164.9808 263.0232 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 91.39392 298.19016 
+L 103.73184 298.19016 
+L 103.73184 266.93064 
+L 91.39392 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 116.95104 298.19016 
+L 129.28896 298.19016 
+L 129.28896 266.93064 
+L 116.95104 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 142.50816 298.19016 
+L 154.84608 298.19016 
+L 154.84608 266.93064 
+L 142.50816 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 81.2592 303.07446 
+L 164.9808 303.07446 
+L 164.9808 298.385532 
+L 81.2592 298.385532 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 235.4832 263.0232 
+L 277.344 243.486 
+L 319.2048 263.0232 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 245.61792 298.19016 
+L 257.95584 298.19016 
+L 257.95584 266.93064 
+L 245.61792 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 271.17504 298.19016 
+L 283.51296 298.19016 
+L 283.51296 266.93064 
+L 271.17504 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 296.73216 298.19016 
+L 309.07008 298.19016 
+L 309.07008 266.93064 
+L 296.73216 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 235.4832 303.07446 
+L 319.2048 303.07446 
+L 319.2048 298.385532 
+L 235.4832 298.385532 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 389.7072 263.0232 
+L 431.568 243.486 
+L 473.4288 263.0232 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 399.84192 298.19016 
+L 412.17984 298.19016 
+L 412.17984 266.93064 
+L 399.84192 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 425.39904 298.19016 
+L 437.73696 298.19016 
+L 437.73696 266.93064 
+L 425.39904 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 450.95616 298.19016 
+L 463.29408 298.19016 
+L 463.29408 266.93064 
+L 450.95616 266.93064 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 389.7072 303.07446 
+L 473.4288 303.07446 
+L 473.4288 298.385532 
+L 389.7072 298.385532 
+z
+" clip-path="url(#p7978677097)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 173.593774 278.65296 
+Q 200.233292 278.65296 224.860349 278.65296 
+" clip-path="url(#p7978677097)" style="fill: none; stroke: #526571; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 217.660349 275.05296 
+L 224.860349 278.65296 
+L 217.660349 282.25296 
+z
+" clip-path="url(#p7978677097)" style="fill: #526571; stroke: #526571; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 327.817774 278.65296 
+Q 354.457292 278.65296 379.084349 278.65296 
+" clip-path="url(#p7978677097)" style="fill: none; stroke: #526571; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 371.884349 275.05296 
+L 379.084349 278.65296 
+L 371.884349 282.25296 
+z
+" clip-path="url(#p7978677097)" style="fill: #526571; stroke: #526571; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="123.12" y="221.950765" transform="rotate(-0 123.12 221.950765)">Bank A</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="123.12" y="327.175707" transform="rotate(-0 123.12 327.175707)">fitted time A</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="277.344" y="221.950765" transform="rotate(-0 277.344 221.950765)">Bank B</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="277.344" y="327.175707" transform="rotate(-0 277.344 327.175707)">fitted time B</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="431.568" y="221.950765" transform="rotate(-0 431.568 221.950765)">Bank C</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="431.568" y="327.175707" transform="rotate(-0 431.568 327.175707)">fitted time C</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17364b" x="277.344" y="372.81219" transform="rotate(-0 277.344 372.81219)">Expected time = A + B + C + fitted correction</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_20">
+    <path d="M 575.424 352.836 
+L 969.408 352.836 
+L 969.408 221.616 
+L 575.424 221.616 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 575.424 352.836 
+L 575.424 221.616 
+" clip-path="url(#p615a2007a2)" style="fill: none; stroke: #dae2e5; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526571" x="575.424" y="369.194281" transform="rotate(-0 575.424 369.194281)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 673.92 352.836 
+L 673.92 221.616 
+" clip-path="url(#p615a2007a2)" style="fill: none; stroke: #dae2e5; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526571" x="673.92" y="369.194281" transform="rotate(-0 673.92 369.194281)">25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 772.416 352.836 
+L 772.416 221.616 
+" clip-path="url(#p615a2007a2)" style="fill: none; stroke: #dae2e5; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526571" x="772.416" y="369.194281" transform="rotate(-0 772.416 369.194281)">50</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 870.912 352.836 
+L 870.912 221.616 
+" clip-path="url(#p615a2007a2)" style="fill: none; stroke: #dae2e5; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526571" x="870.912" y="369.194281" transform="rotate(-0 870.912 369.194281)">75</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 969.408 352.836 
+L 969.408 221.616 
+" clip-path="url(#p615a2007a2)" style="fill: none; stroke: #dae2e5; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526571" x="969.408" y="369.194281" transform="rotate(-0 969.408 369.194281)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_21">
+    <path d="M 575.424 270.110348 
+L 963.285525 270.110348 
+L 963.285525 247.289478 
+L 575.424 247.289478 
+z
+" clip-path="url(#p615a2007a2)" style="fill: #008c98"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 575.424 327.162522 
+L 752.408947 327.162522 
+L 752.408947 304.341652 
+L 575.424 304.341652 
+z
+" clip-path="url(#p615a2007a2)" style="fill: #8a939b"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="575.424" y="244.324989" transform="rotate(-0 575.424 244.324989)">Add the bank contributions</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="575.424" y="301.377163" transform="rotate(-0 575.424 301.377163)">Use the largest contribution alone</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #ffffff" x="956.587797" y="262.563038" transform="rotate(-0 956.587797 262.563038)">98.45%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #ffffff" x="745.711219" y="319.615212" transform="rotate(-0 745.711219 319.615212)">44.92%</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #008c98" x="57.024" y="34.992" transform="rotate(-0 57.024 34.992)">DURATION  /  VISUAL DIRECTION PREVIEW</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 26px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="57.024" y="78.732" transform="rotate(-0 57.024 78.732)">Delays accumulate when a route has several slow banks</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526571" x="57.024" y="110.2248" transform="rotate(-0 57.024 110.2248)">Same July comparison: 213,253 eligible unlabelled payments with at least two slow banks</text>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="57.024" y="158.0472" transform="rotate(-0 57.024 158.0472)">The proposed mechanism</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526571" x="57.024" y="180.2088" transform="rotate(-0 57.024 180.2088)">Recorded route, shown schematically</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="575.424" y="158.0472" transform="rotate(-0 575.424 158.0472)">Which explanation holds up?</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526571" x="575.424" y="180.2088" transform="rotate(-0 575.424 180.2088)">Explained variation in duration (R²)</text>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="575.424" y="384.912" transform="rotate(-0 575.424 384.912)">Method</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #526571" transform="translate(575.424 412.692525)">Fit contributions before July; compare sum and largest</text>
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #526571" transform="translate(575.424 428.409431)">contribution on the same eligible July payments.</text>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #008c98" x="74.6496" y="463.644" transform="rotate(-0 74.6496 463.644)">Business reading</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17364b" x="74.6496" y="488.7216" transform="rotate(-0 74.6496 488.7216)">In the fitted model, delays accumulate. One bottleneck alone misses routes with several slow banks.</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526571" x="57.024" y="533.628" transform="rotate(-0 57.024 533.628)">Limit: inferred contributions, not measured bank service times. July was explored. Diagram is not an observed payment.</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526571" x="57.024" y="555.7896" transform="rotate(-0 57.024 555.7896)">Evidence: executed duration-rival comparison, 17 Nov 2026  |  Source: duration_rival_rerun.json</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7978677097">
+   <rect x="57.024" y="184.8744" width="440.64" height="195.372"/>
+  </clipPath>
+  <clipPath id="p615a2007a2">
+   <rect x="575.424" y="221.616" width="393.984" height="131.22"/>
+  </clipPath>
+ </defs>
+</svg>

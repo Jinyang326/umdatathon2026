@@ -1,0 +1,26 @@
+flowchart LR
+  P["Parties: role/account profiles<br/>R012"]
+  I["Institutions: customer-bank presence<br/>R017"]
+  T["Time: UTC activity profiles<br/>R013"]
+  R["Routing: count, gaps and pair type<br/>R003 / R011"]
+  C["Currency: zones, first bank and daily FX<br/>R004 / R007 / R018"]
+  D["Duration: fitted bank contributions<br/>R002 / R015"]
+  A["Amounts: level, scatter and rounding<br/>R001 / R005 / R006 / R008"]
+  F["Party details: supported text/token grammar<br/>R009 / R010"]
+  S["Scams: roles, receivers and romance groups<br/>R014 / R016 / R019"]
+  E["Payment errors: duplicate groups and decimal shifts<br/>R016 / R020"]
+  Q["CUSTOMER_RECALL: request defined<br/>selection / reason / refund outcome unresolved"]
+  P -->|"type / country context"| A
+  I -.->|"customer versus route banks"| R
+  R -->|"zone crossings / first bank"| C
+  R -.->|"bank composition"| D
+  T -.->|"UTC date indexes FX"| C
+  C -.->|"local-unit writing"| A
+  P -->|"profile / representation checks"| F
+  P -->|"sender roles / receiver history"| S
+  A -->|"growth reference"| S
+  A -->|"equality / decimal shifts"| E
+  R -->|"recorded route in signatures"| S
+  R -->|"copied route in groups"| E
+  T -->|"series timing"| S
+  T -->|"duplicate event window"| E

@@ -1,0 +1,158 @@
+{
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "model_sha256": "84a06f799f2f20c793702ace495e39a42abe1338781c458d9086381a5f996894",
+  "noise_seed": 2026,
+  "scope": "Unlabelled source payments with all banks in the pre-July model; frozen bank and delay fits include June.",
+  "source_rows_generated": 0,
+  "by_period_and_bank_count": {
+    "pre_june": {
+      "2": {
+        "eligible_payments": 1927419,
+        "source_median_seconds": 39.0,
+        "source_p90_seconds": 2346.0,
+        "additive_only": {
+          "median_seconds": 33.0,
+          "p90_seconds": 2314.0,
+          "r_squared": 0.9814469270987,
+          "median_absolute_error_seconds": 5.0
+        },
+        "known_delays_with_noise": {
+          "median_seconds": 41.0,
+          "p90_seconds": 2337.0,
+          "r_squared": 0.9888416326861099,
+          "median_absolute_error_seconds": 7.0
+        },
+        "frozen_v4": {
+          "median_seconds": 41.0,
+          "p90_seconds": 2344.0,
+          "r_squared": 0.9872003604678543,
+          "median_absolute_error_seconds": 7.0
+        }
+      },
+      "3": {
+        "eligible_payments": 708551,
+        "source_median_seconds": 128.0,
+        "source_p90_seconds": 2696.0,
+        "additive_only": {
+          "median_seconds": 47.0,
+          "p90_seconds": 2660.0,
+          "r_squared": 0.9745627331995745,
+          "median_absolute_error_seconds": 6.0
+        },
+        "known_delays_with_noise": {
+          "median_seconds": 172.0,
+          "p90_seconds": 2687.0,
+          "r_squared": 0.985521706163641,
+          "median_absolute_error_seconds": 7.0
+        },
+        "frozen_v4": {
+          "median_seconds": 244.0,
+          "p90_seconds": 2727.0,
+          "r_squared": 0.9770877610616128,
+          "median_absolute_error_seconds": 8.0
+        }
+      }
+    },
+    "june": {
+      "2": {
+        "eligible_payments": 2559224,
+        "source_median_seconds": 39.0,
+        "source_p90_seconds": 2343.0,
+        "additive_only": {
+          "median_seconds": 33.0,
+          "p90_seconds": 2308.0,
+          "r_squared": 0.9814021209454785,
+          "median_absolute_error_seconds": 5.0
+        },
+        "known_delays_with_noise": {
+          "median_seconds": 40.0,
+          "p90_seconds": 2334.7000000001863,
+          "r_squared": 0.9887943575888938,
+          "median_absolute_error_seconds": 7.0
+        },
+        "frozen_v4": {
+          "median_seconds": 41.0,
+          "p90_seconds": 2343.0,
+          "r_squared": 0.987125078460439,
+          "median_absolute_error_seconds": 7.0
+        }
+      },
+      "3": {
+        "eligible_payments": 941206,
+        "source_median_seconds": 125.0,
+        "source_p90_seconds": 2694.0,
+        "additive_only": {
+          "median_seconds": 47.0,
+          "p90_seconds": 2658.0,
+          "r_squared": 0.9748088370560581,
+          "median_absolute_error_seconds": 6.0
+        },
+        "known_delays_with_noise": {
+          "median_seconds": 169.0,
+          "p90_seconds": 2685.0,
+          "r_squared": 0.9857832819031556,
+          "median_absolute_error_seconds": 7.0
+        },
+        "frozen_v4": {
+          "median_seconds": 242.0,
+          "p90_seconds": 2723.0,
+          "r_squared": 0.9772784333313775,
+          "median_absolute_error_seconds": 8.0
+        }
+      }
+    },
+    "july": {
+      "2": {
+        "eligible_payments": 1832164,
+        "source_median_seconds": 39.0,
+        "source_p90_seconds": 2338.6999999999534,
+        "additive_only": {
+          "median_seconds": 33.0,
+          "p90_seconds": 2299.0,
+          "r_squared": 0.9810366887905981,
+          "median_absolute_error_seconds": 5.0
+        },
+        "known_delays_with_noise": {
+          "median_seconds": 40.0,
+          "p90_seconds": 2327.0,
+          "r_squared": 0.98814070740985,
+          "median_absolute_error_seconds": 7.0
+        },
+        "frozen_v4": {
+          "median_seconds": 41.0,
+          "p90_seconds": 2337.0,
+          "r_squared": 0.9862521933741445,
+          "median_absolute_error_seconds": 7.0
+        }
+      },
+      "3": {
+        "eligible_payments": 672844,
+        "source_median_seconds": 124.0,
+        "source_p90_seconds": 2696.0,
+        "additive_only": {
+          "median_seconds": 47.0,
+          "p90_seconds": 2661.0,
+          "r_squared": 0.9743600438193175,
+          "median_absolute_error_seconds": 6.0
+        },
+        "known_delays_with_noise": {
+          "median_seconds": 169.0,
+          "p90_seconds": 2687.0,
+          "r_squared": 0.9853100932256078,
+          "median_absolute_error_seconds": 7.0
+        },
+        "frozen_v4": {
+          "median_seconds": 242.0,
+          "p90_seconds": 2731.0,
+          "r_squared": 0.9768480716115576,
+          "median_absolute_error_seconds": 8.0
+        }
+      }
+    }
+  }
+}

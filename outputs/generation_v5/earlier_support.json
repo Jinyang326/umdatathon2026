@@ -1,0 +1,25 @@
+{
+  "june_rows": 941206,
+  "seen_pair": 735196,
+  "supported_pair": 233997,
+  "pair_50": 126270,
+  "pair_100": 69498,
+  "median_duration": 125.0,
+  "june_pairs": 299254,
+  "foreign_split_source": [
+    [
+      "June",
+      941206,
+      74079,
+      63671,
+      36954
+    ],
+    [
+      "earlier",
+      708551,
+      55564,
+      47615,
+      27573
+    ]
+  ]
+}

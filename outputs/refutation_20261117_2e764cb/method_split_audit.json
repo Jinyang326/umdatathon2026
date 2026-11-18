@@ -1,0 +1,7 @@
+{
+  "R007_calibration_half_pre_July_records": 3468630,
+  "R007_calibration_half_July_records": 1414478,
+  "July_non_USD_records_eligible_for_first_digit_stage": 790877,
+  "July_non_USD_records_eligible_for_rate_refinement_stage": 510376,
+  "interpretation": "The daily-rate estimator is account-held-out, not time-held-out: July calibration-half amounts enter the July rate inference."
+}

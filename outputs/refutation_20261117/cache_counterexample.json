@@ -1,0 +1,17 @@
+{
+  "current_project_has_fresh_zip": true,
+  "selected_unverified_historical_cache": true,
+  "notebooks_with_loader_pattern": [
+    "R005_sender_country_level.ipynb",
+    "R006_random_remainder.ipynb",
+    "R008_round_numbers.ipynb",
+    "R015_duration_bank_times.ipynb",
+    "R016_duplicate_and_romance_series.ipynb",
+    "R017_missing_customer_bank.ipynb",
+    "R018_currency_of_first_bank.ipynb",
+    "R019_scam_receiver_pool.ipynb",
+    "R020_typing_mistakes_power_of_ten.ipynb",
+    "reviews/R006_random_remainder.ipynb"
+  ],
+  "interpretation": "Reproduced loader vulnerability, not proof that saved official-data results used another dataset."
+}

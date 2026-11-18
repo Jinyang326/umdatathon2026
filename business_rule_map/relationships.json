@@ -1,0 +1,202 @@
+[
+  {
+    "id": "E01",
+    "from_topic": "parties",
+    "to_topic": "amounts",
+    "kind": "fitted",
+    "rules": [
+      "R001",
+      "R005"
+    ],
+    "meaning": "Party types and sender-bank-country context support expected amount levels.",
+    "overview": true
+  },
+  {
+    "id": "E02",
+    "from_topic": "institutions",
+    "to_topic": "routing",
+    "kind": "fitted",
+    "rules": [
+      "R017"
+    ],
+    "meaning": "Customer banks can differ from visible route endpoints; full route selection remains open.",
+    "overview": true
+  },
+  {
+    "id": "E03",
+    "from_topic": "routing",
+    "to_topic": "currency",
+    "kind": "structural",
+    "rules": [
+      "R004"
+    ],
+    "meaning": "Consecutive visible bank-country zones determine the derived conversion count, conditional on the learned zone map.",
+    "overview": true
+  },
+  {
+    "id": "E04",
+    "from_topic": "routing",
+    "to_topic": "currency",
+    "kind": "fitted",
+    "rules": [
+      "R018"
+    ],
+    "meaning": "The first visible bank-country context predicts the usual payment currency.",
+    "overview": false
+  },
+  {
+    "id": "E05",
+    "from_topic": "routing",
+    "to_topic": "duration",
+    "kind": "fitted",
+    "rules": [
+      "R002",
+      "R015"
+    ],
+    "meaning": "Recorded bank composition supports duration prediction.",
+    "overview": true
+  },
+  {
+    "id": "E06",
+    "from_topic": "time",
+    "to_topic": "currency",
+    "kind": "fitted",
+    "rules": [
+      "R007"
+    ],
+    "meaning": "UTC date indexes the inferred currency/day FX factor; this does not determine currency choice.",
+    "overview": true
+  },
+  {
+    "id": "E07",
+    "from_topic": "currency",
+    "to_topic": "amounts",
+    "kind": "fitted",
+    "rules": [
+      "R007",
+      "R008"
+    ],
+    "meaning": "Currency/day factors expose local-unit rounding and enter conditional USD reconstruction.",
+    "overview": true
+  },
+  {
+    "id": "E08",
+    "from_topic": "parties",
+    "to_topic": "party_details",
+    "kind": "structural",
+    "rules": [
+      "R009",
+      "R010",
+      "R012"
+    ],
+    "meaning": "Known role/account profiles and supported tokens constrain detail representations; a full renderer is not recovered.",
+    "overview": true
+  },
+  {
+    "id": "E09",
+    "from_topic": "parties",
+    "to_topic": "scams",
+    "kind": "signature",
+    "rules": [
+      "R014",
+      "R019"
+    ],
+    "meaning": "Sender-role constraints and receiver-history lists provide label-conditioned evidence.",
+    "overview": true
+  },
+  {
+    "id": "E10",
+    "from_topic": "amounts",
+    "to_topic": "scams",
+    "kind": "signature",
+    "rules": [
+      "R005",
+      "R006",
+      "R016"
+    ],
+    "meaning": "Expected amounts provide a reference for romance amount growth; this is not the exact detector threshold.",
+    "overview": true
+  },
+  {
+    "id": "E11",
+    "from_topic": "amounts",
+    "to_topic": "payment_errors",
+    "kind": "signature",
+    "rules": [
+      "R016",
+      "R020"
+    ],
+    "meaning": "Duplicate amount equality and the decimal-shift mixture use amount evidence.",
+    "overview": true
+  },
+  {
+    "id": "E12",
+    "from_topic": "routing",
+    "to_topic": "scams",
+    "kind": "signature",
+    "rules": [
+      "R003",
+      "R016",
+      "R017"
+    ],
+    "meaning": "Romance signatures use recorded route context; scam-bank-presence and existing-pair consistency are checked separately.",
+    "overview": false
+  },
+  {
+    "id": "E13",
+    "from_topic": "routing",
+    "to_topic": "payment_errors",
+    "kind": "signature",
+    "rules": [
+      "R016"
+    ],
+    "meaning": "Duplicate groups match the specified recorded route and duration fields.",
+    "overview": false
+  },
+  {
+    "id": "E14",
+    "from_topic": "time",
+    "to_topic": "scams",
+    "kind": "signature",
+    "rules": [
+      "R016"
+    ],
+    "meaning": "Completed and prefix romance groups use inter-payment timing and explicit order conventions.",
+    "overview": false
+  },
+  {
+    "id": "E15",
+    "from_topic": "time",
+    "to_topic": "payment_errors",
+    "kind": "signature",
+    "rules": [
+      "R016"
+    ],
+    "meaning": "Duplicate groups use a two-hour event window.",
+    "overview": false
+  },
+  {
+    "id": "E16",
+    "from_topic": "party_details",
+    "to_topic": "parties",
+    "kind": "structural",
+    "rules": [
+      "R009",
+      "R012"
+    ],
+    "meaning": "Parsed country evidence tests role/account stability; detail-country and bank-country are distinct.",
+    "overview": false
+  },
+  {
+    "id": "E17",
+    "from_topic": "institutions",
+    "to_topic": "currency",
+    "kind": "fitted",
+    "rules": [
+      "R017",
+      "R018"
+    ],
+    "meaning": "When the customer bank is absent, currency still usually follows the first visible route bank.",
+    "overview": false
+  }
+]

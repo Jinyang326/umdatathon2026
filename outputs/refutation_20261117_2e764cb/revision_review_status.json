@@ -1,0 +1,39 @@
+{
+  "revision": "2e764cb75558510f947bee0acb77e7deb8016059",
+  "new_commits_since_last_review": [
+    "40c73be",
+    "128da14",
+    "2e764cb"
+  ],
+  "referenced_audit_paths_absent_from_git_tree": [
+    "scripts/refute_research.py",
+    "outputs/refutation_20261117/rate_cohort_audit.json",
+    "outputs/refutation_20261117/institution_scope_audit.json",
+    "reviews/refutation_20261117.md"
+  ],
+  "notebook_saved_output_checks": [
+    {
+      "file": "R006_random_remainder.ipynb",
+      "code_cells": 6,
+      "errors_in_saved_outputs": 0
+    },
+    {
+      "file": "R007_rate_of_the_day.ipynb",
+      "code_cells": 4,
+      "errors_in_saved_outputs": 0
+    },
+    {
+      "file": "R019_scam_receiver_pool.ipynb",
+      "code_cells": 3,
+      "errors_in_saved_outputs": 0
+    }
+  ],
+  "presentation_sha256": "0bca1b25345d0284f902d56651055683a6e8c74342b1dd44f1082b15aadf32c7",
+  "pptx_sha256": "ae066fa20b7430ce91a3cfd446d05f296140d9de2cf17800f5cf888a77942669",
+  "slide_count": 19,
+  "presentation_visual_review": "19 PDF pages inspected, source text and PPTX XML inspected; no native PowerPoint inspection",
+  "full_notebook_suite_executed": false,
+  "source_rows_checked": 10000000,
+  "saved_generated_rows_scanned": 40000000,
+  "source_unchanged": true
+}

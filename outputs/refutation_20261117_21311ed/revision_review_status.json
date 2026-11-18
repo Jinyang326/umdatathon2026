@@ -1,0 +1,36 @@
+{
+  "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+  "baseline_refutation_revision": "2e764cb75558510f947bee0acb77e7deb8016059",
+  "baseline_evidence_directory": "outputs/refutation_20261117_2e764cb",
+  "new_commit_scope": "Only presentation source, exported deck and deck notes changed; no numerical model or notebook changes. Numerical refutation evidence from 2e764cb remains applicable.",
+  "slide_count": 19,
+  "changed_pdf_text_slides": [
+    1,
+    16,
+    19
+  ],
+  "presentation_sha256": "7f3af5c6b5ab1317838bbf47e07a7e1bbf0f6533c5d4fd7786553644a3dde161",
+  "pptx_sha256": "0b242a3c7d1c2816b06e071e286de268d6a17fc5a0b250fb4d5cb4ff92bb1380",
+  "final_changed_slides_rendered": [
+    1,
+    16,
+    19
+  ],
+  "full_notebook_suite_executed": false,
+  "generator_regenerated": false,
+  "final_changed_slides_visually_inspected": [
+    1,
+    16,
+    19
+  ],
+  "new_findings": {
+    "N01": "open",
+    "N02": "open",
+    "N03": "open",
+    "N04": "open",
+    "N05": "open",
+    "N06": "open",
+    "N07": "partially addressed"
+  },
+  "review_report": "reviews/refutation_21311ed_20261117.md"
+}

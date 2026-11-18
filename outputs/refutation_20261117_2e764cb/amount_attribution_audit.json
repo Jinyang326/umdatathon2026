@@ -1,0 +1,11 @@
+{
+  "point_scores": {
+    "types": 0.21766790872684383,
+    "country": 0.35178708907049194,
+    "bank": 0.3833017299183856,
+    "n": 2893513,
+    "bank_coverage": 0.9846688091603528
+  },
+  "target": "log10(USD_AMOUNT)",
+  "interpretation": "The 38.33% score includes a fitted sender-bank residual effect. Country and party types alone achieve the separate country score."
+}

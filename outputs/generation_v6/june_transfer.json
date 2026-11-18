@@ -1,0 +1,121 @@
+{
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "fit": {
+    "rows": 1927419,
+    "pairs": 447604,
+    "cutoff_exclusive_utc_epoch": 1685577600,
+    "support_prior": [
+      8,
+      32,
+      128
+    ],
+    "fit_sha256": "046f4659445b3a2828c0c91a1a8fa2c7b71a608eadc55bb7449559cad7b29741"
+  },
+  "baseline_model_sha256": "f883da2d8a3eeca6293f956c3c847b00b27507c0251cb04e7c5acda141aa2634",
+  "scope": "June unlabelled payments; new counts fitted before June. Frozen V5 fallback includes June.",
+  "criterion": "Minimise the worse of the two-bank and overall incidence gaps among blends meeting the match gain requirements on June.",
+  "rates": {
+    "source": {
+      "two_bank": {
+        "foreign_pct": 5.261047880138667,
+        "match_pct": 72.86210840599516
+      },
+      "all": {
+        "foreign_pct": 6.582131362940291,
+        "match_pct": 80.74165553069774
+      }
+    },
+    "v5": {
+      "two_bank": {
+        "foreign_pct": 6.58585315894629,
+        "match_pct": 39.84674887647406
+      },
+      "all": {
+        "foreign_pct": 6.8833286620633425,
+        "match_pct": 56.386663493826184
+      }
+    }
+  },
+  "candidates": [
+    {
+      "v5_share": 0.0,
+      "metrics": {
+        "two_bank": {
+          "foreign_pct": 5.417207328860927,
+          "match_pct": 69.31877551381842
+        },
+        "all": {
+          "foreign_pct": 6.144358015838638,
+          "match_pct": 74.80648091467388
+        }
+      },
+      "match_gain_requirements_met": true,
+      "worst_incidence_gap_pp": 0.4377733471016523
+    },
+    {
+      "v5_share": 0.1,
+      "metrics": {
+        "two_bank": {
+          "foreign_pct": 5.534071911869465,
+          "match_pct": 65.8114405383946
+        },
+        "all": {
+          "foreign_pct": 6.218255080461109,
+          "match_pct": 72.7674899829366
+        }
+      },
+      "match_gain_requirements_met": true,
+      "worst_incidence_gap_pp": 0.3638762824791817
+    },
+    {
+      "v5_share": 0.2,
+      "metrics": {
+        "two_bank": {
+          "foreign_pct": 5.6509364948780005,
+          "match_pct": 62.449172930033086
+        },
+        "all": {
+          "foreign_pct": 6.2921521450835805,
+          "match_pct": 70.77639218574946
+        }
+      },
+      "match_gain_requirements_met": true,
+      "worst_incidence_gap_pp": 0.38988861473933323
+    },
+    {
+      "v5_share": 0.3,
+      "metrics": {
+        "two_bank": {
+          "foreign_pct": 5.767801077886536,
+          "match_pct": 59.223154820122836
+        },
+        "all": {
+          "foreign_pct": 6.366049209706048,
+          "match_pct": 68.8315196933759
+        }
+      },
+      "match_gain_requirements_met": true,
+      "worst_incidence_gap_pp": 0.5067531977478685
+    }
+  ],
+  "selected": {
+    "v5_share": 0.1,
+    "metrics": {
+      "two_bank": {
+        "foreign_pct": 5.534071911869465,
+        "match_pct": 65.8114405383946
+      },
+      "all": {
+        "foreign_pct": 6.218255080461109,
+        "match_pct": 72.7674899829366
+      }
+    },
+    "match_gain_requirements_met": true,
+    "worst_incidence_gap_pp": 0.3638762824791817
+  }
+}

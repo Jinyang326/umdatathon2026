@@ -1,0 +1,77 @@
+{
+  "notebook": "rival_tests_and_column_sweep.ipynb",
+  "code_cell_index": 3,
+  "code_cell_sha256": "29fbf0a3cbc36976913bf90f5ea40d330cd16d8f5953c98da150904e93e8e560",
+  "banks_with_a_time": 5798,
+  "correction_seconds": 5.15968254263818,
+  "groups": [
+    {
+      "July payments": "All, with a time for every bank",
+      "payments": 2884033,
+      "share (%)": 100.0,
+      "typical duration (s)": 55.0,
+      "explained by the sum (%)": 98.16248563339472,
+      "explained by the largest alone (%)": 90.26583342564854,
+      "within 30 s, sum (%)": 83.85978939908108,
+      "within 30 s, largest alone (%)": 71.17786100228396
+    },
+    {
+      "July payments": "No slow bank on the route",
+      "payments": 1770154,
+      "share (%)": 61.37773042125385,
+      "typical duration (s)": 30.0,
+      "explained by the sum (%)": -9.035357068802297,
+      "explained by the largest alone (%)": -17.940885147433015,
+      "within 30 s, sum (%)": 84.29215763148291,
+      "within 30 s, largest alone (%)": 79.67877371121382
+    },
+    {
+      "July payments": "One slow bank",
+      "payments": 900626,
+      "share (%)": 31.228006059570053,
+      "typical duration (s)": 1384.0,
+      "explained by the sum (%)": 97.55636021194204,
+      "explained by the largest alone (%)": 97.41011107406283,
+      "within 30 s, sum (%)": 84.3906349583512,
+      "within 30 s, largest alone (%)": 70.5226142705185
+    },
+    {
+      "July payments": "Two or more slow banks",
+      "payments": 213253,
+      "share (%)": 7.394263519176098,
+      "typical duration (s)": 2782.0,
+      "explained by the sum (%)": 98.44600924856007,
+      "explained by the largest alone (%)": 44.9218614820746,
+      "within 30 s, sum (%)": 78.02891401293299,
+      "within 30 s, largest alone (%)": 3.381429569572292
+    },
+    {
+      "July payments": "... of these, two-bank routes",
+      "payments": 101514,
+      "share (%)": 3.519862636800619,
+      "typical duration (s)": 2628.0,
+      "explained by the sum (%)": 99.01192537721924,
+      "explained by the largest alone (%)": 51.63434295539322,
+      "within 30 s, sum (%)": 85.96745276513585,
+      "within 30 s, largest alone (%)": 2.764150757530981
+    },
+    {
+      "July payments": "... of these, three banks or more",
+      "payments": 111739,
+      "share (%)": 3.874400882375479,
+      "typical duration (s)": 2916.0,
+      "explained by the sum (%)": 97.9694719482294,
+      "explained by the largest alone (%)": 38.83334861300873,
+      "within 30 s, sum (%)": 70.81681418305158,
+      "within 30 s, largest alone (%)": 3.9422225006488336
+    }
+  ],
+  "strict_version": {
+    "payments": 73408,
+    "sum": 99.20489668923483,
+    "largest": 42.00483871091287,
+    "sum_30": 80.8140802092415,
+    "largest_30": 2.6250544899738446
+  },
+  "slope_time_above_largest": 1.0181582436736423
+}

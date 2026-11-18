@@ -1,0 +1,24 @@
+[
+  {
+    "population": "source",
+    "role": "pair",
+    "distinct_entities_or_pairs": 8262434,
+    "payments": 10000000,
+    "singleton_entities_or_pairs": 7633020,
+    "payments_on_repeated_entities_or_pairs": 2366980,
+    "repeated_payment_share": 0.236698,
+    "largest_payment_count": 2311,
+    "earlier_occurrence_share_ignoring_timestamp_ties": 0.17375660000000004
+  },
+  {
+    "population": "generated",
+    "role": "pair",
+    "distinct_entities_or_pairs": 8359119,
+    "payments": 10000000,
+    "singleton_entities_or_pairs": 7739894,
+    "payments_on_repeated_entities_or_pairs": 2260106,
+    "repeated_payment_share": 0.2260106,
+    "largest_payment_count": 3092,
+    "earlier_occurrence_share_ignoring_timestamp_ties": 0.16408809999999996
+  }
+]

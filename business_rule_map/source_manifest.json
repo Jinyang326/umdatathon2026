@@ -1,0 +1,605 @@
+{
+  "commit": "e840f177f51427b77827422b2d42896f891f660a",
+  "files": [
+    {
+      "path": "outputs/final/results_ledger.json",
+      "sha256": "c83b9ba5d56d56fd432d345de876c8d475ea8d162cdc8d3a14bea97120cf6774",
+      "bytes": 20447,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/final/results_ledger.json"
+    },
+    {
+      "path": "outputs/rival_tests_and_column_sweep/summary.json",
+      "sha256": "d9cebfad3cd0206918d0b61399ff5133a8bdd4f569e31b6b0f94a2a34ac85dc8",
+      "bytes": 29391,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/rival_tests_and_column_sweep/summary.json"
+    },
+    {
+      "path": "outputs/r009_r010/receiver_country_followup.json",
+      "sha256": "570e4cfca52254023446362667bf966e92a32b08682425580fd104e74c1ec09f",
+      "bytes": 7077,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r009_r010/receiver_country_followup.json"
+    },
+    {
+      "path": "dashboard/amounts/data/amount_rule_numbers.json",
+      "sha256": "af44e3fcdd74c30b2b999205f8a4ed3c844e62b63426090c366b1e02ca403b36",
+      "bytes": 2626,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/amount_rule_numbers.json"
+    },
+    {
+      "path": "outputs/generation_v2/summary.json",
+      "sha256": "6457774230cde51d53a4485fdc1afacd85a51eb60da09cf26ffdc21311daded4",
+      "bytes": 1358,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/generation_v2/summary.json"
+    },
+    {
+      "path": "outputs/generation_v2/execution_verification.json",
+      "sha256": "8a98f0c387451a37ebf9de64c9229643df22aa3725e2815142233735f0a7f6ed",
+      "bytes": 700,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/generation_v2/execution_verification.json"
+    },
+    {
+      "path": "outputs/generation_v2/additional_diagnostics.json",
+      "sha256": "b3ed2e3ba84af2a304b4c92e3200a8bf0543bd9cf324373c4c6e102c5598ea1d",
+      "bytes": 4179,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/generation_v2/additional_diagnostics.json"
+    },
+    {
+      "path": "outputs/generation_v2/fidelity_metrics.csv",
+      "sha256": "182a7f0ab00f06b56537b9b24fadc4ef55af936a342de56b2ea1fa6359b907da",
+      "bytes": 21710,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/generation_v2/fidelity_metrics.csv"
+    },
+    {
+      "path": "README.md",
+      "sha256": "10b22ba5d0a0f749048041ce5b163d7d2ecb602d22a27a6e4f3eddb927b1568b",
+      "bytes": 12248,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/README.md"
+    },
+    {
+      "path": "RECONSTRUCTION.md",
+      "sha256": "3d497a4d840415060102012ebae736fd7da5df45ec7866d952ddc5a983b05913",
+      "bytes": 10729,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/RECONSTRUCTION.md"
+    },
+    {
+      "path": "GENERATION.md",
+      "sha256": "6b126a8564393e217d9da9e4ae3c59ef2426cb861b3f08241d513a4c097d896c",
+      "bytes": 13323,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/GENERATION.md"
+    },
+    {
+      "path": "GENERATOR_UPGRADE_PLAN.md",
+      "sha256": "80e8886802334086972c1dd6a4991301a5df0d07a635603c8fe85b20cc7e75db",
+      "bytes": 17384,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/GENERATOR_UPGRADE_PLAN.md"
+    },
+    {
+      "path": "ORGANISER_CLARIFICATIONS.md",
+      "sha256": "0f019a98f24f4d776297709f9ecadd413e8bd85f9fe04c530240cdf2c6bbe45f",
+      "bytes": 3816,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/ORGANISER_CLARIFICATIONS.md"
+    },
+    {
+      "path": "dashboard/README.md",
+      "sha256": "fd46593be0e22a99710789e53f65a22339f4ea87cbb6c186fc7202ad4420c9c3",
+      "bytes": 3229,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/README.md"
+    },
+    {
+      "path": "reviews/RULE_NUMBERS.md",
+      "sha256": "d651951e990b87b06b844949aa1ba626d57141da0a5dd75fc4ce68c9e7dc00d2",
+      "bytes": 1116,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/reviews/RULE_NUMBERS.md"
+    },
+    {
+      "path": "reviews/generation_refinements_20261116.md",
+      "sha256": "9ed51ca09a82f57e31c1c96c7d89af9d0ac7a98e5ce696f3ceb2bb3a452c3a9f",
+      "bytes": 8129,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/reviews/generation_refinements_20261116.md"
+    },
+    {
+      "path": "outputs/r012/research_summary.json",
+      "sha256": "3ffb5a13b6331a61458a8aef40cd2a35a6c40f0f7953631d5bd706ce981fb616",
+      "bytes": 13468,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r012/research_summary.json"
+    },
+    {
+      "path": "outputs/r013/research_summary.json",
+      "sha256": "01f698864e56a3b300e512b8f634d7f56f9e3b1ef18cc8fe55be3cbc6addafa1",
+      "bytes": 16712,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r013/research_summary.json"
+    },
+    {
+      "path": "outputs/r011/research_summary.json",
+      "sha256": "e1d879770c92302f852db59122549fe3ca1949dee1e5c326c318b697187a1ae6",
+      "bytes": 2101,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r011/research_summary.json"
+    },
+    {
+      "path": "R001_payment_amounts.ipynb",
+      "sha256": "2d28e9885678feb01f2275b14076a1e013371d93a4c4e8502671a7b7bb99b5f6",
+      "bytes": 497747,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R001_payment_amounts.ipynb"
+    },
+    {
+      "path": "outputs/r001/research_summary.json",
+      "sha256": "1792f3db0c398ca0eb6191291ba75e1a50c20fc82a6555a849502c21bff25ee1",
+      "bytes": 334,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r001/research_summary.json"
+    },
+    {
+      "path": "reviews/R001_payment_amounts.ipynb",
+      "sha256": "5f6a12f86f83f7865f77b2bb621a9887c71a60709c4128463315340a7f549686",
+      "bytes": 459908,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/reviews/R001_payment_amounts.ipynb"
+    },
+    {
+      "path": "R002_payment_duration.ipynb",
+      "sha256": "6134b60291e3dfec6e98e0cc82cfd1748634b88b966d7e86ddea68521fbe56e6",
+      "bytes": 522960,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R002_payment_duration.ipynb"
+    },
+    {
+      "path": "outputs/r002/research_summary.json",
+      "sha256": "415ea034c936034a4f1426bfa50a4154855ab8a5255764a1ff952add55211fd2",
+      "bytes": 390,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r002/research_summary.json"
+    },
+    {
+      "path": "R003_covered_or_indirect.ipynb",
+      "sha256": "6f02b2710fc0e67a5a80b7ec185e7a7dbe31a3921abc091db705671fa6127282",
+      "bytes": 280708,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R003_covered_or_indirect.ipynb"
+    },
+    {
+      "path": "R004_currency_conversions.ipynb",
+      "sha256": "db0c78c2d3c1021eaba76f18eea175360b7d5e93daf2058dc886b4810267a807",
+      "bytes": 242713,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R004_currency_conversions.ipynb"
+    },
+    {
+      "path": "dashboard/currency/data/currency_numbers.json",
+      "sha256": "a08c849190a1449c8dd26dde81fa82753e407295d8136a30572ded61039e91a5",
+      "bytes": 3485,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/currency/data/currency_numbers.json"
+    },
+    {
+      "path": "R005_sender_country_level.ipynb",
+      "sha256": "2b57702e04f9dc61e3b5973572989403a2dc498bd28d4c7e4d13358d220d251b",
+      "bytes": 365141,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R005_sender_country_level.ipynb"
+    },
+    {
+      "path": "R006_random_remainder.ipynb",
+      "sha256": "cb15a6cee2aa02d97349cd1e6c77cb422748fb8760204f6567a308b13d6c9a56",
+      "bytes": 229667,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R006_random_remainder.ipynb"
+    },
+    {
+      "path": "R007_rate_of_the_day.ipynb",
+      "sha256": "5bda73fa68557a3c6688f259191cf6270f5376f2e5a116a3d561851b9cefaf10",
+      "bytes": 207899,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R007_rate_of_the_day.ipynb"
+    },
+    {
+      "path": "R008_round_numbers.ipynb",
+      "sha256": "1e1c85e4ce7a0c9357eac50e5c52198dbd1300d48f3a97620697e4445d7a6ae1",
+      "bytes": 139778,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R008_round_numbers.ipynb"
+    },
+    {
+      "path": "dashboard/amounts/info.txt",
+      "sha256": "461fd5415716e0b320c982b78ae71b58a3f5bd49189d1961b2349f53ef1ce8bc",
+      "bytes": 3940,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/info.txt"
+    },
+    {
+      "path": "R009_R010_party_text_patterns.ipynb",
+      "sha256": "20027c2cbeee282b75072a99a3985a585ea8bf466a6ec44df4da2bf817413803",
+      "bytes": 588050,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R009_R010_party_text_patterns.ipynb"
+    },
+    {
+      "path": "dashboard/party_details/data/party_numbers.json",
+      "sha256": "19c54545e84b731f3aa9a86a5fdd25fd65b194fcf9184895c2b5a2fbd2306856",
+      "bytes": 2788,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/party_details/data/party_numbers.json"
+    },
+    {
+      "path": "R009_R010_format_followup.ipynb",
+      "sha256": "9da038d538bc21ded20b5852d21a3d9de076c663553b2544adcebe51b598a786",
+      "bytes": 41516,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R009_R010_format_followup.ipynb"
+    },
+    {
+      "path": "outputs/r009_r010/format_followup/research_summary.json",
+      "sha256": "532d3be37e1435343d023b5d764fc834b2d03fa0a7cfb8d872402e805c6f9c76",
+      "bytes": 8713,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/outputs/r009_r010/format_followup/research_summary.json"
+    },
+    {
+      "path": "R011_route_gaps.ipynb",
+      "sha256": "adc5d6ec44da40d471170e9e236097cd643d502f84912fb50a07d1da38fac5ce",
+      "bytes": 421154,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R011_route_gaps.ipynb"
+    },
+    {
+      "path": "R012_account_profiles.ipynb",
+      "sha256": "a695a961f6ce7ae5f315f4240dca67df5bfa6c6a44506b5c5df71daf055193ea",
+      "bytes": 373752,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R012_account_profiles.ipynb"
+    },
+    {
+      "path": "R013_arrival_timing.ipynb",
+      "sha256": "3f043db690f9bf9a8c19f9297619d4ec70b0e0d07af73ea42edfe6b46e63c212",
+      "bytes": 549490,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R013_arrival_timing.ipynb"
+    },
+    {
+      "path": "R014_anomaly_rules.ipynb",
+      "sha256": "828a1550673ffe8ac2d525570507565df0a14c8d7b11b0553dff6ec4de3b3fed",
+      "bytes": 151022,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R014_anomaly_rules.ipynb"
+    },
+    {
+      "path": "dashboard/scams/data/scam_numbers.json",
+      "sha256": "07f68fcadc5af020a787827bdec002c7a618fea1dd24fc52820c3364b46f0337",
+      "bytes": 3373,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/scams/data/scam_numbers.json"
+    },
+    {
+      "path": "R015_duration_bank_times.ipynb",
+      "sha256": "4ed66d40f5eaaa71e26729cdd6b46517f583428f0fea0576cdddc41c7c6e4c60",
+      "bytes": 596351,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R015_duration_bank_times.ipynb"
+    },
+    {
+      "path": "R016_duplicate_and_romance_series.ipynb",
+      "sha256": "eba7b4b1bcb46406c5a2ed4353334861063f68b05773dec32fd55036cc88faca",
+      "bytes": 406093,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R016_duplicate_and_romance_series.ipynb"
+    },
+    {
+      "path": "dashboard/scams/info.txt",
+      "sha256": "de377c3f7f0ade03b02db041fa2c2e5b151cc7c99be4c04ec9cc63c27241220e",
+      "bytes": 4438,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/scams/info.txt"
+    },
+    {
+      "path": "dashboard/payment_errors/info.txt",
+      "sha256": "c3c1223cbba98748146a2429c423ae3f7cf7916cff9e57bd879958abe15c06e9",
+      "bytes": 3371,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/payment_errors/info.txt"
+    },
+    {
+      "path": "R017_missing_customer_bank.ipynb",
+      "sha256": "41394df0927ace9abfee91baf5bac3999e7222eb701b0cedc8f63dbb10029d87",
+      "bytes": 175502,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R017_missing_customer_bank.ipynb"
+    },
+    {
+      "path": "dashboard/institutions/data/institution_numbers.json",
+      "sha256": "b9fd35ca91c4e4f5b432bbc34f10db4f490ec95b8b96653decd7598392375d77",
+      "bytes": 3321,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/institutions/data/institution_numbers.json"
+    },
+    {
+      "path": "R018_currency_of_first_bank.ipynb",
+      "sha256": "4243ec85187a3dbbacf4716101a2b279d3fe007b53c4d73fb18f4c999118d8dd",
+      "bytes": 149885,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R018_currency_of_first_bank.ipynb"
+    },
+    {
+      "path": "R019_scam_receiver_pool.ipynb",
+      "sha256": "3fd1a4ae50236ac2ed91a615c83b13c55be8c6bb4b932f61c5023ceda742b1aa",
+      "bytes": 133739,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R019_scam_receiver_pool.ipynb"
+    },
+    {
+      "path": "R020_typing_mistakes_power_of_ten.ipynb",
+      "sha256": "c2bcfa7004f4c144bfd1370ff01959e5dd604a3b5ceab40d840ed7f2439df377",
+      "bytes": 127348,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/R020_typing_mistakes_power_of_ten.ipynb"
+    },
+    {
+      "path": "dashboard/amounts/amounts_dashboard.pdf",
+      "sha256": "37dc529af74223932d8d0468cef3a6738061baf8eabcab80e7adab474f109fb5",
+      "bytes": 61340,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/amounts_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/amounts/data/amount_coverage.csv",
+      "sha256": "efc012b84f5cdafe969d50601a962d053b70a7dad4afd29973e5b21a29ee7d51",
+      "bytes": 250,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/amount_coverage.csv"
+    },
+    {
+      "path": "dashboard/amounts/data/amount_groups.csv",
+      "sha256": "815a85328d9187fb5ce531e9ca2a8fb47cc3fbe7be30be54b2c0e37765d71862",
+      "bytes": 51922,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/amount_groups.csv"
+    },
+    {
+      "path": "dashboard/amounts/data/amount_shape.csv",
+      "sha256": "cec5be390cf9026ef2f3a844e8799e8ec4ef1ecb87687dd86d21abe216987952",
+      "bytes": 297,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/amount_shape.csv"
+    },
+    {
+      "path": "dashboard/amounts/data/amount_tails.csv",
+      "sha256": "5eaf6d3da93b99619d6636ce9ab66a92939d2554e883221b13d1465721f78bb5",
+      "bytes": 577,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/amount_tails.csv"
+    },
+    {
+      "path": "dashboard/amounts/data/results_ledger.csv",
+      "sha256": "ab9a2cf71be91885591d52b2dc755540a11b8b49c2c7b7c990c3555fe5a2fba1",
+      "bytes": 10690,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/results_ledger.csv"
+    },
+    {
+      "path": "dashboard/amounts/data/sender_country_levels.json",
+      "sha256": "b03c842f56a205ccd11f29e9a09206345ea8ff757b17becc9f3a22b1312962e9",
+      "bytes": 6644,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/amounts/data/sender_country_levels.json"
+    },
+    {
+      "path": "dashboard/currency/currency_dashboard.pdf",
+      "sha256": "e5b47d662314f8a8b16f950bc296e8cacf25bbb875a8a433719e745f0079394c",
+      "bytes": 46345,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/currency/currency_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/currency/info.txt",
+      "sha256": "e709657e2e138d24d6eefa318b90859bf91caec69a70fc281ed27ba76d1a15b4",
+      "bytes": 3872,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/currency/info.txt"
+    },
+    {
+      "path": "dashboard/currency/data/rate_of_the_day_numbers.json",
+      "sha256": "0ab727b8d8c5766ed0b794eb4751cff1cf9feb72627d957d17635aa511ba2160",
+      "bytes": 1878,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/currency/data/rate_of_the_day_numbers.json"
+    },
+    {
+      "path": "dashboard/currency/data/results_ledger_currency.csv",
+      "sha256": "1ee8617324cd154915c497c7fdeec47446d22bca33fc27444cb712d4bd6cea6e",
+      "bytes": 746,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/currency/data/results_ledger_currency.csv"
+    },
+    {
+      "path": "dashboard/duration/duration_dashboard.pdf",
+      "sha256": "03bc798928d9d39acf50c02a633bf378be494155e7d8b8a81b5b2a7f63ea7553",
+      "bytes": 48836,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/duration_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/duration/info.txt",
+      "sha256": "7adbac4bd5cda08c4cbce030c38cb5ea3f3ecaf438876eb48cd79876adfeddf5",
+      "bytes": 3940,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/info.txt"
+    },
+    {
+      "path": "dashboard/duration/data/duration_by_participants.csv",
+      "sha256": "9902b5bbb749ceb5b0d438b5232fe1fe062ae05e2792c23ba786c65fd802777d",
+      "bytes": 894,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/duration_by_participants.csv"
+    },
+    {
+      "path": "dashboard/duration/data/graph_01_slow_bank_by_route_length.csv",
+      "sha256": "46ba24fddcabb07f4b0c632034c87bb9e6d3b017444954f7862793927fc6904a",
+      "bytes": 740,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/graph_01_slow_bank_by_route_length.csv"
+    },
+    {
+      "path": "dashboard/duration/data/graph_02_bank_time_groups.csv",
+      "sha256": "5354d52a630b37f0f39428044e5eb64f1ba8a6f26e71791ffce293cfb8e14434",
+      "bytes": 1685,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/graph_02_bank_time_groups.csv"
+    },
+    {
+      "path": "dashboard/duration/data/r002_later_check.json",
+      "sha256": "e062c50cbe3045a3747a4ccb89593963888331214d71cb70260300d1e9dfcaf5",
+      "bytes": 167,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/r002_later_check.json"
+    },
+    {
+      "path": "dashboard/duration/data/r002_validation.json",
+      "sha256": "415ea034c936034a4f1426bfa50a4154855ab8a5255764a1ff952add55211fd2",
+      "bytes": 390,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/r002_validation.json"
+    },
+    {
+      "path": "dashboard/duration/data/r015_fair_comparison.csv",
+      "sha256": "26e0026f7fd01b9a656699ac569cc166549651d094fedb3b6eefec5f5c21b1a0",
+      "bytes": 2509,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/r015_fair_comparison.csv"
+    },
+    {
+      "path": "dashboard/duration/data/r015_rule_numbers.json",
+      "sha256": "27548f89b045af5e90700cb68307b241722f5f1f6e1356a53688856742c10eb1",
+      "bytes": 1241,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/r015_rule_numbers.json"
+    },
+    {
+      "path": "dashboard/duration/data/r015_type_length_checks.csv",
+      "sha256": "b2500cf0e376f4c7fa00f4f0f9d78b75753b89e4c5acbadf437163fa98e36667",
+      "bytes": 2123,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/duration/data/r015_type_length_checks.csv"
+    },
+    {
+      "path": "dashboard/institutions/institutions_dashboard.pdf",
+      "sha256": "80cd99153e1c32a27606e4fb0c5dff325cc123ba46cbf9f4296d2e7717476e17",
+      "bytes": 47089,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/institutions/institutions_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/institutions/info.txt",
+      "sha256": "bc7513b8e0a41e2de362b8b538af222327c76fec985e576a52e63a52bf8435f4",
+      "bytes": 3465,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/institutions/info.txt"
+    },
+    {
+      "path": "dashboard/institutions/data/currency_of_payments_without_sender_bank.json",
+      "sha256": "0c6e273aef07d73a87c44061f0083347c730db3ef61ceee804a3dd0df474a24d",
+      "bytes": 462,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/institutions/data/currency_of_payments_without_sender_bank.json"
+    },
+    {
+      "path": "dashboard/institutions/data/results_ledger_institutions.csv",
+      "sha256": "87bb71d2ad709dcf495a6615e204837447bd898789634f90755ea90395a42dd0",
+      "bytes": 757,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/institutions/data/results_ledger_institutions.csv"
+    },
+    {
+      "path": "dashboard/overview/overview_dashboard.pdf",
+      "sha256": "f64d6d51c7c59c58c289d8dcaf666279306359836495f0f28fcf8fc77dc5437b",
+      "bytes": 47721,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/overview/overview_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/overview/info.txt",
+      "sha256": "a26ae981cbe9d07efe1c0b25921e50d5ccbc6b53ed387a96c532e8ad119d1b91",
+      "bytes": 3723,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/overview/info.txt"
+    },
+    {
+      "path": "dashboard/overview/data/page_numbers.json",
+      "sha256": "5b6a0315d66ad5d7b6e0fc41ae066889b2cd5a3a2bf3b1b08e27efc4cd08131a",
+      "bytes": 1052,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/overview/data/page_numbers.json"
+    },
+    {
+      "path": "dashboard/overview/data/parties_numbers.json",
+      "sha256": "e5866884ce138e185755bebb5dc86859357913b0d6735666322122a6c4b69240",
+      "bytes": 673,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/overview/data/parties_numbers.json"
+    },
+    {
+      "path": "dashboard/overview/data/results_ledger.csv",
+      "sha256": "ab9a2cf71be91885591d52b2dc755540a11b8b49c2c7b7c990c3555fe5a2fba1",
+      "bytes": 10690,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/overview/data/results_ledger.csv"
+    },
+    {
+      "path": "dashboard/overview/data/routing_numbers.json",
+      "sha256": "ab47033f2c0562ba2d0498a3e6d067e5111fb68c01fe13ff644d30ff3b2a2d93",
+      "bytes": 1156,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/overview/data/routing_numbers.json"
+    },
+    {
+      "path": "dashboard/party_details/party_details_dashboard.pdf",
+      "sha256": "3e1abedc3d19064ab19f325aedb40b5787565f3ab75f4fa6d4980078f2f5f933",
+      "bytes": 47206,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/party_details/party_details_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/party_details/info.txt",
+      "sha256": "b6116a1bf40aaf45682f195b27e102a93e43b51c3b3adff29601ae56ec4a03f3",
+      "bytes": 3656,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/party_details/info.txt"
+    },
+    {
+      "path": "dashboard/party_details/data/receiver_country_followup.json",
+      "sha256": "570e4cfca52254023446362667bf966e92a32b08682425580fd104e74c1ec09f",
+      "bytes": 7077,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/party_details/data/receiver_country_followup.json"
+    },
+    {
+      "path": "dashboard/payment_errors/payment_errors_dashboard.pdf",
+      "sha256": "6b7945517f1013639169ca0f1f65a9b7d6539e8d3c10e9fc3b4202ca312905cd",
+      "bytes": 46014,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/payment_errors/payment_errors_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/payment_errors/data/duplicate_rule_steps.json",
+      "sha256": "fff6a1e3378d6051db88641bfaca7dfb2bb41d4a5ea2e9101a5c7ea2a19ed915",
+      "bytes": 271,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/payment_errors/data/duplicate_rule_steps.json"
+    },
+    {
+      "path": "dashboard/payment_errors/data/error_numbers.json",
+      "sha256": "8b4d402517deb566525f65f863ff32202c5711ee3b80ca1f3a1c3673fbb82191",
+      "bytes": 2315,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/payment_errors/data/error_numbers.json"
+    },
+    {
+      "path": "dashboard/payment_errors/data/typing_mistakes.json",
+      "sha256": "166498bbf6b036e27be8146eb9374165b3972687294e38bd21f1410388e3ab81",
+      "bytes": 1278,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/payment_errors/data/typing_mistakes.json"
+    },
+    {
+      "path": "dashboard/scams/scams_dashboard.pdf",
+      "sha256": "e7aa1b92f787ce96a89b59d7b2525f5466605962b9cbe00179ac8aa5ea453916",
+      "bytes": 47818,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/scams/scams_dashboard.pdf"
+    },
+    {
+      "path": "dashboard/scams/data/customer_types_by_label.json",
+      "sha256": "01793f0a582f4f92411666b53ea20172605a4f7ad5ad4e8e57a3a87fc8383d9f",
+      "bytes": 859,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/scams/data/customer_types_by_label.json"
+    },
+    {
+      "path": "dashboard/scams/data/romance_series.json",
+      "sha256": "e4d1c9ace4d7e3fa37b30eaf11587ed080f249224c4bee9f4a5581183f97ce30",
+      "bytes": 912,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/scams/data/romance_series.json"
+    },
+    {
+      "path": "dashboard/scams/data/senders_by_label.json",
+      "sha256": "f2e7384aa4a126f061a1b32b8c2a178a01c86c81072fc026529ac5784d31f82a",
+      "bytes": 1502,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/scams/data/senders_by_label.json"
+    },
+    {
+      "path": "dashboard/by jinyang/parties_dashboard.png",
+      "sha256": "8bc321add06634483f4547d139fa1e7ce462f98d60b5e084ea21f49d0b37eca9",
+      "bytes": 421390,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/parties_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/repeated dashboard/amounts_dashboard.png",
+      "sha256": "9898c97647c5530401d589ebecfd868af3b8396aee83921a3b78d1cafa0d9f83",
+      "bytes": 389905,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/repeated%20dashboard/amounts_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/repeated dashboard/currency_dashboard.png",
+      "sha256": "bb748ff244abdf04525747126a6a37db6c1f6ceac92e817b927418629c07af92",
+      "bytes": 415787,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/repeated%20dashboard/currency_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/repeated dashboard/duration_dashboard.png",
+      "sha256": "aecd803708feeb80a781d6cdaa93ba7aeb468b0ac36ee59d9c32d8b652ef415b",
+      "bytes": 360211,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/repeated%20dashboard/duration_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/repeated dashboard/institutions_dashboard.png",
+      "sha256": "d28219a2c7887e5124e9a55d40240d439b40a66d651d25bdda627fdb27b34630",
+      "bytes": 383534,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/repeated%20dashboard/institutions_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/repeated dashboard/party_details_dashboard.png",
+      "sha256": "6695049e4633006af53b7cfaecee5f8419606ee19d44f51688cba36feb3352cf",
+      "bytes": 351842,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/repeated%20dashboard/party_details_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/routing_dashboard.png",
+      "sha256": "0025bb1ac69fb9cb23c082108a6ec5b2d7fa57a859542fa9d36529b652373373",
+      "bytes": 429483,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/routing_dashboard.png"
+    },
+    {
+      "path": "dashboard/by jinyang/time_dashboard.png",
+      "sha256": "cef783f017d2640d9fc29b32a0e325dc0bf991d0d3cc89015abcaf7e83f2303f",
+      "bytes": 419494,
+      "url": "https://github.com/Jinyang326/umdatathon2026/blob/e840f177f51427b77827422b2d42896f891f660a/dashboard/by%20jinyang/time_dashboard.png"
+    }
+  ]
+}

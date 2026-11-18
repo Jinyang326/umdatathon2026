@@ -1,0 +1,63 @@
+{
+  "target_revision": "2e764cb75558510f947bee0acb77e7deb8016059",
+  "earlier_findings": {
+    "F01": "partially_addressed",
+    "F02": "open_disclosed",
+    "F03": "resolved_in_dashboards",
+    "F04": "open",
+    "F05": "display_fixed_executable_provenance_incomplete",
+    "F06": "substantially_addressed_in_active_notebook",
+    "F07": "dashboard_scope_addressed_legacy_narrative_remaining"
+  },
+  "new_findings": [
+    {
+      "id": "N01",
+      "priority": 1,
+      "title": "Universal pre-July fitting claim contradicts contemporaneous FX estimation",
+      "file": "slides/build.py",
+      "line": 303
+    },
+    {
+      "id": "N02",
+      "priority": 1,
+      "title": "Slowest-bank interpretation contradicts the sum-versus-maximum test",
+      "file": "slides/build.py",
+      "line": 437
+    },
+    {
+      "id": "N03",
+      "priority": 2,
+      "title": "38.3% omits bank predictor and log-amount target",
+      "file": "slides/build.py",
+      "line": 420
+    },
+    {
+      "id": "N04",
+      "priority": 2,
+      "title": "Repeated-pair membership is labelled as prior-history reuse",
+      "file": "slides/build.py",
+      "line": 527
+    },
+    {
+      "id": "N05",
+      "priority": 2,
+      "title": "Cited audit script and aggregates are absent from Git tree",
+      "file": "R007_rate_of_the_day.ipynb",
+      "line": 607
+    },
+    {
+      "id": "N06",
+      "priority": 2,
+      "title": "Largest bank and best possible labels lack supporting analysis",
+      "file": "slides/build.py",
+      "line": 354
+    },
+    {
+      "id": "N07",
+      "priority": 2,
+      "title": "Generator candidate version and fitted assumptions need visible labels",
+      "file": "slides/build.py",
+      "line": 510
+    }
+  ]
+}

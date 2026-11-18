@@ -1,0 +1,18 @@
+{
+  "source": "outputs/refutation_20261117_2e764cb/duration_rival_rerun.json",
+  "source_sha256": "711d4d1bbcd611c192183fc8a38a5d393be91a05a6b3644908884878a57598ba",
+  "cohort": {
+    "July payments": "Two or more slow banks",
+    "payments": 213253,
+    "share (%)": 7.394263519176098,
+    "typical duration (s)": 2782.0,
+    "explained by the sum (%)": 98.44600924856007,
+    "explained by the largest alone (%)": 44.9218614820746,
+    "within 30 s, sum (%)": 78.02891401293299,
+    "within 30 s, largest alone (%)": 3.381429569572292
+  },
+  "created": "2026-11-18",
+  "purpose": "Visual direction preview; production dashboard/deck not changed",
+  "diagram": "Schematic anonymous route, not an observed transaction",
+  "values": "Existing executed audit; no new transaction calculations"
+}

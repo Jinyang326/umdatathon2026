@@ -1,0 +1,186 @@
+{
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "july_source_layouts": {
+    "sender": {
+      "rows": 2899279,
+      "structured": 449926,
+      "overlong": 873,
+      "iban_tokens": 1460874,
+      "structured_pct": 15.51854788725059,
+      "overlong_pct": 0.03011093447715794,
+      "iban_pct": 50.3874928904738
+    },
+    "receiver": {
+      "rows": 2899279,
+      "structured": 417948,
+      "overlong": 2070,
+      "iban_tokens": 1441941,
+      "structured_pct": 14.415584012438954,
+      "overlong_pct": 0.07139706113140543,
+      "iban_pct": 49.73446846612554
+    }
+  },
+  "comparisons": [
+    {
+      "seed": 2026,
+      "rows": 10000000,
+      "parent_sha256": "18d1f34c40833d947d9b1450b98dcf0d7b3cbe5c1a6239f8e84676f5780a6ced",
+      "model_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+      "nontext_differences": [
+        0,
+        0
+      ],
+      "layouts": {
+        "parent": {
+          "sender": {
+            "rows": 3250139,
+            "structured": 481576,
+            "overlong": 0,
+            "iban_tokens": 1644042,
+            "structured_pct": 14.81708936140885,
+            "overlong_pct": 0.0,
+            "iban_pct": 50.583744264476074
+          },
+          "receiver": {
+            "rows": 3250139,
+            "structured": 466390,
+            "overlong": 0,
+            "iban_tokens": 1623116,
+            "structured_pct": 14.349847806509198,
+            "overlong_pct": 0.0,
+            "iban_pct": 49.93989487834212
+          }
+        },
+        "candidate": {
+          "sender": {
+            "rows": 3250139,
+            "structured": 498548,
+            "overlong": 800,
+            "iban_tokens": 1642692,
+            "structured_pct": 15.339282412229139,
+            "overlong_pct": 0.024614331879344236,
+            "iban_pct": 50.54220757942968
+          },
+          "receiver": {
+            "rows": 3250139,
+            "structured": 469311,
+            "overlong": 2262,
+            "iban_tokens": 1623173,
+            "structured_pct": 14.439720885783654,
+            "overlong_pct": 0.06959702338884582,
+            "iban_pct": 49.94164864948853
+          }
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "rows": 10000000,
+      "parent_sha256": "18d1f34c40833d947d9b1450b98dcf0d7b3cbe5c1a6239f8e84676f5780a6ced",
+      "model_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+      "nontext_differences": [
+        0,
+        0
+      ],
+      "layouts": {
+        "parent": {
+          "sender": {
+            "rows": 3249098,
+            "structured": 498027,
+            "overlong": 0,
+            "iban_tokens": 1643720,
+            "structured_pct": 15.328161846764855,
+            "overlong_pct": 0.0,
+            "iban_pct": 50.590040682060064
+          },
+          "receiver": {
+            "rows": 3249098,
+            "structured": 465637,
+            "overlong": 0,
+            "iban_tokens": 1621060,
+            "structured_pct": 14.331269786260679,
+            "overlong_pct": 0.0,
+            "iban_pct": 49.89261635075335
+          }
+        },
+        "candidate": {
+          "sender": {
+            "rows": 3249098,
+            "structured": 515033,
+            "overlong": 662,
+            "iban_tokens": 1643475,
+            "structured_pct": 15.85156865074553,
+            "overlong_pct": 0.02037488558362967,
+            "iban_pct": 50.582500127727755
+          },
+          "receiver": {
+            "rows": 3249098,
+            "structured": 468729,
+            "overlong": 2228,
+            "iban_tokens": 1621170,
+            "structured_pct": 14.426434659711711,
+            "overlong_pct": 0.06857287776484428,
+            "iban_pct": 49.89600190575969
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "rows": 10000000,
+      "parent_sha256": "18d1f34c40833d947d9b1450b98dcf0d7b3cbe5c1a6239f8e84676f5780a6ced",
+      "model_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+      "nontext_differences": [
+        0,
+        0
+      ],
+      "layouts": {
+        "parent": {
+          "sender": {
+            "rows": 3247282,
+            "structured": 503031,
+            "overlong": 0,
+            "iban_tokens": 1632559,
+            "structured_pct": 15.490832025059726,
+            "overlong_pct": 0.0,
+            "iban_pct": 50.27462967490966
+          },
+          "receiver": {
+            "rows": 3247282,
+            "structured": 464851,
+            "overlong": 0,
+            "iban_tokens": 1620296,
+            "structured_pct": 14.315079503412392,
+            "overlong_pct": 0.0,
+            "iban_pct": 49.89699077567024
+          }
+        },
+        "candidate": {
+          "sender": {
+            "rows": 3247282,
+            "structured": 522124,
+            "overlong": 740,
+            "iban_tokens": 1632874,
+            "structured_pct": 16.07880067083795,
+            "overlong_pct": 0.022788288790440744,
+            "iban_pct": 50.284330095138024
+          },
+          "receiver": {
+            "rows": 3247282,
+            "structured": 467878,
+            "overlong": 2174,
+            "iban_tokens": 1620347,
+            "structured_pct": 14.408295922559235,
+            "overlong_pct": 0.06694829706813267,
+            "iban_pct": 49.89856131989769
+          }
+        }
+      }
+    }
+  ]
+}

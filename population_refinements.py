@@ -100,7 +100,21 @@ def receiver_ids(model,banks,business,residence,sender,tags,seed,preference=None
     # second recurring population and invalidate the fitted occupancy moments.
     novelty=(mix64(tags+np.uint64(seed+79001))%2**32)/2**32
     selected=np.where(novelty<roster.get('sampling_tail_probability',roster.get('fit',{}).get('tail_probability',0.)), -1,selected)
-    local=np.where(selected>=0,selected,NEW_SLOT+tags.astype(np.int64))
+    initial=selected
+    if 'additional_affiliations' in model:
+        from supported_fidelity import assign_affiliation
+        selected=assign_affiliation(model,keys,selected,tags,seed)
+    elif 'v7_edges' in model:
+        from payment_fidelity import refine_receiver
+        selected=refine_receiver(model,keys,selected,tags,seed,banks)
+    if 'identity_fit' in model:
+        from supported_fidelity import prefer_frequent_receivers
+        selected=prefer_frequent_receivers(model,keys,selected,tags,seed)
+        actor_for_slot=selected
+    else:
+        # Retain the historical slot assignment in frozen ablation runs.
+        actor_for_slot=initial
+    local=np.where(actor_for_slot>=0,actor_for_slot,NEW_SLOT+tags.astype(np.int64))
     fmt_bank=banks.copy();ri=residence.copy();known=selected>=0
     fmt_bank[known]=roster['bank'][selected[known]]
     ri[known]=roster['residence'][selected[known]]

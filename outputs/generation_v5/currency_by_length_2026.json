@@ -1,0 +1,76 @@
+{
+  "seed": 2026,
+  "visible_bank_value_4": "four or more",
+  "scope": "unlabelled July payments, home currency inferred on source pre-July data",
+  "results": {
+    "source": [
+      {
+        "visible_banks": 2,
+        "payments": 1832242,
+        "foreign_payments": 96626,
+        "matching_currency": 70570,
+        "match_pct": 73.03417299691594
+      },
+      {
+        "visible_banks": 3,
+        "payments": 672892,
+        "foreign_payments": 53092,
+        "matching_currency": 45585,
+        "match_pct": 85.86039327959014
+      },
+      {
+        "visible_banks": 4,
+        "payments": 392018,
+        "foreign_payments": 41447,
+        "matching_currency": 38290,
+        "match_pct": 92.38304340483026
+      }
+    ],
+    "v4": [
+      {
+        "visible_banks": 2,
+        "payments": 2054999,
+        "foreign_payments": 134887,
+        "matching_currency": 53528,
+        "match_pct": 39.683587002453905
+      },
+      {
+        "visible_banks": 3,
+        "payments": 753817,
+        "foreign_payments": 49865,
+        "matching_currency": 30662,
+        "match_pct": 61.49002306226812
+      },
+      {
+        "visible_banks": 4,
+        "payments": 439119,
+        "foreign_payments": 28879,
+        "matching_currency": 22326,
+        "match_pct": 77.308771079331
+      }
+    ],
+    "v5": [
+      {
+        "visible_banks": 2,
+        "payments": 2054999,
+        "foreign_payments": 134887,
+        "matching_currency": 53528,
+        "match_pct": 39.683587002453905
+      },
+      {
+        "visible_banks": 3,
+        "payments": 753817,
+        "foreign_payments": 59000,
+        "matching_currency": 49588,
+        "match_pct": 84.04745762711865
+      },
+      {
+        "visible_banks": 4,
+        "payments": 439119,
+        "foreign_payments": 28879,
+        "matching_currency": 22326,
+        "match_pct": 77.308771079331
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "version": "v2",
+    "seed": 2026,
+    "role": "ORDERING",
+    "accounts": 523909,
+    "repeated_accounts": 246482,
+    "multi_bank_accounts": 0,
+    "iban_shaped_body_accounts": 183996,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 59982,
+    "iban_prefix_bank_country_mismatch_percent": 32.599621730907195
+  },
+  {
+    "version": "v2",
+    "seed": 2026,
+    "role": "BENEFICIARY",
+    "accounts": 3237074,
+    "repeated_accounts": 607308,
+    "multi_bank_accounts": 0,
+    "iban_shaped_body_accounts": 1652435,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 255982,
+    "iban_prefix_bank_country_mismatch_percent": 15.491199351260413
+  },
+  {
+    "version": "v2",
+    "seed": 2026,
+    "check": "mixed_endpoint_pair_types",
+    "exceptions": 0
+  },
+  {
+    "version": "v3",
+    "seed": 2026,
+    "role": "ORDERING",
+    "accounts": 393125,
+    "repeated_accounts": 258220,
+    "multi_bank_accounts": 0,
+    "iban_shaped_body_accounts": 141380,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 16,
+    "iban_prefix_bank_country_mismatch_percent": 0.011317017965766021
+  },
+  {
+    "version": "v3",
+    "seed": 2026,
+    "role": "BENEFICIARY",
+    "accounts": 2669606,
+    "repeated_accounts": 482733,
+    "multi_bank_accounts": 23699,
+    "iban_shaped_body_accounts": 1430018,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 154763,
+    "iban_prefix_bank_country_mismatch_percent": 10.822451185929129
+  },
+  {
+    "version": "v3",
+    "seed": 2026,
+    "check": "mixed_endpoint_pair_types",
+    "exceptions": 0
+  },
+  {
+    "version": "v3",
+    "seed": 7,
+    "role": "ORDERING",
+    "accounts": 393148,
+    "repeated_accounts": 258565,
+    "multi_bank_accounts": 0,
+    "iban_shaped_body_accounts": 140936,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 31,
+    "iban_prefix_bank_country_mismatch_percent": 0.021995799511835157
+  },
+  {
+    "version": "v3",
+    "seed": 7,
+    "role": "BENEFICIARY",
+    "accounts": 2668909,
+    "repeated_accounts": 482044,
+    "multi_bank_accounts": 23638,
+    "iban_shaped_body_accounts": 1431004,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 154068,
+    "iban_prefix_bank_country_mismatch_percent": 10.766426928226617
+  },
+  {
+    "version": "v3",
+    "seed": 7,
+    "check": "mixed_endpoint_pair_types",
+    "exceptions": 0
+  },
+  {
+    "version": "v3",
+    "seed": 42,
+    "role": "ORDERING",
+    "accounts": 393559,
+    "repeated_accounts": 258890,
+    "multi_bank_accounts": 0,
+    "iban_shaped_body_accounts": 141131,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 22,
+    "iban_prefix_bank_country_mismatch_percent": 0.015588354082377366
+  },
+  {
+    "version": "v3",
+    "seed": 42,
+    "role": "BENEFICIARY",
+    "accounts": 2668719,
+    "repeated_accounts": 482162,
+    "multi_bank_accounts": 23696,
+    "iban_shaped_body_accounts": 1431341,
+    "multi_bank_iban_shaped_body_accounts": 0,
+    "iban_prefix_bank_country_mismatch_accounts": 153941,
+    "iban_prefix_bank_country_mismatch_percent": 10.755019244191287
+  },
+  {
+    "version": "v3",
+    "seed": 42,
+    "check": "mixed_endpoint_pair_types",
+    "exceptions": 0
+  }
+]

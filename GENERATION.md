@@ -150,3 +150,91 @@ python scripts/report_route_candidate.py --work "$CALIBRATION" \
 ```
 
 Use separate new folders and repeat the comparison for seeds 7 and 42. For 1M ablations use `--route-candidate currency`, `middle` or `accounts`, with the same seed and chunk size. The validator adds four zero-error checks when account repair is enabled. The comparison reports every existing distribution-gap change, first-hop and loop metrics, and matched July duration summaries. V4 retains the inherited duration parameters; it does not change the default model, forecast daily FX, or infer the cause of an anomaly.
+
+## Isolated V5 three-bank experiment
+
+V5 keeps the frozen V4 endpoints and route lengths. It samples the middle bank and currency together for three-bank routes, using pre-July unlabelled counts. The model prefers the exact bank pair where there is enough support, then falls back through one bank plus the other endpoint's country, the country pair, and V4. It still allows payments in currencies with no matching visible bank. These are aggregate counts for relabelled banks; generation does not read payment rows.
+
+The pilots separate `three-bank-middle` (new middle bank, V4 currency rule), `three-bank-joint` (new joint choice, V4 duration rule) and `three-bank-joint-known-delays` (also omits estimated delays on unseen pairs for three-bank routes). The last variant retains the fitted bank contributions, observed-pair delays and the existing noise distribution. It does not refit or change the duration rule for other route lengths.
+
+```bash
+python scripts/audit_three_bank_duration.py --work "$CALIBRATION" \
+  --model "$V4_MODEL" --output "$V5_WORK/observed-duration.json"
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" \
+  --base-model "$V4_MODEL" --route-candidate three-bank-joint-known-delays --output "$V5_MODEL"
+python scripts/regenerate_dataset.py run --work "$CALIBRATION" --model "$V5_MODEL" \
+  --output "$V5_RUNS" --rows 10000000 --secondary-rows 10000000
+python scripts/report_three_bank_routes.py --work "$CALIBRATION" \
+  --baseline "$V4_RUNS/run-2026" --baseline-validation "$V4_RUNS/validation-2026" \
+  --candidate "$V5_RUNS/run-2026" --candidate-validation "$V5_RUNS/validation-2026" \
+  --output "$V5_RUNS/seed-2026.json"
+```
+
+Repeat the report for seeds 7 and 42. The comparison checks the model lineage, seed, size, source and chunk size and includes every existing distribution gap. The observed-route audit is conditional and uses frozen bank and pair parameters that include June. It does not measure fresh generation or a blind test. V2 remains the default.
+
+See the [V5 experiment report](reviews/three_bank_routes_20261118.md) for the isolated pilots, matched benchmark and remaining gaps.
+
+## Isolated V6 two-bank currency experiment
+
+V6 draws currency for unlabelled two-bank payments from earlier counts conditional on the two visible endpoints. Sparse pairs borrow from broader route groups and V5. It updates the USD amount only when the currency changes, using the same latent draw and amount-writing rules. It leaves all other fields and all other payments intact.
+
+```bash
+python scripts/audit_two_bank_transfer.py --work "$CALIBRATION" \
+  --model "$V5_MODEL" --baseline "$V5_RUNS/run-2026" --output "$V6_WORK/june-transfer.json"
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" \
+  --base-model "$V5_MODEL" --route-candidate two-bank-currency \
+  --two-bank-v5-share 0.1 --output "$V6_MODEL"
+python scripts/regenerate_dataset.py run --work "$CALIBRATION" --model "$V6_MODEL" \
+  --output "$V6_RUNS" --rows 10000000 --secondary-rows 10000000
+python scripts/report_two_bank_currency.py --work "$CALIBRATION" \
+  --baseline "$V5_RUNS/run-2026" --baseline-validation "$V5_RUNS/validation-2026" \
+  --candidate "$V6_RUNS/run-2026" --candidate-validation "$V6_RUNS/validation-2026" \
+  --output "$V6_RUNS/seed-2026.json"
+```
+
+Use a new directory for each run and repeat the report for seeds 7 and 42. The June check chooses the blend from earlier data while retaining a frozen V5 fallback that already saw June. The report checks source and model lineage, existing distribution gaps, and exact equality of protected fields with V5. The default remains V2.
+
+See the [V6 experiment report](reviews/two_bank_currency_20261118.md) for the pilot, blend selection and matched comparison.
+
+## V7 payment fidelity benchmark
+
+Use a private working directory with space for the local models and generated payments. Each refinement checks the official CSV fingerprint. A calibration run supplies its **earlier** simulated payments for comparison with the earlier source. The V6 input below is the frozen 10M seed-2026 run. The opt-in model can generate from its saved parameters without reopening any source or calibration rows.
+
+```bash
+set -e
+fit_step() {
+  python scripts/regenerate_dataset.py refine --work "$CALIBRATION" \
+    --route-candidate "$1" --base-model "$2" --baseline-run "$3" --output "$4"
+}
+primary_run() {
+  python scripts/regenerate_dataset.py generate --model "$1" --output "$2" --rows 10000000 --seed 2026
+}
+fit_step payment-fidelity "$V6_MODEL" "$V6_RUNS/run-2026" "$V7_WORK/model"
+primary_run "$V7_WORK/model" "$V7_WORK/first-2026"
+fit_step supported-fidelity "$V7_WORK/model" "$V7_WORK/first-2026" "$V7_WORK/model-supported"
+fit_step additive-fidelity "$V7_WORK/model-supported" "$V7_WORK/first-2026" "$V7_WORK/model-additive"
+primary_run "$V7_WORK/model-additive" "$V7_WORK/additive-2026"
+fit_step bounded-fidelity "$V7_WORK/model-additive" "$V7_WORK/additive-2026" "$V7_WORK/model-bounded"
+primary_run "$V7_WORK/model-bounded" "$V7_WORK/bounded-2026"
+fit_step receiver-identity "$V7_WORK/model-bounded" "$V7_WORK/bounded-2026" "$V7_WORK/model-identity"
+primary_run "$V7_WORK/model-identity" "$V7_WORK/identity-2026"
+fit_step receiver-affiliations "$V7_WORK/model-identity" "$V7_WORK/identity-2026" "$V7_WORK/model-affiliations"
+primary_run "$V7_WORK/model-affiliations" "$V7_WORK/affiliations-2026"
+fit_step party-layout "$V7_WORK/model-affiliations" "$V7_WORK/affiliations-2026" "$V7_WORK/model-selected"
+for seed in 2026 7 42; do
+  python scripts/regenerate_dataset.py generate --model "$V7_WORK/model-selected" \
+    --output "$V7_WORK/selected-$seed" --rows 10000000 --seed "$seed"
+  python scripts/regenerate_dataset.py validate --work "$CALIBRATION" \
+    --generated "$V7_WORK/selected-$seed" --output "$V7_WORK/validation-$seed"
+  python scripts/report_payment_fidelity.py --work "$CALIBRATION" \
+    --baseline "$V6_RUNS/run-$seed" --baseline-validation "$V6_RUNS/validation-$seed" \
+    --candidate "$V7_WORK/selected-$seed" --candidate-validation "$V7_WORK/validation-$seed" \
+    --output "$V7_WORK/comparison-$seed.json"
+done
+python scripts/audit_fidelity_transfer.py --work "$CALIBRATION" --model "$V7_WORK/model-selected" \
+  --baseline "$V6_RUNS/run-2026" --candidate "$V7_WORK/selected-2026" --output "$V7_WORK/timing-fx.json"
+```
+
+The full-schema output uses independent simulated dates by default. The optional argument `generate --window-total 10000000` conditions the share of dates after June on a supplied full-period population size and the known pre-July count. Use a separate directory for this scenario. Its monthly share measures conditional simulation. The future path of daily FX and the choice of future weekly volumes remain uncertain.
+
+The [V7 benchmark](reviews/payment_fidelity_20261118.md) reports the earlier variants, route-level timing check, common-size account comparison and remaining gaps. Historical results refer to their frozen model and executable fingerprints.
