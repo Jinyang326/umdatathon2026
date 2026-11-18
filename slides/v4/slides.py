@@ -79,16 +79,13 @@ def evidence(s, x, y, w, title, note, draw, bottom):
     if bottom - yy < 1.6: PROBLEMS.append(f'chart "{title[:40]}" has only {bottom - yy:.2f} in')
     draw(s, x - 0.05, yy, w + 0.1, bottom - yy)
 
-NO_FILE_BARS = {'Duration', 'Scams', 'Payment errors'}          # group slides whose two charts have no bar or point of the file itself
-
-
 def group_slide(kicker, title, question, steps, result, result_note, levels, reason, charts, strip, reading, departs, limits, foot):
     s = frame(kicker, title)
     A, AW = LEFT, 3.95
     y = label(s, A, TOP, 'BUSINESS QUESTION')
     y = text(s, A, y, AW, question, 14, INK, True, max_h=0.5) + 0.12
     y = label(s, A, y, 'HOW WE FOUND AND TESTED IT')
-    y = text(s, A, y, AW, steps, 11, INK, gap=4, lead=1.15) + 0.12
+    y = text(s, A, y, AW, steps, 11, INK, gap=2.5, lead=1.12) + 0.1
     chips_w = sum(font(10, True).getlength({'exact': 'EXACT IN THE FILE', 'holds': 'HOLDS IN JULY', 'reading': 'OUR READING'}[lv]) / 7200 + 0.32 for lv in levels)
     beside = height(reason, 10, AW - 0.36 - chips_w - 0.04) <= 10 * 1.2 / 72 + 0.01
     rh = 0.1 + 0.4 + height(result_note, 11, AW - 0.36) + 0.1 + 0.26 + (0 if beside else 0.05 + height(reason, 10, AW - 0.36)) + 0.1
@@ -117,10 +114,6 @@ def group_slide(kicker, title, question, steps, result, result_note, levels, rea
         bx += bw + 0.1
     # two evidence charts in the space left
     label(s, RX, TOP, 'EVIDENCE: HOW THE RULE WAS FOUND AND TESTED', w=RW)
-    key = [('Our rule', ORANGE), ('Baseline, rival or comparison', GREY)]
-    if kicker.split('·')[-1].strip() not in NO_FILE_BARS: key.append(('The file', BLUE))   # the key names only colours the slide uses
-    kw = sum(0.16 + font(10, False).getlength(n) / 7200 + 0.2 for n, _ in key) - 0.2
-    legend_row(s, RIGHT - kw, TOP - 0.01, kw + 0.05, key)
     for (t, nte, draw), cx in zip(charts, (RX, RX + CW + 0.25)):
         evidence(s, cx, TOP + 0.27, CW, t, nte, draw, CB)
     line(s, RX + CW + 0.125, TOP + 0.3, RX + CW + 0.125, CB, RULE)
@@ -216,21 +209,22 @@ def r_c1(s, x, y, w, h):
     bars(s, x, y, w, h, NAMES[:-1] + ['First + last bank (the rule)'], [('Actual', act, BLUE, {4: ORANGE}), ('Baseline: type drawn at random', rnd, GREY)], [[f1(v) for v in act], [f1(v) for v in rnd]], vmax=122, gap=40)
 def r_c2(s, x, y, w, h):
     bars(s, x, y, w, h, ["The pair's type before July", 'Baseline: always "Indirect"'], [('Share right', [100, P.JT['always_indirect_percent']], GREY, {0: ORANGE})],
-         [['100%', f"{P.JT['always_indirect_percent']}%"]], vmax=122, legend=False, gap=70)
+         [['100%', f"{P.JT['always_indirect_percent']}%"]], vmax=122, legend=False, gap=70, key=True)
 
 def routing_slide():
     group_slide('Feature group  ·  Routing',
                 f"The first and the last bank fix the payment type: 0 of {P.pair['groups_with_two_payments_or_more']:,} pairs ever mix Covered and Indirect",
                 'Who decides whether a payment travels Indirect or Covered?',
-                ["**1  Hypotheses.** The type follows the first bank, the last bank, the two customers' banks, or the pair of first and last bank.",
-                 '**2  Grouping test.** Group payments with three banks or more each way; count groups holding both types, against a random draw of the type.',
-                 "**3  July check.** Learn each pair's type before July; predict every July payment on a known pair.",
-                 '**4  Baseline.** Always answer "Indirect", the most common type.'],
+                ["**1  Hypotheses.** The type follows the first bank, the last bank, the customers' banks, or the pair of first and last.",
+                 f"**2  Baseline.** Always \"Indirect\", the most common type: {P.JT['always_indirect_percent']}% right.",
+                 '**3  Grouping test.** Group payments with three banks or more each way; count groups holding both types, against a random draw.',
+                 "**4  July check.** Learn each pair's type before July; predict every July payment on a known pair.",
+                 '**5  The rule.** With three banks or more, the first and last bank fix the type; a pair never seen gets no answer.'],
                 f"{P.JT['right']:,} of {P.JT['right']:,}",
                 f"July payments on a known pair get the right type. Baseline, always \"Indirect\": {P.JT['always_indirect_percent']}%, which finds no Covered payment.",
                 ['exact', 'holds'], f"{P.pair['payments_in_them']:,} payments",
                 [('Only the pair of first and last bank never mixes the two types', 'Share of groups holding one type only. Three banks or more, whole file.', r_c1),
-                 ("In July, the pair's earlier type is right every time", f"{P.JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July "
+                 ("In July, the pair's earlier type is always right", f"{P.JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July "
                                                                          f"({P.cover:.1f}% of those with three banks or more).", r_c2)],
                 r_strip,
                 'Two banks keep one standing arrangement, serial or cover; most commercial payments go serial (PMPG, 2026). **Alternative ruled out:** the first bank alone decides; only '
@@ -245,24 +239,26 @@ def c_c1(s, x, y, w, h):
     nm = {'Only the two ends of the route matter': 'Rival: two ends only', 'Each extra bank adds one conversion': 'Baseline: one per extra bank',
           'Each country border adds one conversion': 'Rival: one per border', 'Each change of currency zone adds one conversion': 'One per zone change'}
     vals = [v for _, v in P.expl]
-    bars(s, x, y, w, h, [nm[n] for n, _ in P.expl], [('Share right', vals, GREY, {3: ORANGE})], [[f'{v}%' for v in vals]], vmax=128, legend=False, gap=55)
+    bars(s, x, y, w, h, [nm[n] for n, _ in P.expl], [('Share right', vals, GREY, {3: ORANGE})], [[f'{v}%' for v in vals]], vmax=150, legend=False, gap=55, key=True)
 def c_c2(s, x, y, w, h):
+    ly = legend_row(s, x + 0.12, y, w - 0.24, [('The file: one country', BLUE), ('Our rule: the same share in both periods', ORANGE)]); h -= ly - y; y = ly
     scatter(s, x, y, w, h, [(100 * r['before'], 100 * r['july']) for r in P.HAB['rows']], 30)
 
 def currency_slide():
     group_slide('Feature group  ·  Currency',
                 f'A conversion happens each time the route enters another currency zone: {P.conv_share:.4f}% right in July',
                 'When does a payment change currency, and in which currency is it sent?',
-                ['**1  Hypotheses.** Conversions follow the two ends, each extra bank, each border, or each change of home currency.',
-                 f"**2  Home currencies.** Each country's most common payment currency, learned before July ({C['countries_and_home_currencies'][0]} countries).",
-                 '**3  Count test.** Compare each prediction with the recorded count; then predict every July payment.',
-                 f"**4  Currency test.** On {P.miss['payments']:,} payments whose route leaves out the sender's bank: first bank {P.miss['first_bank_percent']}%, sender's bank {P.miss['sender_bank_percent']}%."],
+                ['**1  Hypotheses.** Conversions follow the ends, each extra bank, each border, or each home-currency change.',
+                 f'**2  Baseline.** The number of banks alone gives the count: {P.conv_guess:.1f}% of July payments right.',
+                 f"**3  Count test.** Each country's usual currency before July ({C['countries_and_home_currencies'][0]} countries); count each change on the route.",
+                 f"**4  July check.** Every July count predicted; sender's bank off the route: first bank {P.miss['first_bank_percent']}%, sender's bank {P.miss['sender_bank_percent']}%.",
+                 f"**5  The rule.** One conversion each time the route enters another home currency; the payment is in the first bank's home currency ({P.shares[0][1]:.1f}%)."],
                 f'{P.conv_right:,} of {P.conv_all:,}',
-                f"July payments get the recorded count. Baseline, the number of banks alone: {P.conv_guess:.1f}%.",
+                "July payments get the recorded count of conversions.",
                 ['holds'], 'home currencies learned before July',
                 [('Only a change of currency zone gives the recorded number', f"Share right, {C['payments_three_banks_or_more']:,} payments with three banks or more. Whole file.", c_c1),
                  (f"Each country keeps its habit for other currencies: correlation {P.HAB['correlation']:.2f}",
-                  f"Share in another currency, by country of the first bank ({P.HAB['countries']} dots). Orange line: the rule, the same share in both periods.", c_c2)],
+                  f"Share in another currency; {P.HAB['countries']} first-bank countries.", c_c2)],
                 c_strip,
                 'Each bank holds its home currency, so money converts only on entering another zone; a border inside the euro area adds none (ECB, n.d.). **Alternative ruled out:** a conversion at every border '
                 f"({dict(P.expl)['Each country border adds one conversion']}% right).",
@@ -274,20 +270,21 @@ def currency_slide():
 def a_c1(s, x, y, w, h):
     vals = [P.am_types, P.am_level, P.am_r2]
     bars(s, x, y, w, h, ['Baseline: customer types alone', '+ sender country', "+ sender's bank"], [('Explained', vals, GREY, {1: LIGHT_O, 2: ORANGE})],
-         [[f'{v:.1f}%' for v in vals]], vmax=62, legend=False, gap=60)
+         [[f'{v:.1f}%' for v in vals]], vmax=62, legend=False, gap=60, key=True)
 
 def amounts_slide():
     group_slide('Feature group  ·  Amounts',
                 f"A business on either side makes a payment {P.bf:.1f} times larger; the sender's country sets the level",
                 'What sets the size of a payment?',
-                [f'**1  Hypotheses.** The currency sets the level; or the customer types and the sender\'s country do. Rivals: receiver, route, weekday, hour.',
-                 '**2  Fit.** Typical amount of each group of sender country and customer types, on a log scale, learned before July.',
-                 f'**3  July check.** Share of the differences explained; share within 8 times of the expected amount ({P.jul_in}%, predicted {P.jul_pred}%).',
-                 f"**4  Rival test.** The 23 euro countries share one currency but run from 54 to 3,075 US dollars: the currency does not set the level."],
+                [f'**1  Hypotheses.** The currency sets the level; or the customer types and the sender\'s country do.',
+                 f'**2  Baseline.** Customer types alone: {P.am_types:.1f}% of the differences explained.',
+                 '**3  Fit and rivals.** Typical amount of each sender country and customer types, log scale, before July; the 23 euro countries run from 54 to 3,075 US dollars.',
+                 f'**4  July check.** Share explained; share within 8 times of the expected amount: {P.jul_in}%, predicted {P.jul_pred}%.',
+                 f"**5  The rule.** Expected amount = the sender country's level, × {P.bf:.1f} for each business side; the amount scatters around it in a bell curve (log scale)."],
                 f'{P.am_r2:.1f}%  against  {P.am_types:.1f}%',
                 "of the differences between July amounts explained, with the sender's bank, against the baseline of customer types alone.",
                 ['holds'], f'July business factor: sender {P.bf_july[0]}, receiver {P.bf_july[1]}',
-                [(f"Customer types and sender country explain {P.am_level:.1f}%", 'Share of the differences between July amounts explained (log scale).', a_c1),
+                [(f"Types and sender country explain {P.am_level:.1f}%", 'Share of the differences in July amounts explained, log scale.', a_c1),
                  ('Around the expected amount, payments scatter in a bell curve', f"{P.within8:.1f}% lie within 8 times of the expected amount. Whole file.", bell)],
                 a_strip,
                 'Businesses move larger sums and countries differ in usual size; many small multiplying effects give a log-scale bell curve (NIST/SEMATECH, n.d.). **Alternative ruled out:** the currency sets the level (step 4).',
@@ -309,10 +306,11 @@ def duration_slide():
     group_slide('Feature group  ·  Duration',
                 f'The banks on the route, not their number, explain {P.r2(P.bsum):.1f}% of July durations',
                 'Why does one payment take seconds and another half an hour?',
-                ['**1  Hypotheses.** Duration grows with the number of banks; or depends on which banks are on the route; or on the slowest bank only.',
-                 f"**2  Bank times.** One time per bank, fitted before July ({P.nums['banks_with_fitted_time']:,} banks), with a route-length correction and a fixed delay for some pairs.",
-                 "**3  July check.** Add up each July payment's bank times; compare with the recorded duration.",
-                 '**4  Rivals.** Number of banks alone; slowest bank alone. On two-bank July payments, conversions and hour explain under 0.1%.'],
+                ['**1  Hypotheses.** Duration grows with the number of banks, depends on which banks are on the route, or on the slowest bank.',
+                 f'**2  Baseline.** The number of banks alone: {P.r2(P.cnt):.1f}% of the differences explained.',
+                 f"**3  Bank times.** One time per bank, fitted before July ({P.nums['banks_with_fitted_time']:,} banks); rivals: slowest bank, conversions, hour.",
+                 "**4  July check.** Add up each July payment's bank times; compare with the recorded duration.",
+                 f'**5  The rule.** Duration = the sum of its banks\' times, plus a fixed delay for 1 neighbouring pair in {round(100 / P.pair_pct)}.'],
                 f'{P.r2(P.bsum):.1f}%  against  {P.r2(P.cnt):.1f}%',
                 f'of the differences in July duration explained: bank times against the baseline, the number of banks. Within 30 seconds: {P.w30(P.bsum):.1f}% against {P.w30(P.cnt):.1f}%.',
                 ['holds'], 'bank times learned before July',

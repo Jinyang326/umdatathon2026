@@ -19,8 +19,8 @@
 <text x="195.06" y="221.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">137 of 203</text>
 <rect x="18.00" y="227.33" width="338.40" height="13.00" rx="3" fill="#E8780A"/>
 <text x="363.40" y="236.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">67.5%</text>
-<text x="18.00" y="267.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Payment errors (typing, duplicate, recall)</text>
-<text x="278.13" y="267.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">1 of 876</text>
+<text x="18.00" y="267.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Typing mistakes, duplicates and recalls</text>
+<text x="270.92" y="267.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">1 of 876</text>
 <rect x="18.00" y="273.33" width="2.00" height="13.00" rx="3" fill="#A3B1C6"/>
 <text x="27.00" y="282.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.11%</text>
 <text x="18.00" y="313.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>

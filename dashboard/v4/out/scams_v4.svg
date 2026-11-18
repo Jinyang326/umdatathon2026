@@ -20,13 +20,16 @@
 <text x="464.70" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">received</text>
 <text x="246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">scam money before</text>
 <text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
-<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">it is likely a scam; a romance scam is a</text>
-<text x="811.85" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">series</text>
-<text x="856.22" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of 2 to</text>
-<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">8 payments minutes apart, each about</text>
-<text x="808.03" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1.5 times</text>
-<text x="871.85" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the</text>
-<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">one before</text>
+<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">27.3%</text>
+<text x="609.59" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of them are scams (all July:</text>
+<text x="783.86" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">0.043%</text>
+<text x="831.34" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">); a</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">romance scam is a</text>
+<text x="687.37" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">series</text>
+<text x="731.74" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of 2 to 8, each about</text>
+<text x="863.29" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1.5</text>
+<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">times</text>
+<text x="606.46" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the last</text>
 <text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
 <text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">27.3%</text>
 <text x="969.59" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of flags are scams, 57.2% of scams</text>
@@ -59,8 +62,8 @@
 <text x="243.06" y="513.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">137 of 203</text>
 <rect x="66.00" y="519.33" width="338.40" height="13.00" rx="3" fill="#E8780A"/>
 <text x="411.40" y="528.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">67.5%</text>
-<text x="66.00" y="559.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Payment errors (typing, duplicate, recall)</text>
-<text x="326.13" y="559.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">1 of 876</text>
+<text x="66.00" y="559.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Typing mistakes, duplicates and recalls</text>
+<text x="318.92" y="559.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">1 of 876</text>
 <rect x="66.00" y="565.33" width="2.00" height="13.00" rx="3" fill="#A3B1C6"/>
 <text x="75.00" y="574.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.11%</text>
 <text x="66.00" y="605.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>

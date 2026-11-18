@@ -6,27 +6,24 @@
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Which rules build a payment, and how sure is each one?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">From the route and the accounts, ten groups of rules rebuild most of a July payment</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">One feature group per page, each with its insight and business rules. Each rule was learned on the payments before July and checked on the 2,899,279 July payments, against a baseline.</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">One feature group per page, each with its insight and business rules. Most rules were learned on the payments before July and checked on the 2,899,279 July payments, against a baseline.</text>
 <rect x="48.00" y="156.00" width="291.20" height="122.00" rx="8" fill="#FFFFFF"/>
 <text x="64.00" y="181.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">1  PARTIES</text>
-<text x="64.00" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">An account keeps its customer type and its</text>
-<text x="64.00" y="220.28" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">country</text>
+<text x="64.00" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">An account keeps its type and country</text>
 <text x="64.00" y="248.00" font-family="Arial, sans-serif" font-size="19" fill="#E8780A" font-weight="700" text-anchor="start">100% right</text>
 <text x="64.00" y="267.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">from the bank: 68.2%</text>
 <rect x="229.47" y="167.00" width="95.73" height="18.00" rx="8" fill="#0866FF"/>
 <text x="277.34" y="180.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
 <rect x="351.20" y="156.00" width="291.20" height="122.00" rx="8" fill="#FFFFFF"/>
 <text x="367.20" y="181.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">2  PARTY DETAILS</text>
-<text x="367.20" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">A sender&#x27;s details name the country of its</text>
-<text x="367.20" y="220.28" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">bank</text>
+<text x="367.20" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">A sender&#x27;s details name its bank&#x27;s country</text>
 <text x="367.20" y="248.00" font-family="Arial, sans-serif" font-size="19" fill="#E8780A" font-weight="700" text-anchor="start">100% right</text>
 <text x="367.20" y="267.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">receiver&#x27;s details: 0.98%</text>
 <rect x="579.12" y="167.00" width="49.28" height="18.00" rx="8" fill="#10243E"/>
 <text x="603.76" y="180.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT</text>
 <rect x="654.40" y="156.00" width="291.20" height="122.00" rx="8" fill="#FFFFFF"/>
 <text x="670.40" y="181.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">3  ROUTING</text>
-<text x="670.40" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">The first and the last bank fix Covered or</text>
-<text x="670.40" y="220.28" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">Indirect</text>
+<text x="670.40" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">First and last bank fix Covered or Indirect</text>
 <text x="670.40" y="248.00" font-family="Arial, sans-serif" font-size="19" fill="#E8780A" font-weight="700" text-anchor="start">100% right</text>
 <text x="670.40" y="267.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">always Indirect: 87.7%</text>
 <rect x="835.87" y="167.00" width="95.73" height="18.00" rx="8" fill="#0866FF"/>
@@ -154,6 +151,6 @@
 <text x="48.00" y="826.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">NOT RECOVERED</text>
 <text x="171.04" y="826.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">who pays whom; which round total a week gets; why a customer recalls a payment; what makes a pair of banks Covered.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps holding, not a blind test. Time: each country&#x27;s July total given. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">2023.</text>
+<text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Results are of three kinds (right, explained, found), never added into one number. July was seen while the rules were found: it tests whether a rule keeps holding, not a blind test. Time: each country&#x27;s July total given. Rate of the day: split by sender account, July included. Data: provided file of</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
 </svg>

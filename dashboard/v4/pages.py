@@ -75,7 +75,7 @@ PN = j(SRC2 / 'overview/data/page_numbers.json')
 # ================================================================ ROUTING
 NAMES = ['First bank alone', 'Last bank alone', 'First and second bank', "The two customers' own banks", 'First and last bank']
 def r_chart1(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '01  Only the pair of first and last bank never mixes the two types',
+    x, y = heading(p, x0, y0, w, '01  Only the pair of first and last bank never mixes types',
                    'Groups holding one type only; three banks or more, whole file.', 1)
     legend(p, x, y + 12, [(ORANGE, 'The rule'), (BLUE, 'Actual'), (SOFT, 'Baseline: type drawn at random')])
     gs = [(nm, [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']), 100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more'])],
@@ -185,7 +185,7 @@ page(OUT, 'currency_v4', 'CURRENCY',
       ('WHERE THE FILE DIFFERS FROM REALITY', 'A real bank can pass a foreign currency on unchanged; in the Swift workshop example the dollars stay in the US. '
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
-                 f'Why {100 - shares[0][1]:.1f}% of payments use another currency is **not yet explained**.')],
+                 f'Why {100 - shares[0][1]:.1f}% use another currency is **not yet explained**.')],
      '**Currency zone** = the countries that share one home currency, such as the euro area. '
      '**Real-world source:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
 
@@ -200,7 +200,7 @@ def a_chart1(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"No other column explains more: the receiver's country {AM['receiver_country_explains_percent']}%; type, banks, weekday and hour under 0.1% each.", 2)
 
 def a_chart2(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '02  Around the expected amount, payments scatter in a bell curve',
+    x, y = heading(p, x0, y0, w, '02  Around the expected amount: a bell curve',
                    f"Payments by distance from their expected amount, log scale ({BELL['payments']:,} payments, whole file).")
     legend(p, x, y + 12, [(BLUE, 'Payments in the file'), (ORANGE, 'Exact bell curve')])
     left, right, top, bottom = x + 6, x0 + w - 18, y + 34, y0 + h - 64
@@ -216,7 +216,7 @@ def a_chart2(p, x0, y0, w, h):
     p.poly(pts, ORANGE, 2.5)
     for e, lab in ((-2, '÷100'), (-1, '÷10'), (0, 'expected'), (1, '×10'), (2, '×100')):
         p.line(X(e), bottom, X(e), bottom + 5, GREY_T, 1); text(p, X(e), bottom + 18, lab, 11, GREY_T, anchor='middle')
-    caption(p, x0, y0, w, h, f"**{within8:.1f}%** lie within {10 ** sd:.0f} times of the expected amount. July: {jul_in}%, predicted {jul_pred}%.", 2)
+    caption(p, x0, y0, w, h, f"**{within8:.1f}%** lie within {10 ** sd:.0f} times of the expected amount. In July {jul_in}%, against {jul_pred}% predicted.", 2)
 
 def a_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  The country sets the level, not the currency: the euro countries run from 54 to 3,075 US dollars',
@@ -298,10 +298,10 @@ page(OUT, 'duration_v4', 'DURATION',
      f'The banks on the route, not their number, explain {r2(bsum):.1f}% of July durations',
      f'The number of banks alone explains {r2(cnt):.1f}%. A fast bank adds about {fast_s:.0f} seconds, a slow bank about {slow_m:.0f} minutes, and the times add up.',
      [('WHEN', 'its banks were **seen before July**'),
-      ('THEN', f'the **times of its banks add up**; 1 pair of neighbouring banks in {round(100 / pair_pct)} adds a fixed delay (typical {pair_med_m:.0f} min)'),
+      ('THEN', f'the **times of its banks add up**; 1 neighbouring pair in {round(100 / pair_pct)} adds a fixed delay, typically {pair_med_m:.0f} min'),
       ('JULY TEST', f'**{r2(bsum):.1f}% explained**; {w30(bsum):.1f}% within 30 seconds'),
       ('BASELINE', f'number of banks alone: {r2(cnt):.1f}% explained, {w30(cnt):.1f}% within 30 seconds')],
-     (['holds'], 'bank times learned before July'),
+     (['holds'], 'times learned before July'),
      [('duration_v4_chart_01', d_chart1), ('duration_v4_chart_02', d_chart2), ('duration_v4_chart_03', d_chart3)],
      [('OUR READING', 'Each bank takes its own time to check and pass a payment on, and the times add up along the route. A slow bank may batch payments or '
                       'run longer checks. **Another explanation:** a delay drawn per bank by the generator.'),
@@ -329,9 +329,9 @@ dup_prec = 100 * float(ov('Anomalies', 'Duplicate groups: labelled share of flag
 pp = ov('Anomalies', 'Prior pool labelled-scam share'); pool_prec, scam_base = 100 * float(pp['value']), 100 * float(pp['baseline'])   # July payments to a listed account that are scams; scams among all July payments
 
 STEPS = [  # in the order a payment is built (slide 15): group, rule, number, compared with, tags
-    ('Parties', 'An account keeps its customer type and its country', '100% right', f'from the bank: {parties_guess:.1f}%', ['holds']),
-    ('Party details', "A sender's details name the country of its bank", '100% right', f"receiver's details: {party_guess:.2f}%", ['exact']),
-    ('Routing', 'The first and the last bank fix Covered or Indirect', '100% right', f"always Indirect: {JT['always_indirect_percent']}%", ['exact', 'holds']),
+    ('Parties', 'An account keeps its type and country', '100% right', f'from the bank: {parties_guess:.1f}%', ['holds']),
+    ('Party details', "A sender's details name its bank's country", '100% right', f"receiver's details: {party_guess:.2f}%", ['exact']),
+    ('Routing', 'First and last bank fix Covered or Indirect', '100% right', f"always Indirect: {JT['always_indirect_percent']}%", ['exact', 'holds']),
     ('Institutions', "The customer's bank is missing at each end in 1 route in 20", f"{100 * float(s_miss['value']):.2f}% / {100 * float(r_miss['value']):.2f}%",
      f"before July: {100 * float(s_miss['baseline']):.2f}% / {100 * float(r_miss['baseline']):.2f}%", ['holds']),
     ('Currency', 'One conversion each time the route enters another currency zone', f'{conv_share:.4f}% right', f'number of banks alone: {conv_guess:.1f}%', ['holds']),
@@ -349,7 +349,7 @@ def overview():
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
     text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)
-    text(p, 48, 141, f'One feature group per page, each with its insight and business rules. Each rule was learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
+    text(p, 48, 141, f'One feature group per page, each with its insight and business rules. Most rules were learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
     # the story: ten steps in the order a payment is built
     W5 = (1504 - 4 * 12) / 5; T0 = 156; CARD = 122
     SHORT = {'exact': 'EXACT', 'holds': 'HOLDS IN JULY'}
@@ -386,8 +386,8 @@ def overview():
     x = text(p, 48, FY - 12, 'NOT RECOVERED', 11.5, TEAL, True)
     text(p, x + 14, FY - 12, 'who pays whom; which round total a week gets; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY, fit=1552 - x - 14)
     p.line(48, FY, 1552, FY, RULE, 1)
-    para(p, 48, FY + 18, 'Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps '
-         'holding, not a blind test. Time: each country\'s July total given. ' + FILE_SRC, 1504, 10, 12.6, GREY_T, max_lines=2)
+    para(p, 48, FY + 18, 'Results are of three kinds (right, explained, found), never added into one number. July was seen while the rules were found: it tests whether a rule keeps '
+         'holding, not a blind test. Time: each country\'s July total given. Rate of the day: split by sender account, July included. ' + FILE_SRC, 1504, 10, 12.6, GREY_T, max_lines=2)
     p.save(1.5)
     assert not PROBLEMS, 'text does not fit:\n' + '\n'.join(sorted(set(PROBLEMS)))
     print(OUT / 'overview_v4.png', '| words on the page:', sum(len(s.split()) for s in WORDS)); WORDS.clear()

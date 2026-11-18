@@ -28,8 +28,7 @@
 <text x="832.09" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; it keeps</text>
 <text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">its</text>
 <text x="583.89" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">bank</text>
-<text x="620.46" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">unless it is a receiver number that is not an</text>
-<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">IBAN</text>
+<text x="616.57" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, except non-IBAN receiver numbers</text>
 <text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
 <text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1,640,094 of 1,640,094</text>
 <text x="1075.45" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">receiver countries</text>
@@ -79,23 +78,22 @@
 <text x="481.54" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">text</text>
 <text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">of the details is the contrast: it changes.</text>
 <rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 In July, the account, not its bank, gives the receiver&#x27;s</text>
-<text x="575.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">country</text>
-<text x="575.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">1,640,094 July receiver records of accounts seen before July: share given the</text>
-<text x="575.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">right country.</text>
-<rect x="575.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="591.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="693.77" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="709.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baselines (simpler rules)</text>
-<text x="575.00" y="442.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The account&#x27;s earlier payments</text>
-<rect x="575.00" y="448.67" width="401.14" height="26.00" rx="3" fill="#E8780A"/>
-<text x="983.14" y="471.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
-<text x="575.00" y="512.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The most common country at its bank</text>
-<rect x="575.00" y="518.67" width="273.57" height="26.00" rx="3" fill="#A3B1C6"/>
-<text x="855.57" y="541.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">68.2%</text>
-<text x="575.00" y="582.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The most common country in its bank&#x27;s country</text>
-<rect x="575.00" y="588.67" width="266.38" height="26.00" rx="3" fill="#A3B1C6"/>
-<text x="848.38" y="611.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">66.4%</text>
+<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 In July, the account, not its bank, gives the country</text>
+<text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">1,640,094 July receiver records of accounts seen before July: share given the</text>
+<text x="575.00" y="359.83" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">right country.</text>
+<rect x="575.00" y="380.17" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="591.00" y="389.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="693.77" y="380.17" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="709.77" y="389.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baselines (simpler rules)</text>
+<text x="575.00" y="422.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The account&#x27;s earlier payments</text>
+<rect x="575.00" y="428.17" width="401.14" height="26.00" rx="3" fill="#E8780A"/>
+<text x="983.14" y="450.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<text x="575.00" y="492.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The most common country at its bank</text>
+<rect x="575.00" y="498.17" width="273.57" height="26.00" rx="3" fill="#A3B1C6"/>
+<text x="855.57" y="520.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">68.2%</text>
+<text x="575.00" y="562.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The most common country in its bank&#x27;s country</text>
+<rect x="575.00" y="568.17" width="266.38" height="26.00" rx="3" fill="#A3B1C6"/>
+<text x="848.38" y="590.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">66.4%</text>
 <text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">For a sender all three ways are right: a sender&#x27;s details name the country of</text>
 <text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">its bank (see Party details).</text>
 <rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
@@ -105,7 +103,7 @@
 <rect x="1084.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="1100.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: never at more than one bank</text>
 <rect x="1330.63" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="1346.63" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Receiver numbers that are not IBANs</text>
+<text x="1346.63" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Non-IBAN receiver numbers</text>
 <text x="1084.00" y="421.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver, other account number</text>
 <text x="1290.67" y="421.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">61,606 of 301,278</text>
 <rect x="1084.00" y="427.33" width="273.42" height="18.00" rx="3" fill="#0866FF"/>

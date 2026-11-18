@@ -6,14 +6,13 @@
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">When in the week are payments sent?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">One weekly pattern, moved by whole hours for each country, explains 99.9%</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">That is the share of the differences between hourly July numbers by country (without the move: 77.0%). Each week holds a round number of payments; the 8 largest sender countries follow its level within 0.016.</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">That is the share of the differences between hourly July numbers by country (without the move: 77.0%). Each week&#x27;s count lies close to a round total; the 8 largest sender countries follow its level within 0.016.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
 <text x="119.77" y="210.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
-<text x="68.00" y="236.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">patterns, moves and week</text>
-<text x="68.00" y="251.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">boundary learned before</text>
-<text x="68.00" y="266.55" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">July</text>
+<text x="68.00" y="236.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">patterns, moves and weeks</text>
+<text x="68.00" y="251.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">learned before July</text>
 <text x="246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
 <text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a payment is sent from a</text>
 <text x="403.18" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">sender country</text>
@@ -23,13 +22,14 @@
 <text x="838.32" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, moved</text>
 <text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">by</text>
 <text x="584.68" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">whole hours</text>
-<text x="671.01" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">per country; each week holds a</text>
-<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">round total</text>
+<text x="671.01" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">per country; each week&#x27;s count is</text>
+<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">close to a</text>
+<text x="629.81" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">round total</text>
 <text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
 <text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">99.9%</text>
 <text x="969.59" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of hourly differences explained (102</text>
-<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">countries); July weeks within 0.19% of a round</text>
-<text x="926.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">total</text>
+<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">countries); each July week within 0.19% of its</text>
+<text x="926.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">round total</text>
 <text x="1246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
 <text x="1246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the same pattern without the move: 77.0%</text>
 <line x1="230.00" y1="170.00" x2="230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
@@ -86,7 +86,7 @@
 <line x1="88.00" y1="576.96" x2="516.00" y2="576.96" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="66.00" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Full weeks only. Before July 3.17; each July week 3.09 to 3.42.</text>
 <rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Each week holds a round number of payments</text>
+<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Each week&#x27;s count lies close to a round total</text>
 <text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Thousands of payments per week; week boundary chosen before July.</text>
 <rect x="575.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="591.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: round target</text>
@@ -191,9 +191,9 @@
 <text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">People and firms pay in working hours on working days, and each country&#x27;s</text>
 <text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">working day starts at its own hour.</text>
 <text x="266.14" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="399.76" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator fills</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">each week with a round number of payments from one weekly template,</text>
-<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">moved per country.</text>
+<text x="399.76" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator aims</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">each week at a round number of payments and fills it from one weekly</text>
+<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">template, moved per country.</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The Fedwire Funds Service does not run on Saturdays or Sundays (Federal</text>

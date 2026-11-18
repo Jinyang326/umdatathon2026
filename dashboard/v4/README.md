@@ -37,7 +37,7 @@ cd dashboard/v4
 python build_dashboards.py
 ```
 
-The build needs reportlab, pypdfium2 and pypdf. It writes one PDF, PNG and SVG for each page and each chart into `out/`, then merges the pages. A text that does not fit its room stops the build.
+The build needs reportlab, pypdfium2, pypdf and pdfplumber. It writes one PDF, PNG and SVG for each page and each chart into `out/`, then merges the pages and makes every printed web address clickable (`link_urls.py`, rules 2.5: APA with the URL embedded). A text that does not fit its room stops the build.
 
 ## Where the numbers come from
 

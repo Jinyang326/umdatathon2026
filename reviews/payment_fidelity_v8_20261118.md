@@ -1,13 +1,13 @@
 # V8 payment reconstruction: the weekly rule
 
-V8 adds the weekly rule (R022) to the frozen V7 model and refits how often a scam payment on a long route keeps a Covered receiver. Each week of the generated file now holds a round number of payments, and the 13 weekly totals add up to the file size. Where July's payments fall is closer to the source: the largest gap in the July weekday mix falls from 3.52–3.56 to 0.22–0.24 percentage points on the three seeds, and the day-by-day distance from 12.72–12.77 to 10.36–10.38. All 26 structural checks pass and all 44 distribution comparisons stay within their limits on every run. The benchmark compares **10 million fresh payments per seed**, with seeds 2026, 7 and 42, against V7 runs with the same seeds. All fitting uses payments before 1 July 2023. July was already explored, so July is a consistency check, not a blind test.
+V8 adds the weekly rule (R022) to the frozen V7 model and refits how often a scam payment on a long route keeps a Covered receiver. Each week of the generated file now holds a round number of payments, and the 13 weekly totals add up to the file size. Where July's payments fall is closer to the source: the total variation of the July weekday mix falls from 3.52–3.56 to 0.22–0.24 percentage points on the three seeds, and the day-by-day distance from 12.72–12.77 to 10.36–10.38. All 26 structural checks pass and all 44 distribution comparisons stay within their limits on every run. The benchmark compares **10 million fresh payments per seed**, with seeds 2026, 7 and 42, against V7 runs with the same seeds. All fitting uses payments before 1 July 2023. July was already explored, so July is a consistency check, not a blind test.
 
 ## What changed in fresh payments
 
 | Measure | Source | V7, three seeds | V8, three seeds |
 |---|---:|---:|---:|
 | July share of all payments | 28.99% | 32.47–32.50% | 28.97–29.01% |
-| July weekday mix: largest gap | 0 pp | 3.52–3.56 pp | 0.22–0.24 pp |
+| July weekday mix: total variation | 0 pp | 3.52–3.56 pp | 0.22–0.24 pp |
 | July day-by-day distance (total variation) | 0 pp | 12.72–12.77 pp | 10.36–10.38 pp |
 | Day-by-day distance before July | 0 pp | 0.11–0.14 pp | 0.11–0.13 pp |
 | July hour of day: largest gap | 0 pp | 0.61–0.64 pp | 0.50–0.54 pp |
@@ -21,7 +21,7 @@ V8 adds the weekly rule (R022) to the frozen V7 model and refits how often a sca
 
 The total variation distance is half the sum of the absolute differences between two distributions, in percentage points. July measures use the payments from 1 July. [Seed 2026](../outputs/generation_v8/report-final-2026.json) · [Seed 7](../outputs/generation_v8/report-final-7.json) · [Seed 42](../outputs/generation_v8/report-final-42.json) · [Scorecard](../outputs/generation_v8/scorecard.json)
 
-**Reading the July share.** With the file size given, July's share is arithmetic: 10,000,000 payments minus the 7,100,721 observed before July leaves 2,899,279, exactly the source's July count. V7 could reach the same share only in a separate scenario that is told the full-period total. That V7 scenario still has a July weekday gap of 3.53 points and a day-by-day distance of 12.76. The weekly rule brings these to 0.23 and 10.36 with the same total. The gain is therefore in where July's payments fall, not in how many there are. [V8 with a supplied total](../outputs/generation_v8/report-final-known-total.json)
+**Reading the July share.** With the file size given, July's share is arithmetic: 10,000,000 payments minus the 7,100,721 observed before July leaves 2,899,279, exactly the source's July count. V7 could reach the same share only in a separate scenario that is told the full-period total. That V7 scenario still has a July weekday total variation of 3.53 points and a day-by-day distance of 12.76. The weekly rule brings these to 0.23 and 10.36 with the same total. The gain is therefore in where July's payments fall, not in how many there are. [V8 with a supplied total](../outputs/generation_v8/report-final-known-total.json)
 
 ## How the weekly rule is applied
 

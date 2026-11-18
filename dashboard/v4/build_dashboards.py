@@ -8,3 +8,4 @@ target = pages.OUT / 'UMDAC_2026_PEARSEN_dashboards.pdf'
 wr.add_metadata({'/Title': 'UMDAC Datathon 2026, Swift payments: dashboards of Team PEARSEN', '/Author': 'Team PEARSEN: Eugene, Jinyang, Wee Ming',
                  '/Subject': 'Reconstructed business rules of the provided payment file'})
 wr.write(str(target)); print(target, len(ORDER), 'pages')
+import link_urls; link_urls.main([str(target)])      # every printed web address becomes clickable

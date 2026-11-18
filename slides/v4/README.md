@@ -22,9 +22,9 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 Each group slide has the same parts:
 
 - the business question;
-- "How we found and tested it", in four steps;
+- "How we found and tested it", in five steps that follow the loop of slide 3: hypotheses, baseline, the test, the July check, and the rule itself (when, then, what it does not cover);
 - a result box with the confidence chips;
-- two native PowerPoint charts, each against a baseline or a rival, with one colour key beside "Evidence" (orange: our rule; grey: baseline, rival or comparison; blue: the file, listed only where a chart shows the file) and, for two series, a legend row in the order of the bars;
+- two native PowerPoint charts, each against a baseline or a rival, each with its own colour key naming only the colours that chart draws (orange: our rule; grey: baseline, rival or comparison; blue: the file) and, for two series, a legend row in the order of the bars;
 - three boxes: our reading (ending with an alternative that the data rules out), where the file differs from reality, and limits;
 - a footer naming the dashboard page its numbers come from ("Time dashboard, page 9") and the outside sources. The data is stated once, on slide 3. No notebook, file, repository or rule number is named: a judge can only check what is in the submission (rubric 3.2).
 
@@ -35,7 +35,7 @@ cd slides/v4
 python slides_more.py
 ```
 
-The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. For slide 15 it reads `outputs/generation_v4`, `generation_v5` and `generation_v6` (`seed-*.json`) `outputs/generation_v7` (`city-*.json`, the three matched release runs) and `outputs/generation_v8` (`report-final-*.json`, the three matched V8 runs). The PDF is exported from the PPTX with LibreOffice.
+The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. For slide 15 it reads `outputs/generation_v4`, `generation_v5` and `generation_v6` (`seed-*.json`) `outputs/generation_v7` (`city-*.json`, the three matched release runs) and `outputs/generation_v8` (`report-final-*.json`, the three matched V8 runs). The PDF is exported from the PPTX with LibreOffice; then `python ../../dashboard/v4/link_urls.py out/UMDAC_2026_PEARSEN_slides.pdf` makes every printed web address clickable.
 
 ## Review of 18 November
 
@@ -48,6 +48,12 @@ The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v
 
 ## V8 on slide 15 (18 November, evening)
 
-- Step 6 is generator version 8: round weekly totals that add up to the file size (R022), and fewer Covered routes for scams. Two rows were added (July weekday gap, July share of payments); the row on receiver IBANs with the wrong country, zero since Step 3, was removed to make room.
+- Step 6 is generator version 8: round weekly totals that add up to the file size (R022), and fewer Covered routes for scams. Two rows were added (July weekday total variation, July share of payments); the row on receiver IBANs with the wrong country, zero since Step 3, was removed to make room.
 - The reading says that July's share follows from the file size, and that the gain is where July's payments fall.
 
+## Review of 18 November, night
+
+- Slide 15: "Payments on a recurring pair" (the share counts every payment on a pair used twice or more); "July weekdays: total variation" (half the sum of the weekday differences, not a largest gap); Step 6 amount groups on the 432 groups both steps share (397 against 401); the reading compares steps 5 and 6 given the same file size; the footer says the equal July split was chosen after a random split did worse on July.
+- Weekly rule: each week's count lies close to a round total (within 0.39% before July, 0.19% in July); no count is an exact multiple of 50,000.
+- Slide 1 and the Overview: most rules, not every rule, were learned before July (the rate of the day and the hourly check use July).
+- Scams: 27.3% of flagged payments are scams (all July: 0.043%), not "likely a scam"; recalls are customer requests with no recorded reason, not payment errors.

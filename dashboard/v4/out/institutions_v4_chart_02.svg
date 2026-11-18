@@ -1,27 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
 <rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
-<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The two ends are independent, and July repeats the</text>
-<text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">share</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of payments without a label. The two groups use different scales.</text>
-<rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="86.74" y="91.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="102.74" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July; both: independent ends</text>
-<text x="18.00" y="131.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Both banks missing: actual, and if the ends were independent</text>
-<rect x="18.00" y="138.33" width="320.13" height="16.00" rx="3" fill="#0866FF"/>
-<text x="345.13" y="151.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.245%</text>
-<rect x="18.00" y="157.33" width="322.75" height="16.00" rx="3" fill="#E8780A"/>
-<text x="347.75" y="170.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.247%</text>
-<text x="18.00" y="211.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender&#x27;s bank missing: July, and before July</text>
-<rect x="18.00" y="218.33" width="325.02" height="16.00" rx="3" fill="#0866FF"/>
-<text x="350.02" y="231.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
-<rect x="18.00" y="237.33" width="324.07" height="16.00" rx="3" fill="#E8780A"/>
-<text x="349.07" y="250.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
-<text x="18.00" y="285.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver&#x27;s bank missing: July, and before July</text>
-<rect x="18.00" y="292.33" width="323.97" height="16.00" rx="3" fill="#0866FF"/>
-<text x="348.97" y="305.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
-<rect x="18.00" y="311.33" width="325.02" height="16.00" rx="3" fill="#E8780A"/>
-<text x="350.02" y="324.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
+<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Two independent ends; July repeats the share</text>
+<text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of payments without a label. The two groups use different scales.</text>
+<rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="86.74" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="102.74" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July; both: independent ends</text>
+<text x="18.00" y="110.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Both banks missing: actual, and if the ends were independent</text>
+<rect x="18.00" y="117.83" width="320.13" height="16.00" rx="3" fill="#0866FF"/>
+<text x="345.13" y="131.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.245%</text>
+<rect x="18.00" y="136.83" width="322.75" height="16.00" rx="3" fill="#E8780A"/>
+<text x="347.75" y="150.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.247%</text>
+<text x="18.00" y="190.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender&#x27;s bank missing: July, and before July</text>
+<rect x="18.00" y="197.83" width="325.02" height="16.00" rx="3" fill="#0866FF"/>
+<text x="350.02" y="211.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
+<rect x="18.00" y="216.83" width="324.07" height="16.00" rx="3" fill="#E8780A"/>
+<text x="349.07" y="230.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
+<text x="18.00" y="264.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver&#x27;s bank missing: July, and before July</text>
+<rect x="18.00" y="271.83" width="323.97" height="16.00" rx="3" fill="#0866FF"/>
+<text x="348.97" y="285.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
+<rect x="18.00" y="290.83" width="325.02" height="16.00" rx="3" fill="#E8780A"/>
+<text x="350.02" y="304.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
 <text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">When the sender&#x27;s bank is missing, the route starts at a bank in another</text>
 <text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">country in 95.2% of payments.</text>
 </svg>

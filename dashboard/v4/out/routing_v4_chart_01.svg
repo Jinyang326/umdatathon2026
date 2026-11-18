@@ -1,44 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
 <rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
-<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Only the pair of first and last bank never mixes the two</text>
-<text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">types</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Groups holding one type only; three banks or more, whole file.</text>
-<rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule</text>
-<rect x="97.86" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="113.86" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="166.60" y="91.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="182.60" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: type drawn at random</text>
-<text x="18.00" y="129.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First bank alone</text>
-<text x="125.69" y="129.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">7,263 groups</text>
-<rect x="18.00" y="136.33" width="181.29" height="11.00" rx="3" fill="#0866FF"/>
-<text x="206.29" y="144.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">46.2%</text>
-<rect x="18.00" y="150.33" width="63.20" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="88.20" y="158.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">16.1%</text>
-<text x="18.00" y="179.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Last bank alone</text>
-<text x="124.25" y="179.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">7,109 groups</text>
-<rect x="18.00" y="186.33" width="100.91" height="11.00" rx="3" fill="#0866FF"/>
-<text x="125.91" y="194.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">25.7%</text>
-<rect x="18.00" y="200.33" width="67.71" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="92.71" y="208.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">17.3%</text>
-<text x="18.00" y="229.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First and second bank</text>
-<text x="163.97" y="229.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">431,525 groups</text>
-<rect x="18.00" y="236.33" width="310.73" height="11.00" rx="3" fill="#0866FF"/>
-<text x="335.73" y="244.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">79.3%</text>
-<rect x="18.00" y="250.33" width="238.28" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="263.28" y="258.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">60.8%</text>
-<text x="18.00" y="279.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The two customers&#x27; own banks</text>
-<text x="218.35" y="279.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">332,241 groups</text>
-<rect x="18.00" y="286.33" width="368.11" height="11.00" rx="3" fill="#0866FF"/>
-<text x="393.11" y="294.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">93.9%</text>
-<rect x="18.00" y="300.33" width="220.53" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="245.53" y="308.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">56.3%</text>
-<text x="18.00" y="329.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First and last bank</text>
-<text x="140.86" y="329.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule</text>
-<rect x="18.00" y="336.33" width="392.00" height="11.00" rx="3" fill="#E8780A"/>
-<text x="417.00" y="344.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
-<rect x="18.00" y="350.33" width="216.26" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="241.26" y="358.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">55.2%</text>
+<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Only the pair of first and last bank never mixes types</text>
+<text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Groups holding one type only; three banks or more, whole file.</text>
+<rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule</text>
+<rect x="97.86" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="113.86" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="166.60" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="182.60" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: type drawn at random</text>
+<text x="18.00" y="108.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First bank alone</text>
+<text x="125.69" y="108.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">7,263 groups</text>
+<rect x="18.00" y="115.83" width="181.29" height="11.00" rx="3" fill="#0866FF"/>
+<text x="206.29" y="124.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">46.2%</text>
+<rect x="18.00" y="129.83" width="63.20" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="88.20" y="138.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">16.1%</text>
+<text x="18.00" y="158.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Last bank alone</text>
+<text x="124.25" y="158.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">7,109 groups</text>
+<rect x="18.00" y="165.83" width="100.91" height="11.00" rx="3" fill="#0866FF"/>
+<text x="125.91" y="174.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">25.7%</text>
+<rect x="18.00" y="179.83" width="67.71" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="92.71" y="188.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">17.3%</text>
+<text x="18.00" y="208.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First and second bank</text>
+<text x="163.97" y="208.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">431,525 groups</text>
+<rect x="18.00" y="215.83" width="310.73" height="11.00" rx="3" fill="#0866FF"/>
+<text x="335.73" y="224.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">79.3%</text>
+<rect x="18.00" y="229.83" width="238.28" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="263.28" y="238.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">60.8%</text>
+<text x="18.00" y="258.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The two customers&#x27; own banks</text>
+<text x="218.35" y="258.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">332,241 groups</text>
+<rect x="18.00" y="265.83" width="368.11" height="11.00" rx="3" fill="#0866FF"/>
+<text x="393.11" y="274.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">93.9%</text>
+<rect x="18.00" y="279.83" width="220.53" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="245.53" y="288.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">56.3%</text>
+<text x="18.00" y="308.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First and last bank</text>
+<text x="140.86" y="308.83" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule</text>
+<rect x="18.00" y="315.83" width="392.00" height="11.00" rx="3" fill="#E8780A"/>
+<text x="417.00" y="324.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="18.00" y="329.83" width="216.26" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="241.26" y="338.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">55.2%</text>
 <text x="18.00" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Every other grouping leaves groups with</text>
 <text x="253.57" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">both types</text>
 <text x="319.30" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">.</text>

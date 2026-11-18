@@ -117,12 +117,22 @@ def legend_row(s, x, y, w, items, size=10):
         text(s, cx + 0.16, cy, tw + 0.08, name, size, INK); cx += need
     return cy + 0.24
 
-def bars(s, x, y, w, h, cats, series, labels, vmax=100, legend=True, gap=55):
-    """series: [(name, values, colour, {point index: colour})]; labels: per series, the shown text of each bar."""
+ROLE_COLOURS = [('Our rule', ORANGE, (ORANGE, 'F3C08A')), ('Baseline, rival or comparison', GREY, (GREY,)), ('The file', BLUE, (BLUE, '8DB4FF'))]
+
+def role_key(cols):
+    """The colour key of one chart: only the roles whose colours the chart draws."""
+    return [(name, col) for name, col, shades in ROLE_COLOURS if any(c in shades for c in cols)]
+
+def bars(s, x, y, w, h, cats, series, labels, vmax=100, legend=True, gap=55, key=False):
+    """series: [(name, values, colour, {point index: colour})]; labels: per series, the shown text of each bar.
+    key: for a one-series chart, a colour key above the chart naming only the roles it draws."""
     cd = CategoryChartData(); cd.categories = cats
     for name, vals, *_ in series: cd.add_series(name, vals)
     if legend and len(series) > 1:
         ly = legend_row(s, x + 0.12, y, w - 0.24, [(name, col) for name, _, col, *_ in series]); h -= ly - y; y = ly
+    elif key:
+        cols = [c for _, _, col, *extra in series for c in [col] + list((extra[0] if extra else {}).values())]
+        ly = legend_row(s, x + 0.12, y, w - 0.24, role_key(cols)); h -= ly - y; y = ly
     ch = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
     ch.has_title = False; ch.font.size = Pt(10); ch.font.name = 'Arial'; ch.font.color.rgb = RGBColor.from_string(INK)
     plot = ch.plots[0]; plot.gap_width = gap; plot.overlap = -8 if len(series) > 1 else 0; plot.vary_by_categories = False
@@ -134,7 +144,7 @@ def bars(s, x, y, w, h, cats, series, labels, vmax=100, legend=True, gap=55):
         for i, lab in enumerate(labs):
             if not lab: continue
             dl = ser.points[i].data_label; dl.position = XL_LABEL_POSITION.OUTSIDE_END
-            tf = dl.text_frame; tf.text = lab; r = tf.paragraphs[0].runs[0]
+            tf = dl.text_frame; tf.text = lab; tf.word_wrap = False; r = tf.paragraphs[0].runs[0]   # a label never wraps (99.9996% stays on one line)
             zero_rule = vals[i] == 0 and over.get(i, col) == ORANGE          # a rule value of 0 has no bar: show it by its label
             r.font.size = Pt(10); r.font.bold = True; r.font.color.rgb = RGBColor.from_string(ORANGE if zero_rule else INK)
     va = ch.value_axis; va.maximum_scale = vmax; va.minimum_scale = 0; va.visible = False; va.has_major_gridlines = False

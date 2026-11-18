@@ -24,9 +24,8 @@
 <text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a sender&#x27;s country is</text>
 <text x="697.84" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">its bank&#x27;s country</text>
 <text x="817.09" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; a receiver&#x27;s</text>
-<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">is fixed per account; a long line is</text>
-<text x="776.12" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">cut after 33</text>
-<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">characters</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">is fixed per account; long lines are</text>
+<text x="781.56" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">cut after 33</text>
 <text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
 <text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the cut fits</text>
 <text x="993.70" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">244,780 of 244,780</text>
@@ -65,8 +64,7 @@
 <text x="66.00" y="648.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">6,084,595 of 6,084,595 sender details; 59,826 of 6,107,358 receiver details.</text>
 <text x="66.00" y="665.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Each of the 1,758,638 receiver accounts names</text>
 <text x="344.95" y="665.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">one country</text>
-<text x="422.95" y="665.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">in all its</text>
-<text x="66.00" y="682.67" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">payments.</text>
+<text x="422.95" y="665.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">every time.</text>
 <rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Bank countries from Z to A meet receiver countries</text>
 <text x="575.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">from A to Z</text>
@@ -160,45 +158,44 @@
 <text x="799.02" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">0.66</text>
 <text x="824.32" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">; after shuffling the countries: 0.00.</text>
 <rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Only a cut after 33 characters fits every name and</text>
-<text x="1084.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">address</text>
-<text x="1084.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Checked blocks that do not fit, by the place where a long line is cut.</text>
-<rect x="1084.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="1100.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Cut after 33 (the rule)</text>
-<rect x="1236.80" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="1252.80" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other places</text>
+<text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Only a cut after 33 characters fits every block</text>
+<text x="1084.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Checked blocks that do not fit, by the place where a long line is cut.</text>
+<rect x="1084.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="1100.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Cut after 33 (the rule)</text>
+<rect x="1236.80" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="1252.80" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other places</text>
 <line x1="1130.00" y1="600.00" x2="1534.00" y2="600.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="1122.00" y="604.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0</text>
-<line x1="1130.00" y1="540.11" x2="1534.00" y2="540.11" stroke="#D9E3E7" stroke-width="1"/>
-<text x="1122.00" y="544.11" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">20k</text>
-<line x1="1130.00" y1="480.22" x2="1534.00" y2="480.22" stroke="#D9E3E7" stroke-width="1"/>
-<text x="1122.00" y="484.22" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">40k</text>
-<line x1="1130.00" y1="420.33" x2="1534.00" y2="420.33" stroke="#D9E3E7" stroke-width="1"/>
-<text x="1122.00" y="424.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">60k</text>
-<rect x="1155.00" y="457.09" width="34.00" height="142.91" rx="2" fill="#A3B1C6"/>
-<text x="1172.00" y="452.09" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">47.7k</text>
+<line x1="1130.00" y1="533.28" x2="1534.00" y2="533.28" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1122.00" y="537.28" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">20k</text>
+<line x1="1130.00" y1="466.56" x2="1534.00" y2="466.56" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1122.00" y="470.56" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">40k</text>
+<line x1="1130.00" y1="399.83" x2="1534.00" y2="399.83" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1122.00" y="403.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">60k</text>
+<rect x="1155.00" y="440.78" width="34.00" height="159.22" rx="2" fill="#A3B1C6"/>
+<text x="1172.00" y="435.78" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">47.7k</text>
 <text x="1172.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">32</text>
 <rect x="1193.00" y="600.00" width="34.00" height="1.50" rx="2" fill="#E8780A"/>
 <text x="1210.00" y="595.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">0</text>
 <text x="1210.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="middle">33</text>
-<rect x="1231.00" y="559.91" width="34.00" height="40.09" rx="2" fill="#A3B1C6"/>
-<text x="1248.00" y="554.91" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">13.4k</text>
+<rect x="1231.00" y="555.34" width="34.00" height="44.66" rx="2" fill="#A3B1C6"/>
+<text x="1248.00" y="550.34" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">13.4k</text>
 <text x="1248.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">34</text>
-<rect x="1269.00" y="445.98" width="34.00" height="154.02" rx="2" fill="#A3B1C6"/>
-<text x="1286.00" y="440.98" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">51.4k</text>
+<rect x="1269.00" y="428.41" width="34.00" height="171.59" rx="2" fill="#A3B1C6"/>
+<text x="1286.00" y="423.41" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">51.4k</text>
 <text x="1286.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">35</text>
 <text x="1231.00" y="632.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="middle">Business names (851,993)</text>
-<rect x="1357.00" y="482.22" width="34.00" height="117.78" rx="2" fill="#A3B1C6"/>
-<text x="1374.00" y="477.22" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">39.3k</text>
+<rect x="1357.00" y="468.78" width="34.00" height="131.22" rx="2" fill="#A3B1C6"/>
+<text x="1374.00" y="463.78" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">39.3k</text>
 <text x="1374.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">32</text>
 <rect x="1395.00" y="600.00" width="34.00" height="1.50" rx="2" fill="#E8780A"/>
 <text x="1412.00" y="595.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">0</text>
 <text x="1412.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="middle">33</text>
-<rect x="1433.00" y="480.10" width="34.00" height="119.90" rx="2" fill="#A3B1C6"/>
-<text x="1450.00" y="475.10" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">40.0k</text>
+<rect x="1433.00" y="466.42" width="34.00" height="133.58" rx="2" fill="#A3B1C6"/>
+<text x="1450.00" y="461.42" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">40.0k</text>
 <text x="1450.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">34</text>
-<rect x="1471.00" y="475.39" width="34.00" height="124.61" rx="2" fill="#A3B1C6"/>
-<text x="1488.00" y="470.39" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">41.6k</text>
+<rect x="1471.00" y="461.17" width="34.00" height="138.83" rx="2" fill="#A3B1C6"/>
+<text x="1488.00" y="456.17" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">41.6k</text>
 <text x="1488.00" y="615.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">35</text>
 <text x="1433.00" y="632.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="middle">Addresses (1,885,225)</text>
 <text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Example: a line states 40 characters and character 33 is a space; the line is</text>
