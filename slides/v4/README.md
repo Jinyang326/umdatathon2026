@@ -9,7 +9,7 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 | 3 | The method loop, the three kinds of result and the confidence tags |
 | 4 | Data problems and decisions |
 | 5 to 14 | One slide per feature group, in the order of slide 1 and the Overview: Parties, Party details, Routing, Institutions, Currency, Amounts, Time, Duration, Scams, Payment errors |
-| 15 | The generated file: original against Steps 1 to 4 (generator versions 3 to 6, seed 2026), and the currency match by step |
+| 15 | The generated file: original against Steps 1 to 5 (generator versions 3 to 7, seed 2026), and the currency match by step |
 | 16 | What we rejected, and what is still open |
 | 17 | Conclusion and proposed uses |
 | 18 | Tools, code and limits |
@@ -35,7 +35,7 @@ cd slides/v4
 python slides_more.py
 ```
 
-The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. For slide 16 it reads `outputs/generation_v4`, `generation_v5` and `generation_v6` (`seed-*.json`). The PDF is exported from the PPTX with LibreOffice.
+The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. For slide 15 it reads `outputs/generation_v4`, `generation_v5` and `generation_v6` (`seed-*.json`) and `outputs/generation_v7` (`city-*.json`, the three matched release runs). The PDF is exported from the PPTX with LibreOffice.
 
 ## Review of 18 November
 
@@ -44,3 +44,4 @@ The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v
 - Slide 16 names the generator versions Step 1 to Step 4. Slide 17: the account level is "not found beyond its bank". Slide 14: the Irish Times example states only what the article says.
 - Polish: the rules-together slide is removed, because it repeated the table of slide 1. Its two unique changes (currency and round amounts) moved to slide 2, which now shows four hypotheses the file changed. Time follows Amounts, as on slide 1 and the Overview. The PDF carries a title and the team as author.
 - Our rule is drawn in orange on every chart: where a chart showed only the file against a baseline, the bar or line that is the rule (or its prediction) is now orange; a rule value of 0 shows as an orange label.
+- Slide 15 adds Step 5 (generator version 7, opt-in): currency 80.4% against 80.8%, typical July duration 56 s, and a row for amount groups within 25% of the original (409 of 442, against 413 for Step 4). Empty cells mean unchanged from the step before; a dash means not measured.

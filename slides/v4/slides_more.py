@@ -1,6 +1,6 @@
 """Version 4 slide deck, 19 slides: headline, expectations, method, data decisions, the ten group slides (in the order of slide 1),
 the generated file, rejected and unexplained, conclusion, tools and limits, references. No speaker notes: every source is on its slide.
-Numbers come from pages.py and pages_more.py (the dashboard data) and from outputs/generation_v4 (generator comparison).
+Numbers come from pages.py and pages_more.py (the dashboard data) and from outputs/generation_v4 to generation_v7 (generator comparison).
 Run: python slides_more.py -> out/UMDAC_2026_PEARSEN_slides.pptx"""
 import json
 from pathlib import Path
@@ -356,11 +356,14 @@ def s15():
 # ================================================================ 16  the generated file
 def s16():
     s = frame('The rules together', 'A file generated from models fitted before July repeats most patterns, and its misses show what is open')
-    ROOT = GEN.parent                                    # outputs/: generation_v4, generation_v5, generation_v6
+    ROOT = GEN.parent                                    # outputs/: generation_v4 to generation_v7
     def seeds(v): return {k: json.loads((ROOT / f'generation_v{v}' / f'seed-{k}.json').read_text()) for k in ('2026', '7', '42')}
     S4, S5, S6 = seeds(4), seeds(5), seeds(6)
     assert all(d['all_gates_passed'] for S in (S4, S5, S6) for d in S.values())
     M4, M5, M6 = S4['2026']['metrics'], S5['2026']['metrics'], S6['2026']['metrics']
+    S7 = {k: json.loads((ROOT / 'generation_v7' / f'city-{k}.json').read_text()) for k in ('2026', '7', '42')}   # version 7: the matched release runs
+    assert all(all(d['gates'].values()) and d['rows'] == 10_000_000 and d['structural_checks']['beneficiary_iban_country_errors'] == 0 for d in S7.values())
+    M7 = S7['2026']['metrics']; G7 = {(r['period'], r['feature']): r for r in S7['2026']['distribution_gaps']}
     G4 = {(r['period'], r['feature']): r for r in S4['2026']['existing_validation_gaps']}
     G5 = {(r['period'], r['feature']): r for r in S5['2026']['distribution_gaps']}
     G6 = {(r['period'], r['feature']): r for r in S6['2026']['distribution_gaps']}
@@ -370,7 +373,12 @@ def s16():
     acc3, acc4 = S4['2026']['v3']['accounts']['beneficiary'], S4['2026']['v4']['accounts']['beneficiary']
     cur = M4['foreign_with_visible_currency_match_pct']
     assert abs(M5['foreign_with_visible_currency_match_pct']['v4'] - cur['v4']) < 1e-9 and abs(M6['all_currency_match_pct']['v5'] - M5['foreign_with_visible_currency_match_pct']['candidate']) < 1e-9
-    cur_v = [cur['source'], cur['v3'], cur['v4'], M5['foreign_with_visible_currency_match_pct']['candidate'], M6['all_currency_match_pct']['v6']]
+    cur_v = [cur['source'], cur['v3'], cur['v4'], M5['foreign_with_visible_currency_match_pct']['candidate'], M6['all_currency_match_pct']['v6'], M7['all_match_pct']['v7']]
+    assert abs(M7['all_match_pct']['v6'] - cur_v[4]) < 1e-9 and abs(M7['all_match_pct']['source'] - cur_v[0]) < 1e-9   # version 7 compares against the same version 6 run
+    assert abs(G7['July', 'amount_cdf']['v6_gap_pp'] - G6['July', 'amount_cdf']['v6_gap_pp']) < 1e-9 and abs(G7['July', 'duration_cdf']['v6_gap_pp'] - G6['July', 'duration_cdf']['v6_gap_pp']) < 1e-9
+    assert M7['overall_duration_p50']['source'] == M4['median_duration_seconds']['source'] and M7['sender_accounts']['v7'] == 393125
+    v7_lo, v7_hi = min(d['metrics']['all_match_pct']['v7'] for d in S7.values()), max(d['metrics']['all_match_pct']['v7'] for d in S7.values())
+    amt = S7['2026']['paired_amount_groups']
     v6_lo, v6_hi = min(d['metrics']['all_currency_match_pct']['v6'] for d in S6.values()), max(d['metrics']['all_currency_match_pct']['v6'] for d in S6.values())
     hub, med = M4['hub_share_of_middle_steps_pct'], M4['median_duration_seconds']
     f2 = lambda v: f'{v:.2f}%'
@@ -378,38 +386,43 @@ def s16():
     text(s, LEFT, TOP, 3.9, 'WHY THIS CHECK', 10, ACCENT, True)
     e = text(s, LEFT, TOP + 0.28, 3.9, ['If the rules are right, a file generated from them shows the same patterns as the original. The generator is fitted on the payments '
                                         'before July and never resamples a row. This is a **consistency check**, not a blind test.',
-                                        'Four steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments, and every structural check '
+                                        'Five steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments, and every structural check '
                                         'and comparison passed on each run.'], 11, gap=6, max_h=2.0)
     evidence(s, LEFT, e + 0.12, 3.9, 'Each step closes more of the currency gap',
              'Foreign-currency July payments with a bank of that currency on the route.',
-             lambda s_, x, y, w, h: one(s_, x, y, w, h, ['Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4'], cur_v, [BLUE, GREY, GREY, GREY, ORANGE],
-                                        [f'{v:.1f}%' for v in cur_v], 100, gap=45), BOT)
+             lambda s_, x, y, w, h: one(s_, x, y, w, h, ['Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5'], cur_v, [BLUE, GREY, GREY, GREY, GREY, ORANGE],
+                                        [f'{v:.1f}%' for v in cur_v], 100, gap=40), BOT)
     # right: the comparison table
     x2 = 4.85
-    yy = grid(s, x2, TOP, [3.12, 0.95, 0.95, 0.95, 0.95, 0.95],
-              [['Seed 2026, 10,000,000 payments each', 'Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4'],
-               ['Sender accounts', '391,132', '393,125', '', '', ''],
-               ['Receiver accounts', '2,590,877', '2,669,606', '', '', ''],
-               ['Payments on a sender-receiver pair seen before', '23.67%', '22.60%', '', '', ''],
-               ['July scam payments to an earlier scam account', '57.15%', '63.00%', '', '', ''],
-               ['IBAN-shaped receiver accounts whose country differs from the bank', '0', f"{acc3['wrong_country']:,}", f"{acc4['wrong_country']:,}", '0', '0'],
-               ['Busiest 1% of banks: share of the middle banks of routes', f2(hub['source']), f2(hub['v3']), f2(hub['v4']), f2(M5['hub_share_of_middle_steps_pct']['candidate']),
-                f2(M5['hub_share_of_middle_steps_pct']['candidate'])],
-               ['Typical duration of a July payment', f"{med['source']:.0f} s", f"{med['v3']:.0f} s", f"{med['v4']:.0f} s", f"{M5['median_duration_seconds']['candidate']:.0f} s",
-                f"{M5['median_duration_seconds']['candidate']:.0f} s"],
-               ['July amounts: largest gap between the two curves, in points', '', f"{G4['July', 'amount_cdf']['v3_gap_pp']:.2f}", f"{G4['July', 'amount_cdf']['v4_gap_pp']:.2f}",
-                f"{G5['July', 'amount_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'amount_cdf']['v6_gap_pp']:.2f}"],
-               ['July durations: largest gap between the two curves, in points', '', f"{G4['July', 'duration_cdf']['v3_gap_pp']:.2f}", f"{G4['July', 'duration_cdf']['v4_gap_pp']:.2f}",
-                f"{G5['July', 'duration_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'duration_cdf']['v6_gap_pp']:.2f}"]],
+    pct = lambda k: f2(M7[k]['v7'])
+    yy = grid(s, x2, TOP, [2.62, 0.875, 0.875, 0.875, 0.875, 0.875, 0.875],
+              [['Seed 2026, 10 million payments', 'Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5'],
+               ['Receiver accounts', '2,590,877', '2,669,606', '', '', '', f"{M7['receiver_accounts']['v7']:,.0f}"],
+               ['Payments on a pair seen before', '23.67%', '22.60%', '', '', '', pct('pair_repeated_pct')],
+               ['July scams to an earlier scam account', '57.15%', '63.00%', '', '', '', pct('scam_prior_pct')],
+               ['Receiver IBANs with the wrong country', '0', f"{acc3['wrong_country']:,}", f"{acc4['wrong_country']:,}", '0', '0', '0'],
+               ['Busiest 1% of banks as middle bank', f2(hub['source']), f2(hub['v3']), f2(hub['v4']), f2(M5['hub_share_of_middle_steps_pct']['candidate']),
+                '', '–'],
+               ['Typical July duration', f"{med['source']:.0f} s", f"{med['v3']:.0f} s", f"{med['v4']:.0f} s", f"{M5['median_duration_seconds']['candidate']:.0f} s",
+                '', f"{M7['overall_duration_p50']['v7']:.0f} s"],
+               ['July amounts: largest gap', '0', f"{G4['July', 'amount_cdf']['v3_gap_pp']:.2f}", f"{G4['July', 'amount_cdf']['v4_gap_pp']:.2f}",
+                f"{G5['July', 'amount_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'amount_cdf']['v6_gap_pp']:.2f}", f"{G7['July', 'amount_cdf']['v7_gap_pp']:.2f}"],
+               ['July durations: largest gap', '0', f"{G4['July', 'duration_cdf']['v3_gap_pp']:.2f}", f"{G4['July', 'duration_cdf']['v4_gap_pp']:.2f}",
+                f"{G5['July', 'duration_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'duration_cdf']['v6_gap_pp']:.2f}", f"{G7['July', 'duration_cdf']['v7_gap_pp']:.2f}"],
+               ['Amount groups within 25%', f"{amt['eligible_groups']}", '–', '–', '–',
+                f"{amt['v6_within_25pct']}", f"{amt['v7_within_25pct']}"]],
               size=11, head=10, pad=0.05)
-    yy = text(s, x2, yy + 0.1, RIGHT - x2, 'Step 1 fits the accounts; 2 adds routes, currency and account numbers; 3 three-bank routes; 4 two-bank currency. Empty cells: as in step 1. '
-                                           f'Step 4 currency over 3 seeds: {v6_lo:.2f}% to {v6_hi:.2f}%.', 10, MUTED)
+    yy = text(s, x2, yy + 0.1, RIGHT - x2, 'Steps: 1 accounts; 2 routes, currency and account numbers; 3 three-bank routes; 4 two-bank currency; '
+                                           '5 currency on all routes, delays by bank pair, second banks, amounts and text. '
+                                           'Empty: unchanged from the step before; –: not measured. Step 5 shifts each duration by at most 2 s. '
+                                           f'Currency over 3 seeds: step 4 {v6_lo:.2f}% to {v6_hi:.2f}%; step 5 {v7_lo:.2f}% to {v7_hi:.2f}%.', 10, MUTED)
     box(s, x2, yy + 0.1, RIGHT - x2, BOT - yy - 0.1, fill=LIGHT); box(s, x2, yy + 0.1, 0.05, BOT - yy - 0.1, fill=ACCENT)
-    text(s, x2 + 0.2, yy + 0.17, RIGHT - x2 - 0.35, '**Reading.** What is close is what the rules cover. Still open: who pays whom, how a scam victim is chosen, '
-                                                   f"why some payments use another currency (step 4: {cur_v[4]:.1f}% against {cur_v[0]:.1f}%), and the July duration.", 11,
+    text(s, x2 + 0.2, yy + 0.17, RIGHT - x2 - 0.35, '**Reading.** What is close is what the rules cover: step 5 closes most of the currency and duration gaps. Still open: amounts by country and type, '
+                                                   f"the July share ({M7['july_share_pct']['v7']:.1f}% against {M7['july_share_pct']['source']:.1f}%), "
+                                                   'how a scam victim is chosen and why a payment is recalled.', 11,
          max_h=BOT - yy - 0.22)
     footer(s, 'Source: our generator, fitted on the payments before July; the original values come from the provided file. '
-              'Largest gap between the two curves: the largest difference between the shares at or below each value, in percentage points.')
+              'Amount groups: July median amount by country and party type, within 25% of the original. Largest gap: the largest difference between the shares at or below each value, in percentage points.')
 
 # ================================================================ 17  rejected and unexplained
 def s17():

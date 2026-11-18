@@ -1,0 +1,82 @@
+{
+  "accepted_reports": [
+    "city-2026.json",
+    "city-7.json",
+    "city-42.json"
+  ],
+  "model_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "rows_per_seed": 10000000,
+  "calendar_mode": "unconditional",
+  "seed_results": [
+    {
+      "seed": 2026,
+      "integrity_checks": 26,
+      "distribution_comparisons": 44,
+      "maximum_distribution_gap_increase_pp": 0.10596999999999987,
+      "target_status": {
+        "receiver_and_sender_population_within_5pct": true,
+        "pair_and_receiver_reuse_within_1pp": true,
+        "multibank_count_gap_more_than_halved": true,
+        "secondary_payment_share_and_time_to_second_bank": true,
+        "duration_cdf_and_median": true,
+        "amount_cdf_under_0_6pp": true,
+        "more_paired_country_type_amount_medians_within_25pct": false,
+        "structured_and_iban_within_0_25pp": true,
+        "detail_length_median_and_p90_within_2_chars": true,
+        "unconditional_july_share_within_1pp": false,
+        "scam_receiver_reuse_within_1pp": false
+      }
+    },
+    {
+      "seed": 7,
+      "integrity_checks": 26,
+      "distribution_comparisons": 44,
+      "maximum_distribution_gap_increase_pp": 0.11292647691294422,
+      "target_status": {
+        "receiver_and_sender_population_within_5pct": true,
+        "pair_and_receiver_reuse_within_1pp": true,
+        "multibank_count_gap_more_than_halved": true,
+        "secondary_payment_share_and_time_to_second_bank": true,
+        "duration_cdf_and_median": true,
+        "amount_cdf_under_0_6pp": true,
+        "more_paired_country_type_amount_medians_within_25pct": false,
+        "structured_and_iban_within_0_25pp": false,
+        "detail_length_median_and_p90_within_2_chars": true,
+        "unconditional_july_share_within_1pp": false,
+        "scam_receiver_reuse_within_1pp": false
+      }
+    },
+    {
+      "seed": 42,
+      "integrity_checks": 26,
+      "distribution_comparisons": 44,
+      "maximum_distribution_gap_increase_pp": 0.11109889745714757,
+      "target_status": {
+        "receiver_and_sender_population_within_5pct": true,
+        "pair_and_receiver_reuse_within_1pp": true,
+        "multibank_count_gap_more_than_halved": true,
+        "secondary_payment_share_and_time_to_second_bank": true,
+        "duration_cdf_and_median": true,
+        "amount_cdf_under_0_6pp": true,
+        "more_paired_country_type_amount_medians_within_25pct": false,
+        "structured_and_iban_within_0_25pp": false,
+        "detail_length_median_and_p90_within_2_chars": true,
+        "unconditional_july_share_within_1pp": false,
+        "scam_receiver_reuse_within_1pp": false
+      }
+    }
+  ],
+  "conditional_report": "city-known-total.json",
+  "conditional_rows": 10000000,
+  "supplied_total_july_pct": 29.007129999999997,
+  "timing_fx_audit": "final_timing_fx.json",
+  "layout_audit": "city_layout_audit.json",
+  "amount_control": "amount_median_transfer.json",
+  "interpretation": "Passing scoped integrity checks and reducing distribution gaps do not identify the original generating program."
+}
