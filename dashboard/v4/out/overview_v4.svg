@@ -6,7 +6,7 @@
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Which rules build a payment, and how sure is each one?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">From the route and the accounts, ten groups of rules rebuild most of a July payment</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Each rule was learned on the payments before July and checked on the 2,899,279 July payments, against a baseline.</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">One feature group per page, each with its insight and business rules. Each rule was learned on the payments before July and checked on the 2,899,279 July payments, against a baseline.</text>
 <rect x="48.00" y="156.00" width="291.20" height="122.00" rx="8" fill="#FFFFFF"/>
 <text x="64.00" y="181.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">1  PARTIES</text>
 <text x="64.00" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">An account keeps its customer type and its</text>
@@ -88,8 +88,8 @@
 <text x="1276.80" y="399.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">flags right 98.0%; baseline 0.63%</text>
 <rect x="1442.27" y="299.00" width="95.73" height="18.00" rx="8" fill="#0866FF"/>
 <text x="1490.14" y="312.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
-<rect x="48.00" y="422.00" width="745.00" height="382.00" rx="8" fill="#FFFFFF"/>
-<rect x="807.00" y="422.00" width="745.00" height="382.00" rx="8" fill="#FFFFFF"/>
+<rect x="48.00" y="422.00" width="745.00" height="358.00" rx="8" fill="#FFFFFF"/>
+<rect x="807.00" y="422.00" width="745.00" height="358.00" rx="8" fill="#FFFFFF"/>
 <text x="66.00" y="451.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">Share right in July: the rules against the baseline</text>
 <text x="66.00" y="472.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Same July payments for each pair of bars.</text>
 <rect x="66.00" y="492.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
@@ -101,27 +101,27 @@
 <text x="724.00" y="542.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
 <rect x="66.00" y="547.83" width="443.98" height="11.00" rx="3" fill="#A3B1C6"/>
 <text x="516.98" y="556.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">68.2%</text>
-<text x="66.00" y="582.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Party details: country in the sender&#x27;s details</text>
-<rect x="66.00" y="589.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
-<text x="724.00" y="598.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
-<rect x="66.00" y="603.83" width="6.38" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="79.38" y="612.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.98%</text>
-<text x="66.00" y="638.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Routing: payment type</text>
-<rect x="66.00" y="645.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
-<text x="724.00" y="654.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
-<rect x="66.00" y="659.83" width="570.93" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="643.93" y="668.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">87.7%</text>
-<text x="66.00" y="694.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Currency: number of conversions</text>
-<rect x="66.00" y="701.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
-<text x="724.00" y="710.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">99.9995%</text>
-<rect x="66.00" y="715.83" width="506.29" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="579.29" y="724.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">77.8%</text>
-<text x="66.00" y="750.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Payment errors: flagged payments that are duplicates</text>
-<text x="406.33" y="750.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">baseline = receiver and time alone</text>
-<rect x="66.00" y="757.83" width="638.11" height="11.00" rx="3" fill="#E8780A"/>
-<text x="711.11" y="766.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.0%</text>
-<rect x="66.00" y="771.83" width="4.08" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="77.08" y="780.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.63%</text>
+<text x="66.00" y="578.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Party details: country in the sender&#x27;s details</text>
+<rect x="66.00" y="585.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
+<text x="724.00" y="594.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="66.00" y="599.83" width="6.38" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="79.38" y="608.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.98%</text>
+<text x="66.00" y="630.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Routing: payment type</text>
+<rect x="66.00" y="637.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
+<text x="724.00" y="646.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="66.00" y="651.83" width="570.93" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="643.93" y="660.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">87.7%</text>
+<text x="66.00" y="682.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Currency: number of conversions</text>
+<rect x="66.00" y="689.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
+<text x="724.00" y="698.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">99.9995%</text>
+<rect x="66.00" y="703.83" width="506.29" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="579.29" y="712.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">77.8%</text>
+<text x="66.00" y="734.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Payment errors: flagged payments that are duplicates</text>
+<text x="406.33" y="734.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">baseline = receiver and time alone</text>
+<rect x="66.00" y="741.83" width="638.11" height="11.00" rx="3" fill="#E8780A"/>
+<text x="711.11" y="750.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.0%</text>
+<rect x="66.00" y="755.83" width="4.08" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="77.08" y="764.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.63%</text>
 <text x="825.00" y="451.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">Share explained in July, and scam flags that are right</text>
 <text x="825.00" y="472.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Explained = share of the differences the rule accounts for.</text>
 <rect x="825.00" y="492.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
@@ -133,22 +133,24 @@
 <text x="1482.46" y="542.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">99.9%</text>
 <rect x="825.00" y="547.83" width="501.29" height="11.00" rx="3" fill="#A3B1C6"/>
 <text x="1333.29" y="556.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">77.0%</text>
-<text x="825.00" y="582.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Duration</text>
-<rect x="825.00" y="589.83" width="639.04" height="11.00" rx="3" fill="#E8780A"/>
-<text x="1471.04" y="598.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.2%</text>
-<rect x="825.00" y="603.83" width="14.26" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="846.26" y="612.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">2.2%</text>
-<text x="825.00" y="638.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Amounts (log scale)</text>
-<rect x="825.00" y="645.83" width="249.53" height="11.00" rx="3" fill="#E8780A"/>
-<text x="1081.53" y="654.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">38.3%</text>
-<rect x="825.00" y="659.83" width="141.70" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="973.70" y="668.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
-<text x="825.00" y="694.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Scams: flagged payments that are scams</text>
-<text x="1088.05" y="694.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">baseline = all July payments</text>
-<rect x="825.00" y="701.83" width="177.52" height="11.00" rx="3" fill="#E8780A"/>
-<text x="1009.52" y="710.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">27.3%</text>
-<rect x="825.00" y="715.83" width="2.00" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="834.00" y="724.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.043%</text>
+<text x="825.00" y="578.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Duration</text>
+<rect x="825.00" y="585.83" width="639.04" height="11.00" rx="3" fill="#E8780A"/>
+<text x="1471.04" y="594.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.2%</text>
+<rect x="825.00" y="599.83" width="14.26" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="846.26" y="608.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">2.2%</text>
+<text x="825.00" y="630.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Amounts (log scale)</text>
+<rect x="825.00" y="637.83" width="249.53" height="11.00" rx="3" fill="#E8780A"/>
+<text x="1081.53" y="646.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">38.3%</text>
+<rect x="825.00" y="651.83" width="141.70" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="973.70" y="660.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
+<text x="825.00" y="682.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Scams: flagged payments that are scams</text>
+<text x="1088.05" y="682.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">baseline = all July payments</text>
+<rect x="825.00" y="689.83" width="177.52" height="11.00" rx="3" fill="#E8780A"/>
+<text x="1009.52" y="698.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">27.3%</text>
+<rect x="825.00" y="703.83" width="2.00" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="834.00" y="712.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.043%</text>
+<text x="48.00" y="802.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">ALSO EXACT</text>
+<text x="142.56" y="802.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the bank count and the continuity flag follow from the route (10,000,000 of 10,000,000); the token fields match every details text that states them. Every one of the 20 columns is used by at least one rule.</text>
 <text x="48.00" y="826.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">NOT RECOVERED</text>
 <text x="171.04" y="826.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>

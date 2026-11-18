@@ -128,7 +128,7 @@ def pd_chart3(p, x0, y0, w, h):
 page(OUT, 'party_details_v4', 'PARTY DETAILS',
      'What do the name and address of a sender and a receiver tell about them?',
      f"A sender's details always name the country of its bank: {PD.s_match:,} of {PD.s_scope:,}",
-     "A receiver's details name another country, fixed per account, in an order that follows the alphabet. Long lines are cut after 33 characters.",
+     "A receiver's details name another country, fixed per account, in an order that follows the alphabet. Long lines are cut after 33 characters. The token fields restate the text exactly.",
      [('WHEN', 'the details of a payment name **one country**, or a line is longer than its room'),
       ('THEN', "a sender's country is **its bank's country**; a receiver's is fixed per account; a long line is **cut after 33** characters"),
       ('JULY TEST', f"the cut fits **{PD.names['checked_july']:,} of {PD.names['checked_july']:,}** July name blocks; ladder link {PD.link_july:.2f}"),

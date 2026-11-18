@@ -85,7 +85,7 @@ def page(out, name, group, question, title, subtitle, rule_rows, rule_tags, char
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
     # margins: 48 left and right, at least 24 above the header and below the footer
     text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True)
-    text(p, 1552, 40, group, 13, GREY_T, True, 'end')
+    text(p, 1552, 40, f'FEATURE GROUP  ·  {group}', 13, GREY_T, True, 'end')
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, question, 15, NAVY, fit=1552 - x - 12)
     text(p, 48, 112, title, 30, NAVY, True, fit=1504)
@@ -93,7 +93,7 @@ def page(out, name, group, question, title, subtitle, rule_rows, rule_tags, char
     # the rule band
     T = 156; BH = 124
     p.box(48, T, 1504, BH, LIGHT, 8)
-    text(p, 68, T + 27, 'THE RULE', 12, TEAL, True)
+    text(p, 68, T + 27, 'THE BUSINESS RULE', 12, TEAL, True)
     levels, reason = rule_tags; yy = T + 54
     for lv in levels: chip(p, 68, yy, lv); yy += 25
     para(p, 68, yy + 1, reason, 150, 11, 14, GREY_T, max_lines=2 if len(levels) > 1 else 3)

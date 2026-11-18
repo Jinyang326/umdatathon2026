@@ -117,7 +117,7 @@ def r_chart3(p, x0, y0, w, h):
 page(OUT, 'routing_v4', 'ROUTING',
      'Who decides whether a payment travels Indirect or Covered?',
      f"The first and the last bank fix the payment type: 0 of {pair['groups_with_two_payments_or_more']:,} pairs mix the two",
-     "Each pair is always Covered or always Indirect, and its earlier type is right for every July payment it covers.",
+     "Each pair is always Covered or always Indirect, and its earlier type is right for every July payment it covers. The bank count and the continuity flag follow from the route in all 10,000,000 payments.",
      [('WHEN', 'a route has **three or more banks**; a two-bank route is always Direct'),
       ('THEN', 'the type is the one its **first and last bank** always have: Covered or Indirect'),
       ('JULY TEST', f"**{JT['right']:,} of {JT['right']:,} right**, on pairs seen before July"),
@@ -349,7 +349,7 @@ def overview():
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
     text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)
-    text(p, 48, 141, f'Each rule was learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
+    text(p, 48, 141, f'One feature group per page, each with its insight and business rules. Each rule was learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
     # the story: ten steps in the order a payment is built
     W5 = (1504 - 4 * 12) / 5; T0 = 156; CARD = 122
     SHORT = {'exact': 'EXACT', 'holds': 'HOLDS IN JULY'}
@@ -365,11 +365,11 @@ def overview():
             label, col = SHORT[lv], TAGS[lv][1]; tw = width(label, S(9), True) + 12; xx -= tw
             p.box(xx, by + 11, tw, 18, col, 8); text(p, xx + tw / 2, by + 24.5, label, 9, WHITE, True, 'middle'); xx -= 6
     # two charts: share right, share explained or found (kept apart: they are different kinds of result)
-    CT = T0 + 2 * (CARD + 10) + 2; FY = 838; CH = FY - 34 - CT
+    CT = T0 + 2 * (CARD + 10) + 2; FY = 838; CH = FY - 58 - CT
     def chart(x0, w, title, note, gs, fmt):
         x, y = heading(p, x0, CT, w, title, note, 1)
         legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baseline or comparison')])
-        pair_bars(p, x, y + 26, w - 36, gs, (ORANGE, SOFT), pitch=56, bar=11, fmt=fmt)
+        pair_bars(p, x, y + 26, w - 36, gs, (ORANGE, SOFT), pitch=52, bar=11, fmt=fmt)
     W2 = (1504 - 14) / 2
     p.box(48, CT, W2, CH, WHITE, 8); p.box(48 + W2 + 14, CT, W2, CH, WHITE, 8)
     pct_ = lambda v: '100%' if v == 100 else (f'{v:.4f}%' if v > 99.99 else (f'{v:.3f}%' if v < 0.1 else (f'{v:.2f}%' if v < 1 else f'{v:.1f}%')))
@@ -380,6 +380,9 @@ def overview():
     chart(48 + W2 + 14, W2, 'Share explained in July, and scam flags that are right', 'Explained = share of the differences the rule accounts for.',
           [('Time: hourly numbers of payments', [time_r2, time_base]), ('Duration', [r2(bsum), r2(cnt)]), ('Amounts (log scale)', [am_r2, am_types]),
            ('Scams: flagged payments that are scams', [pool_prec, scam_base], 'baseline = all July payments')], pct_)
+    x = text(p, 48, FY - 36, 'ALSO EXACT', 11.5, TEAL, True)
+    text(p, x + 14, FY - 36, 'the bank count and the continuity flag follow from the route (10,000,000 of 10,000,000); the token fields match every details text that states them. '
+         'Every one of the 20 columns is used by at least one rule.', 13, NAVY, fit=1552 - x - 14)
     x = text(p, 48, FY - 12, 'NOT RECOVERED', 11.5, TEAL, True)
     text(p, x + 14, FY - 12, 'who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY, fit=1552 - x - 14)
     p.line(48, FY, 1552, FY, RULE, 1)

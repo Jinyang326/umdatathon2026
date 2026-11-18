@@ -43,7 +43,7 @@ def one(s, x, y, w, h, cats, vals, cols, labs, vmax, gap=55):
 def s01():
     s = frame('UMDAC Datathon 2026  ·  Swift payments  ·  Team PEARSEN: Eugene, Jinyang, Wee Ming',
               'From the route and the accounts, twenty recovered rules rebuild most of a July payment')
-    text(s, LEFT, TOP, 5.6, f'We reverse-engineered the rules behind 10,000,000 fictitious payments. Each rule was worked out on the payments before July 2023 and then '
+    text(s, LEFT, TOP, 5.6, f'We reverse-engineered the business rules behind 10,000,000 fictitious payments. Each rule was worked out on the payments before July 2023 and then '
                            f'checked on the {2899279:,} July payments, against a baseline.', 12.5, MUTED, max_h=0.85)
     yy = 2.46
     for number, words in [('100%', "right for the **payment type**, the **country of an account** and the **country in the sender's details**; "
@@ -55,12 +55,12 @@ def s01():
         text(s, LEFT + 1.8, yy + 0.04, 3.85, words, 11.5, max_h=0.95); yy += 1.0
     box(s, LEFT, 5.62, 5.65, 0.88, fill=LIGHT); box(s, LEFT, 5.62, 0.05, 0.88, fill=ACCENT)
     text(s, LEFT + 0.2, 5.72, 5.35, 'July was seen while the rules were found, so July tests whether a rule keeps holding; it is not a blind test.', 11, max_h=0.72)
-    x2 = 6.6; text(s, x2, TOP, 6.1, 'RESULT IN JULY, IN THE ORDER A PAYMENT IS BUILT', 10, ACCENT, True)
+    x2 = 6.6; text(s, x2, TOP, 6.1, 'KEY FINDINGS IN JULY, IN THE ORDER A PAYMENT IS BUILT', 10, ACCENT, True)
     yy = grid(s, x2, TOP + 0.28, [1.45, 2.15, 2.53], [['Group', 'Recovered rule', 'Baseline or comparison']] + [[g, num, guess] for g, _, num, guess, _ in P.STEPS],
               size=11, head=10, pad=0.05)
-    box(s, x2, yy + 0.22, RIGHT - x2, 0.9, fill=LIGHT); box(s, x2, yy + 0.22, 0.05, 0.9, fill=ACCENT)
-    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'A file generated from models fitted before July repeats most patterns of the original; its misses show what is open (slide 15). '
-                                                   'Not recovered: who pays whom, and what makes a pair of banks Covered (slide 16).', 11, max_h=0.72)
+    box(s, x2, yy + 0.22, RIGHT - x2, 1.08, fill=LIGHT); box(s, x2, yy + 0.22, 0.05, 1.08, fill=ACCENT)
+    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'Every one of the 20 columns is used by at least one rule. A file generated from models fitted before July reproduces most patterns of the original; '
+                                                   'its misses show what is open (slide 15). Not recovered: who pays whom, and what makes a pair of banks Covered (slide 16).', 11, max_h=0.9)
     footer(s, 'Source: Overview dashboard. Results of three kinds (right, explained, found) are not added into one number. '
               'Flags right: share of the payments a rule marks that carry the label. Baseline: a simpler rule, scored on the same July payments.')
 
@@ -95,9 +95,9 @@ def s02():
 
 # ================================================================ 3  method
 def s03():
-    s = frame('Method', 'One loop for every rule: start from a baseline, add, rule out, then check on July')
+    s = frame('Methodology', 'One loop for every rule: start from a baseline, add, rule out, then check on July')
     loop = [('1', 'Hypothesis', 'what we expect, written down first'), ('2', 'Baseline', 'the simplest rule: the score to beat'), ('3', 'Add a factor', 'one at a time, with its new score'),
-            ('4', 'Rule out', 'other explanations, with numbers'), ('5', 'Second prediction', 'something else that must hold if the rule is true'),
+            ('4', 'Rule out', 'rivals and confounding factors, with numbers'), ('5', 'Second prediction', 'something else that must hold if the rule is true'),
             ('6', 'Check on July', 'rule from before July, tested on July'), ('7', 'Write the rule', 'when it applies, how much, how sure')]
     bw = 1.58; BHL = 1.62
     for i, (n, name, why) in enumerate(loop):
@@ -112,7 +112,9 @@ def s03():
     text(s, LEFT + 3.05, y0 + 0.26, 2.7, '2,899,279', 24, ACCENT, True); text(s, LEFT + 3.05, y0 + 0.7, 2.7, 'July payments: each rule is applied to them unchanged', 11, MUTED, max_h=0.42)
     text(s, LEFT, y0 + 1.28, cw, ['July was seen while the rules were found: the check shows that a rule **keeps holding**; it is **not a blind test**. Exact rules are checked on the whole file.',
                                   "Two checks are split differently: the rate of the day is worked out on half of the sender accounts and tested on the other half, July included; "
-                                  "the hourly check is given each country's July total."], 11, gap=6, max_h=BOT - y0 - 1.28)
+                                  "the hourly check is given each country's July total.",
+                                  '**Causal rule or correlation:** a rule is kept as a cause-and-effect step only if it beats the baseline, holds inside each group of a factor '
+                                  'it could be confused with, and its second prediction comes true; otherwise it is reported as a correlation and tagged as our reading.'], 11, gap=6, max_h=BOT - y0 - 1.28)
     x2 = 6.9; w2 = RIGHT - x2
     text(s, x2, y0, w2, 'THREE KINDS OF RESULT, NEVER ADDED TOGETHER', 10, ACCENT, True)
     yy = y0 + 0.28
@@ -121,26 +123,29 @@ def s03():
         text(s, x2, yy, 1.3, name, 11.5, INK, True); text(s, x2 + 1.35, yy, w2 - 1.35, what, 11, max_h=0.4); yy += 0.37
     text(s, x2, yy + 0.08, w2, 'HOW SURE WE ARE, STATED FOR EVERY RULE', 10, ACCENT, True)
     yy += 0.34
-    for level, what in [('exact', 'true for every payment in the group named, whole file'), ('holds', 'worked out before July, then tested on July'),
-                        ('reading', 'fits the numbers but is not proved by them')]:
+    for level, what in [('exact', 'observed in every payment of the group named, whole file'), ('holds', 'worked out before July, then tested on July'),
+                        ('reading', 'interpretation: fits the numbers, not proved by them')]:
         chip(s, x2, yy, level); text(s, x2 + 1.8, yy + 0.03, w2 - 1.8, what, 11, max_h=0.4); yy += 0.36
     if yy > BOT + 0.05: PROBLEMS.append(f'slide 3 right column ends at {yy:.2f}')
-    footer(s, 'The same loop was used for every rule. The three tags are those of the dashboards.')
+    footer(s, 'The same loop was used for every rule. Each group slide then gives the insight, the business rule, the evidence, and the business rationale: '
+              'the real-world economic behaviour the rule may represent. The three tags are those of the dashboards.')
 
 # ================================================================ 4  data problems
 def s04():
-    s = frame('Data preparation', 'Data problems and the decisions we took')
+    s = frame('Data preparation', 'Issues log: each data problem, the decision taken and its effect')
     yy = grid(s, LEFT, TOP, [2.75, 5.3, 4.08],
               [['Problem', 'Decision and reason', 'Effect on the results'],
-               ['Payments with no anomaly label', "Kept. A blank label does not prove that a payment is normal (organisers' clarification).",
+               ['Missing labels: payments with no anomaly label', "Kept. A blank label does not prove that a payment is normal (organisers' clarification).",
                 'Results say "payments without a label", never "normal payments".'],
-               ['Very large amounts and repeated payments', 'Kept. They may be part of the rules we are looking for; removing them would remove the evidence.',
+               ['Outliers and duplicates: very large amounts, repeated payments', 'Kept. They may be part of the rules we are looking for; removing them would remove the evidence.',
                 'Typical (middle) values are used, and labelled groups are compared separately.'],
                ['Small groups; banks and pairs not seen before July', 'A smallest group size is set and stated. No guess is made for a bank or pair never seen.',
                 f'Each result names what it covers, for example: known pairs cover {P.cover:.1f}% of July payments with three banks or more.'],
-               ['Hidden parts of a route and free text', 'Gaps and the original text are kept. Only the defined formats are read.', 'A missing value is counted as missing, not as a break of a rule.'],
+               ['Missing values: hidden parts of a route; free text', 'Gaps and the original text are kept. Only the defined formats are read.', 'A missing value is counted as missing, not as a break of a rule.'],
                ['The two halves of a comparison', 'Both sides of a comparison are scored on the same payments.',
-                f'The rate-of-the-day check compares both sides on the same {PM.n_pair:,} payments.']], size=12, head=10, pad=0.08)
+                f'The rate-of-the-day check compares both sides on the same {PM.n_pair:,} payments.'],
+               ['Columns that restate other columns', 'Checked, not modelled again: the bank count and the continuity flag follow the route; the token fields follow the details text.',
+                'Exact in 10,000,000 of 10,000,000 payments, and in every text that states a token.']], size=12, head=10, pad=0.07)
     by = max(yy + 0.25, 5.7)
     box(s, LEFT, by, RIGHT - LEFT, 0.58, fill=LIGHT); box(s, LEFT, by, 0.05, 0.58, fill=ACCENT)
     text(s, LEFT + 0.2, by + 0.17, 11.7, 'The provided file was never changed: no row was deleted, filled in or rewritten. A filter defines a calculation, not a cleaned copy.', 12)
@@ -321,7 +326,7 @@ def payment_errors_slide():
                  ('Moves by whole decimal places fit July better than any rival', 'Largest gap to the July size ranges, in points, one simulated draw. Lower is better.', c2)],
                 chips_strip([('copy within 2 hours', ORANGE), ('amount × 10, 100, 1,000', ORANGE)]),
                 'Someone sends a payment twice, or adds or drops zeros; banks flag repeats within 1 or 24 hours (Swift, 2025). **Alternative ruled out:** a mistake multiplies by any factor '
-                f"({PM.TYP['sizes'][1]['largest gap to the actual July size ranges (points)']:.1f} points off, against {PE.gap:.1f}).",
+                f"({PM.TYP['sizes'][1]['largest gap to the actual July size ranges (points)']:.1f} points off, against {PM.TYP['sizes'][0]['largest gap to the actual July size ranges (points)']:.1f}).",
                 'Real mistakes can be far larger: 280 dollars was credited as 81 trillion; 15 pre-filled zeros were left in (The Irish Times, 2025).',
                 f'As payments arrive, {PE.copies_arrive} of {PE.copies_labelled} duplicates are found. Customer recalls ({PE.N["customer_recall"]}) have no rule.',
                 'Data: provided file; Payment errors dashboard. Sources: Swift. (2025). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
@@ -355,7 +360,7 @@ def s15():
 
 # ================================================================ 16  the generated file
 def s16():
-    s = frame('The rules together', 'A file generated from models fitted before July repeats most patterns, and its misses show what is open')
+    s = frame('The rules together', 'A file generated from models fitted before July reproduces most patterns, and its misses show what is open')
     ROOT = GEN.parent                                    # outputs/: generation_v4 to generation_v7
     def seeds(v): return {k: json.loads((ROOT / f'generation_v{v}' / f'seed-{k}.json').read_text()) for k in ('2026', '7', '42')}
     S4, S5, S6 = seeds(4), seeds(5), seeds(6)
@@ -384,10 +389,10 @@ def s16():
     f2 = lambda v: f'{v:.2f}%'
     # left: why, and the currency match across versions
     text(s, LEFT, TOP, 3.9, 'WHY THIS CHECK', 10, ACCENT, True)
-    e = text(s, LEFT, TOP + 0.28, 3.9, ['If the rules are right, a file generated from them shows the same patterns as the original. The generator is fitted on the payments '
+    e = text(s, LEFT, TOP + 0.28, 3.9, ['If the rules are right, a file generated from them reproduces the patterns of the original. The generator is fitted on the payments '
                                         'before July and never resamples a row. This is a **consistency check**, not a blind test.',
-                                        'Five steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments, and every structural check '
-                                        'and comparison passed on each run.'], 11, gap=6, max_h=2.0)
+                                        'Five steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments; on every run all 26 structural checks '
+                                        'passed and all 44 distribution comparisons stayed within their limits.'], 11, gap=6, max_h=2.0)
     evidence(s, LEFT, e + 0.12, 3.9, 'Each step closes more of the currency gap',
              'Foreign-currency July payments with a bank of that currency on the route.',
              lambda s_, x, y, w, h: one(s_, x, y, w, h, ['Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5'], cur_v, [BLUE, GREY, GREY, GREY, GREY, ORANGE],
@@ -426,7 +431,7 @@ def s16():
 
 # ================================================================ 17  rejected and unexplained
 def s17():
-    s = frame('Rejected and unexplained', 'What we rejected, and what we cannot explain')
+    s = frame('Negative and partial results', 'What we rejected, what holds only in part, and what we cannot explain')
     yy = grid(s, LEFT, TOP, [4.0, 8.13],
               [['Claim we tested', 'What the file shows'],
                ['Each extra bank adds a fixed delay', f'Rejected as the cause. The direction holds, but the number of banks explains {P.r2(P.cnt):.1f}% of the differences between durations, '
@@ -448,7 +453,7 @@ def s17():
 
 # ================================================================ 18  conclusion
 def s18():
-    s = frame('Conclusion and proposed uses', 'From its route and its accounts, most of a July payment can be rebuilt, and each rule says how sure it is')
+    s = frame('Conclusion and proposed solutions', 'From its route and its accounts, most of a July payment can be rebuilt, and each rule says how sure it is')
     cw = (RIGHT - LEFT - 0.5) / 3
     cols = [('Explain', 'what a payment should look like',
              [f'**Duration** from the banks on the route ({P.r2(P.bsum):.1f}% of the differences).',
@@ -463,18 +468,21 @@ def s18():
              'A match is a reason to look, not a verdict.')]
     for i, (name, sub, items, clock) in enumerate(cols):
         x = LEFT + i * (cw + 0.25)
-        box(s, x, TOP, cw, 3.95, fill=LIGHT); box(s, x, TOP, cw, 0.06, fill=ACCENT)
+        box(s, x, TOP, cw, 3.5, fill=LIGHT); box(s, x, TOP, cw, 0.06, fill=ACCENT)
         text(s, x + 0.2, TOP + 0.2, cw - 0.4, name, 20, ACCENT, True); text(s, x + 0.2, TOP + 0.6, cw - 0.4, sub, 12, MUTED)
-        text(s, x + 0.2, TOP + 1.02, cw - 0.4, items, 12.5, gap=8, max_h=2.3)
-        text(s, x + 0.2, TOP + 3.38, cw - 0.4, clock, 11, MUTED, max_h=0.55)
-    text(s, LEFT, TOP + 4.15, RIGHT - LEFT, '**What we would do next:** find what pairs a sender with a receiver, and what makes a pair of banks Covered. These are the two largest gaps in the '
-                                      'recovered path.', 12.5, max_h=0.9)
+        text(s, x + 0.2, TOP + 1.02, cw - 0.4, items, 12.5, gap=8, max_h=1.85)
+        text(s, x + 0.2, TOP + 2.95, cw - 0.4, clock, 11, MUTED, max_h=0.5)
+    text(s, LEFT, TOP + 3.7, RIGHT - LEFT, '**What we would do next:** find what pairs a sender with a receiver, and what makes a pair of banks Covered. These are the two largest gaps in the '
+                                      'recovered path.', 12.5, max_h=0.5)
+    text(s, LEFT, TOP + 4.2, RIGHT - LEFT, '**Priority by importance:** first the rules that fix a column for every payment (payment type, conversions, bank count, an account\'s type and country), '
+                                      f'then those that explain part of a column (duration {P.r2(P.bsum):.1f}%, amounts {P.am_r2:.1f}%), last the label rules: they concern 7,006 payments (0.07%), '
+                                      'but they are where a bank acts.', 12.5, max_h=0.65)
     footer(s, 'Findings come from a fictitious file; the uses are proposals, not measured benefits. Each use says when it can be applied: as payments arrive, or once a group of '
               'payments is complete. Numbers: Overview dashboard (the same as slide 1).')
 
 # ================================================================ 19  tools and limits
 def s19():
-    s = frame('Tools and limits', 'Tools, code and limits')
+    s = frame('Tools, data use and limits', 'Tools, code, responsible data use and limits')
     cw = (RIGHT - LEFT - 0.5) / 2
     text(s, LEFT, TOP, cw, 'TOOLS AND CODE', 10, ACCENT, True)
     e1 = text(s, LEFT, TOP + 0.3, cw, ['Python and Jupyter notebooks; DuckDB, pandas and NumPy for counting; SciPy and scikit-learn for the fits; Matplotlib for notebook graphs.',
@@ -483,10 +491,11 @@ def s19():
                                        '**No pre-existing code** apart from these open-source libraries: all our code was written during the datathon.',
                                        'Team repository (private): github.com/Jinyang326/umdatathon2026.'], 13, gap=10)
     x2 = LEFT + cw + 0.5
-    text(s, x2, TOP, cw, 'LIMITS', 10, ACCENT, True)
-    e2 = text(s, x2, TOP + 0.3, cw, ['Only the provided fictitious file is data. Country volumes and levels need not reflect reality.',
+    text(s, x2, TOP, cw, 'RESPONSIBLE DATA USE AND LIMITS', 10, ACCENT, True)
+    e2 = text(s, x2, TOP + 0.3, cw, ['**Representativeness.** Only the provided fictitious file is data. Country volumes and levels need not reflect reality.',
                                      'July was seen while the rules were found: a check on July is not a blind test.',
-                                     'No payment row, bank code or account number is shown on any slide or dashboard.',
+                                     '**Privacy.** No payment row, bank code or account number is shown on any slide or dashboard.',
+                                     '**Bias.** A rule learned before July needs an account, bank or pair seen before (73.0% of July receiver records have one): each slide states its coverage.',
                                      'A reading names a real-world mechanism that would produce a rule; the file may simply have been generated that way.',
                                      'Outside sources only explain a rule or say where the file differs from reality; no outside number is evidence for a rule (references on slide 19).'],
               13, gap=10)
@@ -499,7 +508,7 @@ def s20():
     refs = ['Swift. (2026). UMDAC Datathon 2026: Swift payments [Case study]. https://drive.google.com/file/d/15xjre50-Pa7RU_eOH5JCGj6HOy9inJeE/view',
             'UMDAC. (2026). Datathon 2026 rules and regulations; submission format; judging criteria: preliminary round. https://drive.google.com/file/d/1gk9q5sMdaRmpmG2NRQSiXuEY1cISFIF2/view ; '
             'https://drive.google.com/file/d/1vND9QC6FdYoG2gWCAK7Id2witoPlC4oK/view ; https://drive.google.com/file/d/1bXsQ4-xK-iu28FSegopMvLBhmO-h4aJx/view',
-            'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript].',
+            'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript]. Slides: Jacobs, T. Correspondent banking for dummies (and data scientists). Swift.',
             'Deutsche Bank AG. (2022). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf',
             'European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; Euro foreign exchange reference rates. '
             'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
