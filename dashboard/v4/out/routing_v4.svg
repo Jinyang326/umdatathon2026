@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
+<rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
+<text x="48.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
+<text x="1552.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">ROUTING</text>
+<text x="48.00" y="70.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
+<text x="182.05" y="70.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Who decides whether a payment travels Indirect or Covered?</text>
+<text x="48.00" y="113.00" font-family="Arial, sans-serif" font-size="32" fill="#142D4E" font-weight="700" text-anchor="start">The first and the last bank fix the payment type: 0 of 322,631 pairs mix the two</text>
+<text x="48.00" y="144.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Each pair is always Covered or always Indirect, and its earlier type is right for every July payment it covers.</text>
+<rect x="48.00" y="166.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
+<text x="68.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
+<rect x="68.00" y="206.00" width="109.89" height="17.00" rx="8" fill="#10243E"/>
+<text x="122.95" y="218.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
+<rect x="68.00" y="230.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
+<text x="114.06" y="242.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<text x="68.00" y="268.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">3,380,397 payments</text>
+<text x="236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
+<text x="236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a route has</text>
+<text x="309.94" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">three or more banks</text>
+<text x="444.54" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; a two-bank</text>
+<text x="236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">route is always Direct</text>
+<text x="556.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
+<text x="556.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the type is the one its</text>
+<text x="692.19" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">first and last bank</text>
+<text x="815.89" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">always</text>
+<text x="556.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">have: Covered or Indirect</text>
+<text x="916.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
+<text x="916.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">957,725 of 957,725 right</text>
+<text x="1073.20" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, on pairs seen before</text>
+<text x="916.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<text x="1236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
+<text x="1236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">always &quot;Indirect&quot;: 87.7% right, no Covered</text>
+<text x="1236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">payment found</text>
+<line x1="220.00" y1="180.00" x2="220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="540.00" y1="180.00" x2="540.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="900.00" y1="180.00" x2="900.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="1220.00" y1="180.00" x2="1220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="48.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Only the pair of first and last bank never mixes the two</text>
+<text x="66.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">types</text>
+<text x="66.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of groups holding one type only. Payments with three banks or more, whole file.</text>
+<rect x="66.00" y="393.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="82.00" y="402.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="133.35" y="393.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="149.35" y="402.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">If the type were drawn at random</text>
+<text x="66.00" y="431.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">First bank alone</text>
+<text x="166.02" y="431.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">7,263 groups</text>
+<rect x="66.00" y="438.00" width="181.29" height="12.00" rx="3" fill="#0866FF"/>
+<text x="254.29" y="447.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">46.2%</text>
+<rect x="66.00" y="453.00" width="63.20" height="12.00" rx="3" fill="#A3B1C6"/>
+<text x="136.20" y="462.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">16.1%</text>
+<text x="66.00" y="484.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Last bank alone</text>
+<text x="164.69" y="484.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">7,109 groups</text>
+<rect x="66.00" y="491.00" width="100.91" height="12.00" rx="3" fill="#0866FF"/>
+<text x="173.91" y="500.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">25.7%</text>
+<rect x="66.00" y="506.00" width="67.71" height="12.00" rx="3" fill="#A3B1C6"/>
+<text x="140.71" y="515.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">17.3%</text>
+<text x="66.00" y="537.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">First and second bank</text>
+<text x="201.36" y="537.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">431,525 groups</text>
+<rect x="66.00" y="544.00" width="310.73" height="12.00" rx="3" fill="#0866FF"/>
+<text x="383.73" y="553.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">79.3%</text>
+<rect x="66.00" y="559.00" width="238.28" height="12.00" rx="3" fill="#A3B1C6"/>
+<text x="311.28" y="568.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">60.8%</text>
+<text x="66.00" y="590.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">The two customers&#x27; own banks</text>
+<text x="251.55" y="590.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">332,241 groups</text>
+<rect x="66.00" y="597.00" width="368.11" height="12.00" rx="3" fill="#0866FF"/>
+<text x="441.11" y="606.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">93.9%</text>
+<rect x="66.00" y="612.00" width="220.53" height="12.00" rx="3" fill="#A3B1C6"/>
+<text x="293.53" y="621.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">56.3%</text>
+<text x="66.00" y="643.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">First and last bank</text>
+<text x="180.03" y="643.00" font-family="Arial, sans-serif" font-size="11" fill="#E8780A" font-weight="700" text-anchor="start">the rule</text>
+<rect x="66.00" y="650.00" width="392.00" height="12.00" rx="3" fill="#0866FF"/>
+<text x="465.00" y="659.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="66.00" y="665.00" width="216.26" height="12.00" rx="3" fill="#A3B1C6"/>
+<text x="289.26" y="674.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">55.2%</text>
+<text x="66.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Every other grouping leaves groups with</text>
+<text x="274.39" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">both types</text>
+<text x="332.53" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">.</text>
+<rect x="557.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 In July, the pair&#x27;s earlier type is right every time</text>
+<text x="575.00" y="354.50" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">957,725 July payments on a pair seen before July: share given the right type.</text>
+<rect x="575.00" y="372.50" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="591.00" y="381.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="690.38" y="372.50" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="706.38" y="381.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Simplest guess</text>
+<text x="575.00" y="414.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">The pair&#x27;s type before July</text>
+<rect x="575.00" y="420.50" width="403.97" height="30.00" rx="3" fill="#E8780A"/>
+<text x="985.97" y="447.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<text x="575.00" y="492.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Always &quot;Indirect&quot;</text>
+<text x="682.41" y="492.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">finds 0 of 117,889 Covered</text>
+<rect x="575.00" y="498.50" width="354.29" height="30.00" rx="3" fill="#A3B1C6"/>
+<text x="936.29" y="525.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">87.7%</text>
+<text x="575.00" y="593.50" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">JULY PAYMENTS THE RULE CAN ANSWER</text>
+<rect x="575.00" y="605.50" width="404.41" height="32.00" rx="0" fill="#0866FF"/>
+<rect x="979.41" y="605.50" width="45.59" height="32.00" rx="0" fill="#A3B1C6"/>
+<text x="777.20" y="626.00" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">89.9%  pair seen before July</text>
+<text x="1002.20" y="626.00" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="middle">10.1%</text>
+<text x="575.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Of 1,065,699 July payments with three banks or more; a new pair gets no answer.</text>
+<rect x="1066.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A hidden part appears with a 5% chance at each place</text>
+<text x="1084.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">between two banks</text>
+<text x="1084.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of July routes with a hidden part, by number of banks on the route.</text>
+<rect x="1084.00" y="393.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="1100.00" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="1149.96" y="393.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="1165.96" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 5% at each place</text>
+<rect x="1302.23" y="393.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="1318.23" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">One fixed share</text>
+<line x1="1118.00" y1="656.00" x2="1530.00" y2="656.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1110.00" y="660.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">0%</text>
+<line x1="1118.00" y1="598.00" x2="1530.00" y2="598.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1110.00" y="602.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">10%</text>
+<line x1="1118.00" y1="540.00" x2="1530.00" y2="540.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1110.00" y="544.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">20%</text>
+<line x1="1118.00" y1="482.00" x2="1530.00" y2="482.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1110.00" y="486.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">30%</text>
+<line x1="1118.00" y1="424.00" x2="1530.00" y2="424.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1110.00" y="428.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">40%</text>
+<line x1="1118.00" y1="611.54" x2="1530.00" y2="611.54" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1530.00" y="626.54" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">7.7% for every payment</text>
+<polyline points="1130.00,627.07 1185.43,599.57 1240.86,573.45 1296.29,548.64 1351.71,525.06 1407.14,502.66 1462.57,481.37 1518.00,461.15" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1130.00" cy="627.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1130.00" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">2</text>
+<circle cx="1185.43" cy="599.41" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1185.43" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">3</text>
+<circle cx="1240.86" cy="573.61" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1240.86" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">4</text>
+<circle cx="1296.29" cy="547.76" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1296.29" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">5</text>
+<circle cx="1351.71" cy="524.05" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1351.71" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">6</text>
+<circle cx="1407.14" cy="499.31" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1407.14" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">7</text>
+<circle cx="1462.57" cy="482.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1462.57" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">8</text>
+<circle cx="1518.00" cy="464.13" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1518.00" y="673.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">9</text>
+<text x="1140.00" y="643.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">5.0%</text>
+<text x="1518.00" y="452.13" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="end">33.1%</text>
+<text x="1324.00" y="688.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">Number of banks on the route</text>
+<text x="1084.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Off by 0.03 points on average, against 3.4 for one fixed share.</text>
+<rect x="48.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
+<text x="66.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Two banks keep one standing arrangement: a serial chain or the cover method.</text>
+<text x="66.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Indirect is 89% of multi-bank payments, as most real commercial payments go</text>
+<text x="66.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">serial (PMPG, 2026).</text>
+<text x="186.18" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
+<text x="314.66" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">the generator drew one type per</text>
+<text x="66.00" y="832.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">pair.</text>
+<rect x="557.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">In practice the sending bank makes the choice, weighing the type of transaction</text>
+<text x="575.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">and the cover chain (PMPG, 2026). In the file a pair</text>
+<text x="863.35" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">never</text>
+<text x="900.18" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">changes method.</text>
+<rect x="1066.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
+<text x="1084.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The type rule answers 89.9% of July multi-bank payments. What makes a pair</text>
+<text x="1084.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Covered is</text>
+<text x="1147.22" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">not in the file</text>
+<text x="1224.99" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">. The 5% chance tells how often a part is hidden, not</text>
+<text x="1084.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">which bank.</text>
+<line x1="48.00" y1="860.00" x2="1552.00" y2="860.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="48.00" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Pair</text>
+<text x="70.76" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= the first and the last bank of a route.</text>
+<text x="250.25" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Hidden part</text>
+<text x="311.50" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= the mark ... on a route; it is not counted as a bank. Data: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023. Notebooks R003, R011.</text>
+<text x="1051.90" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
+<text x="1149.34" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">Payments Market Practice Group. (2026, April). Cover payments: Market practice</text>
+<text x="48.00" y="889.50" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248</text>
+</svg>

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
+<rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
+<text x="48.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
+<text x="1552.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">SCAMS</text>
+<text x="48.00" y="70.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
+<text x="182.05" y="70.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Which payments are scams, and how can a bank spot them?</text>
+<text x="48.00" y="113.00" font-family="Arial, sans-serif" font-size="32" fill="#142D4E" font-weight="700" text-anchor="start">Scam money goes back to the same receiver accounts: 27.3% of July payments to them are scams</text>
+<text x="48.00" y="144.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Among all July payments, 0.043% are scams. The list built before July finds 57.2% of July scam payments; romance scams also come as growing series.</text>
+<rect x="48.00" y="166.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
+<text x="68.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
+<rect x="68.00" y="206.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
+<text x="114.06" y="218.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<rect x="68.00" y="230.00" width="109.89" height="17.00" rx="8" fill="#10243E"/>
+<text x="122.95" y="242.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
+<text x="68.00" y="268.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">list and series rule from</text>
+<text x="68.00" y="282.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">before July; senders exact</text>
+<text x="236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
+<text x="236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a payment goes to an account that</text>
+<text x="454.70" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">received</text>
+<text x="236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">scam money before</text>
+<text x="556.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
+<text x="556.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">it is likely a scam; a romance scam is a</text>
+<text x="801.85" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">series</text>
+<text x="846.22" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of 2 to</text>
+<text x="556.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">8 payments minutes apart, each about</text>
+<text x="798.03" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1.5 times</text>
+<text x="861.85" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the</text>
+<text x="556.00" y="254.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">one before</text>
+<text x="916.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
+<text x="916.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">27.3%</text>
+<text x="959.59" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">of flags are scams, 57.2% of scams</text>
+<text x="916.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">found; romance series</text>
+<text x="1058.41" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">785 of 785</text>
+<text x="1236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
+<text x="1236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">all July payments: 0.043% scams; simpler</text>
+<text x="1236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">series rule: 20.0% right</text>
+<line x1="220.00" y1="180.00" x2="220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="540.00" y1="180.00" x2="540.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="900.00" y1="180.00" x2="900.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="1220.00" y1="180.00" x2="1220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="48.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Scam money goes back to accounts that received scam</text>
+<text x="66.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">money before</text>
+<text x="66.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of July payments paid to one of the 855 accounts listed before July, by label.</text>
+<rect x="66.00" y="393.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="82.00" y="402.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Scam labels</text>
+<rect x="165.36" y="393.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="181.36" y="402.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
+<text x="66.00" y="429.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
+<text x="158.37" y="429.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">421 of 785</text>
+<rect x="66.00" y="435.00" width="270.82" height="10.00" rx="3" fill="#0866FF"/>
+<text x="343.82" y="441.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">53.6%</text>
+<text x="66.00" y="463.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
+<text x="131.53" y="463.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">157 of 263</text>
+<rect x="66.00" y="469.00" width="301.44" height="10.00" rx="3" fill="#0866FF"/>
+<text x="374.44" y="475.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">59.7%</text>
+<text x="66.00" y="497.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Account replacement scam</text>
+<text x="223.56" y="497.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">137 of 203</text>
+<rect x="66.00" y="503.00" width="340.79" height="10.00" rx="3" fill="#0866FF"/>
+<text x="413.79" y="509.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">67.5%</text>
+<text x="66.00" y="531.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Typing mistake</text>
+<text x="157.72" y="531.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">1 of 589</text>
+<rect x="66.00" y="537.00" width="2.00" height="10.00" rx="3" fill="#A3B1C6"/>
+<text x="75.00" y="543.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0.17%</text>
+<text x="66.00" y="565.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Duplicate payment</text>
+<text x="176.25" y="565.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 198</text>
+<rect x="66.00" y="571.00" width="2.00" height="10.00" rx="3" fill="#A3B1C6"/>
+<text x="75.00" y="577.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="66.00" y="599.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Customer recall</text>
+<text x="160.92" y="599.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 89</text>
+<rect x="66.00" y="605.00" width="2.00" height="10.00" rx="3" fill="#A3B1C6"/>
+<text x="75.00" y="611.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="66.00" y="633.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>
+<text x="168.58" y="633.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">1,906 of 2,897,152</text>
+<rect x="66.00" y="639.00" width="2.00" height="10.00" rx="3" fill="#A3B1C6"/>
+<text x="75.00" y="645.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0.07%</text>
+<text x="66.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">352 of the 1,068 accounts that ever received scam money were paid by</text>
+<text x="432.93" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">two or three</text>
+<text x="66.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">scam types</text>
+<text x="128.65" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">.</text>
+<rect x="557.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The sender is fixed for two scam types; the third looks</text>
+<text x="575.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">like any payment</text>
+<text x="575.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">All payments of each label, split by who sends and who is paid. Whole file.</text>
+<rect x="575.00" y="393.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="591.00" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Individual to individual</text>
+<rect x="721.52" y="393.00" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="737.52" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Individual to business</text>
+<rect x="575.00" y="411.00" width="10.00" height="10.00" rx="0" fill="#142D4E"/>
+<text x="591.00" y="420.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Business to individual</text>
+<rect x="719.59" y="411.00" width="10.00" height="10.00" rx="0" fill="#6F8FBF"/>
+<text x="735.59" y="420.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Business to business</text>
+<text x="575.00" y="452.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
+<text x="671.04" y="452.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">2,476 payments</text>
+<rect x="575.00" y="459.00" width="329.14" height="22.00" rx="0" fill="#0866FF"/>
+<text x="739.57" y="474.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">73%</text>
+<rect x="904.14" y="459.00" width="120.86" height="22.00" rx="0" fill="#8DB4FF"/>
+<text x="964.57" y="474.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="middle">27%</text>
+<text x="575.00" y="516.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
+<text x="643.03" y="516.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">945 payments</text>
+<rect x="575.00" y="523.00" width="325.24" height="22.00" rx="0" fill="#142D4E"/>
+<text x="737.62" y="538.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">72%</text>
+<rect x="900.24" y="523.00" width="124.76" height="22.00" rx="0" fill="#6F8FBF"/>
+<text x="962.62" y="538.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">28%</text>
+<text x="575.00" y="580.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Account replacement scam</text>
+<text x="739.06" y="580.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">649 payments</text>
+<rect x="575.00" y="587.00" width="74.19" height="22.00" rx="0" fill="#0866FF"/>
+<text x="612.10" y="602.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">16%</text>
+<rect x="649.19" y="587.00" width="23.57" height="22.00" rx="0" fill="#8DB4FF"/>
+<rect x="672.77" y="587.00" width="256.55" height="22.00" rx="0" fill="#142D4E"/>
+<text x="801.04" y="602.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">57%</text>
+<rect x="929.31" y="587.00" width="95.69" height="22.00" rx="0" fill="#6F8FBF"/>
+<text x="977.16" y="602.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">21%</text>
+<text x="575.00" y="644.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>
+<text x="681.70" y="644.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">9,992,994 payments</text>
+<rect x="575.00" y="651.00" width="68.10" height="22.00" rx="0" fill="#0866FF"/>
+<text x="609.05" y="666.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">15%</text>
+<rect x="643.10" y="651.00" width="27.46" height="22.00" rx="0" fill="#8DB4FF"/>
+<text x="656.83" y="666.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="middle">6%</text>
+<rect x="670.56" y="651.00" width="252.22" height="22.00" rx="0" fill="#142D4E"/>
+<text x="796.67" y="666.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">56%</text>
+<rect x="922.78" y="651.00" width="102.22" height="22.00" rx="0" fill="#6F8FBF"/>
+<text x="973.89" y="666.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">23%</text>
+<text x="575.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">No anomaly label</text>
+<text x="672.78" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">is the comparison: an account replacement scam has nearly the</text>
+<text x="575.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">same mix.</text>
+<rect x="1066.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A romance scam is a series that grows about 1.5 times</text>
+<text x="1084.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">each payment</text>
+<text x="1084.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Typical amount of each payment in a series. 1 = an ordinary payment with the same</text>
+<text x="1084.00" y="390.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">sender country and customer types.</text>
+<rect x="1084.00" y="408.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="1100.00" y="417.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="1149.96" y="408.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="1165.96" y="417.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 1.5 times the one before</text>
+<rect x="1338.03" y="408.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="1354.03" y="417.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Ordinary</text>
+<line x1="1114.00" y1="634.00" x2="1522.00" y2="634.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="638.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">1/4</text>
+<line x1="1114.00" y1="601.83" x2="1522.00" y2="601.83" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="605.83" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">1/2</text>
+<line x1="1114.00" y1="569.67" x2="1522.00" y2="569.67" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="573.67" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">1</text>
+<line x1="1114.00" y1="537.50" x2="1522.00" y2="537.50" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="541.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">2</text>
+<line x1="1114.00" y1="505.33" x2="1522.00" y2="505.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="509.33" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">4</text>
+<line x1="1114.00" y1="473.17" x2="1522.00" y2="473.17" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="477.17" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">8</text>
+<line x1="1114.00" y1="441.00" x2="1522.00" y2="441.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="1106.00" y="445.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">16</text>
+<line x1="1114.00" y1="569.67" x2="1522.00" y2="569.67" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="1114.00,607.82 1172.29,589.01 1230.57,570.19 1288.86,551.37 1347.14,532.56 1405.43,513.74 1463.71,494.93 1522.00,476.11" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1114.00" cy="607.82" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1114.00" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">1</text>
+<circle cx="1172.29" cy="592.60" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1172.29" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">2</text>
+<circle cx="1230.57" cy="561.79" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1230.57" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">3</text>
+<circle cx="1288.86" cy="548.93" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1288.86" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">4</text>
+<circle cx="1347.14" cy="528.92" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1347.14" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">5</text>
+<circle cx="1405.43" cy="499.75" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1405.43" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">6</text>
+<circle cx="1463.71" cy="487.14" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1463.71" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">7</text>
+<circle cx="1522.00" cy="473.27" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1522.00" y="651.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">8</text>
+<text x="1123.00" y="623.82" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0.44</text>
+<text x="1512.00" y="465.27" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="end">8.0 times</text>
+<text x="1318.00" y="667.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">Payment number in the series</text>
+<text x="1084.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">A simpler rule (the same receiver again within two hours) marks 3,932 July payments;</text>
+<text x="1084.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">20.0% are romance scams. The full rule marks 787; 99.7% are.</text>
+<rect x="48.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
+<text x="66.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">A few mule accounts collect money from many victims. Romance scams hit</text>
+<text x="66.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">individuals and CEO fraud mostly businesses, and romance criminals start with</text>
+<text x="66.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">smaller amounts (UK Finance, 2026).</text>
+<text x="276.50" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
+<text x="404.98" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">the generator</text>
+<text x="66.00" y="832.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">draws scam receivers from one fixed list.</text>
+<rect x="557.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">A real romance scam is built up over a longer period, with 9.7 payments per case</text>
+<text x="575.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">on average (UK Finance, 2026). In the file a series is 2 to 8 payments, minutes</text>
+<text x="575.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">apart.</text>
+<rect x="1066.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
+<text x="1084.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The list misses 42.8% of July scam payments, and 72.7% of its flags carry no</text>
+<text x="1084.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">scam label. Apart from the receiver account, nothing we tested marks a CEO or</text>
+<text x="1084.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">account replacement scam.</text>
+<line x1="48.00" y1="860.00" x2="1552.00" y2="860.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="48.00" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Scam payment</text>
+<text x="125.03" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= labelled romance, CEO or account replacement scam (4,070 in the file, 1,251 in July).</text>
+<text x="535.03" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Listed account</text>
+<text x="612.05" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= a receiver that received a scam payment before 1 July 2023. Data: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023. Notebooks R014, R016, R019.</text>
+<text x="1431.23" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
+<text x="1528.67" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">UK</text>
+<text x="48.00" y="889.50" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">Finance. (2026). Annual fraud report 2026. https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
+<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 The sender&#x27;s details name its bank&#x27;s country; the</text>
+<text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">receiver&#x27;s do not</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of the details that name one country, by which country they name. Whole file.</text>
+<rect x="18.00" y="89.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="98.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="85.35" y="89.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="101.35" y="98.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">If countries were paired by chance</text>
+<text x="18.00" y="127.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Sender details: the country of the sender&#x27;s bank</text>
+<rect x="18.00" y="133.00" width="407.31" height="14.00" rx="3" fill="#0866FF"/>
+<text x="432.31" y="143.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<text x="18.00" y="189.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Receiver details: the country of the receiver&#x27;s bank</text>
+<rect x="18.00" y="196.00" width="3.84" height="14.00" rx="3" fill="#0866FF"/>
+<text x="28.84" y="207.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">0.98%</text>
+<rect x="18.00" y="213.00" width="6.84" height="14.00" rx="3" fill="#A3B1C6"/>
+<text x="31.84" y="224.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">1.7%</text>
+<text x="18.00" y="259.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Receiver details: the country of the sender&#x27;s bank</text>
+<rect x="18.00" y="266.00" width="5.67" height="14.00" rx="3" fill="#0866FF"/>
+<text x="30.67" y="277.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">1.4%</text>
+<rect x="18.00" y="283.00" width="6.37" height="14.00" rx="3" fill="#A3B1C6"/>
+<text x="31.37" y="294.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">1.6%</text>
+<text x="18.00" y="376.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">6,084,595 of 6,084,595 sender details; 59,826 of 6,107,358 receiver details. Each of the</text>
+<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">1,758,638 receiver accounts names</text>
+<text x="203.39" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">one country</text>
+<text x="272.39" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">in all its payments.</text>
+</svg>

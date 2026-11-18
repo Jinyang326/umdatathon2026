@@ -2,6 +2,8 @@
 
 One folder for each dashboard page. A folder holds the page (PDF, PNG and SVG), its graphs as separate files, the aggregate data behind every number, the script that rebuilds the page from that data, and `info.txt` with the source of each number.
 
+**Version 4 (18 November 2026):** all twelve pages in one layout are in [`v4/`](v4/README.md); the submission PDF is `v4/out/UMDAC_2026_PEARSEN_dashboards.pdf`. The folders below hold version 3.
+
 | Folder | Feature group | State |
 |---|---|---|
 | `overview/` | Our ten business-topic groups on one page | Proposed page, draft 5: lighter layout, a comparison and a confidence tag in every row; the Time row names what its result measures (17 November 2026) |

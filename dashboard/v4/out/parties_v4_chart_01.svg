@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
+<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Customer type and country never change; the bank and</text>
+<text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">the text can</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of accounts seen at least twice with no change. Whole file.</text>
+<rect x="18.00" y="89.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="98.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Sender accounts</text>
+<rect x="142.06" y="89.00" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="158.06" y="98.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Receiver accounts</text>
+<text x="18.00" y="127.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Customer type</text>
+<rect x="18.00" y="134.00" width="392.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="417.00" y="145.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="18.00" y="151.00" width="392.00" height="14.00" rx="3" fill="#8DB4FF"/>
+<text x="417.00" y="162.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<text x="18.00" y="193.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Country named in the details</text>
+<rect x="18.00" y="200.00" width="392.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="417.00" y="211.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="18.00" y="217.00" width="392.00" height="14.00" rx="3" fill="#8DB4FF"/>
+<text x="417.00" y="228.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<text x="18.00" y="259.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Bank of the customer</text>
+<rect x="18.00" y="266.00" width="392.00" height="14.00" rx="3" fill="#0866FF"/>
+<text x="417.00" y="277.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
+<rect x="18.00" y="283.00" width="349.45" height="14.00" rx="3" fill="#8DB4FF"/>
+<text x="374.45" y="294.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">89.1%</text>
+<text x="18.00" y="325.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Exact text of the details</text>
+<rect x="18.00" y="332.00" width="155.59" height="14.00" rx="3" fill="#0866FF"/>
+<text x="180.59" y="343.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">39.7%</text>
+<rect x="18.00" y="349.00" width="2.00" height="14.00" rx="3" fill="#8DB4FF"/>
+<text x="27.00" y="360.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">0.35%</text>
+<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">260,873 sender and 567,583 receiver accounts seen at least twice. The</text>
+<text x="385.60" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">text</text>
+<text x="409.24" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">of the</text>
+<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">details is the contrast: it changes.</text>
+</svg>

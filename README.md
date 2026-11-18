@@ -41,6 +41,11 @@ The preliminary-round submission consists of:
 - A presentation PDF explaining the main findings,
   analytical methods, and economic interpretations.
 
+Version 4 of both deliverables (18 November 2026): the 12-page dashboards are in
+[`dashboard/v4/out/UMDAC_2026_PEARSEN_dashboards.pdf`](dashboard/v4/out/UMDAC_2026_PEARSEN_dashboards.pdf)
+and the 19-slide deck in [`slides/v4/out/UMDAC_2026_PEARSEN_slides.pdf`](slides/v4/out/UMDAC_2026_PEARSEN_slides.pdf),
+with the editable `.pptx`. See [dashboard/v4/README.md](dashboard/v4/README.md) and [slides/v4/README.md](slides/v4/README.md).
+
 ## Current Status
 
 Initial data quality checks have been completed on all 10,000,000 records.
