@@ -76,7 +76,7 @@ page(OUT, 'parties_v4', 'PARTIES',
       ('LIMITS', f"The rules need an account seen before: in July {PA.cover(SND, 'type'):.1f}% of sender and {PA.cover(RCV, 'type'):.1f}% of receiver records. "
                  'An account number is not checked to be one real customer.')],
      '**Account** = an account number as written, counted apart as a sender and as a receiver. **IBAN** = the international format of an account number. '
-     + FILE_SRC + ' **Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
+     '**Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
      'account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
 
 # ================================================================ PARTY DETAILS (R009, R010)
@@ -141,8 +141,8 @@ page(OUT, 'party_details_v4', 'PARTY DETAILS',
                                               'But no real address follows the alphabet: the Z-to-A ladder is a mark of the generator.'),
       ('LIMITS', f"The cut is checked only where the layout is fixed ({100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of details for names). The ladder is strong for accounts with "
                  f"51 payments or more (link {PD.activity['51 or more']:.2f}), weak for one payment ({PD.activity['1']:.2f}).")],
-     '**Details** = the name and address text of a sender or receiver. **Link** = correlation between two places in the alphabet (0 none, 1 perfect). ' + FILE_SRC +
-     ' **Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
+     '**Details** = the name and address text of a sender or receiver. **Link** = correlation between two places in the alphabet (0 none, 1 perfect). '
+     '**Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
      'Deutsche Bank AG. (2022). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf')
 
 # ================================================================ TIME (R013, R022)
@@ -205,8 +205,8 @@ page(OUT, 'time_v4', 'TIME',
                                               f"The file still sends about one payment on a weekend day for every {TI.W['july']:.1f} on a weekday."),
       ('LIMITS', f"Moves are worked out from the payments, not checked against time zones. For {TI.G['noon_window_does_not_lead']} of {TI.G['groups']} countries 12:00 to 18:00 "
                  'is not the busier window. Which round total a week gets follows no order we found.')],
-     "**UTC** = the world standard time. **Full weeks** (chart 01) = 1 May to 25 June and 3 to 30 July 2023. **Week** (chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The check on hours is given each country's July total. " + FILE_SRC +
-     ' **Real-world source:** Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
+     "**UTC** = the world standard time. **Full weeks** (chart 01) = 1 May to 25 June and 3 to 30 July 2023. **Week** (chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The check on hours is given each country's July total. "
+     '**Real-world source:** Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
      'https://frbservices.org/resources/financial-services/wires/operating-hours.html')
 
 # ================================================================ INSTITUTIONS (R017)
@@ -267,8 +267,8 @@ page(OUT, 'institutions_v4', 'INSTITUTIONS',
                                               "and ends at the customers' banks. The file leaves one of them out of 1 route in 20."),
       ('LIMITS', f"The rule tells **how often** a bank is left out, not for which payment. Why it is left out is not in the file. Only the {IN.TESTED['tested']:,} larger "
                  'sender banks were compared.')],
-     "**Missing** = the bank's code appears nowhere on the route. **Scam payment** = labelled romance, CEO or account replacement scam. " + FILE_SRC +
-     ' **Real-world source:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers, with interpretive note. '
+     "**Missing** = the bank's code appears nowhere on the route. **Scam payment** = labelled romance, CEO or account replacement scam. "
+     '**Real-world source:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers, with interpretive note. '
      'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382')
 
 # ================================================================ AMOUNTS II (R007, R008)
@@ -325,7 +325,7 @@ page(OUT, 'amounts2_v4', 'AMOUNTS II',
                                               'are published on working days only, for information (ECB, n.d.).'),
       ('LIMITS', f"The rates are worked out from the payments, not from a market, for {rw['currencies']} currencies; {RATE['payments_without_a_rate_percent']}% of payments have none. "
                  'Which payment is chosen round is a random draw.')],
-     '**Round amount** = one digit, then only zeros. ' + FILE_SRC + ' '
+     '**Round amount** = one digit, then only zeros. '
      '**Real-world sources:** Federal Financial Institutions Examination Council. (n.d.). Appendix F: Money laundering and terrorist financing "red flags". https://bsaaml.ffiec.gov/manual/Appendices/07 ; '
      'European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
 
@@ -399,7 +399,7 @@ page(OUT, 'scams_v4', 'SCAMS',
       ('LIMITS', f'The list misses {100 - SC.pool_share:.1f}% of July scam payments, and {100 - SC.pool_precision:.1f}% of its flags carry no scam label. '
                  'Apart from the receiver account, nothing we tested marks a CEO or account replacement scam.')],
      f'**Scam payment** = labelled romance, CEO or account replacement scam ({SC.n_scam:,} in the file, {SC.pool_scams:,} in July). **Listed account** = a receiver that received a scam '
-     'payment before 1 July 2023. ' + FILE_SRC + ' **Real-world source:** UK Finance. (2026). Annual fraud report 2026. '
+     'payment before 1 July 2023. **Real-world source:** UK Finance. (2026). Annual fraud report 2026. '
      'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
 
 # ================================================================ PAYMENT ERRORS (R014, R016, R020)
@@ -450,7 +450,7 @@ page(OUT, 'payment_errors_v4', 'PAYMENT ERRORS',
                                               '(The Irish Times, 2025). In the file the largest move is 10,000 times.'),
       ('LIMITS', f'As payments arrive, the first payment of a group cannot be marked: {PE.copies_arrive} of {PE.copies_labelled} found. Size alone finds {PE.limit_found}% of typing mistakes. '
                  f'A customer recall ({PE.N["customer_recall"]}) has no rule.')],
-     '**Expected amount** = typical amount for the sender country and customer types. ' + FILE_SRC +
-     ' **Real-world sources:** Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
+     '**Expected amount** = typical amount for the sender country and customer types. '
+     '**Real-world sources:** Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
      'The Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in "near miss". '
      'https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss')

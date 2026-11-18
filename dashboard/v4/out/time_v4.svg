@@ -2,7 +2,7 @@
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
 <text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">FEATURE GROUP  ·  TIME</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">FEATURE GROUP  ·  TIME  ·  PAGE 9 OF 12</text>
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">When in the week are payments sent?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">One weekly pattern, moved by whole hours for each country, explains 99.9%</text>
@@ -210,8 +210,8 @@
 <text x="210.66" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Full weeks</text>
 <text x="272.02" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">(chart 01) = 1 May to 25 June and 3 to 30 July 2023.</text>
 <text x="542.12" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Week</text>
-<text x="575.35" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">(chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The check on hours is given each country&#x27;s July total. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
-<text x="1490.09" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">source:</text>
-<text x="92.74" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. https://frbservices.org/resources/financial-services/wires/operating-hours.html</text>
+<text x="575.35" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">(chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The check on hours is given each country&#x27;s July total.</text>
+<text x="1103.97" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
+<text x="1210.68" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Federal Reserve Financial Services. (n.d.). Fedwire Funds Service</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">and National Settlement Service operating hours. https://frbservices.org/resources/financial-services/wires/operating-hours.html</text>
 </svg>

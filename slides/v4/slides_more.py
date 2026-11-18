@@ -61,7 +61,7 @@ def s01():
     box(s, x2, yy + 0.22, RIGHT - x2, 1.08, fill=LIGHT); box(s, x2, yy + 0.22, 0.05, 1.08, fill=ACCENT)
     text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'Every one of the 20 columns is used by at least one rule. A file generated from models fitted before July reproduces most patterns of the original; '
                                                    'its misses show what is open (slide 15). Not recovered: who pays whom, and what makes a pair of banks Covered (slide 16).', 11, max_h=0.9)
-    footer(s, 'Source: Overview dashboard. Results of three kinds (right, explained, found) are not added into one number. '
+    footer(s, 'Source: Overview dashboard, page 1. Results of three kinds (right, explained, found) are not added into one number. '
               'Flags right: share of the payments a rule marks that carry the label. Baseline: a simpler rule, scored on the same July payments.')
 
 # ================================================================ 2  what we expected
@@ -127,7 +127,7 @@ def s03():
                         ('reading', 'interpretation: fits the numbers, not proved by them')]:
         chip(s, x2, yy, level); text(s, x2 + 1.8, yy + 0.03, w2 - 1.8, what, 11, max_h=0.4); yy += 0.36
     if yy > BOT + 0.05: PROBLEMS.append(f'slide 3 right column ends at {yy:.2f}')
-    footer(s, 'The same loop was used for every rule. Each group slide then gives the insight, the business rule, the evidence, and the business rationale: '
+    footer(s, 'Data: the provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. The same loop was used for every rule. Each group slide then gives the insight, the business rule, the evidence, and the business rationale: '
               'the real-world economic behaviour the rule may represent. The three tags are those of the dashboards.')
 
 # ================================================================ 4  data problems
@@ -181,7 +181,7 @@ def parties_slide():
                 f"({PA.r_bank['match_percent']:.1f}% right).",
                 f'An IBAN holds the bank identifier at a fixed place (ISO, 2007), so it cannot move bank. Yet {PA.changed:,} other receiver numbers do.',
                 f"Needs an account seen before: {PA.cover(PA.SENDER, 'type'):.1f}% of July sender and {PA.cover(PA.RECEIVER, 'type'):.1f}% of receiver records.",
-                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; Parties dashboard. Source: International Organization for Standardization. '
+                f"Parties dashboard, page {DP['parties_v4']}. " 'Source: International Organization for Standardization. '
                 '(2007). ISO 13616-2:2007 Financial services: IBAN, Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
 
 def party_details_slide():
@@ -211,7 +211,7 @@ def party_details_slide():
                 f"(receivers {pct(100 * PD.r_match / PD.r_scope)}, below chance).",
                 'The cut matches the Swift numbered line of 33 characters (Deutsche Bank, 2022). No real address follows a Z-to-A ladder of countries.',
                 f"Cut checked only in fixed layouts ({100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of names). Ladder link {PD.activity['51 or more']:.2f} for active accounts, {PD.activity['1']:.2f} for one payment.",
-                'Data: provided file; Party details dashboard. Sources: Financial Action Task Force. (n.d.). Recommendation 16. '
+                f"Party details dashboard, page {DP['party_details_v4']}. " 'Sources: Financial Action Task Force. (n.d.). Recommendation 16. '
                 'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; Deutsche Bank AG. (2022). Payments formatting guide. '
                 'https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf')
 
@@ -246,13 +246,13 @@ def time_slide():
                 f"of the hourly differences explained, with the move and, as the baseline, without it. Each week holds a round total: within {PM.WV['max_pct_before_july']:.2f}% before July, {PM.WV['max_pct_july']:.2f}% in July.",
                 ['holds'], 'patterns and moves learned before July',
                 [('Each week holds a round number of payments', f"Thousands of payments in weeks 1 to 13 (10 to 13: July); the targets add up to {PM.WV['targets_sum']:,}.", c1),
-                 ('One shared pattern, moved along the week, fits almost as well as each own', 'July payments placed in another hour of the week. Lower is better.', c2)],
+                 ('One shared pattern, moved along the week, fits almost as well as each own', 'July payments placed in another hour of the week; the file itself is 0%. Lower is better.', c2)],
                 chips_strip([('round weeks', ACCENT), ('one pattern', ACCENT), ('+ country move', ORANGE)]),
                 "People and firms pay in working hours on working days, and each country's day starts at its own hour. **Alternative ruled out:** one worldwide clock "
                 f"({TI.C['Global earlier profile']:.1f}% of July payments in another hour, against {TI.C['Shared template / whole-week shift']:.1f}%).",
                 f"Fedwire is closed at weekends (Federal Reserve Financial Services, n.d.). The file still has one weekend payment for every {TI.W['july']:.1f} on a weekday.",
                 f"Moves are not checked against time zones. Which round total a week gets follows no order we found.",
-                'Data: provided file; Time dashboard. Source: Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
+                f"Time dashboard, page {DP['time_v4']}. " 'Source: Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
                 'https://frbservices.org/resources/financial-services/wires/operating-hours.html')
 
 def institutions_slide():
@@ -282,7 +282,7 @@ def institutions_slide():
                 f"(the {IN.spread['banks']:,} banks spread {IN.spread['actual_percent']:.2f} points, as chance gives).",
                 'The ordering institution starts the transfer and the beneficiary institution receives it (FATF, n.d.). The file drops one of them in 1 route in 20.',
                 f'It tells how often, not which payment or why. Only the {IN.TESTED["tested"]:,} larger sender banks were compared.',
-                'Data: provided file; Institutions dashboard. Source: Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers, with interpretive note. '
+                f"Institutions dashboard, page {DP['institutions_v4']}. " 'Source: Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers, with interpretive note. '
                 'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382')
 
 def scams_slide():
@@ -312,7 +312,7 @@ def scams_slide():
                 f'({SC.pool_share}% of July scams go to a listed one).',
                 'A real romance scam runs longer, 9.7 payments per case (UK Finance, 2026). In the file: 2 to 8 payments, minutes apart.',
                 f'The list misses {100 - SC.pool_share:.1f}% of July scams, and {100 - SC.pool_precision:.1f}% of its flags carry no scam label.',
-                'Data: provided file; Scams dashboard. Source: UK Finance. (2026). Annual fraud report 2026. '
+                f"Scams dashboard, page {DP['scams_v4']}. " 'Source: UK Finance. (2026). Annual fraud report 2026. '
                 'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
 
 def payment_errors_slide():
@@ -336,13 +336,13 @@ def payment_errors_slide():
                 f'Typing mistake sizes within {PE.gap:.1f} points.',
                 ['holds'], 'rules learned before July',
                 [('The receiver and the time alone are not enough to find a duplicate', 'July: share of the flagged payments that carry the duplicate label.', c1),
-                 ('Moves by whole decimal places fit July better than any rival', 'Largest gap to the July size ranges, in points, one simulated draw. Lower is better.', c2)],
+                 ('Moves by whole decimal places fit July better than any rival', 'Largest gap to the July size ranges, in points, one simulated draw; the file itself is 0. Lower is better.', c2)],
                 chips_strip([('copy within 2 hours', ORANGE), ('amount × 10, 100, 1,000', ORANGE)]),
                 'Someone sends a payment twice, or adds or drops zeros; banks flag repeats within 1 or 24 hours (Swift, 2025). **Alternative ruled out:** a mistake multiplies by any factor '
                 f"({PM.TYP['sizes'][1]['largest gap to the actual July size ranges (points)']:.1f} points off, against {PM.TYP['sizes'][0]['largest gap to the actual July size ranges (points)']:.1f}).",
                 'Real mistakes can be far larger: 280 dollars was credited as 81 trillion; 15 pre-filled zeros were left in (The Irish Times, 2025).',
                 f'As payments arrive, {PE.copies_arrive} of {PE.copies_labelled} duplicates are found. Customer recalls ({PE.N["customer_recall"]}) have no rule.',
-                'Data: provided file; Payment errors dashboard. Sources: Swift. (2025). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
+                f"Payment errors dashboard, page {DP['payment_errors_v4']}. " 'Sources: Swift. (2025). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
                 'The Irish Times. (2025). https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss')
 
 # ================================================================ 15  the rules together
@@ -410,7 +410,7 @@ def s16():
     text(s, LEFT, TOP, 3.9, 'WHY THIS CHECK', 10, ACCENT, True)
     e = text(s, LEFT, TOP + 0.28, 3.9, ['If the rules are right, a file generated from them reproduces the patterns of the original. The generator is fitted on the payments '
                                         'before July and never resamples a row. This is a **consistency check**, not a blind test.',
-                                        'Six steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments; on every run all structural checks '
+                                        'Six steps, each built on the one before. Each step generated 3 files of 10,000,000 payments; on every run all structural checks '
                                         'passed and all 44 distribution comparisons stayed within their limits.'], 11, gap=6, max_h=2.0)
     evidence(s, LEFT, e + 0.12, 3.9, 'Each step closes more of the currency gap',
              'Foreign-currency July payments with a bank of that currency on the route.',
@@ -421,7 +421,7 @@ def s16():
     pct = lambda k: f2(M7[k]['v7'])
     g8 = lambda feature: f"{G8['July', feature]['v8_gap_pp']:.2f}"
     yy = grid(s, x2, TOP, [2.28] + [0.8] * 7,
-              [['Seed 2026', 'Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5', 'Step 6'],
+              [['One generated file', 'Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5', 'Step 6'],
                ['Receiver accounts', '2,590,877', '2,669,606', '', '', '', f"{M7['receiver_accounts']['v7']:,.0f}", f"{M8['receiver_accounts']['v8']:,.0f}"],
                ['Payments on a pair seen before', '23.67%', '22.60%', '', '', '', pct('pair_repeated_pct'), f2(M8['pair_repeated_pct']['v8'])],
                ['July scams to an earlier scam account', '57.15%', '63.00%', '', '', '', pct('scam_prior_pct'), f2(M8['scam_prior_pct']['v8'])],
@@ -442,13 +442,13 @@ def s16():
     yy = text(s, x2, yy + 0.08, RIGHT - x2, 'Steps: 1 accounts; 2 routes, currency and account numbers; 3 three-bank routes; 4 two-bank currency; '
                                            '5 currency on all routes, delays by bank pair, second banks, amounts and text; 6 round weekly totals and fewer Covered scam routes. '
                                            'Empty: unchanged; –: not measured. '
-                                           f'Currency over 3 seeds: step 5 {v7_lo:.2f}% to {v7_hi:.2f}%; step 6 {v8_lo:.2f}% to {v8_hi:.2f}%.', 10, MUTED)
+                                           f'Currency over the 3 files: step 5 {v7_lo:.2f}% to {v7_hi:.2f}%; step 6 {v8_lo:.2f}% to {v8_hi:.2f}%.', 10, MUTED)
     box(s, x2, yy + 0.1, RIGHT - x2, BOT - yy - 0.1, fill=LIGHT); box(s, x2, yy + 0.1, 0.05, BOT - yy - 0.1, fill=ACCENT)
     text(s, x2 + 0.2, yy + 0.15, RIGHT - x2 - 0.35, "**Reading.** Step 6 adds the weekly rule: July's share then follows from the file size, and the weekday gap drops from "
                                                    f"{G7['July', 'weekday']['v7_gap_pp']:.1f} to at most {max(wk8):.2f} points. Still open: amounts by country and type, "
                                                    'the busiest receivers, how a scam victim is chosen, why a payment is recalled.', 10.5,
          max_h=BOT - yy - 0.2)
-    footer(s, 'Source: our generator, fitted on the payments before July; the original values come from the provided file. '
+    footer(s, 'Source: files generated from models fitted on the payments before July; original values from the provided file. '
               'Amount groups: July median amount by country and party type, within 25% of the original. Largest gap: the largest difference between the shares at or below each value, in percentage points.')
 
 # ================================================================ 17  rejected and unexplained
@@ -471,7 +471,8 @@ def s17():
     text(s, LEFT, yy + 0.4, RIGHT - LEFT, "What makes a pair of end banks Covered. Who pays whom. Why a bank is slow. Why a route leaves out the customer's bank. "
                                           'Which payments use another currency. How the victim of a scam is chosen. Why a customer asks for a recall. The random part of the amount. Which round total a week gets.', 11.5,
          max_h=BOT - yy - 0.4)
-    footer(s, 'Sources: Duration, Amounts I, Party details, Currency and Payment errors dashboards.')
+    footer(s, f"Sources: Duration dashboard, page {DP['duration_v4']}; Amounts I, page {DP['amounts_v4']}; Party details, page {DP['party_details_v4']}; "
+              f"Currency, page {DP['currency_v4']}; Payment errors, page {DP['payment_errors_v4']}.")
 
 # ================================================================ 18  conclusion
 def s18():
@@ -500,18 +501,17 @@ def s18():
                                       f'then those that explain part of a column (duration {P.r2(P.bsum):.1f}%, amounts {P.am_r2:.1f}%), last the label rules: they concern 7,006 payments (0.07%), '
                                       'but they are where a bank acts.', 12.5, max_h=0.65)
     footer(s, 'Findings come from a fictitious file; the uses are proposals, not measured benefits. Each use says when it can be applied: as payments arrive, or once a group of '
-              'payments is complete. Numbers: Overview dashboard (the same as slide 1).')
+              'payments is complete. Numbers: Overview dashboard, page 1 (as on slide 1).')
 
 # ================================================================ 19  tools and limits
 def s19():
     s = frame('Tools, data use and limits', 'Tools, code, responsible data use and limits')
     cw = (RIGHT - LEFT - 0.5) / 2
     text(s, LEFT, TOP, cw, 'TOOLS AND CODE', 10, ACCENT, True)
-    e1 = text(s, LEFT, TOP + 0.3, cw, ['Python and Jupyter notebooks; DuckDB, pandas and NumPy for counting; SciPy and scikit-learn for the fits; Matplotlib for notebook graphs.',
+    e1 = text(s, LEFT, TOP + 0.3, cw, ['Python and Jupyter notebooks; DuckDB, pandas and NumPy for counting; SciPy and scikit-learn for the fits; Matplotlib for working graphs.',
                                        'ReportLab for the dashboards and python-pptx for these slides, both built from saved results. Faker for the names and addresses of the generated file. Git for the shared repository.',
-                                       '**AI assistants** were used for code, checks, wording and layout. Every number was computed from the provided file by our notebooks and scripts.',
-                                       '**No pre-existing code** apart from these open-source libraries: all our code was written during the datathon.',
-                                       'Team repository (private): github.com/Jinyang326/umdatathon2026.'], 13, gap=10)
+                                       '**AI assistants** were used for code, checks, wording and layout. Every number was computed from the provided file by our own code.',
+                                       '**No pre-existing code** apart from these open-source libraries: all our code was written during the datathon.'], 13, gap=10)
     x2 = LEFT + cw + 0.5
     text(s, x2, TOP, cw, 'RESPONSIBLE DATA USE AND LIMITS', 10, ACCENT, True)
     e2 = text(s, x2, TOP + 0.3, cw, ['**Representativeness.** Only the provided fictitious file is data. Country volumes and levels need not reflect reality.',
@@ -522,7 +522,7 @@ def s19():
                                      'Outside sources only explain a rule or say where the file differs from reality; no outside number is evidence for a rule (references on slide 19).'],
               13, gap=10)
     if max(e1, e2) > BOT + 0.02: PROBLEMS.append(f'slide 19 ends at {max(e1, e2):.2f}')
-    footer(s, 'Each slide names the dashboard its numbers come from.')
+    footer(s, 'Each slide names the dashboard page its numbers come from.')
 
 # ================================================================ 20  references
 def s20():

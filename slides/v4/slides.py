@@ -7,6 +7,7 @@ from pptx.chart.data import XyChartData
 from pptx.enum.chart import XL_MARKER_STYLE
 from slide_kit import *
 import pages as P
+DP = P.LV.PAGE_NO                       # dashboard page numbers, as printed on the dashboards
 
 LIGHT_O = 'F3C08A'
 
@@ -78,6 +79,9 @@ def evidence(s, x, y, w, title, note, draw, bottom):
     if bottom - yy < 1.6: PROBLEMS.append(f'chart "{title[:40]}" has only {bottom - yy:.2f} in')
     draw(s, x - 0.05, yy, w + 0.1, bottom - yy)
 
+NO_FILE_BARS = {'Duration', 'Scams', 'Payment errors'}          # group slides whose two charts have no bar or point of the file itself
+
+
 def group_slide(kicker, title, question, steps, result, result_note, levels, reason, charts, strip, reading, departs, limits, foot):
     s = frame(kicker, title)
     A, AW = LEFT, 3.95
@@ -113,7 +117,8 @@ def group_slide(kicker, title, question, steps, result, result_note, levels, rea
         bx += bw + 0.1
     # two evidence charts in the space left
     label(s, RX, TOP, 'EVIDENCE: HOW THE RULE WAS FOUND AND TESTED', w=RW)
-    key = [('Our rule', ORANGE), ('Baseline, rival or comparison', GREY), ('The file', BLUE)]
+    key = [('Our rule', ORANGE), ('Baseline, rival or comparison', GREY)]
+    if kicker.split('·')[-1].strip() not in NO_FILE_BARS: key.append(('The file', BLUE))   # the key names only colours the slide uses
     kw = sum(0.16 + font(10, False).getlength(n) / 7200 + 0.2 for n, _ in key) - 0.2
     legend_row(s, RIGHT - kw, TOP - 0.01, kw + 0.05, key)
     for (t, nte, draw), cx in zip(charts, (RX, RX + CW + 0.25)):
@@ -232,7 +237,7 @@ def routing_slide():
                 f"{100 * (1 - G[0]['groups_with_both_types'] / G[0]['groups_with_two_payments_or_more']):.1f}% of its groups hold one type.",
                 'In practice the sending bank chooses per transaction (PMPG, 2026). In the file a pair never changes method.',
                 f'New pairs ({100 - P.cover:.1f}% of July) get no answer; what makes a pair Covered is not in the file. A hidden step appears with a 5% chance between two banks.',
-                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; Routing dashboard. Source: Payments Market Practice Group. (2026, April). '
+                f"Routing dashboard, page {DP['routing_v4']}. " 'Source: Payments Market Practice Group. (2026, April). '
                 'Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
 C = P.C
@@ -263,7 +268,7 @@ def currency_slide():
                 f"({dict(P.expl)['Each country border adds one conversion']}% right).",
                 'A real bank can pass a foreign currency on unchanged (Swift workshop). The file always converts at a zone change.',
                 f'Home currencies are worked out from the payments. Why {100 - P.shares[0][1]:.1f}% of payments use another currency is not explained.',
-                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; Currency dashboard; Swift workshop of 17 Nov 2026. '
+                f"Currency dashboard, page {DP['currency_v4']}; " 'Swift workshop of 17 Nov 2026. '
                 'Source: European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
 
 def a_c1(s, x, y, w, h):
@@ -288,7 +293,7 @@ def amounts_slide():
                 'Businesses move larger sums and countries differ in usual size; many small multiplying effects give a log-scale bell curve (NIST/SEMATECH, n.d.). **Alternative ruled out:** the currency sets the level (step 4).',
                 'Amounts are round in their own currency and converted at one rate per day, weekends too; reference rates exist on working days only (ECB, n.d.).',
                 f'{100 - P.am_r2:.1f}% of the differences stay unexplained. The country levels say nothing about real wealth.',
-                'Data: provided file; Amounts I and II dashboards. Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
+                f"Amounts I and II dashboards, pages {DP['amounts_v4']} and {DP['amounts2_v4']}. " 'Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
                 'European Central Bank. (n.d.). Euro reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
 
 def d_c1(s, x, y, w, h):
@@ -318,6 +323,6 @@ def duration_slide():
                 f"({P.two_slow['explained by the largest alone (%)']:.1f}% against {P.two_slow['explained by the sum (%)']:.1f}%).",
                 f'Real delays sit mostly at the beneficiary bank (Nilsson et al., 2022); in the file the first bank alone explains {P.r2(P.first_only):.1f}%.',
                 f'Bank times are estimated, not measured; {100 - P.w30(P.bsum):.1f}% of July payments are over 30 seconds off. Why a bank is slow is unknown.',
-                'Data: provided file of 10,000,000 fictitious payments; Duration dashboard. Source: Nilsson, T., Bouther, R., '
+                f"Duration dashboard, page {DP['duration_v4']}. " 'Source: Nilsson, T., Bouther, R., '
                 'Van Acoleyen, M., & Cohen, L. (2022). SWIFT gpi data indicate drivers of fast cross-border payments. BIS. https://www.bis.org/cpmi/publ/swift_gpi.pdf')
 

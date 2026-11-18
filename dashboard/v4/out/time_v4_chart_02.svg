@@ -1,33 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
 <rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
-<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The hours of the day repeat in July</text>
-<text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of a day&#x27;s payments in each hour (UTC), all sender countries together.</text>
+<text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Each week holds a round number of payments</text>
+<text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Thousands of payments per week; week boundary chosen before July.</text>
 <rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July</text>
-<rect x="165.95" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="181.95" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
-<rect x="222.18" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="238.18" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If every hour were equal</text>
-<rect x="42.00" y="107.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
-<rect x="260.09" y="107.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
-<line x1="48.00" y1="322.00" x2="466.00" y2="322.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="326.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0%</text>
-<line x1="48.00" y1="260.81" x2="466.00" y2="260.81" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="264.81" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">2%</text>
-<line x1="48.00" y1="199.62" x2="466.00" y2="199.62" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="203.62" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">4%</text>
-<line x1="48.00" y1="138.43" x2="466.00" y2="138.43" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="142.43" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">6%</text>
-<line x1="48.00" y1="194.52" x2="466.00" y2="194.52" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
-<polyline points="48.00,227.91 66.17,243.19 84.35,250.89 102.52,255.47 120.70,253.72 138.87,227.68 157.04,172.55 175.22,168.20 193.39,178.92 211.57,178.69 229.74,186.34 247.91,189.82 266.09,151.99 284.26,167.72 302.43,168.20 320.61,142.63 338.78,147.46 356.96,154.00 375.13,165.31 393.30,193.11 411.48,209.55 429.65,210.32 447.83,219.69 466.00,205.10" fill="none" stroke="#E8780A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="48.00,227.67 66.17,242.63 84.35,250.43 102.52,255.30 120.70,252.53 138.87,227.38 157.04,171.91 175.22,168.46 193.39,179.11 211.57,179.09 229.74,187.50 247.91,188.91 266.09,152.28 284.26,167.38 302.43,168.36 320.61,142.61 338.78,146.75 356.96,153.96 375.13,165.62 393.30,193.21 411.48,209.17 429.65,210.95 447.83,220.60 466.00,206.67" fill="none" stroke="#0866FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="48.00" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">00:00</text>
-<text x="157.04" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">06:00</text>
-<text x="266.09" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">12:00</text>
-<text x="375.13" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">18:00</text>
-<text x="466.00" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">23:00</text>
-<text x="93.43" y="121.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="700" text-anchor="middle">00:00 to 06:00</text>
-<text x="311.52" y="121.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="700" text-anchor="middle">12:00 to 18:00</text>
-<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">12:00 to 18:00 against 00:00 to 06:00: 2.10 times in July, 2.11 before. One</text>
-<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">weekly pattern misplaces 0.46% of July payments; equal hours 22.4%.</text>
+<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: round target</text>
+<rect x="172.21" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="188.21" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The file</text>
+<rect x="247.20" y="70.83" width="10.00" height="10.00" rx="0" fill="#E9F4F6"/>
+<text x="263.20" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July weeks</text>
+<rect x="340.15" y="107.83" width="129.85" height="214.17" rx="0" fill="#E9F4F6"/>
+<line x1="48.00" y1="322.00" x2="470.00" y2="322.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="326.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0</text>
+<line x1="48.00" y1="257.95" x2="470.00" y2="257.95" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="261.95" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">400</text>
+<line x1="48.00" y1="193.90" x2="470.00" y2="193.90" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="197.90" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">800</text>
+<line x1="48.00" y1="129.85" x2="470.00" y2="129.85" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="133.85" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">1200</text>
+<rect x="51.23" y="201.90" width="11.00" height="120.10" rx="2" fill="#E8780A"/>
+<text x="56.73" y="196.90" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">750</text>
+<rect x="64.23" y="202.08" width="11.00" height="119.92" rx="2" fill="#0866FF"/>
+<text x="64.23" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1</text>
+<rect x="83.69" y="241.94" width="11.00" height="80.06" rx="2" fill="#E8780A"/>
+<text x="89.19" y="236.94" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">500</text>
+<rect x="96.69" y="241.87" width="11.00" height="80.13" rx="2" fill="#0866FF"/>
+<text x="96.69" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">2</text>
+<rect x="116.15" y="241.94" width="11.00" height="80.06" rx="2" fill="#E8780A"/>
+<text x="121.65" y="236.94" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">500</text>
+<rect x="129.15" y="241.62" width="11.00" height="80.38" rx="2" fill="#0866FF"/>
+<text x="129.15" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">3</text>
+<rect x="148.62" y="185.89" width="11.00" height="136.11" rx="2" fill="#E8780A"/>
+<text x="154.12" y="180.89" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">850</text>
+<rect x="161.62" y="186.10" width="11.00" height="135.90" rx="2" fill="#0866FF"/>
+<text x="161.62" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">4</text>
+<rect x="181.08" y="185.89" width="11.00" height="136.11" rx="2" fill="#E8780A"/>
+<text x="186.58" y="180.89" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">850</text>
+<rect x="194.08" y="185.88" width="11.00" height="136.12" rx="2" fill="#0866FF"/>
+<text x="194.08" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">5</text>
+<rect x="213.54" y="201.90" width="11.00" height="120.10" rx="2" fill="#E8780A"/>
+<text x="219.04" y="196.90" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">750</text>
+<rect x="226.54" y="201.83" width="11.00" height="120.17" rx="2" fill="#0866FF"/>
+<text x="226.54" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">6</text>
+<rect x="246.00" y="185.89" width="11.00" height="136.11" rx="2" fill="#E8780A"/>
+<text x="251.50" y="180.89" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">850</text>
+<rect x="259.00" y="185.43" width="11.00" height="136.57" rx="2" fill="#0866FF"/>
+<text x="259.00" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">7</text>
+<rect x="278.46" y="129.85" width="11.00" height="192.15" rx="2" fill="#E8780A"/>
+<text x="283.96" y="124.85" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">1,200</text>
+<rect x="291.46" y="130.08" width="11.00" height="191.92" rx="2" fill="#0866FF"/>
+<text x="291.46" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">8</text>
+<rect x="310.92" y="169.88" width="11.00" height="152.12" rx="2" fill="#E8780A"/>
+<text x="316.42" y="164.88" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">950</text>
+<rect x="323.92" y="170.06" width="11.00" height="151.94" rx="2" fill="#0866FF"/>
+<text x="323.92" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">9</text>
+<rect x="343.38" y="241.94" width="11.00" height="80.06" rx="2" fill="#E8780A"/>
+<text x="348.88" y="236.94" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">500</text>
+<rect x="356.38" y="241.86" width="11.00" height="80.14" rx="2" fill="#0866FF"/>
+<text x="356.38" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">10</text>
+<rect x="375.85" y="225.92" width="11.00" height="96.08" rx="2" fill="#E8780A"/>
+<text x="381.35" y="220.92" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">600</text>
+<rect x="388.85" y="225.96" width="11.00" height="96.04" rx="2" fill="#0866FF"/>
+<text x="388.85" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">11</text>
+<rect x="408.31" y="201.90" width="11.00" height="120.10" rx="2" fill="#E8780A"/>
+<text x="413.81" y="196.90" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">750</text>
+<rect x="421.31" y="201.78" width="11.00" height="120.22" rx="2" fill="#0866FF"/>
+<text x="421.31" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">12</text>
+<rect x="440.77" y="169.88" width="11.00" height="152.12" rx="2" fill="#E8780A"/>
+<text x="446.27" y="164.88" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">950</text>
+<rect x="453.77" y="170.16" width="11.00" height="151.84" rx="2" fill="#0866FF"/>
+<text x="453.77" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">13</text>
+<text x="259.00" y="354.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Week (10 to 13 in July)</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Within 0.39% before July, 0.19% in July; targets add up to 10,000,000. Weeks</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">from another weekday: 8,761 to 13,008 off (chance 12,500).</text>
 </svg>

@@ -24,7 +24,7 @@ Each page runs from top to bottom:
 3. The rule band: When, Then, July test, Baseline, and the confidence tags.
 4. Three evidence charts. Each one compares the file with a baseline, a rival explanation or a random draw.
 5. Three boxes: our reading (ending with another explanation), where the file differs from reality, and limits.
-6. A footer with the definitions, the data and the outside sources (APA, with URL). No notebook or rule number is named on a page.
+6. A footer with the definitions and the outside sources (APA, with URL); the data is stated once, on the Overview. The header carries the page number ("PAGE 9 OF 12") that the slide footers cite. No notebook or rule number is named on a page.
 
 There are no icon graphics. The colours mean the same thing on every page and slide: blue is the provided file, orange is the recovered rule, and grey is the comparison.
 

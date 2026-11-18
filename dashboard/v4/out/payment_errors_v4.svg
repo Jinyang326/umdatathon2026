@@ -2,7 +2,7 @@
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
 <text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">FEATURE GROUP  ·  PAYMENT ERRORS</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">FEATURE GROUP  ·  PAYMENT ERRORS  ·  PAGE 12 OF 12</text>
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">How can a bank tell a payment error from an ordinary payment?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">A payment error repeats a payment or moves its decimal point: 198 of 198 duplicates found</text>
@@ -148,8 +148,8 @@
 <text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">has no rule.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Expected amount</text>
-<text x="147.05" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= typical amount for the sender country and customer types. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
-<text x="842.24" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
-<text x="955.35" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; The</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in &quot;near miss&quot;. https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss</text>
+<text x="147.05" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= typical amount for the sender country and customer types.</text>
+<text x="456.11" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
+<text x="569.22" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; The Irish Times. (2025, February 28). Citigroup erroneously credited client account</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">with $81tn in &quot;near miss&quot;. https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss</text>
 </svg>

@@ -130,7 +130,7 @@ page(OUT, 'routing_v4', 'ROUTING',
                                               'In the file a pair **never** changes method.'),
       ('LIMITS', f"The type rule answers {cover:.1f}% of July multi-bank payments. What makes a pair Covered is **not in the file**. "
                  'The 5% chance tells how often a part is hidden, not which bank.')],
-     '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. ' + FILE_SRC + ' '
+     '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. '
      '**Real-world source:** Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
 # ================================================================ CURRENCY
@@ -186,7 +186,7 @@ page(OUT, 'currency_v4', 'CURRENCY',
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
                  f'Why {100 - shares[0][1]:.1f}% of payments use another currency is **not yet explained**.')],
-     '**Currency zone** = the countries that share one home currency, such as the euro area. ' + FILE_SRC + ' '
+     '**Currency zone** = the countries that share one home currency, such as the euro area. '
      '**Real-world source:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
 
 # ================================================================ AMOUNTS
@@ -253,7 +253,7 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
       ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained: a single amount cannot be predicted closely. The country levels belong to this '
                  'fictitious file and say nothing about real wealth.')],
      '**Explained** = share of the differences, log scale. '
-     + FILE_SRC + ' **Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
+     '**Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
      'World Bank. (n.d.). Average transaction cost of sending remittances (SI.RMT.COST.OB.ZS). '
      'https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.RMT.COST.OB.ZS')
 
@@ -309,7 +309,7 @@ page(OUT, 'duration_v4', 'DURATION',
                                               f'the first bank alone explains {r2(first_only):.1f}% of two-bank July durations, the last bank {r2(last_only):.1f}%.'),
       ('LIMITS', f'Bank times are estimated from the payments, not measured. {100 * (n_avail - n_july) / n_avail:.1f}% of July payments have a bank not seen before July. '
                  f'{100 - w30(bsum):.1f}% are more than 30 seconds off. **Why** a bank is slow is not in the file.')],
-     '**Fast bank** = adds under 60 seconds; **slow bank** = more. ' + FILE_SRC + ' '
+     '**Fast bank** = adds under 60 seconds; **slow bank** = more. '
      '**Real-world source:** Nilsson, T., Bouther, R., Van Acoleyen, M., & Cohen, L. (2022, February 8). SWIFT gpi data indicate drivers of fast cross-border payments. '
      'Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf')
 
@@ -345,7 +345,7 @@ STEPS = [  # in the order a payment is built (slide 15): group, rule, number, co
 def overview():
     p = Page(OUT, 'overview_v4', 1600, 900, 'Overview', count=True)
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
-    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True); text(p, 1552, 40, 'OVERVIEW', 13, GREY_T, True, 'end')
+    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True); text(p, 1552, 40, f'OVERVIEW  ·  PAGE 1 OF {len(ORDER)}', 13, GREY_T, True, 'end')
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
     text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)

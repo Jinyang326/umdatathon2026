@@ -15,6 +15,9 @@ import layout as L
 from layout import Page, width, PROBLEMS, WORDS
 
 TEAM = 'TEAM PEARSEN'
+ORDER = ['overview_v4', 'parties_v4', 'party_details_v4', 'routing_v4', 'institutions_v4', 'currency_v4', 'amounts_v4', 'amounts2_v4', 'time_v4',
+         'duration_v4', 'scams_v4', 'payment_errors_v4']          # page order of the dashboard set
+PAGE_NO = {name: k + 1 for k, name in enumerate(ORDER)}
 # frame: the colours of the slide deck
 NAVY, TEAL, GREY_T, LIGHT, RULE, PAGE, WHITE = '#142D4E', '#008FA4', '#536675', '#E9F4F6', '#D9E3E7', '#F4F7F9', '#FFFFFF'
 # data: the same meaning on every page and slide
@@ -85,7 +88,7 @@ def page(out, name, group, question, title, subtitle, rule_rows, rule_tags, char
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
     # margins: 48 left and right, at least 24 above the header and below the footer
     text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True)
-    text(p, 1552, 40, f'FEATURE GROUP  ·  {group}', 13, GREY_T, True, 'end')
+    text(p, 1552, 40, f'FEATURE GROUP  ·  {group}  ·  PAGE {PAGE_NO[name]} OF {len(ORDER)}', 13, GREY_T, True, 'end')
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, question, 15, NAVY, fit=1552 - x - 12)
     text(p, 48, 112, title, 30, NAVY, True, fit=1504)
