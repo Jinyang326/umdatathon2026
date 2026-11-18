@@ -1,0 +1,207 @@
+{
+  "source_rows": 10000000,
+  "v7_run_seed": 2026,
+  "v7_model_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+  "country_pairs": {
+    "sender_country_x_receiver_country": {
+      "source_before_july_vs_july_pp": 2.3202625927659564,
+      "source_july_half_vs_half_pp": 3.6728844967986034,
+      "v7_july_vs_source_july_pp": 2.941548346028921
+    },
+    "sender_country_x_receiver_bank_country": {
+      "source_before_july_vs_july_pp": 2.08308613042223,
+      "source_july_half_vs_half_pp": 3.2507496396782463,
+      "v7_july_vs_source_july_pp": 2.5772000322044444
+    }
+  },
+  "event_gaps": {
+    "DUPLICATE_PAYMENT": {
+      "source": {
+        "May": {
+          "median_seconds": 1204.0,
+          "gaps": 125
+        },
+        "June": {
+          "median_seconds": 1101.0,
+          "gaps": 221
+        },
+        "July": {
+          "median_seconds": 906.0,
+          "gaps": 147
+        },
+        "before_July": {
+          "median_seconds": 1125.0,
+          "gaps": 346
+        }
+      },
+      "v7": {
+        "May": {
+          "median_seconds": 1152.0,
+          "gaps": 163
+        },
+        "June": {
+          "median_seconds": 1115.0,
+          "gaps": 159
+        },
+        "July": {
+          "median_seconds": 1109.0,
+          "gaps": 145
+        },
+        "before_July": {
+          "median_seconds": 1126.0,
+          "gaps": 322
+        }
+      }
+    },
+    "ROMANCE_SCAM": {
+      "source": {
+        "May": {
+          "median_seconds": 227.0,
+          "gaps": 601
+        },
+        "June": {
+          "median_seconds": 212.0,
+          "gaps": 747
+        },
+        "July": {
+          "median_seconds": 212.0,
+          "gaps": 624
+        },
+        "before_July": {
+          "median_seconds": 217.0,
+          "gaps": 1348
+        }
+      },
+      "v7": {
+        "May": {
+          "median_seconds": 201.0,
+          "gaps": 587
+        },
+        "June": {
+          "median_seconds": 211.5,
+          "gaps": 766
+        },
+        "July": {
+          "median_seconds": 224.0,
+          "gaps": 599
+        },
+        "before_July": {
+          "median_seconds": 206.0,
+          "gaps": 1353
+        }
+      }
+    }
+  },
+  "scam_long_routes_covered": {
+    "ACCOUNT_REPLACEMENT_SCAM": {
+      "source": {
+        "before_July": {
+          "long_routes": 150,
+          "covered": 3,
+          "covered_pct": 2.0
+        },
+        "July": {
+          "long_routes": 56,
+          "covered": 0,
+          "covered_pct": 0.0
+        }
+      },
+      "v7": {
+        "before_July": {
+          "long_routes": 141,
+          "covered": 7,
+          "covered_pct": 4.964539007092198
+        },
+        "July": {
+          "long_routes": 66,
+          "covered": 1,
+          "covered_pct": 1.5151515151515151
+        }
+      }
+    },
+    "CEO_SCAM": {
+      "source": {
+        "before_July": {
+          "long_routes": 251,
+          "covered": 6,
+          "covered_pct": 2.3904382470119523
+        },
+        "July": {
+          "long_routes": 102,
+          "covered": 1,
+          "covered_pct": 0.9803921568627451
+        }
+      },
+      "v7": {
+        "before_July": {
+          "long_routes": 252,
+          "covered": 11,
+          "covered_pct": 4.365079365079365
+        },
+        "July": {
+          "long_routes": 117,
+          "covered": 5,
+          "covered_pct": 4.273504273504273
+        }
+      }
+    },
+    "ROMANCE_SCAM": {
+      "source": {
+        "before_July": {
+          "long_routes": 658,
+          "covered": 3,
+          "covered_pct": 0.45592705167173253
+        },
+        "July": {
+          "long_routes": 324,
+          "covered": 0,
+          "covered_pct": 0.0
+        }
+      },
+      "v7": {
+        "before_July": {
+          "long_routes": 554,
+          "covered": 25,
+          "covered_pct": 4.512635379061372
+        },
+        "July": {
+          "long_routes": 273,
+          "covered": 6,
+          "covered_pct": 2.197802197802198
+        }
+      }
+    }
+  },
+  "scam_receiver_reuse": {
+    "source": {
+      "June": {
+        "share_pct": 37.35632183908046,
+        "scam_payments": 1566
+      },
+      "July": {
+        "share_pct": 57.15427657873701,
+        "scam_payments": 1251
+      }
+    },
+    "v7": {
+      "June": {
+        "share_pct": 37.17948717948718,
+        "scam_payments": 1560
+      },
+      "July": {
+        "share_pct": 58.51393188854489,
+        "scam_payments": 1292
+      }
+    }
+  },
+  "top10_receivers_before_july_pct": {
+    "source": 2.0329625681673735,
+    "v7": 1.5733212876531828
+  },
+  "amount_groups": {
+    "cohorts": 441,
+    "earlier_source_median_within_25pct": 421,
+    "v6_within_25pct": 412,
+    "v7_within_25pct": 408
+  }
+}

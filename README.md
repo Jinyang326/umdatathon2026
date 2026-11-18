@@ -101,6 +101,8 @@ candidate passed all gates across three matched 10M runs.
 
 The [V7 payment benchmark](reviews/payment_fidelity_20261118.md) compares fresh simulations with V6 and the source on route currency, individual payment delays, account relationships, daily activity, amounts and text. The [standalone notebook](standalone_regeneration.ipynb) shows the measured gaps.
 
+The [V8 review](reviews/payment_fidelity_v8_20261118.md) adds the weekly rule (R022) to the generator: each week holds a round number of payments and the 13 weeks add up to the file size. On three seeds the largest gap in the July weekday mix falls from 3.52–3.56 to 0.22–0.24 percentage points, and every structural check and distribution guardrail holds. It also records the components that were tested and rejected, and the gaps that sit at the noise floor.
+
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented
 in [RECONSTRUCTION.md](RECONSTRUCTION.md#complete-local-notebook-audit).

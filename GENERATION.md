@@ -238,3 +238,30 @@ python scripts/audit_fidelity_transfer.py --work "$CALIBRATION" --model "$V7_WOR
 The full-schema output uses independent simulated dates by default. The optional argument `generate --window-total 10000000` conditions the share of dates after June on a supplied full-period population size and the known pre-July count. Use a separate directory for this scenario. Its monthly share measures conditional simulation. The future path of daily FX and the choice of future weekly volumes remain uncertain.
 
 The [V7 benchmark](reviews/payment_fidelity_20261118.md) reports the earlier variants, route-level timing check, common-size account comparison and remaining gaps. Historical results refer to their frozen model and executable fingerprints.
+
+## V8 weekly rule
+
+V8 refines the frozen V7 model with two components fitted on payments before July. `weeks` applies R022: each week (Sunday 23:00 to Sunday 23:00 UTC) holds a round multiple of 50,000 payments, and the 13 weekly targets add up to the file size. The 8 earlier weeks keep their observed days, the week that crosses 1 July gets the target implied by its days before July (950,000), and the later weeks share what the file size leaves in equal round targets (700,000 each for 10,000,000 rows). `scam_routes` lowers how often a scam payment on a route of three or more banks keeps a Covered receiver, by the ratio of the source rate to the V7 rate before July. Two further components, `top_receivers` and `layouts`, were tested and rejected; the [V8 review](reviews/payment_fidelity_v8_20261118.md) gives the reasons and the results.
+
+```bash
+set -e
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" --route-candidate v8-fidelity \
+  --v8-components weeks,scam_routes --base-model "$V7_WORK/model-selected" \
+  --baseline-run "$V7_WORK/selected-2026" --output "$V8_WORK/model"
+for seed in 2026 7 42; do
+  python scripts/regenerate_dataset.py generate --model "$V8_WORK/model" \
+    --output "$V8_WORK/run-$seed" --rows 10000000 --seed "$seed"
+  python scripts/regenerate_dataset.py validate --work "$CALIBRATION" \
+    --generated "$V8_WORK/run-$seed" --output "$V8_WORK/validation-$seed"
+  python scripts/report_v8.py --work "$CALIBRATION" \
+    --baseline "$V7_WORK/selected-$seed" --baseline-validation "$V7_WORK/validation-$seed" \
+    --candidate "$V8_WORK/run-$seed" --candidate-validation "$V8_WORK/validation-$seed" \
+    --output "$V8_WORK/report-final-$seed.json"
+done
+python scripts/summarize_v8.py "$V8_WORK" --prefix report-final
+python scripts/audit_v8_scam_routes.py --work "$CALIBRATION" \
+  --v7 "$V7_WORK"/selected-{2026,7,42} --v8 "$V8_WORK"/run-{2026,7,42} --output "$V8_WORK/scam_routes_audit.json"
+```
+
+The fit refuses any parent other than the frozen V7 model and any calibration run made with a supplied total. With 10,000,000 rows the file size already fixes July's volume, so `--window-total 10000000` gives the same calendar; a pilot too small for the fitted earlier weeks falls back to targets drawn from the earlier ones. [Scorecard](outputs/generation_v8/scorecard.json) · [Limits audit](outputs/generation_v8/limits_audit.json)
+

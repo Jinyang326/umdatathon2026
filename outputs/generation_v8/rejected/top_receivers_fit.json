@@ -1,0 +1,96 @@
+{
+  "component": "top_receivers",
+  "decision": "rejected",
+  "fit": [
+    {
+      "context": 364613,
+      "busiest": 1,
+      "source_share": 0.7178276002350495,
+      "v7_share": 0.7197693613261724,
+      "source_payments": 44246,
+      "v7_payments": 43011,
+      "old": 0.28281647329306847,
+      "new": 0.28281647329306847
+    },
+    {
+      "context": 364844,
+      "busiest": 1,
+      "source_share": 0.9324954296160878,
+      "v7_share": 0.9343773680222278,
+      "source_payments": 21880,
+      "v7_payments": 19795,
+      "old": 0.6735966609813049,
+      "new": 0.6735966609813049
+    },
+    {
+      "context": 141430,
+      "busiest": 1,
+      "source_share": 0.9122953558302707,
+      "v7_share": 0.9139650872817955,
+      "source_payments": 11972,
+      "v7_payments": 10426,
+      "old": 0.6465113072405027,
+      "new": 0.6465113072405027
+    },
+    {
+      "context": 906299,
+      "busiest": 1,
+      "source_share": 0.9993875676227416,
+      "v7_share": 0.996980589503954,
+      "source_payments": 9797,
+      "v7_payments": 6955,
+      "old": 0.982389410040638,
+      "new": 0.9964280128561989
+    },
+    {
+      "context": 3306745,
+      "busiest": 2,
+      "source_share": 0.26101377935390535,
+      "v7_share": 0.263038189980816,
+      "source_payments": 56679,
+      "v7_payments": 50563,
+      "old": 0.04057906222338806,
+      "new": 0.04057906222338803
+    },
+    {
+      "context": 2153905,
+      "busiest": 1,
+      "source_share": 0.7300168634064081,
+      "v7_share": 0.7323943661971831,
+      "source_payments": 11860,
+      "v7_payments": 10153,
+      "old": 0.2926359132307768,
+      "new": 0.29263591323077676
+    },
+    {
+      "context": 220204,
+      "busiest": 1,
+      "source_share": 0.9786937222574509,
+      "v7_share": 0.9730613516038618,
+      "source_payments": 7885,
+      "v7_payments": 6422,
+      "old": 0.8798182868178531,
+      "new": 0.9049460491491743
+    },
+    {
+      "context": 1613365,
+      "busiest": 1,
+      "source_share": 0.5909734234942601,
+      "v7_share": 0.5957959070284286,
+      "source_payments": 12718,
+      "v7_payments": 10799,
+      "old": 0.1899921600938643,
+      "new": 0.18999216009386433
+    },
+    {
+      "context": 570203,
+      "busiest": 1,
+      "source_share": 0.7024427048948411,
+      "v7_share": 0.6978505629477993,
+      "source_payments": 10603,
+      "v7_payments": 9770,
+      "old": 0.3033986980086731,
+      "new": 0.3139858170529678
+    }
+  ]
+}

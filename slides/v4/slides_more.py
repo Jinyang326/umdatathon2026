@@ -382,6 +382,10 @@ def s16():
     S7 = {k: json.loads((ROOT / 'generation_v7' / f'city-{k}.json').read_text()) for k in ('2026', '7', '42')}   # version 7: the matched release runs
     assert all(all(d['gates'].values()) and d['rows'] == 10_000_000 and d['structural_checks']['beneficiary_iban_country_errors'] == 0 for d in S7.values())
     M7 = S7['2026']['metrics']; G7 = {(r['period'], r['feature']): r for r in S7['2026']['distribution_gaps']}
+    S8 = {k: json.loads((ROOT / 'generation_v8' / f'report-final-{k}.json').read_text()) for k in ('2026', '7', '42')}   # version 8: weekly totals and scam routes
+    assert all(all(d['gates'].values()) and d['rows'] == 10_000_000 and d['parent_sha256'] == S7[k]['model_sha256'] for k, d in S8.items())
+    M8 = S8['2026']['metrics']; G8 = {(r['period'], r['feature']): r for r in S8['2026']['distribution_gaps']}
+    assert abs(M8['all_match_pct']['v7'] - M7['all_match_pct']['v7']) < 1e-9
     G4 = {(r['period'], r['feature']): r for r in S4['2026']['existing_validation_gaps']}
     G5 = {(r['period'], r['feature']): r for r in S5['2026']['distribution_gaps']}
     G6 = {(r['period'], r['feature']): r for r in S6['2026']['distribution_gaps']}
@@ -391,11 +395,13 @@ def s16():
     acc3, acc4 = S4['2026']['v3']['accounts']['beneficiary'], S4['2026']['v4']['accounts']['beneficiary']
     cur = M4['foreign_with_visible_currency_match_pct']
     assert abs(M5['foreign_with_visible_currency_match_pct']['v4'] - cur['v4']) < 1e-9 and abs(M6['all_currency_match_pct']['v5'] - M5['foreign_with_visible_currency_match_pct']['candidate']) < 1e-9
-    cur_v = [cur['source'], cur['v3'], cur['v4'], M5['foreign_with_visible_currency_match_pct']['candidate'], M6['all_currency_match_pct']['v6'], M7['all_match_pct']['v7']]
+    cur_v = [cur['source'], cur['v3'], cur['v4'], M5['foreign_with_visible_currency_match_pct']['candidate'], M6['all_currency_match_pct']['v6'], M7['all_match_pct']['v7'], M8['all_match_pct']['v8']]
     assert abs(M7['all_match_pct']['v6'] - cur_v[4]) < 1e-9 and abs(M7['all_match_pct']['source'] - cur_v[0]) < 1e-9   # version 7 compares against the same version 6 run
     assert abs(G7['July', 'amount_cdf']['v6_gap_pp'] - G6['July', 'amount_cdf']['v6_gap_pp']) < 1e-9 and abs(G7['July', 'duration_cdf']['v6_gap_pp'] - G6['July', 'duration_cdf']['v6_gap_pp']) < 1e-9
     assert M7['overall_duration_p50']['source'] == M4['median_duration_seconds']['source'] and M7['sender_accounts']['v7'] == 393125
     v7_lo, v7_hi = min(d['metrics']['all_match_pct']['v7'] for d in S7.values()), max(d['metrics']['all_match_pct']['v7'] for d in S7.values())
+    v8_lo, v8_hi = min(d['metrics']['all_match_pct']['v8'] for d in S8.values()), max(d['metrics']['all_match_pct']['v8'] for d in S8.values())
+    wk8 = [d['metrics']['july_weekday_gap_pp']['v8'] for d in S8.values()]; sh8 = [d['metrics']['july_share_pct']['v8'] for d in S8.values()]
     amt = S7['2026']['paired_amount_groups']
     v6_lo, v6_hi = min(d['metrics']['all_currency_match_pct']['v6'] for d in S6.values()), max(d['metrics']['all_currency_match_pct']['v6'] for d in S6.values())
     hub, med = M4['hub_share_of_middle_steps_pct'], M4['median_duration_seconds']
@@ -404,41 +410,44 @@ def s16():
     text(s, LEFT, TOP, 3.9, 'WHY THIS CHECK', 10, ACCENT, True)
     e = text(s, LEFT, TOP + 0.28, 3.9, ['If the rules are right, a file generated from them reproduces the patterns of the original. The generator is fitted on the payments '
                                         'before July and never resamples a row. This is a **consistency check**, not a blind test.',
-                                        'Five steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments; on every run all 26 structural checks '
+                                        'Six steps, each built on the one before. Each step ran on 3 seeds of 10,000,000 payments; on every run all structural checks '
                                         'passed and all 44 distribution comparisons stayed within their limits.'], 11, gap=6, max_h=2.0)
     evidence(s, LEFT, e + 0.12, 3.9, 'Each step closes more of the currency gap',
              'Foreign-currency July payments with a bank of that currency on the route.',
-             lambda s_, x, y, w, h: one(s_, x, y, w, h, ['Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5'], cur_v, [BLUE, GREY, GREY, GREY, GREY, ORANGE],
+             lambda s_, x, y, w, h: one(s_, x, y, w, h, ['Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5', 'Step 6'], cur_v, [BLUE, GREY, GREY, GREY, GREY, GREY, ORANGE],
                                         [f'{v:.1f}%' for v in cur_v], 100, gap=40), BOT)
     # right: the comparison table
     x2 = 4.85
     pct = lambda k: f2(M7[k]['v7'])
-    yy = grid(s, x2, TOP, [2.62, 0.875, 0.875, 0.875, 0.875, 0.875, 0.875],
-              [['Seed 2026, 10 million payments', 'Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5'],
-               ['Receiver accounts', '2,590,877', '2,669,606', '', '', '', f"{M7['receiver_accounts']['v7']:,.0f}"],
-               ['Payments on a pair seen before', '23.67%', '22.60%', '', '', '', pct('pair_repeated_pct')],
-               ['July scams to an earlier scam account', '57.15%', '63.00%', '', '', '', pct('scam_prior_pct')],
-               ['Receiver IBANs with the wrong country', '0', f"{acc3['wrong_country']:,}", f"{acc4['wrong_country']:,}", '0', '0', '0'],
+    g8 = lambda feature: f"{G8['July', feature]['v8_gap_pp']:.2f}"
+    yy = grid(s, x2, TOP, [2.28] + [0.8] * 7,
+              [['Seed 2026', 'Original', 'Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5', 'Step 6'],
+               ['Receiver accounts', '2,590,877', '2,669,606', '', '', '', f"{M7['receiver_accounts']['v7']:,.0f}", f"{M8['receiver_accounts']['v8']:,.0f}"],
+               ['Payments on a pair seen before', '23.67%', '22.60%', '', '', '', pct('pair_repeated_pct'), f2(M8['pair_repeated_pct']['v8'])],
+               ['July scams to an earlier scam account', '57.15%', '63.00%', '', '', '', pct('scam_prior_pct'), f2(M8['scam_prior_pct']['v8'])],
                ['Busiest 1% of banks as middle bank', f2(hub['source']), f2(hub['v3']), f2(hub['v4']), f2(M5['hub_share_of_middle_steps_pct']['candidate']),
-                '', '–'],
+                '', '–', '–'],
                ['Typical July duration', f"{med['source']:.0f} s", f"{med['v3']:.0f} s", f"{med['v4']:.0f} s", f"{M5['median_duration_seconds']['candidate']:.0f} s",
-                '', f"{M7['overall_duration_p50']['v7']:.0f} s"],
+                '', f"{M7['overall_duration_p50']['v7']:.0f} s", f"{M8['overall_duration_p50']['v8']:.0f} s"],
                ['July amounts: largest gap', '0', f"{G4['July', 'amount_cdf']['v3_gap_pp']:.2f}", f"{G4['July', 'amount_cdf']['v4_gap_pp']:.2f}",
-                f"{G5['July', 'amount_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'amount_cdf']['v6_gap_pp']:.2f}", f"{G7['July', 'amount_cdf']['v7_gap_pp']:.2f}"],
+                f"{G5['July', 'amount_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'amount_cdf']['v6_gap_pp']:.2f}", f"{G7['July', 'amount_cdf']['v7_gap_pp']:.2f}", g8('amount_cdf')],
                ['July durations: largest gap', '0', f"{G4['July', 'duration_cdf']['v3_gap_pp']:.2f}", f"{G4['July', 'duration_cdf']['v4_gap_pp']:.2f}",
-                f"{G5['July', 'duration_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'duration_cdf']['v6_gap_pp']:.2f}", f"{G7['July', 'duration_cdf']['v7_gap_pp']:.2f}"],
+                f"{G5['July', 'duration_cdf']['candidate_gap_pp']:.2f}", f"{G6['July', 'duration_cdf']['v6_gap_pp']:.2f}", f"{G7['July', 'duration_cdf']['v7_gap_pp']:.2f}", g8('duration_cdf')],
+               ['July weekdays: largest gap', '0', '–', '–', '–', f"{G6['July', 'weekday']['v6_gap_pp']:.2f}", f"{G7['July', 'weekday']['v7_gap_pp']:.2f}", g8('weekday')],
+               ['July share of payments', f"{M7['july_share_pct']['source']:.1f}%", '–', '–', '–', f"{M7['july_share_pct']['v6']:.1f}%", f"{M7['july_share_pct']['v7']:.1f}%",
+                f"{M8['july_share_pct']['v8']:.1f}%"],
                ['Amount groups within 25%', f"{amt['eligible_groups']}", '–', '–', '–',
-                f"{amt['v6_within_25pct']}", f"{amt['v7_within_25pct']}"]],
-              size=11, head=10, pad=0.05)
-    yy = text(s, x2, yy + 0.1, RIGHT - x2, 'Steps: 1 accounts; 2 routes, currency and account numbers; 3 three-bank routes; 4 two-bank currency; '
-                                           '5 currency on all routes, delays by bank pair, second banks, amounts and text. '
-                                           'Empty: unchanged from the step before; –: not measured. Step 5 shifts each duration by at most 2 s. '
-                                           f'Currency over 3 seeds: step 4 {v6_lo:.2f}% to {v6_hi:.2f}%; step 5 {v7_lo:.2f}% to {v7_hi:.2f}%.', 10, MUTED)
+                f"{amt['v6_within_25pct']}", f"{amt['v7_within_25pct']}", '–']],
+              size=10.5, head=9.5, pad=0.045)
+    yy = text(s, x2, yy + 0.08, RIGHT - x2, 'Steps: 1 accounts; 2 routes, currency and account numbers; 3 three-bank routes; 4 two-bank currency; '
+                                           '5 currency on all routes, delays by bank pair, second banks, amounts and text; 6 round weekly totals and fewer Covered scam routes. '
+                                           'Empty: unchanged; –: not measured. '
+                                           f'Currency over 3 seeds: step 5 {v7_lo:.2f}% to {v7_hi:.2f}%; step 6 {v8_lo:.2f}% to {v8_hi:.2f}%.', 10, MUTED)
     box(s, x2, yy + 0.1, RIGHT - x2, BOT - yy - 0.1, fill=LIGHT); box(s, x2, yy + 0.1, 0.05, BOT - yy - 0.1, fill=ACCENT)
-    text(s, x2 + 0.2, yy + 0.17, RIGHT - x2 - 0.35, '**Reading.** What is close is what the rules cover: step 5 closes most of the currency and duration gaps. Still open: amounts by country and type, '
-                                                   f"the July share ({M7['july_share_pct']['v7']:.1f}% against {M7['july_share_pct']['source']:.1f}%), "
-                                                   'how a scam victim is chosen and why a payment is recalled.', 11,
-         max_h=BOT - yy - 0.22)
+    text(s, x2 + 0.2, yy + 0.15, RIGHT - x2 - 0.35, "**Reading.** Step 6 adds the weekly rule: July's share then follows from the file size, and the weekday gap drops from "
+                                                   f"{G7['July', 'weekday']['v7_gap_pp']:.1f} to at most {max(wk8):.2f} points. Still open: amounts by country and type, "
+                                                   'the busiest receivers, how a scam victim is chosen, why a payment is recalled.', 10.5,
+         max_h=BOT - yy - 0.2)
     footer(s, 'Source: our generator, fitted on the payments before July; the original values come from the provided file. '
               'Amount groups: July median amount by country and party type, within 25% of the original. Largest gap: the largest difference between the shares at or below each value, in percentage points.')
 

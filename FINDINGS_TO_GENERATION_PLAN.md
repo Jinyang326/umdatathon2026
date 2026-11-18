@@ -96,6 +96,6 @@ Develop and select candidates on pre-July splits, compare against preserved V2/V
 4. Implement generator changes in separately measured stages. Use generation mismatches to motivate targeted investigations; avoid replacing evidence with visually convincing simulation.
 5. Run the complete current notebook inventory in clean kernels, track review copies separately, reconcile aggregates across all outputs, and perform the relevant matched generator benchmark after model changes. Verify that the source file is unchanged.
 
-Implementation status: [all 26 active notebooks passed](reviews/notebook_audit_20261118.md). R021 captures the route, currency and scoped account evidence, and the standalone notebook shows the [V4 experiment](reviews/route_candidate_20261118.md) against frozen V3. The dashboard and deck pass remains deferred.
+Implementation status: [all 26 active notebooks passed](reviews/notebook_audit_20261118.md). R021 captures the route, currency and scoped account evidence, and the standalone notebook shows the [V4 experiment](reviews/route_candidate_20261118.md) against frozen V3. The dashboard and deck pass remains deferred. R022 supplies the weekly volume rule for priority 3, and the opt-in [V8 generator](reviews/payment_fidelity_v8_20261118.md) applies it: round weekly totals that add up to the file size.
 
 Sources: 17 November workshop and review of revision `21311ed`, [generator plan](GENERATOR_UPGRADE_PLAN.md), [population experiment](reviews/population_upgrade_20261117.md).

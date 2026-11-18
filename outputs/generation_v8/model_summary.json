@@ -1,0 +1,1582 @@
+{
+  "version": 8,
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "train_rows": 7100721,
+  "train_end_exclusive_utc": "2023-07-01",
+  "banks": 8609,
+  "countries": 229,
+  "schema_columns": 21,
+  "fit_code_sha256": "d2f02d0ae134789dac37df861f86917bb97c427e44dfe3dbe8a67ab866088ac1",
+  "currency_zone_by_country": {
+    "AD": 77,
+    "AE": 1,
+    "AF": 2,
+    "AG": 3,
+    "AI": 3,
+    "AL": 5,
+    "AM": 6,
+    "AO": 7,
+    "AR": 8,
+    "AT": 77,
+    "AU": 207,
+    "AW": 11,
+    "AZ": 12,
+    "BA": 13,
+    "BB": 14,
+    "BD": 15,
+    "BE": 77,
+    "BF": 17,
+    "BG": 18,
+    "BH": 19,
+    "BI": 20,
+    "BJ": 187,
+    "BM": 22,
+    "BN": 23,
+    "BO": 24,
+    "BQ": 196,
+    "BR": 26,
+    "BS": 27,
+    "BT": 28,
+    "BW": 29,
+    "BY": 30,
+    "BZ": 31,
+    "CA": 32,
+    "CD": 33,
+    "CF": 34,
+    "CG": 35,
+    "CH": 36,
+    "CI": 187,
+    "CK": 155,
+    "CL": 39,
+    "CM": 40,
+    "CN": 41,
+    "CO": 42,
+    "CR": 43,
+    "CU": 44,
+    "CV": 45,
+    "CW": 193,
+    "CY": 77,
+    "CZ": 48,
+    "DE": 77,
+    "DJ": 50,
+    "DK": 51,
+    "DM": 52,
+    "DO": 53,
+    "DZ": 54,
+    "EC": 196,
+    "EE": 77,
+    "EG": 57,
+    "ER": 58,
+    "ES": 77,
+    "ET": 60,
+    "FI": 77,
+    "FJ": 62,
+    "FM": 63,
+    "FO": 64,
+    "FR": 77,
+    "GA": 66,
+    "GB": 71,
+    "GD": 68,
+    "GE": 69,
+    "GF": 77,
+    "GG": 71,
+    "GH": 72,
+    "GI": 73,
+    "GL": 74,
+    "GM": 75,
+    "GN": 76,
+    "GP": 77,
+    "GQ": 78,
+    "GR": 77,
+    "GT": 80,
+    "GU": 196,
+    "GW": 187,
+    "GY": 83,
+    "HK": 84,
+    "HN": 85,
+    "HR": 77,
+    "HT": 87,
+    "HU": 88,
+    "ID": 89,
+    "IE": 77,
+    "IL": 166,
+    "IM": 71,
+    "IN": 93,
+    "IQ": 94,
+    "IR": 95,
+    "IS": 96,
+    "IT": 77,
+    "JE": 71,
+    "JM": 99,
+    "JO": 100,
+    "JP": 101,
+    "KE": 102,
+    "KG": 103,
+    "KH": 104,
+    "KI": 207,
+    "KM": 106,
+    "KN": 107,
+    "KP": 108,
+    "KR": 109,
+    "KW": 110,
+    "KY": 111,
+    "KZ": 112,
+    "LA": 113,
+    "LB": 114,
+    "LC": 115,
+    "LI": 36,
+    "LK": 117,
+    "LR": 118,
+    "LS": 119,
+    "LT": 77,
+    "LU": 77,
+    "LV": 77,
+    "LY": 123,
+    "MA": 124,
+    "MC": 77,
+    "MD": 126,
+    "ME": 77,
+    "MG": 128,
+    "MH": 196,
+    "MK": 130,
+    "ML": 187,
+    "MM": 132,
+    "MN": 133,
+    "MO": 134,
+    "MP": 135,
+    "MQ": 77,
+    "MR": 137,
+    "MS": 3,
+    "MT": 77,
+    "MU": 140,
+    "MV": 141,
+    "MW": 142,
+    "MX": 143,
+    "MY": 144,
+    "MZ": 145,
+    "NA": 146,
+    "NC": 147,
+    "NE": 187,
+    "NG": 149,
+    "NI": 150,
+    "NL": 77,
+    "NO": 152,
+    "NP": 153,
+    "NR": 154,
+    "NZ": 155,
+    "OM": 156,
+    "PA": 157,
+    "PE": 158,
+    "PF": 159,
+    "PG": 160,
+    "PH": 161,
+    "PK": 162,
+    "PL": 163,
+    "PM": 77,
+    "PR": 196,
+    "PS": 166,
+    "PT": 77,
+    "PW": 196,
+    "PY": 169,
+    "QA": 170,
+    "RE": 77,
+    "RO": 172,
+    "RS": 173,
+    "RU": 174,
+    "RW": 175,
+    "SA": 176,
+    "SB": 177,
+    "SC": 178,
+    "SD": 179,
+    "SE": 180,
+    "SG": 181,
+    "SH": 182,
+    "SI": 77,
+    "SK": 77,
+    "SL": 185,
+    "SM": 77,
+    "SN": 187,
+    "SO": 188,
+    "SR": 189,
+    "SS": 190,
+    "ST": 191,
+    "SV": 196,
+    "SX": 193,
+    "SY": 194,
+    "SZ": 195,
+    "TC": 196,
+    "TD": 197,
+    "TG": 187,
+    "TH": 199,
+    "TJ": 200,
+    "TL": 196,
+    "TM": 202,
+    "TN": 203,
+    "TO": 204,
+    "TR": 205,
+    "TT": 206,
+    "TV": 207,
+    "TW": 208,
+    "TZ": 209,
+    "UA": 210,
+    "UG": 211,
+    "US": 196,
+    "UY": 213,
+    "UZ": 214,
+    "VA": 77,
+    "VC": 216,
+    "VE": 217,
+    "VG": 196,
+    "VI": 196,
+    "VN": 220,
+    "VU": 221,
+    "WF": 222,
+    "WS": 223,
+    "XK": 77,
+    "YE": 225,
+    "ZA": 226,
+    "ZM": 227,
+    "ZW": 228
+  },
+  "generation_requires_source_rows": false,
+  "limitations": [
+    "July was previously explored; this is not a blind discovery test.",
+    "Endpoint/length joint frequencies and intermediate Markov walks approximate routing; the routing algorithm is not recovered.",
+    "Global actor profiles, affiliations and recurring payees are fitted approximations; first observations are not account births. Recall-request reasons remain unobserved.",
+    "V7 unlabelled payments use supported historical daily mantissas, a currency median fallback and simulated future weeks.",
+    "Masked account templates and record-level IBAN presentation are fitted; Faker dictionaries and the complete text renderer remain unknown.",
+    "A complete generated schema is not evidence that every business mechanism has been recovered.",
+    "Historical weekly activity is fitted; future weekly intensity is simulated with uncertainty, not known future volume.",
+    "V4 experiments use visible bank positions and inferred home currencies. Neither bank currency holdings nor banking relationships are observed.",
+    "V5 samples three-bank corridor counts; sparse contexts borrow from coarser routes and retain V4 support.",
+    "Three-bank routes retain fitted pair delays and omit V4 inferred delays for unseen pairs. This is a separate duration experiment.",
+    "V6 changes unlabelled two-bank currency and its associated USD amount. Routes and duration are inherited.",
+    "V7 uses pre-period distribution calibration. Close marginal timing does not identify bank delays.",
+    "V8 gives each week a round target (R022). The weeks after the one that crosses 1 July share what the file size leaves in equal round targets; which round total each of them gets is not recovered. Scam payments on routes of three or more banks keep a Covered receiver less often."
+  ],
+  "activity_fit_code_sha256": "7b2e388cc3abb82af8f2c114780c8ffab8dd76442f32da1406e754d89f09b3a7",
+  "format_fit_code_sha256": "7b2e388cc3abb82af8f2c114780c8ffab8dd76442f32da1406e754d89f09b3a7",
+  "activity_moment_fits": [
+    {
+      "role": "sender",
+      "discount": 0.032394377287762524,
+      "tail_probability": 0.00795698811719794,
+      "observations": 7095842,
+      "entities": 347469,
+      "singletons": 123038,
+      "expected_entities_at_training_size": 347468.99999999924,
+      "expected_singletons_at_training_size": 123038.00000000013,
+      "moment_relative_error": 2.423969124890923e-15
+    },
+    {
+      "role": "receiver",
+      "discount": 0.5486348240258005,
+      "tail_probability": 0.16767830945052234,
+      "observations": 7095842,
+      "entities": 2236164,
+      "singletons": 1792331,
+      "expected_entities_at_training_size": 2236163.999999998,
+      "expected_singletons_at_training_size": 1792330.9999999993,
+      "moment_relative_error": 9.196221080231887e-16
+    }
+  ],
+  "payee_preference_fit": {
+    "training_payments": 7095842,
+    "target_repeated_pair_payment_share": 0.21114816254364174,
+    "independent_weighted_accounts_share": 0.13242797683488444,
+    "fully_preferred_payees_share": 0.328638800018377,
+    "selected_probability": 0.5546875,
+    "training_grid": [
+      [
+        0.0,
+        0.13242797683488444
+      ],
+      [
+        1.0,
+        0.328638800018377
+      ],
+      [
+        0.5,
+        0.19953389604785451
+      ],
+      [
+        0.75,
+        0.25715707875118976
+      ],
+      [
+        0.625,
+        0.22681226554931747
+      ],
+      [
+        0.5625,
+        0.21279814291242674
+      ],
+      [
+        0.53125,
+        0.2060247395587444
+      ],
+      [
+        0.546875,
+        0.20936260982135735
+      ],
+      [
+        0.5546875,
+        0.21107516204560361
+      ]
+    ],
+    "scope": "Calibrated on pre-July unlabelled contexts; hash-based pair counts are a calibration approximation."
+  },
+  "scam_activity_fit": {
+    "discount": 1.1324898791051197e-23,
+    "tail_probability": 0.17782801608950044,
+    "observations": 1469,
+    "entities": 855,
+    "singletons": 528,
+    "expected_entities_at_training_size": 840.3996848409405,
+    "expected_singletons_at_training_size": 532.1758535514489,
+    "moment_relative_error": 0.018818939804897388
+  },
+  "format_fit_summary": {
+    "cutoff_max_timestamp": 1688169599,
+    "account_template_count": 626,
+    "iban_share_by_role": {
+      "0": 0.50518362853575,
+      "1": 0.49785578112419854
+    },
+    "iban_lengths": [
+      22
+    ],
+    "mask_capacity_fallback": "A metadata overflow bucket preserves short masks where possible; masks beyond the six-character metadata capacity use a nine-digit surrogate.",
+    "iban_interpretation": "IBAN-style tokens describe the fitted 22-character representation; source checksums do not support a valid-IBAN rule."
+  },
+  "population_fit_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+  "global_actor_fits": {
+    "sender": {
+      "discount": 0.032394377287762524,
+      "tail_probability": 0.00795698811719794,
+      "observations": 7095842,
+      "entities": 347469,
+      "singletons": 123038,
+      "expected_entities_at_training_size": 347468.99999999924,
+      "expected_singletons_at_training_size": 123038.00000000013,
+      "moment_relative_error": 2.423969124890923e-15,
+      "affiliation_rows": 347469,
+      "scope": "Anonymous pre-July account profiles with linked bank affiliations; observed spans are not account lifetimes.",
+      "sampling_tail_probability": 0.00795698811719794
+    },
+    "receiver": {
+      "discount": 0.5251279390741872,
+      "tail_probability": 0.142936915833733,
+      "observations": 7095842,
+      "entities": 1980781,
+      "singletons": 1556054,
+      "expected_entities_at_training_size": 1980780.999999999,
+      "expected_singletons_at_training_size": 1556053.9999999993,
+      "moment_relative_error": 6.500523070296287e-16,
+      "affiliation_rows": 2028806,
+      "scope": "Anonymous pre-July account profiles with linked bank affiliations; observed spans are not account lifetimes.",
+      "sampling_tail_probability": 0.17194235310248843
+    }
+  },
+  "global_preference_fit": {
+    "target": 0.21114816254364174,
+    "grid": [
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.10625941220224464,
+        "receiver_entities": 2331419,
+        "receiver_singletons": 1668856,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.2236234966900334,
+        "receiver_entities": 2285198,
+        "receiver_singletons": 1647413,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.14430591887474384,
+        "receiver_entities": 2317523,
+        "receiver_singletons": 1662781,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.1793289647655627,
+        "receiver_entities": 2303263,
+        "receiver_singletons": 1656162,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.20002206926253432,
+        "receiver_entities": 2295238,
+        "receiver_singletons": 1652672,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.9375,
+        "pair_reuse": 0.21137914288395937,
+        "receiver_entities": 2290325,
+        "receiver_singletons": 1649892,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.90625,
+        "pair_reuse": 0.20558504543928685,
+        "receiver_entities": 2292653,
+        "receiver_singletons": 1651034,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.921875,
+        "pair_reuse": 0.20848519456887568,
+        "receiver_entities": 2291495,
+        "receiver_singletons": 1650443,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.9296875,
+        "pair_reuse": 0.20994069484636213,
+        "receiver_entities": 2290972,
+        "receiver_singletons": 1650232,
+        "novelty_probability": 0.142936915833733,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11756180591394227,
+        "receiver_entities": 1914743,
+        "receiver_singletons": 1210858,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.246645852599311,
+        "receiver_entities": 1866928,
+        "receiver_singletons": 1190059,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.15951186624504887,
+        "receiver_entities": 1900260,
+        "receiver_singletons": 1205030,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.19791548346200494,
+        "receiver_entities": 1885882,
+        "receiver_singletons": 1198859,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.22069093421189478,
+        "receiver_entities": 1877368,
+        "receiver_singletons": 1195380,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8125,
+        "pair_reuse": 0.2089372903173436,
+        "receiver_entities": 1881879,
+        "receiver_singletons": 1197414,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.84375,
+        "pair_reuse": 0.2147536543231938,
+        "receiver_entities": 1879676,
+        "receiver_singletons": 1196471,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.828125,
+        "pair_reuse": 0.21181291804411653,
+        "receiver_entities": 1880742,
+        "receiver_singletons": 1196845,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8203125,
+        "pair_reuse": 0.2103416338751624,
+        "receiver_entities": 1881335,
+        "receiver_singletons": 1197141,
+        "novelty_probability": 0.07750197520230405,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11389275578571226,
+        "receiver_entities": 2050056,
+        "receiver_singletons": 1359552,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.2391461083829093,
+        "receiver_entities": 2002647,
+        "receiver_singletons": 1338163,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.15454106785354013,
+        "receiver_entities": 2035779,
+        "receiver_singletons": 1353604,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.1918384033917328,
+        "receiver_entities": 2021356,
+        "receiver_singletons": 1347049,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.21394106576781163,
+        "receiver_entities": 2013001,
+        "receiver_singletons": 1343597,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8125,
+        "pair_reuse": 0.20254960581140335,
+        "receiver_entities": 2017449,
+        "receiver_singletons": 1345729,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.84375,
+        "pair_reuse": 0.2081905149522777,
+        "receiver_entities": 2015278,
+        "receiver_singletons": 1344739,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.859375,
+        "pair_reuse": 0.21103753437576542,
+        "receiver_entities": 2014258,
+        "receiver_singletons": 1344277,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8671875,
+        "pair_reuse": 0.2124779553997961,
+        "receiver_entities": 2013721,
+        "receiver_singletons": 1343917,
+        "novelty_probability": 0.09864935982558061,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11511910778171217,
+        "receiver_entities": 2004599,
+        "receiver_singletons": 1309586,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.24167547699060943,
+        "receiver_entities": 1956996,
+        "receiver_singletons": 1288351,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.15621289200069563,
+        "receiver_entities": 1990240,
+        "receiver_singletons": 1303682,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.19387875321913875,
+        "receiver_entities": 1975757,
+        "receiver_singletons": 1297158,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.21621606005319735,
+        "receiver_entities": 1967332,
+        "receiver_singletons": 1293652,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8125,
+        "pair_reuse": 0.20469790618224024,
+        "receiver_entities": 1971786,
+        "receiver_singletons": 1295777,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.84375,
+        "pair_reuse": 0.2103949045088659,
+        "receiver_entities": 1969592,
+        "receiver_singletons": 1294746,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.859375,
+        "pair_reuse": 0.21327631026733684,
+        "receiver_entities": 1968584,
+        "receiver_singletons": 1294317,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8515625,
+        "pair_reuse": 0.2118220783382719,
+        "receiver_entities": 1969173,
+        "receiver_singletons": 1294618,
+        "novelty_probability": 0.09157260980775327,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11469505662611992,
+        "receiver_entities": 2020241,
+        "receiver_singletons": 1326702,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.24080088029017557,
+        "receiver_entities": 1972692,
+        "receiver_singletons": 1305489,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.1556281833783785,
+        "receiver_entities": 2005943,
+        "receiver_singletons": 1320951,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.1931659414062489,
+        "receiver_entities": 1991459,
+        "receiver_singletons": 1314362,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.21542827475583587,
+        "receiver_entities": 1983036,
+        "receiver_singletons": 1310863,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8125,
+        "pair_reuse": 0.20395268102080064,
+        "receiver_entities": 1987511,
+        "receiver_singletons": 1313007,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.84375,
+        "pair_reuse": 0.2096291039174773,
+        "receiver_entities": 1985313,
+        "receiver_singletons": 1311973,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.859375,
+        "pair_reuse": 0.21249909454015464,
+        "receiver_entities": 1984293,
+        "receiver_singletons": 1311535,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.8515625,
+        "pair_reuse": 0.21105176806360681,
+        "receiver_entities": 1984889,
+        "receiver_singletons": 1311843,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 1.0
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.1281984576319484,
+        "receiver_entities": 1457380,
+        "receiver_singletons": 1016986,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.2429098618599456,
+        "receiver_entities": 1441606,
+        "receiver_singletons": 1009971,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.16429114402490924,
+        "receiver_entities": 1452589,
+        "receiver_singletons": 1015069,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.19848821323811888,
+        "receiver_entities": 1447926,
+        "receiver_singletons": 1012890,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.2190860506758747,
+        "receiver_entities": 1445094,
+        "receiver_singletons": 1011644,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.8125,
+        "pair_reuse": 0.20842797796230525,
+        "receiver_entities": 1446591,
+        "receiver_singletons": 1012454,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.84375,
+        "pair_reuse": 0.21369965678491715,
+        "receiver_entities": 1445777,
+        "receiver_singletons": 1012034,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.828125,
+        "pair_reuse": 0.21102696480558614,
+        "receiver_entities": 1446165,
+        "receiver_singletons": 1012193,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.8359375,
+        "pair_reuse": 0.2123708504219795,
+        "receiver_entities": 1445949,
+        "receiver_singletons": 1012108,
+        "novelty_probability": 0.09402644122057222,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.10648475543846664,
+        "receiver_entities": 2214974,
+        "receiver_singletons": 1804304,
+        "novelty_probability": 0.20703966783976696,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.2033101920815035,
+        "receiver_entities": 2199918,
+        "receiver_singletons": 1797689,
+        "novelty_probability": 0.20703966783976696,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11527525556516055,
+        "receiver_entities": 1905335,
+        "receiver_singletons": 1482198,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.2193762206091962,
+        "receiver_entities": 1890025,
+        "receiver_singletons": 1475618,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.1480335948855682,
+        "receiver_entities": 1900731,
+        "receiver_singletons": 1480343,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.17915365082818924,
+        "receiver_entities": 1896166,
+        "receiver_singletons": 1478373,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.19779992282804493,
+        "receiver_entities": 1893426,
+        "receiver_singletons": 1477125,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.9375,
+        "pair_reuse": 0.20812907051763554,
+        "receiver_entities": 1891752,
+        "receiver_singletons": 1476276,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.96875,
+        "pair_reuse": 0.21359537035914836,
+        "receiver_entities": 1890746,
+        "receiver_singletons": 1475861,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.953125,
+        "pair_reuse": 0.21082586111697527,
+        "receiver_entities": 1891328,
+        "receiver_singletons": 1476176,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.9609375,
+        "pair_reuse": 0.21223725105491356,
+        "receiver_entities": 1891050,
+        "receiver_singletons": 1476072,
+        "novelty_probability": 0.16071598983228033,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11162790828769863,
+        "receiver_entities": 2032093,
+        "receiver_singletons": 1613971,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.21277348058200846,
+        "receiver_entities": 2016928,
+        "receiver_singletons": 1607481,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.14346796335093143,
+        "receiver_entities": 2027613,
+        "receiver_singletons": 1612292,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.17369594757042223,
+        "receiver_entities": 2023026,
+        "receiver_singletons": 1610175,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.19180894952283323,
+        "receiver_entities": 2020333,
+        "receiver_singletons": 1608963,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.9375,
+        "pair_reuse": 0.2018483500619095,
+        "receiver_entities": 2018630,
+        "receiver_singletons": 1608073,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.96875,
+        "pair_reuse": 0.20715807933716676,
+        "receiver_entities": 2017652,
+        "receiver_singletons": 1607667,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.984375,
+        "pair_reuse": 0.2099398492807478,
+        "receiver_entities": 2017281,
+        "receiver_singletons": 1607582,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.9921875,
+        "pair_reuse": 0.21134954808745743,
+        "receiver_entities": 2017127,
+        "receiver_singletons": 1607533,
+        "novelty_probability": 0.1796255850572022,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.0,
+        "pair_reuse": 0.11309538741138825,
+        "receiver_entities": 1980319,
+        "receiver_singletons": 1560156,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 1.0,
+        "pair_reuse": 0.21546350665643343,
+        "receiver_entities": 1965130,
+        "receiver_singletons": 1553673,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.5,
+        "pair_reuse": 0.14531453772505082,
+        "receiver_entities": 1975787,
+        "receiver_singletons": 1558428,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.75,
+        "pair_reuse": 0.1759228855433929,
+        "receiver_entities": 1971210,
+        "receiver_singletons": 1556329,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.875,
+        "pair_reuse": 0.19425615733833984,
+        "receiver_entities": 1968500,
+        "receiver_singletons": 1555106,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.9375,
+        "pair_reuse": 0.20440731346611157,
+        "receiver_entities": 1966829,
+        "receiver_singletons": 1554271,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.96875,
+        "pair_reuse": 0.20978031923484203,
+        "receiver_entities": 1965855,
+        "receiver_singletons": 1553872,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.984375,
+        "pair_reuse": 0.21260112612428517,
+        "receiver_entities": 1965481,
+        "receiver_singletons": 1553776,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      },
+      {
+        "probability": 0.9765625,
+        "pair_reuse": 0.21117071096002418,
+        "receiver_entities": 1965617,
+        "receiver_singletons": 1553737,
+        "novelty_probability": 0.17194235310248843,
+        "singleton_retention": 0.02
+      }
+    ],
+    "selected_probability": 0.9765625,
+    "target_receiver_entities": 1980781,
+    "selected_calibration": {
+      "probability": 0.9765625,
+      "pair_reuse": 0.21117071096002418,
+      "receiver_entities": 1965617,
+      "receiver_singletons": 1553737,
+      "novelty_probability": 0.17194235310248843,
+      "singleton_retention": 0.02
+    },
+    "target_receiver_singletons": 1556054,
+    "anchor_count": 2,
+    "scope": "Pre-July unlabelled contexts; hash-pair calibration approximation, exact final topology scoring."
+  },
+  "calendar_fit": {
+    "selected_point_model": "stationary",
+    "selection_rule": "One-standard-error preference for stationary over linear trend on pre-July one-week-ahead errors",
+    "backtests": [
+      {
+        "method": "stationary",
+        "week_index": 3,
+        "actual": 121262.65661637418,
+        "prediction": 83347.9643840745,
+        "absolute_relative_error": 0.3126658551795247
+      },
+      {
+        "method": "linear_trend",
+        "week_index": 3,
+        "actual": 121262.65661637418,
+        "prediction": 49252.694337350666,
+        "absolute_relative_error": 0.5938346090077328
+      },
+      {
+        "method": "stationary",
+        "week_index": 4,
+        "actual": 121163.22707231533,
+        "prediction": 92826.63744214943,
+        "absolute_relative_error": 0.2338712026319127
+      },
+      {
+        "method": "linear_trend",
+        "week_index": 4,
+        "actual": 121163.22707231533,
+        "prediction": 104215.02159301224,
+        "absolute_relative_error": 0.1398791191752238
+      },
+      {
+        "method": "stationary",
+        "week_index": 5,
+        "actual": 107276.55140158573,
+        "prediction": 98493.95536818261,
+        "absolute_relative_error": 0.08186873942774138
+      },
+      {
+        "method": "linear_trend",
+        "week_index": 5,
+        "actual": 107276.55140158573,
+        "prediction": 122328.9396367998,
+        "absolute_relative_error": 0.14031387137778148
+      },
+      {
+        "method": "stationary",
+        "week_index": 6,
+        "actual": 122342.04164347718,
+        "prediction": 99957.7213737498,
+        "absolute_relative_error": 0.18296507046170282
+      },
+      {
+        "method": "linear_trend",
+        "week_index": 6,
+        "actual": 122342.04164347718,
+        "prediction": 120239.00890286284,
+        "absolute_relative_error": 0.01718977967314688
+      },
+      {
+        "method": "stationary",
+        "week_index": 7,
+        "actual": 170831.3443997384,
+        "prediction": 103155.48141228229,
+        "absolute_relative_error": 0.39615600535869655
+      },
+      {
+        "method": "linear_trend",
+        "week_index": 7,
+        "actual": 170831.3443997384,
+        "prediction": 127235.39547724623,
+        "absolute_relative_error": 0.25519876973208977
+      }
+    ],
+    "scope": "Historical weekly levels fitted before July; future weekly intensity is a bootstrap simulation, not recovered future volume."
+  },
+  "calendar_mode": "v2",
+  "route_v4_components": [
+    "currency",
+    "middle",
+    "accounts"
+  ],
+  "route_v4_sha256": "ba7359fdd250d6ebc847502fd7a68e1a0669e9c098719fcc646d76abfdef4280",
+  "base_model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+  "three_bank_fit": {
+    "rows": 1649757,
+    "cutoff_exclusive_utc_epoch": 1688169600,
+    "pairs": 411126,
+    "support_prior": [
+      8,
+      32,
+      128
+    ],
+    "fit_sha256": "9cfc79430959a916bcf468abc7c799aec4cf51dcaf1f7b50eab9a96611c22036"
+  },
+  "three_bank_joint_currency": true,
+  "three_bank_parent_sha256": "84a06f799f2f20c793702ace495e39a42abe1338781c458d9086381a5f996894",
+  "three_bank_known_delays_only": true,
+  "two_bank_currency_fit": {
+    "rows": 4486643,
+    "pairs": 680067,
+    "cutoff_exclusive_utc_epoch": 1688169600,
+    "support_prior": [
+      8,
+      32,
+      128
+    ],
+    "v5_share": 0.1,
+    "fit_sha256": "518fc0cda32577cc1cb919461e906dc72a00e9cecf2555921d94b867c3bb909b"
+  },
+  "two_bank_currency_parent_sha256": "f883da2d8a3eeca6293f956c3c847b00b27507c0251cb04e7c5acda141aa2634",
+  "city_layout_fit": {
+    "parent_sha256": "18d1f34c40833d947d9b1450b98dcf0d7b3cbe5c1a6239f8e84676f5780a6ced",
+    "cutoff": 1688169600,
+    "validated_long_training_counts": [
+      1720,
+      4957
+    ],
+    "supported_city_lengths_by_country": {
+      "0": {
+        "AR": [
+          34
+        ],
+        "AT": [
+          31
+        ],
+        "CZ": [
+          36
+        ],
+        "ID": [
+          31,
+          33
+        ],
+        "IN": [
+          35
+        ],
+        "JP": [
+          31,
+          32
+        ],
+        "LK": [
+          35
+        ],
+        "MX": [
+          31,
+          33,
+          34,
+          38,
+          39,
+          44,
+          53
+        ],
+        "MY": [
+          31,
+          33
+        ],
+        "PA": [
+          31,
+          33,
+          34,
+          39,
+          44,
+          53
+        ],
+        "RU": [
+          31
+        ],
+        "SG": [
+          31,
+          33
+        ],
+        "SV": [
+          34,
+          38
+        ],
+        "UA": [
+          31
+        ],
+        "UZ": [
+          35,
+          36
+        ]
+      },
+      "1": {
+        "AR": [
+          34
+        ],
+        "CZ": [
+          36
+        ],
+        "ID": [
+          31,
+          33
+        ],
+        "IN": [
+          35
+        ],
+        "IT": [
+          31,
+          32,
+          33
+        ],
+        "JP": [
+          31,
+          32
+        ],
+        "LK": [
+          35
+        ],
+        "MX": [
+          31,
+          32,
+          33,
+          34,
+          37,
+          38,
+          39,
+          44,
+          53
+        ],
+        "MY": [
+          31,
+          33
+        ],
+        "PA": [
+          31,
+          33
+        ],
+        "RU": [
+          31
+        ],
+        "SG": [
+          31,
+          33
+        ],
+        "SV": [
+          38,
+          44
+        ],
+        "UA": [
+          31,
+          32,
+          36,
+          37
+        ],
+        "UZ": [
+          31
+        ]
+      }
+    },
+    "validator_version": 2,
+    "fit_sha256": "408fd4d03602849e1a4eccbbe5ddcf473c5b4dcfa3f0807d03e2dbf33fe981bc"
+  },
+  "affiliation_fit": {
+    "cutoff": 1688169600,
+    "parent_sha256": "6ec5df8cf2750f65eec3ed006761c3ceaeca4ac49df51e339eee8b9f8e05762d",
+    "reference_rows": 10000000,
+    "pair_probability": 0.003650933546224055,
+    "windows": [
+      {
+        "cutoff": 1685577600,
+        "common_earlier_exposure": 2898784,
+        "source_multibank": 13663.092946368586,
+        "baseline_multibank": 11932.0,
+        "two_observation_exposure": 840294.8678656,
+        "shortfall": 1731.0929463685861
+      },
+      {
+        "cutoff": 1686873600,
+        "common_earlier_exposure": 4563775,
+        "source_multibank": 24070.711329410642,
+        "baseline_multibank": 16935.0,
+        "two_observation_exposure": 2082804.2250625,
+        "shortfall": 7135.711329410642
+      },
+      {
+        "cutoff": 1688169600,
+        "common_earlier_exposure": 6745153,
+        "source_multibank": 38882.03463573822,
+        "baseline_multibank": 21810.0,
+        "two_observation_exposure": 4549708.8993409,
+        "shortfall": 17072.034635738222
+      }
+    ],
+    "earlier_fit_end_june_prediction": 14717.435013537448,
+    "corridor_groups": 4268,
+    "fit_sha256": "ae780ff47bddc68af221d214e9a49d442d1e228f36d4dc077b58594f5b23b4ed"
+  },
+  "identity_fit": {
+    "parent_sha256": "20459873c6a86f8d1712cc797662db661592c53a232cce363e49d5d9ecf1dd19",
+    "cutoff": 1688169600,
+    "active_concentration_contexts": 9,
+    "canonical_selected_slot": true,
+    "fit_sha256": "b59f0bd369a95896e684b04d857fd1f457039907976aeee58e9892ac95e9fd26"
+  },
+  "bounded_fit": {
+    "parent_sha256": "18221a4a08a2300f9148222263986f0791d63f60d1ffedc3871eae72fbd21f89",
+    "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "cutoff": 1688169600,
+    "max_timing_shift_seconds": 2,
+    "weekday_hour_fit_rows": 7095842,
+    "fit_sha256": "1f1139efc6f06c9a6f796fedab3fc0fff8412cf8fbe46a044b79b42d9352f386"
+  },
+  "additive_fit": {
+    "cutoff": 1688169600,
+    "parent_sha256": "309d6a0d21f75b1d366f61aa4ce33d101d5bdb372ca0e127fa00bb6fdbb05ab8",
+    "calibration_sim_sha256": "10284bce7a46787b20bee806932d43d2c5077a58ba7e28443864884e95b2a78a",
+    "payments": 7095842,
+    "route_groups": 3150002,
+    "supported_adjacent_pairs": 566330,
+    "iterations": [
+      93,
+      87
+    ],
+    "event_routing": {
+      "CEO_SCAM": {
+        "source": [
+          6,
+          251
+        ],
+        "baseline": [
+          25,
+          252
+        ],
+        "retain_covered": 0.25591347650171176
+      },
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "source": [
+          3,
+          150
+        ],
+        "baseline": [
+          13,
+          141
+        ],
+        "retain_covered": 0.2438067206279127
+      },
+      "ROMANCE_SCAM": {
+        "source": [
+          3,
+          658
+        ],
+        "baseline": [
+          71,
+          554
+        ],
+        "retain_covered": 0.04122584547470739
+      }
+    },
+    "fit_sha256": "c9d26ff948c04e65498e2bde2027a60529003bdb809b504ba386a252697573b9"
+  },
+  "supported_fit": {
+    "parent_sha256": "10284bce7a46787b20bee806932d43d2c5077a58ba7e28443864884e95b2a78a",
+    "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "cutoff": 1688169600,
+    "supported_paths": 278986,
+    "supported_payments": 4055650,
+    "additional_affiliations": 27982,
+    "redirect_fraction_of_novelty": 0.03936242575995342,
+    "preferred_payee_probability": 1.0,
+    "fit_code_sha256": "709700bd340567f4175d01d5e01fb2ee10c0a54c18772bcc8ba23fa675e2c1d8"
+  },
+  "v7_fit": {
+    "cutoff": 1688169600,
+    "mapped_source_rows": 7095842,
+    "mapped_baseline_rows": 6745153,
+    "network": {
+      "affiliations": [
+        {
+          "secondary_payments": 63382,
+          "payments": 7095842,
+          "multibank": 41307
+        },
+        {
+          "secondary_payments": 54433,
+          "payments": 6745153,
+          "multibank": 19533
+        }
+      ],
+      "earlier_scam_windows": [
+        [
+          {
+            "start": 1684108800,
+            "hits": 104,
+            "total": 541
+          },
+          {
+            "start": 1685404800,
+            "hits": 202,
+            "total": 596
+          },
+          {
+            "start": 1686700800,
+            "hits": 416,
+            "total": 881
+          }
+        ],
+        [
+          {
+            "start": 1684108800,
+            "hits": 171,
+            "total": 651
+          },
+          {
+            "start": 1685404800,
+            "hits": 292,
+            "total": 654
+          },
+          {
+            "start": 1686700800,
+            "hits": 292,
+            "total": 574
+          }
+        ]
+      ],
+      "novelty_redirect": 0.005015229314757303,
+      "secondary_redistribution": 0.44938382647330977,
+      "additional_scam_novelty": 0.056378272868742974
+    },
+    "supported_currency_days": 2837,
+    "baseline_seed": 2026,
+    "baseline_rows": 10000000,
+    "parent_sha256": "de8cf02a121b94a1bcce9e8b8258ed48595f7c388b5a152a180fd597c436ef19",
+    "fit_code_sha256": "a359b7cf23b89de69c2b2ad2e234b3c141261b5f74b3593cd0009ee7d722e4f7"
+  },
+  "v8_fit": {
+    "parent_sha256": "6f9a496fea878a39cba2c67ff414b8ebb5e4cb9b8952ceaebfa2e29cb57f027a",
+    "cutoff": 1688169600,
+    "components": [
+      "weeks",
+      "scam_routes"
+    ],
+    "calibration_run_seed": 2026,
+    "calibration_run_rows": 10000000,
+    "fit_sha256": "3e4ff25d942d0902d872d5398e6dbed3e1872271f4c528d974f4fd4f107fc788",
+    "weeks": {
+      "boundary_hours_from_monday": -1,
+      "start": 1682895600,
+      "complete_weeks": 8,
+      "targets": [
+        750000,
+        500000,
+        500000,
+        850000,
+        850000,
+        750000,
+        850000,
+        1200000
+      ],
+      "week_counts": [
+        748899,
+        500429,
+        501949,
+        848712,
+        850058,
+        750442,
+        852850,
+        1198566
+      ],
+      "crossing_week": 8,
+      "crossing_target": 950000,
+      "crossing_observed": 848816,
+      "crossing_hours_before_cutoff": 121,
+      "crossing_fraction_before_cutoff": 0.8926783503071059,
+      "largest_distance_before_cutoff": 2850.0,
+      "mean_distance_before_cutoff": 1193.875,
+      "draw_set": [
+        750000,
+        500000,
+        500000,
+        850000,
+        850000,
+        750000,
+        850000,
+        1200000,
+        950000
+      ],
+      "step": 50000
+    },
+    "scam_routes": {
+      "CEO_SCAM": {
+        "source_before_july": [
+          6,
+          251
+        ],
+        "v7_before_july": [
+          11,
+          252
+        ],
+        "old_retain": 0.25591347650171176,
+        "new_retain": 0.14522074261803483
+      },
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "source_before_july": [
+          3,
+          150
+        ],
+        "v7_before_july": [
+          7,
+          141
+        ],
+        "old_retain": 0.2438067206279127,
+        "new_retain": 0.10699509064200673
+      },
+      "ROMANCE_SCAM": {
+        "source_before_july": [
+          3,
+          658
+        ],
+        "v7_before_july": [
+          25,
+          554
+        ],
+        "old_retain": 0.04122584547470739,
+        "new_retain": 0.004765461919998756
+      }
+    }
+  }
+}

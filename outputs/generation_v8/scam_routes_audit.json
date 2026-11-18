@@ -1,0 +1,310 @@
+{
+  "source": {
+    "CEO_SCAM": {
+      "before_july": [
+        6,
+        251
+      ],
+      "july": [
+        1,
+        102
+      ]
+    },
+    "ACCOUNT_REPLACEMENT_SCAM": {
+      "before_july": [
+        3,
+        150
+      ],
+      "july": [
+        0,
+        56
+      ]
+    },
+    "ROMANCE_SCAM": {
+      "before_july": [
+        3,
+        658
+      ],
+      "july": [
+        0,
+        324
+      ]
+    }
+  },
+  "routes": "three or more banks",
+  "cutoff_epoch": 1688169600,
+  "v7": {
+    "seeds": [
+      "city-2026",
+      "city-7",
+      "city-42"
+    ],
+    "per_seed": [
+      {
+        "CEO_SCAM": {
+          "before_july": [
+            11,
+            252
+          ],
+          "july": [
+            5,
+            117
+          ]
+        },
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "before_july": [
+            7,
+            141
+          ],
+          "july": [
+            1,
+            66
+          ]
+        },
+        "ROMANCE_SCAM": {
+          "before_july": [
+            25,
+            554
+          ],
+          "july": [
+            6,
+            273
+          ]
+        }
+      },
+      {
+        "CEO_SCAM": {
+          "before_july": [
+            10,
+            239
+          ],
+          "july": [
+            5,
+            122
+          ]
+        },
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "before_july": [
+            8,
+            156
+          ],
+          "july": [
+            4,
+            72
+          ]
+        },
+        "ROMANCE_SCAM": {
+          "before_july": [
+            23,
+            545
+          ],
+          "july": [
+            0,
+            310
+          ]
+        }
+      },
+      {
+        "CEO_SCAM": {
+          "before_july": [
+            9,
+            234
+          ],
+          "july": [
+            9,
+            131
+          ]
+        },
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "before_july": [
+            6,
+            172
+          ],
+          "july": [
+            1,
+            84
+          ]
+        },
+        "ROMANCE_SCAM": {
+          "before_july": [
+            14,
+            655
+          ],
+          "july": [
+            0,
+            276
+          ]
+        }
+      }
+    ],
+    "pooled": {
+      "CEO_SCAM": {
+        "before_july": [
+          30,
+          725
+        ],
+        "july": [
+          19,
+          370
+        ]
+      },
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "before_july": [
+          21,
+          469
+        ],
+        "july": [
+          6,
+          222
+        ]
+      },
+      "ROMANCE_SCAM": {
+        "before_july": [
+          62,
+          1754
+        ],
+        "july": [
+          6,
+          859
+        ]
+      }
+    }
+  },
+  "v8": {
+    "seeds": [
+      "final-2026",
+      "final-7",
+      "final-42"
+    ],
+    "per_seed": [
+      {
+        "CEO_SCAM": {
+          "before_july": [
+            8,
+            265
+          ],
+          "july": [
+            2,
+            104
+          ]
+        },
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "before_july": [
+            5,
+            144
+          ],
+          "july": [
+            1,
+            63
+          ]
+        },
+        "ROMANCE_SCAM": {
+          "before_july": [
+            25,
+            586
+          ],
+          "july": [
+            4,
+            241
+          ]
+        }
+      },
+      {
+        "CEO_SCAM": {
+          "before_july": [
+            8,
+            243
+          ],
+          "july": [
+            2,
+            118
+          ]
+        },
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "before_july": [
+            8,
+            169
+          ],
+          "july": [
+            1,
+            59
+          ]
+        },
+        "ROMANCE_SCAM": {
+          "before_july": [
+            23,
+            588
+          ],
+          "july": [
+            0,
+            267
+          ]
+        }
+      },
+      {
+        "CEO_SCAM": {
+          "before_july": [
+            10,
+            249
+          ],
+          "july": [
+            6,
+            116
+          ]
+        },
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "before_july": [
+            4,
+            182
+          ],
+          "july": [
+            0,
+            74
+          ]
+        },
+        "ROMANCE_SCAM": {
+          "before_july": [
+            14,
+            690
+          ],
+          "july": [
+            0,
+            241
+          ]
+        }
+      }
+    ],
+    "pooled": {
+      "CEO_SCAM": {
+        "before_july": [
+          26,
+          757
+        ],
+        "july": [
+          10,
+          338
+        ]
+      },
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "before_july": [
+          17,
+          495
+        ],
+        "july": [
+          2,
+          196
+        ]
+      },
+      "ROMANCE_SCAM": {
+        "before_july": [
+          62,
+          1864
+        ],
+        "july": [
+          4,
+          749
+        ]
+      }
+    }
+  }
+}
