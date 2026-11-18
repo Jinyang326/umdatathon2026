@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
-<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">FEATURE GROUP  ·  PARTIES  ·  PAGE 2 OF 12</text>
+<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">PARTIES  ·  PAGE 1 OF 11</text>
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">What stays fixed about a customer from one payment to the next?</text>
-<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">An account keeps its customer type and its country: 0 changes in 828,456 accounts</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">The receiver&#x27;s country follows the account, not its bank. Only receiver numbers that are not IBANs appear at more than one bank.</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">An account keeps its customer type and country: no change in 828,456 accounts seen twice or more</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">In July, a receiver&#x27;s earlier payments give its country every time. Only receiver numbers that are not IBANs appear at more than one bank.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="123.98" height="19.00" rx="9" fill="#10243E"/>
@@ -23,19 +23,18 @@
 <text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
 <text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">it keeps its</text>
 <text x="636.03" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">customer type</text>
-<text x="735.61" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">and its</text>
-<text x="780.75" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">country</text>
-<text x="832.09" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; it keeps</text>
-<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">its</text>
-<text x="583.89" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">bank</text>
-<text x="616.57" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, except non-IBAN receiver numbers</text>
+<text x="735.61" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">and</text>
+<text x="762.86" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">country</text>
+<text x="814.20" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, and its</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">bank</text>
+<text x="598.68" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, except receiver numbers that are not IBANs</text>
 <text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
 <text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1,640,094 of 1,640,094</text>
 <text x="1075.45" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">receiver countries</text>
-<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">right; no change of type</text>
+<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">correct; no change of type</text>
 <text x="1246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
 <text x="1246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the most common country at the receiver&#x27;s</text>
-<text x="1246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">bank: 68.2% right</text>
+<text x="1246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">bank: 68.2% correct</text>
 <line x1="230.00" y1="170.00" x2="230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
 <line x1="550.00" y1="170.00" x2="550.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
 <line x1="910.00" y1="170.00" x2="910.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
@@ -74,13 +73,14 @@
 <text x="228.59" y="622.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">39.7%</text>
 <rect x="66.00" y="628.33" width="2.00" height="13.00" rx="3" fill="#8DB4FF"/>
 <text x="75.00" y="638.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.35%</text>
-<text x="66.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">260,873 sender and 567,583 receiver accounts seen at least twice. The</text>
-<text x="481.54" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">text</text>
-<text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">of the details is the contrast: it changes.</text>
+<text x="66.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">260,873 sender and 567,583 receiver accounts seen at least twice. Unlike</text>
+<text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">type and country, the exact</text>
+<text x="225.71" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">text</text>
+<text x="252.44" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">of the details changes.</text>
 <rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 In July, the account, not its bank, gives the country</text>
 <text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">1,640,094 July receiver records of accounts seen before July: share given the</text>
-<text x="575.00" y="359.83" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">right country.</text>
+<text x="575.00" y="359.83" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">correct country.</text>
 <rect x="575.00" y="380.17" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="591.00" y="389.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="693.77" y="380.17" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
@@ -94,8 +94,8 @@
 <text x="575.00" y="562.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The most common country in its bank&#x27;s country</text>
 <rect x="575.00" y="568.17" width="266.38" height="26.00" rx="3" fill="#A3B1C6"/>
 <text x="848.38" y="590.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">66.4%</text>
-<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">For a sender all three ways are right: a sender&#x27;s details name the country of</text>
-<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">its bank (see Party details).</text>
+<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">For a sender, all three ways are correct, because a sender&#x27;s details name the</text>
+<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">country of its bank (see Party details).</text>
 <rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Only receiver numbers that are not IBANs appear at</text>
 <text x="1084.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">more than one bank</text>
@@ -120,24 +120,25 @@
 <text x="1175.07" y="595.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 89,969</text>
 <rect x="1084.00" y="601.33" width="2.00" height="18.00" rx="3" fill="#E8780A"/>
 <text x="1093.00" y="615.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">In July the account&#x27;s earlier bank is right for 99.7% of receiver records</text>
+<text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">In July the account&#x27;s earlier bank is correct for 99.7% of receiver records</text>
 <text x="1084.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">(1,980,867 of 1,986,393) and for every sender record.</text>
 <rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Each account number is one customer profile, made once: its type and its</text>
-<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">country are fixed, and every payment copies them.</text>
-<text x="360.82" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="494.44" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">generator draws one profile per account number and reuses it.</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Each account number is one customer profile, set once, and every payment</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">copies its type and country, as a bank reuses its customer record.</text>
+<text x="447.51" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">explanation:</text>
+<text x="146.18" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator draws one fixed profile per account number.</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">An IBAN carries the bank identifier at a fixed place (ISO, 2007), so it cannot</text>
 <text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">move bank, and in the file none does. Yet 61,606 receiver numbers in other</text>
-<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">forms appear at more than one bank.</text>
+<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">formats appear at more than one bank.</text>
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
-<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The rules need an account seen before: in July 96.8% of sender and 73.0% of</text>
-<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">receiver records. An account number is not checked to be one real customer.</text>
+<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The rules need an account seen before: in July, 96.8% of sender and 73.0%</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">of receiver records. We did not check whether an account number stands for</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">one real customer.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Account</text>
 <text x="97.20" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= an account number as written, counted apart as a sender and as a receiver.</text>

@@ -392,6 +392,9 @@ def save_model(model, path):
         summary['v7_fit']=model['v7_fit']
         summary['limitations'][3]='V7 unlabelled payments use supported historical daily mantissas, a currency median fallback and simulated future weeks.'
         summary['limitations'].append('V7 uses pre-period distribution calibration. Close marginal timing does not identify bank delays.')
+    if 'v9_fit' in model:
+        summary['v9_fit']=model['v9_fit']
+        summary['limitations'].append('V9 approximates prior unlabelled sender activity for CEO and romance scams at cohort level. Individual victim selection is unresolved.')
     if 'v8_fit' in model:
         summary['v8_fit']=model['v8_fit']
         summary['limitations'].append('V8 gives each week a round target (R022). The weeks after the one that crosses 1 July share what the file size leaves in equal round targets; which round total each of them gets is not recovered. Scam payments on routes of three or more banks keep a Covered receiver less often.')
@@ -645,6 +648,12 @@ class PaymentGenerator:
             elif len(changed):
                 _,repriced=generate_amounts(frame.assign(rate=m['rates'][cur],cur=np.asarray(m['currency_names'])[cur]),m['amount'],amount_seed)
                 amt[changed]=repriced[changed]
+        if 'v9_fit' in m:
+            from v9_fidelity import LABELS, scam_senders
+            for kind in LABELS:
+                indices=np.flatnonzero(label==kind)
+                # Romance rows share their event tag, sender bank and type after copy_core.
+                sid[indices]=scam_senders(m,kind,ob[indices],sb[indices],record_tags[indices],sid[indices],self.seed)
         es=np.minimum(es,self.end-1)
         sc=self.country[ob];bc=self.country[bb]
         # Ordinary residence is conditional on sender/bank country. Encode the
@@ -798,7 +807,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
     model_path=Path(model_dir)/'model.pkl'
     # Only load model.pkl created locally by this project's fit command.
     model=pickle.loads(model_path.read_bytes())
-    if model['version'] not in (1,2,VERSION,4,5,6,7,8):raise ValueError('Incompatible frozen model version')
+    if model['version'] not in (1,2,VERSION,4,5,6,7,8,9):raise ValueError('Incompatible frozen model version')
     generator=PaymentGenerator(model,seed,rows,window_total);con=duckdb.connect();con.execute('SET threads=4')
     started=time.monotonic();parts=[]
     for offset in range(0,rows,chunk_size):
@@ -820,7 +829,8 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
         'population_code_sha256':hashlib.sha256(Path(__file__).with_name('population_refinements.py').read_bytes()).hexdigest() if model['version']>=3 else None,
         'three_bank_code_sha256':hashlib.sha256(Path(__file__).with_name('three_bank_routes.py').read_bytes()).hexdigest() if model['version']>=5 else None,
         'two_bank_currency_code_sha256':hashlib.sha256(Path(__file__).with_name('two_bank_currency.py').read_bytes()).hexdigest() if model['version']>=6 else None,
-        **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8) else {}),
+        **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8,9) else {}),
+        **({'v9_code_sha256':hashlib.sha256(Path(__file__).with_name('v9_fidelity.py').read_bytes()).hexdigest()} if 'v9_fit' in model else {}),
         **({'v8_code_sha256':hashlib.sha256(Path(__file__).with_name('v8_fidelity.py').read_bytes()).hexdigest(),'v8_calendar':generator.v8_calendar} if 'v8_fit' in model else {}),
         **({'supported_code_sha256':hashlib.sha256(Path(__file__).with_name('supported_fidelity.py').read_bytes()).hexdigest()} if 'supported_fit' in model else {}),
         **({'additive_code_sha256':hashlib.sha256(Path(__file__).with_name('additive_fidelity.py').read_bytes()).hexdigest()} if 'additive_fit' in model else {}),

@@ -54,10 +54,10 @@
  "chance_mean_abs": 12500.0,
  "other_weekday_mean_abs": {
   "The rule: weeks from Sunday": 1008.2727272727273,
-  "7 days from Tuesday": 13008.181818181818,
-  "7 days from Wednesday": 12655.727272727272,
-  "7 days from Thursday": 8760.818181818182,
-  "7 days from Friday": 11339.454545454546
+  "Week of Tuesday 00:00, shifted -1 h": 13008.181818181818,
+  "Week of Wednesday 00:00, shifted -1 h": 12655.727272727272,
+  "Week of Thursday 00:00, shifted -1 h": 8760.818181818182,
+  "Week of Friday 00:00, shifted -1 h": 11339.454545454546
  },
  "step_check": {
   "step": [

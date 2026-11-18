@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
-<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">FEATURE GROUP  ·  PARTY DETAILS  ·  PAGE 3 OF 12</text>
+<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">PARTY DETAILS  ·  PAGE 2 OF 11</text>
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">What do the name and address of a sender and a receiver tell about them?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">A sender&#x27;s details always name the country of its bank: 6,084,595 of 6,084,595</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">A receiver&#x27;s details name another country, fixed per account, in an order that follows the alphabet. Long lines are cut after 33 characters. The token fields restate the text exactly.</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">A receiver&#x27;s details name another country, fixed for each account, in a pattern that follows the alphabet. Long lines are cut after 33 characters, and the token fields restate the text exactly.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="123.98" height="19.00" rx="9" fill="#10243E"/>
 <text x="129.99" y="210.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
 <rect x="68.00" y="222.00" width="97.78" height="19.00" rx="9" fill="#E8780A"/>
 <text x="116.89" y="235.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">OUR READING</text>
-<text x="68.00" y="261.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">the cause of the alphabet</text>
-<text x="68.00" y="276.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">order is our reading</text>
+<text x="68.00" y="261.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">why the alphabet order</text>
+<text x="68.00" y="276.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">exists is our reading</text>
 <text x="246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
-<text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the details of a payment name</text>
-<text x="437.45" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">one country</text>
-<text x="517.56" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, or</text>
-<text x="246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a line is longer than its room</text>
+<text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the details name</text>
+<text x="352.62" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">one country</text>
+<text x="432.74" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, or a line in a</text>
+<text x="246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">fixed layout is too long</text>
 <text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
 <text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a sender&#x27;s country is</text>
 <text x="697.84" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">its bank&#x27;s country</text>
@@ -202,21 +202,20 @@
 <text x="1084.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">cut there and the space dropped, so 39 are visible.</text>
 <rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The sending bank fills in its own customer&#x27;s verified record; the receiver only</text>
-<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">has to be named, with an account (FATF, n.d.).</text>
-<text x="341.30" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="474.92" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">generator writes the bank&#x27;s country into every sender address.</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The sending bank fills in its own customer&#x27;s verified record, while the receiver</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">only has to be named, with an account (FATF, n.d.).</text>
+<text x="368.76" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator writes the bank&#x27;s country into every sender address.</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The cut after 33 matches the Swift numbered line: a line number, a slash and</text>
-<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">up to 33 characters (Deutsche Bank, 2022). But no real address follows the</text>
-<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">alphabet: the Z-to-A ladder is a mark of the generator.</text>
+<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">up to 33 characters (Deutsche Bank, 2022). No real customer list follows the</text>
+<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">alphabet, so the Z-to-A ladder looks like a mark of the generator.</text>
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
-<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The cut is checked only where the layout is fixed (4.3% of details for names).</text>
-<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The ladder is strong for accounts with 51 payments or more (link 0.98), weak</text>
-<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">for one payment (0.08).</text>
+<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The cut is checked only where the layout is fixed (4.3% of name details). The</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">ladder is strong for accounts with 51 payments or more (link 0.98) and weak</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">for accounts with one payment (0.08).</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Details</text>
 <text x="88.91" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the name and address text of a sender or receiver.</text>

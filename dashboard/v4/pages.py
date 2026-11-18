@@ -73,10 +73,11 @@ OV = {r['metric']: r for r in rows(SRC2 / 'overview/data/results_ledger.csv')}
 PN = j(SRC2 / 'overview/data/page_numbers.json')
 
 # ================================================================ ROUTING
+NEW_PAIRS = {'reverse_flagged': 182, 'reverse_right': 2}      # R003, section on new pairs (July row of its table): copying the reverse direction
 NAMES = ['First bank alone', 'Last bank alone', 'First and second bank', "The two customers' own banks", 'First and last bank']
 def r_chart1(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '01  Only the pair of first and last bank never mixes types',
-                   'Groups holding one type only; three banks or more, whole file.', 1)
+    x, y = heading(p, x0, y0, w, '01  Only the first and last bank together never mix types',
+                   'Share of groups with one type only. Routes of three banks or more, whole file.', 1)
     legend(p, x, y + 12, [(ORANGE, 'The rule'), (BLUE, 'Actual'), (SOFT, 'Baseline: type drawn at random')])
     gs = [(nm, [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']), 100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more'])],
            'the rule' if nm == NAMES[-1] else f"{g['groups_with_two_payments_or_more']:,} groups", (ORANGE, SOFT) if nm == NAMES[-1] else None) for nm, g in zip(NAMES, groups)]
@@ -84,8 +85,8 @@ def r_chart1(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, 'Every other grouping leaves groups with **both types**.', 1)
 
 def r_chart2(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, "02  In July, the pair's earlier type is right every time",
-                   f"{JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July: share given the right type.")
+    x, y = heading(p, x0, y0, w, "02  In July, the pair's earlier type is correct every time",
+                   f"{JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July: share typed correctly.")
     legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baseline (simpler rule)')])
     yy = hbars(p, x, y + 34, w - 36, [("The pair's type before July", 100, '100%', ORANGE),
                                        ('Always "Indirect"', JT['always_indirect_percent'], f"{JT['always_indirect_percent']}%", SOFT, f"finds 0 of {JT['covered_payments_found']:,} Covered")],
@@ -115,33 +116,33 @@ def r_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f'Off by {err_rule:.2f} points on average, against {err_fixed:.1f} for one fixed share.', 1)
 
 page(OUT, 'routing_v4', 'ROUTING',
-     'Who decides whether a payment travels Indirect or Covered?',
-     f"The first and the last bank fix the payment type: 0 of {pair['groups_with_two_payments_or_more']:,} pairs mix the two",
-     "Each pair is always Covered or always Indirect, and its earlier type is right for every July payment it covers. The bank count and the continuity flag follow from the route in all 10,000,000 payments.",
+     'What decides whether a payment with three or more banks is Covered or Indirect?',
+     f"The first and last bank fix the payment type: all {pair['groups_with_two_payments_or_more']:,} repeated pairs keep one type",
+     "On pairs seen before July, every July payment with three or more banks has its pair's earlier type. The number of banks and the continuity flag follow from the route in all 10,000,000 payments.",
      [('WHEN', 'a route has **three or more banks**; a two-bank route is always Direct'),
-      ('THEN', 'the type is the one its **first and last bank** always have: Covered or Indirect'),
-      ('JULY TEST', f"**{JT['right']:,} of {JT['right']:,} right**, on pairs seen before July"),
-      ('BASELINE', f"always \"Indirect\": {JT['always_indirect_percent']}% right, no Covered payment found")],
+      ('THEN', 'the payment has the type that its **first and last bank** always have: Covered or Indirect'),
+      ('JULY TEST', f"**{JT['right']:,} of {JT['right']:,} correct** on pairs seen before July"),
+      ('BASELINE', f"always \"Indirect\": {JT['always_indirect_percent']}% correct, and no Covered payment found")],
      (['exact', 'holds'], f"{pair['payments_in_them']:,} payments"),
      [('routing_v4_chart_01', r_chart1), ('routing_v4_chart_02', r_chart2), ('routing_v4_chart_03', r_chart3)],
-     [('OUR READING', f'Two banks keep one standing arrangement: a serial chain or the cover method. Indirect is {indirect_share:.0f}% of multi-bank payments, '
-                      'as most real commercial payments go serial (PMPG, 2026). **Another explanation:** the generator drew one type per pair.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'In practice the sending bank makes the choice, weighing the type of transaction and the cover chain (PMPG, 2026). '
+     [('OUR READING', f'Two banks agree once how they settle with each other, serial or cover, and keep to it. Indirect is {indirect_share:.0f}% of these payments, '
+                      'as most real commercial payments go serial (PMPG, 2026). **Another explanation:** the generator draws one type per pair.'),
+      ('WHERE THE FILE DIFFERS FROM REALITY', 'In practice the sending bank chooses the method for each payment, weighing the transaction and the cover chain (PMPG, 2026). '
                                               'In the file a pair **never** changes method.'),
-      ('LIMITS', f"The type rule answers {cover:.1f}% of July multi-bank payments. What makes a pair Covered is **not in the file**. "
-                 'The 5% chance tells how often a part is hidden, not which bank.')],
+      ('LIMITS', f"The rule answers {cover:.1f}% of July payments with three or more banks, not new pairs. Copying the type of the reverse direction flags "
+                 f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. What makes a pair Covered is **not in the file**.")],
      '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. '
      '**Real-world source:** Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
 # ================================================================ CURRENCY
 def c_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Only a change of currency zone gives the recorded number of conversions',
-                   f"Share right, {C['payments_three_banks_or_more']:,} payments with three banks or more, whole file.", 1)
+                   f"Share correct, {C['payments_three_banks_or_more']:,} payments with three banks or more, whole file.", 1)
     legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Rivals (simpler rules)')])
     nm = {'Only the two ends of the route matter': 'Only the two ends of the route', 'Each extra bank adds one conversion': 'One per extra bank',
           'Each country border adds one conversion': 'One per country border', 'Each change of currency zone adds one conversion': 'One per change of currency zone'}
     hbars(p, x, y + 32, w - 36, [(nm[n], v, f'{v}%', ORANGE if n.startswith('Each change') else SOFT) for n, v in expl], pitch=58, bar=20)
-    caption(p, x0, y0, w, h, f"July, home currencies learned before July: **{conv_share:.4f}%** right; number of banks alone: {conv_guess:.1f}%.", 2)
+    caption(p, x0, y0, w, h, f"July, with home currencies learned before July: **{conv_share:.4f}%** correct; number of banks alone: {conv_guess:.1f}%.", 2)
 
 def c_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, "02  The first bank on the route, not the sender's own bank, sets the currency",
@@ -172,20 +173,20 @@ def c_chart3(p, x0, y0, w, h):
 
 page(OUT, 'currency_v4', 'CURRENCY',
      'When does a cross-border payment change currency, and in which currency is it sent?',
-     f'A conversion happens each time the route enters another currency zone: {conv_share:.4f}% right in July',
-     "The payment starts in the home currency of the first bank's country (93.4%). A border inside one zone, such as the euro area, adds no conversion.",
+     f'A payment converts each time its route enters another currency zone: {conv_share:.4f}% correct in July',
+     f"The payment starts in the home currency of the first bank's country ({shares[0][1]}%). A border inside one zone, such as the euro area, adds no conversion.",
      [('WHEN', 'the payment passes from one bank to the next'),
-      ('THEN', "**one conversion** if the two banks' countries have **different home currencies**; none if they share one"),
-      ('JULY TEST', f'**{conv_right:,} of {conv_all:,} right** ({conv_all - conv_right} wrong)'),
-      ('BASELINE', f'the number of banks alone: {conv_guess:.1f}% right')],
+      ('THEN', "**one conversion** if the two banks' countries have **different home currencies**, none if they share one"),
+      ('JULY TEST', f'**{conv_right:,} of {conv_all:,} correct** ({conv_all - conv_right} wrong)'),
+      ('BASELINE', f'the number of banks alone: {conv_guess:.1f}% correct')],
      (['holds'], 'home currencies learned before July'),
      [('currency_v4_chart_01', c_chart1), ('currency_v4_chart_02', c_chart2), ('currency_v4_chart_03', c_chart3)],
-     [('OUR READING', 'Each bank holds money in its home currency, so the money changes currency only when it enters a bank of another zone. '
+     [('OUR READING', 'Each bank settles in its home currency, so money is exchanged only when it enters a bank of another zone; inside the euro area it crosses borders in euros. '
                       '**Another explanation:** the generator adds one conversion per change of home currency, with no market behind it.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'A real bank can pass a foreign currency on unchanged; in the Swift workshop example the dollars stay in the US. '
+      ('WHERE THE FILE DIFFERS FROM REALITY', 'A real bank can pass a foreign currency on unchanged: in the Swift workshop example, the US dollars stay in the United States. '
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
-                 f'Why {100 - shares[0][1]:.1f}% use another currency is **not yet explained**.')],
+                 f'Why {100 - shares[0][1]:.1f}% of payments use another currency is **not explained**.')],
      '**Currency zone** = the countries that share one home currency, such as the euro area. '
      '**Real-world source:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
 
@@ -200,7 +201,7 @@ def a_chart1(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"No other column explains more: the receiver's country {AM['receiver_country_explains_percent']}%; type, banks, weekday and hour under 0.1% each.", 2)
 
 def a_chart2(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '02  Around the expected amount: a bell curve',
+    x, y = heading(p, x0, y0, w, '02  A bell curve around the expected amount',
                    f"Payments by distance from their expected amount, log scale ({BELL['payments']:,} payments, whole file).")
     legend(p, x, y + 12, [(BLUE, 'Payments in the file'), (ORANGE, 'Exact bell curve')])
     left, right, top, bottom = x + 6, x0 + w - 18, y + 34, y0 + h - 64
@@ -238,19 +239,19 @@ def a_chart3(p, x0, y0, w, h):
 
 page(OUT, 'amounts_v4', 'AMOUNTS I',
      'What sets the size of a payment?',
-     f'A business on either side makes a payment {bf:.1f} times larger; the sender\'s country sets the level',
-     f"Together with the sender's bank they explain {am_r2:.1f}% of July amounts. The rest is a random scatter, bell-shaped on a log scale.",
+     f"A business on either side makes a payment {bf:.1f} times larger, and the sender's country sets the level",
+     f"With the sender's bank, these explain {am_r2:.1f}% of the differences between July amounts on a log scale. The rest scatters around them in a bell curve.",
      [('WHEN', 'every payment whose sender country was **seen before July**'),
-      ('THEN', f"expected amount = **country level**, × {bf:.1f} for a **business sender**, × {bf:.1f} for a **business receiver**; the amount scatters around it"),
+      ('THEN', f"expected amount = the **country level**, × {bf:.1f} for a **business sender** and × {bf:.1f} for a **business receiver**; the amount scatters around it"),
       ('JULY TEST', f'**{am_r2:.1f}% explained**; {jul_in}% within 8 times (predicted {jul_pred}%)'),
       ('BASELINE', f'customer types alone: {am_types:.1f}% explained')],
      (['holds'], f'levels learned before July; July factors {bf_july[0]} and {bf_july[1]}'),
      [('amounts_v4_chart_01', a_chart1), ('amounts_v4_chart_02', a_chart2), ('amounts_v4_chart_03', a_chart3)],
-     [('OUR READING', 'Businesses pay and receive larger sums than individuals, and countries differ in their usual payment size. A bell curve on a log scale '
-                      'is what many small multiplying effects give (NIST/SEMATECH, n.d.). **Another explanation:** a random factor drawn by the generator.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'The World Bank prices a remittance on a transfer of 200 US dollars (World Bank, n.d.). In the file a business is one fixed '
-                                              f"factor, {bf:.1f}, larger in every country and on both sides, and the factors multiply exactly."),
-      ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained: a single amount cannot be predicted closely. The country levels belong to this '
+     [('OUR READING', 'Businesses pay and receive larger sums than individuals, and countries differ in their usual payment size. Many small effects that multiply '
+                      'give a bell curve on a log scale (NIST/SEMATECH, n.d.). **Another explanation:** the generator multiplies by a random factor.'),
+      ('WHERE THE FILE DIFFERS FROM REALITY', 'Real payment sizes depend on purpose: the World Bank measures remittance costs on a transfer of 200 US dollars (World Bank, n.d.). '
+                                              f"In the file a business multiplies the amount by about the same factor, {bf:.1f}, in every country and on both sides."),
+      ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely. The country levels belong to this '
                  'fictitious file and say nothing about real wealth.')],
      '**Explained** = share of the differences, log scale. '
      '**Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
@@ -259,7 +260,7 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
 
 # ================================================================ DURATION
 def d_chart1(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '01  Which banks are on the route explains the time; how many does not',
+    x, y = heading(p, x0, y0, w, '01  The banks, not their number, explain the time',
                    f'The same {n_july:,} July payments, two measures.', 1)
     legend(p, x, y + 12, [(ORANGE, 'Bank times added'), (SOFT, 'Baseline: number of banks only')])
     pair_bars(p, x, y + 32, w - 36, [('Share of the differences explained', [r2(bsum), r2(cnt)]), ('Share within 30 seconds of the recorded time', [w30(bsum), w30(cnt)])],
@@ -298,17 +299,17 @@ page(OUT, 'duration_v4', 'DURATION',
      f'The banks on the route, not their number, explain {r2(bsum):.1f}% of July durations',
      f'The number of banks alone explains {r2(cnt):.1f}%. A fast bank adds about {fast_s:.0f} seconds, a slow bank about {slow_m:.0f} minutes, and the times add up.',
      [('WHEN', 'its banks were **seen before July**'),
-      ('THEN', f'the **times of its banks add up**; 1 neighbouring pair in {round(100 / pair_pct)} adds a fixed delay, typically {pair_med_m:.0f} min'),
+      ('THEN', f'the **times of its banks add up**; one neighbouring pair in {round(100 / pair_pct)} adds a fixed delay, typically {pair_med_m:.0f} minutes'),
       ('JULY TEST', f'**{r2(bsum):.1f}% explained**; {w30(bsum):.1f}% within 30 seconds'),
       ('BASELINE', f'number of banks alone: {r2(cnt):.1f}% explained, {w30(cnt):.1f}% within 30 seconds')],
      (['holds'], 'times learned before July'),
      [('duration_v4_chart_01', d_chart1), ('duration_v4_chart_02', d_chart2), ('duration_v4_chart_03', d_chart3)],
-     [('OUR READING', 'Each bank takes its own time to check and pass a payment on, and the times add up along the route. A slow bank may batch payments or '
-                      'run longer checks. **Another explanation:** a delay drawn per bank by the generator.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'Real delays sit mostly at the beneficiary bank (Nilsson et al., 2022). In the file every bank adds its own time: '
-                                              f'the first bank alone explains {r2(first_only):.1f}% of two-bank July durations, the last bank {r2(last_only):.1f}%.'),
-      ('LIMITS', f'Bank times are estimated from the payments, not measured. {100 * (n_avail - n_july) / n_avail:.1f}% of July payments have a bank not seen before July. '
-                 f'{100 - w30(bsum):.1f}% are more than 30 seconds off. **Why** a bank is slow is not in the file.')],
+     [('OUR READING', 'Each bank takes its own time to check a payment and pass it on, so the times add up along the route. A slow bank may batch payments or '
+                      'run longer checks. **Another explanation:** the generator draws a delay for each bank.'),
+      ('WHERE THE FILE DIFFERS FROM REALITY', 'A Swift gpi study found most of the delay at the beneficiary bank (Nilsson et al., 2022). In the file every bank adds its own time: '
+                                              f'in two-bank July payments the first bank alone explains {r2(first_only):.1f}%, the last bank {r2(last_only):.1f}%.'),
+      ('LIMITS', f'Bank times are estimated from the payments, not measured. {100 * (n_avail - n_july) / n_avail:.1f}% of July payments have a bank not seen before July, '
+                 f'and {100 - w30(bsum):.1f}% are more than 30 seconds off. **Why** a bank is slow is not in the file.')],
      '**Fast bank** = adds under 60 seconds; **slow bank** = more. '
      '**Real-world source:** Nilsson, T., Bouther, R., Van Acoleyen, M., & Cohen, L. (2022, February 8). SWIFT gpi data indicate drivers of fast cross-border payments. '
      'Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf')
@@ -329,23 +330,23 @@ dup_prec = 100 * float(ov('Anomalies', 'Duplicate groups: labelled share of flag
 pp = ov('Anomalies', 'Prior pool labelled-scam share'); pool_prec, scam_base = 100 * float(pp['value']), 100 * float(pp['baseline'])   # July payments to a listed account that are scams; scams among all July payments
 
 STEPS = [  # in the order a payment is built (slide 15): group, rule, number, compared with, tags
-    ('Parties', 'An account keeps its type and country', '100% right', f'from the bank: {parties_guess:.1f}%', ['holds']),
-    ('Party details', "A sender's details name its bank's country", '100% right', f"receiver's details: {party_guess:.2f}%", ['exact']),
-    ('Routing', 'First and last bank fix Covered or Indirect', '100% right', f"always Indirect: {JT['always_indirect_percent']}%", ['exact', 'holds']),
+    ('Parties', 'An account keeps its type and country', '100% correct', f'from the bank: {parties_guess:.1f}%', ['holds']),
+    ('Party details', "A sender's details name its bank's country", '100% correct', f"receiver's details: {party_guess:.2f}%", ['exact']),
+    ('Routing', 'First and last bank fix Covered or Indirect', '100% correct', f"always Indirect: {JT['always_indirect_percent']}%", ['exact', 'holds']),
     ('Institutions', "The customer's bank is missing at each end in 1 route in 20", f"{100 * float(s_miss['value']):.2f}% / {100 * float(r_miss['value']):.2f}%",
      f"before July: {100 * float(s_miss['baseline']):.2f}% / {100 * float(r_miss['baseline']):.2f}%", ['holds']),
-    ('Currency', 'One conversion each time the route enters another currency zone', f'{conv_share:.4f}% right', f'number of banks alone: {conv_guess:.1f}%', ['holds']),
+    ('Currency', 'One conversion each time the route enters another currency zone', f'{conv_share:.4f}% correct', f'number of banks alone: {conv_guess:.1f}%', ['holds']),
     ('Amounts', 'Customer types and sender country set the typical amount', f'{am_r2:.1f}% explained', f'customer types alone: {am_types:.1f}%', ['holds']),
-    ('Time', 'One weekly pattern, moved by whole hours for each country', f'{time_r2:.1f}% explained', f'without the move: {time_base:.1f}%', ['holds']),
+    ('Time', 'One weekly pattern, shifted by whole hours for each country', f'{time_r2:.1f}% explained', f'without the shift: {time_base:.1f}%', ['holds']),
     ('Duration', 'The times of the banks on the route add up', f'{r2(bsum):.1f}% explained', f'number of banks alone: {r2(cnt):.1f}%', ['holds']),
-    ('Scams', 'Scam money returns to receiver accounts of earlier scams', f'{pool_pct:.1f}% found', f'flags right {pool_prec:.1f}%; baseline {scam_base:.3f}%', ['holds']),
-    ('Payment errors', 'A duplicate repeats a payment; a typing error moves the decimal point', '198 of 198 found', f'flags right {dup_prec:.1f}%; baseline {dup_simple:.2f}%', ['holds']),
+    ('Scams', 'Scam money returns to receiver accounts of earlier scams', f'{pool_pct:.1f}% found', f'precision {pool_prec:.1f}%, baseline {scam_base:.3f}%', ['holds']),
+    ('Payment errors', 'A duplicate repeats a payment; a typing error moves the decimal point', '198 of 198 found', f'precision {dup_prec:.1f}%, baseline {dup_simple:.2f}%', ['holds']),
 ]
 
 def overview():
     p = Page(OUT, 'overview_v4', 1600, 900, 'Overview', count=True)
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
-    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True); text(p, 1552, 40, f'OVERVIEW  ·  PAGE 1 OF {len(ORDER)}', 13, GREY_T, True, 'end')
+    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True); text(p, 1552, 40, 'TEAM OVERVIEW', 13, GREY_T, True, 'end')
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
     text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)
