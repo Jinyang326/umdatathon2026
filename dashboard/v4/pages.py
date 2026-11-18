@@ -77,7 +77,7 @@ NAMES = ['First bank alone', 'Last bank alone', 'First and second bank', "The tw
 def r_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Only the pair of first and last bank never mixes the two types',
                    'Groups holding one type only; three banks or more, whole file.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'If the type were drawn at random')])
+    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Baseline: type drawn at random')])
     gs = [(nm, [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']), 100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more'])],
            'the rule' if nm == NAMES[-1] else f"{g['groups_with_two_payments_or_more']:,} groups") for nm, g in zip(NAMES, groups)]
     pair_bars(p, x, y + 30, w - 36, gs, (BLUE, SOFT), pitch=50, bar=11, fmt=lambda v: '100%' if v == 100 else f'{v:.1f}%')
@@ -86,7 +86,7 @@ def r_chart1(p, x0, y0, w, h):
 def r_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, "02  In July, the pair's earlier type is right every time",
                    f"{JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July: share given the right type.")
-    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simplest guess')])
+    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baseline (simpler rule)')])
     yy = hbars(p, x, y + 34, w - 36, [("The pair's type before July", 100, '100%', ORANGE),
                                        ('Always "Indirect"', JT['always_indirect_percent'], f"{JT['always_indirect_percent']}%", SOFT, f"finds 0 of {JT['covered_payments_found']:,} Covered")],
                pitch=78, bar=30)
@@ -130,14 +130,14 @@ page(OUT, 'routing_v4', 'ROUTING',
                                               'In the file a pair **never** changes method.'),
       ('LIMITS', f"The type rule answers {cover:.1f}% of July multi-bank payments. What makes a pair Covered is **not in the file**. "
                  'The 5% chance tells how often a part is hidden, not which bank.')],
-     '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. ' + FILE_SRC + ' Notebooks R003, R011. '
+     '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. ' + FILE_SRC + ' '
      '**Real-world source:** Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
 # ================================================================ CURRENCY
 def c_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Only a change of currency zone gives the recorded number of conversions',
                    f"Share right, {C['payments_three_banks_or_more']:,} payments with three banks or more, whole file.", 1)
-    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Other explanations')])
+    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Rivals (simpler rules)')])
     nm = {'Only the two ends of the route matter': 'Only the two ends of the route', 'Each extra bank adds one conversion': 'One per extra bank',
           'Each country border adds one conversion': 'One per country border', 'Each change of currency zone adds one conversion': 'One per change of currency zone'}
     hbars(p, x, y + 32, w - 36, [(nm[n], v, f'{v}%', ORANGE if n.startswith('Each change') else SOFT) for n, v in expl], pitch=58, bar=20)
@@ -186,14 +186,14 @@ page(OUT, 'currency_v4', 'CURRENCY',
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
                  f'Why {100 - shares[0][1]:.1f}% of payments use another currency is **not yet explained**.')],
-     '**Currency zone** = the countries that share one home currency, such as the euro area. ' + FILE_SRC + ' Notebooks R004, R018. '
+     '**Currency zone** = the countries that share one home currency, such as the euro area. ' + FILE_SRC + ' '
      '**Real-world source:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
 
 # ================================================================ AMOUNTS
 def a_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, f"01  Customer types and sender country explain {am_level:.1f}%; the sender's bank adds {am_r2 - am_level:.1f} points",
                    'Share of the differences between July amounts explained (log scale), with levels learned before July.')
-    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simpler guess')])
+    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baseline or comparison')])
     hbars(p, x, y + 32, w - 36, [('Customer types alone', am_types, f'{am_types:.1f}%', SOFT),
                                  ("+ the sender's country", am_level, f'{am_level:.1f}%', LIGHT_O),
                                  ("+ the level of the sender's bank", am_r2, f'{am_r2:.1f}%', ORANGE)], pitch=76, bar=30, ceiling=60)
@@ -253,7 +253,7 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
       ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained: a single amount cannot be predicted closely. The country levels belong to this '
                  'fictitious file and say nothing about real wealth.')],
      '**Explained** = share of the differences, log scale. '
-     + FILE_SRC + ' Notebooks R001, R005, R006. **Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
+     + FILE_SRC + ' **Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
      'World Bank. (n.d.). Average transaction cost of sending remittances (SI.RMT.COST.OB.ZS). '
      'https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.RMT.COST.OB.ZS')
 
@@ -261,7 +261,7 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
 def d_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Which banks are on the route explains the time; how many does not',
                    f'The same {n_july:,} July payments, two measures.', 1)
-    legend(p, x, y + 12, [(ORANGE, 'Bank times added'), (SOFT, 'Number of banks only')])
+    legend(p, x, y + 12, [(ORANGE, 'Bank times added'), (SOFT, 'Baseline: number of banks only')])
     pair_bars(p, x, y + 32, w - 36, [('Share of the differences explained', [r2(bsum), r2(cnt)]), ('Share within 30 seconds of the recorded time', [w30(bsum), w30(cnt)])],
               (ORANGE, SOFT), pitch=118, bar=32)
     caption(p, x0, y0, w, h, f"Two-bank routes on known pairs, with the pair's fixed delay added: **{w30(with_pair):.1f}%** within 30 seconds.", 2)
@@ -269,7 +269,7 @@ def d_chart1(p, x0, y0, w, h):
 def d_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '02  The times add up: the slowest bank alone is not enough',
                    f"{two_slow['payments']:,} July payments with two or more slow banks on the route.", 1)
-    legend(p, x, y + 12, [(ORANGE, 'Sum of the bank times'), (SOFT, 'Slowest bank alone')])
+    legend(p, x, y + 12, [(ORANGE, 'Sum of the bank times'), (SOFT, 'Rival: slowest bank alone')])
     pair_bars(p, x, y + 32, w - 36, [('Share of the differences explained', [two_slow['explained by the sum (%)'], two_slow['explained by the largest alone (%)']]),
                                      ('Share within 30 seconds of the recorded time', [two_slow['within 30 s, sum (%)'], two_slow['within 30 s, largest alone (%)']])],
               (ORANGE, SOFT), pitch=118, bar=32)
@@ -309,7 +309,7 @@ page(OUT, 'duration_v4', 'DURATION',
                                               f'the first bank alone explains {r2(first_only):.1f}% of two-bank July durations, the last bank {r2(last_only):.1f}%.'),
       ('LIMITS', f'Bank times are estimated from the payments, not measured. {100 * (n_avail - n_july) / n_avail:.1f}% of July payments have a bank not seen before July. '
                  f'{100 - w30(bsum):.1f}% are more than 30 seconds off. **Why** a bank is slow is not in the file.')],
-     '**Fast bank** = adds under 60 seconds; **slow bank** = more. ' + FILE_SRC + ' Notebooks R002, R015, rival tests. '
+     '**Fast bank** = adds under 60 seconds; **slow bank** = more. ' + FILE_SRC + ' '
      '**Real-world source:** Nilsson, T., Bouther, R., Van Acoleyen, M., & Cohen, L. (2022, February 8). SWIFT gpi data indicate drivers of fast cross-border payments. '
      'Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf')
 
@@ -338,8 +338,8 @@ STEPS = [  # in the order a payment is built (slide 15): group, rule, number, co
     ('Amounts', 'Customer types and sender country set the typical amount', f'{am_r2:.1f}% explained', f'customer types alone: {am_types:.1f}%', ['holds']),
     ('Time', 'One weekly pattern, moved by whole hours for each country', f'{time_r2:.1f}% explained', f'without the move: {time_base:.1f}%', ['holds']),
     ('Duration', 'The times of the banks on the route add up', f'{r2(bsum):.1f}% explained', f'number of banks alone: {r2(cnt):.1f}%', ['holds']),
-    ('Scams', 'Scam money returns to receiver accounts of earlier scams', f'{pool_pct:.1f}% found', f'flags right: {pool_prec:.1f}% (all: {scam_base:.3f}%)', ['holds']),
-    ('Payment errors', 'A duplicate repeats a payment; a typing error moves the decimal point', '198 of 198 found', f'flags right: {dup_prec:.1f}% (simpler: {dup_simple:.2f}%)', ['holds']),
+    ('Scams', 'Scam money returns to receiver accounts of earlier scams', f'{pool_pct:.1f}% found', f'flags right {pool_prec:.1f}%; baseline {scam_base:.3f}%', ['holds']),
+    ('Payment errors', 'A duplicate repeats a payment; a typing error moves the decimal point', '198 of 198 found', f'flags right {dup_prec:.1f}%; baseline {dup_simple:.2f}%', ['holds']),
 ]
 
 def overview():
@@ -349,7 +349,7 @@ def overview():
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
     text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)
-    text(p, 48, 141, f'Each rule was learned on the payments before July and checked on the {2899279:,} July payments, next to a simpler guess.', 16, GREY_T, fit=1504)
+    text(p, 48, 141, f'Each rule was learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
     # the story: ten steps in the order a payment is built
     W5 = (1504 - 4 * 12) / 5; T0 = 156; CARD = 122
     SHORT = {'exact': 'EXACT', 'holds': 'HOLDS IN JULY'}
@@ -368,23 +368,23 @@ def overview():
     CT = T0 + 2 * (CARD + 10) + 2; FY = 838; CH = FY - 34 - CT
     def chart(x0, w, title, note, gs, fmt):
         x, y = heading(p, x0, CT, w, title, note, 1)
-        legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simpler guess')])
+        legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baseline or comparison')])
         pair_bars(p, x, y + 26, w - 36, gs, (ORANGE, SOFT), pitch=56, bar=11, fmt=fmt)
     W2 = (1504 - 14) / 2
     p.box(48, CT, W2, CH, WHITE, 8); p.box(48 + W2 + 14, CT, W2, CH, WHITE, 8)
     pct_ = lambda v: '100%' if v == 100 else (f'{v:.4f}%' if v > 99.99 else (f'{v:.3f}%' if v < 0.1 else (f'{v:.2f}%' if v < 1 else f'{v:.1f}%')))
-    chart(48, W2, 'Share right in July: the rules against the simpler guess', 'Same July payments for each pair of bars.',
+    chart(48, W2, 'Share right in July: the rules against the baseline', 'Same July payments for each pair of bars.',
           [('Parties: receiver country', [100, parties_guess]), ("Party details: country in the sender's details", [100, party_guess]),
            ('Routing: payment type', [100, JT['always_indirect_percent']]), ('Currency: number of conversions', [conv_share, conv_guess]),
-           ('Payment errors: flagged payments that are duplicates', [dup_prec, dup_simple], 'simpler = receiver and time alone')], pct_)
+           ('Payment errors: flagged payments that are duplicates', [dup_prec, dup_simple], 'baseline = receiver and time alone')], pct_)
     chart(48 + W2 + 14, W2, 'Share explained in July, and scam flags that are right', 'Explained = share of the differences the rule accounts for.',
           [('Time: hourly numbers of payments', [time_r2, time_base]), ('Duration', [r2(bsum), r2(cnt)]), ('Amounts (log scale)', [am_r2, am_types]),
-           ('Scams: flagged payments that are scams', [pool_prec, scam_base], 'simpler = all July payments')], pct_)
+           ('Scams: flagged payments that are scams', [pool_prec, scam_base], 'baseline = all July payments')], pct_)
     x = text(p, 48, FY - 12, 'NOT RECOVERED', 11.5, TEAL, True)
     text(p, x + 14, FY - 12, 'who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY, fit=1552 - x - 14)
     p.line(48, FY, 1552, FY, RULE, 1)
     para(p, 48, FY + 18, 'Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps '
-         'holding, not a blind test. Time: each country\'s July total given. ' + FILE_SRC + ' Results ledger of the final notebook.', 1504, 10, 12.6, GREY_T, max_lines=2)
+         'holding, not a blind test. Time: each country\'s July total given. ' + FILE_SRC, 1504, 10, 12.6, GREY_T, max_lines=2)
     p.save(1.5)
     assert not PROBLEMS, 'text does not fit:\n' + '\n'.join(sorted(set(PROBLEMS)))
     print(OUT / 'overview_v4.png', '| words on the page:', sum(len(s.split()) for s in WORDS)); WORDS.clear()

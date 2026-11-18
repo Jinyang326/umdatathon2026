@@ -5,7 +5,7 @@
 <rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="136.77" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="152.77" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simplest guess</text>
+<text x="152.77" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline (simpler rule)</text>
 <text x="18.00" y="112.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The pair&#x27;s type before July</text>
 <rect x="18.00" y="118.83" width="401.14" height="30.00" rx="3" fill="#E8780A"/>
 <text x="426.14" y="145.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>

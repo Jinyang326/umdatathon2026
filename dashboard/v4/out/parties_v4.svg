@@ -80,7 +80,7 @@
 <rect x="575.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="591.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="693.77" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="709.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guesses</text>
+<text x="709.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baselines (simpler rules)</text>
 <text x="575.00" y="442.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">The account&#x27;s earlier payments</text>
 <rect x="575.00" y="448.67" width="401.14" height="26.00" rx="3" fill="#E8780A"/>
 <text x="983.14" y="471.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
@@ -136,8 +136,8 @@
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Account</text>
 <text x="97.20" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= an account number as written, counted apart as a sender and as a receiver.</text>
 <text x="495.78" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">IBAN</text>
-<text x="527.08" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the international format of an account number. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebook R012.</text>
-<text x="1247.87" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
-<text x="1354.59" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">International Organization for</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Standardization. (2007). ISO 13616-2:2007 Financial services: International bank account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf</text>
+<text x="527.08" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the international format of an account number. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
+<text x="1161.56" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
+<text x="1268.28" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">International Organization for Standardization. (2007).</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">ISO 13616-2:2007 Financial services: International bank account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf</text>
 </svg>

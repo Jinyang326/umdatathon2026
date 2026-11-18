@@ -5,7 +5,7 @@
 <rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Sum of the bank times</text>
 <rect x="176.37" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="192.37" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Slowest bank alone</text>
+<text x="192.37" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rival: slowest bank alone</text>
 <text x="18.00" y="110.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Share of the differences explained</text>
 <rect x="18.00" y="117.83" width="385.91" height="32.00" rx="3" fill="#E8780A"/>
 <text x="410.91" y="147.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.4%</text>

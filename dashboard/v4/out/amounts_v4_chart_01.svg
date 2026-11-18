@@ -7,7 +7,7 @@
 <rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="136.77" y="108.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="152.77" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
+<text x="152.77" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline or comparison</text>
 <text x="18.00" y="148.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Customer types alone</text>
 <rect x="18.00" y="154.67" width="145.53" height="30.00" rx="3" fill="#A3B1C6"/>
 <text x="170.53" y="181.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>

@@ -43,7 +43,10 @@ def scatter(s, x, y, w, h, pts, lim):
         ax.minimum_scale, ax.maximum_scale, ax.major_unit = 0, lim, 10; ax.has_major_gridlines = True
         ax.major_gridlines.format.line.color.rgb = RGBColor.from_string(RULE); ax.tick_labels.number_format = '0"%"'; ax.tick_labels.number_format_is_linked = False
         ax.format.line.fill.background(); _axis_font(ax)
-    ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.TOP; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(10)
+    for ax, name in ((ch.category_axis, 'Before July'), (ch.value_axis, 'July')):
+        ax.has_title = True; tf = ax.axis_title.text_frame; tf.text = name; r = tf.paragraphs[0].runs[0]
+        r.font.size = Pt(10); r.font.bold = True; r.font.color.rgb = RGBColor.from_string(MUTED)
+    ch.has_legend = False
     return ch
 
 def bell(s, x, y, w, h):
@@ -110,6 +113,9 @@ def group_slide(kicker, title, question, steps, result, result_note, levels, rea
         bx += bw + 0.1
     # two evidence charts in the space left
     label(s, RX, TOP, 'EVIDENCE: HOW THE RULE WAS FOUND AND TESTED', w=RW)
+    key = [('Our rule', ORANGE), ('Baseline, rival or comparison', GREY), ('The file', BLUE)]
+    kw = sum(0.16 + font(10, False).getlength(n) / 7200 + 0.2 for n, _ in key) - 0.2
+    legend_row(s, RIGHT - kw, TOP - 0.01, kw + 0.05, key)
     for (t, nte, draw), cx in zip(charts, (RX, RX + CW + 0.25)):
         evidence(s, cx, TOP + 0.27, CW, t, nte, draw, CB)
     line(s, RX + CW + 0.125, TOP + 0.3, RX + CW + 0.125, CB, RULE)
@@ -202,13 +208,13 @@ f1 = lambda v: '100%' if v == 100 else f'{v:.1f}%'
 def r_c1(s, x, y, w, h):
     act = [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']) for g in G]
     rnd = [100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more']) for g in G]
-    bars(s, x, y, w, h, NAMES, [('Actual', act, BLUE), ('Type drawn at random', rnd, GREY)], [[f1(v) for v in act], [f1(v) for v in rnd]], vmax=122, gap=40)
+    bars(s, x, y, w, h, NAMES, [('Actual', act, BLUE), ('Baseline: type drawn at random', rnd, GREY)], [[f1(v) for v in act], [f1(v) for v in rnd]], vmax=122, gap=40)
 def r_c2(s, x, y, w, h):
-    bars(s, x, y, w, h, ["The pair's type before July", 'Always "Indirect"'], [('Share right', [100, P.JT['always_indirect_percent']], GREY, {0: ORANGE})],
+    bars(s, x, y, w, h, ["The pair's type before July", 'Baseline: always "Indirect"'], [('Share right', [100, P.JT['always_indirect_percent']], GREY, {0: ORANGE})],
          [['100%', f"{P.JT['always_indirect_percent']}%"]], vmax=122, legend=False, gap=70)
 
 def routing_slide():
-    group_slide('Routing  ·  rules R003, R011',
+    group_slide('Feature group  ·  Routing',
                 f"The first and the last bank fix the payment type: 0 of {P.pair['groups_with_two_payments_or_more']:,} pairs ever mix Covered and Indirect",
                 'Who decides whether a payment travels Indirect or Covered?',
                 ["**1  Hypotheses.** The type follows the first bank, the last bank, the two customers' banks, or the pair of first and last bank.",
@@ -216,55 +222,57 @@ def routing_slide():
                  "**3  July check.** Learn each pair's type before July; predict every July payment on a known pair.",
                  '**4  Baseline.** Always answer "Indirect", the most common type.'],
                 f"{P.JT['right']:,} of {P.JT['right']:,}",
-                f"July payments on a known pair get the right type. Always \"Indirect\": {P.JT['always_indirect_percent']}%, finding no Covered payment.",
+                f"July payments on a known pair get the right type. Baseline, always \"Indirect\": {P.JT['always_indirect_percent']}%, which finds no Covered payment.",
                 ['exact', 'holds'], f"{P.pair['payments_in_them']:,} payments",
                 [('Only the pair of first and last bank never mixes the two types', 'Share of groups holding one type only. Three banks or more, whole file.', r_c1),
                  ("In July, the pair's earlier type is right every time", f"{P.JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July "
                                                                          f"({P.cover:.1f}% of those with three banks or more).", r_c2)],
                 r_strip,
-                'Two banks keep one standing arrangement, serial or cover; most commercial payments go serial (PMPG, 2026). **Another explanation:** the generator drew one type per pair.',
+                'Two banks keep one standing arrangement, serial or cover; most commercial payments go serial (PMPG, 2026). **Alternative ruled out:** the first bank alone decides; only '
+                f"{100 * (1 - G[0]['groups_with_both_types'] / G[0]['groups_with_two_payments_or_more']):.1f}% of its groups hold one type.",
                 'In practice the sending bank chooses per transaction (PMPG, 2026). In the file a pair never changes method.',
-                f'New pairs ({100 - P.cover:.1f}% of July) get no answer; what makes a pair Covered is not in the file. Hidden parts: 5% at each place (R011).',
-                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; notebooks R003, R011; Routing dashboard. Source: Payments Market Practice Group. (2026, April). '
+                f'New pairs ({100 - P.cover:.1f}% of July) get no answer; what makes a pair Covered is not in the file. A hidden step appears with a 5% chance between two banks.',
+                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; Routing dashboard. Source: Payments Market Practice Group. (2026, April). '
                 'Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
 C = P.C
 def c_c1(s, x, y, w, h):
-    nm = {'Only the two ends of the route matter': 'Two ends only', 'Each extra bank adds one conversion': 'One per extra bank',
-          'Each country border adds one conversion': 'One per border', 'Each change of currency zone adds one conversion': 'One per zone change'}
+    nm = {'Only the two ends of the route matter': 'Rival: two ends only', 'Each extra bank adds one conversion': 'Baseline: one per extra bank',
+          'Each country border adds one conversion': 'Rival: one per border', 'Each change of currency zone adds one conversion': 'One per zone change'}
     vals = [v for _, v in P.expl]
     bars(s, x, y, w, h, [nm[n] for n, _ in P.expl], [('Share right', vals, GREY, {3: ORANGE})], [[f'{v}%' for v in vals]], vmax=128, legend=False, gap=55)
 def c_c2(s, x, y, w, h):
     scatter(s, x, y, w, h, [(100 * r['before'], 100 * r['july']) for r in P.HAB['rows']], 30)
 
 def currency_slide():
-    group_slide('Currency  ·  rules R004, R018',
+    group_slide('Feature group  ·  Currency',
                 f'A conversion happens each time the route enters another currency zone: {P.conv_share:.4f}% right in July',
                 'When does a payment change currency, and in which currency is it sent?',
                 ['**1  Hypotheses.** Conversions follow the two ends, each extra bank, each border, or each change of home currency.',
                  f"**2  Home currencies.** Each country's most common payment currency, learned before July ({C['countries_and_home_currencies'][0]} countries).",
                  '**3  Count test.** Compare each prediction with the recorded count; then predict every July payment.',
-                 f"**4  Currency test.** On {P.miss['payments']:,} routes without the sender's bank: first bank {P.miss['first_bank_percent']}%, sender's bank {P.miss['sender_bank_percent']}%."],
+                 f"**4  Currency test.** On {P.miss['payments']:,} payments whose route leaves out the sender's bank: first bank {P.miss['first_bank_percent']}%, sender's bank {P.miss['sender_bank_percent']}%."],
                 f'{P.conv_right:,} of {P.conv_all:,}',
-                f"July payments get the recorded count; the number of banks alone gets {P.conv_guess:.1f}%.",
+                f"July payments get the recorded count. Baseline, the number of banks alone: {P.conv_guess:.1f}%.",
                 ['holds'], 'home currencies learned before July',
-                [('Only a change of currency zone gives the recorded number', f"Share right, {C['payments_three_banks_or_more']:,} payments with three banks or more.", c_c1),
+                [('Only a change of currency zone gives the recorded number', f"Share right, {C['payments_three_banks_or_more']:,} payments with three banks or more. Whole file.", c_c1),
                  (f"Each country keeps its habit for other currencies: correlation {P.HAB['correlation']:.2f}",
-                  f"Share in another currency by country of the first bank, before July (across) and July (up); {P.HAB['countries']} countries.", c_c2)],
+                  f"Share in another currency, by country of the first bank ({P.HAB['countries']} dots). Line: the same share in both periods.", c_c2)],
                 c_strip,
-                'Each bank holds its home currency, so money converts only on entering another zone; a border inside the euro area adds none (ECB, n.d.). **Another explanation:** a generator rule.',
+                'Each bank holds its home currency, so money converts only on entering another zone; a border inside the euro area adds none (ECB, n.d.). **Alternative ruled out:** a conversion at every border '
+                f"({dict(P.expl)['Each country border adds one conversion']}% right).",
                 'A real bank can pass a foreign currency on unchanged (Swift workshop). The file always converts at a zone change.',
                 f'Home currencies are worked out from the payments. Why {100 - P.shares[0][1]:.1f}% of payments use another currency is not explained.',
-                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; notebooks R004, R018; Currency dashboard; Swift workshop of 17 Nov 2026. '
+                'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023; Currency dashboard; Swift workshop of 17 Nov 2026. '
                 'Source: European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
 
 def a_c1(s, x, y, w, h):
     vals = [P.am_types, P.am_level, P.am_r2]
-    bars(s, x, y, w, h, ['Customer types alone', '+ sender country', "+ sender's bank"], [('Explained', vals, GREY, {1: LIGHT_O, 2: ORANGE})],
+    bars(s, x, y, w, h, ['Baseline: customer types alone', '+ sender country', "+ sender's bank"], [('Explained', vals, GREY, {1: LIGHT_O, 2: ORANGE})],
          [[f'{v:.1f}%' for v in vals]], vmax=62, legend=False, gap=60)
 
 def amounts_slide():
-    group_slide('Amounts  ·  rules R001, R005 to R008',
+    group_slide('Feature group  ·  Amounts',
                 f"A business on either side makes a payment {P.bf:.1f} times larger; the sender's country sets the level",
                 'What sets the size of a payment?',
                 [f'**1  Hypotheses.** The currency sets the level; or the customer types and the sender\'s country do. Rivals: receiver, route, weekday, hour.',
@@ -272,28 +280,28 @@ def amounts_slide():
                  f'**3  July check.** Share of the differences explained; share within 8 times of the expected amount ({P.jul_in}%, predicted {P.jul_pred}%).',
                  f"**4  Rival test.** The 23 euro countries share one currency but run from 54 to 3,075 US dollars: the currency does not set the level."],
                 f'{P.am_r2:.1f}%  against  {P.am_types:.1f}%',
-                "of the differences between July amounts explained, with the sender's bank, against customer types alone.",
-                ['holds'], f'July factors {P.bf_july[0]} and {P.bf_july[1]}',
+                "of the differences between July amounts explained, with the sender's bank, against the baseline of customer types alone.",
+                ['holds'], f'July business factor: sender {P.bf_july[0]}, receiver {P.bf_july[1]}',
                 [(f"Customer types and sender country explain {P.am_level:.1f}%", 'Share of the differences between July amounts explained (log scale).', a_c1),
                  ('Around the expected amount, payments scatter in a bell curve', f"{P.within8:.1f}% lie within 8 times of the expected amount. Whole file.", bell)],
                 a_strip,
-                'Businesses move larger sums and countries differ in usual size; many small multiplying effects give a log-scale bell curve (NIST/SEMATECH, n.d.). **Another explanation:** a random factor.',
-                'The file has one rate per currency per day, weekends too; reference rates exist on working days only (ECB, n.d.).',
+                'Businesses move larger sums and countries differ in usual size; many small multiplying effects give a log-scale bell curve (NIST/SEMATECH, n.d.). **Alternative ruled out:** the currency sets the level (step 4).',
+                'Amounts are round in their own currency and converted at one rate per day, weekends too; reference rates exist on working days only (ECB, n.d.).',
                 f'{100 - P.am_r2:.1f}% of the differences stay unexplained. The country levels say nothing about real wealth.',
-                'Notebooks R001, R005 to R008; Amounts I and II dashboards. Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
+                'Data: provided file; Amounts I and II dashboards. Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
                 'European Central Bank. (n.d.). Euro reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
 
 def d_c1(s, x, y, w, h):
     a, b = [P.r2(P.bsum), P.w30(P.bsum)], [P.r2(P.cnt), P.w30(P.cnt)]
-    bars(s, x, y, w, h, ['Explained', 'Within 30 s'], [('Bank times added', a, ORANGE), ('Number of banks only', b, GREY)],
+    bars(s, x, y, w, h, ['Explained', 'Within 30 s'], [('Bank times added', a, ORANGE), ('Baseline: number of banks only', b, GREY)],
          [[f'{v:.1f}%' for v in a], [f'{v:.1f}%' for v in b]], vmax=122, gap=45)
 def d_c2(s, x, y, w, h):
     t = P.two_slow; a = [t['explained by the sum (%)'], t['within 30 s, sum (%)']]; b = [t['explained by the largest alone (%)'], t['within 30 s, largest alone (%)']]
-    bars(s, x, y, w, h, ['Explained', 'Within 30 s'], [('Sum of bank times', a, ORANGE), ('Slowest bank alone', b, GREY)],
+    bars(s, x, y, w, h, ['Explained', 'Within 30 s'], [('Sum of bank times', a, ORANGE), ('Rival: slowest bank alone', b, GREY)],
          [[f'{v:.1f}%' for v in a], [f'{v:.1f}%' for v in b]], vmax=122, gap=45)
 
 def duration_slide():
-    group_slide('Duration  ·  rules R002, R015',
+    group_slide('Feature group  ·  Duration',
                 f'The banks on the route, not their number, explain {P.r2(P.bsum):.1f}% of July durations',
                 'Why does one payment take seconds and another half an hour?',
                 ['**1  Hypotheses.** Duration grows with the number of banks; or depends on which banks are on the route; or on the slowest bank only.',
@@ -301,14 +309,15 @@ def duration_slide():
                  "**3  July check.** Add up each July payment's bank times; compare with the recorded duration.",
                  '**4  Rivals.** Number of banks alone; slowest bank alone. On two-bank July payments, conversions and hour explain under 0.1%.'],
                 f'{P.r2(P.bsum):.1f}%  against  {P.r2(P.cnt):.1f}%',
-                f'of the differences in July duration explained: bank times against number of banks. Within 30 seconds: {P.w30(P.bsum):.1f}% against {P.w30(P.cnt):.1f}%.',
+                f'of the differences in July duration explained: bank times against the baseline, the number of banks. Within 30 seconds: {P.w30(P.bsum):.1f}% against {P.w30(P.cnt):.1f}%.',
                 ['holds'], 'bank times learned before July',
                 [('Which banks explain the time; how many banks does not', f'The same {P.n_july:,} July payments.', d_c1),
                  ('The times add up: the slowest bank alone is not enough', f"{P.two_slow['payments']:,} July payments with two or more slow banks.", d_c2)],
                 d_strip,
-                'Each bank takes its own time to check and pass a payment on, and the times add up. **Another explanation:** a delay drawn per bank.',
+                'Each bank takes its own time to check and pass a payment on, and the times add up. **Alternative ruled out:** the slowest bank holds the payment '
+                f"({P.two_slow['explained by the largest alone (%)']:.1f}% against {P.two_slow['explained by the sum (%)']:.1f}%).",
                 f'Real delays sit mostly at the beneficiary bank (Nilsson et al., 2022); in the file the first bank alone explains {P.r2(P.first_only):.1f}%.',
                 f'Bank times are estimated, not measured; {100 - P.w30(P.bsum):.1f}% of July payments are over 30 seconds off. Why a bank is slow is unknown.',
-                'Data: provided file of 10,000,000 fictitious payments; notebooks R002, R015, rival tests; Duration dashboard. Source: Nilsson, T., Bouther, R., '
+                'Data: provided file of 10,000,000 fictitious payments; Duration dashboard. Source: Nilsson, T., Bouther, R., '
                 'Van Acoleyen, M., & Cohen, L. (2022). SWIFT gpi data indicate drivers of fast cross-border payments. BIS. https://www.bis.org/cpmi/publ/swift_gpi.pdf')
 

@@ -38,7 +38,7 @@ def pa_chart1(p, x0, y0, w, h):
 def pa_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, "02  In July, the account, not its bank, gives the receiver's country",
                    f"{PA.r_account['eligible']:,} July receiver records of accounts seen before July: share given the right country.")
-    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simpler guesses')])
+    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baselines (simpler rules)')])
     hbars(p, x, y + 34, w - 36, [("The account's earlier payments", 100, '100%', ORANGE),
                                  ('The most common country at its bank', PA.r_bank['match_percent'], f"{PA.r_bank['match_percent']:.1f}%", SOFT),
                                  ("The most common country in its bank's country", PA.r_bank_country['match_percent'], f"{PA.r_bank_country['match_percent']:.1f}%", SOFT)],
@@ -76,7 +76,7 @@ page(OUT, 'parties_v4', 'PARTIES',
       ('LIMITS', f"The rules need an account seen before: in July {PA.cover(SND, 'type'):.1f}% of sender and {PA.cover(RCV, 'type'):.1f}% of receiver records. "
                  'An account number is not checked to be one real customer.')],
      '**Account** = an account number as written, counted apart as a sender and as a receiver. **IBAN** = the international format of an account number. '
-     + FILE_SRC + ' Notebook R012. **Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
+     + FILE_SRC + ' **Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
      'account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
 
 # ================================================================ PARTY DETAILS (R009, R010)
@@ -84,7 +84,7 @@ PD = NM.party_details(SRC2)
 def pd_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, "01  The sender's details name its bank's country; the receiver's do not",
                    'Details that name one country, by the country named.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'If countries were paired by chance')])
+    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Baseline: countries paired by chance')])
     r_own = 100 * PD.r_match / PD.r_scope; r_snd = 100 * PD.r_sender_bank / PD.r_scope
     yy = hbars(p, x, y + 30, w - 36, [("Sender details: the country of the sender's bank", 100, '100%', BLUE)], pitch=62, bar=14)
     pair_bars(p, x, yy, w - 36, [("Receiver details: the country of the receiver's bank", [r_own, PD.chance]),
@@ -142,7 +142,7 @@ page(OUT, 'party_details_v4', 'PARTY DETAILS',
       ('LIMITS', f"The cut is checked only where the layout is fixed ({100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of details for names). The ladder is strong for accounts with "
                  f"51 payments or more (link {PD.activity['51 or more']:.2f}), weak for one payment ({PD.activity['1']:.2f}).")],
      '**Details** = the name and address text of a sender or receiver. **Link** = correlation between two places in the alphabet (0 none, 1 perfect). ' + FILE_SRC +
-     ' Notebooks R009, R010. **Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
+     ' **Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
      'Deutsche Bank AG. (2022). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf')
 
 # ================================================================ TIME (R013)
@@ -177,12 +177,12 @@ def ti_chart2(p, x0, y0, w, h):
 def ti_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  One shared pattern, moved by whole hours, fits almost as well as each country\'s own',
                    f"Share of July payments a pattern from before July places in another hour of the week. Lower is better. {TI.G['groups']} sender countries.", 2)
-    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simpler patterns'), (BLUE, 'Own pattern')], 11.5)
+    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baselines and rivals')], 11.5)
     C = TI.C
     yy = hbars(p, x, y + 30, w - 36, [('One worldwide pattern', C['Global earlier profile'], f"{C['Global earlier profile']:.1f}%", SOFT),
                                       ('Shared pattern, moved inside the day', C['Shared template / within-day shift'], f"{C['Shared template / within-day shift']:.1f}%", SOFT),
                                       ('Shared pattern, moved along the week', C['Shared template / whole-week shift'], f"{C['Shared template / whole-week shift']:.1f}%", ORANGE),
-                                      ("Each country's own pattern", C['Own earlier 168-slot profile'], f"{C['Own earlier 168-slot profile']:.1f}%", BLUE)],
+                                      ("Rival: each country's own pattern", C['Own earlier 168-slot profile'], f"{C['Own earlier 168-slot profile']:.1f}%", SOFT)],
                ceiling=25, pitch=44, bar=14)
     text(p, x, yy + 6, 'MOVE AGAINST THE UNITED STATES', 10.5, GREY_T, True)
     for k, hrs in enumerate(sorted(TI.earlier)):
@@ -206,7 +206,7 @@ page(OUT, 'time_v4', 'TIME',
       ('LIMITS', f"Moves are worked out from the payments, not checked against time zones. For {TI.G['noon_window_does_not_lead']} of {TI.G['groups']} countries 12:00 to 18:00 "
                  'is not the busier window. How many payments come in a week is not explained.')],
      "**UTC** = the world standard time. **Full weeks** = 1 May to 25 June and 3 to 30 July 2023. The check on hours is given each country's July total. " + FILE_SRC +
-     ' Notebook R013. **Real-world source:** Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
+     ' **Real-world source:** Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
      'https://frbservices.org/resources/financial-services/wires/operating-hours.html')
 
 # ================================================================ INSTITUTIONS (R017)
@@ -268,7 +268,7 @@ page(OUT, 'institutions_v4', 'INSTITUTIONS',
       ('LIMITS', f"The rule tells **how often** a bank is left out, not for which payment. Why it is left out is not in the file. Only the {IN.TESTED['tested']:,} larger "
                  'sender banks were compared.')],
      "**Missing** = the bank's code appears nowhere on the route. **Scam payment** = labelled romance, CEO or account replacement scam. " + FILE_SRC +
-     ' Notebook R017. **Real-world source:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers, with interpretive note. '
+     ' **Real-world source:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers, with interpretive note. '
      'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382')
 
 # ================================================================ AMOUNTS II (R007, R008)
@@ -284,7 +284,7 @@ accident = AN.accident
 def a2_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, f"01  Round amounts are chosen: {100 * float(r_usd['real']):.1f}% against {accident}% by accident",
                    'Share of July payments of 100 US dollars or more that are a round amount in their own currency, such as 1,000 or 5,000.', 2)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'If amounts were not chosen round')])
+    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Baseline: amounts not chosen round')])
     pair_bars(p, x, y + 32, w - 36, [('US dollar payments', [100 * float(r_usd['real']), accident], f"{int(r_usd['real_n']):,} payments"),
                                      ('Other currencies, converted back at the rate of the day', [100 * float(r_oth['real']), accident], f"{int(r_oth['real_n']):,}")],
               (BLUE, SOFT), pitch=96, bar=26, fmt=lambda v: f'{v:.1f}%', ceiling=16)
@@ -325,7 +325,7 @@ page(OUT, 'amounts2_v4', 'AMOUNTS II',
                                               'are published on working days only, for information (ECB, n.d.).'),
       ('LIMITS', f"The rates are worked out from the payments, not from a market, for {rw['currencies']} currencies; {RATE['payments_without_a_rate_percent']}% of payments have none. "
                  'Which payment is chosen round is a random draw.')],
-     '**Round amount** = one digit, then only zeros. ' + FILE_SRC + ' Notebooks R007, R008, amount rebuild test. '
+     '**Round amount** = one digit, then only zeros. ' + FILE_SRC + ' '
      '**Real-world sources:** Federal Financial Institutions Examination Council. (n.d.). Appendix F: Money laundering and terrorist financing "red flags". https://bsaaml.ffiec.gov/manual/Appendices/07 ; '
      'European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
 
@@ -397,7 +397,7 @@ page(OUT, 'scams_v4', 'SCAMS',
       ('LIMITS', f'The list misses {100 - SC.pool_share:.1f}% of July scam payments, and {100 - SC.pool_precision:.1f}% of its flags carry no scam label. '
                  'Apart from the receiver account, nothing we tested marks a CEO or account replacement scam.')],
      f'**Scam payment** = labelled romance, CEO or account replacement scam ({SC.n_scam:,} in the file, {SC.pool_scams:,} in July). **Listed account** = a receiver that received a scam '
-     'payment before 1 July 2023. ' + FILE_SRC + ' Notebooks R014, R016, R019. **Real-world source:** UK Finance. (2026). Annual fraud report 2026. '
+     'payment before 1 July 2023. ' + FILE_SRC + ' **Real-world source:** UK Finance. (2026). Annual fraud report 2026. '
      'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
 
 # ================================================================ PAYMENT ERRORS (R014, R016, R020)
@@ -406,7 +406,7 @@ TYP = json.loads(RIVAL.read_text())['typing_mistakes']
 def pe_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  The receiver and the time alone are not enough to find a duplicate',
                    'Share of the July payments a rule marks that carry the duplicate label, as the parts of the rule are added.', 2)
-    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simpler rules')])
+    legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baselines (simpler rules)')])
     names = ['Same receiver again within two hours', '... and the same amount', '... and the same currency, route and duration']
     hbars(p, x, y + 34, w - 36, [(nm, 100 * f / m, pct(100 * f / m), ORANGE if i == 2 else SOFT, f'{f:,} of {m:,} marked') for i, (nm, (f, m)) in enumerate(zip(names, PE.copy_steps))],
           pitch=72, bar=24)
@@ -444,11 +444,11 @@ page(OUT, 'payment_errors_v4', 'PAYMENT ERRORS',
      [('payment_errors_v4_chart_01', pe_chart1), ('payment_errors_v4_chart_02', pe_chart2), ('payment_errors_v4_chart_03', pe_chart3)],
      [('OUR READING', 'Someone sends the same payment twice, or adds or drops zeros. Banks flag repeats of the same amount and currency within 1 or 24 hours '
                       '(Swift, 2025). **Another explanation:** the generator copies a payment, or multiplies its amount by a power of ten.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'Real mistakes can be far larger: a screen pre-filled with 15 zeros turned a 280-dollar payment into 81 trillion dollars '
+      ('WHERE THE FILE DIFFERS FROM REALITY', 'Real mistakes can be far larger: a 280-dollar payment was credited as 81 trillion dollars; a screen pre-filled with 15 zeros was not cleared '
                                               '(The Irish Times, 2025). In the file the largest move is 10,000 times.'),
       ('LIMITS', f'As payments arrive, the first payment of a group cannot be marked: {PE.copies_arrive} of {PE.copies_labelled} found. Size alone finds {PE.limit_found}% of typing mistakes. '
                  f'A customer recall ({PE.N["customer_recall"]}) has no rule.')],
      '**Expected amount** = typical amount for the sender country and customer types. ' + FILE_SRC +
-     ' Notebooks R014, R016, R020, rival tests. **Real-world sources:** Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
+     ' **Real-world sources:** Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
      'The Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in "near miss". '
      'https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss')

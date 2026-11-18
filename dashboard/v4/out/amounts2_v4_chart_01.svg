@@ -7,7 +7,7 @@
 <rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
 <rect x="86.74" y="108.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="102.74" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If amounts were not chosen round</text>
+<text x="102.74" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: amounts not chosen round</text>
 <text x="18.00" y="148.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">US dollar payments</text>
 <text x="147.37" y="148.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">473,880 payments</text>
 <rect x="18.00" y="155.67" width="324.33" height="26.00" rx="3" fill="#0866FF"/>

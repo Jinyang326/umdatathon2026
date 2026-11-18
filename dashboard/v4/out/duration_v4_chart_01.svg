@@ -6,7 +6,7 @@
 <rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Bank times added</text>
 <rect x="152.06" y="91.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="168.06" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Number of banks only</text>
+<text x="168.06" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: number of banks only</text>
 <text x="18.00" y="131.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Share of the differences explained</text>
 <rect x="18.00" y="138.33" width="384.80" height="32.00" rx="3" fill="#E8780A"/>
 <text x="409.80" y="167.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.2%</text>

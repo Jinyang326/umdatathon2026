@@ -6,7 +6,7 @@
 <rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
 <rect x="86.74" y="91.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="102.74" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If the type were drawn at random</text>
+<text x="102.74" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: type drawn at random</text>
 <text x="18.00" y="129.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First bank alone</text>
 <text x="125.69" y="129.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">7,263 groups</text>
 <rect x="18.00" y="136.33" width="181.29" height="11.00" rx="3" fill="#0866FF"/>

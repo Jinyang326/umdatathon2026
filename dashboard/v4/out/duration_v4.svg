@@ -39,7 +39,7 @@
 <rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Bank times added</text>
 <rect x="200.06" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="216.06" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Number of banks only</text>
+<text x="216.06" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: number of banks only</text>
 <text x="66.00" y="423.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Share of the differences explained</text>
 <rect x="66.00" y="430.33" width="384.80" height="32.00" rx="3" fill="#E8780A"/>
 <text x="457.80" y="459.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.2%</text>
@@ -59,7 +59,7 @@
 <rect x="575.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="591.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Sum of the bank times</text>
 <rect x="733.37" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="749.37" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Slowest bank alone</text>
+<text x="749.37" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rival: slowest bank alone</text>
 <text x="575.00" y="402.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Share of the differences explained</text>
 <rect x="575.00" y="409.83" width="385.91" height="32.00" rx="3" fill="#E8780A"/>
 <text x="967.91" y="439.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.4%</text>
@@ -160,8 +160,8 @@
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Fast bank</text>
 <text x="104.88" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= adds under 60 seconds;</text>
 <text x="240.74" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">slow bank</text>
-<text x="299.53" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= more. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebooks R002, R015, rival tests.</text>
-<text x="909.05" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
-<text x="1015.77" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Nilsson, T., Bouther, R., Van Acoleyen, M., &amp; Cohen, L. (2022, February 8). SWIFT gpi data indicate</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">drivers of fast cross-border payments. Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf</text>
+<text x="299.53" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= more. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
+<text x="728.16" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
+<text x="834.87" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Nilsson, T., Bouther, R., Van Acoleyen, M., &amp; Cohen, L. (2022, February 8). SWIFT gpi data indicate drivers of fast cross-border payments.</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf</text>
 </svg>

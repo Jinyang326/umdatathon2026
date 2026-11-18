@@ -46,7 +46,7 @@
 <rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
 <rect x="134.74" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="150.74" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If countries were paired by chance</text>
+<text x="150.74" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: countries paired by chance</text>
 <text x="66.00" y="421.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender details: the country of the sender&#x27;s bank</text>
 <rect x="66.00" y="427.33" width="404.75" height="14.00" rx="3" fill="#0866FF"/>
 <text x="477.75" y="437.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
@@ -222,8 +222,8 @@
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Details</text>
 <text x="88.91" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the name and address text of a sender or receiver.</text>
 <text x="359.63" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Link</text>
-<text x="386.46" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= correlation between two places in the alphabet (0 none, 1 perfect). Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebooks R009, R010.</text>
-<text x="1248.54" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
-<text x="1361.65" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Financial Action Task Force. (n.d.).</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; Deutsche Bank AG. (2022). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf</text>
+<text x="386.46" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= correlation between two places in the alphabet (0 none, 1 perfect). Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
+<text x="1122.60" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
+<text x="1235.71" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Financial Action Task Force. (n.d.). Recommendation 16:</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; Deutsche Bank AG. (2022). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf</text>
 </svg>

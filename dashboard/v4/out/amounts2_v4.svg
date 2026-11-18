@@ -45,7 +45,7 @@
 <rect x="66.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="82.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
 <rect x="134.74" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="150.74" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If amounts were not chosen round</text>
+<text x="150.74" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: amounts not chosen round</text>
 <text x="66.00" y="440.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">US dollar payments</text>
 <text x="195.37" y="440.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">473,880 payments</text>
 <rect x="66.00" y="447.67" width="324.33" height="26.00" rx="3" fill="#0866FF"/>
@@ -124,8 +124,8 @@
 <text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">random draw.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Round amount</text>
-<text x="132.32" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= one digit, then only zeros. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebooks R007, R008, amount rebuild test.</text>
-<text x="892.74" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
-<text x="1005.85" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Federal Financial Institutions Examination Council. (n.d.). Appendix F: Money laundering and terrorist</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">financing &quot;red flags&quot;. https://bsaaml.ffiec.gov/manual/Appendices/07 ; European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html</text>
+<text x="132.32" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= one digit, then only zeros. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
+<text x="662.60" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
+<text x="775.72" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Federal Financial Institutions Examination Council. (n.d.). Appendix F: Money laundering and terrorist financing &quot;red flags&quot;.</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">https://bsaaml.ffiec.gov/manual/Appendices/07 ; European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html</text>
 </svg>

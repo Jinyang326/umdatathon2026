@@ -6,7 +6,7 @@
 <text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
 <text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Which rules build a payment, and how sure is each one?</text>
 <text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">From the route and the accounts, ten groups of rules rebuild most of a July payment</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Each rule was learned on the payments before July and checked on the 2,899,279 July payments, next to a simpler guess.</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Each rule was learned on the payments before July and checked on the 2,899,279 July payments, against a baseline.</text>
 <rect x="48.00" y="156.00" width="291.20" height="122.00" rx="8" fill="#FFFFFF"/>
 <text x="64.00" y="181.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">1  PARTIES</text>
 <text x="64.00" y="203.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">An account keeps its customer type and its</text>
@@ -77,7 +77,7 @@
 <text x="973.60" y="335.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">Scam money returns to receiver accounts</text>
 <text x="973.60" y="352.28" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">of earlier scams</text>
 <text x="973.60" y="380.00" font-family="Arial, sans-serif" font-size="19" fill="#E8780A" font-weight="700" text-anchor="start">57.2% found</text>
-<text x="973.60" y="399.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">flags right: 27.3% (all: 0.043%)</text>
+<text x="973.60" y="399.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">flags right 27.3%; baseline 0.043%</text>
 <rect x="1139.07" y="299.00" width="95.73" height="18.00" rx="8" fill="#0866FF"/>
 <text x="1186.94" y="312.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
 <rect x="1260.80" y="288.00" width="291.20" height="122.00" rx="8" fill="#FFFFFF"/>
@@ -85,17 +85,17 @@
 <text x="1276.80" y="335.00" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">A duplicate repeats a payment; a typing</text>
 <text x="1276.80" y="352.28" font-family="Arial, sans-serif" font-size="13.5" fill="#142D4E" font-weight="400" text-anchor="start">error moves the decimal point</text>
 <text x="1276.80" y="380.00" font-family="Arial, sans-serif" font-size="19" fill="#E8780A" font-weight="700" text-anchor="start">198 of 198 found</text>
-<text x="1276.80" y="399.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">flags right: 98.0% (simpler: 0.63%)</text>
+<text x="1276.80" y="399.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">flags right 98.0%; baseline 0.63%</text>
 <rect x="1442.27" y="299.00" width="95.73" height="18.00" rx="8" fill="#0866FF"/>
 <text x="1490.14" y="312.50" font-family="Arial, sans-serif" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
 <rect x="48.00" y="422.00" width="745.00" height="382.00" rx="8" fill="#FFFFFF"/>
 <rect x="807.00" y="422.00" width="745.00" height="382.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="451.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">Share right in July: the rules against the simpler guess</text>
+<text x="66.00" y="451.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">Share right in July: the rules against the baseline</text>
 <text x="66.00" y="472.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Same July payments for each pair of bars.</text>
 <rect x="66.00" y="492.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="82.00" y="501.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="184.77" y="492.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="200.77" y="501.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
+<text x="200.77" y="501.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline or comparison</text>
 <text x="66.00" y="526.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Parties: receiver country</text>
 <rect x="66.00" y="533.83" width="651.00" height="11.00" rx="3" fill="#E8780A"/>
 <text x="724.00" y="542.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
@@ -117,7 +117,7 @@
 <rect x="66.00" y="715.83" width="506.29" height="11.00" rx="3" fill="#A3B1C6"/>
 <text x="579.29" y="724.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">77.8%</text>
 <text x="66.00" y="750.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Payment errors: flagged payments that are duplicates</text>
-<text x="406.33" y="750.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">simpler = receiver and time alone</text>
+<text x="406.33" y="750.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">baseline = receiver and time alone</text>
 <rect x="66.00" y="757.83" width="638.11" height="11.00" rx="3" fill="#E8780A"/>
 <text x="711.11" y="766.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">98.0%</text>
 <rect x="66.00" y="771.83" width="4.08" height="11.00" rx="3" fill="#A3B1C6"/>
@@ -127,7 +127,7 @@
 <rect x="825.00" y="492.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="841.00" y="501.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="943.77" y="492.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="959.77" y="501.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
+<text x="959.77" y="501.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline or comparison</text>
 <text x="825.00" y="526.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Time: hourly numbers of payments</text>
 <rect x="825.00" y="533.83" width="650.46" height="11.00" rx="3" fill="#E8780A"/>
 <text x="1482.46" y="542.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">99.9%</text>
@@ -144,7 +144,7 @@
 <rect x="825.00" y="659.83" width="141.70" height="11.00" rx="3" fill="#A3B1C6"/>
 <text x="973.70" y="668.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
 <text x="825.00" y="694.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Scams: flagged payments that are scams</text>
-<text x="1088.05" y="694.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">simpler = all July payments</text>
+<text x="1088.05" y="694.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">baseline = all July payments</text>
 <rect x="825.00" y="701.83" width="177.52" height="11.00" rx="3" fill="#E8780A"/>
 <text x="1009.52" y="710.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">27.3%</text>
 <rect x="825.00" y="715.83" width="2.00" height="11.00" rx="3" fill="#A3B1C6"/>
@@ -153,5 +153,5 @@
 <text x="171.04" y="826.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps holding, not a blind test. Time: each country&#x27;s July total given. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">2023. Results ledger of the final notebook.</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">2023.</text>
 </svg>

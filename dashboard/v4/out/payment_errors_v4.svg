@@ -45,7 +45,7 @@
 <rect x="66.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
 <text x="82.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
 <rect x="184.77" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="200.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler rules</text>
+<text x="200.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baselines (simpler rules)</text>
 <text x="66.00" y="442.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Same receiver again within two hours</text>
 <text x="306.62" y="442.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">198 of 31,629 marked</text>
 <rect x="66.00" y="448.67" width="2.51" height="24.00" rx="3" fill="#A3B1C6"/>
@@ -138,9 +138,9 @@
 <text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">amount by a power of ten.</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
-<text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Real mistakes can be far larger: a screen pre-filled with 15 zeros turned a</text>
-<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">280-dollar payment into 81 trillion dollars (The Irish Times, 2025). In the file</text>
-<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the largest move is 10,000 times.</text>
+<text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Real mistakes can be far larger: a 280-dollar payment was credited as 81</text>
+<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">trillion dollars; a screen pre-filled with 15 zeros was not cleared (The Irish</text>
+<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Times, 2025). In the file the largest move is 10,000 times.</text>
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
 <text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">As payments arrive, the first payment of a group cannot be marked: 147 of</text>
@@ -148,8 +148,8 @@
 <text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">has no rule.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Expected amount</text>
-<text x="147.05" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= typical amount for the sender country and customer types. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebooks R014, R016, R020, rival tests.</text>
-<text x="1057.01" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
-<text x="1170.13" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Swift. (2025, January). Payment Controls fact sheet.</text>
-<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">https://www.swift.com/swift-resource/222941/download ; The Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in &quot;near miss&quot;. https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss</text>
+<text x="147.05" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= typical amount for the sender country and customer types. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.</text>
+<text x="842.24" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
+<text x="955.35" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; The</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in &quot;near miss&quot;. https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss</text>
 </svg>

@@ -24,7 +24,7 @@ Each page runs from top to bottom:
 3. The rule band: When, Then, July test, Baseline, and the confidence tags.
 4. Three evidence charts. Each one compares the file with a baseline, a rival explanation or a random draw.
 5. Three boxes: our reading (ending with another explanation), where the file differs from reality, and limits.
-6. A footer with the definitions, the data, the notebooks and the outside sources (APA, with URL).
+6. A footer with the definitions, the data and the outside sources (APA, with URL). No notebook or rule number is named on a page.
 
 There are no icon graphics. The colours mean the same thing on every page and slide: blue is the provided file, orange is the recovered rule, and grey is the comparison.
 
@@ -57,3 +57,9 @@ The outside sources were read again on 18 November 2026. They only explain a rul
 - **Scams:** the simpler comparison is now like for like: 27.3% of July payments to a listed account are scams, against 0.043% of all July payments.
 - **Duplicates:** 98.0% of flags are right, against 0.63% for the receiver and the time alone.
 - **Amounts:** the 38.3% includes the sender's bank. Customer types and sender country alone give 35.2% (R006 cell 12).
+
+## Review of 18 November
+
+- Notebook names removed from every footer, and "Results ledger of the final notebook" from the Overview.
+- Legends: "baseline" replaces "simpler guess"; comparisons are named "Baseline:" or "Rival:". On Time 03 each country's own pattern is a grey rival.
+- Payment errors: the Irish Times example states only what the article says.

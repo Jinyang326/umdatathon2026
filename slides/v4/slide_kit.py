@@ -106,11 +106,23 @@ def label(s, x, y, t, color=ACCENT, w=4.5): return text(s, x, y, w, t, 10, color
 def small(s, cx, y, w, t, size=10, color=INK, bold=False):
     return text(s, cx - w / 2, y, w, t, size, color, bold, align='center')
 
-# ---------------------------------------------------------------- native bar chart
+# ---------------------------------------------------------------- legend row and native bar chart
+def legend_row(s, x, y, w, items, size=10):
+    """Coloured squares with names, left to right in the order given; wraps to a second row when needed. Returns the y below it."""
+    cx, cy = x, y
+    for name, col in items:
+        tw = font(size, False).getlength(name) / 7200; need = 0.16 + tw + 0.2
+        if cx > x and cx + need - 0.2 > x + w: cx, cy = x, cy + 0.21
+        box(s, cx, cy + 0.035, 0.11, 0.11, fill=col)
+        text(s, cx + 0.16, cy, tw + 0.08, name, size, INK); cx += need
+    return cy + 0.24
+
 def bars(s, x, y, w, h, cats, series, labels, vmax=100, legend=True, gap=55):
     """series: [(name, values, colour, {point index: colour})]; labels: per series, the shown text of each bar."""
     cd = CategoryChartData(); cd.categories = cats
     for name, vals, *_ in series: cd.add_series(name, vals)
+    if legend and len(series) > 1:
+        ly = legend_row(s, x + 0.12, y, w - 0.24, [(name, col) for name, _, col, *_ in series]); h -= ly - y; y = ly
     ch = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
     ch.has_title = False; ch.font.size = Pt(10); ch.font.name = 'Arial'; ch.font.color.rgb = RGBColor.from_string(INK)
     plot = ch.plots[0]; plot.gap_width = gap; plot.overlap = -8 if len(series) > 1 else 0; plot.vary_by_categories = False
@@ -126,9 +138,7 @@ def bars(s, x, y, w, h, cats, series, labels, vmax=100, legend=True, gap=55):
     va = ch.value_axis; va.maximum_scale = vmax; va.minimum_scale = 0; va.visible = False; va.has_major_gridlines = False
     ca = ch.category_axis; ca.reverse_order = True; ca.format.line.fill.background(); ca.has_major_gridlines = False
     ca.tick_labels.font.size = Pt(10); ca.tick_labels.font.color.rgb = RGBColor.from_string(INK)
-    ch.has_legend = legend and len(series) > 1
-    if ch.has_legend:
-        ch.legend.position = XL_LEGEND_POSITION.TOP; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(10)
+    ch.has_legend = False
     return ch
 
 # ---------------------------------------------------------------- the slide

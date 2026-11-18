@@ -25,9 +25,9 @@ Each group slide has the same parts:
 - the business question;
 - "How we found and tested it", in four steps;
 - a result box with the confidence chips;
-- two native PowerPoint charts, each against a baseline or a rival;
-- three boxes: our reading, where the file differs from reality, and limits;
-- a footer with the data, the notebooks, the dashboard and the source.
+- two native PowerPoint charts, each against a baseline or a rival, with one colour key beside "Evidence" (orange: our rule; grey: baseline, rival or comparison; blue: the file) and, for two series, a legend row in the order of the bars;
+- three boxes: our reading (ending with an alternative that the data rules out), where the file differs from reality, and limits;
+- a footer with the data, the dashboard and the outside sources. No notebook, file or rule number is named: a judge can only check what is in the submission (rubric 3.2).
 
 ## Build
 
@@ -37,3 +37,9 @@ python slides_more.py
 ```
 
 The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. For slide 16 it reads `outputs/generation_v4`, `generation_v5` and `generation_v6` (`seed-*.json`). The PDF is exported from the PPTX with LibreOffice.
+
+## Review of 18 November
+
+- Internal references removed: notebook names, rule numbers, file paths and review notes. Kickers read "Feature group · <group>".
+- Rubric words: "baseline" replaces "simpler guess"; comparison bars are labelled "Baseline:", "Simpler rule:" or "Rival:"; each reading ends with "Alternative ruled out:" and the number that rejects it.
+- Slide 16 names the generator versions Step 1 to Step 4. Slide 17: the account level is "not found beyond its bank". Slide 14: the Irish Times example states only what the article says.
