@@ -1,50 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A romance scam is a series that grows about 1.5 times</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">each payment</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Typical amount of each payment in a series. 1 = an ordinary payment with the same</text>
-<text x="18.00" y="86.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">sender country and customer types.</text>
-<rect x="18.00" y="104.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="113.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="83.96" y="104.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="99.96" y="113.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 1.5 times the one before</text>
-<rect x="272.03" y="104.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="288.03" y="113.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Ordinary</text>
-<line x1="48.00" y1="330.00" x2="456.00" y2="330.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="334.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">1/4</text>
-<line x1="48.00" y1="297.83" x2="456.00" y2="297.83" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="301.83" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">1/2</text>
-<line x1="48.00" y1="265.67" x2="456.00" y2="265.67" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="269.67" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">1</text>
-<line x1="48.00" y1="233.50" x2="456.00" y2="233.50" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="237.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">2</text>
-<line x1="48.00" y1="201.33" x2="456.00" y2="201.33" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="205.33" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">4</text>
-<line x1="48.00" y1="169.17" x2="456.00" y2="169.17" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="173.17" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">8</text>
-<line x1="48.00" y1="137.00" x2="456.00" y2="137.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="40.00" y="141.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">16</text>
-<line x1="48.00" y1="265.67" x2="456.00" y2="265.67" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
-<polyline points="48.00,303.82 106.29,285.01 164.57,266.19 222.86,247.37 281.14,228.56 339.43,209.74 397.71,190.93 456.00,172.11" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="48.00" cy="303.82" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="48.00" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">1</text>
-<circle cx="106.29" cy="288.60" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="106.29" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">2</text>
-<circle cx="164.57" cy="257.79" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="164.57" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">3</text>
-<circle cx="222.86" cy="244.93" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="222.86" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">4</text>
-<circle cx="281.14" cy="224.92" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="281.14" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">5</text>
-<circle cx="339.43" cy="195.75" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="339.43" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">6</text>
-<circle cx="397.71" cy="183.14" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="397.71" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">7</text>
-<circle cx="456.00" cy="169.27" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="456.00" y="347.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">8</text>
-<text x="57.00" y="319.82" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0.44</text>
-<text x="446.00" y="161.27" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="end">8.0 times</text>
-<text x="252.00" y="363.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">Payment number in the series</text>
-<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">A simpler rule (the same receiver again within two hours) marks 3,932 July payments;</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">20.0% are romance scams. The full rule marks 787; 99.7% are.</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Typical amount of each payment in a series. 1 = an ordinary payment with the</text>
+<text x="18.00" y="88.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">same sender country and customer types.</text>
+<rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="86.74" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="102.74" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 1.5 times the one before</text>
+<rect x="288.20" y="108.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="304.20" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Ordinary</text>
+<line x1="48.00" y1="316.00" x2="456.00" y2="316.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="320.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">1/4</text>
+<line x1="48.00" y1="286.94" x2="456.00" y2="286.94" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="290.94" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">1/2</text>
+<line x1="48.00" y1="257.89" x2="456.00" y2="257.89" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="261.89" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">1</text>
+<line x1="48.00" y1="228.83" x2="456.00" y2="228.83" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="232.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">2</text>
+<line x1="48.00" y1="199.78" x2="456.00" y2="199.78" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="203.78" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">4</text>
+<line x1="48.00" y1="170.72" x2="456.00" y2="170.72" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="174.72" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">8</text>
+<line x1="48.00" y1="141.67" x2="456.00" y2="141.67" stroke="#D9E3E7" stroke-width="1"/>
+<text x="40.00" y="145.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">16</text>
+<line x1="48.00" y1="257.89" x2="456.00" y2="257.89" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="48.00,292.35 106.29,275.36 164.57,258.36 222.86,241.37 281.14,224.37 339.43,207.37 397.71,190.38 456.00,173.38" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="48.00" cy="292.35" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="48.00" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1</text>
+<circle cx="106.29" cy="278.61" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="106.29" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">2</text>
+<circle cx="164.57" cy="250.78" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="164.57" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">3</text>
+<circle cx="222.86" cy="239.16" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="222.86" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">4</text>
+<circle cx="281.14" cy="221.08" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="281.14" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">5</text>
+<circle cx="339.43" cy="194.73" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="339.43" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">6</text>
+<circle cx="397.71" cy="183.34" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="397.71" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">7</text>
+<circle cx="456.00" cy="170.81" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="456.00" y="333.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">8</text>
+<text x="57.00" y="308.35" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.44</text>
+<text x="446.00" y="162.81" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="end">8.0 times</text>
+<text x="252.00" y="349.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Payment number in the series</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">A simpler rule (the same receiver again within two hours) marks 3,932 July</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">payments; 20.0% are romance scams. The full rule marks 787; 99.7% are.</text>
 </svg>

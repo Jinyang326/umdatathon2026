@@ -14,7 +14,7 @@ else:                                             # the working copy used while 
     SRC = HERE.parent / 'src'; SRC2 = HERE.parent / 'src2' / 'dashboard'; EXTRA = HERE / 'extra'
     RIVAL, GEN = EXTRA / 'rival_summary.json', EXTRA / 'generation_v4'
 OUT = HERE / 'out'; OUT.mkdir(exist_ok=True)
-FILE_SRC = 'Data: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023.'
+FILE_SRC = 'Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023.'
 
 def rows(path):
     with open(path, encoding='utf-8') as f: return list(csv.DictReader(f))
@@ -76,11 +76,11 @@ PN = j(SRC2 / 'overview/data/page_numbers.json')
 NAMES = ['First bank alone', 'Last bank alone', 'First and second bank', "The two customers' own banks", 'First and last bank']
 def r_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Only the pair of first and last bank never mixes the two types',
-                   'Share of groups holding one type only. Payments with three banks or more, whole file.')
+                   'Groups holding one type only; three banks or more, whole file.', 1)
     legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'If the type were drawn at random')])
     gs = [(nm, [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']), 100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more'])],
            'the rule' if nm == NAMES[-1] else f"{g['groups_with_two_payments_or_more']:,} groups") for nm, g in zip(NAMES, groups)]
-    pair_bars(p, x, y + 30, w - 36, gs, (BLUE, SOFT), pitch=53, bar=12, fmt=lambda v: '100%' if v == 100 else f'{v:.1f}%')
+    pair_bars(p, x, y + 30, w - 36, gs, (BLUE, SOFT), pitch=50, bar=11, fmt=lambda v: '100%' if v == 100 else f'{v:.1f}%')
     caption(p, x0, y0, w, h, 'Every other grouping leaves groups with **both types**.', 1)
 
 def r_chart2(p, x0, y0, w, h):
@@ -95,7 +95,7 @@ def r_chart2(p, x0, y0, w, h):
     p.box(x, yy, seen, 32, BLUE); p.box(x + seen, yy, track - seen, 32, SOFT)
     text(p, x + seen / 2, yy + 20.5, f'{cover:.1f}%  pair seen before July', 12, WHITE, True, 'middle')
     text(p, x + seen + (track - seen) / 2, yy + 20.5, f'{100 - cover:.1f}%', 11, NAVY, True, 'middle')
-    caption(p, x0, y0, w, h, f"Of {JT['payments_three_banks_or_more']:,} July payments with three banks or more; a new pair gets no answer.", 1)
+    caption(p, x0, y0, w, h, f"Of {JT['payments_three_banks_or_more']:,} July payments with three banks or more.", 1)
 
 def r_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  A hidden part appears with a 5% chance at each place between two banks',
@@ -252,9 +252,9 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
                                               f"factor, {bf:.1f}, larger in every country and on both sides, and the factors multiply exactly."),
       ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained: a single amount cannot be predicted closely. The country levels belong to this '
                  'fictitious file and say nothing about real wealth.')],
-     '**Expected amount** = the typical amount for the customer types and sender country. **Explained** = share of the differences, on the logarithm of the amount. '
+     '**Explained** = share of the differences, log scale. '
      + FILE_SRC + ' Notebooks R001, R005, R006. **Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
-     'World Bank. (n.d.). Average transaction cost of sending remittances from a specific country (SI.RMT.COST.OB.ZS). '
+     'World Bank. (n.d.). Average transaction cost of sending remittances (SI.RMT.COST.OB.ZS). '
      'https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.RMT.COST.OB.ZS')
 
 # ================================================================ DURATION
@@ -277,7 +277,7 @@ def d_chart2(p, x0, y0, w, h):
 
 def d_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  Banks come in two kinds: fast or slow',
-                   f"Banks by the time each adds to a payment ({nums['banks_with_fitted_time']:,} banks, times learned before July).", 1)
+                   f"Time each bank adds ({nums['banks_with_fitted_time']:,} banks, learned before July).", 1)
     legend(p, x, y + 12, [(LIGHT_O, f"{nums['fast_banks']:,} fast banks"), (ORANGE, f"{nums['slow_banks']:,} slow banks")])
     left, right, top, bottom = x + 30, x0 + w - 20, y + 32, y0 + h - 60
     lo, hi = float(bins[0]['bin_from_seconds']), float(bins[-1]['bin_to_seconds'])
@@ -345,33 +345,34 @@ STEPS = [  # in the order a payment is built (slide 15): group, rule, number, co
 def overview():
     p = Page(OUT, 'overview_v4', 1600, 900, 'Overview', count=True)
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
-    text(p, 48, 36, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True); text(p, 1552, 36, 'OVERVIEW', 13, GREY_T, True, 'end')
-    x = text(p, 48, 70, 'BUSINESS QUESTION', 11.5, TEAL, True)
-    text(p, x + 12, 70, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
-    text(p, 48, 113, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 32, NAVY, True, fit=1504)
-    text(p, 48, 144, f'Each rule was learned on the payments before July and checked on the {2899279:,} July payments, next to a simpler guess.', 16, GREY_T, fit=1504)
+    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True); text(p, 1552, 40, 'OVERVIEW', 13, GREY_T, True, 'end')
+    x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
+    text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
+    text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)
+    text(p, 48, 141, f'Each rule was learned on the payments before July and checked on the {2899279:,} July payments, next to a simpler guess.', 16, GREY_T, fit=1504)
     # the story: ten steps in the order a payment is built
-    W5 = (1504 - 4 * 12) / 5; T0 = 164
+    W5 = (1504 - 4 * 12) / 5; T0 = 156; CARD = 122
+    SHORT = {'exact': 'EXACT', 'holds': 'HOLDS IN JULY'}
     for i, (grp, rule, num, guess, levels) in enumerate(STEPS):
-        r, c = divmod(i, 5); bx = 48 + c * (W5 + 12); by = T0 + r * 128
-        p.box(bx, by, W5, 118, WHITE, 8)
-        text(p, bx + 16, by + 24, f'{i + 1}  {grp.upper()}', 11.5, TEAL, True)
-        para(p, bx + 16, by + 45, rule, W5 - 32, 12.5, 16, NAVY, max_lines=2)
-        text(p, bx + 16, by + 88, num, 19, ORANGE, True, fit=W5 - 32)
-        text(p, bx + 16, by + 107, guess, 11, GREY_T, fit=W5 - 32)
-        xx = bx + W5 - 16
+        r, c = divmod(i, 5); bx = 48 + c * (W5 + 12); by = T0 + r * (CARD + 10)
+        p.box(bx, by, W5, CARD, WHITE, 8)
+        text(p, bx + 16, by + 25, f'{i + 1}  {grp.upper()}', 11.5, TEAL, True)
+        para(p, bx + 16, by + 47, rule, W5 - 32, 12.5, 16, NAVY, max_lines=2)
+        text(p, bx + 16, by + 92, num, 19, ORANGE, True, fit=W5 - 32)
+        text(p, bx + 16, by + 111, guess, 11, GREY_T, fit=W5 - 32)
+        xx = bx + W5 - 14
         for lv in reversed(levels):
-            label, col = TAGS[lv]; tw = width(label, 9, True) + 12; xx -= tw
-            p.box(xx, by + 12, tw, 15, col, 7); text(p, xx + tw / 2, by + 23, label, 9, WHITE, True, 'middle'); xx -= 6
+            label, col = SHORT[lv], TAGS[lv][1]; tw = width(label, S(9), True) + 12; xx -= tw
+            p.box(xx, by + 11, tw, 18, col, 8); text(p, xx + tw / 2, by + 24.5, label, 9, WHITE, True, 'middle'); xx -= 6
     # two charts: share right, share explained or found (kept apart: they are different kinds of result)
-    CT, CH = T0 + 2 * 128 + 4, 400
+    CT = T0 + 2 * (CARD + 10) + 2; FY = 838; CH = FY - 34 - CT
     def chart(x0, w, title, note, gs, fmt):
         x, y = heading(p, x0, CT, w, title, note, 1)
         legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Simpler guess')])
-        pair_bars(p, x, y + 26, w - 36, gs, (ORANGE, SOFT), pitch=59, bar=12, fmt=fmt)
+        pair_bars(p, x, y + 26, w - 36, gs, (ORANGE, SOFT), pitch=56, bar=11, fmt=fmt)
     W2 = (1504 - 14) / 2
     p.box(48, CT, W2, CH, WHITE, 8); p.box(48 + W2 + 14, CT, W2, CH, WHITE, 8)
-    pct_ = lambda v: '100%' if v == 100 else (f'{v:.4f}%' if v > 99.99 else (f'{v:.2f}%' if v < 1 else f'{v:.1f}%'))
+    pct_ = lambda v: '100%' if v == 100 else (f'{v:.4f}%' if v > 99.99 else (f'{v:.3f}%' if v < 0.1 else (f'{v:.2f}%' if v < 1 else f'{v:.1f}%')))
     chart(48, W2, 'Share right in July: the rules against the simpler guess', 'Same July payments for each pair of bars.',
           [('Parties: receiver country', [100, parties_guess]), ("Party details: country in the sender's details", [100, party_guess]),
            ('Routing: payment type', [100, JT['always_indirect_percent']]), ('Currency: number of conversions', [conv_share, conv_guess]),
@@ -379,11 +380,11 @@ def overview():
     chart(48 + W2 + 14, W2, 'Share explained in July, and scam flags that are right', 'Explained = share of the differences the rule accounts for.',
           [('Time: hourly numbers of payments', [time_r2, time_base]), ('Duration', [r2(bsum), r2(cnt)]), ('Amounts (log scale)', [am_r2, am_types]),
            ('Scams: flagged payments that are scams', [pool_prec, scam_base], 'simpler = all July payments')], pct_)
-    text(p, 48, CT + CH + 23, 'NOT RECOVERED', 11.5, TEAL, True)
-    text(p, 178, CT + CH + 23, 'who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY)
-    p.line(48, 860, 1552, 860, RULE, 1)
-    para(p, 48, 876, 'Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps '
-         'holding, not a blind test. Time: each country\'s July total given. ' + FILE_SRC + ' Results ledger of the final notebook.', 1504, 10.5, 13.5, GREY_T, max_lines=2)
+    x = text(p, 48, FY - 12, 'NOT RECOVERED', 11.5, TEAL, True)
+    text(p, x + 14, FY - 12, 'who pays whom; how many payments are made in a week; why a customer recalls a payment; what makes a pair of banks Covered.', 13, NAVY, fit=1552 - x - 14)
+    p.line(48, FY, 1552, FY, RULE, 1)
+    para(p, 48, FY + 18, 'Results are of three kinds (right, explained, found) and are not added into one number. July was seen while the rules were found: it tests whether a rule keeps '
+         'holding, not a blind test. Time: each country\'s July total given. ' + FILE_SRC + ' Results ledger of the final notebook.', 1504, 10, 12.6, GREY_T, max_lines=2)
     p.save(1.5)
     assert not PROBLEMS, 'text does not fit:\n' + '\n'.join(sorted(set(PROBLEMS)))
     print(OUT / 'overview_v4.png', '| words on the page:', sum(len(s.split()) for s in WORDS)); WORDS.clear()

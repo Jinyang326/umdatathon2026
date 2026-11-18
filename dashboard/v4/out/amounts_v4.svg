@@ -1,392 +1,390 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
-<text x="48.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">AMOUNTS I</text>
-<text x="48.00" y="70.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="182.05" y="70.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">What sets the size of a payment?</text>
-<text x="48.00" y="113.00" font-family="Arial, sans-serif" font-size="32" fill="#142D4E" font-weight="700" text-anchor="start">A business on either side makes a payment 7.4 times larger; the sender&#x27;s country sets the level</text>
-<text x="48.00" y="144.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Together with the sender&#x27;s bank they explain 38.3% of July amounts. The rest is a random scatter, bell-shaped on a log scale.</text>
-<rect x="48.00" y="166.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
-<text x="68.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
-<rect x="68.00" y="206.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
-<text x="114.06" y="218.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
-<text x="68.00" y="244.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">levels learned before July;</text>
-<text x="68.00" y="258.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">July factors 7.45 and 7.38</text>
-<text x="236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
-<text x="236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">every payment whose sender country was</text>
-<text x="501.35" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">seen</text>
-<text x="236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">before July</text>
-<text x="556.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
-<text x="556.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">expected amount =</text>
-<text x="679.36" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">country level</text>
-<text x="765.73" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, × 7.4 for a</text>
-<text x="556.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">business sender</text>
-<text x="666.49" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, × 7.4 for a</text>
-<text x="741.59" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">business receiver</text>
-<text x="859.88" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; the</text>
-<text x="556.00" y="254.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">amount scatters around it</text>
-<text x="916.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
-<text x="916.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">38.3% explained</text>
-<text x="1024.17" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; 68.3% within 8 times</text>
-<text x="916.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">(predicted 68.3%)</text>
-<text x="1236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
-<text x="1236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">customer types alone: 21.8% explained</text>
-<line x1="220.00" y1="180.00" x2="220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="540.00" y1="180.00" x2="540.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="900.00" y1="180.00" x2="900.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="1220.00" y1="180.00" x2="1220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<rect x="48.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Customer types and sender country explain 35.2%; the</text>
-<text x="66.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">sender&#x27;s bank adds 3.1 points</text>
-<text x="66.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of the differences between July amounts explained (log scale), with levels learned</text>
-<text x="66.00" y="390.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">before July.</text>
-<rect x="66.00" y="408.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="82.00" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="181.38" y="408.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="197.38" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
-<text x="66.00" y="448.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Customer types alone</text>
-<rect x="66.00" y="454.00" width="146.55" height="30.00" rx="3" fill="#A3B1C6"/>
-<text x="219.55" y="480.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
-<text x="66.00" y="524.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">+ the sender&#x27;s country</text>
-<rect x="66.00" y="530.00" width="237.00" height="30.00" rx="3" fill="#F3C08A"/>
-<text x="310.00" y="556.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">35.2%</text>
-<text x="66.00" y="600.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">+ the level of the sender&#x27;s bank</text>
-<rect x="66.00" y="606.00" width="258.07" height="30.00" rx="3" fill="#E8780A"/>
-<text x="331.07" y="632.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">38.3%</text>
-<text x="66.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">No other column explains more: the receiver&#x27;s country 0.6%; type, banks, weekday and</text>
-<text x="66.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">hour under 0.1% each.</text>
-<rect x="557.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Around the expected amount, payments scatter in a bell</text>
-<text x="575.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">curve</text>
-<text x="575.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Payments by distance from their expected amount, log scale (9,985,324 payments,</text>
-<text x="575.00" y="390.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">whole file).</text>
-<rect x="575.00" y="408.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="591.00" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Payments in the file</text>
-<rect x="713.72" y="408.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="729.72" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Exact bell curve</text>
-<line x1="581.00" y1="658.00" x2="1025.00" y2="658.00" stroke="#D9E3E7" stroke-width="1"/>
-<rect x="576.51" y="657.95" width="8.97" height="0.05" rx="0" fill="#0866FF"/>
-<rect x="587.09" y="657.91" width="8.97" height="0.09" rx="0" fill="#0866FF"/>
-<rect x="597.66" y="657.84" width="8.97" height="0.16" rx="0" fill="#0866FF"/>
-<rect x="608.23" y="657.70" width="8.97" height="0.30" rx="0" fill="#0866FF"/>
-<rect x="618.80" y="657.34" width="8.97" height="0.66" rx="0" fill="#0866FF"/>
-<rect x="629.37" y="656.70" width="8.97" height="1.30" rx="0" fill="#0866FF"/>
-<rect x="639.94" y="655.36" width="8.97" height="2.64" rx="0" fill="#0866FF"/>
-<rect x="650.51" y="653.83" width="8.97" height="4.17" rx="0" fill="#0866FF"/>
-<rect x="661.09" y="651.25" width="8.97" height="6.75" rx="0" fill="#0866FF"/>
-<rect x="671.66" y="646.61" width="8.97" height="11.39" rx="0" fill="#0866FF"/>
-<rect x="682.23" y="639.84" width="8.97" height="18.16" rx="0" fill="#0866FF"/>
-<rect x="692.80" y="628.90" width="8.97" height="29.10" rx="0" fill="#0866FF"/>
-<rect x="703.37" y="616.25" width="8.97" height="41.75" rx="0" fill="#0866FF"/>
-<rect x="713.94" y="602.94" width="8.97" height="55.06" rx="0" fill="#0866FF"/>
-<rect x="724.51" y="585.45" width="8.97" height="72.55" rx="0" fill="#0866FF"/>
-<rect x="735.09" y="561.78" width="8.97" height="96.22" rx="0" fill="#0866FF"/>
-<rect x="745.66" y="534.60" width="8.97" height="123.40" rx="0" fill="#0866FF"/>
-<rect x="756.23" y="503.82" width="8.97" height="154.18" rx="0" fill="#0866FF"/>
-<rect x="766.80" y="491.52" width="8.97" height="166.48" rx="0" fill="#0866FF"/>
-<rect x="777.37" y="477.89" width="8.97" height="180.11" rx="0" fill="#0866FF"/>
-<rect x="787.94" y="468.52" width="8.97" height="189.48" rx="0" fill="#0866FF"/>
-<rect x="798.51" y="456.77" width="8.97" height="201.23" rx="0" fill="#0866FF"/>
-<rect x="809.09" y="455.22" width="8.97" height="202.78" rx="0" fill="#0866FF"/>
-<rect x="819.66" y="470.99" width="8.97" height="187.01" rx="0" fill="#0866FF"/>
-<rect x="830.23" y="492.79" width="8.97" height="165.21" rx="0" fill="#0866FF"/>
-<rect x="840.80" y="516.70" width="8.97" height="141.30" rx="0" fill="#0866FF"/>
-<rect x="851.37" y="539.11" width="8.97" height="118.89" rx="0" fill="#0866FF"/>
-<rect x="861.94" y="560.31" width="8.97" height="97.69" rx="0" fill="#0866FF"/>
-<rect x="872.51" y="580.50" width="8.97" height="77.50" rx="0" fill="#0866FF"/>
-<rect x="883.09" y="603.37" width="8.97" height="54.63" rx="0" fill="#0866FF"/>
-<rect x="893.66" y="619.33" width="8.97" height="38.67" rx="0" fill="#0866FF"/>
-<rect x="904.23" y="631.98" width="8.97" height="26.02" rx="0" fill="#0866FF"/>
-<rect x="914.80" y="640.55" width="8.97" height="17.45" rx="0" fill="#0866FF"/>
-<rect x="925.37" y="646.81" width="8.97" height="11.19" rx="0" fill="#0866FF"/>
-<rect x="935.94" y="651.29" width="8.97" height="6.71" rx="0" fill="#0866FF"/>
-<rect x="946.51" y="654.18" width="8.97" height="3.82" rx="0" fill="#0866FF"/>
-<rect x="957.09" y="655.89" width="8.97" height="2.11" rx="0" fill="#0866FF"/>
-<rect x="967.66" y="656.85" width="8.97" height="1.15" rx="0" fill="#0866FF"/>
-<rect x="978.23" y="657.42" width="8.97" height="0.58" rx="0" fill="#0866FF"/>
-<rect x="988.80" y="657.70" width="8.97" height="0.30" rx="0" fill="#0866FF"/>
-<rect x="999.37" y="657.87" width="8.97" height="0.13" rx="0" fill="#0866FF"/>
-<rect x="1009.94" y="657.94" width="8.97" height="0.06" rx="0" fill="#0866FF"/>
-<rect x="1020.51" y="657.98" width="8.97" height="0.02" rx="0" fill="#0866FF"/>
-<polyline points="581.00,657.97 583.64,657.96 586.29,657.96 588.93,657.95 591.57,657.93 594.21,657.92 596.86,657.90 599.50,657.88 602.14,657.85 604.79,657.82 607.43,657.79 610.07,657.74 612.71,657.69 615.36,657.63 618.00,657.56 620.64,657.48 623.29,657.38 625.93,657.27 628.57,657.14 631.21,656.98 633.86,656.80 636.50,656.60 639.14,656.36 641.79,656.09 644.43,655.78 647.07,655.42 649.71,655.01 652.36,654.55 655.00,654.03 657.64,653.44 660.29,652.77 662.93,652.02 665.57,651.19 668.21,650.25 670.86,649.21 673.50,648.05 676.14,646.76 678.79,645.35 681.43,643.79 684.07,642.08 686.71,640.20 689.36,638.16 692.00,635.93 694.64,633.52 697.29,630.91 699.93,628.10 702.57,625.08 705.21,621.85 707.86,618.39 710.50,614.72 713.14,610.82 715.79,606.69 718.43,602.35 721.07,597.79 723.71,593.02 726.36,588.05 729.00,582.88 731.64,577.54 734.29,572.03 736.93,566.37 739.57,560.58 742.21,554.68 744.86,548.70 747.50,542.67 750.14,536.60 752.79,530.54 755.43,524.51 758.07,518.54 760.71,512.66 763.36,506.92 766.00,501.34 768.64,495.97 771.29,490.82 773.93,485.95 776.57,481.37 779.21,477.13 781.86,473.24 784.50,469.74 787.14,466.66 789.79,464.01 792.43,461.82 795.07,460.09 797.71,458.85 800.36,458.10 803.00,457.85 805.64,458.10 808.29,458.85 810.93,460.09 813.57,461.82 816.21,464.01 818.86,466.66 821.50,469.74 824.14,473.24 826.79,477.13 829.43,481.37 832.07,485.95 834.71,490.82 837.36,495.97 840.00,501.34 842.64,506.92 845.29,512.66 847.93,518.54 850.57,524.51 853.21,530.54 855.86,536.60 858.50,542.67 861.14,548.70 863.79,554.68 866.43,560.58 869.07,566.37 871.71,572.03 874.36,577.54 877.00,582.88 879.64,588.05 882.29,593.02 884.93,597.79 887.57,602.35 890.21,606.69 892.86,610.82 895.50,614.72 898.14,618.39 900.79,621.85 903.43,625.08 906.07,628.10 908.71,630.91 911.36,633.52 914.00,635.93 916.64,638.16 919.29,640.20 921.93,642.08 924.57,643.79 927.21,645.35 929.86,646.76 932.50,648.05 935.14,649.21 937.79,650.25 940.43,651.19 943.07,652.02 945.71,652.77 948.36,653.44 951.00,654.03 953.64,654.55 956.29,655.01 958.93,655.42 961.57,655.78 964.21,656.09 966.86,656.36 969.50,656.60 972.14,656.80 974.79,656.98 977.43,657.14 980.07,657.27 982.71,657.38 985.36,657.48 988.00,657.56 990.64,657.63 993.29,657.69 995.93,657.74 998.57,657.79 1001.21,657.82 1003.86,657.85 1006.50,657.88 1009.14,657.90 1011.79,657.92 1014.43,657.93 1017.07,657.95 1019.71,657.96 1022.36,657.96 1025.00,657.97" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="685.90" y1="658.00" x2="685.90" y2="663.00" stroke="#536675" stroke-width="1"/>
-<text x="685.90" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">÷100</text>
-<line x1="744.45" y1="658.00" x2="744.45" y2="663.00" stroke="#536675" stroke-width="1"/>
-<text x="744.45" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">÷10</text>
-<line x1="803.00" y1="658.00" x2="803.00" y2="663.00" stroke="#536675" stroke-width="1"/>
-<text x="803.00" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">expected</text>
-<line x1="861.55" y1="658.00" x2="861.55" y2="663.00" stroke="#536675" stroke-width="1"/>
-<text x="861.55" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">×10</text>
-<line x1="920.10" y1="658.00" x2="920.10" y2="663.00" stroke="#536675" stroke-width="1"/>
-<text x="920.10" y="676.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">×100</text>
-<text x="575.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">68.3%</text>
-<text x="610.80" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">lie within 8 times of the expected amount. July: 68.3%, predicted 68.3%.</text>
-<rect x="1066.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 The country sets the level, not the currency: the euro</text>
-<text x="1084.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">countries run from 54 to 3,075 US dollars</text>
-<text x="1084.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Typical amount between two individuals, by country of the sender&#x27;s bank (US dollars,</text>
-<text x="1084.00" y="390.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">log scale).</text>
-<rect x="1084.00" y="408.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="1100.00" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">193 sender countries</text>
-<rect x="1230.07" y="408.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="1246.07" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">23 euro countries</text>
-<text x="1084.00" y="459.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">All sender countries</text>
-<text x="1084.00" y="539.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Countries that use the euro</text>
-<line x1="1134.68" y1="472.00" x2="1134.68" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1155.23" y1="472.00" x2="1155.23" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1167.52" y1="472.00" x2="1167.52" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1171.49" y1="472.00" x2="1171.49" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1178.20" y1="472.00" x2="1178.20" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1178.83" y1="472.00" x2="1178.83" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1179.32" y1="472.00" x2="1179.32" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1180.57" y1="472.00" x2="1180.57" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1186.43" y1="472.00" x2="1186.43" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1188.32" y1="472.00" x2="1188.32" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1189.16" y1="472.00" x2="1189.16" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1189.71" y1="472.00" x2="1189.71" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1195.44" y1="472.00" x2="1195.44" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1196.99" y1="472.00" x2="1196.99" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1197.82" y1="472.00" x2="1197.82" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1197.87" y1="472.00" x2="1197.87" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1199.35" y1="472.00" x2="1199.35" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1202.12" y1="472.00" x2="1202.12" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1202.66" y1="472.00" x2="1202.66" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1204.83" y1="472.00" x2="1204.83" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1205.14" y1="472.00" x2="1205.14" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1206.42" y1="472.00" x2="1206.42" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1209.54" y1="472.00" x2="1209.54" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1209.64" y1="472.00" x2="1209.64" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1211.23" y1="472.00" x2="1211.23" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1213.87" y1="472.00" x2="1213.87" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1215.78" y1="472.00" x2="1215.78" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1216.69" y1="472.00" x2="1216.69" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1217.78" y1="472.00" x2="1217.78" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1217.98" y1="472.00" x2="1217.98" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1221.83" y1="472.00" x2="1221.83" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1226.66" y1="472.00" x2="1226.66" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1227.76" y1="472.00" x2="1227.76" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1229.66" y1="472.00" x2="1229.66" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1230.09" y1="472.00" x2="1230.09" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1236.95" y1="472.00" x2="1236.95" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1241.33" y1="472.00" x2="1241.33" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1242.75" y1="472.00" x2="1242.75" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1242.95" y1="472.00" x2="1242.95" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1243.90" y1="472.00" x2="1243.90" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1244.99" y1="472.00" x2="1244.99" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1245.12" y1="472.00" x2="1245.12" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1248.10" y1="472.00" x2="1248.10" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1248.17" y1="472.00" x2="1248.17" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1248.31" y1="472.00" x2="1248.31" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1248.90" y1="472.00" x2="1248.90" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1249.48" y1="472.00" x2="1249.48" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1250.00" y1="472.00" x2="1250.00" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1250.22" y1="472.00" x2="1250.22" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1250.63" y1="472.00" x2="1250.63" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1251.55" y1="472.00" x2="1251.55" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1253.13" y1="472.00" x2="1253.13" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1253.14" y1="472.00" x2="1253.14" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1254.44" y1="472.00" x2="1254.44" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1254.68" y1="472.00" x2="1254.68" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1258.03" y1="472.00" x2="1258.03" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1259.06" y1="472.00" x2="1259.06" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1259.55" y1="472.00" x2="1259.55" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1263.53" y1="472.00" x2="1263.53" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1263.93" y1="472.00" x2="1263.93" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1264.25" y1="472.00" x2="1264.25" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1264.46" y1="472.00" x2="1264.46" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1265.11" y1="472.00" x2="1265.11" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1265.92" y1="472.00" x2="1265.92" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1266.89" y1="472.00" x2="1266.89" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1269.78" y1="472.00" x2="1269.78" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1270.41" y1="472.00" x2="1270.41" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1274.42" y1="472.00" x2="1274.42" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1275.68" y1="472.00" x2="1275.68" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1276.02" y1="472.00" x2="1276.02" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1277.27" y1="472.00" x2="1277.27" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1278.61" y1="472.00" x2="1278.61" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1278.99" y1="472.00" x2="1278.99" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1279.34" y1="472.00" x2="1279.34" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1281.01" y1="472.00" x2="1281.01" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1281.87" y1="472.00" x2="1281.87" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1281.95" y1="472.00" x2="1281.95" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1282.36" y1="472.00" x2="1282.36" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1285.37" y1="472.00" x2="1285.37" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1286.46" y1="472.00" x2="1286.46" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1286.71" y1="472.00" x2="1286.71" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1287.00" y1="472.00" x2="1287.00" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1287.88" y1="472.00" x2="1287.88" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1288.68" y1="472.00" x2="1288.68" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1291.69" y1="472.00" x2="1291.69" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1292.37" y1="472.00" x2="1292.37" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1292.74" y1="472.00" x2="1292.74" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1293.71" y1="472.00" x2="1293.71" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1296.99" y1="472.00" x2="1296.99" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1297.12" y1="472.00" x2="1297.12" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1297.94" y1="472.00" x2="1297.94" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1298.11" y1="472.00" x2="1298.11" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1299.61" y1="472.00" x2="1299.61" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1300.15" y1="472.00" x2="1300.15" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1301.85" y1="472.00" x2="1301.85" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1301.88" y1="472.00" x2="1301.88" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1303.27" y1="472.00" x2="1303.27" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1304.00" y1="472.00" x2="1304.00" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1305.04" y1="472.00" x2="1305.04" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1305.45" y1="472.00" x2="1305.45" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1307.13" y1="472.00" x2="1307.13" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1308.99" y1="472.00" x2="1308.99" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1309.43" y1="472.00" x2="1309.43" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1310.77" y1="472.00" x2="1310.77" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1312.10" y1="472.00" x2="1312.10" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1312.12" y1="472.00" x2="1312.12" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1312.63" y1="472.00" x2="1312.63" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1314.60" y1="472.00" x2="1314.60" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1314.62" y1="472.00" x2="1314.62" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1314.91" y1="472.00" x2="1314.91" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1315.06" y1="472.00" x2="1315.06" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1318.39" y1="472.00" x2="1318.39" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1319.00" y1="472.00" x2="1319.00" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1319.19" y1="472.00" x2="1319.19" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1321.11" y1="472.00" x2="1321.11" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1322.28" y1="472.00" x2="1322.28" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1323.44" y1="472.00" x2="1323.44" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1323.54" y1="472.00" x2="1323.54" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1324.88" y1="472.00" x2="1324.88" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1328.19" y1="472.00" x2="1328.19" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1328.57" y1="472.00" x2="1328.57" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1328.98" y1="472.00" x2="1328.98" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1332.01" y1="472.00" x2="1332.01" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1332.70" y1="472.00" x2="1332.70" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1333.40" y1="472.00" x2="1333.40" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1334.06" y1="472.00" x2="1334.06" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1334.87" y1="472.00" x2="1334.87" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1335.13" y1="472.00" x2="1335.13" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1335.26" y1="472.00" x2="1335.26" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1338.26" y1="472.00" x2="1338.26" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1338.60" y1="472.00" x2="1338.60" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1338.64" y1="472.00" x2="1338.64" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1341.62" y1="472.00" x2="1341.62" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1342.34" y1="472.00" x2="1342.34" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1345.53" y1="472.00" x2="1345.53" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1346.03" y1="472.00" x2="1346.03" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1346.28" y1="472.00" x2="1346.28" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1347.85" y1="472.00" x2="1347.85" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1348.50" y1="472.00" x2="1348.50" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1350.74" y1="472.00" x2="1350.74" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1352.02" y1="472.00" x2="1352.02" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1353.89" y1="472.00" x2="1353.89" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1354.97" y1="472.00" x2="1354.97" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1356.75" y1="472.00" x2="1356.75" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1357.92" y1="472.00" x2="1357.92" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1359.69" y1="472.00" x2="1359.69" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1360.37" y1="472.00" x2="1360.37" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1360.84" y1="472.00" x2="1360.84" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1361.78" y1="472.00" x2="1361.78" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1362.95" y1="472.00" x2="1362.95" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1363.39" y1="472.00" x2="1363.39" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1364.02" y1="472.00" x2="1364.02" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1365.17" y1="472.00" x2="1365.17" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1367.63" y1="472.00" x2="1367.63" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1369.10" y1="472.00" x2="1369.10" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1369.15" y1="472.00" x2="1369.15" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1370.76" y1="472.00" x2="1370.76" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1372.40" y1="472.00" x2="1372.40" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1376.96" y1="472.00" x2="1376.96" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1379.87" y1="472.00" x2="1379.87" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1380.28" y1="472.00" x2="1380.28" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1382.12" y1="472.00" x2="1382.12" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1383.58" y1="472.00" x2="1383.58" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1384.10" y1="472.00" x2="1384.10" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1385.05" y1="472.00" x2="1385.05" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1385.18" y1="472.00" x2="1385.18" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1387.85" y1="472.00" x2="1387.85" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1389.65" y1="472.00" x2="1389.65" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1389.71" y1="472.00" x2="1389.71" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1390.58" y1="472.00" x2="1390.58" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1390.89" y1="472.00" x2="1390.89" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1391.18" y1="472.00" x2="1391.18" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1391.29" y1="472.00" x2="1391.29" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1391.67" y1="472.00" x2="1391.67" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1393.92" y1="472.00" x2="1393.92" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1393.99" y1="472.00" x2="1393.99" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1395.89" y1="472.00" x2="1395.89" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1395.97" y1="472.00" x2="1395.97" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1400.61" y1="472.00" x2="1400.61" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1402.86" y1="472.00" x2="1402.86" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1404.63" y1="472.00" x2="1404.63" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1405.85" y1="472.00" x2="1405.85" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1406.27" y1="472.00" x2="1406.27" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1408.55" y1="472.00" x2="1408.55" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1408.58" y1="472.00" x2="1408.58" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1409.44" y1="472.00" x2="1409.44" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1410.76" y1="472.00" x2="1410.76" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1424.63" y1="472.00" x2="1424.63" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1424.71" y1="472.00" x2="1424.71" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1426.66" y1="472.00" x2="1426.66" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1432.95" y1="472.00" x2="1432.95" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1455.49" y1="472.00" x2="1455.49" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<line x1="1471.92" y1="472.00" x2="1471.92" y2="490.00" stroke="#A3B1C6" stroke-width="1.4"/>
-<circle cx="1471.92" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1432.95" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1424.63" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1406.27" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1402.86" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1400.61" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1393.99" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1391.29" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1380.28" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1369.10" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1367.63" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1365.17" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1361.78" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1360.37" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1353.89" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1352.02" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1348.50" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1346.03" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1341.62" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1334.06" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1332.70" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1312.63" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="1279.34" cy="561.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<line x1="1090.00" y1="595.00" x2="1528.00" y2="595.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="1090.00" y1="595.00" x2="1090.00" y2="600.00" stroke="#536675" stroke-width="1"/>
-<text x="1090.00" y="613.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">1</text>
-<line x1="1199.50" y1="595.00" x2="1199.50" y2="600.00" stroke="#536675" stroke-width="1"/>
-<text x="1199.50" y="613.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">10</text>
-<line x1="1309.00" y1="595.00" x2="1309.00" y2="600.00" stroke="#536675" stroke-width="1"/>
-<text x="1309.00" y="613.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">100</text>
-<line x1="1418.50" y1="595.00" x2="1418.50" y2="600.00" stroke="#536675" stroke-width="1"/>
-<text x="1418.50" y="613.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">1,000</text>
-<line x1="1528.00" y1="595.00" x2="1528.00" y2="600.00" stroke="#536675" stroke-width="1"/>
-<text x="1528.00" y="613.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">10,000</text>
-<text x="1279.34" y="549.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="middle">54</text>
-<text x="1471.92" y="549.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="end">Monaco 3,075</text>
-<text x="1084.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">All countries: 3 to 3,075 US dollars. One currency, a 57-fold spread.</text>
-<rect x="48.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Businesses pay and receive larger sums than individuals, and countries differ in</text>
-<text x="66.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">their usual payment size. A bell curve on a log scale is what many small</text>
-<text x="66.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">multiplying effects give (NIST/SEMATECH, n.d.).</text>
-<text x="339.69" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="468.17" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">a</text>
-<text x="66.00" y="832.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">random factor drawn by the generator.</text>
-<rect x="557.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
-<text x="575.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The World Bank prices a remittance on a transfer of 200 US dollars (World Bank,</text>
-<text x="575.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">n.d.). In the file a business is one fixed factor, 7.4, larger in every country and on</text>
-<text x="575.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">both sides, and the factors multiply exactly.</text>
-<rect x="1066.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
-<text x="1084.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">61.7% of the differences stay unexplained: a single amount cannot be predicted</text>
-<text x="1084.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">closely. The country levels belong to this fictitious file and say nothing about real</text>
-<text x="1084.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">wealth.</text>
-<line x1="48.00" y1="860.00" x2="1552.00" y2="860.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="48.00" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Expected amount</text>
-<text x="138.43" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= the typical amount for the customer types and sender country.</text>
-<text x="438.14" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Explained</text>
-<text x="490.65" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= share of the differences, on the logarithm of the amount. Data: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023. Notebooks R001, R005, R006.</text>
-<text x="1289.43" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
-<text x="1392.70" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">NIST/SEMATECH. (n.d.). 8.1.6.4</text>
-<text x="48.00" y="889.50" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; World Bank. (n.d.). Average transaction cost of sending remittances from a specific country (SI.RMT.COST.OB.ZS). https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.RMT.COST.OB.ZS</text>
+<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">AMOUNTS I</text>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
+<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">What sets the size of a payment?</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">A business on either side makes a payment 7.4 times larger; the sender&#x27;s country sets the level</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Together with the sender&#x27;s bank they explain 38.3% of July amounts. The rest is a random scatter, bell-shaped on a log scale.</text>
+<rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
+<text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
+<rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
+<text x="119.77" y="210.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<text x="68.00" y="236.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">levels learned before July;</text>
+<text x="68.00" y="251.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">July factors 7.45 and 7.38</text>
+<text x="246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
+<text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">every payment whose sender country was</text>
+<text x="246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">seen before July</text>
+<text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
+<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">expected amount =</text>
+<text x="689.36" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">country level</text>
+<text x="775.73" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, × 7.4 for a</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">business sender</text>
+<text x="676.49" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">, × 7.4 for a</text>
+<text x="751.59" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">business receiver</text>
+<text x="869.88" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; the</text>
+<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">amount scatters around it</text>
+<text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
+<text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">38.3% explained</text>
+<text x="1034.17" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; 68.3% within 8 times</text>
+<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">(predicted 68.3%)</text>
+<text x="1246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
+<text x="1246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">customer types alone: 21.8% explained</text>
+<line x1="230.00" y1="170.00" x2="230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="550.00" y1="170.00" x2="550.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="910.00" y1="170.00" x2="910.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="1230.00" y1="170.00" x2="1230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="48.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Customer types and sender country explain 35.2%; the</text>
+<text x="66.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">sender&#x27;s bank adds 3.1 points</text>
+<text x="66.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of the differences between July amounts explained (log scale), with</text>
+<text x="66.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">levels learned before July.</text>
+<rect x="66.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="82.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="184.77" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="200.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
+<text x="66.00" y="440.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Customer types alone</text>
+<rect x="66.00" y="446.67" width="145.53" height="30.00" rx="3" fill="#A3B1C6"/>
+<text x="218.53" y="473.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
+<text x="66.00" y="516.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">+ the sender&#x27;s country</text>
+<rect x="66.00" y="522.67" width="235.33" height="30.00" rx="3" fill="#F3C08A"/>
+<text x="308.33" y="549.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">35.2%</text>
+<text x="66.00" y="592.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">+ the level of the sender&#x27;s bank</text>
+<rect x="66.00" y="598.67" width="256.26" height="30.00" rx="3" fill="#E8780A"/>
+<text x="329.26" y="625.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">38.3%</text>
+<text x="66.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">No other column explains more: the receiver&#x27;s country 0.6%; type, banks,</text>
+<text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">weekday and hour under 0.1% each.</text>
+<rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Around the expected amount, payments scatter in a bell</text>
+<text x="575.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">curve</text>
+<text x="575.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Payments by distance from their expected amount, log scale (9,985,324</text>
+<text x="575.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">payments, whole file).</text>
+<rect x="575.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="591.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Payments in the file</text>
+<rect x="718.08" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="734.08" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Exact bell curve</text>
+<line x1="581.00" y1="632.00" x2="1025.00" y2="632.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="576.51" y="631.95" width="8.97" height="0.05" rx="0" fill="#0866FF"/>
+<rect x="587.09" y="631.92" width="8.97" height="0.08" rx="0" fill="#0866FF"/>
+<rect x="597.66" y="631.85" width="8.97" height="0.15" rx="0" fill="#0866FF"/>
+<rect x="608.23" y="631.73" width="8.97" height="0.27" rx="0" fill="#0866FF"/>
+<rect x="618.80" y="631.39" width="8.97" height="0.61" rx="0" fill="#0866FF"/>
+<rect x="629.37" y="630.81" width="8.97" height="1.19" rx="0" fill="#0866FF"/>
+<rect x="639.94" y="629.59" width="8.97" height="2.41" rx="0" fill="#0866FF"/>
+<rect x="650.51" y="628.18" width="8.97" height="3.82" rx="0" fill="#0866FF"/>
+<rect x="661.09" y="625.82" width="8.97" height="6.18" rx="0" fill="#0866FF"/>
+<rect x="671.66" y="621.58" width="8.97" height="10.42" rx="0" fill="#0866FF"/>
+<rect x="682.23" y="615.39" width="8.97" height="16.61" rx="0" fill="#0866FF"/>
+<rect x="692.80" y="605.38" width="8.97" height="26.62" rx="0" fill="#0866FF"/>
+<rect x="703.37" y="593.81" width="8.97" height="38.19" rx="0" fill="#0866FF"/>
+<rect x="713.94" y="581.63" width="8.97" height="50.37" rx="0" fill="#0866FF"/>
+<rect x="724.51" y="565.64" width="8.97" height="66.36" rx="0" fill="#0866FF"/>
+<rect x="735.09" y="543.98" width="8.97" height="88.02" rx="0" fill="#0866FF"/>
+<rect x="745.66" y="519.12" width="8.97" height="112.88" rx="0" fill="#0866FF"/>
+<rect x="756.23" y="490.97" width="8.97" height="141.03" rx="0" fill="#0866FF"/>
+<rect x="766.80" y="479.71" width="8.97" height="152.29" rx="0" fill="#0866FF"/>
+<rect x="777.37" y="467.24" width="8.97" height="164.76" rx="0" fill="#0866FF"/>
+<rect x="787.94" y="458.67" width="8.97" height="173.33" rx="0" fill="#0866FF"/>
+<rect x="798.51" y="447.92" width="8.97" height="184.08" rx="0" fill="#0866FF"/>
+<rect x="809.09" y="446.51" width="8.97" height="185.49" rx="0" fill="#0866FF"/>
+<rect x="819.66" y="460.93" width="8.97" height="171.07" rx="0" fill="#0866FF"/>
+<rect x="830.23" y="480.87" width="8.97" height="151.13" rx="0" fill="#0866FF"/>
+<rect x="840.80" y="502.74" width="8.97" height="129.26" rx="0" fill="#0866FF"/>
+<rect x="851.37" y="523.24" width="8.97" height="108.76" rx="0" fill="#0866FF"/>
+<rect x="861.94" y="542.63" width="8.97" height="89.37" rx="0" fill="#0866FF"/>
+<rect x="872.51" y="561.11" width="8.97" height="70.89" rx="0" fill="#0866FF"/>
+<rect x="883.09" y="582.02" width="8.97" height="49.98" rx="0" fill="#0866FF"/>
+<rect x="893.66" y="596.63" width="8.97" height="35.37" rx="0" fill="#0866FF"/>
+<rect x="904.23" y="608.20" width="8.97" height="23.80" rx="0" fill="#0866FF"/>
+<rect x="914.80" y="616.04" width="8.97" height="15.96" rx="0" fill="#0866FF"/>
+<rect x="925.37" y="621.76" width="8.97" height="10.24" rx="0" fill="#0866FF"/>
+<rect x="935.94" y="625.86" width="8.97" height="6.14" rx="0" fill="#0866FF"/>
+<rect x="946.51" y="628.50" width="8.97" height="3.50" rx="0" fill="#0866FF"/>
+<rect x="957.09" y="630.07" width="8.97" height="1.93" rx="0" fill="#0866FF"/>
+<rect x="967.66" y="630.95" width="8.97" height="1.05" rx="0" fill="#0866FF"/>
+<rect x="978.23" y="631.47" width="8.97" height="0.53" rx="0" fill="#0866FF"/>
+<rect x="988.80" y="631.73" width="8.97" height="0.27" rx="0" fill="#0866FF"/>
+<rect x="999.37" y="631.88" width="8.97" height="0.12" rx="0" fill="#0866FF"/>
+<rect x="1009.94" y="631.94" width="8.97" height="0.06" rx="0" fill="#0866FF"/>
+<rect x="1020.51" y="631.98" width="8.97" height="0.02" rx="0" fill="#0866FF"/>
+<polyline points="581.00,631.97 583.64,631.97 586.29,631.96 588.93,631.95 591.57,631.94 594.21,631.93 596.86,631.91 599.50,631.89 602.14,631.87 604.79,631.84 607.43,631.81 610.07,631.77 612.71,631.72 615.36,631.66 618.00,631.60 620.64,631.52 623.29,631.43 625.93,631.33 628.57,631.21 631.21,631.07 633.86,630.91 636.50,630.72 639.14,630.50 641.79,630.25 644.43,629.97 647.07,629.64 649.71,629.27 652.36,628.85 655.00,628.37 657.64,627.83 660.29,627.22 662.93,626.53 665.57,625.77 668.21,624.91 670.86,623.96 673.50,622.90 676.14,621.72 678.79,620.43 681.43,619.00 684.07,617.43 686.71,615.72 689.36,613.85 692.00,611.81 694.64,609.61 697.29,607.22 699.93,604.65 702.57,601.89 705.21,598.93 707.86,595.77 710.50,592.40 713.14,588.84 715.79,585.07 718.43,581.09 721.07,576.92 723.71,572.56 726.36,568.01 729.00,563.29 731.64,558.40 734.29,553.35 736.93,548.18 739.57,542.88 742.21,537.49 744.86,532.02 747.50,526.50 750.14,520.95 752.79,515.40 755.43,509.89 758.07,504.42 760.71,499.05 763.36,493.80 766.00,488.70 768.64,483.78 771.29,479.07 773.93,474.61 776.57,470.43 779.21,466.54 781.86,462.99 784.50,459.79 787.14,456.97 789.79,454.55 792.43,452.54 795.07,450.96 797.71,449.83 800.36,449.14 803.00,448.91 805.64,449.14 808.29,449.83 810.93,450.96 813.57,452.54 816.21,454.55 818.86,456.97 821.50,459.79 824.14,462.99 826.79,466.54 829.43,470.43 832.07,474.61 834.71,479.07 837.36,483.78 840.00,488.70 842.64,493.80 845.29,499.05 847.93,504.42 850.57,509.89 853.21,515.40 855.86,520.95 858.50,526.50 861.14,532.02 863.79,537.49 866.43,542.88 869.07,548.18 871.71,553.35 874.36,558.40 877.00,563.29 879.64,568.01 882.29,572.56 884.93,576.92 887.57,581.09 890.21,585.07 892.86,588.84 895.50,592.40 898.14,595.77 900.79,598.93 903.43,601.89 906.07,604.65 908.71,607.22 911.36,609.61 914.00,611.81 916.64,613.85 919.29,615.72 921.93,617.43 924.57,619.00 927.21,620.43 929.86,621.72 932.50,622.90 935.14,623.96 937.79,624.91 940.43,625.77 943.07,626.53 945.71,627.22 948.36,627.83 951.00,628.37 953.64,628.85 956.29,629.27 958.93,629.64 961.57,629.97 964.21,630.25 966.86,630.50 969.50,630.72 972.14,630.91 974.79,631.07 977.43,631.21 980.07,631.33 982.71,631.43 985.36,631.52 988.00,631.60 990.64,631.66 993.29,631.72 995.93,631.77 998.57,631.81 1001.21,631.84 1003.86,631.87 1006.50,631.89 1009.14,631.91 1011.79,631.93 1014.43,631.94 1017.07,631.95 1019.71,631.96 1022.36,631.97 1025.00,631.97" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="685.90" y1="632.00" x2="685.90" y2="637.00" stroke="#536675" stroke-width="1"/>
+<text x="685.90" y="650.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">÷100</text>
+<line x1="744.45" y1="632.00" x2="744.45" y2="637.00" stroke="#536675" stroke-width="1"/>
+<text x="744.45" y="650.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">÷10</text>
+<line x1="803.00" y1="632.00" x2="803.00" y2="637.00" stroke="#536675" stroke-width="1"/>
+<text x="803.00" y="650.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">expected</text>
+<line x1="861.55" y1="632.00" x2="861.55" y2="637.00" stroke="#536675" stroke-width="1"/>
+<text x="861.55" y="650.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">×10</text>
+<line x1="920.10" y1="632.00" x2="920.10" y2="637.00" stroke="#536675" stroke-width="1"/>
+<text x="920.10" y="650.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">×100</text>
+<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">68.3%</text>
+<text x="615.47" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">lie within 8 times of the expected amount. July: 68.3%, predicted</text>
+<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">68.3%.</text>
+<rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 The country sets the level, not the currency: the euro</text>
+<text x="1084.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">countries run from 54 to 3,075 US dollars</text>
+<text x="1084.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Typical amount between two individuals, by country of the sender&#x27;s bank (US</text>
+<text x="1084.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">dollars, log scale).</text>
+<rect x="1084.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="1100.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">193 sender countries</text>
+<rect x="1234.74" y="400.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="1250.74" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">23 euro countries</text>
+<text x="1084.00" y="451.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">All sender countries</text>
+<text x="1084.00" y="531.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Countries that use the euro</text>
+<line x1="1134.68" y1="464.67" x2="1134.68" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1155.23" y1="464.67" x2="1155.23" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1167.52" y1="464.67" x2="1167.52" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1171.49" y1="464.67" x2="1171.49" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1178.20" y1="464.67" x2="1178.20" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1178.83" y1="464.67" x2="1178.83" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1179.32" y1="464.67" x2="1179.32" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1180.57" y1="464.67" x2="1180.57" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1186.43" y1="464.67" x2="1186.43" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1188.32" y1="464.67" x2="1188.32" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1189.16" y1="464.67" x2="1189.16" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1189.71" y1="464.67" x2="1189.71" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1195.44" y1="464.67" x2="1195.44" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1196.99" y1="464.67" x2="1196.99" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1197.82" y1="464.67" x2="1197.82" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1197.87" y1="464.67" x2="1197.87" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1199.35" y1="464.67" x2="1199.35" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1202.12" y1="464.67" x2="1202.12" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1202.66" y1="464.67" x2="1202.66" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1204.83" y1="464.67" x2="1204.83" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1205.14" y1="464.67" x2="1205.14" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1206.42" y1="464.67" x2="1206.42" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1209.54" y1="464.67" x2="1209.54" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1209.64" y1="464.67" x2="1209.64" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1211.23" y1="464.67" x2="1211.23" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1213.87" y1="464.67" x2="1213.87" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1215.78" y1="464.67" x2="1215.78" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1216.69" y1="464.67" x2="1216.69" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1217.78" y1="464.67" x2="1217.78" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1217.98" y1="464.67" x2="1217.98" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1221.83" y1="464.67" x2="1221.83" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1226.66" y1="464.67" x2="1226.66" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1227.76" y1="464.67" x2="1227.76" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1229.66" y1="464.67" x2="1229.66" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1230.09" y1="464.67" x2="1230.09" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1236.95" y1="464.67" x2="1236.95" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1241.33" y1="464.67" x2="1241.33" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1242.75" y1="464.67" x2="1242.75" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1242.95" y1="464.67" x2="1242.95" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1243.90" y1="464.67" x2="1243.90" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1244.99" y1="464.67" x2="1244.99" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1245.12" y1="464.67" x2="1245.12" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1248.10" y1="464.67" x2="1248.10" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1248.17" y1="464.67" x2="1248.17" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1248.31" y1="464.67" x2="1248.31" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1248.90" y1="464.67" x2="1248.90" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1249.48" y1="464.67" x2="1249.48" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1250.00" y1="464.67" x2="1250.00" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1250.22" y1="464.67" x2="1250.22" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1250.63" y1="464.67" x2="1250.63" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1251.55" y1="464.67" x2="1251.55" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1253.13" y1="464.67" x2="1253.13" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1253.14" y1="464.67" x2="1253.14" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1254.44" y1="464.67" x2="1254.44" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1254.68" y1="464.67" x2="1254.68" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1258.03" y1="464.67" x2="1258.03" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1259.06" y1="464.67" x2="1259.06" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1259.55" y1="464.67" x2="1259.55" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1263.53" y1="464.67" x2="1263.53" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1263.93" y1="464.67" x2="1263.93" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1264.25" y1="464.67" x2="1264.25" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1264.46" y1="464.67" x2="1264.46" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1265.11" y1="464.67" x2="1265.11" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1265.92" y1="464.67" x2="1265.92" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1266.89" y1="464.67" x2="1266.89" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1269.78" y1="464.67" x2="1269.78" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1270.41" y1="464.67" x2="1270.41" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1274.42" y1="464.67" x2="1274.42" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1275.68" y1="464.67" x2="1275.68" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1276.02" y1="464.67" x2="1276.02" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1277.27" y1="464.67" x2="1277.27" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1278.61" y1="464.67" x2="1278.61" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1278.99" y1="464.67" x2="1278.99" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1279.34" y1="464.67" x2="1279.34" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1281.01" y1="464.67" x2="1281.01" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1281.87" y1="464.67" x2="1281.87" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1281.95" y1="464.67" x2="1281.95" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1282.36" y1="464.67" x2="1282.36" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1285.37" y1="464.67" x2="1285.37" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1286.46" y1="464.67" x2="1286.46" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1286.71" y1="464.67" x2="1286.71" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1287.00" y1="464.67" x2="1287.00" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1287.88" y1="464.67" x2="1287.88" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1288.68" y1="464.67" x2="1288.68" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1291.69" y1="464.67" x2="1291.69" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1292.37" y1="464.67" x2="1292.37" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1292.74" y1="464.67" x2="1292.74" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1293.71" y1="464.67" x2="1293.71" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1296.99" y1="464.67" x2="1296.99" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1297.12" y1="464.67" x2="1297.12" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1297.94" y1="464.67" x2="1297.94" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1298.11" y1="464.67" x2="1298.11" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1299.61" y1="464.67" x2="1299.61" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1300.15" y1="464.67" x2="1300.15" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1301.85" y1="464.67" x2="1301.85" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1301.88" y1="464.67" x2="1301.88" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1303.27" y1="464.67" x2="1303.27" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1304.00" y1="464.67" x2="1304.00" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1305.04" y1="464.67" x2="1305.04" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1305.45" y1="464.67" x2="1305.45" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1307.13" y1="464.67" x2="1307.13" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1308.99" y1="464.67" x2="1308.99" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1309.43" y1="464.67" x2="1309.43" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1310.77" y1="464.67" x2="1310.77" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1312.10" y1="464.67" x2="1312.10" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1312.12" y1="464.67" x2="1312.12" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1312.63" y1="464.67" x2="1312.63" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1314.60" y1="464.67" x2="1314.60" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1314.62" y1="464.67" x2="1314.62" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1314.91" y1="464.67" x2="1314.91" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1315.06" y1="464.67" x2="1315.06" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1318.39" y1="464.67" x2="1318.39" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1319.00" y1="464.67" x2="1319.00" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1319.19" y1="464.67" x2="1319.19" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1321.11" y1="464.67" x2="1321.11" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1322.28" y1="464.67" x2="1322.28" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1323.44" y1="464.67" x2="1323.44" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1323.54" y1="464.67" x2="1323.54" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1324.88" y1="464.67" x2="1324.88" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1328.19" y1="464.67" x2="1328.19" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1328.57" y1="464.67" x2="1328.57" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1328.98" y1="464.67" x2="1328.98" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1332.01" y1="464.67" x2="1332.01" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1332.70" y1="464.67" x2="1332.70" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1333.40" y1="464.67" x2="1333.40" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1334.06" y1="464.67" x2="1334.06" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1334.87" y1="464.67" x2="1334.87" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1335.13" y1="464.67" x2="1335.13" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1335.26" y1="464.67" x2="1335.26" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1338.26" y1="464.67" x2="1338.26" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1338.60" y1="464.67" x2="1338.60" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1338.64" y1="464.67" x2="1338.64" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1341.62" y1="464.67" x2="1341.62" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1342.34" y1="464.67" x2="1342.34" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1345.53" y1="464.67" x2="1345.53" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1346.03" y1="464.67" x2="1346.03" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1346.28" y1="464.67" x2="1346.28" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1347.85" y1="464.67" x2="1347.85" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1348.50" y1="464.67" x2="1348.50" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1350.74" y1="464.67" x2="1350.74" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1352.02" y1="464.67" x2="1352.02" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1353.89" y1="464.67" x2="1353.89" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1354.97" y1="464.67" x2="1354.97" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1356.75" y1="464.67" x2="1356.75" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1357.92" y1="464.67" x2="1357.92" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1359.69" y1="464.67" x2="1359.69" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1360.37" y1="464.67" x2="1360.37" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1360.84" y1="464.67" x2="1360.84" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1361.78" y1="464.67" x2="1361.78" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1362.95" y1="464.67" x2="1362.95" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1363.39" y1="464.67" x2="1363.39" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1364.02" y1="464.67" x2="1364.02" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1365.17" y1="464.67" x2="1365.17" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1367.63" y1="464.67" x2="1367.63" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1369.10" y1="464.67" x2="1369.10" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1369.15" y1="464.67" x2="1369.15" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1370.76" y1="464.67" x2="1370.76" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1372.40" y1="464.67" x2="1372.40" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1376.96" y1="464.67" x2="1376.96" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1379.87" y1="464.67" x2="1379.87" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1380.28" y1="464.67" x2="1380.28" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1382.12" y1="464.67" x2="1382.12" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1383.58" y1="464.67" x2="1383.58" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1384.10" y1="464.67" x2="1384.10" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1385.05" y1="464.67" x2="1385.05" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1385.18" y1="464.67" x2="1385.18" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1387.85" y1="464.67" x2="1387.85" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1389.65" y1="464.67" x2="1389.65" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1389.71" y1="464.67" x2="1389.71" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1390.58" y1="464.67" x2="1390.58" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1390.89" y1="464.67" x2="1390.89" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1391.18" y1="464.67" x2="1391.18" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1391.29" y1="464.67" x2="1391.29" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1391.67" y1="464.67" x2="1391.67" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1393.92" y1="464.67" x2="1393.92" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1393.99" y1="464.67" x2="1393.99" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1395.89" y1="464.67" x2="1395.89" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1395.97" y1="464.67" x2="1395.97" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1400.61" y1="464.67" x2="1400.61" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1402.86" y1="464.67" x2="1402.86" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1404.63" y1="464.67" x2="1404.63" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1405.85" y1="464.67" x2="1405.85" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1406.27" y1="464.67" x2="1406.27" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1408.55" y1="464.67" x2="1408.55" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1408.58" y1="464.67" x2="1408.58" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1409.44" y1="464.67" x2="1409.44" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1410.76" y1="464.67" x2="1410.76" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1424.63" y1="464.67" x2="1424.63" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1424.71" y1="464.67" x2="1424.71" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1426.66" y1="464.67" x2="1426.66" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1432.95" y1="464.67" x2="1432.95" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1455.49" y1="464.67" x2="1455.49" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<line x1="1471.92" y1="464.67" x2="1471.92" y2="482.67" stroke="#A3B1C6" stroke-width="1.4"/>
+<circle cx="1471.92" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1432.95" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1424.63" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1406.27" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1402.86" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1400.61" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1393.99" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1391.29" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1380.28" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1369.10" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1367.63" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1365.17" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1361.78" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1360.37" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1353.89" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1352.02" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1348.50" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1346.03" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1341.62" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1334.06" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1332.70" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1312.63" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1279.34" cy="553.67" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="1090.00" y1="587.67" x2="1528.00" y2="587.67" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="1090.00" y1="587.67" x2="1090.00" y2="592.67" stroke="#536675" stroke-width="1"/>
+<text x="1090.00" y="605.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1</text>
+<line x1="1199.50" y1="587.67" x2="1199.50" y2="592.67" stroke="#536675" stroke-width="1"/>
+<text x="1199.50" y="605.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">10</text>
+<line x1="1309.00" y1="587.67" x2="1309.00" y2="592.67" stroke="#536675" stroke-width="1"/>
+<text x="1309.00" y="605.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">100</text>
+<line x1="1418.50" y1="587.67" x2="1418.50" y2="592.67" stroke="#536675" stroke-width="1"/>
+<text x="1418.50" y="605.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1,000</text>
+<line x1="1528.00" y1="587.67" x2="1528.00" y2="592.67" stroke="#536675" stroke-width="1"/>
+<text x="1528.00" y="605.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">10,000</text>
+<text x="1279.34" y="541.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="middle">54</text>
+<text x="1471.92" y="541.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="end">Monaco 3,075</text>
+<text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">All countries: 3 to 3,075 US dollars. One currency, a 57-fold spread.</text>
+<rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Businesses pay and receive larger sums than individuals, and countries differ</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">in their usual payment size. A bell curve on a log scale is what many small</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">multiplying effects give (NIST/SEMATECH, n.d.).</text>
+<text x="350.64" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
+<text x="484.25" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">a</text>
+<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">random factor drawn by the generator.</text>
+<rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The World Bank prices a remittance on a transfer of 200 US dollars (World</text>
+<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Bank, n.d.). In the file a business is one fixed factor, 7.4, larger in every</text>
+<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">country and on both sides, and the factors multiply exactly.</text>
+<rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
+<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">61.7% of the differences stay unexplained: a single amount cannot be</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">predicted closely. The country levels belong to this fictitious file and say</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">nothing about real wealth.</text>
+<line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Explained</text>
+<text x="105.52" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= share of the differences, log scale. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebooks R001, R005, R006.</text>
+<text x="839.73" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
+<text x="952.84" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; World</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Bank. (n.d.). Average transaction cost of sending remittances (SI.RMT.COST.OB.ZS). https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.RMT.COST.OB.ZS</text>
 </svg>

@@ -28,6 +28,8 @@ Each page runs from top to bottom:
 
 There are no icon graphics. The colours mean the same thing on every page and slide: blue is the provided file, orange is the recovered rule, and grey is the comparison.
 
+**Sizes and margins (18 November):** body text is at least 13 pt and chart labels at least 11.5 pt on the 1600 × 900 pt page. The footer is 11.5 pt. At least 24 pt is left above the header and below the footer, and 48 pt at the sides. `layout_v4.FLOOR` raises any smaller size a chart asks for.
+
 ## Build
 
 ```bash

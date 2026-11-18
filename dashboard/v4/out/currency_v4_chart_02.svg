@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The first bank on the route, not the sender&#x27;s own bank,</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">sets the currency</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">496,102 payments whose route leaves out the sender&#x27;s bank: share in each bank&#x27;s</text>
-<text x="18.00" y="86.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">home currency.</text>
-<rect x="18.00" y="104.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="34.00" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="133.38" y="104.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="149.38" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Expected before testing</text>
-<text x="18.00" y="146.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Home currency of the first bank on the route</text>
-<rect x="18.00" y="152.00" width="377.72" height="24.00" rx="3" fill="#E8780A"/>
-<text x="402.72" y="172.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">93.5%</text>
-<text x="18.00" y="212.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Home currency of the sender&#x27;s own bank</text>
-<rect x="18.00" y="218.00" width="55.75" height="24.00" rx="3" fill="#A3B1C6"/>
-<text x="80.75" y="238.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">13.8%</text>
-<text x="18.00" y="281.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">ALL PAYMENTS</text>
-<rect x="18.00" y="293.00" width="420.30" height="26.00" rx="0" fill="#0866FF"/>
-<rect x="438.30" y="293.00" width="16.65" height="26.00" rx="0" fill="#A3B1C6"/>
-<rect x="454.95" y="293.00" width="7.65" height="26.00" rx="0" fill="#BCC8D8"/>
-<rect x="462.60" y="293.00" width="2.70" height="26.00" rx="0" fill="#D3DCE7"/>
-<rect x="465.30" y="293.00" width="2.70" height="26.00" rx="0" fill="#D9E3E7"/>
-<text x="228.15" y="310.50" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">93.4% in the first bank&#x27;s home currency</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">The rest: euro 3.7%, US dollar 1.7%, other 1.2%. July: 93.4%.</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">496,102 payments whose route leaves out the sender&#x27;s bank: share in each</text>
+<text x="18.00" y="88.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">bank&#x27;s home currency.</text>
+<rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="136.77" y="108.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="152.77" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Expected before testing</text>
+<text x="18.00" y="150.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Home currency of the first bank on the route</text>
+<rect x="18.00" y="156.67" width="375.07" height="24.00" rx="3" fill="#E8780A"/>
+<text x="400.07" y="177.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">93.5%</text>
+<text x="18.00" y="216.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Home currency of the sender&#x27;s own bank</text>
+<rect x="18.00" y="222.67" width="55.36" height="24.00" rx="3" fill="#A3B1C6"/>
+<text x="80.36" y="243.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">13.8%</text>
+<text x="18.00" y="285.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="700" text-anchor="start">ALL PAYMENTS</text>
+<rect x="18.00" y="297.67" width="420.30" height="26.00" rx="0" fill="#0866FF"/>
+<rect x="438.30" y="297.67" width="16.65" height="26.00" rx="0" fill="#A3B1C6"/>
+<rect x="454.95" y="297.67" width="7.65" height="26.00" rx="0" fill="#BCC8D8"/>
+<rect x="462.60" y="297.67" width="2.70" height="26.00" rx="0" fill="#D3DCE7"/>
+<rect x="465.30" y="297.67" width="2.70" height="26.00" rx="0" fill="#D9E3E7"/>
+<text x="228.15" y="315.17" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">93.4% in the first bank&#x27;s home currency</text>
+<text x="18.00" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">The rest: euro 3.7%, US dollar 1.7%, other 1.2%. July: 93.4%.</text>
 </svg>

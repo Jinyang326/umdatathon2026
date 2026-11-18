@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Customer types and sender country explain 35.2%; the</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">sender&#x27;s bank adds 3.1 points</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of the differences between July amounts explained (log scale), with levels learned</text>
-<text x="18.00" y="86.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">before July.</text>
-<rect x="18.00" y="104.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="34.00" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="133.38" y="104.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="149.38" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
-<text x="18.00" y="144.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Customer types alone</text>
-<rect x="18.00" y="150.00" width="146.55" height="30.00" rx="3" fill="#A3B1C6"/>
-<text x="171.55" y="176.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
-<text x="18.00" y="220.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">+ the sender&#x27;s country</text>
-<rect x="18.00" y="226.00" width="237.00" height="30.00" rx="3" fill="#F3C08A"/>
-<text x="262.00" y="252.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">35.2%</text>
-<text x="18.00" y="296.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">+ the level of the sender&#x27;s bank</text>
-<rect x="18.00" y="302.00" width="258.07" height="30.00" rx="3" fill="#E8780A"/>
-<text x="283.07" y="328.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">38.3%</text>
-<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">No other column explains more: the receiver&#x27;s country 0.6%; type, banks, weekday and</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">hour under 0.1% each.</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of the differences between July amounts explained (log scale), with</text>
+<text x="18.00" y="88.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">levels learned before July.</text>
+<rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="136.77" y="108.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="152.77" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler guess</text>
+<text x="18.00" y="148.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Customer types alone</text>
+<rect x="18.00" y="154.67" width="145.53" height="30.00" rx="3" fill="#A3B1C6"/>
+<text x="170.53" y="181.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">21.8%</text>
+<text x="18.00" y="224.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">+ the sender&#x27;s country</text>
+<rect x="18.00" y="230.67" width="235.33" height="30.00" rx="3" fill="#F3C08A"/>
+<text x="260.33" y="257.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">35.2%</text>
+<text x="18.00" y="300.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">+ the level of the sender&#x27;s bank</text>
+<rect x="18.00" y="306.67" width="256.26" height="30.00" rx="3" fill="#E8780A"/>
+<text x="281.26" y="333.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">38.3%</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">No other column explains more: the receiver&#x27;s country 0.6%; type, banks,</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">weekday and hour under 0.1% each.</text>
 </svg>

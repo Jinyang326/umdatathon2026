@@ -1,6 +1,6 @@
 # Slides, version 4 (18 November 2026)
 
-The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PEARSEN_slides.pdf) and the editable [`out/UMDAC_2026_PEARSEN_slides.pptx`](out/UMDAC_2026_PEARSEN_slides.pptx). The deck has 19 slides and no speaker notes: every source is on its slide.
+The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PEARSEN_slides.pdf) and the editable [`out/UMDAC_2026_PEARSEN_slides.pptx`](out/UMDAC_2026_PEARSEN_slides.pptx). The deck has 20 slides and no speaker notes: every source is on its slide.
 
 | Slides | Content |
 |---|---|
@@ -13,7 +13,10 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 | 16 | The generated file: original, generator version 3 and version 4 (seed 2026) |
 | 17 | What we rejected, and what is still open |
 | 18 | Conclusion and proposed uses |
-| 19 | Tools, references and limits |
+| 19 | Tools, code and limits |
+| 20 | References |
+
+**Sizes and margins (18 November):** body text is at least 11 pt, and chart labels and footers are 10 pt. At least 0.45 in is left above the kicker and below the footer.
 
 ## Group slides
 

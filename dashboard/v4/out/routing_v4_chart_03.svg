@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A hidden part appears with a 5% chance at each place</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">between two banks</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of July routes with a hidden part, by number of banks on the route.</text>
-<rect x="18.00" y="89.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="98.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="83.96" y="89.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="99.96" y="98.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 5% at each place</text>
-<rect x="236.23" y="89.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="252.23" y="98.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">One fixed share</text>
-<line x1="52.00" y1="352.00" x2="464.00" y2="352.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="44.00" y="356.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">0%</text>
-<line x1="52.00" y1="294.00" x2="464.00" y2="294.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="44.00" y="298.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">10%</text>
-<line x1="52.00" y1="236.00" x2="464.00" y2="236.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="44.00" y="240.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">20%</text>
-<line x1="52.00" y1="178.00" x2="464.00" y2="178.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="44.00" y="182.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">30%</text>
-<line x1="52.00" y1="120.00" x2="464.00" y2="120.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="44.00" y="124.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">40%</text>
-<line x1="52.00" y1="307.54" x2="464.00" y2="307.54" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="464.00" y="322.54" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">7.7% for every payment</text>
-<polyline points="64.00,323.07 119.43,295.57 174.86,269.45 230.29,244.64 285.71,221.06 341.14,198.66 396.57,177.37 452.00,157.15" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="64.00" cy="323.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="64.00" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">2</text>
-<circle cx="119.43" cy="295.41" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="119.43" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">3</text>
-<circle cx="174.86" cy="269.61" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="174.86" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">4</text>
-<circle cx="230.29" cy="243.76" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="230.29" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">5</text>
-<circle cx="285.71" cy="220.05" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="285.71" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">6</text>
-<circle cx="341.14" cy="195.31" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="341.14" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">7</text>
-<circle cx="396.57" cy="178.00" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="396.57" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">8</text>
-<circle cx="452.00" cy="160.13" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="452.00" y="369.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">9</text>
-<text x="74.00" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">5.0%</text>
-<text x="452.00" y="148.13" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="end">33.1%</text>
-<text x="258.00" y="384.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">Number of banks on the route</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Off by 0.03 points on average, against 3.4 for one fixed share.</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of July routes with a hidden part, by number of banks on the route.</text>
+<rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="86.74" y="91.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="102.74" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 5% at each place</text>
+<rect x="249.29" y="91.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="265.29" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">One fixed share</text>
+<line x1="52.00" y1="338.00" x2="464.00" y2="338.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="44.00" y="342.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0%</text>
+<line x1="52.00" y1="284.08" x2="464.00" y2="284.08" stroke="#D9E3E7" stroke-width="1"/>
+<text x="44.00" y="288.08" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">10%</text>
+<line x1="52.00" y1="230.17" x2="464.00" y2="230.17" stroke="#D9E3E7" stroke-width="1"/>
+<text x="44.00" y="234.17" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">20%</text>
+<line x1="52.00" y1="176.25" x2="464.00" y2="176.25" stroke="#D9E3E7" stroke-width="1"/>
+<text x="44.00" y="180.25" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">30%</text>
+<line x1="52.00" y1="122.33" x2="464.00" y2="122.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="44.00" y="126.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">40%</text>
+<line x1="52.00" y1="296.67" x2="464.00" y2="296.67" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="464.00" y="311.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">7.7% for every payment</text>
+<polyline points="64.00,311.10 119.43,285.55 174.86,261.27 230.29,238.20 285.71,216.28 341.14,195.45 396.57,175.67 452.00,156.87" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.00" cy="311.04" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="64.00" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">2</text>
+<circle cx="119.43" cy="285.40" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="119.43" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">3</text>
+<circle cx="174.86" cy="261.41" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="174.86" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">4</text>
+<circle cx="230.29" cy="237.38" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="230.29" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">5</text>
+<circle cx="285.71" cy="215.34" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="285.71" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">6</text>
+<circle cx="341.14" cy="192.34" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="341.14" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">7</text>
+<circle cx="396.57" cy="176.25" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="396.57" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">8</text>
+<circle cx="452.00" cy="159.64" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="452.00" y="355.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">9</text>
+<text x="74.00" y="327.04" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">5.0%</text>
+<text x="452.00" y="147.64" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="end">33.1%</text>
+<text x="258.00" y="370.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Number of banks on the route</text>
+<text x="18.00" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Off by 0.03 points on average, against 3.4 for one fixed share.</text>
 </svg>

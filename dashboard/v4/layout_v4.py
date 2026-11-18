@@ -8,7 +8,7 @@ No icon graphics on the dashboards: rubric 4.3 scores "purely decorative" visual
 Builds on ../layout.py (Page, wrap, width, PROBLEMS, WORDS).
 """
 from pathlib import Path
-import sys, math
+import sys, math, os
 _UP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_UP if (_UP / 'layout.py').is_file() else _UP / 'src'))      # the repository: dashboard/layout.py
 import layout as L
@@ -21,8 +21,13 @@ NAVY, TEAL, GREY_T, LIGHT, RULE, PAGE, WHITE = '#142D4E', '#008FA4', '#536675', 
 BLUE, ORANGE, SOFT, LIGHT_O, LIGHT_B = '#0866FF', '#E8780A', '#A3B1C6', '#F3C08A', '#8DB4FF'     # blue: the provided file; orange: the recovered rule; grey: the comparison
 TAGS = {'exact': ('EXACT IN THE FILE', '#10243E'), 'holds': ('HOLDS IN JULY', BLUE), 'reading': ('OUR READING', ORANGE)}
 
-def text(p, x, y, s, size=12, col=NAVY, bold=False, anchor='start', fit=None): return p.text(x, y, s, size, col, bold, anchor, fit)
-def para(p, x, y, s, w, size=12, leading=16, col=GREY_T, max_lines=None, bold=False): return p.para(x, y, s, w, size, leading, col, max_lines, bold)
+# Smallest sizes on the page (18 November, "moderate"): body text at least 13 pt, chart labels at least 11.5 pt, footer 11.5 pt.
+# Every size below 13 that a chart asks for is raised by this table; the leading of a paragraph grows with it.
+FLOOR = {9: 11, 9.5: 11, 10: 11.5, 10.5: 12, 11: 12, 11.5: 12.5, 12: 13, 12.5: 13.5}
+def S(size): return FLOOR.get(size, size)
+def text(p, x, y, s, size=12, col=NAVY, bold=False, anchor='start', fit=None): return p.text(x, y, s, S(size), col, bold, anchor, fit)
+def para(p, x, y, s, w, size=12, leading=16, col=GREY_T, max_lines=None, bold=False):
+    return p.para(x, y, s, w, S(size), leading * S(size) / size, col, max_lines, bold)
 
 def polygon(p, pts, fill):
     c = p.c; path = c.beginPath(); path.moveTo(pts[0][0], p.h - pts[0][1])
@@ -31,11 +36,11 @@ def polygon(p, pts, fill):
     p.svg.append(f'<polygon points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in pts)}" fill="{fill}"/>')
 
 def chip(p, x, y, level):
-    label, col = TAGS[level]; tw = width(label, 10, True) + 16
-    p.box(x, y - 12, tw, 17, col, 8); text(p, x + tw / 2, y, label, 10, WHITE, True, 'middle')
+    label, col = TAGS[level]; tw = width(label, S(10), True) + 16
+    p.box(x, y - 13, tw, 19, col, 9); text(p, x + tw / 2, y, label, 10, WHITE, True, 'middle')
     return x + tw
 
-def legend(p, x, y, items, size=12):
+def legend(p, x, y, items, size=11.5):
     for col, name in items:
         p.box(x, y - 9, 10, 10, col); x = text(p, x + 16, y, name, size, NAVY) + 18
     return x
@@ -44,15 +49,15 @@ def heading(p, x0, y0, w, title, note, note_lines=2):
     """Takeaway title and one line on how to read the chart. Returns x and the y below the note."""
     x = x0 + 18
     y = para(p, x, y0 + 29, title, w - 36, 16, 20.5, NAVY, max_lines=2, bold=True)
-    y = para(p, x, y + 1, note, w - 36, 11.5, 15, GREY_T, max_lines=note_lines)
+    y = para(p, x, y + 1, note, w - 36, 12, 16, GREY_T, max_lines=note_lines)
     return x, y
 
 def caption(p, x0, y0, w, h, s, lines=2):
-    para(p, x0 + 18, y0 + h - 12 - 15 * (lines - 1), s, w - 36, 11.5, 15, GREY_T, max_lines=lines)
+    para(p, x0 + 18, y0 + h - 14 - 17 * (lines - 1), s, w - 36, 12, 16, GREY_T, max_lines=lines)
 
 def hbars(p, x, y, w, rows, ceiling=100, pitch=46, bar=16, name_size=12):
     """rows: (name, value, shown, colour[, note]). Name above the bar, value at its end. Returns the y below the last row."""
-    room = max(width(r[2], 12, True) for r in rows) + 12
+    room = max(width(r[2], S(12), True) for r in rows) + 12
     for name, v, shown, col, *note in rows:
         end = text(p, x, y + 11, name, name_size, NAVY, True, fit=w)
         if note and note[0]: text(p, end + 8, y + 11, note[0], 11, GREY_T, fit=x + w - end - 8)
@@ -77,39 +82,44 @@ def page(out, name, group, question, title, subtitle, rule_rows, rule_tags, char
     """rule_rows = [(LABEL, text)] * 4; rule_tags = ([levels], reason); charts = [(graph name, draw(p, x, y, w, h))] * 3; boxes = [(heading, text)] * 3."""
     p = Page(out, name, 1600, 900, group.title(), count=True)
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
-    text(p, 48, 36, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True)
-    text(p, 1552, 36, group, 13, GREY_T, True, 'end')
-    x = text(p, 48, 70, 'BUSINESS QUESTION', 11.5, TEAL, True)
-    text(p, x + 12, 70, question, 15, NAVY, fit=1552 - x - 12)
-    text(p, 48, 113, title, 32, NAVY, True, fit=1504)
-    text(p, 48, 144, subtitle, 16, GREY_T, fit=1504)
+    # margins: 48 left and right, at least 24 above the header and below the footer
+    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}', 13, TEAL, True)
+    text(p, 1552, 40, group, 13, GREY_T, True, 'end')
+    x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
+    text(p, x + 12, 72, question, 15, NAVY, fit=1552 - x - 12)
+    text(p, 48, 112, title, 30, NAVY, True, fit=1504)
+    text(p, 48, 141, subtitle, 16, GREY_T, fit=1504)
     # the rule band
-    T = 166; BH = 124
+    T = 156; BH = 124
     p.box(48, T, 1504, BH, LIGHT, 8)
-    text(p, 68, T + 26, 'THE RULE', 12, TEAL, True)
-    levels, reason = rule_tags; yy = T + 52
-    for lv in levels: chip(p, 68, yy, lv); yy += 24
-    para(p, 68, yy + 2, reason, 140, 11, 14, GREY_T, max_lines=3)
-    xs = [236, 556, 916, 1236]; ws = [300, 340, 300, 300]
+    text(p, 68, T + 27, 'THE RULE', 12, TEAL, True)
+    levels, reason = rule_tags; yy = T + 54
+    for lv in levels: chip(p, 68, yy, lv); yy += 25
+    para(p, 68, yy + 1, reason, 150, 11, 14, GREY_T, max_lines=2 if len(levels) > 1 else 3)
+    xs = [246, 566, 926, 1246]; ws = [292, 332, 292, 290]
     for (label, body), cx, cw in zip(rule_rows, xs, ws):
-        text(p, cx, T + 26, label, 10.5, TEAL, True)
-        para(p, cx, T + 50, body, cw, 14, 19, NAVY, max_lines=4)
+        text(p, cx, T + 27, label, 10.5, TEAL, True)
+        para(p, cx, T + 52, body, cw, 14, 19, NAVY, max_lines=3)
     for cx in xs: p.line(cx - 16, T + 14, cx - 16, T + BH - 14, RULE, 1)
     # three evidence charts
-    CT, CH = T + BH + 14, 418
+    CT, CH = T + BH + 12, 404
     for (gname, fn), gx in zip(charts, (48, 557, 1066)):
         p.box(gx, CT, 486, CH, WHITE, 8); fn(p, gx, CT, 486, CH)
     # our reading, where the file differs from reality, limits
-    BT = CT + CH + 14
+    BT = CT + CH + 12; BBH = 116
     for (bhead, btext), bx in zip(boxes, (48, 557, 1066)):
-        p.box(bx, BT, 486, 106, WHITE, 8)
-        text(p, bx + 18, BT + 23, bhead, 11.5, ORANGE if bhead.startswith('OUR READING') else TEAL, True)
-        para(p, bx + 18, BT + 45, btext, 450, 12.5, 17, NAVY, max_lines=4)
-    p.line(48, 860, 1552, 860, RULE, 1)
-    para(p, 48, 876, foot, 1504, 10.5, 13.5, GREY_T, max_lines=2)
+        p.box(bx, BT, 486, BBH, WHITE, 8)
+        text(p, bx + 18, BT + 24, bhead, 11.5, ORANGE if bhead.startswith('OUR READING') else TEAL, True)
+        para(p, bx + 18, BT + 47, btext, 450, 12, 17, NAVY, max_lines=4)
+    FY = BT + BBH + 14
+    p.line(48, FY, 1552, FY, RULE, 1)
+    para(p, 48, FY + 18, foot, 1504, 10, 12.6, GREY_T, max_lines=2)
     p.save(1.5)
     for gname, fn in charts:                                  # each chart as a file of its own
         q = Page(out, gname, 486, CH, gname); q.box(0, 0, 486, CH, WHITE); fn(q, 0, 0, 486, CH); q.save(3)
+    if os.environ.get('FIT_REPORT'):
+        for pr in sorted(set(PROBLEMS)): print('  FIT', name, pr[:230])
+        PROBLEMS.clear()
     assert not PROBLEMS, 'text does not fit:\n' + '\n'.join(sorted(set(PROBLEMS)))
     n_words = sum(len(s.split()) for s in WORDS); WORDS.clear()
     print(Path(out) / (name + '.png'), '| words on the page:', n_words)

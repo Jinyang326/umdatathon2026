@@ -1,179 +1,179 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
-<text x="48.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">INSTITUTIONS</text>
-<text x="48.00" y="70.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="182.05" y="70.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Does every route start and end at the customers&#x27; own banks?</text>
-<text x="48.00" y="113.00" font-family="Arial, sans-serif" font-size="32" fill="#142D4E" font-weight="700" text-anchor="start">At each end, the customer&#x27;s own bank is missing from 1 route in 20, at random, except for scams</text>
-<text x="48.00" y="144.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">The share is the same for every customer type, payment type and sender bank, and the two ends are independent. No scam payment misses the receiver&#x27;s bank.</text>
-<rect x="48.00" y="166.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
-<text x="68.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
-<rect x="68.00" y="206.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
-<text x="114.06" y="218.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
-<rect x="68.00" y="230.00" width="109.89" height="17.00" rx="8" fill="#10243E"/>
-<text x="122.95" y="242.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
-<text x="68.00" y="268.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">scam exception: 0 of 4,070,</text>
-<text x="68.00" y="282.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">whole file</text>
-<text x="236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
-<text x="236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">any payment, at each end of the route on its</text>
-<text x="236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">own</text>
-<text x="556.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
-<text x="556.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the customer&#x27;s bank is</text>
-<text x="698.73" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">left out</text>
-<text x="749.28" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">with a chance of about</text>
-<text x="556.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1 in 20</text>
-<text x="603.47" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">(4.96% sender, 4.97% receiver), never for a</text>
-<text x="556.00" y="254.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">scam receiver</text>
-<text x="916.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
-<text x="916.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
-<text x="959.59" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">and</text>
-<text x="986.83" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
-<text x="1026.53" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; both ends 0.245%</text>
-<text x="1236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
-<text x="1236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">before July 4.96% and 4.97%; independent</text>
-<text x="1236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">ends 0.247%</text>
-<line x1="220.00" y1="180.00" x2="220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="540.00" y1="180.00" x2="540.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="900.00" y1="180.00" x2="900.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="1220.00" y1="180.00" x2="1220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<rect x="48.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Every customer type and payment type misses its bank</text>
-<text x="66.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">equally often</text>
-<text x="66.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Payments without a label missing that bank. Axis from 4% to 6%.</text>
-<rect x="66.00" y="393.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="82.00" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Sender&#x27;s bank missing</text>
-<rect x="215.34" y="393.00" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
-<text x="231.34" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Receiver&#x27;s bank missing</text>
-<rect x="372.97" y="393.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="388.97" y="402.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 1 in 20</text>
-<line x1="244.00" y1="420.00" x2="244.00" y2="655.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="244.00" y="670.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">4%</text>
-<line x1="288.50" y1="420.00" x2="288.50" y2="655.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="288.50" y="670.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">4.5%</text>
-<line x1="333.00" y1="420.00" x2="333.00" y2="655.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="333.00" y="670.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">5%</text>
-<line x1="377.50" y1="420.00" x2="377.50" y2="655.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="377.50" y="670.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">5.5%</text>
-<line x1="422.00" y1="420.00" x2="422.00" y2="655.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="422.00" y="670.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">6%</text>
-<line x1="329.44" y1="420.00" x2="329.44" y2="655.00" stroke="#E8780A" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="66.00" y="444.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Business to business</text>
-<circle cx="330.33" cy="435.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="331.22" cy="445.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="444.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.98%</text>
-<text x="66.00" y="477.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Business to individual</text>
-<circle cx="329.44" cy="468.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="329.44" cy="478.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="477.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.96% / 4.96%</text>
-<text x="66.00" y="510.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Individual to business</text>
-<circle cx="330.33" cy="501.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="330.33" cy="511.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="510.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.97%</text>
-<text x="66.00" y="543.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Individual to individual</text>
-<circle cx="330.33" cy="534.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="332.11" cy="544.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="543.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.99%</text>
-<line x1="66.00" y1="556.00" x2="516.00" y2="556.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="66.00" y="576.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Covered payments</text>
-<circle cx="324.10" cy="567.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="327.66" cy="577.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="576.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.90% / 4.94%</text>
-<text x="66.00" y="609.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Direct payments</text>
-<circle cx="330.33" cy="600.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="332.11" cy="610.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="609.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.99%</text>
-<text x="66.00" y="642.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Indirect payments</text>
-<circle cx="329.44" cy="633.50" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<circle cx="327.66" cy="643.50" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="434.00" y="642.50" font-family="Arial, sans-serif" font-size="11" fill="#142D4E" font-weight="700" text-anchor="start">4.96% / 4.94%</text>
-<text x="66.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Among the 2,450 sender banks with 400 payments or more, the shares spread 0.64</text>
-<text x="66.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">points; one equal share for all banks gives 0.64.</text>
-<rect x="557.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The two ends are independent, and July repeats the</text>
-<text x="575.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">share</text>
-<text x="575.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of payments without a label. The two groups use different scales.</text>
-<rect x="575.00" y="393.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="591.00" y="402.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="642.35" y="393.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="658.35" y="402.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Comparison</text>
-<text x="575.00" y="433.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Both banks missing: actual, and if the ends were independent</text>
-<rect x="575.00" y="440.00" width="320.13" height="16.00" rx="3" fill="#0866FF"/>
-<text x="902.13" y="453.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">0.245%</text>
-<rect x="575.00" y="459.00" width="322.75" height="16.00" rx="3" fill="#A3B1C6"/>
-<text x="904.75" y="472.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">0.247%</text>
-<text x="575.00" y="513.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Sender&#x27;s bank missing: July, and before July</text>
-<rect x="575.00" y="520.00" width="325.02" height="16.00" rx="3" fill="#0866FF"/>
-<text x="907.02" y="533.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
-<rect x="575.00" y="539.00" width="324.07" height="16.00" rx="3" fill="#A3B1C6"/>
-<text x="906.07" y="552.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
-<text x="575.00" y="587.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Receiver&#x27;s bank missing: July, and before July</text>
-<rect x="575.00" y="594.00" width="323.97" height="16.00" rx="3" fill="#0866FF"/>
-<text x="905.97" y="607.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
-<rect x="575.00" y="613.00" width="325.02" height="16.00" rx="3" fill="#A3B1C6"/>
-<text x="907.02" y="626.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
-<text x="575.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">When the sender&#x27;s bank is missing, the route starts at a bank in another country in</text>
-<text x="575.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">95.2% of payments.</text>
-<rect x="1066.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A scam payment always reaches the receiver&#x27;s bank</text>
-<text x="1084.00" y="354.50" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of payments whose route leaves out the receiver&#x27;s bank, by label. Whole file.</text>
-<rect x="1084.00" y="372.50" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="1100.00" y="381.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Scam labels</text>
-<rect x="1183.36" y="372.50" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="1199.36" y="381.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
-<text x="1084.00" y="408.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>
-<text x="1186.58" y="408.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">496,660 of 9,992,994</text>
-<rect x="1084.00" y="414.50" width="255.12" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="1346.12" y="422.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">5.0%</text>
-<text x="1084.00" y="447.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Typing mistake</text>
-<text x="1175.72" y="447.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">107 of 1,940</text>
-<rect x="1084.00" y="453.00" width="283.11" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="1374.11" y="460.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">5.5%</text>
-<text x="1084.00" y="485.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Duplicate payment</text>
-<text x="1194.25" y="485.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">30 of 679</text>
-<rect x="1084.00" y="491.50" width="226.79" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="1317.79" y="499.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.4%</text>
-<text x="1084.00" y="524.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Customer recall</text>
-<text x="1178.92" y="524.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">15 of 317</text>
-<rect x="1084.00" y="530.00" width="242.89" height="11.00" rx="3" fill="#A3B1C6"/>
-<text x="1333.89" y="537.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.7%</text>
-<text x="1084.00" y="562.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
-<text x="1176.37" y="562.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 2,476</text>
-<rect x="1084.00" y="568.50" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
-<text x="1093.00" y="576.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="1084.00" y="601.00" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
-<text x="1149.53" y="601.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 945</text>
-<rect x="1084.00" y="607.00" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
-<text x="1093.00" y="614.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="1084.00" y="639.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">Account replacement scam</text>
-<text x="1241.56" y="639.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 649</text>
-<rect x="1084.00" y="645.50" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
-<text x="1093.00" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="1084.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">At the share without a label, about 202 of the 4,070 scam payments would miss it.</text>
-<rect x="48.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The record starts after the customer&#x27;s bank has handed the payment on, in a</text>
-<text x="66.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">random 1 in 20. A scam needs the receiving account, so its bank stays.</text>
-<text x="463.43" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Another</text>
-<text x="66.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">explanation:</text>
-<text x="143.09" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">the generator drops a bank by a fixed chance.</text>
-<rect x="557.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
-<text x="575.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The ordering institution starts the transfer, and the beneficiary institution receives</text>
-<text x="575.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">it (FATF, n.d.), so a real route begins and ends at the customers&#x27; banks. The file</text>
-<text x="575.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">leaves one of them out of 1 route in 20.</text>
-<rect x="1066.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
-<text x="1084.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule tells</text>
-<text x="1159.03" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">how often</text>
-<text x="1221.52" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">a bank is left out, not for which payment. Why it is left</text>
-<text x="1084.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">out is not in the file. Only the 2,450 larger sender banks were compared.</text>
-<line x1="48.00" y1="860.00" x2="1552.00" y2="860.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="48.00" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Missing</text>
-<text x="90.01" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= the bank&#x27;s code appears nowhere on the route.</text>
-<text x="321.13" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Scam payment</text>
-<text x="398.16" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= labelled romance, CEO or account replacement scam. Data: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023. Notebook R017.</text>
-<text x="1121.03" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
-<text x="1218.46" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">Financial Action Task Force. (n.d.). Recommendation 16: Wire</text>
-<text x="48.00" y="889.50" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">transfers, with interpretive note. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382</text>
+<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">INSTITUTIONS</text>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
+<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Does every route start and end at the customers&#x27; own banks?</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">At each end, the customer&#x27;s own bank is missing from 1 route in 20, at random, except for scams</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">The share is the same for every customer type, payment type and sender bank, and the two ends are independent. No scam payment misses the receiver&#x27;s bank.</text>
+<rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
+<text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
+<rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
+<text x="119.77" y="210.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<rect x="68.00" y="222.00" width="123.98" height="19.00" rx="9" fill="#10243E"/>
+<text x="129.99" y="235.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">EXACT IN THE FILE</text>
+<text x="68.00" y="261.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">scam exception: 0 of 4,070,</text>
+<text x="68.00" y="276.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">whole file</text>
+<text x="246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
+<text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">any payment, at each end of the route on its</text>
+<text x="246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">own</text>
+<text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
+<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">the customer&#x27;s bank is</text>
+<text x="708.73" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">left out</text>
+<text x="759.28" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">with a chance of</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">about</text>
+<text x="604.92" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">1 in 20</text>
+<text x="652.39" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">(4.96% sender, 4.97% receiver), never</text>
+<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">for a scam receiver</text>
+<text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
+<text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
+<text x="969.59" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">and</text>
+<text x="996.83" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
+<text x="1036.53" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">; both ends 0.245%</text>
+<text x="1246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
+<text x="1246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">before July 4.96% and 4.97%; independent</text>
+<text x="1246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">ends 0.247%</text>
+<line x1="230.00" y1="170.00" x2="230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="550.00" y1="170.00" x2="550.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="910.00" y1="170.00" x2="910.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="1230.00" y1="170.00" x2="1230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="48.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Every customer type and payment type misses its bank</text>
+<text x="66.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">equally often</text>
+<text x="66.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Payments without a label missing that bank. Axis from 4% to 6%.</text>
+<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Sender&#x27;s bank missing</text>
+<rect x="225.37" y="383.33" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="241.37" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Receiver&#x27;s bank missing</text>
+<rect x="393.75" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="409.75" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rule: 1 in 20</text>
+<line x1="244.00" y1="408.33" x2="244.00" y2="622.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="244.00" y="637.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">4%</text>
+<line x1="288.50" y1="408.33" x2="288.50" y2="622.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="288.50" y="637.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">4.5%</text>
+<line x1="333.00" y1="408.33" x2="333.00" y2="622.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="333.00" y="637.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">5%</text>
+<line x1="377.50" y1="408.33" x2="377.50" y2="622.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="377.50" y="637.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">5.5%</text>
+<line x1="422.00" y1="408.33" x2="422.00" y2="622.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="422.00" y="637.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">6%</text>
+<line x1="329.44" y1="408.33" x2="329.44" y2="622.33" stroke="#E8780A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="66.00" y="431.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Business to business</text>
+<circle cx="330.33" cy="422.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="331.22" cy="432.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="431.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.98%</text>
+<text x="66.00" y="461.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Business to individual</text>
+<circle cx="329.44" cy="452.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="329.44" cy="462.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="461.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.96% / 4.96%</text>
+<text x="66.00" y="491.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Individual to business</text>
+<circle cx="330.33" cy="482.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="330.33" cy="492.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="491.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.97%</text>
+<text x="66.00" y="521.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Individual to individual</text>
+<circle cx="330.33" cy="512.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="332.11" cy="522.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="521.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.99%</text>
+<line x1="66.00" y1="532.33" x2="516.00" y2="532.33" stroke="#D9E3E7" stroke-width="1"/>
+<text x="66.00" y="551.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Covered payments</text>
+<circle cx="324.10" cy="542.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="327.66" cy="552.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="551.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.90% / 4.94%</text>
+<text x="66.00" y="581.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Direct payments</text>
+<circle cx="330.33" cy="572.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="332.11" cy="582.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="581.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.97% / 4.99%</text>
+<text x="66.00" y="611.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Indirect payments</text>
+<circle cx="329.44" cy="602.33" r="5" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="327.66" cy="612.33" r="5" fill="#8DB4FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="434.00" y="611.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">4.96% / 4.94%</text>
+<text x="66.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Among the 2,450 sender banks with 400 payments or more, the shares</text>
+<text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">spread 0.64 points; one equal share for all banks gives 0.64.</text>
+<rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The two ends are independent, and July repeats the</text>
+<text x="575.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">share</text>
+<text x="575.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of payments without a label. The two groups use different scales.</text>
+<rect x="575.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="591.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="643.74" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="659.74" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Comparison</text>
+<text x="575.00" y="423.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Both banks missing: actual, and if the ends were independent</text>
+<rect x="575.00" y="430.33" width="320.13" height="16.00" rx="3" fill="#0866FF"/>
+<text x="902.13" y="443.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.245%</text>
+<rect x="575.00" y="449.33" width="322.75" height="16.00" rx="3" fill="#A3B1C6"/>
+<text x="904.75" y="462.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.247%</text>
+<text x="575.00" y="503.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender&#x27;s bank missing: July, and before July</text>
+<rect x="575.00" y="510.33" width="325.02" height="16.00" rx="3" fill="#0866FF"/>
+<text x="907.02" y="523.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
+<rect x="575.00" y="529.33" width="324.07" height="16.00" rx="3" fill="#A3B1C6"/>
+<text x="906.07" y="542.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
+<text x="575.00" y="577.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver&#x27;s bank missing: July, and before July</text>
+<rect x="575.00" y="584.33" width="323.97" height="16.00" rx="3" fill="#0866FF"/>
+<text x="905.97" y="597.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.96%</text>
+<rect x="575.00" y="603.33" width="325.02" height="16.00" rx="3" fill="#A3B1C6"/>
+<text x="907.02" y="616.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">4.97%</text>
+<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">When the sender&#x27;s bank is missing, the route starts at a bank in another</text>
+<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">country in 95.2% of payments.</text>
+<rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A scam payment always reaches the receiver&#x27;s bank</text>
+<text x="1084.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Payments missing the receiver&#x27;s bank, by label.</text>
+<rect x="1084.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="1100.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Scam labels</text>
+<rect x="1186.08" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="1202.08" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
+<text x="1084.00" y="398.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>
+<text x="1194.81" y="398.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">496,660 of 9,992,994</text>
+<rect x="1084.00" y="404.83" width="253.70" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="1344.70" y="412.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">5.0%</text>
+<text x="1084.00" y="437.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Typing mistake</text>
+<text x="1183.00" y="437.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">107 of 1,940</text>
+<rect x="1084.00" y="443.33" width="281.54" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="1372.54" y="450.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">5.5%</text>
+<text x="1084.00" y="475.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Duplicate payment</text>
+<text x="1203.14" y="475.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">30 of 679</text>
+<rect x="1084.00" y="481.83" width="225.54" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="1316.54" y="489.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">4.4%</text>
+<text x="1084.00" y="514.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Customer recall</text>
+<text x="1186.48" y="514.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">15 of 317</text>
+<rect x="1084.00" y="520.33" width="241.54" height="11.00" rx="3" fill="#A3B1C6"/>
+<text x="1332.54" y="527.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">4.7%</text>
+<text x="1084.00" y="552.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
+<text x="1183.71" y="552.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 2,476</text>
+<rect x="1084.00" y="558.83" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
+<text x="1093.00" y="566.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="1084.00" y="591.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
+<text x="1154.53" y="591.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 945</text>
+<rect x="1084.00" y="597.33" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
+<text x="1093.00" y="604.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="1084.00" y="629.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Account replacement scam</text>
+<text x="1254.56" y="629.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 649</text>
+<rect x="1084.00" y="635.83" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
+<text x="1093.00" y="643.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="1084.00" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">At the usual share, about 202 of 4,070 scam payments would miss it.</text>
+<rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The record starts after the customer&#x27;s bank has handed the payment on, in a</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">random 1 in 20. A scam needs the receiving account, so its bank stays.</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
+<text x="199.62" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator drops a bank by a fixed chance.</text>
+<rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The ordering institution starts the transfer, and the beneficiary institution</text>
+<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">receives it (FATF, n.d.), so a real route begins and ends at the customers&#x27;</text>
+<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">banks. The file leaves one of them out of 1 route in 20.</text>
+<rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
+<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The rule tells</text>
+<text x="1162.03" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">how often</text>
+<text x="1227.02" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">a bank is left out, not for which payment. Why it is left</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">out is not in the file. Only the 2,450 larger sender banks were compared.</text>
+<line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Missing</text>
+<text x="94.01" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the bank&#x27;s code appears nowhere on the route.</text>
+<text x="347.14" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Scam payment</text>
+<text x="431.51" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= labelled romance, CEO or account replacement scam. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebook R017.</text>
+<text x="1193.18" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world source:</text>
+<text x="1299.89" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Financial Action Task Force. (n.d.).</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Recommendation 16: Wire transfers, with interpretive note. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382</text>
 </svg>

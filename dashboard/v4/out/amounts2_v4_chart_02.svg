@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Only the rate of the same day makes the amounts round</text>
-<text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">3,607,321 payments in other currencies, on accounts not used to work out the rates:</text>
-<text x="18.00" y="65.50" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">share round after converting back.</text>
-<rect x="18.00" y="83.50" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="34.00" y="92.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="133.38" y="83.50" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="149.38" y="92.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Rival</text>
-<text x="18.00" y="125.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Rate of the same day</text>
-<text x="146.04" y="125.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">469,165 payments</text>
-<rect x="18.00" y="131.50" width="328.38" height="30.00" rx="3" fill="#E8780A"/>
-<text x="353.38" y="158.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">13.0%</text>
-<text x="18.00" y="211.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Rate of the day before</text>
-<text x="152.02" y="211.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">17,762 payments</text>
-<rect x="18.00" y="217.50" width="12.43" height="30.00" rx="3" fill="#A3B1C6"/>
-<text x="37.43" y="244.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0.5%</text>
-<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Rates were worked out from half of the sender accounts and tested on the other half,</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">July included. A rate is known for 97.3% of payments.</text>
+<text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">3,607,321 payments in other currencies, on accounts not used to work out the</text>
+<text x="18.00" y="67.83" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">rates: share round after converting back.</text>
+<rect x="18.00" y="88.17" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="97.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="136.77" y="88.17" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="152.77" y="97.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rival</text>
+<text x="18.00" y="130.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Rate of the same day</text>
+<text x="156.04" y="130.17" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">469,165 payments</text>
+<rect x="18.00" y="136.17" width="326.07" height="30.00" rx="3" fill="#E8780A"/>
+<text x="351.07" y="162.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">13.0%</text>
+<text x="18.00" y="216.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Rate of the day before</text>
+<text x="162.53" y="216.17" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">17,762 payments</text>
+<rect x="18.00" y="222.17" width="12.34" height="30.00" rx="3" fill="#A3B1C6"/>
+<text x="37.34" y="248.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.5%</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Rates were worked out from half of the sender accounts and tested on the</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">other half, July included. A rate is known for 97.3% of payments.</text>
 </svg>

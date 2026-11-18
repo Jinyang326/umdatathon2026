@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Amounts rebuilt from the rules give the same shares in</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">July</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">July payments of 100 US dollars or more: the file against amounts built only from the</text>
-<text x="18.00" y="86.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">amount rules (one random draw).</text>
-<rect x="18.00" y="104.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="85.35" y="104.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="101.35" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Rebuilt from the rules</text>
-<text x="18.00" y="144.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Round, US dollar payments</text>
-<rect x="18.00" y="151.00" width="103.79" height="18.00" rx="3" fill="#0866FF"/>
-<text x="128.79" y="166.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">13.2%</text>
-<rect x="18.00" y="172.00" width="108.26" height="18.00" rx="3" fill="#E8780A"/>
-<text x="133.26" y="187.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">13.8%</text>
-<text x="18.00" y="226.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Round, other currencies</text>
-<rect x="18.00" y="233.00" width="102.05" height="18.00" rx="3" fill="#0866FF"/>
-<text x="127.05" y="248.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">13.0%</text>
-<rect x="18.00" y="254.00" width="106.80" height="18.00" rx="3" fill="#E8780A"/>
-<text x="131.80" y="269.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">13.6%</text>
-<text x="18.00" y="308.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">US dollar payments with no cents</text>
-<rect x="18.00" y="315.00" width="302.72" height="18.00" rx="3" fill="#0866FF"/>
-<text x="327.72" y="330.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">38.6%</text>
-<rect x="18.00" y="336.00" width="307.62" height="18.00" rx="3" fill="#E8780A"/>
-<text x="332.62" y="351.50" font-family="Arial, sans-serif" font-size="11.5" fill="#142D4E" font-weight="700" text-anchor="start">39.2%</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">On 473,880 US dollar and 2,107,622 other July payments (amount rebuild test).</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">July payments of 100 US dollars or more: the file against amounts built only</text>
+<text x="18.00" y="88.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">from the amount rules (one random draw).</text>
+<rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="86.74" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="102.74" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rebuilt from the rules</text>
+<text x="18.00" y="148.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Round, US dollar payments</text>
+<rect x="18.00" y="155.67" width="103.79" height="18.00" rx="3" fill="#0866FF"/>
+<text x="128.79" y="171.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.2%</text>
+<rect x="18.00" y="176.67" width="108.26" height="18.00" rx="3" fill="#E8780A"/>
+<text x="133.26" y="192.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.8%</text>
+<text x="18.00" y="230.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Round, other currencies</text>
+<rect x="18.00" y="237.67" width="102.05" height="18.00" rx="3" fill="#0866FF"/>
+<text x="127.05" y="253.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.0%</text>
+<rect x="18.00" y="258.67" width="106.80" height="18.00" rx="3" fill="#E8780A"/>
+<text x="131.80" y="274.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.6%</text>
+<text x="18.00" y="312.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">US dollar payments with no cents</text>
+<rect x="18.00" y="319.67" width="302.72" height="18.00" rx="3" fill="#0866FF"/>
+<text x="327.72" y="335.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">38.6%</text>
+<rect x="18.00" y="340.67" width="307.62" height="18.00" rx="3" fill="#E8780A"/>
+<text x="332.62" y="356.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">39.2%</text>
+<text x="18.00" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Amount rebuild test, 2,581,502 July payments.</text>
 </svg>

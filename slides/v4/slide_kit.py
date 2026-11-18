@@ -94,11 +94,11 @@ def bank(s, cx, cy, size, fill=ACCENT):
 
 def chip(s, x, y, level):
     label, fill = {'exact': ('EXACT IN THE FILE', '10243E'), 'holds': ('HOLDS IN JULY', BLUE), 'reading': ('OUR READING', ORANGE)}[level]
-    w = font(9, True).getlength(label) / 7200 + 0.24
-    sh = box(s, x, y, w, 0.24, fill=fill, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.5)
+    w = font(10, True).getlength(label) / 7200 + 0.26
+    sh = box(s, x, y, w, 0.26, fill=fill, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.5)
     tf = sh.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = label
-    r.font.size = Pt(9); r.font.bold = True; r.font.name = 'Arial'; r.font.color.rgb = RGBColor.from_string('FFFFFF')
+    r.font.size = Pt(10); r.font.bold = True; r.font.name = 'Arial'; r.font.color.rgb = RGBColor.from_string('FFFFFF')
     return x + w
 
 def label(s, x, y, t, color=ACCENT, w=4.5): return text(s, x, y, w, t, 10, color, True) + 0.07

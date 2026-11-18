@@ -1,158 +1,155 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <rect x="0.00" y="0.00" width="1600.00" height="900.00" rx="0" fill="#F4F7F9"/>
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
-<text x="48.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
-<text x="1552.00" y="36.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">PAYMENT ERRORS</text>
-<text x="48.00" y="70.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="182.05" y="70.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">How can a bank tell a payment error from an ordinary payment?</text>
-<text x="48.00" y="113.00" font-family="Arial, sans-serif" font-size="32" fill="#142D4E" font-weight="700" text-anchor="start">A payment error repeats a payment or moves its decimal point: 198 of 198 duplicates found</text>
-<text x="48.00" y="144.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">A duplicate is the same payment written again within two hours. A typing mistake is an ordinary amount times 10, 100, 1,000 or 10,000, or divided by 100.</text>
-<rect x="48.00" y="166.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
-<text x="68.00" y="192.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
-<rect x="68.00" y="206.00" width="92.12" height="17.00" rx="8" fill="#0866FF"/>
-<text x="114.06" y="218.00" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
-<text x="68.00" y="244.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">rules from 134 duplicate</text>
-<text x="68.00" y="258.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">groups and the mistakes</text>
-<text x="68.00" y="272.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">before July</text>
-<text x="236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
-<text x="236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a payment is</text>
-<text x="319.26" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">written again</text>
-<text x="409.50" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">within two hours, or</text>
-<text x="236.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">its amount is far from the expected amount</text>
-<text x="556.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
-<text x="556.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a</text>
-<text x="567.68" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">duplicate</text>
-<text x="633.02" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">repeats receiver, amount, currency, route</text>
-<text x="556.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">and duration; a</text>
-<text x="653.30" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">typing mistake</text>
-<text x="755.21" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">moves the</text>
-<text x="823.69" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">decimal</text>
-<text x="556.00" y="254.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">point</text>
-<text x="916.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
-<text x="916.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">198 of 198</text>
-<text x="987.60" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">duplicates, 98.0% of flags right;</text>
-<text x="916.00" y="235.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">sizes within 3.2 points</text>
-<text x="1236.00" y="192.00" font-family="Arial, sans-serif" font-size="10.5" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
-<text x="1236.00" y="216.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">receiver and time alone: 0.63% of flags right</text>
-<line x1="220.00" y1="180.00" x2="220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="540.00" y1="180.00" x2="540.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="900.00" y1="180.00" x2="900.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<line x1="1220.00" y1="180.00" x2="1220.00" y2="276.00" stroke="#D9E3E7" stroke-width="1"/>
-<rect x="48.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 The receiver and the time alone are not enough to find a</text>
-<text x="66.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">duplicate</text>
-<text x="66.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of the July payments a rule marks that carry the duplicate label, as the parts of</text>
-<text x="66.00" y="390.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">the rule are added.</text>
-<rect x="66.00" y="408.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="82.00" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="181.38" y="408.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="197.38" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Simpler rules</text>
-<text x="66.00" y="450.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Same receiver again within two hours</text>
-<text x="288.73" y="450.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">198 of 31,629 marked</text>
-<rect x="66.00" y="456.00" width="2.53" height="24.00" rx="3" fill="#A3B1C6"/>
-<text x="75.53" y="476.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0.63%</text>
-<text x="66.00" y="522.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">... and the same amount</text>
-<text x="210.69" y="522.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">198 of 293 marked</text>
-<rect x="66.00" y="528.00" width="272.99" height="24.00" rx="3" fill="#A3B1C6"/>
-<text x="345.99" y="548.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">67.6%</text>
-<text x="66.00" y="594.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">... and the same currency, route and duration</text>
-<text x="330.72" y="594.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">198 of 202 marked</text>
-<rect x="66.00" y="600.00" width="395.98" height="24.00" rx="3" fill="#E8780A"/>
-<text x="468.98" y="620.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">98.0%</text>
-<text x="66.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Every step finds all 198 July duplicates. A copy arrives typically 45 minutes after the first</text>
-<text x="66.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">payment.</text>
-<rect x="557.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Five moves of the decimal point give the July sizes</text>
-<text x="575.00" y="354.50" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">The 588 July typing mistakes by size, in times the expected amount, against the mix of</text>
-<text x="575.00" y="369.50" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">moves worked out before July.</text>
-<rect x="575.00" y="387.50" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="591.00" y="396.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="642.35" y="387.50" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="658.35" y="396.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<line x1="609.00" y1="648.00" x2="1025.00" y2="648.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="601.00" y="652.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">0%</text>
-<line x1="609.00" y1="593.12" x2="1025.00" y2="593.12" stroke="#D9E3E7" stroke-width="1"/>
-<text x="601.00" y="597.12" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">10%</text>
-<line x1="609.00" y1="538.25" x2="1025.00" y2="538.25" stroke="#D9E3E7" stroke-width="1"/>
-<text x="601.00" y="542.25" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">20%</text>
-<line x1="609.00" y1="483.38" x2="1025.00" y2="483.38" stroke="#D9E3E7" stroke-width="1"/>
-<text x="601.00" y="487.38" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">30%</text>
-<line x1="609.00" y1="428.50" x2="1025.00" y2="428.50" stroke="#D9E3E7" stroke-width="1"/>
-<text x="601.00" y="432.50" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="end">40%</text>
-<rect x="622.60" y="554.68" width="26.00" height="93.32" rx="2" fill="#0866FF"/>
-<text x="635.60" y="549.68" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">17.0</text>
-<rect x="650.60" y="549.99" width="26.00" height="98.01" rx="2" fill="#E8780A"/>
-<text x="663.60" y="544.99" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">17.9</text>
-<text x="650.60" y="665.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">below 1/10</text>
-<rect x="705.80" y="556.54" width="26.00" height="91.46" rx="2" fill="#0866FF"/>
-<text x="718.80" y="551.54" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">16.7</text>
-<rect x="733.80" y="564.18" width="26.00" height="83.82" rx="2" fill="#E8780A"/>
-<text x="746.80" y="559.18" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">15.3</text>
-<text x="733.80" y="665.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">1/10 to 10</text>
-<rect x="789.00" y="561.21" width="26.00" height="86.79" rx="2" fill="#0866FF"/>
-<text x="802.00" y="556.21" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">15.8</text>
-<rect x="817.00" y="543.67" width="26.00" height="104.33" rx="2" fill="#E8780A"/>
-<text x="830.00" y="538.67" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">19.0</text>
-<text x="817.00" y="665.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">10 to 100</text>
-<rect x="872.20" y="541.61" width="26.00" height="106.39" rx="2" fill="#0866FF"/>
-<text x="885.20" y="536.61" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">19.4</text>
-<rect x="900.20" y="538.24" width="26.00" height="109.76" rx="2" fill="#E8780A"/>
-<text x="913.20" y="533.24" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">20.0</text>
-<text x="900.20" y="665.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">100 to 1,000</text>
-<rect x="955.40" y="477.22" width="26.00" height="170.78" rx="2" fill="#0866FF"/>
-<text x="968.40" y="472.22" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">31.1</text>
-<rect x="983.40" y="494.94" width="26.00" height="153.06" rx="2" fill="#E8780A"/>
-<text x="996.40" y="489.94" font-family="Arial, sans-serif" font-size="10.5" fill="#142D4E" font-weight="700" text-anchor="middle">27.9</text>
-<text x="983.40" y="665.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">above 1,000</text>
-<text x="575.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">The moves:</text>
-<text x="642.10" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">divided by 100 20%, multiplied by 10 17%, multiplied by 100 30%,</text>
-<text x="575.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">multiplied by 1,000 13%, multiplied by 10,000 20%.</text>
-<rect x="1066.00" y="304.00" width="486.00" height="418.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="333.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Moves by whole decimal places fit July better than any</text>
-<text x="1084.00" y="353.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">rival</text>
-<text x="1084.00" y="375.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Largest gap between the July size ranges and each explanation, in one simulated draw</text>
-<text x="1084.00" y="390.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">from before July. Lower is better.</text>
-<rect x="1084.00" y="408.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="1100.00" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
-<rect x="1199.38" y="408.00" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="1215.38" y="417.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Rivals</text>
-<text x="1084.00" y="450.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Moves by whole decimal places</text>
-<rect x="1084.00" y="456.00" width="20.41" height="20.00" rx="3" fill="#E8780A"/>
-<text x="1111.41" y="472.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">3.3 points</text>
-<text x="1084.00" y="510.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Any factor, bell-shaped spread</text>
-<rect x="1084.00" y="516.00" width="70.26" height="20.00" rx="3" fill="#A3B1C6"/>
-<text x="1161.26" y="532.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">11.2 points</text>
-<text x="1084.00" y="570.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Any factor, even spread</text>
-<rect x="1084.00" y="576.00" width="69.97" height="20.00" rx="3" fill="#A3B1C6"/>
-<text x="1160.97" y="592.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">11.2 points</text>
-<text x="1084.00" y="630.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">No change: an ordinary amount</text>
-<rect x="1084.00" y="636.00" width="354.17" height="20.00" rx="3" fill="#A3B1C6"/>
-<text x="1445.17" y="652.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">56.6 points</text>
-<text x="1084.00" y="695.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">US dollar typing mistakes with no cents: 77.5%; ordinary payments 38.6%; the five</text>
-<text x="1084.00" y="710.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">moves predict 73.3%.</text>
-<rect x="48.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Someone sends the same payment twice, or adds or drops zeros. Banks flag</text>
-<text x="66.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">repeats of the same amount and currency within 1 or 24 hours (Swift, 2025).</text>
-<text x="66.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="194.48" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">the generator copies a payment, or multiplies its amount</text>
-<text x="66.00" y="832.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">by a power of ten.</text>
-<rect x="557.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
-<text x="575.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Real mistakes can be far larger: a screen pre-filled with 15 zeros turned a</text>
-<text x="575.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">280-dollar payment into 81 trillion dollars (The Irish Times, 2025). In the file the</text>
-<text x="575.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">largest move is 10,000 times.</text>
-<rect x="1066.00" y="736.00" width="486.00" height="106.00" rx="8" fill="#FFFFFF"/>
-<text x="1084.00" y="759.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
-<text x="1084.00" y="781.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">As payments arrive, the first payment of a group cannot be marked: 147 of 198</text>
-<text x="1084.00" y="798.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">found. Size alone finds 31.1% of typing mistakes. A customer recall (317) has no</text>
-<text x="1084.00" y="815.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">rule.</text>
-<line x1="48.00" y1="860.00" x2="1552.00" y2="860.00" stroke="#D9E3E7" stroke-width="1"/>
-<text x="48.00" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Marked</text>
-<text x="87.68" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= the rule calls the payment an error.</text>
-<text x="261.90" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Expected amount</text>
-<text x="352.33" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">= the typical amount for the same sender country and customer types. Data: the provided file of 10,000,000 fictitious payments, 30 April to 31 July 2023. Notebooks R014, R016, R020, rival tests.</text>
-<text x="1256.70" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
-<text x="1359.98" y="876.00" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">Swift. (2025, January). Payment Controls</text>
-<text x="48.00" y="889.50" font-family="Arial, sans-serif" font-size="10.5" fill="#536675" font-weight="400" text-anchor="start">fact sheet. https://www.swift.com/swift-resource/222941/download ; The Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in &quot;near miss&quot;. https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss</text>
+<text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN</text>
+<text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">PAYMENT ERRORS</text>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
+<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">How can a bank tell a payment error from an ordinary payment?</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">A payment error repeats a payment or moves its decimal point: 198 of 198 duplicates found</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">A duplicate is the same payment written again within two hours. A typing mistake is an ordinary amount times 10, 100, 1,000 or 10,000, or divided by 100.</text>
+<rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
+<text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE RULE</text>
+<rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
+<text x="119.77" y="210.00" font-family="Arial, sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">HOLDS IN JULY</text>
+<text x="68.00" y="236.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">rules from 134 duplicate</text>
+<text x="68.00" y="251.27" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">groups and the mistakes</text>
+<text x="68.00" y="266.55" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">before July</text>
+<text x="246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">WHEN</text>
+<text x="246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a payment is</text>
+<text x="329.26" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">written again</text>
+<text x="419.50" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">within two hours,</text>
+<text x="246.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">or its amount is far from the expected amount</text>
+<text x="566.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">THEN</text>
+<text x="566.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">a</text>
+<text x="577.68" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">duplicate</text>
+<text x="643.02" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">repeats receiver, amount, currency,</text>
+<text x="566.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">route and duration; a</text>
+<text x="699.10" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">typing mistake</text>
+<text x="801.01" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">moves the</text>
+<text x="566.00" y="246.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">decimal point</text>
+<text x="926.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">JULY TEST</text>
+<text x="926.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="700" text-anchor="start">198 of 198</text>
+<text x="997.60" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">duplicates, 98.0% of flags right;</text>
+<text x="926.00" y="227.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">sizes within 3.2 points</text>
+<text x="1246.00" y="183.00" font-family="Arial, sans-serif" font-size="12" fill="#008FA4" font-weight="700" text-anchor="start">BASELINE</text>
+<text x="1246.00" y="208.00" font-family="Arial, sans-serif" font-size="14" fill="#142D4E" font-weight="400" text-anchor="start">receiver and time alone: 0.63% of flags right</text>
+<line x1="230.00" y1="170.00" x2="230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="550.00" y1="170.00" x2="550.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="910.00" y1="170.00" x2="910.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<line x1="1230.00" y1="170.00" x2="1230.00" y2="266.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="48.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 The receiver and the time alone are not enough to find a</text>
+<text x="66.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">duplicate</text>
+<text x="66.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of the July payments a rule marks that carry the duplicate label, as the</text>
+<text x="66.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">parts of the rule are added.</text>
+<rect x="66.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="82.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="184.77" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="200.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Simpler rules</text>
+<text x="66.00" y="442.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Same receiver again within two hours</text>
+<text x="306.62" y="442.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">198 of 31,629 marked</text>
+<rect x="66.00" y="448.67" width="2.51" height="24.00" rx="3" fill="#A3B1C6"/>
+<text x="75.51" y="469.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.63%</text>
+<text x="66.00" y="514.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">... and the same amount</text>
+<text x="222.08" y="514.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">198 of 293 marked</text>
+<rect x="66.00" y="520.67" width="271.08" height="24.00" rx="3" fill="#A3B1C6"/>
+<text x="344.08" y="541.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">67.6%</text>
+<text x="66.00" y="586.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">... and the same currency, route and duration</text>
+<text x="352.12" y="586.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">198 of 202 marked</text>
+<rect x="66.00" y="592.67" width="393.20" height="24.00" rx="3" fill="#E8780A"/>
+<text x="466.20" y="613.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">98.0%</text>
+<text x="66.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Every step finds all 198 July duplicates. A copy arrives typically 45 minutes</text>
+<text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">after the first payment.</text>
+<rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Five moves of the decimal point give the July sizes</text>
+<text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">The 588 July typing mistakes by size, in times the expected amount, against</text>
+<text x="575.00" y="359.83" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">the mix of moves worked out before July.</text>
+<rect x="575.00" y="380.17" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="591.00" y="389.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="643.74" y="380.17" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="659.74" y="389.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<line x1="609.00" y1="622.00" x2="1025.00" y2="622.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="601.00" y="626.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0%</text>
+<line x1="609.00" y1="571.79" x2="1025.00" y2="571.79" stroke="#D9E3E7" stroke-width="1"/>
+<text x="601.00" y="575.79" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">10%</text>
+<line x1="609.00" y1="521.58" x2="1025.00" y2="521.58" stroke="#D9E3E7" stroke-width="1"/>
+<text x="601.00" y="525.58" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">20%</text>
+<line x1="609.00" y1="471.38" x2="1025.00" y2="471.38" stroke="#D9E3E7" stroke-width="1"/>
+<text x="601.00" y="475.38" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">30%</text>
+<line x1="609.00" y1="421.17" x2="1025.00" y2="421.17" stroke="#D9E3E7" stroke-width="1"/>
+<text x="601.00" y="425.17" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">40%</text>
+<rect x="622.60" y="536.61" width="26.00" height="85.39" rx="2" fill="#0866FF"/>
+<text x="635.60" y="531.61" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">17.0</text>
+<rect x="650.60" y="532.33" width="26.00" height="89.67" rx="2" fill="#E8780A"/>
+<text x="663.60" y="527.33" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">17.9</text>
+<text x="650.60" y="639.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">below 1/10</text>
+<rect x="705.80" y="538.32" width="26.00" height="83.68" rx="2" fill="#0866FF"/>
+<text x="718.80" y="533.32" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">16.7</text>
+<rect x="733.80" y="545.31" width="26.00" height="76.69" rx="2" fill="#E8780A"/>
+<text x="746.80" y="540.31" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">15.3</text>
+<text x="733.80" y="639.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1/10 to 10</text>
+<rect x="789.00" y="542.59" width="26.00" height="79.41" rx="2" fill="#0866FF"/>
+<text x="802.00" y="537.59" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">15.8</text>
+<rect x="817.00" y="526.55" width="26.00" height="95.45" rx="2" fill="#E8780A"/>
+<text x="830.00" y="521.55" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">19.0</text>
+<text x="817.00" y="639.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">10 to 100</text>
+<rect x="872.20" y="524.66" width="26.00" height="97.34" rx="2" fill="#0866FF"/>
+<text x="885.20" y="519.66" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">19.4</text>
+<rect x="900.20" y="521.58" width="26.00" height="100.42" rx="2" fill="#E8780A"/>
+<text x="913.20" y="516.58" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">20.0</text>
+<text x="900.20" y="639.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">100 to 1,000</text>
+<rect x="955.40" y="465.74" width="26.00" height="156.26" rx="2" fill="#0866FF"/>
+<text x="968.40" y="460.74" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">31.1</text>
+<rect x="983.40" y="481.96" width="26.00" height="140.04" rx="2" fill="#E8780A"/>
+<text x="996.40" y="476.96" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">27.9</text>
+<text x="983.40" y="639.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">above 1,000</text>
+<text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">The moves:</text>
+<text x="650.85" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">divided by 100 20%, multiplied by 10 17%, multiplied by 100</text>
+<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">30%, multiplied by 1,000 13%, multiplied by 10,000 20%.</text>
+<rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Moves by whole decimal places fit July better than any</text>
+<text x="1084.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">rival</text>
+<text x="1084.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Largest gap between the July size ranges and each explanation, in one</text>
+<text x="1084.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">simulated draw from before July. Lower is better.</text>
+<rect x="1084.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="1100.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Recovered rule</text>
+<rect x="1202.77" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="1218.77" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rivals</text>
+<text x="1084.00" y="442.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Moves by whole decimal places</text>
+<rect x="1084.00" y="448.67" width="20.13" height="20.00" rx="3" fill="#E8780A"/>
+<text x="1111.13" y="465.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">3.3 points</text>
+<text x="1084.00" y="502.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Any factor, bell-shaped spread</text>
+<rect x="1084.00" y="508.67" width="69.28" height="20.00" rx="3" fill="#A3B1C6"/>
+<text x="1160.28" y="525.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">11.2 points</text>
+<text x="1084.00" y="562.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Any factor, even spread</text>
+<rect x="1084.00" y="568.67" width="69.00" height="20.00" rx="3" fill="#A3B1C6"/>
+<text x="1160.00" y="585.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">11.2 points</text>
+<text x="1084.00" y="622.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">No change: an ordinary amount</text>
+<rect x="1084.00" y="628.67" width="349.24" height="20.00" rx="3" fill="#A3B1C6"/>
+<text x="1440.24" y="645.17" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">56.6 points</text>
+<text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">US dollar typing mistakes with no cents: 77.5%; ordinary payments 38.6%;</text>
+<text x="1084.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">the five moves predict 73.3%.</text>
+<rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Someone sends the same payment twice, or adds or drops zeros. Banks flag</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">repeats of the same amount and currency within 1 or 24 hours (Swift, 2025).</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
+<text x="199.62" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator copies a payment, or multiplies its</text>
+<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">amount by a power of ten.</text>
+<rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Real mistakes can be far larger: a screen pre-filled with 15 zeros turned a</text>
+<text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">280-dollar payment into 81 trillion dollars (The Irish Times, 2025). In the file</text>
+<text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the largest move is 10,000 times.</text>
+<rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
+<text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
+<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">As payments arrive, the first payment of a group cannot be marked: 147 of</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">198 found. Size alone finds 31.1% of typing mistakes. A customer recall (317)</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">has no rule.</text>
+<line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
+<text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Expected amount</text>
+<text x="147.05" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= typical amount for the sender country and customer types. Data: provided file of 10,000,000 fictitious payments, 30 Apr to 31 Jul 2023. Notebooks R014, R016, R020, rival tests.</text>
+<text x="1057.01" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Real-world sources:</text>
+<text x="1170.13" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Swift. (2025, January). Payment Controls fact sheet.</text>
+<text x="48.00" y="870.49" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">https://www.swift.com/swift-resource/222941/download ; The Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in &quot;near miss&quot;. https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss</text>
 </svg>

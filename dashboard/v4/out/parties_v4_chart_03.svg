@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Only receiver numbers that are not IBANs appear at</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">more than one bank</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Share of accounts seen at least twice that appear with more than one bank. Whole file.</text>
-<rect x="18.00" y="89.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="98.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<text x="18.00" y="127.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Receiver, other account number</text>
-<text x="209.39" y="127.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">61,606 of 301,278</text>
-<rect x="18.00" y="133.00" width="275.35" height="18.00" rx="3" fill="#0866FF"/>
-<text x="300.35" y="147.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">20.4%</text>
-<text x="18.00" y="185.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Receiver, IBAN</text>
-<text x="112.04" y="185.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 266,305</text>
-<rect x="18.00" y="191.00" width="2.00" height="18.00" rx="3" fill="#0866FF"/>
-<text x="27.00" y="205.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="18.00" y="243.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Sender, other account number</text>
-<text x="200.03" y="243.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 170,904</text>
-<rect x="18.00" y="249.00" width="2.00" height="18.00" rx="3" fill="#0866FF"/>
-<text x="27.00" y="263.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="18.00" y="301.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">Sender, IBAN</text>
-<text x="102.68" y="301.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="start">0 of 89,969</text>
-<rect x="18.00" y="307.00" width="2.00" height="18.00" rx="3" fill="#0866FF"/>
-<text x="27.00" y="321.50" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
-<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">In July the account&#x27;s earlier bank is right for 99.7% of receiver records (1,980,867 of</text>
-<text x="18.00" y="406.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">1,986,393) and for every sender record.</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Accounts seen twice or more that appear at several banks.</text>
+<rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<text x="18.00" y="129.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver, other account number</text>
+<text x="224.67" y="129.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">61,606 of 301,278</text>
+<rect x="18.00" y="135.33" width="273.42" height="18.00" rx="3" fill="#0866FF"/>
+<text x="298.42" y="149.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">20.4%</text>
+<text x="18.00" y="187.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver, IBAN</text>
+<text x="119.21" y="187.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 266,305</text>
+<rect x="18.00" y="193.33" width="2.00" height="18.00" rx="3" fill="#0866FF"/>
+<text x="27.00" y="207.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="18.00" y="245.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender, other account number</text>
+<text x="214.53" y="245.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 170,904</text>
+<rect x="18.00" y="251.33" width="2.00" height="18.00" rx="3" fill="#0866FF"/>
+<text x="27.00" y="265.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="18.00" y="303.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender, IBAN</text>
+<text x="109.07" y="303.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 89,969</text>
+<rect x="18.00" y="309.33" width="2.00" height="18.00" rx="3" fill="#0866FF"/>
+<text x="27.00" y="323.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">In July the account&#x27;s earlier bank is right for 99.7% of receiver records</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">(1,980,867 of 1,986,393) and for every sender record.</text>
 </svg>

@@ -1,68 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="418" viewBox="0 0 486 418">
-<rect x="0.00" y="0.00" width="486.00" height="418.00" rx="0" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="404" viewBox="0 0 486 404">
+<rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 Around the expected amount, payments scatter in a bell</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">curve</text>
-<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">Payments by distance from their expected amount, log scale (9,985,324 payments,</text>
-<text x="18.00" y="86.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">whole file).</text>
-<rect x="18.00" y="104.00" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Payments in the file</text>
-<rect x="156.72" y="104.00" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
-<text x="172.72" y="113.00" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="400" text-anchor="start">Exact bell curve</text>
-<line x1="24.00" y1="354.00" x2="468.00" y2="354.00" stroke="#D9E3E7" stroke-width="1"/>
-<rect x="19.51" y="353.95" width="8.97" height="0.05" rx="0" fill="#0866FF"/>
-<rect x="30.09" y="353.91" width="8.97" height="0.09" rx="0" fill="#0866FF"/>
-<rect x="40.66" y="353.84" width="8.97" height="0.16" rx="0" fill="#0866FF"/>
-<rect x="51.23" y="353.70" width="8.97" height="0.30" rx="0" fill="#0866FF"/>
-<rect x="61.80" y="353.34" width="8.97" height="0.66" rx="0" fill="#0866FF"/>
-<rect x="72.37" y="352.70" width="8.97" height="1.30" rx="0" fill="#0866FF"/>
-<rect x="82.94" y="351.36" width="8.97" height="2.64" rx="0" fill="#0866FF"/>
-<rect x="93.51" y="349.83" width="8.97" height="4.17" rx="0" fill="#0866FF"/>
-<rect x="104.09" y="347.25" width="8.97" height="6.75" rx="0" fill="#0866FF"/>
-<rect x="114.66" y="342.61" width="8.97" height="11.39" rx="0" fill="#0866FF"/>
-<rect x="125.23" y="335.84" width="8.97" height="18.16" rx="0" fill="#0866FF"/>
-<rect x="135.80" y="324.90" width="8.97" height="29.10" rx="0" fill="#0866FF"/>
-<rect x="146.37" y="312.25" width="8.97" height="41.75" rx="0" fill="#0866FF"/>
-<rect x="156.94" y="298.94" width="8.97" height="55.06" rx="0" fill="#0866FF"/>
-<rect x="167.51" y="281.45" width="8.97" height="72.55" rx="0" fill="#0866FF"/>
-<rect x="178.09" y="257.78" width="8.97" height="96.22" rx="0" fill="#0866FF"/>
-<rect x="188.66" y="230.60" width="8.97" height="123.40" rx="0" fill="#0866FF"/>
-<rect x="199.23" y="199.82" width="8.97" height="154.18" rx="0" fill="#0866FF"/>
-<rect x="209.80" y="187.52" width="8.97" height="166.48" rx="0" fill="#0866FF"/>
-<rect x="220.37" y="173.89" width="8.97" height="180.11" rx="0" fill="#0866FF"/>
-<rect x="230.94" y="164.52" width="8.97" height="189.48" rx="0" fill="#0866FF"/>
-<rect x="241.51" y="152.77" width="8.97" height="201.23" rx="0" fill="#0866FF"/>
-<rect x="252.09" y="151.22" width="8.97" height="202.78" rx="0" fill="#0866FF"/>
-<rect x="262.66" y="166.99" width="8.97" height="187.01" rx="0" fill="#0866FF"/>
-<rect x="273.23" y="188.79" width="8.97" height="165.21" rx="0" fill="#0866FF"/>
-<rect x="283.80" y="212.70" width="8.97" height="141.30" rx="0" fill="#0866FF"/>
-<rect x="294.37" y="235.11" width="8.97" height="118.89" rx="0" fill="#0866FF"/>
-<rect x="304.94" y="256.31" width="8.97" height="97.69" rx="0" fill="#0866FF"/>
-<rect x="315.51" y="276.50" width="8.97" height="77.50" rx="0" fill="#0866FF"/>
-<rect x="326.09" y="299.37" width="8.97" height="54.63" rx="0" fill="#0866FF"/>
-<rect x="336.66" y="315.33" width="8.97" height="38.67" rx="0" fill="#0866FF"/>
-<rect x="347.23" y="327.98" width="8.97" height="26.02" rx="0" fill="#0866FF"/>
-<rect x="357.80" y="336.55" width="8.97" height="17.45" rx="0" fill="#0866FF"/>
-<rect x="368.37" y="342.81" width="8.97" height="11.19" rx="0" fill="#0866FF"/>
-<rect x="378.94" y="347.29" width="8.97" height="6.71" rx="0" fill="#0866FF"/>
-<rect x="389.51" y="350.18" width="8.97" height="3.82" rx="0" fill="#0866FF"/>
-<rect x="400.09" y="351.89" width="8.97" height="2.11" rx="0" fill="#0866FF"/>
-<rect x="410.66" y="352.85" width="8.97" height="1.15" rx="0" fill="#0866FF"/>
-<rect x="421.23" y="353.42" width="8.97" height="0.58" rx="0" fill="#0866FF"/>
-<rect x="431.80" y="353.70" width="8.97" height="0.30" rx="0" fill="#0866FF"/>
-<rect x="442.37" y="353.87" width="8.97" height="0.13" rx="0" fill="#0866FF"/>
-<rect x="452.94" y="353.94" width="8.97" height="0.06" rx="0" fill="#0866FF"/>
-<rect x="463.51" y="353.98" width="8.97" height="0.02" rx="0" fill="#0866FF"/>
-<polyline points="24.00,353.97 26.64,353.96 29.29,353.96 31.93,353.95 34.57,353.93 37.21,353.92 39.86,353.90 42.50,353.88 45.14,353.85 47.79,353.82 50.43,353.79 53.07,353.74 55.71,353.69 58.36,353.63 61.00,353.56 63.64,353.48 66.29,353.38 68.93,353.27 71.57,353.14 74.21,352.98 76.86,352.80 79.50,352.60 82.14,352.36 84.79,352.09 87.43,351.78 90.07,351.42 92.71,351.01 95.36,350.55 98.00,350.03 100.64,349.44 103.29,348.77 105.93,348.02 108.57,347.19 111.21,346.25 113.86,345.21 116.50,344.05 119.14,342.76 121.79,341.35 124.43,339.79 127.07,338.08 129.71,336.20 132.36,334.16 135.00,331.93 137.64,329.52 140.29,326.91 142.93,324.10 145.57,321.08 148.21,317.85 150.86,314.39 153.50,310.72 156.14,306.82 158.79,302.69 161.43,298.35 164.07,293.79 166.71,289.02 169.36,284.05 172.00,278.88 174.64,273.54 177.29,268.03 179.93,262.37 182.57,256.58 185.21,250.68 187.86,244.70 190.50,238.67 193.14,232.60 195.79,226.54 198.43,220.51 201.07,214.54 203.71,208.66 206.36,202.92 209.00,197.34 211.64,191.97 214.29,186.82 216.93,181.95 219.57,177.37 222.21,173.13 224.86,169.24 227.50,165.74 230.14,162.66 232.79,160.01 235.43,157.82 238.07,156.09 240.71,154.85 243.36,154.10 246.00,153.85 248.64,154.10 251.29,154.85 253.93,156.09 256.57,157.82 259.21,160.01 261.86,162.66 264.50,165.74 267.14,169.24 269.79,173.13 272.43,177.37 275.07,181.95 277.71,186.82 280.36,191.97 283.00,197.34 285.64,202.92 288.29,208.66 290.93,214.54 293.57,220.51 296.21,226.54 298.86,232.60 301.50,238.67 304.14,244.70 306.79,250.68 309.43,256.58 312.07,262.37 314.71,268.03 317.36,273.54 320.00,278.88 322.64,284.05 325.29,289.02 327.93,293.79 330.57,298.35 333.21,302.69 335.86,306.82 338.50,310.72 341.14,314.39 343.79,317.85 346.43,321.08 349.07,324.10 351.71,326.91 354.36,329.52 357.00,331.93 359.64,334.16 362.29,336.20 364.93,338.08 367.57,339.79 370.21,341.35 372.86,342.76 375.50,344.05 378.14,345.21 380.79,346.25 383.43,347.19 386.07,348.02 388.71,348.77 391.36,349.44 394.00,350.03 396.64,350.55 399.29,351.01 401.93,351.42 404.57,351.78 407.21,352.09 409.86,352.36 412.50,352.60 415.14,352.80 417.79,352.98 420.43,353.14 423.07,353.27 425.71,353.38 428.36,353.48 431.00,353.56 433.64,353.63 436.29,353.69 438.93,353.74 441.57,353.79 444.21,353.82 446.86,353.85 449.50,353.88 452.14,353.90 454.79,353.92 457.43,353.93 460.07,353.95 462.71,353.96 465.36,353.96 468.00,353.97" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="128.90" y1="354.00" x2="128.90" y2="359.00" stroke="#536675" stroke-width="1"/>
-<text x="128.90" y="372.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">÷100</text>
-<line x1="187.45" y1="354.00" x2="187.45" y2="359.00" stroke="#536675" stroke-width="1"/>
-<text x="187.45" y="372.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">÷10</text>
-<line x1="246.00" y1="354.00" x2="246.00" y2="359.00" stroke="#536675" stroke-width="1"/>
-<text x="246.00" y="372.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">expected</text>
-<line x1="304.55" y1="354.00" x2="304.55" y2="359.00" stroke="#536675" stroke-width="1"/>
-<text x="304.55" y="372.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">×10</text>
-<line x1="363.10" y1="354.00" x2="363.10" y2="359.00" stroke="#536675" stroke-width="1"/>
-<text x="363.10" y="372.00" font-family="Arial, sans-serif" font-size="11" fill="#536675" font-weight="400" text-anchor="middle">×100</text>
-<text x="18.00" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">68.3%</text>
-<text x="53.80" y="391.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">lie within 8 times of the expected amount. July: 68.3%, predicted 68.3%.</text>
+<text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Payments by distance from their expected amount, log scale (9,985,324</text>
+<text x="18.00" y="88.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">payments, whole file).</text>
+<rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Payments in the file</text>
+<rect x="161.08" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="177.08" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Exact bell curve</text>
+<line x1="24.00" y1="340.00" x2="468.00" y2="340.00" stroke="#D9E3E7" stroke-width="1"/>
+<rect x="19.51" y="339.95" width="8.97" height="0.05" rx="0" fill="#0866FF"/>
+<rect x="30.09" y="339.92" width="8.97" height="0.08" rx="0" fill="#0866FF"/>
+<rect x="40.66" y="339.85" width="8.97" height="0.15" rx="0" fill="#0866FF"/>
+<rect x="51.23" y="339.73" width="8.97" height="0.27" rx="0" fill="#0866FF"/>
+<rect x="61.80" y="339.39" width="8.97" height="0.61" rx="0" fill="#0866FF"/>
+<rect x="72.37" y="338.81" width="8.97" height="1.19" rx="0" fill="#0866FF"/>
+<rect x="82.94" y="337.59" width="8.97" height="2.41" rx="0" fill="#0866FF"/>
+<rect x="93.51" y="336.18" width="8.97" height="3.82" rx="0" fill="#0866FF"/>
+<rect x="104.09" y="333.82" width="8.97" height="6.18" rx="0" fill="#0866FF"/>
+<rect x="114.66" y="329.58" width="8.97" height="10.42" rx="0" fill="#0866FF"/>
+<rect x="125.23" y="323.39" width="8.97" height="16.61" rx="0" fill="#0866FF"/>
+<rect x="135.80" y="313.38" width="8.97" height="26.62" rx="0" fill="#0866FF"/>
+<rect x="146.37" y="301.81" width="8.97" height="38.19" rx="0" fill="#0866FF"/>
+<rect x="156.94" y="289.63" width="8.97" height="50.37" rx="0" fill="#0866FF"/>
+<rect x="167.51" y="273.64" width="8.97" height="66.36" rx="0" fill="#0866FF"/>
+<rect x="178.09" y="251.98" width="8.97" height="88.02" rx="0" fill="#0866FF"/>
+<rect x="188.66" y="227.12" width="8.97" height="112.88" rx="0" fill="#0866FF"/>
+<rect x="199.23" y="198.97" width="8.97" height="141.03" rx="0" fill="#0866FF"/>
+<rect x="209.80" y="187.71" width="8.97" height="152.29" rx="0" fill="#0866FF"/>
+<rect x="220.37" y="175.24" width="8.97" height="164.76" rx="0" fill="#0866FF"/>
+<rect x="230.94" y="166.67" width="8.97" height="173.33" rx="0" fill="#0866FF"/>
+<rect x="241.51" y="155.92" width="8.97" height="184.08" rx="0" fill="#0866FF"/>
+<rect x="252.09" y="154.51" width="8.97" height="185.49" rx="0" fill="#0866FF"/>
+<rect x="262.66" y="168.93" width="8.97" height="171.07" rx="0" fill="#0866FF"/>
+<rect x="273.23" y="188.87" width="8.97" height="151.13" rx="0" fill="#0866FF"/>
+<rect x="283.80" y="210.74" width="8.97" height="129.26" rx="0" fill="#0866FF"/>
+<rect x="294.37" y="231.24" width="8.97" height="108.76" rx="0" fill="#0866FF"/>
+<rect x="304.94" y="250.63" width="8.97" height="89.37" rx="0" fill="#0866FF"/>
+<rect x="315.51" y="269.11" width="8.97" height="70.89" rx="0" fill="#0866FF"/>
+<rect x="326.09" y="290.02" width="8.97" height="49.98" rx="0" fill="#0866FF"/>
+<rect x="336.66" y="304.63" width="8.97" height="35.37" rx="0" fill="#0866FF"/>
+<rect x="347.23" y="316.20" width="8.97" height="23.80" rx="0" fill="#0866FF"/>
+<rect x="357.80" y="324.04" width="8.97" height="15.96" rx="0" fill="#0866FF"/>
+<rect x="368.37" y="329.76" width="8.97" height="10.24" rx="0" fill="#0866FF"/>
+<rect x="378.94" y="333.86" width="8.97" height="6.14" rx="0" fill="#0866FF"/>
+<rect x="389.51" y="336.50" width="8.97" height="3.50" rx="0" fill="#0866FF"/>
+<rect x="400.09" y="338.07" width="8.97" height="1.93" rx="0" fill="#0866FF"/>
+<rect x="410.66" y="338.95" width="8.97" height="1.05" rx="0" fill="#0866FF"/>
+<rect x="421.23" y="339.47" width="8.97" height="0.53" rx="0" fill="#0866FF"/>
+<rect x="431.80" y="339.73" width="8.97" height="0.27" rx="0" fill="#0866FF"/>
+<rect x="442.37" y="339.88" width="8.97" height="0.12" rx="0" fill="#0866FF"/>
+<rect x="452.94" y="339.94" width="8.97" height="0.06" rx="0" fill="#0866FF"/>
+<rect x="463.51" y="339.98" width="8.97" height="0.02" rx="0" fill="#0866FF"/>
+<polyline points="24.00,339.97 26.64,339.97 29.29,339.96 31.93,339.95 34.57,339.94 37.21,339.93 39.86,339.91 42.50,339.89 45.14,339.87 47.79,339.84 50.43,339.81 53.07,339.77 55.71,339.72 58.36,339.66 61.00,339.60 63.64,339.52 66.29,339.43 68.93,339.33 71.57,339.21 74.21,339.07 76.86,338.91 79.50,338.72 82.14,338.50 84.79,338.25 87.43,337.97 90.07,337.64 92.71,337.27 95.36,336.85 98.00,336.37 100.64,335.83 103.29,335.22 105.93,334.53 108.57,333.77 111.21,332.91 113.86,331.96 116.50,330.90 119.14,329.72 121.79,328.43 124.43,327.00 127.07,325.43 129.71,323.72 132.36,321.85 135.00,319.81 137.64,317.61 140.29,315.22 142.93,312.65 145.57,309.89 148.21,306.93 150.86,303.77 153.50,300.40 156.14,296.84 158.79,293.07 161.43,289.09 164.07,284.92 166.71,280.56 169.36,276.01 172.00,271.29 174.64,266.40 177.29,261.35 179.93,256.18 182.57,250.88 185.21,245.49 187.86,240.02 190.50,234.50 193.14,228.95 195.79,223.40 198.43,217.89 201.07,212.42 203.71,207.05 206.36,201.80 209.00,196.70 211.64,191.78 214.29,187.07 216.93,182.61 219.57,178.43 222.21,174.54 224.86,170.99 227.50,167.79 230.14,164.97 232.79,162.55 235.43,160.54 238.07,158.96 240.71,157.83 243.36,157.14 246.00,156.91 248.64,157.14 251.29,157.83 253.93,158.96 256.57,160.54 259.21,162.55 261.86,164.97 264.50,167.79 267.14,170.99 269.79,174.54 272.43,178.43 275.07,182.61 277.71,187.07 280.36,191.78 283.00,196.70 285.64,201.80 288.29,207.05 290.93,212.42 293.57,217.89 296.21,223.40 298.86,228.95 301.50,234.50 304.14,240.02 306.79,245.49 309.43,250.88 312.07,256.18 314.71,261.35 317.36,266.40 320.00,271.29 322.64,276.01 325.29,280.56 327.93,284.92 330.57,289.09 333.21,293.07 335.86,296.84 338.50,300.40 341.14,303.77 343.79,306.93 346.43,309.89 349.07,312.65 351.71,315.22 354.36,317.61 357.00,319.81 359.64,321.85 362.29,323.72 364.93,325.43 367.57,327.00 370.21,328.43 372.86,329.72 375.50,330.90 378.14,331.96 380.79,332.91 383.43,333.77 386.07,334.53 388.71,335.22 391.36,335.83 394.00,336.37 396.64,336.85 399.29,337.27 401.93,337.64 404.57,337.97 407.21,338.25 409.86,338.50 412.50,338.72 415.14,338.91 417.79,339.07 420.43,339.21 423.07,339.33 425.71,339.43 428.36,339.52 431.00,339.60 433.64,339.66 436.29,339.72 438.93,339.77 441.57,339.81 444.21,339.84 446.86,339.87 449.50,339.89 452.14,339.91 454.79,339.93 457.43,339.94 460.07,339.95 462.71,339.96 465.36,339.97 468.00,339.97" fill="none" stroke="#E8780A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="128.90" y1="340.00" x2="128.90" y2="345.00" stroke="#536675" stroke-width="1"/>
+<text x="128.90" y="358.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">÷100</text>
+<line x1="187.45" y1="340.00" x2="187.45" y2="345.00" stroke="#536675" stroke-width="1"/>
+<text x="187.45" y="358.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">÷10</text>
+<line x1="246.00" y1="340.00" x2="246.00" y2="345.00" stroke="#536675" stroke-width="1"/>
+<text x="246.00" y="358.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">expected</text>
+<line x1="304.55" y1="340.00" x2="304.55" y2="345.00" stroke="#536675" stroke-width="1"/>
+<text x="304.55" y="358.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">×10</text>
+<line x1="363.10" y1="340.00" x2="363.10" y2="345.00" stroke="#536675" stroke-width="1"/>
+<text x="363.10" y="358.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">×100</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">68.3%</text>
+<text x="58.47" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">lie within 8 times of the expected amount. July: 68.3%, predicted</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">68.3%.</text>
 </svg>
