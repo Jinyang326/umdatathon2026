@@ -43,12 +43,14 @@
 <text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 The sender&#x27;s details name its bank&#x27;s country; the</text>
 <text x="66.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">receiver&#x27;s do not</text>
 <text x="66.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Details that name one country, by the country named.</text>
-<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="134.74" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="150.74" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: countries paired by chance</text>
+<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule</text>
+<rect x="145.86" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="161.86" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="214.60" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="230.60" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: countries paired by chance</text>
 <text x="66.00" y="421.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Sender details: the country of the sender&#x27;s bank</text>
-<rect x="66.00" y="427.33" width="404.75" height="14.00" rx="3" fill="#0866FF"/>
+<rect x="66.00" y="427.33" width="404.75" height="14.00" rx="3" fill="#E8780A"/>
 <text x="477.75" y="437.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
 <text x="66.00" y="483.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Receiver details: the country of the receiver&#x27;s bank</text>
 <rect x="66.00" y="490.33" width="3.84" height="14.00" rx="3" fill="#0866FF"/>

@@ -43,21 +43,21 @@
 <text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Scam money goes back to accounts that received scam</text>
 <text x="66.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">money before</text>
 <text x="66.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">July payments paid to the 855 accounts listed before July.</text>
-<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Scam labels</text>
-<rect x="168.08" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="184.08" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
+<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule flags them: scam labels</text>
+<rect x="279.94" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="295.94" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
 <text x="66.00" y="421.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
 <text x="169.38" y="421.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">421 of 785</text>
-<rect x="66.00" y="427.33" width="268.92" height="13.00" rx="3" fill="#0866FF"/>
+<rect x="66.00" y="427.33" width="268.92" height="13.00" rx="3" fill="#E8780A"/>
 <text x="341.92" y="436.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">53.6%</text>
 <text x="66.00" y="467.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
 <text x="139.03" y="467.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">157 of 263</text>
-<rect x="66.00" y="473.33" width="299.33" height="13.00" rx="3" fill="#0866FF"/>
+<rect x="66.00" y="473.33" width="299.33" height="13.00" rx="3" fill="#E8780A"/>
 <text x="372.33" y="482.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">59.7%</text>
 <text x="66.00" y="513.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Account replacement scam</text>
 <text x="243.06" y="513.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">137 of 203</text>
-<rect x="66.00" y="519.33" width="338.40" height="13.00" rx="3" fill="#0866FF"/>
+<rect x="66.00" y="519.33" width="338.40" height="13.00" rx="3" fill="#E8780A"/>
 <text x="411.40" y="528.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">67.5%</text>
 <text x="66.00" y="559.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Payment errors (typing, duplicate, recall)</text>
 <text x="326.13" y="559.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">1 of 876</text>
@@ -85,12 +85,14 @@
 <text x="745.21" y="410.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Business to business</text>
 <text x="575.00" y="438.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
 <text x="678.38" y="438.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">2,476 payments</text>
+<text x="771.77" y="438.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule: the sender is always an individual</text>
 <rect x="575.00" y="445.33" width="329.14" height="22.00" rx="0" fill="#0866FF"/>
 <text x="739.57" y="460.83" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">73%</text>
 <rect x="904.14" y="445.33" width="120.86" height="22.00" rx="0" fill="#8DB4FF"/>
 <text x="964.57" y="460.83" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">27%</text>
 <text x="575.00" y="495.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
 <text x="648.03" y="495.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">945 payments</text>
+<text x="731.41" y="495.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule: the sender is always a business</text>
 <rect x="575.00" y="502.33" width="325.24" height="22.00" rx="0" fill="#142D4E"/>
 <text x="737.62" y="517.83" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">72%</text>
 <rect x="900.24" y="502.33" width="124.76" height="22.00" rx="0" fill="#6F8FBF"/>

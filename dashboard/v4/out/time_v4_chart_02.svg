@@ -2,12 +2,12 @@
 <rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The hours of the day repeat in July</text>
 <text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of a day&#x27;s payments in each hour (UTC), all sender countries together.</text>
-<rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
-<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Before July</text>
-<rect x="114.53" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="130.53" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
-<rect x="170.76" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="186.76" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If every hour were equal</text>
+<rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July</text>
+<rect x="165.95" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="181.95" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<rect x="222.18" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="238.18" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If every hour were equal</text>
 <rect x="42.00" y="107.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
 <rect x="260.09" y="107.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
 <line x1="48.00" y1="322.00" x2="466.00" y2="322.00" stroke="#D9E3E7" stroke-width="1"/>
@@ -19,7 +19,7 @@
 <line x1="48.00" y1="138.43" x2="466.00" y2="138.43" stroke="#D9E3E7" stroke-width="1"/>
 <text x="40.00" y="142.43" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">6%</text>
 <line x1="48.00" y1="194.52" x2="466.00" y2="194.52" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
-<polyline points="48.00,227.91 66.17,243.19 84.35,250.89 102.52,255.47 120.70,253.72 138.87,227.68 157.04,172.55 175.22,168.20 193.39,178.92 211.57,178.69 229.74,186.34 247.91,189.82 266.09,151.99 284.26,167.72 302.43,168.20 320.61,142.63 338.78,147.46 356.96,154.00 375.13,165.31 393.30,193.11 411.48,209.55 429.65,210.32 447.83,219.69 466.00,205.10" fill="none" stroke="#8DB4FF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="48.00,227.91 66.17,243.19 84.35,250.89 102.52,255.47 120.70,253.72 138.87,227.68 157.04,172.55 175.22,168.20 193.39,178.92 211.57,178.69 229.74,186.34 247.91,189.82 266.09,151.99 284.26,167.72 302.43,168.20 320.61,142.63 338.78,147.46 356.96,154.00 375.13,165.31 393.30,193.11 411.48,209.55 429.65,210.32 447.83,219.69 466.00,205.10" fill="none" stroke="#E8780A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="48.00,227.67 66.17,242.63 84.35,250.43 102.52,255.30 120.70,252.53 138.87,227.38 157.04,171.91 175.22,168.46 193.39,179.11 211.57,179.09 229.74,187.50 247.91,188.91 266.09,152.28 284.26,167.38 302.43,168.36 320.61,142.61 338.78,146.75 356.96,153.96 375.13,165.62 393.30,193.21 411.48,209.17 429.65,210.95 447.83,220.60 466.00,206.67" fill="none" stroke="#0866FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="48.00" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">00:00</text>
 <text x="157.04" y="339.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">06:00</text>

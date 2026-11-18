@@ -39,10 +39,12 @@
 <text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Only the pair of first and last bank never mixes the two</text>
 <text x="66.00" y="341.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">types</text>
 <text x="66.00" y="363.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Groups holding one type only; three banks or more, whole file.</text>
-<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="134.74" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="150.74" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: type drawn at random</text>
+<rect x="66.00" y="383.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="82.00" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule</text>
+<rect x="145.86" y="383.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="161.86" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
+<rect x="214.60" y="383.33" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="230.60" y="392.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: type drawn at random</text>
 <text x="66.00" y="421.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First bank alone</text>
 <text x="173.69" y="421.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">7,263 groups</text>
 <rect x="66.00" y="428.33" width="181.29" height="11.00" rx="3" fill="#0866FF"/>
@@ -69,7 +71,7 @@
 <text x="293.53" y="600.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">56.3%</text>
 <text x="66.00" y="621.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">First and last bank</text>
 <text x="188.86" y="621.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule</text>
-<rect x="66.00" y="628.33" width="392.00" height="11.00" rx="3" fill="#0866FF"/>
+<rect x="66.00" y="628.33" width="392.00" height="11.00" rx="3" fill="#E8780A"/>
 <text x="465.00" y="636.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
 <rect x="66.00" y="642.33" width="216.26" height="11.00" rx="3" fill="#A3B1C6"/>
 <text x="289.26" y="650.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">55.2%</text>

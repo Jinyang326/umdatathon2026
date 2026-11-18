@@ -130,11 +130,13 @@ def bars(s, x, y, w, h, cats, series, labels, vmax=100, legend=True, gap=55):
         ser.format.fill.solid(); ser.format.fill.fore_color.rgb = RGBColor.from_string(col)
         for i, pc in (extra[0] if extra else {}).items():
             pt = ser.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = RGBColor.from_string(pc)
+        over = extra[0] if extra else {}
         for i, lab in enumerate(labs):
             if not lab: continue
             dl = ser.points[i].data_label; dl.position = XL_LABEL_POSITION.OUTSIDE_END
             tf = dl.text_frame; tf.text = lab; r = tf.paragraphs[0].runs[0]
-            r.font.size = Pt(10); r.font.bold = True; r.font.color.rgb = RGBColor.from_string(INK)
+            zero_rule = vals[i] == 0 and over.get(i, col) == ORANGE          # a rule value of 0 has no bar: show it by its label
+            r.font.size = Pt(10); r.font.bold = True; r.font.color.rgb = RGBColor.from_string(ORANGE if zero_rule else INK)
     va = ch.value_axis; va.maximum_scale = vmax; va.minimum_scale = 0; va.visible = False; va.has_major_gridlines = False
     ca = ch.category_axis; ca.reverse_order = True; ca.format.line.fill.background(); ca.has_major_gridlines = False
     ca.tick_labels.font.size = Pt(10); ca.tick_labels.font.color.rgb = RGBColor.from_string(INK)

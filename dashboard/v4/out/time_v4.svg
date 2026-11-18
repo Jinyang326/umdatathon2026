@@ -36,12 +36,12 @@
 <rect x="48.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="66.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Every weekday is about 3.2 times a weekend day</text>
 <text x="66.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Payments per day; 1 = an average weekend day.</text>
-<rect x="66.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
-<text x="82.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Before July (8 weeks)</text>
-<rect x="220.18" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="236.18" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July (4 weeks)</text>
-<rect x="334.07" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="350.07" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Weekend day = 1</text>
+<rect x="66.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="82.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July (8 weeks)</text>
+<rect x="271.60" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="287.60" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July (4 weeks)</text>
+<rect x="385.48" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="401.48" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Weekend day = 1</text>
 <line x1="88.00" y1="636.00" x2="516.00" y2="636.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="80.00" y="640.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0</text>
 <line x1="88.00" y1="576.96" x2="516.00" y2="576.96" stroke="#D9E3E7" stroke-width="1"/>
@@ -52,31 +52,31 @@
 <text x="80.00" y="462.88" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">3</text>
 <line x1="88.00" y1="399.83" x2="516.00" y2="399.83" stroke="#D9E3E7" stroke-width="1"/>
 <text x="80.00" y="403.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">4</text>
-<rect x="96.57" y="443.11" width="20.00" height="192.89" rx="2" fill="#8DB4FF"/>
+<rect x="96.57" y="443.11" width="20.00" height="192.89" rx="2" fill="#E8780A"/>
 <rect x="118.57" y="440.20" width="20.00" height="195.80" rx="2" fill="#0866FF"/>
 <text x="128.57" y="435.20" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">3.32</text>
 <text x="118.57" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Mon</text>
-<rect x="157.71" y="455.83" width="20.00" height="180.17" rx="2" fill="#8DB4FF"/>
+<rect x="157.71" y="455.83" width="20.00" height="180.17" rx="2" fill="#E8780A"/>
 <rect x="179.71" y="453.68" width="20.00" height="182.32" rx="2" fill="#0866FF"/>
 <text x="189.71" y="448.68" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">3.09</text>
 <text x="179.71" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Tue</text>
-<rect x="218.86" y="456.34" width="20.00" height="179.66" rx="2" fill="#8DB4FF"/>
+<rect x="218.86" y="456.34" width="20.00" height="179.66" rx="2" fill="#E8780A"/>
 <rect x="240.86" y="453.73" width="20.00" height="182.27" rx="2" fill="#0866FF"/>
 <text x="250.86" y="448.73" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">3.09</text>
 <text x="240.86" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Wed</text>
-<rect x="280.00" y="446.00" width="20.00" height="190.00" rx="2" fill="#8DB4FF"/>
+<rect x="280.00" y="446.00" width="20.00" height="190.00" rx="2" fill="#E8780A"/>
 <rect x="302.00" y="443.74" width="20.00" height="192.26" rx="2" fill="#0866FF"/>
 <text x="312.00" y="438.74" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">3.26</text>
 <text x="302.00" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Thu</text>
-<rect x="341.14" y="442.63" width="20.00" height="193.37" rx="2" fill="#8DB4FF"/>
+<rect x="341.14" y="442.63" width="20.00" height="193.37" rx="2" fill="#E8780A"/>
 <rect x="363.14" y="440.38" width="20.00" height="195.62" rx="2" fill="#0866FF"/>
 <text x="373.14" y="435.38" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">3.31</text>
 <text x="363.14" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Fri</text>
-<rect x="402.29" y="590.22" width="20.00" height="45.78" rx="2" fill="#8DB4FF"/>
+<rect x="402.29" y="590.22" width="20.00" height="45.78" rx="2" fill="#E8780A"/>
 <rect x="424.29" y="589.54" width="20.00" height="46.46" rx="2" fill="#0866FF"/>
 <text x="434.29" y="584.54" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">0.79</text>
 <text x="424.29" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Sat</text>
-<rect x="463.43" y="563.70" width="20.00" height="72.30" rx="2" fill="#8DB4FF"/>
+<rect x="463.43" y="563.70" width="20.00" height="72.30" rx="2" fill="#E8780A"/>
 <rect x="485.43" y="564.38" width="20.00" height="71.62" rx="2" fill="#0866FF"/>
 <text x="495.43" y="559.38" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">1.21</text>
 <text x="485.43" y="653.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Sun</text>
@@ -85,12 +85,12 @@
 <rect x="557.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="575.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">02 The hours of the day repeat in July</text>
 <text x="575.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of a day&#x27;s payments in each hour (UTC), all sender countries together.</text>
-<rect x="575.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
-<text x="591.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Before July</text>
-<rect x="671.53" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="687.53" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
-<rect x="727.76" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="743.76" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If every hour were equal</text>
+<rect x="575.00" y="362.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="591.00" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: before July</text>
+<rect x="722.95" y="362.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="738.95" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<rect x="779.18" y="362.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="795.18" y="371.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">If every hour were equal</text>
 <rect x="599.00" y="399.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
 <rect x="817.09" y="399.83" width="102.87" height="214.17" rx="0" fill="#E9F4F6"/>
 <line x1="605.00" y1="614.00" x2="1023.00" y2="614.00" stroke="#D9E3E7" stroke-width="1"/>
@@ -102,7 +102,7 @@
 <line x1="605.00" y1="430.43" x2="1023.00" y2="430.43" stroke="#D9E3E7" stroke-width="1"/>
 <text x="597.00" y="434.43" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">6%</text>
 <line x1="605.00" y1="486.52" x2="1023.00" y2="486.52" stroke="#A3B1C6" stroke-width="2" stroke-dasharray="5 4"/>
-<polyline points="605.00,519.91 623.17,535.19 641.35,542.89 659.52,547.47 677.70,545.72 695.87,519.68 714.04,464.55 732.22,460.20 750.39,470.92 768.57,470.69 786.74,478.34 804.91,481.82 823.09,443.99 841.26,459.72 859.43,460.20 877.61,434.63 895.78,439.46 913.96,446.00 932.13,457.31 950.30,485.11 968.48,501.55 986.65,502.32 1004.83,511.69 1023.00,497.10" fill="none" stroke="#8DB4FF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="605.00,519.91 623.17,535.19 641.35,542.89 659.52,547.47 677.70,545.72 695.87,519.68 714.04,464.55 732.22,460.20 750.39,470.92 768.57,470.69 786.74,478.34 804.91,481.82 823.09,443.99 841.26,459.72 859.43,460.20 877.61,434.63 895.78,439.46 913.96,446.00 932.13,457.31 950.30,485.11 968.48,501.55 986.65,502.32 1004.83,511.69 1023.00,497.10" fill="none" stroke="#E8780A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="605.00,519.67 623.17,534.63 641.35,542.43 659.52,547.30 677.70,544.53 695.87,519.38 714.04,463.91 732.22,460.46 750.39,471.11 768.57,471.09 786.74,479.50 804.91,480.91 823.09,444.28 841.26,459.38 859.43,460.36 877.61,434.61 895.78,438.75 913.96,445.96 932.13,457.62 950.30,485.21 968.48,501.17 986.65,502.95 1004.83,512.60 1023.00,498.67" fill="none" stroke="#0866FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="605.00" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">00:00</text>
 <text x="714.04" y="631.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">06:00</text>

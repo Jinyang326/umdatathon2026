@@ -38,7 +38,7 @@ def scatter(s, x, y, w, h, pts, lim):
     sa, sb = ch.plots[0].series
     sa.format.line.fill.background(); sa.marker.style = XL_MARKER_STYLE.CIRCLE; sa.marker.size = 5
     sa.marker.format.fill.solid(); sa.marker.format.fill.fore_color.rgb = RGBColor.from_string(BLUE); sa.marker.format.line.fill.background()
-    sb.marker.style = XL_MARKER_STYLE.NONE; sb.format.line.color.rgb = RGBColor.from_string(GREY); sb.format.line.width = Pt(1.25)
+    sb.marker.style = XL_MARKER_STYLE.NONE; sb.format.line.color.rgb = RGBColor.from_string(ORANGE); sb.format.line.width = Pt(1.75)
     for ax in (ch.value_axis, ch.category_axis):
         ax.minimum_scale, ax.maximum_scale, ax.major_unit = 0, lim, 10; ax.has_major_gridlines = True
         ax.major_gridlines.format.line.color.rgb = RGBColor.from_string(RULE); ax.tick_labels.number_format = '0"%"'; ax.tick_labels.number_format_is_linked = False
@@ -208,7 +208,7 @@ f1 = lambda v: '100%' if v == 100 else f'{v:.1f}%'
 def r_c1(s, x, y, w, h):
     act = [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']) for g in G]
     rnd = [100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more']) for g in G]
-    bars(s, x, y, w, h, NAMES, [('Actual', act, BLUE), ('Baseline: type drawn at random', rnd, GREY)], [[f1(v) for v in act], [f1(v) for v in rnd]], vmax=122, gap=40)
+    bars(s, x, y, w, h, NAMES[:-1] + ['First + last bank (the rule)'], [('Actual', act, BLUE, {4: ORANGE}), ('Baseline: type drawn at random', rnd, GREY)], [[f1(v) for v in act], [f1(v) for v in rnd]], vmax=122, gap=40)
 def r_c2(s, x, y, w, h):
     bars(s, x, y, w, h, ["The pair's type before July", 'Baseline: always "Indirect"'], [('Share right', [100, P.JT['always_indirect_percent']], GREY, {0: ORANGE})],
          [['100%', f"{P.JT['always_indirect_percent']}%"]], vmax=122, legend=False, gap=70)
@@ -257,7 +257,7 @@ def currency_slide():
                 ['holds'], 'home currencies learned before July',
                 [('Only a change of currency zone gives the recorded number', f"Share right, {C['payments_three_banks_or_more']:,} payments with three banks or more. Whole file.", c_c1),
                  (f"Each country keeps its habit for other currencies: correlation {P.HAB['correlation']:.2f}",
-                  f"Share in another currency, by country of the first bank ({P.HAB['countries']} dots). Line: the same share in both periods.", c_c2)],
+                  f"Share in another currency, by country of the first bank ({P.HAB['countries']} dots). Orange line: the rule, the same share in both periods.", c_c2)],
                 c_strip,
                 'Each bank holds its home currency, so money converts only on entering another zone; a border inside the euro area adds none (ECB, n.d.). **Alternative ruled out:** a conversion at every border '
                 f"({dict(P.expl)['Each country border adds one conversion']}% right).",

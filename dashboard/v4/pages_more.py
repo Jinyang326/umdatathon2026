@@ -29,9 +29,9 @@ def stays(role, attr):
 def pa_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Customer type and country never change; the bank and the text can',
                    'Share of accounts seen at least twice with no change. Whole file.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Sender accounts'), (LIGHT_B, 'Receiver accounts')])
-    gs = [(name, [stays(SND, a), stays(RCV, a)]) for name, a in (('Customer type', 'type'), ('Country named in the details', 'country'),
-                                                                 ('Bank of the customer', 'bank'), ('Exact text of the details', 'details'))]
+    legend(p, x, y + 12, [(ORANGE, 'The rule: sender'), (LIGHT_O, 'receiver'), (BLUE, 'The file: sender'), (LIGHT_B, 'receiver')], 11.5)
+    gs = [(name, [stays(SND, a), stays(RCV, a)], 'the rule' if a in ('type', 'country') else None, (ORANGE, LIGHT_O) if a in ('type', 'country') else None)
+          for name, a in (('Customer type', 'type'), ('Country named in the details', 'country'), ('Bank of the customer', 'bank'), ('Exact text of the details', 'details'))]
     pair_bars(p, x, y + 28, w - 36, gs, (BLUE, LIGHT_B), pitch=62, bar=13, fmt=pct)
     caption(p, x0, y0, w, h, f'{PA.n_sender:,} sender and {PA.n_receiver:,} receiver accounts seen at least twice. The **text** of the details is the contrast: it changes.', 2)
 
@@ -48,12 +48,12 @@ def pa_chart2(p, x0, y0, w, h):
 def pa_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  Only receiver numbers that are not IBANs appear at more than one bank',
                    'Accounts seen twice or more that appear at several banks.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual')])
+    legend(p, x, y + 12, [(ORANGE, 'The rule: never at more than one bank'), (BLUE, 'Receiver numbers that are not IBANs')])
     rows = []
     for name, role, kind in (('Receiver, other account number', RCV, PA.OTHER_FORM), ('Receiver, IBAN', RCV, PA.IBAN),
                              ('Sender, other account number', SND, PA.OTHER_FORM), ('Sender, IBAN', SND, PA.IBAN)):
         r = PA.form[role, kind]; v = 100 * r['bank_conflicting_keys'] / r['repeated_keys']
-        rows.append((name, v, pct(v), BLUE, f"{r['bank_conflicting_keys']:,} of {r['repeated_keys']:,}"))
+        rows.append((name, v, pct(v), BLUE if (role, kind) == (RCV, PA.OTHER_FORM) else ORANGE, f"{r['bank_conflicting_keys']:,} of {r['repeated_keys']:,}"))
     hbars(p, x, y + 30, w - 36, rows, 30, pitch=58, bar=18)
     bj = PA.bank_july
     caption(p, x0, y0, w, h, f"In July the account's earlier bank is right for {100 * bj['matches'] / bj['eligible_predictions']:.1f}% of receiver records "
@@ -84,9 +84,9 @@ PD = NM.party_details(SRC2)
 def pd_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, "01  The sender's details name its bank's country; the receiver's do not",
                    'Details that name one country, by the country named.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Baseline: countries paired by chance')])
+    legend(p, x, y + 12, [(ORANGE, 'The rule'), (BLUE, 'Actual'), (SOFT, 'Baseline: countries paired by chance')])
     r_own = 100 * PD.r_match / PD.r_scope; r_snd = 100 * PD.r_sender_bank / PD.r_scope
-    yy = hbars(p, x, y + 30, w - 36, [("Sender details: the country of the sender's bank", 100, '100%', BLUE)], pitch=62, bar=14)
+    yy = hbars(p, x, y + 30, w - 36, [("Sender details: the country of the sender's bank", 100, '100%', ORANGE)], pitch=62, bar=14)
     pair_bars(p, x, yy, w - 36, [("Receiver details: the country of the receiver's bank", [r_own, PD.chance]),
                                  ("Receiver details: the country of the sender's bank", [r_snd, PD.chance_sender])],
               (BLUE, SOFT), pitch=70, bar=14, fmt=pct)
@@ -150,9 +150,9 @@ TI = NM.time(SRC2)
 def ti_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, f"01  Every weekday is about {TI.W['july']:.1f} times a weekend day",
                    'Payments per day; 1 = an average weekend day.', 1)
-    legend(p, x, y + 12, [(LIGHT_B, 'Before July (8 weeks)'), (BLUE, 'July (4 weeks)'), (SOFT, 'Weekend day = 1')], 11.5)
+    legend(p, x, y + 12, [(ORANGE, 'The rule: before July (8 weeks)'), (BLUE, 'July (4 weeks)'), (SOFT, 'Weekend day = 1')], 11.5)
     left, right, top, bottom = x + 22, x0 + w - 18, y + 40, y0 + h - 60
-    Y = vbars(p, left, right, top, bottom, [d[:3] for d in TI.DAYS], [(LIGHT_B, TI.before), (BLUE, TI.july)], 4, (0, 1, 2, 3, 4), str, bar=20,
+    Y = vbars(p, left, right, top, bottom, [d[:3] for d in TI.DAYS], [(ORANGE, TI.before), (BLUE, TI.july)], 4, (0, 1, 2, 3, 4), str, bar=20,
               label=lambda v: f'{v:.2f}', label_series=(1,))
     p.line(left, Y(1), right, Y(1), SOFT, 2, [5, 4])
     jw = TI.july_weeks
@@ -161,13 +161,13 @@ def ti_chart1(p, x0, y0, w, h):
 def ti_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '02  The hours of the day repeat in July',
                    "Share of a day's payments in each hour (UTC), all sender countries together.", 1)
-    legend(p, x, y + 12, [(LIGHT_B, 'Before July'), (BLUE, 'July'), (SOFT, 'If every hour were equal')], 11.5)
+    legend(p, x, y + 12, [(ORANGE, 'The rule: before July'), (BLUE, 'July'), (SOFT, 'If every hour were equal')], 11.5)
     left, right, top, bottom = x + 30, x0 + w - 20, y + 40, y0 + h - 82
     X = lambda hr: left + (right - left) * hr / 23; Y = lambda v: bottom - (bottom - top) * v / 7
     for a, b in ((0, 5), (12, 17)): p.box(X(a) - 6, top, X(b) - X(a) + 12, bottom - top, LIGHT)
     axis_y(p, left, right, Y, (0, 2, 4, 6), lambda t: f'{t}%')
     p.line(left, Y(100 / 24), right, Y(100 / 24), SOFT, 2, [5, 4])
-    p.poly([(X(i), Y(v)) for i, v in enumerate(TI.share_of_day('before_july_per_hour'))], LIGHT_B, 7)
+    p.poly([(X(i), Y(v)) for i, v in enumerate(TI.share_of_day('before_july_per_hour'))], ORANGE, 5)
     p.poly([(X(i), Y(v)) for i, v in enumerate(TI.share_of_day('july_per_hour'))], BLUE, 2)
     for hr in (0, 6, 12, 18, 23): text(p, X(hr), bottom + 17, f'{hr:02d}:00', 11, GREY_T, anchor='middle')
     text(p, (X(0) + X(5)) / 2, top + 14, '00:00 to 06:00', 10.5, GREY_T, True, 'middle'); text(p, (X(12) + X(17)) / 2, top + 14, '12:00 to 18:00', 10.5, GREY_T, True, 'middle')
@@ -233,21 +233,21 @@ def in_chart1(p, x0, y0, w, h):
 def in_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '02  The two ends are independent, and July repeats the share',
                    'Share of payments without a label. The two groups use different scales.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Comparison')])
+    legend(p, x, y + 12, [(BLUE, 'Actual'), (ORANGE, 'The rule: before July; both: independent ends')])
     yy = pair_bars(p, x, y + 32, w - 36, [('Both banks missing: actual, and if the ends were independent', [IN.both, IN.independent])],
-                   (BLUE, SOFT), pitch=74, bar=16, fmt=lambda v: f'{v:.3f}%', ceiling=0.3)
+                   (BLUE, ORANGE), pitch=74, bar=16, fmt=lambda v: f'{v:.3f}%', ceiling=0.3)
     pair_bars(p, x, yy + 6, w - 36, [("Sender's bank missing: July, and before July", [IN.july_s, IN.before_s]),
                                      ("Receiver's bank missing: July, and before July", [IN.july_r, IN.before_r])],
-              (BLUE, SOFT), pitch=74, bar=16, fmt=lambda v: f'{v:.2f}%', ceiling=6)
+              (BLUE, ORANGE), pitch=74, bar=16, fmt=lambda v: f'{v:.2f}%', ceiling=6)
     caption(p, x0, y0, w, h, f"When the sender's bank is missing, the route starts at a bank in another country in {IN.N['route_starts_in_another_country_percent']}% of payments.", 2)
 
 def in_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, "03  A scam payment always reaches the receiver's bank",
                    "Payments missing the receiver's bank, by label.", 1)
-    legend(p, x, y + 12, [(BLUE, 'Scam labels'), (SOFT, 'Other labels and no label')])
+    legend(p, x, y + 12, [(ORANGE, 'The rule: never missing for a scam'), (SOFT, 'Other labels and no label')])
     order = ['No anomaly label', 'Typing mistake', 'Duplicate payment', 'Customer recall', 'Romance scam', 'CEO scam', 'Account replacement scam']
     lab = {r[0]: r for r in IN.labels}
-    rows = [(nm, 100 * lab[nm][3] / lab[nm][1], pct(100 * lab[nm][3] / lab[nm][1]), BLUE if 'scam' in nm else SOFT, f"{lab[nm][3]:,} of {lab[nm][1]:,}") for nm in order]
+    rows = [(nm, 100 * lab[nm][3] / lab[nm][1], pct(100 * lab[nm][3] / lab[nm][1]), ORANGE if 'scam' in nm else SOFT, f"{lab[nm][3]:,} of {lab[nm][1]:,}") for nm in order]
     hbars(p, x, y + 28, w - 36, rows, 8, pitch=38.5, bar=11, name_size=11.5)
     caption(p, x0, y0, w, h, f"At the usual share, about {IN.expected_scam} of {IN.n_scam:,} scam payments would miss it.", 1)
 
@@ -284,10 +284,10 @@ accident = AN.accident
 def a2_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, f"01  Round amounts are chosen: {100 * float(r_usd['real']):.1f}% against {accident}% by accident",
                    'Share of July payments of 100 US dollars or more that are a round amount in their own currency, such as 1,000 or 5,000.', 2)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Baseline: amounts not chosen round')])
-    pair_bars(p, x, y + 32, w - 36, [('US dollar payments', [100 * float(r_usd['real']), accident], f"{int(r_usd['real_n']):,} payments"),
-                                     ('Other currencies, converted back at the rate of the day', [100 * float(r_oth['real']), accident], f"{int(r_oth['real_n']):,}")],
-              (BLUE, SOFT), pitch=96, bar=26, fmt=lambda v: f'{v:.1f}%', ceiling=16)
+    legend(p, x, y + 12, [(BLUE, 'Actual'), (ORANGE, 'Rebuilt from the rules'), (SOFT, 'Baseline: amounts not chosen round')], 11.5)
+    pair_bars(p, x, y + 32, w - 36, [('US dollar payments', [100 * float(r_usd['real']), 100 * float(r_usd['generated']), accident], f"{int(r_usd['real_n']):,} payments"),
+                                     ('Other currencies, converted back at the rate of the day', [100 * float(r_oth['real']), 100 * float(r_oth['generated']), accident], f"{int(r_oth['real_n']):,}")],
+              (BLUE, ORANGE, SOFT), pitch=98, bar=18, fmt=lambda v: f'{v:.1f}%', ceiling=16)
     caption(p, x0, y0, w, h, f"**Round amount** = one digit followed only by zeros. US dollar payments with no cents: {100 * float(r_whole['real']):.1f}%.", 2)
 
 def a2_chart2(p, x0, y0, w, h):
@@ -334,12 +334,12 @@ SC = NM.scams(SRC2)
 def sc_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Scam money goes back to accounts that received scam money before',
                    f'July payments paid to the {SC.N["pool_accounts_before_july"]} accounts listed before July.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Scam labels'), (SOFT, 'Other labels and no label')])
+    legend(p, x, y + 12, [(ORANGE, 'The rule flags them: scam labels'), (SOFT, 'Other labels and no label')])
     pool = {r[0]: r for r in SC.pool}
     errs = ('Typing mistake', 'Duplicate payment', 'Customer recall')
     pool['Payment errors (typing, duplicate, recall)'] = ['', sum(pool[k][1] for k in errs), sum(pool[k][2] for k in errs)]
     order = ['Romance scam', 'CEO scam', 'Account replacement scam', 'Payment errors (typing, duplicate, recall)', 'No anomaly label']
-    rows = [(nm, 100 * pool[nm][2] / pool[nm][1], pct(100 * pool[nm][2] / pool[nm][1]), BLUE if nm in SC.SCAMS else SOFT, f"{pool[nm][2]:,} of {pool[nm][1]:,}") for nm in order]
+    rows = [(nm, 100 * pool[nm][2] / pool[nm][1], pct(100 * pool[nm][2] / pool[nm][1]), ORANGE if nm in SC.SCAMS else SOFT, f"{pool[nm][2]:,} of {pool[nm][1]:,}") for nm in order]
     hbars(p, x, y + 30, w - 36, rows, 80, pitch=46, bar=13)
     caption(p, x0, y0, w, h, f"{SC.accounts_shared} of the {SC.accounts_all:,} accounts that ever received scam money were paid by **two or three scam types**.", 2)
 
@@ -351,7 +351,9 @@ def sc_chart2(p, x0, y0, w, h):
     yy = y + 46; track = w - 36
     for name in SC.SCAMS + ('No anomaly label',):
         n, *counts = SC.types[name]
-        end = text(p, x, yy + 12, name, 12, NAVY, True); text(p, end + 8, yy + 12, f'{n:,} payments', 11, GREY_T)
+        end = text(p, x, yy + 12, name, 12, NAVY, True); end = text(p, end + 8, yy + 12, f'{n:,} payments', 11, GREY_T)
+        rule = {'Romance scam': 'the rule: the sender is always an individual', 'CEO scam': 'the rule: the sender is always a business'}.get(name)
+        if rule: text(p, end + 8, yy + 12, rule, 11, ORANGE, True, fit=x + track - end - 8)
         at = x
         for (_, col, ink), k in zip(parts, counts):
             if k == 0: continue

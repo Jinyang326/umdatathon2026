@@ -64,3 +64,4 @@ The outside sources were read again on 18 November 2026. They only explain a rul
 - Legends: "baseline" replaces "simpler guess"; comparisons are named "Baseline:" or "Rival:". On Time 03 each country's own pattern is a grey rival.
 - Payment errors: the Irish Times example states only what the article says.
 - Order: Time now follows Amounts II, as on the Overview and in the slides. The PDF carries a title and the team as author.
+- Our rule is drawn in orange on every chart (orange: the rule or its prediction; blue: the file, light blue its second series; grey: baseline, rival or comparison). On Amounts II 01 the amounts rebuilt from the rules are added.

@@ -69,10 +69,11 @@ def hbars(p, x, y, w, rows, ceiling=100, pitch=46, bar=16, name_size=12):
 def pair_bars(p, x, y, w, groups, cols, pitch=64, bar=14, fmt=lambda v: f'{v:.1f}%', ceiling=100):
     """groups: (name, [value per series][, note]). Two or more thin bars per group, one colour per series."""
     track = w - 58
-    for name, vals, *note in groups:
+    for name, vals, *rest in groups:
+        note = rest[:1]; gcols = rest[1] if len(rest) > 1 and rest[1] else cols     # a group may carry its own colours
         end = text(p, x, y + 11, name, 12, NAVY, True, fit=w)
         if note and note[0]: text(p, end + 8, y + 11, note[0], 11, ORANGE if note[0].startswith('the rule') else GREY_T, note[0].startswith('the rule'), fit=x + w - end - 8)
-        for k, (v, col) in enumerate(zip(vals, cols)):
+        for k, (v, col) in enumerate(zip(vals, gcols)):
             by = y + 18 + k * (bar + 3); ln = max(track * v / ceiling, 2)
             p.box(x, by, ln, bar, col, 3); text(p, x + ln + 7, by + bar - 2.5, fmt(v), 11.5, NAVY, True)
         y += pitch

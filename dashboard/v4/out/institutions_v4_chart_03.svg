@@ -2,10 +2,10 @@
 <rect x="0.00" y="0.00" width="486.00" height="404.00" rx="0" fill="#FFFFFF"/>
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 A scam payment always reaches the receiver&#x27;s bank</text>
 <text x="18.00" y="50.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Payments missing the receiver&#x27;s bank, by label.</text>
-<rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Scam labels</text>
-<rect x="120.08" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="136.08" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
+<rect x="18.00" y="70.83" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: never missing for a scam</text>
+<rect x="243.74" y="70.83" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="259.74" y="79.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Other labels and no label</text>
 <text x="18.00" y="106.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">No anomaly label</text>
 <text x="128.81" y="106.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">496,660 of 9,992,994</text>
 <rect x="18.00" y="112.83" width="253.70" height="11.00" rx="3" fill="#A3B1C6"/>
@@ -24,15 +24,15 @@
 <text x="266.54" y="235.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">4.7%</text>
 <text x="18.00" y="260.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
 <text x="117.71" y="260.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 2,476</text>
-<rect x="18.00" y="266.83" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
+<rect x="18.00" y="266.83" width="2.00" height="11.00" rx="3" fill="#E8780A"/>
 <text x="27.00" y="274.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
 <text x="18.00" y="299.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
 <text x="88.53" y="299.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 945</text>
-<rect x="18.00" y="305.33" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
+<rect x="18.00" y="305.33" width="2.00" height="11.00" rx="3" fill="#E8780A"/>
 <text x="27.00" y="312.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
 <text x="18.00" y="337.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">Account replacement scam</text>
 <text x="188.56" y="337.83" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">0 of 649</text>
-<rect x="18.00" y="343.83" width="2.00" height="11.00" rx="3" fill="#0866FF"/>
+<rect x="18.00" y="343.83" width="2.00" height="11.00" rx="3" fill="#E8780A"/>
 <text x="27.00" y="351.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0%</text>
 <text x="18.00" y="390.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">At the usual share, about 202 of 4,070 scam payments would miss it.</text>
 </svg>

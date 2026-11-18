@@ -77,9 +77,9 @@ NAMES = ['First bank alone', 'Last bank alone', 'First and second bank', "The tw
 def r_chart1(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '01  Only the pair of first and last bank never mixes the two types',
                    'Groups holding one type only; three banks or more, whole file.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (SOFT, 'Baseline: type drawn at random')])
+    legend(p, x, y + 12, [(ORANGE, 'The rule'), (BLUE, 'Actual'), (SOFT, 'Baseline: type drawn at random')])
     gs = [(nm, [100 * (1 - g['groups_with_both_types'] / g['groups_with_two_payments_or_more']), 100 * (1 - g['expected_if_random'] / g['groups_with_two_payments_or_more'])],
-           'the rule' if nm == NAMES[-1] else f"{g['groups_with_two_payments_or_more']:,} groups") for nm, g in zip(NAMES, groups)]
+           'the rule' if nm == NAMES[-1] else f"{g['groups_with_two_payments_or_more']:,} groups", (ORANGE, SOFT) if nm == NAMES[-1] else None) for nm, g in zip(NAMES, groups)]
     pair_bars(p, x, y + 30, w - 36, gs, (BLUE, SOFT), pitch=50, bar=11, fmt=lambda v: '100%' if v == 100 else f'{v:.1f}%')
     caption(p, x0, y0, w, h, 'Every other grouping leaves groups with **both types**.', 1)
 
@@ -159,14 +159,14 @@ def c_chart2(p, x0, y0, w, h):
 def c_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, f"03  Each country keeps its habit for other currencies: correlation {HAB['correlation']:.2f}",
                    f"Share of payments in another currency, by country of the first bank ({HAB['countries']} countries): before July against July.", 2)
-    legend(p, x, y + 12, [(BLUE, 'One country'), (SOFT, 'The same share in both periods')], 11.5)
+    legend(p, x, y + 12, [(BLUE, 'One country'), (ORANGE, 'The rule: the same share in both periods')], 11.5)
     left, right, top, bottom = x + 34, x0 + w - 24, y + 34, y0 + h - 46
     lim = 30
     X = lambda v: left + (right - left) * v / lim; Y = lambda v: bottom - (bottom - top) * v / lim
     for t in (0, 10, 20, 30):
         p.line(left, Y(t), right, Y(t), RULE, 1); text(p, left - 8, Y(t) + 4, f'{t}%', 11, GREY_T, anchor='end')
         text(p, X(t), bottom + 16, f'{t}%', 11, GREY_T, anchor='middle')
-    p.line(X(0), Y(0), X(lim), Y(lim), SOFT, 1.5)
+    p.line(X(0), Y(0), X(lim), Y(lim), ORANGE, 2)
     for r in HAB['rows']: p.dot(X(100 * r['before']), Y(100 * r['july']), 3.2, BLUE, WHITE)
     text(p, left + 8, top + 4, 'July', 11, GREY_T, True); text(p, right, bottom + 32, 'Before July', 11, GREY_T, True, 'end')
 
@@ -221,12 +221,12 @@ def a_chart2(p, x0, y0, w, h):
 def a_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  The country sets the level, not the currency: the euro countries run from 54 to 3,075 US dollars',
                    'Typical amount between two individuals, by country of the sender\'s bank (US dollars, log scale).')
-    legend(p, x, y + 12, [(SOFT, f"{len(all_usd)} sender countries"), (BLUE, f"{len(euro)} euro countries")])
+    legend(p, x, y + 12, [(ORANGE, f"The rule: {len(all_usd)} country levels"), (BLUE, f"{len(euro)} euro countries")])
     left, right = x + 6, x0 + w - 24
     lo, hi = 1, 10000; X = lambda v: left + (right - left) * math.log10(v / lo) / math.log10(hi / lo)
     ya, ye = y + 76, y + 156
     text(p, x, ya - 22, 'All sender countries', 11.5, NAVY, True); text(p, x, ye - 22, 'Countries that use the euro', 11.5, NAVY, True)
-    for v in all_usd: p.line(X(v), ya - 9, X(v), ya + 9, SOFT, 1.4)
+    for v in all_usd: p.line(X(v), ya - 9, X(v), ya + 9, ORANGE, 1.4)
     for e in euro: p.dot(X(e['typical_usd']), ye, 5, BLUE)
     p.line(left, ye + 34, right, ye + 34, RULE, 1)
     for v, lab in ((1, '1'), (10, '10'), (100, '100'), (1000, '1,000'), (10000, '10,000')):

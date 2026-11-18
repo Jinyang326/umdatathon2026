@@ -3,19 +3,25 @@
 <text x="18.00" y="29.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">01 Customer type and country never change; the bank and</text>
 <text x="18.00" y="49.50" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">the text can</text>
 <text x="18.00" y="71.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Share of accounts seen at least twice with no change. Whole file.</text>
-<rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
-<text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Sender accounts</text>
-<rect x="145.81" y="91.33" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
-<text x="161.81" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Receiver accounts</text>
+<rect x="18.00" y="91.33" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="34.00" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: sender</text>
+<rect x="143.02" y="91.33" width="10.00" height="10.00" rx="0" fill="#F3C08A"/>
+<text x="159.02" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">receiver</text>
+<rect x="221.48" y="91.33" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
+<text x="237.48" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The file: sender</text>
+<rect x="341.64" y="91.33" width="10.00" height="10.00" rx="0" fill="#8DB4FF"/>
+<text x="357.64" y="100.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">receiver</text>
 <text x="18.00" y="127.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Customer type</text>
-<rect x="18.00" y="134.33" width="392.00" height="13.00" rx="3" fill="#0866FF"/>
+<text x="117.02" y="127.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule</text>
+<rect x="18.00" y="134.33" width="392.00" height="13.00" rx="3" fill="#E8780A"/>
 <text x="417.00" y="144.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
-<rect x="18.00" y="150.33" width="392.00" height="13.00" rx="3" fill="#8DB4FF"/>
+<rect x="18.00" y="150.33" width="392.00" height="13.00" rx="3" fill="#F3C08A"/>
 <text x="417.00" y="160.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
 <text x="18.00" y="189.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Country named in the details</text>
-<rect x="18.00" y="196.33" width="392.00" height="13.00" rx="3" fill="#0866FF"/>
+<text x="204.41" y="189.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule</text>
+<rect x="18.00" y="196.33" width="392.00" height="13.00" rx="3" fill="#E8780A"/>
 <text x="417.00" y="206.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
-<rect x="18.00" y="212.33" width="392.00" height="13.00" rx="3" fill="#8DB4FF"/>
+<rect x="18.00" y="212.33" width="392.00" height="13.00" rx="3" fill="#F3C08A"/>
 <text x="417.00" y="222.83" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">100%</text>
 <text x="18.00" y="251.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Bank of the customer</text>
 <rect x="18.00" y="258.33" width="392.00" height="13.00" rx="3" fill="#0866FF"/>

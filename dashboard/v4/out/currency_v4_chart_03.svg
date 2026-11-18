@@ -6,8 +6,8 @@
 <text x="18.00" y="88.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">countries): before July against July.</text>
 <rect x="18.00" y="108.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="34.00" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">One country</text>
-<rect x="120.09" y="108.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="136.09" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The same share in both periods</text>
+<rect x="120.09" y="108.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="136.09" y="117.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">The rule: the same share in both periods</text>
 <line x1="52.00" y1="358.00" x2="462.00" y2="358.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="44.00" y="362.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">0%</text>
 <text x="52.00" y="374.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">0%</text>
@@ -20,7 +20,7 @@
 <line x1="52.00" y1="139.67" x2="462.00" y2="139.67" stroke="#D9E3E7" stroke-width="1"/>
 <text x="44.00" y="143.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="end">30%</text>
 <text x="462.00" y="374.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">30%</text>
-<line x1="52.00" y1="358.00" x2="462.00" y2="139.67" stroke="#A3B1C6" stroke-width="1.5"/>
+<line x1="52.00" y1="358.00" x2="462.00" y2="139.67" stroke="#E8780A" stroke-width="2"/>
 <circle cx="213.38" cy="272.94" r="3.2" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
 <circle cx="155.99" cy="302.07" r="3.2" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>
 <circle cx="148.42" cy="304.74" r="3.2" fill="#0866FF" stroke="#FFFFFF" stroke-width="1.5"/>

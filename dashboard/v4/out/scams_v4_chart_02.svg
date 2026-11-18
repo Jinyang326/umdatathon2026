@@ -13,12 +13,14 @@
 <text x="188.21" y="118.33" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Business to business</text>
 <text x="18.00" y="146.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Romance scam</text>
 <text x="121.38" y="146.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">2,476 payments</text>
+<text x="214.77" y="146.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule: the sender is always an individual</text>
 <rect x="18.00" y="153.33" width="329.14" height="22.00" rx="0" fill="#0866FF"/>
 <text x="182.57" y="168.83" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">73%</text>
 <rect x="347.14" y="153.33" width="120.86" height="22.00" rx="0" fill="#8DB4FF"/>
 <text x="407.57" y="168.83" font-family="Arial, sans-serif" font-size="12" fill="#142D4E" font-weight="700" text-anchor="middle">27%</text>
 <text x="18.00" y="203.33" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">CEO scam</text>
 <text x="91.03" y="203.33" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">945 payments</text>
+<text x="174.41" y="203.33" font-family="Arial, sans-serif" font-size="12" fill="#E8780A" font-weight="700" text-anchor="start">the rule: the sender is always a business</text>
 <rect x="18.00" y="210.33" width="325.24" height="22.00" rx="0" fill="#142D4E"/>
 <text x="180.62" y="225.83" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">72%</text>
 <rect x="343.24" y="210.33" width="124.76" height="22.00" rx="0" fill="#6F8FBF"/>

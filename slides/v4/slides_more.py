@@ -159,7 +159,7 @@ def parties_slide():
     def c2(s, x, y, w, h):
         rows = [(RCV_, f) for RCV_, f in ((PA.RECEIVER, PA.OTHER_FORM), (PA.RECEIVER, PA.IBAN), (PA.SENDER, PA.OTHER_FORM), (PA.SENDER, PA.IBAN))]
         v = [100 * PA.form[r]['bank_conflicting_keys'] / PA.form[r]['repeated_keys'] for r in rows]
-        one(s, x, y, w, h, ['Receiver, other number', 'Receiver, IBAN', 'Sender, other number', 'Sender, IBAN'], v, [BLUE] * 4, [pct(a) for a in v], 30)
+        one(s, x, y, w, h, ['Receiver, other number', 'Receiver, IBAN', 'Sender, other number', 'Sender, IBAN'], v, [BLUE, ORANGE, ORANGE, ORANGE], [pct(a) for a in v], 30)
     group_slide('Feature group  ·  Parties', f'An account keeps its customer type and its country: 0 changes in {PA.n_type:,} accounts',
                 'What stays fixed about a customer from one payment to the next?',
                 ['**1  Hypotheses.** An account keeps its customer type, its country and its bank; or these follow the bank.',
@@ -170,7 +170,7 @@ def parties_slide():
                 f"July receiver records of known accounts get the right country. Baseline, the bank's most common country: {PA.r_bank['match_percent']:.1f}%.",
                 ['exact', 'holds'], f'{PA.n_type:,} accounts',
                 [("In July the account, not its bank, gives the receiver's country", f"{PA.r_account['eligible']:,} July receiver records of accounts seen before July.", c1),
-                 ('Only receiver numbers that are not IBANs appear at more than one bank', 'Share of accounts seen at least twice. Whole file.', c2)],
+                 ('Only receiver numbers that are not IBANs appear at more than one bank', 'Accounts seen at least twice. Orange: the rule, never at two banks.', c2)],
                 chips_strip([('account', ACCENT), ('keeps type', ORANGE), ('keeps country', ORANGE)]),
                 'Each account number is one customer profile, made once; every payment copies its type and country. **Alternative ruled out:** the bank sets the country '
                 f"({PA.r_bank['match_percent']:.1f}% right).",
@@ -184,11 +184,11 @@ def party_details_slide():
         r_own = 100 * PD.r_match / PD.r_scope; r_snd = 100 * PD.r_sender_bank / PD.r_scope
         v = [100, r_own, PD.chance, r_snd, PD.chance_sender]
         one(s, x, y, w, h, ["Sender: its bank's country", "Receiver: its bank's country", 'Baseline: by chance', "Receiver: sender's bank country", 'Baseline: by chance'],
-            v, [BLUE, BLUE, GREY, BLUE, GREY], [pct(a) for a in v], 125, gap=45)
+            v, [ORANGE, BLUE, GREY, BLUE, GREY], [pct(a) for a in v], 125, gap=45)
     def c2(s, x, y, w, h):
         cuts = (32, 33, 34, 35)
         nm = [(PD.names['checked'] - PD.names[f'fit_cut_{c}']) / 1000 for c in cuts]; ad = [(PD.addresses['checked'] - PD.addresses[f'fit_cut_{c}']) / 1000 for c in cuts]
-        bars(s, x, y, w, h, [f'Cut after {c}' for c in cuts], [('Business names', nm, BLUE, {1: ORANGE}), ('Addresses', ad, LB, {1: ORANGE})],
+        bars(s, x, y, w, h, [f'Cut after {c}' + (' (the rule)' if c == 33 else '') for c in cuts], [('Business names', nm, BLUE, {1: ORANGE}), ('Addresses', ad, LB, {1: ORANGE})],
              [[f'{v:.1f}k' if v else '0' for v in nm], [f'{v:.1f}k' if v else '0' for v in ad]], vmax=66, gap=45)
     group_slide('Feature group  ·  Party details', f"A sender's details always name the country of its bank: {PD.s_match:,} of {PD.s_scope:,}",
                 'What do the name and address of a sender and a receiver tell about them?',
@@ -213,7 +213,7 @@ def party_details_slide():
 def time_slide():
     def c1(s, x, y, w, h):
         days = [d[:3] for d in TI.DAYS]
-        bars(s, x, y, w, h, days, [('Before July', TI.before, LB), ('July', TI.july, BLUE)], [[''] * 7, [f'{v:.2f}' for v in TI.july]], vmax=4.3, gap=35)
+        bars(s, x, y, w, h, days, [('Before July: the pattern of the rule', TI.before, ORANGE), ('July: the file', TI.july, BLUE)], [[''] * 7, [f'{v:.2f}' for v in TI.july]], vmax=4.3, gap=35)
     def c2(s, x, y, w, h):
         C = TI.C; keys = ['Global earlier profile', 'Shared template / within-day shift', 'Shared template / whole-week shift', 'Own earlier 168-slot profile']
         v = [C[k] for k in keys]
@@ -243,10 +243,10 @@ def institutions_slide():
         order = ['No anomaly label', 'Typing mistake', 'Duplicate payment', 'Customer recall', 'Romance scam', 'CEO scam', 'Account replacement scam']
         v = [100 * lab[n][3] / lab[n][1] for n in order]
         one(s, x, y, w, h, ['No label', 'Typing mistake', 'Duplicate', 'Customer recall', 'Romance scam', 'CEO scam', 'Account replacement'], v,
-            [GREY, GREY, GREY, GREY, BLUE, BLUE, BLUE], [pct(a) for a in v], 7.5, gap=40)
+            [GREY, GREY, GREY, GREY, ORANGE, ORANGE, ORANGE], [pct(a) for a in v], 7.5, gap=40)
     def c2(s, x, y, w, h):
         a = [IN.july_s, IN.july_r, IN.N['july_both_missing_percent']]; b = [IN.before_s, IN.before_r, IN.independent]
-        bars(s, x, y, w, h, ["Sender's bank", "Receiver's bank", 'Both banks (grey: if independent)'], [('July', a, BLUE), ('Before July', b, GREY)],
+        bars(s, x, y, w, h, ["Sender's bank", "Receiver's bank", 'Both banks'], [('July: the file', a, BLUE), ('The rule: before July; both: independent ends', b, ORANGE)],
              [[f'{v:.2f}%' if v > 1 else f'{v:.3f}%' for v in a], [f'{v:.2f}%' if v > 1 else f'{v:.3f}%' for v in b]], vmax=6.5, gap=45)
     group_slide('Feature group  ·  Institutions', "At each end, the customer's own bank is missing from 1 route in 20, at random, except for scams",
                 "Does every route start and end at the customers' own banks?",
@@ -257,7 +257,7 @@ def institutions_slide():
                 f'{IN.july_s:.2f}% and {IN.july_r:.2f}%',
                 f"of July payments miss the sender's and the receiver's bank (before July {IN.before_s:.2f}% and {IN.before_r:.2f}%). No scam payment misses the receiver's bank.",
                 ['holds', 'exact'], f'scams: 0 of {IN.n_scam:,}',
-                [("A scam payment always reaches the receiver's bank", "Share of payments whose route leaves out the receiver's bank, by label. Whole file.", c1),
+                [("A scam payment always reaches the receiver's bank", "Payments missing the receiver's bank, by label. Orange: the rule, never for a scam.", c1),
                  ('The two ends are independent, and July repeats the share', 'Share of payments without a label missing the bank.', c2)],
                 chips_strip([('each end: 1 in 20', ACCENT), ('scam: bank always kept', ORANGE)]),
                 "The record starts after the customer's bank hands the payment on, in a random 1 in 20; a scam needs its receiving bank. **Alternative ruled out:** some banks leave themselves out "
@@ -277,7 +277,7 @@ def scams_slide():
         order = ['Romance scam', 'CEO scam', 'Account replacement scam', 'Typing mistake', 'Duplicate payment', 'Customer recall', 'No anomaly label']
         v = [100 * pool[n][2] / pool[n][1] for n in order]
         one(s, x, y, w, h, ['Romance scam', 'CEO scam', 'Account replacement', 'Typing mistake', 'Duplicate', 'Customer recall', 'No label'], v,
-            [BLUE, BLUE, BLUE, GREY, GREY, GREY, GREY], [pct(a) for a in v], 85, gap=40)
+            [ORANGE, ORANGE, ORANGE, GREY, GREY, GREY, GREY], [pct(a) for a in v], 85, gap=40)
     group_slide('Feature group  ·  Scams', f'Scam money goes back to the same receiver accounts: {SC.pool_precision}% of July payments to them are scams',
                 'Which payments are scams, and how can a bank spot them?',
                 ['**1  Hypotheses.** Scams share receiver accounts; each scam type has its own kind of sender; a romance scam is a series.',
@@ -288,7 +288,7 @@ def scams_slide():
                 f'of flagged July payments are scams; baseline: all July payments. The list finds {SC.pool_share}% of July scams; the series rule {SC.series_found} of {SC.series_labelled} romance payments.',
                 ['holds', 'exact'], 'kind of sender: exact',
                 [('Flags from the rules are right far more often than the baselines', 'July: share of the flagged payments that carry a scam label.', c1),
-                 ('Scam payments go back to listed accounts; other payments almost never do', 'Share of July payments paid to a listed account, by label.', c2)],
+                 ('Scam payments go back to listed accounts; other payments almost never do', 'July payments paid to a listed account, by label. Orange: the rule flags them.', c2)],
                 chips_strip([('listed receiver', ORANGE), ('series × 1.5', ORANGE)]),
                 'A few mule accounts collect from many victims; romance scams hit individuals and CEO fraud businesses (UK Finance, 2026). **Alternative ruled out:** a new account for every scam '
                 f'({SC.pool_share}% of July scams go to a listed one).',

@@ -44,20 +44,26 @@
 <text x="66.00" y="380.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">their own currency, such as 1,000 or 5,000.</text>
 <rect x="66.00" y="400.67" width="10.00" height="10.00" rx="0" fill="#0866FF"/>
 <text x="82.00" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Actual</text>
-<rect x="134.74" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
-<text x="150.74" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: amounts not chosen round</text>
+<rect x="134.74" y="400.67" width="10.00" height="10.00" rx="0" fill="#E8780A"/>
+<text x="150.74" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Rebuilt from the rules</text>
+<rect x="287.54" y="400.67" width="10.00" height="10.00" rx="0" fill="#A3B1C6"/>
+<text x="303.54" y="409.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Baseline: amounts not chosen round</text>
 <text x="66.00" y="440.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">US dollar payments</text>
 <text x="195.37" y="440.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">473,880 payments</text>
-<rect x="66.00" y="447.67" width="324.33" height="26.00" rx="3" fill="#0866FF"/>
-<text x="397.33" y="471.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.2%</text>
-<rect x="66.00" y="476.67" width="4.90" height="26.00" rx="3" fill="#A3B1C6"/>
-<text x="77.90" y="500.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.2%</text>
-<text x="66.00" y="536.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Other currencies, converted back at the rate of the day</text>
-<text x="411.39" y="536.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">2,107,622</text>
-<rect x="66.00" y="543.67" width="318.91" height="26.00" rx="3" fill="#0866FF"/>
-<text x="391.91" y="567.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.0%</text>
-<rect x="66.00" y="572.67" width="4.90" height="26.00" rx="3" fill="#A3B1C6"/>
-<text x="77.90" y="596.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.2%</text>
+<rect x="66.00" y="447.67" width="324.33" height="18.00" rx="3" fill="#0866FF"/>
+<text x="397.33" y="463.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.2%</text>
+<rect x="66.00" y="468.67" width="338.32" height="18.00" rx="3" fill="#E8780A"/>
+<text x="411.32" y="484.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.8%</text>
+<rect x="66.00" y="489.67" width="4.90" height="18.00" rx="3" fill="#A3B1C6"/>
+<text x="77.90" y="505.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.2%</text>
+<text x="66.00" y="538.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Other currencies, converted back at the rate of the day</text>
+<text x="411.39" y="538.67" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="start">2,107,622</text>
+<rect x="66.00" y="545.67" width="318.91" height="18.00" rx="3" fill="#0866FF"/>
+<text x="391.91" y="561.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.0%</text>
+<rect x="66.00" y="566.67" width="333.74" height="18.00" rx="3" fill="#E8780A"/>
+<text x="406.74" y="582.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">13.6%</text>
+<rect x="66.00" y="587.67" width="4.90" height="18.00" rx="3" fill="#A3B1C6"/>
+<text x="77.90" y="603.17" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="start">0.2%</text>
 <text x="66.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="start">Round amount</text>
 <text x="161.32" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">= one digit followed only by zeros. US dollar payments with</text>
 <text x="66.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">no cents: 38.6%.</text>
