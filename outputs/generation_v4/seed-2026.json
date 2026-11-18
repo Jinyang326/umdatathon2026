@@ -1,0 +1,992 @@
+{
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "metrics": {
+    "foreign_share_pct": {
+      "source": 6.598376612618185,
+      "v3": 6.57744074311832,
+      "v4": 6.57744074311832,
+      "absolute_gap_change": 0.0
+    },
+    "foreign_with_visible_currency_match_pct": {
+      "source": 80.79146287238773,
+      "v3": 30.402890966198726,
+      "v4": 49.85980499084871,
+      "absolute_gap_change": -19.456914024649983
+    },
+    "foreign_second_bank_currency_match_pct": {
+      "source": 58.543666466141815,
+      "v3": 22.42558430190375,
+      "v4": 37.65090272479181,
+      "absolute_gap_change": -15.225318422888058
+    },
+    "foreign_first_hop_crosses_home_zone_pct": {
+      "source": 94.81808908534512,
+      "v3": 89.69625194845317,
+      "v4": 89.97476957932135,
+      "absolute_gap_change": -0.2785176308681798
+    },
+    "hub_share_of_middle_steps_pct": {
+      "source": 47.92124304124048,
+      "v3": 38.81860924227862,
+      "v4": 47.61775765193471,
+      "absolute_gap_change": -8.799148409656091
+    },
+    "repeat_bank_payments_pct": {
+      "source": 0.5923058230979942,
+      "v3": 2.05930845290931,
+      "v4": 0.5842789341535468,
+      "absolute_gap_change": -1.4589757408668684
+    },
+    "median_duration_seconds": {
+      "source": 56.0,
+      "v3": 86.0,
+      "v4": 73.0,
+      "absolute_gap_change": -13.0
+    },
+    "p90_duration_seconds": {
+      "source": 2543.0,
+      "v3": 2689.0,
+      "v4": 2576.0,
+      "absolute_gap_change": -113.0
+    }
+  },
+  "gates": {
+    "all_structural_checks_passed": true,
+    "currency_match_gain_at_least_5pp": true,
+    "middle_hub_gain_at_least_0_5pp": true,
+    "first_hop_cross_gap_not_worse_by_0_5pp": true,
+    "second_bank_match_gap_not_worse_by_0_5pp": true,
+    "loop_gap_not_worse_by_0_5pp": true,
+    "duration_median_gap_not_worse": true,
+    "duration_p90_gap_not_worse": true,
+    "existing_distribution_gaps_within_0_5pp": true
+  },
+  "all_gates_passed": true,
+  "existing_validation_gaps": [
+    {
+      "period": "all",
+      "feature": "sender_country",
+      "v3_gap_pp": 0.19267000000000076,
+      "v4_gap_pp": 0.19267000000000076,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "receiver_bank_country",
+      "v3_gap_pp": 0.1285800000000005,
+      "v4_gap_pp": 0.1285800000000005,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "receiver_country",
+      "v3_gap_pp": 0.13622999999999957,
+      "v4_gap_pp": 0.13622999999999957,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "currency",
+      "v3_gap_pp": 0.14539000000000074,
+      "v4_gap_pp": 0.25127999999999756,
+      "change_pp": 0.10588999999999682,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "party_types",
+      "v3_gap_pp": 0.045239999999996394,
+      "v4_gap_pp": 0.045239999999996394,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "route_length",
+      "v3_gap_pp": 0.01821000000000099,
+      "v4_gap_pp": 0.01821000000000099,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "transaction_type",
+      "v3_gap_pp": 0.022190000000003526,
+      "v4_gap_pp": 0.022190000000003526,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "conversions",
+      "v3_gap_pp": 1.0588999999999975,
+      "v4_gap_pp": 0.03310999999999727,
+      "change_pp": -1.0257900000000002,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "continuity",
+      "v3_gap_pp": 0.005520000000001218,
+      "v4_gap_pp": 0.005520000000001218,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "weekday",
+      "v3_gap_pp": 1.2427299999999994,
+      "v4_gap_pp": 1.2427299999999994,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "hour",
+      "v3_gap_pp": 0.2124900000000006,
+      "v4_gap_pp": 0.2124900000000006,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "anomaly",
+      "v3_gap_pp": 0.0013800000000024134,
+      "v4_gap_pp": 0.0013800000000024134,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "duration_band",
+      "v3_gap_pp": 3.7795599999999983,
+      "v4_gap_pp": 3.129549999999999,
+      "change_pp": -0.6500099999999991,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "amount_band",
+      "v3_gap_pp": 0.20359999999999953,
+      "v4_gap_pp": 0.20352999999999793,
+      "change_pp": -7.000000000159656e-05,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x currency",
+      "v3_gap_pp": 0.43026999999999943,
+      "v4_gap_pp": 0.6273100000000013,
+      "change_pp": 0.19704000000000182,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x receiver_bank_country",
+      "v3_gap_pp": 1.1573500000000003,
+      "v4_gap_pp": 1.1573500000000003,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x receiver_country",
+      "v3_gap_pp": 1.2334900000000002,
+      "v4_gap_pp": 1.2334900000000002,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "party_types x amount_band",
+      "v3_gap_pp": 0.26587000000000127,
+      "v4_gap_pp": 0.266190000000002,
+      "change_pp": 0.0003200000000007086,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "route_length x duration_band",
+      "v3_gap_pp": 3.865360000000001,
+      "v4_gap_pp": 3.131230000000001,
+      "change_pp": -0.73413,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "route_length x conversions",
+      "v3_gap_pp": 1.0881899999999993,
+      "v4_gap_pp": 0.04778999999999779,
+      "change_pp": -1.0404000000000015,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "amount_cdf",
+      "v3_gap_pp": 0.617527241744581,
+      "v4_gap_pp": 0.6149054295479905,
+      "change_pp": -0.0026218121965904118,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "duration_cdf",
+      "v3_gap_pp": 2.9545088013609,
+      "v4_gap_pp": 2.3455895005460636,
+      "change_pp": -0.6089193008148364,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country",
+      "v3_gap_pp": 0.5216718653210544,
+      "v4_gap_pp": 0.5216718653210544,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "receiver_bank_country",
+      "v3_gap_pp": 0.29590257885871984,
+      "v4_gap_pp": 0.29590257885871984,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "receiver_country",
+      "v3_gap_pp": 0.33230417341594076,
+      "v4_gap_pp": 0.33230417341594076,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "currency",
+      "v3_gap_pp": 0.4252575020224329,
+      "v4_gap_pp": 0.4799393082809567,
+      "change_pp": 0.05468180625852381,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "party_types",
+      "v3_gap_pp": 0.03570659626856293,
+      "v4_gap_pp": 0.03570659626856293,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "route_length",
+      "v3_gap_pp": 0.054433539754631416,
+      "v4_gap_pp": 0.054433539754631416,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "transaction_type",
+      "v3_gap_pp": 0.039806086426300014,
+      "v4_gap_pp": 0.039806086426300014,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "conversions",
+      "v3_gap_pp": 1.1128995346170532,
+      "v4_gap_pp": 0.09562777000548098,
+      "change_pp": -1.017271764611572,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "continuity",
+      "v3_gap_pp": 0.007731666596049597,
+      "v4_gap_pp": 0.007731666596049597,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "weekday",
+      "v3_gap_pp": 3.5205053260827497,
+      "v4_gap_pp": 3.5205053260827497,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "hour",
+      "v3_gap_pp": 0.5225077017594458,
+      "v4_gap_pp": 0.5225077017594458,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "anomaly",
+      "v3_gap_pp": 0.0064789343505355585,
+      "v4_gap_pp": 0.0064789343505355585,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "duration_band",
+      "v3_gap_pp": 3.7869485272689003,
+      "v4_gap_pp": 3.1577446686031645,
+      "change_pp": -0.6292038586657358,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "amount_band",
+      "v3_gap_pp": 0.203572227868401,
+      "v4_gap_pp": 0.20332608454960754,
+      "change_pp": -0.00024614331879346807,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x currency",
+      "v3_gap_pp": 1.060048404938974,
+      "v4_gap_pp": 1.2026627818595097,
+      "change_pp": 0.1426143769205357,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x receiver_bank_country",
+      "v3_gap_pp": 2.5780534734659395,
+      "v4_gap_pp": 2.5780534734659395,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x receiver_country",
+      "v3_gap_pp": 2.9416237405948973,
+      "v4_gap_pp": 2.9416237405948973,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "party_types x amount_band",
+      "v3_gap_pp": 0.2701339031156146,
+      "v4_gap_pp": 0.271949210091716,
+      "change_pp": 0.0018153069761014384,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "route_length x duration_band",
+      "v3_gap_pp": 3.8897207403096283,
+      "v4_gap_pp": 3.1628978261644467,
+      "change_pp": -0.7268229141451816,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "route_length x conversions",
+      "v3_gap_pp": 1.1495406136156354,
+      "v4_gap_pp": 0.10743286921464827,
+      "change_pp": -1.0421077444009872,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "amount_cdf",
+      "v3_gap_pp": 0.8407613871562747,
+      "v4_gap_pp": 0.8375593526327996,
+      "change_pp": -0.003202034523475117,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "duration_cdf",
+      "v3_gap_pp": 2.983209669782172,
+      "v4_gap_pp": 2.391838118292555,
+      "change_pp": -0.5913715514896167,
+      "within_guardrail": true
+    }
+  ],
+  "source_routes": {
+    "currency": [
+      {
+        "period": "july",
+        "payments": 2897152,
+        "mapped_first": 2897152,
+        "foreign_payments": 191165,
+        "foreign_match": 154445,
+        "foreign_match_second": 111915,
+        "foreign_cross_first_step": 181259,
+        "foreign_mapped_second": 191165
+      },
+      {
+        "period": "pre_july",
+        "payments": 7095842,
+        "mapped_first": 7095842,
+        "foreign_payments": 466854,
+        "foreign_match": 376844,
+        "foreign_match_second": 273250,
+        "foreign_cross_first_step": 442397,
+        "foreign_mapped_second": 466854
+      }
+    ],
+    "hub": [
+      {
+        "period": "july",
+        "position": "first",
+        "steps": 2897152,
+        "hub_steps": 861231
+      },
+      {
+        "period": "july",
+        "position": "last",
+        "steps": 2897152,
+        "hub_steps": 995955
+      },
+      {
+        "period": "july",
+        "position": "middle",
+        "steps": 1685286,
+        "hub_steps": 807610
+      },
+      {
+        "period": "pre_july",
+        "position": "first",
+        "steps": 7095842,
+        "hub_steps": 2110696
+      },
+      {
+        "period": "pre_july",
+        "position": "last",
+        "steps": 7095842,
+        "hub_steps": 2441104
+      },
+      {
+        "period": "pre_july",
+        "position": "middle",
+        "steps": 4126408,
+        "hub_steps": 1976931
+      }
+    ],
+    "duration_july": [
+      {
+        "participants": null,
+        "payments": 2897152,
+        "median_seconds": 56.0,
+        "p90_seconds": 2543.0,
+        "repeat_bank_payments": 17160
+      },
+      {
+        "participants": 2,
+        "payments": 1832242,
+        "median_seconds": 39.0,
+        "p90_seconds": 2338.0,
+        "repeat_bank_payments": 0
+      },
+      {
+        "participants": 3,
+        "payments": 672892,
+        "median_seconds": 124.0,
+        "p90_seconds": 2696.0,
+        "repeat_bank_payments": 4611
+      },
+      {
+        "participants": 4,
+        "payments": 247675,
+        "median_seconds": 417.0,
+        "p90_seconds": 3034.0,
+        "repeat_bank_payments": 4899
+      },
+      {
+        "participants": 5,
+        "payments": 91199,
+        "median_seconds": 585.0,
+        "p90_seconds": 3360.199999999997,
+        "repeat_bank_payments": 3477
+      },
+      {
+        "participants": 6,
+        "payments": 33595,
+        "median_seconds": 790.0,
+        "p90_seconds": 3702.0,
+        "repeat_bank_payments": 2081
+      },
+      {
+        "participants": 7,
+        "payments": 12420,
+        "median_seconds": 1011.5,
+        "p90_seconds": 4086.0,
+        "repeat_bank_payments": 1109
+      },
+      {
+        "participants": 8,
+        "payments": 4448,
+        "median_seconds": 1233.0,
+        "p90_seconds": 4421.6,
+        "repeat_bank_payments": 519
+      },
+      {
+        "participants": 9,
+        "payments": 1716,
+        "median_seconds": 1467.5,
+        "p90_seconds": 4619.5,
+        "repeat_bank_payments": 253
+      },
+      {
+        "participants": 10,
+        "payments": 630,
+        "median_seconds": 1822.5,
+        "p90_seconds": 5199.400000000001,
+        "repeat_bank_payments": 126
+      },
+      {
+        "participants": 11,
+        "payments": 207,
+        "median_seconds": 2153.0,
+        "p90_seconds": 6001.6,
+        "repeat_bank_payments": 41
+      },
+      {
+        "participants": 12,
+        "payments": 79,
+        "median_seconds": 1900.0,
+        "p90_seconds": 5611.200000000001,
+        "repeat_bank_payments": 26
+      },
+      {
+        "participants": 13,
+        "payments": 33,
+        "median_seconds": 2455.0,
+        "p90_seconds": 6001.0,
+        "repeat_bank_payments": 13
+      },
+      {
+        "participants": 14,
+        "payments": 6,
+        "median_seconds": 2376.5,
+        "p90_seconds": 5323.5,
+        "repeat_bank_payments": 2
+      },
+      {
+        "participants": 15,
+        "payments": 6,
+        "median_seconds": 3496.5,
+        "p90_seconds": 5837.0,
+        "repeat_bank_payments": 2
+      },
+      {
+        "participants": 16,
+        "payments": 1,
+        "median_seconds": 1124.0,
+        "p90_seconds": 1124.0,
+        "repeat_bank_payments": 0
+      },
+      {
+        "participants": 17,
+        "payments": 2,
+        "median_seconds": 3424.0,
+        "p90_seconds": 4220.0,
+        "repeat_bank_payments": 1
+      },
+      {
+        "participants": 19,
+        "payments": 1,
+        "median_seconds": 3974.0,
+        "p90_seconds": 3974.0,
+        "repeat_bank_payments": 0
+      }
+    ]
+  },
+  "v3": {
+    "currency": [
+      {
+        "period": "july",
+        "payments": 3247935,
+        "mapped_first": 3247935,
+        "foreign_payments": 213631,
+        "foreign_match": 64950,
+        "foreign_match_second": 47908,
+        "foreign_cross_first_step": 191619,
+        "foreign_mapped_second": 213631
+      },
+      {
+        "period": "pre_july",
+        "payments": 6745153,
+        "mapped_first": 6745153,
+        "foreign_payments": 444006,
+        "foreign_match": 135206,
+        "foreign_match_second": 99453,
+        "foreign_cross_first_step": 398541,
+        "foreign_mapped_second": 444006
+      }
+    ],
+    "hub": [
+      {
+        "period": "july",
+        "position": "first",
+        "steps": 3247935,
+        "hub_steps": 954529
+      },
+      {
+        "period": "july",
+        "position": "last",
+        "steps": 3247935,
+        "hub_steps": 1107644
+      },
+      {
+        "period": "july",
+        "position": "middle",
+        "steps": 1886353,
+        "hub_steps": 732256
+      },
+      {
+        "period": "pre_july",
+        "position": "first",
+        "steps": 6745153,
+        "hub_steps": 1979856
+      },
+      {
+        "period": "pre_july",
+        "position": "last",
+        "steps": 6745153,
+        "hub_steps": 2300979
+      },
+      {
+        "period": "pre_july",
+        "position": "middle",
+        "steps": 3921167,
+        "hub_steps": 1522567
+      }
+    ],
+    "duration_july": [
+      {
+        "participants": null,
+        "payments": 3247935,
+        "median_seconds": 86.0,
+        "p90_seconds": 2689.0,
+        "repeat_bank_payments": 66885
+      },
+      {
+        "participants": 2,
+        "payments": 2054999,
+        "median_seconds": 41.0,
+        "p90_seconds": 2346.0,
+        "repeat_bank_payments": 0
+      },
+      {
+        "participants": 3,
+        "payments": 753817,
+        "median_seconds": 284.0,
+        "p90_seconds": 2878.0,
+        "repeat_bank_payments": 37939
+      },
+      {
+        "participants": 4,
+        "payments": 278425,
+        "median_seconds": 557.0,
+        "p90_seconds": 3393.0,
+        "repeat_bank_payments": 16346
+      },
+      {
+        "participants": 5,
+        "payments": 101427,
+        "median_seconds": 874.0,
+        "p90_seconds": 3921.0,
+        "repeat_bank_payments": 7038
+      },
+      {
+        "participants": 6,
+        "payments": 37575,
+        "median_seconds": 1196.0,
+        "p90_seconds": 4366.5999999999985,
+        "repeat_bank_payments": 3139
+      },
+      {
+        "participants": 7,
+        "payments": 13766,
+        "median_seconds": 1579.0,
+        "p90_seconds": 4836.5,
+        "repeat_bank_payments": 1344
+      },
+      {
+        "participants": 8,
+        "payments": 4988,
+        "median_seconds": 1827.0,
+        "p90_seconds": 5154.100000000001,
+        "repeat_bank_payments": 602
+      },
+      {
+        "participants": 9,
+        "payments": 1778,
+        "median_seconds": 2120.5,
+        "p90_seconds": 5825.4,
+        "repeat_bank_payments": 274
+      },
+      {
+        "participants": 10,
+        "payments": 737,
+        "median_seconds": 2436.0,
+        "p90_seconds": 6221.599999999999,
+        "repeat_bank_payments": 115
+      },
+      {
+        "participants": 11,
+        "payments": 281,
+        "median_seconds": 2762.0,
+        "p90_seconds": 5970.0,
+        "repeat_bank_payments": 61
+      },
+      {
+        "participants": 12,
+        "payments": 102,
+        "median_seconds": 2901.5,
+        "p90_seconds": 7132.6,
+        "repeat_bank_payments": 15
+      },
+      {
+        "participants": 13,
+        "payments": 25,
+        "median_seconds": 2739.0,
+        "p90_seconds": 8790.000000000004,
+        "repeat_bank_payments": 7
+      },
+      {
+        "participants": 14,
+        "payments": 14,
+        "median_seconds": 4293.0,
+        "p90_seconds": 6357.700000000001,
+        "repeat_bank_payments": 4
+      },
+      {
+        "participants": 15,
+        "payments": 1,
+        "median_seconds": 4344.0,
+        "p90_seconds": 4344.0,
+        "repeat_bank_payments": 1
+      }
+    ],
+    "accounts": {
+      "ordering": {
+        "shaped_accounts": 141380,
+        "wrong_country": 16,
+        "multiple_banks": 0
+      },
+      "beneficiary": {
+        "shaped_accounts": 1430018,
+        "wrong_country": 154763,
+        "multiple_banks": 0
+      }
+    },
+    "run": {
+      "model_version": 3,
+      "model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+      "seed": 2026,
+      "rows": 10000000,
+      "chunk_size": 200000,
+      "calibration_source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363"
+    }
+  },
+  "v4": {
+    "currency": [
+      {
+        "period": "july",
+        "payments": 3247935,
+        "mapped_first": 3247935,
+        "foreign_payments": 213631,
+        "foreign_match": 106516,
+        "foreign_match_second": 80434,
+        "foreign_cross_first_step": 192214,
+        "foreign_mapped_second": 213631
+      },
+      {
+        "period": "pre_july",
+        "payments": 6745153,
+        "mapped_first": 6745153,
+        "foreign_payments": 444006,
+        "foreign_match": 221899,
+        "foreign_match_second": 167751,
+        "foreign_cross_first_step": 399305,
+        "foreign_mapped_second": 444006
+      }
+    ],
+    "hub": [
+      {
+        "period": "july",
+        "position": "first",
+        "steps": 3247935,
+        "hub_steps": 953070
+      },
+      {
+        "period": "july",
+        "position": "last",
+        "steps": 3247935,
+        "hub_steps": 1104210
+      },
+      {
+        "period": "july",
+        "position": "middle",
+        "steps": 1886353,
+        "hub_steps": 898239
+      },
+      {
+        "period": "pre_july",
+        "position": "first",
+        "steps": 6745153,
+        "hub_steps": 1976690
+      },
+      {
+        "period": "pre_july",
+        "position": "last",
+        "steps": 6745153,
+        "hub_steps": 2293141
+      },
+      {
+        "period": "pre_july",
+        "position": "middle",
+        "steps": 3921167,
+        "hub_steps": 1865543
+      }
+    ],
+    "duration_july": [
+      {
+        "participants": null,
+        "payments": 3247935,
+        "median_seconds": 73.0,
+        "p90_seconds": 2576.0,
+        "repeat_bank_payments": 18977
+      },
+      {
+        "participants": 2,
+        "payments": 2054999,
+        "median_seconds": 41.0,
+        "p90_seconds": 2346.0,
+        "repeat_bank_payments": 0
+      },
+      {
+        "participants": 3,
+        "payments": 753817,
+        "median_seconds": 243.0,
+        "p90_seconds": 2725.0,
+        "repeat_bank_payments": 5231
+      },
+      {
+        "participants": 4,
+        "payments": 278425,
+        "median_seconds": 467.0,
+        "p90_seconds": 3098.0,
+        "repeat_bank_payments": 5414
+      },
+      {
+        "participants": 5,
+        "payments": 101427,
+        "median_seconds": 638.0,
+        "p90_seconds": 3463.0,
+        "repeat_bank_payments": 3843
+      },
+      {
+        "participants": 6,
+        "payments": 37575,
+        "median_seconds": 883.0,
+        "p90_seconds": 3804.0,
+        "repeat_bank_payments": 2235
+      },
+      {
+        "participants": 7,
+        "payments": 13766,
+        "median_seconds": 1151.0,
+        "p90_seconds": 4181.0,
+        "repeat_bank_payments": 1146
+      },
+      {
+        "participants": 8,
+        "payments": 4988,
+        "median_seconds": 1302.5,
+        "p90_seconds": 4533.6,
+        "repeat_bank_payments": 579
+      },
+      {
+        "participants": 9,
+        "payments": 1778,
+        "median_seconds": 1500.5,
+        "p90_seconds": 4789.499999999999,
+        "repeat_bank_payments": 280
+      },
+      {
+        "participants": 10,
+        "payments": 737,
+        "median_seconds": 1649.0,
+        "p90_seconds": 5375.599999999999,
+        "repeat_bank_payments": 128
+      },
+      {
+        "participants": 11,
+        "payments": 281,
+        "median_seconds": 1952.0,
+        "p90_seconds": 5389.0,
+        "repeat_bank_payments": 82
+      },
+      {
+        "participants": 12,
+        "payments": 102,
+        "median_seconds": 2916.5,
+        "p90_seconds": 6592.5,
+        "repeat_bank_payments": 23
+      },
+      {
+        "participants": 13,
+        "payments": 25,
+        "median_seconds": 2762.0,
+        "p90_seconds": 7229.400000000002,
+        "repeat_bank_payments": 9
+      },
+      {
+        "participants": 14,
+        "payments": 14,
+        "median_seconds": 4138.0,
+        "p90_seconds": 6191.9,
+        "repeat_bank_payments": 6
+      },
+      {
+        "participants": 15,
+        "payments": 1,
+        "median_seconds": 3570.0,
+        "p90_seconds": 3570.0,
+        "repeat_bank_payments": 1
+      }
+    ],
+    "accounts": {
+      "ordering": {
+        "shaped_accounts": 141380,
+        "wrong_country": 0,
+        "multiple_banks": 0
+      },
+      "beneficiary": {
+        "shaped_accounts": 1430018,
+        "wrong_country": 0,
+        "multiple_banks": 0
+      }
+    },
+    "run": {
+      "model_version": 4,
+      "model_sha256": "84a06f799f2f20c793702ace495e39a42abe1338781c458d9086381a5f996894",
+      "seed": 2026,
+      "rows": 10000000,
+      "chunk_size": 200000,
+      "calibration_source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363"
+    }
+  }
+}

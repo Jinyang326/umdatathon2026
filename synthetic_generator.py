@@ -357,6 +357,11 @@ def save_model(model, path):
         summary['calendar_mode']=model.get('calendar_mode','weekly')
         summary['limitations'][2]='Global actor profiles, affiliations and recurring payees are fitted approximations; first observations are not account births. Recall-request reasons remain unobserved.'
         summary['limitations'].append('Historical weekly activity is fitted; future weekly intensity is simulated with uncertainty, not known future volume.')
+    if 'route_v4_components' in model:
+        summary['route_v4_components']=model['route_v4_components']
+        summary['route_v4_sha256']=model['route_v4_sha256']
+        summary['base_model_sha256']=model['base_model_sha256']
+        summary['limitations'].append('V4 experiments use visible bank positions and inferred home currencies. Neither bank currency holdings nor banking relationships are observed.')
     (path/'model_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
@@ -456,7 +461,13 @@ class PaymentGenerator:
         width=int(pc.max())
         path=np.full((n,width),-1,dtype=np.int32);path[:,0]=first
         for j in range(1,width):
-            live=j<pc;path[live,j]=m['transitions'].draw(path[live,j-1],rng)
+            live=j<pc
+            if 'middle_v4' in m:
+                u,v=rng.random(live.sum()),rng.random(live.sum())
+                middle=j<pc[live]-1
+                previous=path[live,j-1]
+                path[np.flatnonzero(live)[middle],j]=m['middle_v4'].draw_uniform(previous[middle],u[middle],v[middle])
+            else:path[live,j]=m['transitions'].draw(path[live,j-1],rng)
         if target is not None:path[np.arange(n),pc-1]=target
         last=path[np.arange(n),pc-1]
         ob=first.copy();bb=last.copy()
@@ -470,6 +481,9 @@ class PaymentGenerator:
             sb=rng.random(n)<m['role_probability_by_bank']['sender'][ob]
             rb=rng.random(n)<m['role_probability_by_bank']['receiver'][bb]
         cur=m['currency'].draw(fc,rng).astype(np.int32)
+        if 'currency_v4' in m:
+            from route_refinements import draw_route_currency
+            cur=draw_route_currency(m,fc,path,cur,np.arange(offset,offset+n,dtype=np.uint64),self.seed)
         dy=rng.choice(self.days,n,p=self.day_p)
         es=dy*86400+m['hour'].draw(m['bank_country'][ob],rng)*3600+rng.integers(0,3600,n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
@@ -588,7 +602,13 @@ class PaymentGenerator:
             text_fields[side+'struct']=(hh%1_000_000)<prob*1_000_000
             if 'account_formats' in m:
                 from generation_refinements import account_representations
-                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags)
+                multibank=None
+                if side=='r' and 'receiver_multibank_v4' in m:
+                    actor=(ids%np.uint64(2**31)).astype(np.int64)
+                    known=ordinary&(actor<len(m['receiver_multibank_v4']))
+                    multibank=np.zeros(n,dtype=bool)
+                    multibank[known]=m['receiver_multibank_v4'][actor[known]]
+                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags,multibank)
                 text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
             else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
@@ -640,7 +660,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
     model_path=Path(model_dir)/'model.pkl'
     # Only load model.pkl created locally by this project's fit command.
     model=pickle.loads(model_path.read_bytes())
-    if model['version'] not in (1,2,VERSION):raise ValueError('Incompatible frozen model version')
+    if model['version'] not in (1,2,VERSION,4):raise ValueError('Incompatible frozen model version')
     generator=PaymentGenerator(model,seed,rows);con=duckdb.connect();con.execute('SET threads=4')
     started=time.monotonic();parts=[]
     for offset in range(0,rows,chunk_size):
@@ -653,7 +673,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
         con.unregister('chunk_frame');parts.append({'file':file.name,'rows':n,'bytes':file.stat().st_size})
         print(f'Generated {offset+n:,}/{rows:,} rows ({time.monotonic()-started:.1f}s)',flush=True)
     con.close()
-    manifest={'generator_version':VERSION,'model_version':model['version'],'seed':seed,'rows':rows,'chunk_size':chunk_size,
+    manifest={'generator_version':max(VERSION,model['version']),'model_version':model['version'],'seed':seed,'rows':rows,'chunk_size':chunk_size,
         'calendar_start_utc':pd.Timestamp(generator.start,unit='s',tz='UTC').isoformat(),
         'calendar_end_exclusive_utc':'2023-08-01T00:00:00+00:00',
         'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),
@@ -739,6 +759,11 @@ def validate_dataset(work,generated,output):
         conflicts=con.execute(f"""SELECT count(*) FROM (SELECT {side}_ACCOUNT FROM generated_records GROUP BY 1
             HAVING count(DISTINCT {side}_TYPE)>1 OR count(DISTINCT regexp_extract({side}_TOKENS,'<country_code:([A-Z]{{2}})>',1))>1)""").fetchone()[0]
         hard[side.lower()+'_account_attribute_conflicts']=int(conflicts)
+    if 'accounts' in manifest['model_summary'].get('route_v4_components',[]):
+        from route_refinements import account_evidence
+        for role,counts in account_evidence(con,'generated_records',generated=True).items():
+            hard[role+'_iban_country_errors']=counts['wrong_country']
+            hard[role+'_iban_multibank_errors']=counts['multiple_banks']
     hard['source_bank_code_overlap']=int(con.execute("""SELECT count(*) FROM
         (SELECT ORDERING_BIC8 AS code FROM generated_records UNION SELECT BENEFICIARY_BIC8 FROM generated_records) g
         JOIN (SELECT unnest(string_split(route,';')) AS code FROM pay UNION SELECT ob FROM pay UNION SELECT bb FROM pay) s USING(code)""").fetchone()[0])

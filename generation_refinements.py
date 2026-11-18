@@ -247,7 +247,7 @@ def encode_identity_pattern(pattern,local,contexts,ids,seed):
     return prefix+suffix
 
 
-def account_representations(model,ids,banks,business,countries,role,seed,record_tags):
+def account_representations(model,ids,banks,business,countries,role,seed,record_tags,multibank=None):
     """Generate stable account strings and matching chr/iban engineered tokens."""
     from synthetic_generator import mix64,sparse_lookup
     nr=len(model['residence_names']);nc=len(model['format_countries'])
@@ -291,6 +291,13 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
             body=cc+body
             mask_token='<chr:'+''.join('A' if c.isalpha() else c for c in mask)+'>'
             token=np.where((iban_draw[take]<presentation[take])&cc.isupper(),np.array([f'<iban:{len(s)}>' for s in body],dtype=object),mask_token)
+            if 'iban_templates_v4' in model and model['iban_templates_v4'][template]:
+                bank_country=np.asarray(model['countries'],dtype=object)[model['bank_country'][banks[take]]]
+                body=bank_country+np.array([value[2:] for value in body],dtype=object)
+                if multibank is not None:
+                    shared=multibank[take]
+                    body[shared]='X'+body[shared]
+                    token[shared]='<chr:A'+mask_token[5:]
         else:
             pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in working)
             token=np.full(len(body),f'<chr:{pattern}>',dtype=object)

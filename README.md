@@ -81,15 +81,22 @@ Account-count targets pass; reuse, concentration and calendar limits remain.
 V2 stays the default. The standalone notebook shows the matched comparison,
 failed calendar experiment and remaining targets.
 
+The [November 18 V4 comparison](reviews/route_candidate_20261118.md) tests three
+isolated route and account changes on three matched 10M runs. V4 remains opt-in;
+the [R021 notebook](R021_route_currency_and_account_checks.ipynb) provides the
+source evidence for those changes.
+
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented
 in [RECONSTRUCTION.md](RECONSTRUCTION.md#complete-local-notebook-audit).
 The [16 November execution record](reviews/local_rerun_20261116.md) verifies
 23/23 successful notebooks and unchanged analytical results after row alignment.
+The [18 November audit](reviews/notebook_audit_20261118.md) verifies the current
+26 notebooks, including the paired FX test, R021 and the V4 comparison.
 
 ## Notebooks
 
-One line per notebook. R001 to R020 are the rule numbers used in the team's records.
+R001 to R020 are the original rule numbers used in the team's records. R021 is the subsequent generator evidence check.
 
 | Notebook | Rules | Feature group | What it shows |
 |---|---|---|---|
@@ -113,6 +120,7 @@ One line per notebook. R001 to R020 are the rule numbers used in the team's reco
 | `R018_currency_of_first_bank.ipynb` | R018 | Currency | The currency is the home currency of the country of the first bank on the route (93.4% of payments). |
 | `R019_scam_receiver_pool.ipynb` | R019 | Anomalies | The three scam types send their money to one shared pool of receiver accounts. |
 | `R020_typing_mistakes_power_of_ten.ipynb` | R020 | Anomalies | A typing mistake moves the decimal point of an ordinary amount. |
+| `R021_route_currency_and_account_checks.ipynb` | Follow-up to R003/R015/R018 and the Parties study | Routing, currency, accounts | Compares earlier and July visible-route currency matches and bank positions, and checks synthetic account-body prefixes against customer-bank country. |
 | `amounts_rebuild_test.ipynb` | R001, R005 to R008 | Amounts | Re-creates the July amounts from the amount rules. |
 | `final_rules_rebuild.ipynb` | All | All | Re-creates every feature group from its rules, checks each on July, and lists what is not explained. |
 | `standalone_regeneration.ipynb` | All, with explicit approximations | Full generated dataset | Reviews fresh 21-column populations, structural checks, joint-distribution gaps and unresolved account/text mechanisms. |

@@ -87,11 +87,14 @@ also checks the source population and paired evaluation cohorts.
 
 ## Complete local notebook audit
 
-`scripts/run_all_notebooks.py` executes all 23 notebooks, including every cell of
+`scripts/run_all_notebooks.py` executes the current 26 top-level notebooks, including every cell of
 `read_data.ipynb`, in fresh kernels in a separately prepared checkout. It runs the
 formatting follow-up before the original party-text notebook, which reads that
 follow-up's aggregate artifact. Jinja2 is included in the pinned dependencies
 because the individual notebooks use pandas styled tables.
+The historical 23-notebook audit used its own frozen revision. Review copies under
+`reviews/` are excluded from the live inventory. R021 exports its own evidence;
+it does not change the dashboard's existing ledger.
 
 Prepare an isolated checkout with the official CSV linked at its root and both
 the official CSV and inner ZIP linked under `data/raw/`. The initial audit and
@@ -147,6 +150,8 @@ changed sender/receiver display order without discarding any count or percentage
 The [16 November audit](reviews/local_rerun_20261116.md) records 23 successful
 notebooks, 168 original code cells and 178 checked displayed tables (171 existing
 tables and seven newly executed quality-audit tables).
+The [18 November audit](reviews/notebook_audit_20261118.md) records 26 successful
+notebooks, 189 code cells and 216 checked tables, including six new evidence tables.
 
 ## Generated evidence
 

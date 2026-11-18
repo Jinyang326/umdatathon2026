@@ -132,3 +132,21 @@ Only aggregate diagnostics and plots belong in `outputs/generation_v2/`, `output
 Expanded diagnostics can be regenerated with `scripts/report_population.py --work ... --generated ... --output ...` for a run. After exporting the distribution reports, `scripts/compare_population.py --baseline /local/v2-experiment --candidate /local/v3-experiment --output outputs/generation_v3` compares the three equal-size populations; `--calendar-experiment /local/prototype-experiment` optionally includes the rejected calendar results. No overall accuracy score is computed.
 
 The published country/type median table includes only groups with at least 300 original and 300 generated July records. Smaller-cell medians remain in local validation files and are not published as evidence.
+
+## Isolated V4 route and account experiment
+
+[R021](R021_route_currency_and_account_checks.ipynb) measures visible-route currency matches, bank positions, and the scoped account-body invariant. V4 adds three options on top of the frozen V3 actor model: weighted middle-bank transitions, route-aware foreign currency, and stable account prefix repair. The foreign-currency weights use only pre-July unlabelled source payments. A match uses inferred home currency by country, with positive probability for off-route currencies. Intermediate draws use the observed middle-position distribution for previously unseen predecessors. The account repair preserves customer residence and uses a stable non-IBAN representation for modeled multi-bank actors that would otherwise have an IBAN-shaped body. See the [matched benchmark](reviews/route_candidate_20261118.md) for results and gaps.
+
+With the original private calibration cache and V3 model available locally:
+
+```bash
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" \
+  --base-model "$V3_MODEL" --route-candidate all --output "$V4_MODEL"
+python scripts/regenerate_dataset.py run --work "$CALIBRATION" --model "$V4_MODEL" \
+  --output "$V4_RUNS" --rows 10000000 --secondary-rows 10000000
+python scripts/report_route_candidate.py --work "$CALIBRATION" \
+  --baseline "$V3_RUNS" --candidate "$V4_RUNS" --seed 2026 \
+  --output "$V4_RUNS/route_comparison_2026.json"
+```
+
+Use separate new folders and repeat the comparison for seeds 7 and 42. For 1M ablations use `--route-candidate currency`, `middle` or `accounts`, with the same seed and chunk size. The validator adds four zero-error checks when account repair is enabled. The comparison reports every existing distribution-gap change, first-hop and loop metrics, and matched July duration summaries. V4 retains the inherited duration parameters; it does not change the default model, forecast daily FX, or infer the cause of an anomaly.

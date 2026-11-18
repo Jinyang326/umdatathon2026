@@ -1,0 +1,11 @@
+# Notebook audit, 18 November 2026
+
+All **26 active notebooks and 189 code cells** passed in fresh kernels against the supplied 10-million-payment dataset. The comparison baseline was `21311ed`. The run includes the overview, both reconstruction notebooks, the new route/currency/account evidence in R021, and the standalone V2–V4 comparison. Reports from separate execution batches were reconciled against the exact source-cell hashes. Archived review copies were outside the active inventory.
+
+All **210 existing displayed tables** agree with the frozen baseline after row alignment. Six new tables cover paired FX, R021 and the V4 comparison. The final and amounts-only reconstruction ledgers agree within the stated numerical tolerances; cohort counts are unchanged. The supplied CSV and ZIP were fingerprinted again, and the CSV still matches the ZIP member’s byte count and CRC.
+
+- [R007](../R007_rate_of_the_day.ipynb) now tests both rate choices on the same **3,607,321** payments on the evaluation-account half. Same-day rates yield **469,165** round amounts (13.006%); previous-day rates yield **17,762** (0.492%). Both rates are inferred from the calibration-account half. The split is by account, not time, and includes contemporaneous July calibration.
+- The [rival-test notebook](../rival_tests_and_column_sweep.ipynb) now fixes the order of the input to the seeded decimal-shift simulation. Its typing-mistake export repeats exactly across two fresh kernels. The largest digit-share change from the original output is 0.0452 percentage points; the displayed results and ordering of rival fits are unchanged. The two new runs differ elsewhere only at floating-point rounding precision.
+- [R021](../R021_route_currency_and_account_checks.ipynb) adds the scoped route and account checks. The [standalone notebook](../standalone_regeneration.ipynb) plots the three-seed V4 comparison alongside the historical benchmarks. All **37 unit tests** passed.
+
+See [execution and numerical reconciliation](../outputs/validation/notebook_audit_20261118.json) and the separate [V4 benchmark](route_candidate_20261118.md). The current dashboard and slides were left untouched. The benchmark is eligible for the later presentation pass, with the remaining currency, duration and other generation gaps shown explicitly.

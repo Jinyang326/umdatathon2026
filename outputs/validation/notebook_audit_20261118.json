@@ -1,0 +1,561 @@
+{
+  "notebooks": [
+    {
+      "notebook": "R001_payment_amounts.ipynb",
+      "source_sha256": "b9f6d3f73f199de574f66319c7c3101507cb21993debb262f61b5a8a997a3b38",
+      "code_cells": 12,
+      "status": "passed",
+      "seconds": 60.7,
+      "batch": "rerun_evidence",
+      "display_tables": 18,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R002_payment_duration.ipynb",
+      "source_sha256": "43d33570a300bcf0223b3ad215b7d8ab4ad4ffe200a954a30b9a4a040abd91fe",
+      "code_cells": 14,
+      "status": "passed",
+      "seconds": 76.6,
+      "batch": "rerun_evidence",
+      "display_tables": 13,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R003_covered_or_indirect.ipynb",
+      "source_sha256": "776ed95905b0174a421c732e0eddabf42a33202c666114de2b2d5154c2fbef7d",
+      "code_cells": 6,
+      "status": "passed",
+      "seconds": 52.7,
+      "batch": "revised_retry_evidence",
+      "display_tables": 4,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R004_currency_conversions.ipynb",
+      "source_sha256": "be3954a83f8495a7379a0a4475d713c050feda625b1098e394f609328b6f3082",
+      "code_cells": 7,
+      "status": "passed",
+      "seconds": 112.9,
+      "batch": "revised_retry_evidence",
+      "display_tables": 3,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R005_sender_country_level.ipynb",
+      "source_sha256": "149062a8daf5b984f28601739e4e001585a696530bd36613e4599fc66fd091bb",
+      "code_cells": 6,
+      "status": "passed",
+      "seconds": 45.7,
+      "batch": "revised_retry_evidence",
+      "display_tables": 2,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R006_random_remainder.ipynb",
+      "source_sha256": "b79fdf07de2d59b68efbae321ee9bf8b2abdebc19f7cf845c287c4bba97f79ef",
+      "code_cells": 6,
+      "status": "passed",
+      "seconds": 33.4,
+      "batch": "revised_retry_evidence",
+      "display_tables": 4,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R007_rate_of_the_day.ipynb",
+      "source_sha256": "cddddf45b89745af79473ff91ba2b6237efc312a7727466232de98b4478e6ff1",
+      "code_cells": 4,
+      "status": "passed",
+      "seconds": 44.3,
+      "batch": "fx_counts_retry_evidence",
+      "display_tables": 3,
+      "changed_table_cells": [
+        {
+          "cell": 6,
+          "before_tables": 0,
+          "after_tables": 1,
+          "different_tables": 0
+        }
+      ]
+    },
+    {
+      "notebook": "R008_round_numbers.ipynb",
+      "source_sha256": "df1c3126d6428445fcdca3f4e8159959be9a4eca5d0403831c1c1ac0491e2cd3",
+      "code_cells": 4,
+      "status": "passed",
+      "seconds": 26.4,
+      "batch": "rerun_evidence",
+      "display_tables": 2,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R009_R010_format_followup.ipynb",
+      "source_sha256": "75e16f6fe144a3d42004b03627cb2aeb1f9b7e9df56d6f5109dc9a09e27be9d3",
+      "code_cells": 4,
+      "status": "passed",
+      "seconds": 76.7,
+      "batch": "rerun_evidence",
+      "display_tables": 4,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R009_R010_party_text_patterns.ipynb",
+      "source_sha256": "1504c69487780dd159b33b08e5a4554367c51d07e9d7a51062edb428324471c3",
+      "code_cells": 15,
+      "status": "passed",
+      "seconds": 486.1,
+      "batch": "rerun_evidence",
+      "display_tables": 23,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R011_route_gaps.ipynb",
+      "source_sha256": "7b4c9a14948cb37666e6f1443d3ab4f5d63f3454460cee551f06e4bdcd47b2bc",
+      "code_cells": 11,
+      "status": "passed",
+      "seconds": 247.7,
+      "batch": "rerun_evidence",
+      "display_tables": 15,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R012_account_profiles.ipynb",
+      "source_sha256": "9a800f9ae93305299b68973b385573c60faaa0351eb0b9a73e4a17e44716af53",
+      "code_cells": 11,
+      "status": "passed",
+      "seconds": 865.1,
+      "batch": "profile_retry_evidence",
+      "display_tables": 20,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R013_arrival_timing.ipynb",
+      "source_sha256": "43122384e56a0897f3b15b25839c6b63816c9d845f80de067ef910f1ed0c2395",
+      "code_cells": 10,
+      "status": "passed",
+      "seconds": 64.4,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 18,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R014_anomaly_rules.ipynb",
+      "source_sha256": "7048c214c2b4091238b55fa68d9a4f9751022b688978669e41f2523d17d80dc0",
+      "code_cells": 5,
+      "status": "passed",
+      "seconds": 25.2,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 7,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R015_duration_bank_times.ipynb",
+      "source_sha256": "31c5e4cadd94ddb27ca19b083ab40f7684787e3d7060e4f322026f451dba4cf5",
+      "code_cells": 7,
+      "status": "passed",
+      "seconds": 34.6,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 2,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R016_duplicate_and_romance_series.ipynb",
+      "source_sha256": "290e5b8fd5b3f17647f2a62f3834592a3abcb480beccb67bc4f3b9fecb01bae8",
+      "code_cells": 8,
+      "status": "passed",
+      "seconds": 30.4,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 3,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R017_missing_customer_bank.ipynb",
+      "source_sha256": "4dd47e582b31fcf17a9135138780772c935532e1c04537d9c6f2e2d1bd115e69",
+      "code_cells": 5,
+      "status": "passed",
+      "seconds": 26.6,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 4,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R018_currency_of_first_bank.ipynb",
+      "source_sha256": "47f9af8712d2ca7f92d3bd57b52d3b508375f8315c293485a605c1320f18030e",
+      "code_cells": 5,
+      "status": "passed",
+      "seconds": 27.1,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 2,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R019_scam_receiver_pool.ipynb",
+      "source_sha256": "d278823289fc812296d0051539eedad755432781420893965850ad325a1e81fe",
+      "code_cells": 3,
+      "status": "passed",
+      "seconds": 25.8,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 2,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R020_typing_mistakes_power_of_ten.ipynb",
+      "source_sha256": "70fe7c12b2e325422075aba4941c6dc9ca715464fe690453fa283794deb7b691",
+      "code_cells": 4,
+      "status": "passed",
+      "seconds": 51.4,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 4,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "R021_route_currency_and_account_checks.ipynb",
+      "source_sha256": "e5de0a8a51f03c19a1ac7253f2e664a0b81ba13d7c6c81bab345940485fd599f",
+      "code_cells": 3,
+      "status": "passed",
+      "seconds": 66.8,
+      "batch": "reproducible_a_retry_evidence",
+      "display_tables": 3,
+      "changed_table_cells": [
+        {
+          "cell": 3,
+          "before_tables": 0,
+          "after_tables": 2,
+          "different_tables": 0
+        },
+        {
+          "cell": 5,
+          "before_tables": 0,
+          "after_tables": 1,
+          "different_tables": 0
+        }
+      ]
+    },
+    {
+      "notebook": "amounts_rebuild_test.ipynb",
+      "source_sha256": "15e430720e559e5d57c0cb744153141a7592c6f13e77c652648236af77493a4e",
+      "code_cells": 3,
+      "status": "passed",
+      "seconds": 99.0,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 7,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "final_rules_rebuild.ipynb",
+      "source_sha256": "29edfc12c96916dd32ba0f67782fe52214b6b5dce0703142cff4b248e84045d8",
+      "code_cells": 15,
+      "status": "passed",
+      "seconds": 186.3,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 17,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "read_data.ipynb",
+      "source_sha256": "f090b8d2c86a7a81eb3559dcf564f76226e8400cb8ada31301d2e45f13349f6e",
+      "code_cells": 6,
+      "status": "passed",
+      "seconds": 86.6,
+      "batch": "rerun_evidence",
+      "display_tables": 7,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "rival_tests_and_column_sweep.ipynb",
+      "source_sha256": "1a3affe4339b5b56696b5a69e469b1f91a2421597c1900b1de334623fa287ca3",
+      "code_cells": 8,
+      "status": "passed",
+      "seconds": 48.8,
+      "batch": "reproducible_b_retry_evidence",
+      "display_tables": 15,
+      "changed_table_cells": []
+    },
+    {
+      "notebook": "standalone_regeneration.ipynb",
+      "source_sha256": "0e2cbd8c2b6c6ba491da4405d32e7f7ace0238914b3404dbfc7a51193ac4dfaf",
+      "code_cells": 7,
+      "status": "passed",
+      "seconds": 1.6,
+      "batch": "remaining_retry_evidence",
+      "display_tables": 14,
+      "changed_table_cells": [
+        {
+          "cell": 14,
+          "before_tables": 0,
+          "after_tables": 2,
+          "different_tables": 0
+        }
+      ]
+    }
+  ],
+  "aggregate_json_changes": [
+    {
+      "file": "outputs/rival_tests_and_column_sweep/summary.json",
+      "differences": [
+        {
+          "path": "/typing_mistakes/digits/2/no cents (%)",
+          "before": 73.3164376950495,
+          "after": 73.27133281998503
+        },
+        {
+          "path": "/typing_mistakes/digits/2/round amount (%)",
+          "before": 14.739068349862647,
+          "after": 14.727731716495091
+        },
+        {
+          "path": "/typing_mistakes/digits/3/no cents (%)",
+          "before": 1.0273611322237368,
+          "after": 1.038824249643439
+        },
+        {
+          "path": "/typing_mistakes/digits/3/round amount (%)",
+          "before": 0.34470207535912006,
+          "after": 0.3404611058296381
+        },
+        {
+          "path": "/typing_mistakes/digits/4/no cents (%)",
+          "before": 1.0026905099508996,
+          "after": 1.0023582456778648
+        },
+        {
+          "path": "/typing_mistakes/digits/4/round amount (%)",
+          "before": 0.21240681761921615,
+          "after": 0.21191069347379857
+        },
+        {
+          "path": "/typing_mistakes/shares_of_the_moves/-2",
+          "before": 0.20304167512380808,
+          "after": 0.20304167823137664
+        },
+        {
+          "path": "/typing_mistakes/shares_of_the_moves/1",
+          "before": 0.17334146762052025,
+          "after": 0.1733412463619843
+        },
+        {
+          "path": "/typing_mistakes/shares_of_the_moves/2",
+          "before": 0.2967940027892548,
+          "after": 0.2967947941144583
+        },
+        {
+          "path": "/typing_mistakes/shares_of_the_moves/3",
+          "before": 0.12604476169211506,
+          "after": 0.1260437802820261
+        },
+        {
+          "path": "/typing_mistakes/shares_of_the_moves/4",
+          "before": 0.2007604797586282,
+          "after": 0.20076087947392898
+        },
+        {
+          "path": "/typing_mistakes/size_ranges/0/Moves by whole decimal places (our rule) (%)",
+          "before": 17.85346790418341,
+          "after": 17.8534683354067
+        },
+        {
+          "path": "/typing_mistakes/size_ranges/1/Moves by whole decimal places (our rule) (%)",
+          "before": 15.273636709701385,
+          "after": 15.273625879612002
+        },
+        {
+          "path": "/typing_mistakes/size_ranges/2/Moves by whole decimal places (our rule) (%)",
+          "before": 19.011876153643772,
+          "after": 19.011878741833147
+        },
+        {
+          "path": "/typing_mistakes/size_ranges/3/Moves by whole decimal places (our rule) (%)",
+          "before": 20.001538612450005,
+          "after": 20.001543511429794
+        },
+        {
+          "path": "/typing_mistakes/size_ranges/4/Moves by whole decimal places (our rule) (%)",
+          "before": 27.859480620021408,
+          "after": 27.859483531718336
+        },
+        {
+          "path": "/typing_mistakes/sizes/0/fit before July",
+          "before": -2834.786800218555,
+          "after": -2834.787148301688
+        },
+        {
+          "path": "/typing_mistakes/sizes/0/fit on July",
+          "before": -1239.3685016807635,
+          "after": -1239.368140867527
+        },
+        {
+          "path": "/typing_mistakes/sizes/0/largest gap to the actual July size ranges (points)",
+          "before": 3.2629683595704284,
+          "after": 3.2629654478735004
+        },
+        {
+          "path": "/typing_mistakes/sizes/3/fit before July",
+          "before": -8449.803910484708,
+          "after": -8449.803800732901
+        },
+        {
+          "path": "/typing_mistakes/sizes/3/fit on July",
+          "before": -3815.4274031398263,
+          "after": -3815.4273122924296
+        }
+      ]
+    }
+  ],
+  "provenance_changes": [],
+  "expected_notebooks": 26,
+  "completed_notebooks": 26,
+  "complete": true,
+  "numeric_tolerance": {
+    "relative": 1e-08,
+    "absolute": 1e-10
+  },
+  "normalization": "Record lists compared by unique semantic keys; unnamed display row numbers ignored for role/model tables; DuckDB version differences reported separately",
+  "unchanged_existing_tables": true,
+  "baseline": "21311eddaaae80907184bf0e68cc600983a6f486",
+  "scope": "All active top-level notebooks; archived review copies excluded",
+  "code_cells": 189,
+  "existing_tables": 210,
+  "new_tables": 6,
+  "batches": {
+    "revised_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    },
+    "rerun_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    },
+    "fx_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    },
+    "remaining_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    },
+    "profile_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": "6GB"
+    },
+    "fx_counts_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    },
+    "reproducible_a_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    },
+    "reproducible_b_retry_evidence": {
+      "revision": "21311eddaaae80907184bf0e68cc600983a6f486",
+      "python": "3.14.0rc2",
+      "packages": {
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "matplotlib": "3.10.6",
+        "duckdb": "1.5.4",
+        "scipy": "1.17.1",
+        "nbclient": "0.11.0",
+        "ipykernel": "7.4.0"
+      },
+      "bootstrap_scope": "Inline plotting and resource limits only; original source cells unchanged",
+      "profile_memory_override": null
+    }
+  },
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "source_zip": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.zip",
+    "bytes": 1563561489,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96",
+    "crc32": "01ef1919"
+  },
+  "unchanged_calibration_source": true,
+  "unit_tests_passed": 37,
+  "typing_mistake_result_repeated_exactly": true,
+  "paired_fx": {
+    "eligible_payments": 3607321,
+    "same_day_round_amounts": 469165,
+    "previous_day_round_amounts": 17762,
+    "without_conversion_round_amounts": 5274
+  }
+}

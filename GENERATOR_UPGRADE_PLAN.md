@@ -2,7 +2,13 @@
 
 Baseline: commit `6db2258`, v2 generator and frozen model. Scope: improve fidelity to the supplied synthetic payment dataset and strengthen the evidence for the recovered mechanisms. This document is a plan; the changes and targets below are not completed results.
 
-Planning also incorporates the receiver-country follow-up added in commit `3adb903`; its new cells need to be included in the next complete audit.
+The receiver-country follow-up added in commit `3adb903` is included in the [26-notebook audit](reviews/notebook_audit_20261118.md).
+
+## Executed V4 experiment — 18 November 2026
+
+The [V4 comparison](reviews/route_candidate_20261118.md) records three fixed 10M runs and separate 1M ablations. V4 passed the scoped gates at every seed and removed the measured account-prefix violations. Middle-bank concentration is close; currency-route matching and duration still have material gaps. V2 stays the default. Broader FX, calendar, population, anomaly and party-text targets remain open.
+
+The next experiment should start with three-bank routes. At seed 2026 their July median duration is 243 s in V4 versus 124 s in the source; two-bank routes are already close at 41 s versus 39 s. Test whether choosing the middle bank jointly with corridor and currency improves both the visible currency match and this duration gap. Fit on earlier data with a fallback for sparse corridors. Keep the duration parameters fixed during the route comparison, preserve off-route currency support, and check the currency distribution alongside the gain. Test duration residuals separately if the route change leaves a gap.
 
 The subsequent [organiser clarifications](ORGANISER_CLARIFICATIONS.md) confirm that feature groups can overlap and that CUSTOMER_RECALL means an ordering customer's recall/reimbursement request with no required explanation. The definition is resolved. The plan tests observable selection patterns without assigning an unobserved cause or requiring a reason-specific recall mechanism.
 
@@ -10,9 +16,41 @@ The subsequent [organiser clarifications](ORGANISER_CLARIFICATIONS.md) confirm t
 
 The [population candidate report](reviews/population_upgrade_20261117.md) records the implemented first-stage experiment. V2 and v3 each ran three fixed seeds at 10M rows: 60M generated records, 22 structural checks passed per run, and 34 tests passed. Both 5% account-count targets pass; pair and receiver reuse miss their 1 pp targets. Receiver concentration and scam-pool fidelity remain imperfect. The weekly calendar experiment was not promoted. V3 is opt-in and v2 remains the default. This does not mark the full upgrade plan complete.
 
-The latest follow-up and standalone notebook bring the top-level audit inventory to **25**. The runner now includes them; a new complete audit remains outstanding. There is also a separate R001 review copy under `reviews/`, outside that default inventory. The standalone review is refreshed, and the revised follow-up setup was tested separately.
+At this stage the follow-up and standalone notebook brought the top-level inventory to **25**. The November 18 audit includes the subsequent R021 follow-up as notebook 26. Review copies under `reviews/` are outside the live inventory.
+
+## Priority revision — 18 November 2026
+
+The [findings-to-generation plan](FINDINGS_TO_GENERATION_PLAN.md) links notebook evidence, business interpretation, dashboard/deck presentation and generator tests. It incorporates the supplied workshop and the review of revision `21311ed`. The implementation stages below remain planned work unless the progress report explicitly records a completed experiment.
+
+The **account-format/country consistency gap** motivated the first V4 change. The audited source has zero country-prefix/customer-bank mismatches in its IBAN-shaped family; V3 seed 2026 has **154,763 / 1,430,018 receiver accounts** in the comparable body-shape subset. Synthetic six-character context prefixes are excluded. The new checks and corruption control cover that family and its bank affiliations. V4 preserves stable identities and customer residence. It does not impose real-world checksum validation or change the historical V3 validation reports.
+
+Then continue relationship/concentration improvements, earlier-period calendar comparisons, route/duration diagnostics, amount/FX refinements, anomaly events and party text. V2 remains the default and V3 remains opt-in. The rejected weekly calendar stays unpromoted. Keep repeated-pair population membership separate from chronological prior-history reuse.
+
+The workshop permits external **reference statistics**, while excluding other payment datasets. A focused 2023 clock/calendar comparison may test the business interpretation of Time; country-pair gravity analysis is optional. Neither should be imposed as a generator rule before the supplied data supports it. The workshop also permits a shared methodology slide; method descriptions must still distinguish temporal fitting, contemporaneous FX reconstruction and supplied evaluation totals.
+
+For the later presentation pass, carry the amount attribution (35.18% types/country; 38.33% including sender-bank effects, for log10 amounts), additive duration result, and recorded conversion-count versus observed-FX distinction through to the dashboard and slides. The original 60M experiment remains separate historical evidence.
 
 ## What can be closed
+
+### Deadline-scoped V4 candidate
+
+The three-change V4 experiment is a narrow candidate. The V2/V3 models and evidence are frozen, and V4 has its own model and run hashes. The default and the presentation benchmark remain unchanged.
+
+In V3, intermediate transitions are fitted from all adjacent route edges, including terminal arrivals, and currency is drawn conditional only on first-bank country. [R021](R021_route_currency_and_account_checks.ipynb) defines and reruns the route and currency comparisons on documented cohorts.
+
+The deadline candidate contains only these changes:
+
+1. **Route-aware foreign-currency selection.** Fit a pre-July conditional mixture, retaining both route-associated and off-route currency mass. R021 measures an 80.79% match in the source July cohort. Preserve the first-bank home-currency share and check changes to the country/currency marginals. A match means a visible bank is in a country mapped to the payment currency; currency holdings are unobserved. Measure first-hop changes separately.
+2. **Intermediate-role transition sampling.** Fit weighted transitions whose destination occupies an intermediate position, with explicit pre-July support and sparse/unseen-context fallbacks. Use the hub notebook's stated population and earlier-defined hub ranking. Recheck intermediate occupancy, endpoint/length distributions, motifs, loops/repeated banks, route type and conversion counts. A workshop statement that correspondents tend to be large is context, not proof that filtering banks alone recovers the construction algorithm.
+3. **Scoped account-prefix repair.** Correct source-supported account-body country versus customer-bank country relationships by role/template, preserving stable account identity, tokens and supported affiliations. Do not overwrite receiver DETAILS/TOKENS residence to match bank country, force country prefixes onto other formats, or introduce different account strings on every occurrence. Reconcile the canonical representation bank and the observed bank in the affected family. Existing tests concern an IBAN-shaped synthetic body after the six-character context prefix, not legal IBAN validation.
+
+Recheck duration after the route change with its inherited parameters frozen first. A refit is a separate experiment, not a silent fourth change. Daily FX, broader cross-bank affiliation calibration, scam-pool selection and class quotas remain deferred for this deadline candidate. The present scam-pool regression is not proof of an unavoidable trade-off with account counts; its mechanism remains unresolved.
+
+Validation compares every **diagnostic row**, not generated transaction rows one-for-one. Existing exact invariants must retain zero violations, and new invariant checks must be added without rewriting historical passes. The V4 comparison requires at least a 5 pp gain in the July foreign-currency match gap and a 0.5 pp gain in the middle-hub gap. Existing distribution gaps, loop share and first-hop diagnostics may worsen by no more than 0.5 pp; the median and p90 duration gaps must not worsen. Report every change, including regressions. Use separate 1M component ablations. One matched 10M primary-seed run supports a provisional result; the full comparison requires the fixed seeds 2026, 7 and 42. Reuse the saved V3 comparisons where code/model/configuration are unchanged, and record any new runs precisely.
+
+The slide-16 cutoff is **Wednesday, 18 November 2026, 18:00 Asia/Kuala_Lumpur**. If the candidate has not met the declared evidence and validation gates by then, retain the disclosed V3 benchmark and show the open diagnostics with their cohorts. A single-seed result must not be described as passing the earlier three-seed gate. The cutoff does not automatically promote V4. Per-currency daily-rate reconstruction from observed July records remains a disclosed conditional experiment; fresh future-period generation must simulate its rates.
+
+Notebook evidence is required for each mechanism change. Empirically supported probabilities and distributions qualify as evidence for a fitted approximation; they do not establish a uniquely recovered original program. These diagnostics were motivated after inspecting existing source/V3 results, so the resulting July comparison remains an explored consistency test.
 
 The supplied fields support further work on global account populations, payment relationships, calendar shapes, route/duration dependencies, amount writing, anomaly event patterns and text representations. These gaps can be measured and potentially reduced without copying original transaction rows.
 
@@ -21,12 +59,12 @@ Some limits require additional evidence: the original random seed and algorithm,
 ## 0. Freeze measurement before changing the model
 
 - Preserve v1 and v2 outputs, code and fitted-model hashes. Use `outputs/generation_v2/` as the published baseline; keep raw data, fitted models and generated rows local.
-- Establish a common scorecard covering our nine chosen, overlapping business-topic groups. Reuse columns across groups where logically useful; keep representation accuracy, numerical prediction, distribution gaps, retrospective label agreement and fresh-generation fidelity separate, without double-counting reused evidence.
+- Establish a common scorecard mapped to our ten chosen, overlapping presentation topics. The analysis ledger may combine anomalies while presentation separates Scams and Payment errors; keep that mapping explicit. Reuse columns across groups where logically useful; keep representation accuracy, numerical prediction, distribution gaps, retrospective label agreement and fresh-generation fidelity separate, without double-counting reused evidence.
 - Record each metric's period, label filter, role, unit of analysis, denominator, coverage and uncertainty. Use complete event groups for sequence metrics and account/group resampling where dependence matters. Small anomaly counts need intervals, not just point estimates.
 - Fit and select candidates using chronological development splits before July, with cutoff assertions on every fit. Freeze the selected parameters before the July consistency comparison. Those development periods and July have already been explored; neither becomes a new blind test by changing the split.
 - First compare candidates on 1M-row pilots. For final evaluation, run v2 and the candidate at **10M rows for each of seeds 2026, 7 and 42**, with matched configuration and no best-seed selection. The historical 1M secondary runs remain historical evidence.
 - Keep record-count-conditioned simulation separate from prediction of future volume. Matching a monthly share after choosing total N does not establish that the model can forecast N.
-- Keep the notebook audit inventory aligned with the workspace. It now includes both the follow-up and standalone notebook (25 top-level files); review copies are tracked separately. Compare a new full rerun separately from the historical 23-notebook audit.
+- Keep the notebook audit inventory aligned with the workspace. It now includes the follow-up, standalone and route evidence notebooks (26 top-level files); review copies are tracked separately. Compare a new full rerun separately from the historical 23-notebook audit.
 
 Deliverable: a frozen evaluation configuration, denominator-aware scorecard and repeatable v2/candidate comparison. Proposed targets below are engineering objectives, not statistical guarantees or discovered business rules.
 
@@ -131,7 +169,7 @@ Affected studies: R009/R010 and R012.
 
 - Integrate independently accepted changes in dependency order: global actors → calendar → routes/duration → amounts/FX → anomaly events → text. Evaluate each component against the frozen baseline and its immediate predecessor; include simple ablations to show which relationships it improves.
 - Expand integrity checks only when new contracts require them. Preserve existing invariants and source protection. Any intentionally changed validator contract needs a version, rationale, denominator and negative control.
-- Rerun all **25 top-level notebooks** in fresh kernels with an explicit complete inventory, and track the separate R001 review copy. Compare aggregate numbers and table outputs, investigate every change, and fingerprint the unchanged source before/after.
+- Rerun all **26 top-level notebooks** in fresh kernels with an explicit complete inventory. Track archived review copies separately. Compare aggregate numbers and table outputs, investigate changes, and fingerprint the source before/after.
 - Update the overview, both reconstruction notebooks, standalone notebook, README, methods and dashboard content from the same aggregate results. Describe historical lookups, supplied routes/totals and contemporary FX assumptions wherever they apply.
 - Publish the common-size three-seed comparison, improvement/regression table, cohort counts, remaining gaps and run provenance. Do not publish raw generated rows, fitted models or original identifiers.
 - Keep arbitrary class quotas as a later usability feature. If added, allocate complete events before generating rows so class targets cannot split duplicate/romance groups or violate sender-type constraints.

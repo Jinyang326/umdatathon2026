@@ -26,6 +26,7 @@ def main():
     refine=sub.add_parser('refine');refine.add_argument('--base-model',type=Path,required=True);refine.add_argument('--work',type=Path,required=True);refine.add_argument('--output',type=Path,required=True)
     refine.add_argument('--formats-only',action='store_true')
     refine.add_argument('--population',action='store_true',help='Fit v3 global actors and calendar from a frozen v2 model')
+    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts'],help='Fit isolated V4 changes from a frozen V3 model')
     refine.add_argument('--experimental-weekly',action='store_true',help='Enable the experimental uncertain future-week calendar')
     args=parser.parse_args()
     if args.command in ('fit','refine') and args.experimental_weekly and not args.population:
@@ -50,10 +51,11 @@ def main():
         from synthetic_generator import extra_diagnostics
         extra_diagnostics(args.work,args.generated,args.output)
     elif args.command=='refine':
-        import pickle,duckdb
+        import hashlib,pickle,duckdb
         from generation_refinements import fit_refinements,fit_account_formats
         con=duckdb.connect(str(args.work/'source_profiles.duckdb'),read_only=True);con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
-        model=pickle.loads((args.base_model/'model.pkl').read_bytes())
+        base_model=(args.base_model/'model.pkl').read_bytes()
+        model=pickle.loads(base_model)
         identity=json.loads((args.work/'source_identity.json').read_text())
         if identity['sha256']!=model['source_sha256']:
             con.close();raise ValueError('The refinement cache and frozen model belong to different source datasets')
@@ -61,7 +63,14 @@ def main():
         actual=fingerprint(args.work/'official_source.csv')
         if actual['sha256']!=identity['sha256']:
             con.close();raise ValueError('The actual source CSV no longer matches the refinement cache')
-        if args.population:
+        if args.route_candidate:
+            if args.population or args.formats_only:parser.error('--route-candidate is a separate refinement')
+            if args.output.exists():raise FileExistsError(f'Choose a new model directory: {args.output}')
+            from route_refinements import fit_route_candidate
+            components=('currency','middle','accounts') if args.route_candidate=='all' else (args.route_candidate,)
+            model=fit_route_candidate(con,model,components)
+            model['base_model_sha256']=hashlib.sha256(base_model).hexdigest()
+        elif args.population:
             if args.formats_only:parser.error('--population and --formats-only are mutually exclusive')
             from population_refinements import fit_population
             model=fit_population(con,model,args.experimental_weekly)

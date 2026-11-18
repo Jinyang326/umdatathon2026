@@ -3,7 +3,7 @@
 Displayed HTML tables are compared as unordered rows, preserving table order.
 Aggregate JSON uses relative tolerance 1e-8 and absolute tolerance 1e-10 for
 numbers; run provenance and file modification timestamps are compared separately.
-The optional retry_evidence report supersedes failed initial attempts by filename.
+Later retry reports supersede earlier attempts and can add notebooks by filename.
 No transaction rows or individual account identifiers are included in the report.
 """
 from pathlib import Path
@@ -68,20 +68,24 @@ def differences(a,b,path=''):
     return [] if same else [{'path':path,'before':a,'after':b}]
 
 report={'notebooks':[],'aggregate_json_changes':[],'provenance_changes':[]}
-execution=json.loads((ROOT/'rerun_evidence/execution_report.json').read_text())
-retries=[ROOT/'retry_evidence/execution_report.json',*sorted(ROOT.glob('*_retry_evidence/execution_report.json'))]
-attempts={}
-for retry in sorted(set(retries),key=lambda p:p.stat().st_mtime if p.exists() else 0):
-    if retry.exists():attempts.update({r['notebook']:r for r in json.loads(retry.read_text())['runs']})
-execution['runs']=[attempts.get(r['notebook'],r) for r in execution['runs']]
-for run in execution['runs']:
+initial=ROOT/'rerun_evidence/execution_report.json'
+retries={p for p in (ROOT/'retry_evidence/execution_report.json',*ROOT.glob('*_retry_evidence/execution_report.json')) if p.exists()}
+attempts={}; baselines={}
+for batch in [initial,*sorted(retries,key=lambda p:(p.stat().st_mtime_ns,p.name,p.parent.name))]:
+    for run in json.loads(batch.read_text())['runs']:
+        name=run['notebook']
+        attempts[name]=run
+        baselines.setdefault(name,batch.parent/'baseline'/f'{name}.json')
+for run in attempts.values():
     name=run['notebook'];entry=dict(run)
     if run['status']=='passed':
         n=nbformat.read(ROOT/name,as_version=4)
-        baseline=json.loads((ROOT/'rerun_evidence/baseline'/f'{name}.json').read_text())
+        baseline={row['cell']:row['outputs'] for row in json.loads(baselines[name].read_text())}
         changes=[];count=0
-        for saved in baseline:
-            i=saved['cell'];before=tables(saved['outputs']);after=tables(n.cells[i].get('outputs',[]));count+=len(after)
+        for i in sorted(set(baseline)|{i for i,c in enumerate(n.cells) if c.cell_type=='code'}):
+            before=tables(baseline.get(i,[]))
+            after=tables(n.cells[i].get('outputs',[])) if i<len(n.cells) else []
+            count+=len(after)
             if before!=after:
                 changes.append({'cell':i,'before_tables':len(before),'after_tables':len(after),
                                 'different_tables':sum(x!=y for x,y in zip(before,after))})

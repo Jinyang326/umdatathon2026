@@ -1,0 +1,221 @@
+{
+  "source": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "source_zip": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.zip",
+    "bytes": 1563561489,
+    "sha256": "5c7a6164e3be2508f49f8ec2163004eed443fcd18f166147ac0cc34ae2e86d96",
+    "crc32": "01ef1919"
+  },
+  "unchanged_calibration_source": true,
+  "runs": [
+    {
+      "seed": 2026,
+      "baseline": {
+        "model_version": 3,
+        "model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+        "generator_sha256": "bf806f75f033643871c783e470c34142c7338cb6d2ca55f14a76f70e5a0980df",
+        "refinements_sha256": "7b2e388cc3abb82af8f2c114780c8ffab8dd76442f32da1406e754d89f09b3a7",
+        "population_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+        "rows": 10000000,
+        "chunk_size": 200000,
+        "packages": {
+          "Faker": "40.54.0",
+          "numpy": "2.3.3",
+          "pandas": "2.3.2",
+          "duckdb": "1.5.4"
+        },
+        "seconds": 87.56,
+        "generation_reads_source": false,
+        "source_transaction_rows_resampled": 0
+      },
+      "candidate": {
+        "model_version": 4,
+        "model_sha256": "84a06f799f2f20c793702ace495e39a42abe1338781c458d9086381a5f996894",
+        "generator_sha256": "8f341c0c2d75b26403a39deb0316250bfba5a77bf7384e7cc1a6197a8ae1416b",
+        "refinements_sha256": "d0bcd5f0e7bc683945a37b99647f91fc95b759fbf2cd3f80a3f407f143f1f46d",
+        "population_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+        "rows": 10000000,
+        "chunk_size": 200000,
+        "packages": {
+          "Faker": "40.54.0",
+          "numpy": "2.3.3",
+          "pandas": "2.3.2",
+          "duckdb": "1.5.4"
+        },
+        "seconds": 145.52,
+        "generation_reads_source": false,
+        "source_transaction_rows_resampled": 0
+      },
+      "candidate_route_fit_sha256": "ba7359fdd250d6ebc847502fd7a68e1a0669e9c098719fcc646d76abfdef4280",
+      "checks": {
+        "expected_row_count": true,
+        "same_21_column_schema": true,
+        "null_required_field_rows": 0,
+        "invalid_amount_rows": 0,
+        "invalid_duration_rows": 0,
+        "outside_calendar_rows": 0,
+        "participant_count_errors": 0,
+        "continuity_errors": 0,
+        "direct_type_errors": 0,
+        "romance_sender_errors": 0,
+        "ceo_sender_errors": 0,
+        "ordering_account_token_errors": 0,
+        "ordering_overlong_line_rows": 0,
+        "ordering_account_attribute_conflicts": 0,
+        "beneficiary_account_token_errors": 0,
+        "beneficiary_overlong_line_rows": 0,
+        "beneficiary_account_attribute_conflicts": 0,
+        "ordering_iban_country_errors": 0,
+        "ordering_iban_multibank_errors": 0,
+        "beneficiary_iban_country_errors": 0,
+        "beneficiary_iban_multibank_errors": 0,
+        "source_bank_code_overlap": 0,
+        "conversion_count_errors": 0,
+        "source_account_identifier_overlap": 0,
+        "duplicate_group_signature_errors": 0,
+        "romance_group_signature_errors": 0
+      }
+    },
+    {
+      "seed": 7,
+      "baseline": {
+        "model_version": 3,
+        "model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+        "generator_sha256": "bf806f75f033643871c783e470c34142c7338cb6d2ca55f14a76f70e5a0980df",
+        "refinements_sha256": "7b2e388cc3abb82af8f2c114780c8ffab8dd76442f32da1406e754d89f09b3a7",
+        "population_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+        "rows": 10000000,
+        "chunk_size": 200000,
+        "packages": {
+          "Faker": "40.54.0",
+          "numpy": "2.3.3",
+          "pandas": "2.3.2",
+          "duckdb": "1.5.4"
+        },
+        "seconds": 80.39,
+        "generation_reads_source": false,
+        "source_transaction_rows_resampled": 0
+      },
+      "candidate": {
+        "model_version": 4,
+        "model_sha256": "84a06f799f2f20c793702ace495e39a42abe1338781c458d9086381a5f996894",
+        "generator_sha256": "8f341c0c2d75b26403a39deb0316250bfba5a77bf7384e7cc1a6197a8ae1416b",
+        "refinements_sha256": "d0bcd5f0e7bc683945a37b99647f91fc95b759fbf2cd3f80a3f407f143f1f46d",
+        "population_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+        "rows": 10000000,
+        "chunk_size": 200000,
+        "packages": {
+          "Faker": "40.54.0",
+          "numpy": "2.3.3",
+          "pandas": "2.3.2",
+          "duckdb": "1.5.4"
+        },
+        "seconds": 247.64,
+        "generation_reads_source": false,
+        "source_transaction_rows_resampled": 0
+      },
+      "candidate_route_fit_sha256": "ba7359fdd250d6ebc847502fd7a68e1a0669e9c098719fcc646d76abfdef4280",
+      "checks": {
+        "expected_row_count": true,
+        "same_21_column_schema": true,
+        "null_required_field_rows": 0,
+        "invalid_amount_rows": 0,
+        "invalid_duration_rows": 0,
+        "outside_calendar_rows": 0,
+        "participant_count_errors": 0,
+        "continuity_errors": 0,
+        "direct_type_errors": 0,
+        "romance_sender_errors": 0,
+        "ceo_sender_errors": 0,
+        "ordering_account_token_errors": 0,
+        "ordering_overlong_line_rows": 0,
+        "ordering_account_attribute_conflicts": 0,
+        "beneficiary_account_token_errors": 0,
+        "beneficiary_overlong_line_rows": 0,
+        "beneficiary_account_attribute_conflicts": 0,
+        "ordering_iban_country_errors": 0,
+        "ordering_iban_multibank_errors": 0,
+        "beneficiary_iban_country_errors": 0,
+        "beneficiary_iban_multibank_errors": 0,
+        "source_bank_code_overlap": 0,
+        "conversion_count_errors": 0,
+        "source_account_identifier_overlap": 0,
+        "duplicate_group_signature_errors": 0,
+        "romance_group_signature_errors": 0
+      }
+    },
+    {
+      "seed": 42,
+      "baseline": {
+        "model_version": 3,
+        "model_sha256": "18bc56f441bf219b5d54a33a33fea3d58c4d744755138c8ed79006ce1c175aa8",
+        "generator_sha256": "bf806f75f033643871c783e470c34142c7338cb6d2ca55f14a76f70e5a0980df",
+        "refinements_sha256": "7b2e388cc3abb82af8f2c114780c8ffab8dd76442f32da1406e754d89f09b3a7",
+        "population_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+        "rows": 10000000,
+        "chunk_size": 200000,
+        "packages": {
+          "Faker": "40.54.0",
+          "numpy": "2.3.3",
+          "pandas": "2.3.2",
+          "duckdb": "1.5.4"
+        },
+        "seconds": 88.11,
+        "generation_reads_source": false,
+        "source_transaction_rows_resampled": 0
+      },
+      "candidate": {
+        "model_version": 4,
+        "model_sha256": "84a06f799f2f20c793702ace495e39a42abe1338781c458d9086381a5f996894",
+        "generator_sha256": "8f341c0c2d75b26403a39deb0316250bfba5a77bf7384e7cc1a6197a8ae1416b",
+        "refinements_sha256": "d0bcd5f0e7bc683945a37b99647f91fc95b759fbf2cd3f80a3f407f143f1f46d",
+        "population_code_sha256": "efad8daab8215679eea09a769dd44f231269609f7e8a14a8871aeb9aa769ede8",
+        "rows": 10000000,
+        "chunk_size": 200000,
+        "packages": {
+          "Faker": "40.54.0",
+          "numpy": "2.3.3",
+          "pandas": "2.3.2",
+          "duckdb": "1.5.4"
+        },
+        "seconds": 89.17,
+        "generation_reads_source": false,
+        "source_transaction_rows_resampled": 0
+      },
+      "candidate_route_fit_sha256": "ba7359fdd250d6ebc847502fd7a68e1a0669e9c098719fcc646d76abfdef4280",
+      "checks": {
+        "expected_row_count": true,
+        "same_21_column_schema": true,
+        "null_required_field_rows": 0,
+        "invalid_amount_rows": 0,
+        "invalid_duration_rows": 0,
+        "outside_calendar_rows": 0,
+        "participant_count_errors": 0,
+        "continuity_errors": 0,
+        "direct_type_errors": 0,
+        "romance_sender_errors": 0,
+        "ceo_sender_errors": 0,
+        "ordering_account_token_errors": 0,
+        "ordering_overlong_line_rows": 0,
+        "ordering_account_attribute_conflicts": 0,
+        "beneficiary_account_token_errors": 0,
+        "beneficiary_overlong_line_rows": 0,
+        "beneficiary_account_attribute_conflicts": 0,
+        "ordering_iban_country_errors": 0,
+        "ordering_iban_multibank_errors": 0,
+        "beneficiary_iban_country_errors": 0,
+        "beneficiary_iban_multibank_errors": 0,
+        "source_bank_code_overlap": 0,
+        "conversion_count_errors": 0,
+        "source_account_identifier_overlap": 0,
+        "duplicate_group_signature_errors": 0,
+        "romance_group_signature_errors": 0
+      }
+    }
+  ]
+}
