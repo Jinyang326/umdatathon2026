@@ -1,0 +1,528 @@
+{
+  "source_identity": {
+    "filename": "swift_umdac_datathon_2026_fictitious_payment_data.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "rows": 10000000,
+  "seed": 7,
+  "v5_model_sha256": "f883da2d8a3eeca6293f956c3c847b00b27507c0251cb04e7c5acda141aa2634",
+  "v6_model_sha256": "de8cf02a121b94a1bcce9e8b8258ed48595f7c388b5a152a180fd597c436ef19",
+  "fit": {
+    "rows": 4486643,
+    "pairs": 680067,
+    "cutoff_exclusive_utc_epoch": 1688169600,
+    "support_prior": [
+      8,
+      32,
+      128
+    ],
+    "v5_share": 0.1,
+    "fit_sha256": "518fc0cda32577cc1cb919461e906dc72a00e9cecf2555921d94b867c3bb909b"
+  },
+  "candidate_run": {
+    "generator_sha256": "205b722df0057b4a0699509bb755c9113eeca2f6876c64a8d255cbfa794c3f13",
+    "two_bank_currency_code_sha256": "518fc0cda32577cc1cb919461e906dc72a00e9cecf2555921d94b867c3bb909b",
+    "packages": {
+      "Faker": "40.54.0",
+      "numpy": "2.3.3",
+      "pandas": "2.3.2",
+      "duckdb": "1.5.4"
+    },
+    "seconds": 118.01,
+    "chunk_size": 200000
+  },
+  "protected_row_differences": [
+    0,
+    0
+  ],
+  "july_cohorts": {
+    "source": [
+      {
+        "visible_banks": 2,
+        "payments": 1832242,
+        "mapped_first": 1832242,
+        "foreign_payments": 96626,
+        "matching_currency": 70570
+      },
+      {
+        "visible_banks": 3,
+        "payments": 672892,
+        "mapped_first": 672892,
+        "foreign_payments": 53092,
+        "matching_currency": 45585
+      },
+      {
+        "visible_banks": 4,
+        "payments": 392018,
+        "mapped_first": 392018,
+        "foreign_payments": 41447,
+        "matching_currency": 38290
+      }
+    ],
+    "v5": [
+      {
+        "visible_banks": 2,
+        "payments": 2053570,
+        "mapped_first": 2053570,
+        "foreign_payments": 135541,
+        "matching_currency": 54169
+      },
+      {
+        "visible_banks": 3,
+        "payments": 754523,
+        "mapped_first": 754523,
+        "foreign_payments": 59117,
+        "matching_currency": 49729
+      },
+      {
+        "visible_banks": 4,
+        "payments": 438745,
+        "mapped_first": 438745,
+        "foreign_payments": 28802,
+        "matching_currency": 22323
+      }
+    ],
+    "v6": [
+      {
+        "visible_banks": 2,
+        "payments": 2053570,
+        "mapped_first": 2053570,
+        "foreign_payments": 112303,
+        "matching_currency": 75561
+      },
+      {
+        "visible_banks": 3,
+        "payments": 754523,
+        "mapped_first": 754523,
+        "foreign_payments": 59117,
+        "matching_currency": 49729
+      },
+      {
+        "visible_banks": 4,
+        "payments": 438745,
+        "mapped_first": 438745,
+        "foreign_payments": 28802,
+        "matching_currency": 22323
+      }
+    ]
+  },
+  "metrics": {
+    "two_bank_foreign_pct": {
+      "source": 5.27364834994504,
+      "v5": 6.600261982790944,
+      "v6": 5.468671630380265,
+      "gap_change": -1.1315903524106794
+    },
+    "two_bank_currency_match_pct": {
+      "source": 73.03417299691594,
+      "v5": 39.96502903180588,
+      "v6": 67.28315361121253,
+      "gap_change": -27.31812457940665
+    },
+    "all_foreign_pct": {
+      "source": 6.598376612618185,
+      "v5": 6.882388342134717,
+      "v6": 6.166676625073379,
+      "gap_change": 0.1476882580282739
+    },
+    "all_currency_match_pct": {
+      "source": 80.79146287238773,
+      "v5": 56.48482949968675,
+      "v6": 73.72466562116051,
+      "gap_change": -17.239836121473765
+    }
+  },
+  "distribution_gaps": [
+    {
+      "period": "all",
+      "feature": "sender_country",
+      "v5_gap_pp": 0.1818600000000015,
+      "v6_gap_pp": 0.1818600000000015,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "receiver_bank_country",
+      "v5_gap_pp": 0.14686999999999942,
+      "v6_gap_pp": 0.14686999999999942,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "receiver_country",
+      "v5_gap_pp": 0.14674000000000062,
+      "v6_gap_pp": 0.14674000000000062,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "currency",
+      "v5_gap_pp": 0.1412600000000032,
+      "v6_gap_pp": 0.30113999999999913,
+      "change_pp": 0.15987999999999594,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "party_types",
+      "v5_gap_pp": 0.035660000000001246,
+      "v6_gap_pp": 0.035660000000001246,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "route_length",
+      "v5_gap_pp": 0.024530000000001294,
+      "v6_gap_pp": 0.024530000000001294,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "transaction_type",
+      "v5_gap_pp": 0.01802999999999874,
+      "v6_gap_pp": 0.01802999999999874,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "conversions",
+      "v5_gap_pp": 0.02402000000000119,
+      "v6_gap_pp": 0.02402000000000119,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "continuity",
+      "v5_gap_pp": 0.010339999999998267,
+      "v6_gap_pp": 0.010339999999998267,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "weekday",
+      "v5_gap_pp": 1.2329800000000002,
+      "v6_gap_pp": 1.2329800000000002,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "hour",
+      "v5_gap_pp": 0.22399000000000083,
+      "v6_gap_pp": 0.22399000000000083,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "anomaly",
+      "v5_gap_pp": 0.001919999999999851,
+      "v6_gap_pp": 0.001919999999999851,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "duration_band",
+      "v5_gap_pp": 2.5340499999999984,
+      "v6_gap_pp": 2.5340499999999984,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "amount_band",
+      "v5_gap_pp": 0.1875899999999992,
+      "v6_gap_pp": 0.18802000000000046,
+      "change_pp": 0.0004300000000012627,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x currency",
+      "v5_gap_pp": 0.546360000000001,
+      "v6_gap_pp": 0.6752999999999999,
+      "change_pp": 0.12893999999999894,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x receiver_bank_country",
+      "v5_gap_pp": 1.14842,
+      "v6_gap_pp": 1.14842,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "sender_country x receiver_country",
+      "v5_gap_pp": 1.22885,
+      "v6_gap_pp": 1.22885,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "party_types x amount_band",
+      "v5_gap_pp": 0.24901000000000134,
+      "v6_gap_pp": 0.2492799999999987,
+      "change_pp": 0.0002699999999973557,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "route_length x duration_band",
+      "v5_gap_pp": 2.5356700000000005,
+      "v6_gap_pp": 2.5356700000000005,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "route_length x conversions",
+      "v5_gap_pp": 0.045860000000000435,
+      "v6_gap_pp": 0.045860000000000435,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "amount_cdf",
+      "v5_gap_pp": 0.598195384293293,
+      "v6_gap_pp": 0.5932620227007024,
+      "change_pp": -0.004933361592590613,
+      "within_guardrail": true
+    },
+    {
+      "period": "all",
+      "feature": "duration_cdf",
+      "v5_gap_pp": 1.7226037251022897,
+      "v6_gap_pp": 1.7226037251022897,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country",
+      "v5_gap_pp": 0.49382275791978675,
+      "v6_gap_pp": 0.49382275791978675,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "receiver_bank_country",
+      "v5_gap_pp": 0.34671426024078494,
+      "v6_gap_pp": 0.34671426024078494,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "receiver_country",
+      "v5_gap_pp": 0.3720773343052697,
+      "v6_gap_pp": 0.3720773343052697,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "currency",
+      "v5_gap_pp": 0.3445622780988711,
+      "v6_gap_pp": 0.5423290232725221,
+      "change_pp": 0.197766745173651,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "party_types",
+      "v5_gap_pp": 0.05560518260142172,
+      "v6_gap_pp": 0.05560518260142172,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "route_length",
+      "v5_gap_pp": 0.041739714725435056,
+      "v6_gap_pp": 0.041739714725435056,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "transaction_type",
+      "v5_gap_pp": 0.03053968597012749,
+      "v6_gap_pp": 0.03053968597012749,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "conversions",
+      "v5_gap_pp": 0.07699305000666305,
+      "v6_gap_pp": 0.07699305000666305,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "continuity",
+      "v5_gap_pp": 0.05590035504522972,
+      "v6_gap_pp": 0.05590035504522972,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "weekday",
+      "v5_gap_pp": 3.560568540215605,
+      "v6_gap_pp": 3.560568540215605,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "hour",
+      "v5_gap_pp": 0.5308236001227918,
+      "v6_gap_pp": 0.5308236001227918,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "anomaly",
+      "v5_gap_pp": 0.0042136338759404274,
+      "v6_gap_pp": 0.0042136338759404274,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "duration_band",
+      "v5_gap_pp": 2.5131738241092774,
+      "v6_gap_pp": 2.5131738241092774,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "amount_band",
+      "v5_gap_pp": 0.16821081083574557,
+      "v6_gap_pp": 0.16959581061106846,
+      "change_pp": 0.001384999775322887,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x currency",
+      "v5_gap_pp": 1.0586477791921798,
+      "v6_gap_pp": 1.215756136000949,
+      "change_pp": 0.15710835680876922,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x receiver_bank_country",
+      "v5_gap_pp": 2.6129461835504393,
+      "v6_gap_pp": 2.6129461835504393,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "sender_country x receiver_country",
+      "v5_gap_pp": 2.9049523667078607,
+      "v6_gap_pp": 2.9049523667078607,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "party_types x amount_band",
+      "v5_gap_pp": 0.26016222773485753,
+      "v6_gap_pp": 0.2617011163741043,
+      "change_pp": 0.0015388886392467827,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "route_length x duration_band",
+      "v5_gap_pp": 2.516659962291387,
+      "v6_gap_pp": 2.516659962291387,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "route_length x conversions",
+      "v5_gap_pp": 0.0997638185340827,
+      "v6_gap_pp": 0.0997638185340827,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "amount_cdf",
+      "v5_gap_pp": 0.7885195784332055,
+      "v6_gap_pp": 0.7820517472694744,
+      "change_pp": -0.006467831163731175,
+      "within_guardrail": true
+    },
+    {
+      "period": "July",
+      "feature": "duration_cdf",
+      "v5_gap_pp": 1.7133617874117046,
+      "v6_gap_pp": 1.7133617874117046,
+      "change_pp": 0.0,
+      "within_guardrail": true
+    }
+  ],
+  "candidate_structural_checks": {
+    "expected_row_count": true,
+    "same_21_column_schema": true,
+    "null_required_field_rows": 0,
+    "invalid_amount_rows": 0,
+    "invalid_duration_rows": 0,
+    "outside_calendar_rows": 0,
+    "participant_count_errors": 0,
+    "continuity_errors": 0,
+    "direct_type_errors": 0,
+    "romance_sender_errors": 0,
+    "ceo_sender_errors": 0,
+    "ordering_account_token_errors": 0,
+    "ordering_overlong_line_rows": 0,
+    "ordering_account_attribute_conflicts": 0,
+    "beneficiary_account_token_errors": 0,
+    "beneficiary_overlong_line_rows": 0,
+    "beneficiary_account_attribute_conflicts": 0,
+    "ordering_iban_country_errors": 0,
+    "ordering_iban_multibank_errors": 0,
+    "beneficiary_iban_country_errors": 0,
+    "beneficiary_iban_multibank_errors": 0,
+    "source_bank_code_overlap": 0,
+    "conversion_count_errors": 0,
+    "source_account_identifier_overlap": 0,
+    "duplicate_group_signature_errors": 0,
+    "romance_group_signature_errors": 0
+  },
+  "gates": {
+    "all_structural_checks": true,
+    "protected_rows_identical": true,
+    "two_bank_match_gap_improves_15pp": true,
+    "all_route_match_gap_improves_8pp": true,
+    "foreign_incidence_gaps_increase_by_at_most_0_2pp": true,
+    "existing_distribution_gaps_increase_by_at_most_half_pp": true
+  },
+  "all_gates_passed": true
+}

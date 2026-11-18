@@ -350,44 +350,60 @@ def s15():
 # ================================================================ 16  the generated file
 def s16():
     s = frame('The rules together', 'A file generated from models fitted before July repeats most patterns, and its misses show what is open')
-    seeds = {k: json.loads((GEN / f'seed-{k}.json').read_text()) for k in ('2026', '7', '42')}
-    G0 = seeds['2026']; M = G0['metrics']; assert all(d['all_gates_passed'] for d in seeds.values())
-    prov = json.loads((GEN / 'benchmark_provenance.json').read_text())
-    def rng(key):
-        vals = [d['metrics'][key]['v4'] for d in seeds.values()]; return min(vals), max(vals)
-    lo, hi = rng('foreign_with_visible_currency_match_pct')
-    gaps = {(r['period'], r['feature']): r for r in G0['existing_validation_gaps']}
-    amt, dur = gaps['July', 'amount_cdf'], gaps['July', 'duration_cdf']
-    acc3, acc4 = G0['v3']['accounts']['beneficiary'], G0['v4']['accounts']['beneficiary']
-    text(s, LEFT, TOP, 3.7, 'WHY THIS CHECK', 10, ACCENT, True)
-    text(s, LEFT, TOP + 0.28, 3.7, ['If the rules are right, a file generated from them should show the same patterns as the original.',
-                              'The generator is fitted on the payments before July; it never resamples a row of the file. Version 2 is the default; versions 3 and 4 are '
-                              'opt-in refinements. Version 4 adds route-aware currency, weighted middle banks and an account repair.',
-                              f"Version 4 ran on 3 seeds of 10,000,000 payments; every structural check and comparison gate passed on each run.",
-                              "This is a **consistency check**, not a blind test, and not the organisers' generator."], 11, gap=6, max_h=3.55)
-    box(s, LEFT, 5.4, 3.7, 1.1, fill=LIGHT); box(s, LEFT, 5.4, 0.05, 1.1, fill=ACCENT)
-    text(s, LEFT + 0.2, 5.5, 3.4, '**Reading.** What is close is what the rules cover. Each miss points to something not recovered: who pays whom, how a scam victim '
-                                  'is chosen, and why some payments use another currency.', 11, max_h=0.95)
-    x2 = 4.65
+    ROOT = GEN.parent                                    # outputs/: generation_v4, generation_v5, generation_v6
+    def seeds(v): return {k: json.loads((ROOT / f'generation_v{v}' / f'seed-{k}.json').read_text()) for k in ('2026', '7', '42')}
+    S4, S5, S6 = seeds(4), seeds(5), seeds(6)
+    assert all(d['all_gates_passed'] for S in (S4, S5, S6) for d in S.values())
+    M4, M5, M6 = S4['2026']['metrics'], S5['2026']['metrics'], S6['2026']['metrics']
+    G4 = {(r['period'], r['feature']): r for r in S4['2026']['existing_validation_gaps']}
+    G5 = {(r['period'], r['feature']): r for r in S5['2026']['distribution_gaps']}
+    G6 = {(r['period'], r['feature']): r for r in S6['2026']['distribution_gaps']}
+    assert S6['2026']['protected_row_differences'] == [0, 0]          # version 6 changes only currency (and the USD amount) on two-bank payments
+    for S in (S5, S6):
+        for d in S.values(): assert d['candidate_structural_checks']['beneficiary_iban_country_errors'] == 0
+    acc3, acc4 = S4['2026']['v3']['accounts']['beneficiary'], S4['2026']['v4']['accounts']['beneficiary']
+    cur = M4['foreign_with_visible_currency_match_pct']
+    assert abs(M5['foreign_with_visible_currency_match_pct']['v4'] - cur['v4']) < 1e-9 and abs(M6['all_currency_match_pct']['v5'] - M5['foreign_with_visible_currency_match_pct']['candidate']) < 1e-9
+    cur_v = [cur['source'], cur['v3'], cur['v4'], M5['foreign_with_visible_currency_match_pct']['candidate'], M6['all_currency_match_pct']['v6']]
+    v6_lo, v6_hi = min(d['metrics']['all_currency_match_pct']['v6'] for d in S6.values()), max(d['metrics']['all_currency_match_pct']['v6'] for d in S6.values())
+    hub, med = M4['hub_share_of_middle_steps_pct'], M4['median_duration_seconds']
     f2 = lambda v: f'{v:.2f}%'
-    yy = grid(s, x2, TOP, [3.95, 1.1, 1.1, 1.1, 0.83],
-              [['Seed 2026, 10,000,000 payments each', 'Original', 'Version 3', 'Version 4', ''],
-               ['Sender accounts', '391,132', '393,125', '393,125', 'close'],
-               ['Receiver accounts', '2,590,877', '2,669,606', '2,669,606', 'close'],
-               ['Payments on a sender-receiver pair seen before', '23.67%', '22.60%', '22.60%', 'close'],
-               ['July amounts: largest gap between the two curves', '', f"{amt['v3_gap_pp']:.2f} points", f"{amt['v4_gap_pp']:.2f} points", 'close'],
-               ['Busiest 1% of banks: share of the middle steps', f2(M['hub_share_of_middle_steps_pct']['source']), f2(M['hub_share_of_middle_steps_pct']['v3']),
-                f2(M['hub_share_of_middle_steps_pct']['v4']), 'close'],
-               ['IBAN-shaped receiver accounts whose country differs from the bank', '0', f"{acc3['wrong_country']:,}", f"{acc4['wrong_country']:,}", 'close'],
-               ['Typical duration of a payment (July)', f"{M['median_duration_seconds']['source']:.0f} s", f"{M['median_duration_seconds']['v3']:.0f} s",
-                f"{M['median_duration_seconds']['v4']:.0f} s", 'open'],
-               ['Foreign-currency payments with a bank of that currency on the route', f2(M['foreign_with_visible_currency_match_pct']['source']),
-                f2(M['foreign_with_visible_currency_match_pct']['v3']), f2(M['foreign_with_visible_currency_match_pct']['v4']), 'open'],
-               ['July scam payments to an earlier scam account', '57.15%', '63.00%', '63.00%', 'open']], size=11, head=10, pad=0.055, colors={'close': BLUE, 'open': ORANGE})
-    text(s, x2, yy + 0.12, RIGHT - x2, f"Version 4 range over the 3 seeds for the currency row: {lo:.2f}% to {hi:.2f}%. Its July duration curve gap falls from {dur['v3_gap_pp']:.2f} to "
-                                       f"{dur['v4_gap_pp']:.2f} points. Rows that version 4 leaves unchanged repeat the version 3 value.", 10.5, MUTED, max_h=BOT - yy - 0.12)
-    footer(s, 'Sources: reviews/population_upgrade_20261117.md (version 3, seed 2026); reviews/route_candidate_20261118.md and outputs/generation_v4/seed-2026.json, seed-7.json, '
-              'seed-42.json (version 4); R021 notebook for the original route and currency counts.')
+    # left: why, and the currency match across versions
+    text(s, LEFT, TOP, 3.9, 'WHY THIS CHECK', 10, ACCENT, True)
+    e = text(s, LEFT, TOP + 0.28, 3.9, ['If the rules are right, a file generated from them shows the same patterns as the original. The generator is fitted on the payments '
+                                        'before July and never resamples a row. This is a **consistency check**, not a blind test.',
+                                        'Version 2 is the default; 3 to 6 are opt-in refinements. Each version ran on 3 seeds of 10,000,000 payments, and every structural check '
+                                        'and comparison gate passed on each run.'], 11, gap=6, max_h=2.0)
+    evidence(s, LEFT, e + 0.12, 3.9, 'Each version closes more of the currency gap',
+             'Foreign-currency July payments with a bank of that currency on the route.',
+             lambda s_, x, y, w, h: one(s_, x, y, w, h, ['Original', 'Version 3', 'Version 4', 'Version 5', 'Version 6'], cur_v, [BLUE, GREY, GREY, GREY, ORANGE],
+                                        [f'{v:.1f}%' for v in cur_v], 100, gap=45), BOT)
+    # right: the comparison table
+    x2 = 4.85
+    yy = grid(s, x2, TOP, [3.12, 0.95, 0.95, 0.95, 0.95, 0.95],
+              [['Seed 2026, 10,000,000 payments each', 'Original', 'Version 3', 'Version 4', 'Version 5', 'Version 6'],
+               ['Sender accounts', '391,132', '393,125', '', '', ''],
+               ['Receiver accounts', '2,590,877', '2,669,606', '', '', ''],
+               ['Payments on a sender-receiver pair seen before', '23.67%', '22.60%', '', '', ''],
+               ['July scam payments to an earlier scam account', '57.15%', '63.00%', '', '', ''],
+               ['IBAN-shaped receiver accounts whose country differs from the bank', '0', f"{acc3['wrong_country']:,}", f"{acc4['wrong_country']:,}", '0', '0'],
+               ['Busiest 1% of banks: share of the middle steps', f2(hub['source']), f2(hub['v3']), f2(hub['v4']), f2(M5['hub_share_of_middle_steps_pct']['candidate']),
+                f2(M5['hub_share_of_middle_steps_pct']['candidate'])],
+               ['Typical duration of a July payment', f"{med['source']:.0f} s", f"{med['v3']:.0f} s", f"{med['v4']:.0f} s", f"{M5['median_duration_seconds']['candidate']:.0f} s",
+                f"{M5['median_duration_seconds']['candidate']:.0f} s"],
+               ['July amounts: largest gap between the two curves', '', f"{G4['July', 'amount_cdf']['v3_gap_pp']:.2f} pt", f"{G4['July', 'amount_cdf']['v4_gap_pp']:.2f} pt",
+                f"{G5['July', 'amount_cdf']['candidate_gap_pp']:.2f} pt", f"{G6['July', 'amount_cdf']['v6_gap_pp']:.2f} pt"],
+               ['July durations: largest gap between the two curves', '', f"{G4['July', 'duration_cdf']['v3_gap_pp']:.2f} pt", f"{G4['July', 'duration_cdf']['v4_gap_pp']:.2f} pt",
+                f"{G5['July', 'duration_cdf']['candidate_gap_pp']:.2f} pt", f"{G6['July', 'duration_cdf']['v6_gap_pp']:.2f} pt"]],
+              size=11, head=10, pad=0.05)
+    yy = text(s, x2, yy + 0.1, RIGHT - x2, 'Versions 4 to 6 change only routes, currency, duration and the account repair, so the first four rows keep the version 3 value. '
+                                           f'Version 6 currency row over the 3 seeds: {v6_lo:.2f}% to {v6_hi:.2f}%.', 10, MUTED)
+    box(s, x2, yy + 0.1, RIGHT - x2, BOT - yy - 0.1, fill=LIGHT); box(s, x2, yy + 0.1, 0.05, BOT - yy - 0.1, fill=ACCENT)
+    text(s, x2 + 0.2, yy + 0.17, RIGHT - x2 - 0.35, '**Reading.** What is close is what the rules cover. Still open: who pays whom, how a scam victim is chosen, '
+                                                   f"why some payments use another currency (version 6: {cur_v[4]:.1f}% against {cur_v[0]:.1f}%), and the July duration.", 11,
+         max_h=BOT - yy - 0.22)
+    footer(s, 'Sources: reviews/population_upgrade_20261117.md (version 3); reviews/route_candidate_20261118.md, three_bank_routes_20261118.md and two_bank_currency_20261118.md; '
+              'outputs/generation_v4, generation_v5 and generation_v6, seed-2026.json, seed-7.json and seed-42.json.')
 
 # ================================================================ 17  rejected and unexplained
 def s17():
