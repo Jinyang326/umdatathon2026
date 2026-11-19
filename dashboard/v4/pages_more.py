@@ -78,7 +78,7 @@ page(OUT, 'parties_v4', 'PARTIES',
      [('ECONOMIC INTERPRETATION', "A bank can reuse an account's customer record across payments. A generator that gives each account one fixed profile would do the same."),
       ('BANKING PRACTICE', 'An IBAN carries the bank identifier at a fixed place (ISO, 2007), so it cannot move bank, and in the file none does. '
                                               f'Yet {PA.changed:,} receiver numbers in other formats appear at more than one bank.'),
-      ('LIMITS', f"Type lookup covered {PA.cover(RCV, 'type'):.1f}% of July receiver records. Among known senders, {PAYEE_RETURN:.1f}% of July payments went to a pre-July payee. The sender's favourite was right {PAYEE_TOP:.2f}% of the time.")],
+      ('LIMITS', f"Earlier records give the type of {PA.cover(RCV, 'type'):.1f}% of July receiver records. Among known senders, {PAYEE_RETURN:.1f}% of July payments went to a pre-July payee. The sender's most frequent payee was right {PAYEE_TOP:.2f}% of the time.")],
      '**Account** = an account number as written, counted apart as a sender and as a receiver. **IBAN** = the international format of an account number. '
      '**Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
      'account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
@@ -108,7 +108,7 @@ def pd_chart2(p, x0, y0, w, h):
         end = text(p, x, yy, code, 11.5, BLUE, True); text(p, end + 6, yy, PD.COUNTRY[code], 11.5, NAVY, fit=c2 - end - 14)
         end = text(p, c2, yy, tag_, 11.5, ORANGE, True); text(p, end + 6, yy, PD.COUNTRY[tag_], 11.5, NAVY)
         text(p, c3, yy, f"{PD.partner[code]['share_percent']:.0f}%", 11.5, GREY_T, anchor='end')
-    caption(p, x0, y0, w, h, f'**Link** of the two places in the alphabet: **{PD.link:.2f}**; after shuffling the countries: {abs(PD.link_shuffled):.2f}.', 1)
+    caption(p, x0, y0, w, h, f'**Correlation** of the two places: **{PD.link:.2f}**; after shuffling the countries: {abs(PD.link_shuffled):.2f}.', 1)
 
 def pd_chart3(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '03  Only a cut after 33 characters fits every block',
@@ -135,16 +135,16 @@ page(OUT, 'party_details_v4', 'PARTY DETAILS',
      'Receiver countries followed an alphabetical pattern across banks. The token fields reproduced the text, and a 33-character break matched the checkable long lines.',
      [('WHEN', 'the details name **one country**, or a line in a fixed layout is too long'),
       ('THEN', "a sender's country is **its bank's country**; a receiver's is fixed per account; long lines are **cut after 33**"),
-      ('JULY TEST', f"the cut fits **{PD.names['checked_july']:,} of {PD.names['checked_july']:,}** July name blocks; ladder link {PD.link_july:.2f}"),
+      ('JULY TEST', f"the cut fits **{PD.names['checked_july']:,} of {PD.names['checked_july']:,}** July name blocks; ladder correlation {PD.link_july:.2f}"),
       ('BASELINE', f"receivers name their bank's country in {pct(100 * PD.r_match / PD.r_scope)}; chance gives {PD.chance:.2f}%")],
      (['exact', 'reading'], 'why the alphabet order exists is our reading'),
      [('party_details_v4_chart_01', pd_chart1), ('party_details_v4_chart_02', pd_chart2), ('party_details_v4_chart_03', pd_chart3)],
      [('ECONOMIC INTERPRETATION', "A sending bank knows its own customer, while beneficiary identification follows a different process (FATF, n.d.). Copying the bank's country into the sender address would also fit the records."),
       ('BANKING PRACTICE', 'The cut after 33 matches the numbered Swift MT line: a line number, a slash and up to 33 characters (PMPG, 2019). '
                                               'No real customer list follows the alphabet, so the Z-to-A ladder is most likely a step of the generator.'),
-      ('LIMITS', f"Checkable name blocks cover {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of all party texts. The ladder is strong for accounts with "
-                 f"51 payments or more (link {PD.activity['51 or more']:.2f}) and weak for accounts with one payment ({PD.activity['1']:.2f}).")],
-     '**Details** = the name and address text of a sender or receiver. **Link** = correlation between two places in the alphabet (0 none, 1 perfect). '
+      ('LIMITS', f"Only {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of name blocks have a fixed layout that can be checked. The ladder is strong for accounts with "
+                 f"51 payments or more (correlation {PD.activity['51 or more']:.2f}) and weak for accounts with one payment ({PD.activity['1']:.2f}).")],
+     '**Details** = the name and address text of a sender or receiver. **Ladder correlation** = correlation between the places of two countries in the alphabet (0 none, 1 perfect). '
      '**Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
      'Payments Market Practice Group. (2019). Structured ordering and beneficiary customer data in payments. https://www.swift.com/sites/default/files/documents/pmpg_structured_customer_data_mpg.pdf')
 
@@ -438,7 +438,7 @@ page(OUT, 'payment_errors_v4', 'PAYMENT ERRORS',
      'Duplicates shared both accounts, amount, currency, route and duration, with gaps of up to two hours. Five decimal shifts captured the amount pattern in typing errors.',
      [('WHEN', 'a payment is **written again** within two hours, or its amount is far from the expected amount'),
       ('THEN', 'a **duplicate** repeats both accounts, amount, currency, route and duration. A **typing mistake** shifts the decimal point.'),
-      ('JULY TEST', f'**{PE.copies_found} of {PE.copies_labelled}** duplicates found, precision {pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}; fitted mixture gap {PE.gap:.1f} points'),
+      ('JULY TEST', f'**{PE.copies_found} of {PE.copies_labelled}** duplicates found, precision {pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}; sizes within {PE.gap:.1f} points of the five moves'),
       ('BASELINE', f'pair and timing alone: precision {pct(100 * PE.copy_steps[0][0] / PE.copy_steps[0][1])}')],
      (['holds'], f'rules from {PE.n_groups} duplicate groups and the mistakes before July'),
      [('payment_errors_v4_chart_01', pe_chart1), ('payment_errors_v4_chart_02', pe_chart2), ('payment_errors_v4_chart_03', pe_chart3)],

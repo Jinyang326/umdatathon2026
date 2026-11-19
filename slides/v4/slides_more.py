@@ -188,7 +188,7 @@ def parties_slide():
                 'Each account number is one customer profile, set once, and every payment copies its type and country. **Alternative ruled out:** the bank sets the country '
                 f"({PA.r_bank['match_percent']:.1f}% correct).",
                 f'An IBAN holds the bank identifier at a fixed place (ISO, 2007), so it cannot move bank. Yet {PA.changed:,} other receiver numbers do.',
-                f"Type lookup covered {PA.cover(PA.SENDER, 'type'):.1f}% of July sender records and {PA.cover(PA.RECEIVER, 'type'):.1f}% of receiver records.",
+                f"Earlier records give the type of {PA.cover(PA.SENDER, 'type'):.1f}% of July sender records and {PA.cover(PA.RECEIVER, 'type'):.1f}% of receiver records.",
                 f"Parties dashboard, page {DP['parties_v4']}. " 'Source: International Organization for Standardization. '
                 '(2007). ISO 13616-2:2007 Financial services: IBAN, Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
 
@@ -219,7 +219,7 @@ def party_details_slide():
                 "The sending bank fills in its own customer's verified record; the receiver only has to be named, with an account (FATF, n.d.). **Alternative ruled out:** receivers' details copy their bank's country "
                 f"(only {pct(100 * PD.r_match / PD.r_scope)} do, below the {PD.chance:.2f}% expected by chance).",
                 'The cut matches the numbered Swift MT line of 33 characters (PMPG, 2019). No real customer list follows a Z-to-A ladder of countries.',
-                f"Checkable name blocks cover {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of party texts. Ladder correlation {PD.activity['51 or more']:.2f} for accounts with 51+ payments, {PD.activity['1']:.2f} for one payment.",
+                f"Only {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of name blocks have a fixed layout to check. Ladder correlation {PD.activity['51 or more']:.2f} for accounts with 51+ payments, {PD.activity['1']:.2f} for one payment.",
                 f"Party details dashboard, page {DP['party_details_v4']}. " 'Sources: FATF. (n.d.). Recommendation 16. '
                 'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; PMPG. (2019). Structured ordering and beneficiary customer data in payments. '
                 'https://www.swift.com/sites/default/files/documents/pmpg_structured_customer_data_mpg.pdf')
@@ -346,7 +346,7 @@ def payment_errors_slide():
                  '**5  The rule.** Duplicates match on both accounts, amount, currency, route and duration, with gaps of up to two hours. Typing mistakes shift the decimal point.'],
                 f'{PE.copies_found} of {PE.copies_labelled}',
                 f'July duplicates found, precision {pct(prec)}; account pair and timing alone: precision {pct(100 * PE.copy_steps[0][0] / PE.copy_steps[0][1])}. '
-                f"The fitted mixture's largest size-band gap was {PE.gap:.1f} points.",
+                f"Typing-mistake sizes within {PE.gap:.1f} points of the five moves.",
                 ['holds'], 'rules learned before July',
                 [('The account pair and timing alone are not enough to find a duplicate', 'July: share of flagged payments labelled duplicate.', c1),
                  ('Moves by whole decimal places fit July better than any rival', 'Largest gap to the July size ranges, in points, one simulated draw; the file itself is 0. Lower is better.', c2)],
@@ -483,7 +483,7 @@ def s19():
     e2 = text(s, x2, TOP + 0.3, cw, ['**Representativeness.** Country volumes and levels in the file need not match real ones.',
                                      '**Source and privacy.** Only the Swift file was analysed; accounts, bank codes and names enter the results only as counts and shares.',
                                      '**Testing.** July was seen during discovery, so it shows how the rules hold later in the same file; an unseen period would be the stronger test.',
-                                     '**Coverage.** The type lookup covered 73.0% of July receiver records. The country lookup covered 58.6%. The route-type test used payments with at least three visible banks.',
+                                     '**Coverage.** Earlier records give the type of 73.0% of July receiver records and the country of 58.6%. The route-type test used payments with at least three visible banks.',
                                      'A reading names a real-world mechanism that would produce a rule; the file may have been generated that way.',
                                      '**Outside sources** explain rules or show where the file differs from reality; every payment figure comes from the file.'],
               13, gap=10)
