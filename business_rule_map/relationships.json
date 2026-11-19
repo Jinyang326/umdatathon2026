@@ -1,202 +1,452 @@
-[
-  {
-    "id": "E01",
-    "from_topic": "parties",
-    "to_topic": "amounts",
-    "kind": "fitted",
-    "rules": [
-      "R001",
-      "R005"
-    ],
-    "meaning": "Party types and sender-bank-country context support expected amount levels.",
-    "overview": true
-  },
-  {
-    "id": "E02",
-    "from_topic": "institutions",
-    "to_topic": "routing",
-    "kind": "fitted",
-    "rules": [
-      "R017"
-    ],
-    "meaning": "Customer banks can differ from visible route endpoints; full route selection remains open.",
-    "overview": true
-  },
-  {
-    "id": "E03",
-    "from_topic": "routing",
-    "to_topic": "currency",
-    "kind": "structural",
-    "rules": [
-      "R004"
-    ],
-    "meaning": "Consecutive visible bank-country zones determine the derived conversion count, conditional on the learned zone map.",
-    "overview": true
-  },
-  {
-    "id": "E04",
-    "from_topic": "routing",
-    "to_topic": "currency",
-    "kind": "fitted",
-    "rules": [
-      "R018"
-    ],
-    "meaning": "The first visible bank-country context predicts the usual payment currency.",
-    "overview": false
-  },
-  {
-    "id": "E05",
-    "from_topic": "routing",
-    "to_topic": "duration",
-    "kind": "fitted",
-    "rules": [
-      "R002",
-      "R015"
-    ],
-    "meaning": "Recorded bank composition supports duration prediction.",
-    "overview": true
-  },
-  {
-    "id": "E06",
-    "from_topic": "time",
-    "to_topic": "currency",
-    "kind": "fitted",
-    "rules": [
-      "R007"
-    ],
-    "meaning": "UTC date indexes the inferred currency/day FX factor; this does not determine currency choice.",
-    "overview": true
-  },
-  {
-    "id": "E07",
-    "from_topic": "currency",
-    "to_topic": "amounts",
-    "kind": "fitted",
-    "rules": [
-      "R007",
-      "R008"
-    ],
-    "meaning": "Currency/day factors expose local-unit rounding and enter conditional USD reconstruction.",
-    "overview": true
-  },
-  {
-    "id": "E08",
-    "from_topic": "parties",
-    "to_topic": "party_details",
-    "kind": "structural",
-    "rules": [
-      "R009",
-      "R010",
-      "R012"
-    ],
-    "meaning": "Known role/account profiles and supported tokens constrain detail representations; a full renderer is not recovered.",
-    "overview": true
-  },
-  {
-    "id": "E09",
-    "from_topic": "parties",
-    "to_topic": "scams",
-    "kind": "signature",
-    "rules": [
-      "R014",
-      "R019"
-    ],
-    "meaning": "Sender-role constraints and receiver-history lists provide label-conditioned evidence.",
-    "overview": true
-  },
-  {
-    "id": "E10",
-    "from_topic": "amounts",
-    "to_topic": "scams",
-    "kind": "signature",
-    "rules": [
-      "R005",
-      "R006",
-      "R016"
-    ],
-    "meaning": "Expected amounts provide a reference for romance amount growth; this is not the exact detector threshold.",
-    "overview": true
-  },
-  {
-    "id": "E11",
-    "from_topic": "amounts",
-    "to_topic": "payment_errors",
-    "kind": "signature",
-    "rules": [
-      "R016",
-      "R020"
-    ],
-    "meaning": "Duplicate amount equality and the decimal-shift mixture use amount evidence.",
-    "overview": true
-  },
-  {
-    "id": "E12",
-    "from_topic": "routing",
-    "to_topic": "scams",
-    "kind": "signature",
-    "rules": [
-      "R003",
-      "R016",
-      "R017"
-    ],
-    "meaning": "Romance signatures use recorded route context; scam-bank-presence and existing-pair consistency are checked separately.",
-    "overview": false
-  },
-  {
-    "id": "E13",
-    "from_topic": "routing",
-    "to_topic": "payment_errors",
-    "kind": "signature",
-    "rules": [
-      "R016"
-    ],
-    "meaning": "Duplicate groups match the specified recorded route and duration fields.",
-    "overview": false
-  },
-  {
-    "id": "E14",
-    "from_topic": "time",
-    "to_topic": "scams",
-    "kind": "signature",
-    "rules": [
-      "R016"
-    ],
-    "meaning": "Completed and prefix romance groups use inter-payment timing and explicit order conventions.",
-    "overview": false
-  },
-  {
-    "id": "E15",
-    "from_topic": "time",
-    "to_topic": "payment_errors",
-    "kind": "signature",
-    "rules": [
-      "R016"
-    ],
-    "meaning": "Duplicate groups use a two-hour event window.",
-    "overview": false
-  },
-  {
-    "id": "E16",
-    "from_topic": "party_details",
-    "to_topic": "parties",
-    "kind": "structural",
-    "rules": [
-      "R009",
-      "R012"
-    ],
-    "meaning": "Parsed country evidence tests role/account stability; detail-country and bank-country are distinct.",
-    "overview": false
-  },
-  {
-    "id": "E17",
-    "from_topic": "institutions",
-    "to_topic": "currency",
-    "kind": "fitted",
-    "rules": [
-      "R017",
-      "R018"
-    ],
-    "meaning": "When the customer bank is absent, currency still usually follows the first visible route bank.",
-    "overview": false
-  }
-]
+{
+  "steps": [
+    {
+      "n": 1,
+      "title": "Route",
+      "uses": []
+    },
+    {
+      "n": 2,
+      "title": "Customer banks",
+      "uses": [
+        {
+          "step": 1,
+          "what": "the first and last bank of the route",
+          "groups": [
+            "institutions"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Customer types",
+      "uses": [
+        {
+          "step": 2,
+          "what": "the customer banks",
+          "groups": [
+            "parties"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Currency",
+      "uses": [
+        {
+          "step": 1,
+          "what": "the first bank's country and the rest of the route",
+          "groups": [
+            "currency"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Day and hour",
+      "uses": [
+        {
+          "step": 2,
+          "what": "the sender bank's country",
+          "groups": [
+            "time"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Accounts",
+      "uses": [
+        {
+          "step": 2,
+          "what": "the customer banks",
+          "groups": [
+            "parties"
+          ]
+        },
+        {
+          "step": 3,
+          "what": "the customer types",
+          "groups": [
+            "parties"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Amount",
+      "uses": [
+        {
+          "step": 2,
+          "what": "the sender bank and its country",
+          "groups": [
+            "amounts"
+          ]
+        },
+        {
+          "step": 3,
+          "what": "the customer types",
+          "groups": [
+            "amounts"
+          ]
+        },
+        {
+          "step": 4,
+          "what": "the currency",
+          "groups": [
+            "amounts"
+          ]
+        },
+        {
+          "step": 5,
+          "what": "the day, which picks that day's rate",
+          "groups": [
+            "amounts"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Duration",
+      "uses": [
+        {
+          "step": 1,
+          "what": "the banks on the route",
+          "groups": [
+            "duration"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Hidden route parts",
+      "uses": [
+        {
+          "step": 1,
+          "what": "the route length",
+          "groups": [
+            "routing"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Anomalies",
+      "uses": [
+        {
+          "step": 1,
+          "what": "duplicates copy the route",
+          "groups": [
+            "payment_errors"
+          ]
+        },
+        {
+          "step": 3,
+          "what": "romance senders are individuals, CEO scam senders businesses",
+          "groups": [
+            "scams"
+          ]
+        },
+        {
+          "step": 5,
+          "what": "the time of the first payment of a group",
+          "groups": [
+            "scams",
+            "payment_errors"
+          ]
+        },
+        {
+          "step": 6,
+          "what": "the accounts",
+          "groups": [
+            "scams",
+            "payment_errors"
+          ]
+        },
+        {
+          "step": 7,
+          "what": "the amount",
+          "groups": [
+            "scams",
+            "payment_errors"
+          ]
+        },
+        {
+          "step": 8,
+          "what": "the duration",
+          "groups": [
+            "scams",
+            "payment_errors"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Receivers",
+      "uses": [
+        {
+          "step": 2,
+          "what": "the receiver bank's country",
+          "groups": [
+            "parties"
+          ]
+        },
+        {
+          "step": 6,
+          "what": "the sender's earlier payees",
+          "groups": [
+            "parties"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Route fields",
+      "uses": [
+        {
+          "step": 1,
+          "what": "the route: its banks and their currency zones",
+          "groups": [
+            "routing",
+            "currency"
+          ]
+        },
+        {
+          "step": 9,
+          "what": "the hidden parts",
+          "groups": [
+            "routing"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Party details",
+      "uses": [
+        {
+          "step": 2,
+          "what": "the bank country",
+          "groups": [
+            "party_details"
+          ]
+        },
+        {
+          "step": 3,
+          "what": "a person or a company name",
+          "groups": [
+            "party_details"
+          ]
+        },
+        {
+          "step": 6,
+          "what": "the account",
+          "groups": [
+            "party_details"
+          ]
+        },
+        {
+          "step": 11,
+          "what": "the receiver's country",
+          "groups": [
+            "party_details"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from_group": "routing",
+      "to_group": "institutions",
+      "from_step": 1,
+      "to_step": 2,
+      "what": "the first and last bank of the route"
+    },
+    {
+      "from_group": "institutions",
+      "to_group": "parties",
+      "from_step": 2,
+      "to_step": 3,
+      "what": "the customer banks"
+    },
+    {
+      "from_group": "routing",
+      "to_group": "currency",
+      "from_step": 1,
+      "to_step": 4,
+      "what": "the first bank's country and the rest of the route"
+    },
+    {
+      "from_group": "institutions",
+      "to_group": "time",
+      "from_step": 2,
+      "to_step": 5,
+      "what": "the sender bank's country"
+    },
+    {
+      "from_group": "institutions",
+      "to_group": "parties",
+      "from_step": 2,
+      "to_step": 6,
+      "what": "the customer banks"
+    },
+    {
+      "from_group": "institutions",
+      "to_group": "amounts",
+      "from_step": 2,
+      "to_step": 7,
+      "what": "the sender bank and its country"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "amounts",
+      "from_step": 3,
+      "to_step": 7,
+      "what": "the customer types"
+    },
+    {
+      "from_group": "currency",
+      "to_group": "amounts",
+      "from_step": 4,
+      "to_step": 7,
+      "what": "the currency"
+    },
+    {
+      "from_group": "time",
+      "to_group": "amounts",
+      "from_step": 5,
+      "to_step": 7,
+      "what": "the day, which picks that day's rate"
+    },
+    {
+      "from_group": "routing",
+      "to_group": "duration",
+      "from_step": 1,
+      "to_step": 8,
+      "what": "the banks on the route"
+    },
+    {
+      "from_group": "routing",
+      "to_group": "payment_errors",
+      "from_step": 1,
+      "to_step": 10,
+      "what": "duplicates copy the route"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "scams",
+      "from_step": 3,
+      "to_step": 10,
+      "what": "romance senders are individuals, CEO scam senders businesses"
+    },
+    {
+      "from_group": "time",
+      "to_group": "scams",
+      "from_step": 5,
+      "to_step": 10,
+      "what": "the time of the first payment of a group"
+    },
+    {
+      "from_group": "time",
+      "to_group": "payment_errors",
+      "from_step": 5,
+      "to_step": 10,
+      "what": "the time of the first payment of a group"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "scams",
+      "from_step": 6,
+      "to_step": 10,
+      "what": "the accounts"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "payment_errors",
+      "from_step": 6,
+      "to_step": 10,
+      "what": "the accounts"
+    },
+    {
+      "from_group": "amounts",
+      "to_group": "scams",
+      "from_step": 7,
+      "to_step": 10,
+      "what": "the amount"
+    },
+    {
+      "from_group": "amounts",
+      "to_group": "payment_errors",
+      "from_step": 7,
+      "to_step": 10,
+      "what": "the amount"
+    },
+    {
+      "from_group": "duration",
+      "to_group": "scams",
+      "from_step": 8,
+      "to_step": 10,
+      "what": "the duration"
+    },
+    {
+      "from_group": "duration",
+      "to_group": "payment_errors",
+      "from_step": 8,
+      "to_step": 10,
+      "what": "the duration"
+    },
+    {
+      "from_group": "institutions",
+      "to_group": "parties",
+      "from_step": 2,
+      "to_step": 11,
+      "what": "the receiver bank's country"
+    },
+    {
+      "from_group": "routing",
+      "to_group": "currency",
+      "from_step": 1,
+      "to_step": 12,
+      "what": "the route: its banks and their currency zones"
+    },
+    {
+      "from_group": "institutions",
+      "to_group": "party_details",
+      "from_step": 2,
+      "to_step": 13,
+      "what": "the bank country"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "party_details",
+      "from_step": 3,
+      "to_step": 13,
+      "what": "a person or a company name"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "party_details",
+      "from_step": 6,
+      "to_step": 13,
+      "what": "the account"
+    },
+    {
+      "from_group": "parties",
+      "to_group": "party_details",
+      "from_step": 11,
+      "to_step": 13,
+      "what": "the receiver's country"
+    }
+  ]
+}

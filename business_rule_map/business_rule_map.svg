@@ -1,81 +1,192 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 920" width="1560" height="920" role="img" aria-label="Payment business rule map at e840f17">
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#6a8178"/></marker></defs>
-<rect width="1560" height="920" fill="#f5f7f3"/>
-<text x="56" y="55" fill="#166651" font-family="Arial, sans-serif" font-size="16" font-weight="700">PAYMENT BUSINESS-RULE MAP</text>
-<text x="56" y="103" fill="#183a35" font-family="Arial, sans-serif" font-size="38" font-weight="700">One payment, overlapping business rules</text>
-<text x="56" y="141" fill="#546d68" font-family="Arial, sans-serif" font-size="18" font-weight="400">GitHub e840f17 / 17 November 2026 / 20 rule IDs / 10 team topics</text>
-<text x="56" y="176" fill="#546d68" font-family="Arial, sans-serif" font-size="18" font-weight="400">Arrows show rule inputs and checks. The original causal program remains only partly reconstructed.</text>
-<text x="56" y="224" fill="#546d68" font-family="Arial, sans-serif" font-size="17" font-weight="700">Profiles and context</text>
-<text x="432" y="224" fill="#546d68" font-family="Arial, sans-serif" font-size="17" font-weight="700">Structure and representation</text>
-<text x="808" y="224" fill="#546d68" font-family="Arial, sans-serif" font-size="17" font-weight="700">Payment values</text>
-<text x="1184" y="224" fill="#546d68" font-family="Arial, sans-serif" font-size="17" font-weight="700">Sequences and customer actions</text>
-<polyline points="376,307.5 405,307.5 405,407 782,407 782,497.5 808,497.5" fill="none" stroke="#aa5a22" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
-<path d="M376,497.5 C404,497.5 404,307.5 432,307.5" fill="none" stroke="#aa5a22" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
-<polyline points="592,377 592,428" fill="none" stroke="#166651" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M752,307.5 C780,307.5 780,307.5 808,307.5" fill="none" stroke="#aa5a22" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
-<path d="M376,687.5 C404,687.5 404,497.5 432,497.5" fill="none" stroke="#aa5a22" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
-<path d="M752,497.5 C780,497.5 780,497.5 808,497.5" fill="none" stroke="#aa5a22" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
-<path d="M376,307.5 C404,307.5 404,687.5 432,687.5" fill="none" stroke="#166651" stroke-width="1.5" marker-end="url(#arrow)"/>
-<polyline points="296,238 296,192 1525,192 1525,307.5 1504,307.5" fill="none" stroke="#386baa" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow)"/>
-<path d="M1128,497.5 C1156,497.5 1156,307.5 1184,307.5" fill="none" stroke="#386baa" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow)"/>
-<path d="M1128,497.5 C1156,497.5 1156,497.5 1184,497.5" fill="none" stroke="#386baa" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow)"/>
-<rect x="56" y="238" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="74" y="270" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Parties</text>
-<text x="74" y="296" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R012</text>
-<text x="74" y="321" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Role/account profiles retain type and</text>
-<text x="74" y="341" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">observable country tags.</text>
-<rect x="56" y="428" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="74" y="460" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Institutions</text>
-<text x="74" y="486" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R017</text>
-<text x="74" y="511" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Customer banks can be absent from the</text>
-<text x="74" y="531" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">recorded route.</text>
-<rect x="56" y="618" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="74" y="650" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Time</text>
-<text x="74" y="676" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R013</text>
-<text x="74" y="701" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">UTC weekday and country-hour profiles</text>
-<text x="74" y="721" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">recur.</text>
-<rect x="432" y="238" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="450" y="270" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Routing</text>
-<text x="450" y="296" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R003 / R011</text>
-<text x="450" y="321" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Visible banks, gap markers and endpoint</text>
-<text x="450" y="341" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">pairs constrain route attributes.</text>
-<rect x="432" y="428" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="450" y="460" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Currency</text>
-<text x="450" y="486" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R004 / R007 / R018</text>
-<text x="450" y="511" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Zone transitions, first-bank currency</text>
-<text x="450" y="531" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">and daily FX estimates.</text>
-<rect x="432" y="618" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="450" y="650" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Party details</text>
-<text x="450" y="676" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R009 / R010</text>
-<text x="450" y="701" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Supported text/token grammar; complete</text>
-<text x="450" y="721" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">renderer remains open.</text>
-<rect x="808" y="238" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="826" y="270" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Duration</text>
-<text x="826" y="296" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R002 / R015</text>
-<text x="826" y="321" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Bank composition explains more</text>
-<text x="826" y="341" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">variation than bank count.</text>
-<rect x="808" y="428" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="826" y="460" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Amounts</text>
-<text x="826" y="486" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R001 / R005 / R006 / R008</text>
-<text x="826" y="511" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Country/type level, bank effect, log</text>
-<text x="826" y="531" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">scatter and rounding.</text>
-<rect x="1184" y="238" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="1202" y="270" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Scams</text>
-<text x="1202" y="296" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R014 / R016 / R019</text>
-<text x="1202" y="321" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Sender constraints, shared receivers</text>
-<text x="1202" y="341" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">and romance sequences.</text>
-<rect x="1184" y="428" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="1202" y="460" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Payment errors</text>
-<text x="1202" y="486" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">R016 / R020</text>
-<text x="1202" y="511" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Copied payment groups and fitted</text>
-<text x="1202" y="531" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">decimal-shift mixtures.</text>
-<rect x="1184" y="618" width="320" height="139" rx="5" fill="#ffffff" stroke="#d2ded5"/>
-<text x="1202" y="650" fill="#183a35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Customer recall</text>
-<text x="1202" y="676" fill="#166651" font-family="Arial, sans-serif" font-size="15" font-weight="400">Definition known</text>
-<text x="1202" y="701" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">Request label; reason, selection and</text>
-<text x="1202" y="721" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">reimbursement outcome remain</text>
-<text x="1202" y="741" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">unobserved.</text>
-<text x="56" y="810" fill="#546d68" font-family="Arial, sans-serif" font-size="17" font-weight="400">Solid: structural rule inputs     Dashed: fitted relationships     Dotted: signature or history inputs</text>
-<text x="56" y="845" fill="#546d68" font-family="Arial, sans-serif" font-size="17" font-weight="400">Main connections shown. The interactive map and rule register contain all 17 cross-topic relationships and their scopes.</text>
-<text x="56" y="880" fill="#546d68" font-family="Arial, sans-serif" font-size="16" font-weight="400">July was previously explored. Existing aggregate outputs were read; raw payments were not rerun.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1064" width="1600" height="1064" role="img" aria-label="How generator version 10 builds a payment from the 21 recovered rules, in 13 steps">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#536675"/></marker></defs>
+<rect width="1600" height="1064" fill="#F4F7F9"/>
+<text x="50.0" y="58.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#008FA4" font-weight="700">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  BUSINESS-RULE MAP</text>
+<text x="50.0" y="102.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="34" fill="#142D4E" font-weight="700">How the generator builds a payment from the 21 rules</text>
+<text x="50.0" y="138.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="17" fill="#536675">Generator version 10, fitted on the 7,100,721 payments before July 2023. Every payment passes the 13 steps in this order.</text>
+<g class="step" data-step="1" tabindex="0" role="button" aria-label="Step 1: Route">
+<rect x="50" y="176" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="74" cy="203" r="14" fill="#142D4E"/>
+<text x="74.0" y="208.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="96.0" y="209.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Route</text>
+<text x="66" y="234" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Routing · <tspan fill="#536675">drawn from earlier routes</tspan></text>
+<text x="66.0" y="260.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> first and last bank pairs with</text>
+<text x="66.0" y="277.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">their route length; next-bank steps;</text>
+<text x="66.0" y="295.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">three-bank routes</text>
+<text x="66.0" y="316.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> which pair, and the banks in</text>
+<text x="66.0" y="334.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">the middle</text>
+</g>
+<g class="step" data-step="2" tabindex="0" role="button" aria-label="Step 2: Customer banks">
+<rect x="354" y="176" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="378" cy="203" r="14" fill="#142D4E"/>
+<text x="378.0" y="208.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="400.0" y="209.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Customer banks</text>
+<text x="370" y="234" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Institutions · <tspan fill="#E8780A">R017</tspan></text>
+<text x="370.0" y="260.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> the customer&#x27;s bank is left off</text>
+<text x="370.0" y="277.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">the route about 1 time in 20, at each end</text>
+<text x="370.0" y="299.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> which payments, and the</text>
+<text x="370.0" y="316.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">bank used instead</text>
+</g>
+<g class="step" data-step="3" tabindex="0" role="button" aria-label="Step 3: Customer types">
+<rect x="658" y="176" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="682" cy="203" r="14" fill="#142D4E"/>
+<text x="682.0" y="208.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="704.0" y="209.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Customer types</text>
+<text x="674" y="234" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Parties · <tspan fill="#E8780A">R012</tspan></text>
+<text x="674.0" y="260.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> how often the customer is a</text>
+<text x="674.0" y="277.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">business, at each customer bank</text>
+<text x="674.0" y="299.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> individual or business, for</text>
+<text x="674.0" y="316.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">each side</text>
+</g>
+<g class="step" data-step="4" tabindex="0" role="button" aria-label="Step 4: Currency">
+<rect x="50" y="440" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="74" cy="467" r="14" fill="#142D4E"/>
+<text x="74.0" y="472.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="96.0" y="473.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Currency</text>
+<text x="66" y="498" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Currency · <tspan fill="#E8780A">R018</tspan></text>
+<text x="66.0" y="524.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> home currency of the first</text>
+<text x="66.0" y="541.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">bank&#x27;s country; currency along the route</text>
+<text x="66.0" y="559.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">and on two-bank routes</text>
+<text x="66.0" y="580.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> another currency for about</text>
+<text x="66.0" y="598.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">6.6% of payments</text>
+</g>
+<g class="step" data-step="5" tabindex="0" role="button" aria-label="Step 5: Day and hour">
+<rect x="354" y="440" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="378" cy="467" r="14" fill="#142D4E"/>
+<text x="378.0" y="472.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="400.0" y="473.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Day and hour</text>
+<text x="370" y="498" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Time · <tspan fill="#E8780A">R013, R022</tspan></text>
+<text x="370.0" y="524.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> 13 weekly totals near multiples</text>
+<text x="370.0" y="541.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">of 50,000; busy hours of each</text>
+<text x="370.0" y="559.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">sender-bank country, by weekday</text>
+<text x="370.0" y="580.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> the day, the hour and the</text>
+<text x="370.0" y="598.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">second</text>
+</g>
+<g class="step" data-step="6" tabindex="0" role="button" aria-label="Step 6: Accounts">
+<rect x="658" y="440" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="682" cy="467" r="14" fill="#142D4E"/>
+<text x="682.0" y="472.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="704.0" y="473.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Accounts</text>
+<text x="674" y="498" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Parties · <tspan fill="#E8780A">R012</tspan></text>
+<text x="674.0" y="524.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> how often accounts repeat and</text>
+<text x="674.0" y="541.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">how many are new</text>
+<text x="674.0" y="563.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> which account; it keeps one</text>
+<text x="674.0" y="580.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">type and one country</text>
+</g>
+<g class="step" data-step="7" tabindex="0" role="button" aria-label="Step 7: Amount">
+<rect x="962" y="440" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="986" cy="467" r="14" fill="#142D4E"/>
+<text x="986.0" y="472.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text>
+<text x="1008.0" y="473.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Amount</text>
+<text x="978.0" y="498.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#142D4E" font-weight="700">Amounts</text>
+<text x="978.0" y="516.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#E8780A" font-weight="700">R001, R005, R006, R007, R008</text>
+<text x="978.0" y="542.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> sender-country level, × 7.4 per</text>
+<text x="978.0" y="559.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">business side, a sender-bank effect, a</text>
+<text x="978.0" y="577.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">rate per currency and day, shares of</text>
+<text x="978.0" y="594.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">round amounts</text>
+<text x="978.0" y="616.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> a bell curve on a log scale;</text>
+<text x="978.0" y="633.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">July rates from earlier seven-day blocks</text>
+</g>
+<g class="step" data-step="8" tabindex="0" role="button" aria-label="Step 8: Duration">
+<rect x="1266" y="440" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="1290" cy="467" r="14" fill="#142D4E"/>
+<text x="1290.0" y="472.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">8</text>
+<text x="1312.0" y="473.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Duration</text>
+<text x="1282" y="498" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Duration · <tspan fill="#E8780A">R002, R015</tspan></text>
+<text x="1282.0" y="524.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> each bank&#x27;s own time; fixed</text>
+<text x="1282.0" y="541.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">delays of some bank pairs</text>
+<text x="1282.0" y="563.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> small noise</text>
+</g>
+<g class="step" data-step="9" tabindex="0" role="button" aria-label="Step 9: Hidden route parts">
+<rect x="50" y="704" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="74" cy="731" r="14" fill="#142D4E"/>
+<text x="74.0" y="736.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">9</text>
+<text x="96.0" y="737.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Hidden route parts</text>
+<text x="66" y="762" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Routing · <tspan fill="#E8780A">R011</tspan></text>
+<text x="66.0" y="788.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> a 5% chance of a hidden part at</text>
+<text x="66.0" y="805.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">each place</text>
+<text x="66.0" y="827.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> which places</text>
+</g>
+<g class="step" data-step="10" tabindex="0" role="button" aria-label="Step 10: Anomalies">
+<rect x="354" y="704" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="378" cy="731" r="14" fill="#142D4E"/>
+<text x="378.0" y="736.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">10</text>
+<text x="400.0" y="737.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Anomalies</text>
+<text x="370.0" y="762.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#142D4E" font-weight="700">Scams · Payment errors</text>
+<text x="370.0" y="780.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#E8780A" font-weight="700">R014, R016, R019, R020</text>
+<text x="370.0" y="806.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> label rates; group sizes and</text>
+<text x="370.0" y="823.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">gaps; romance first amount and 1.5</text>
+<text x="370.0" y="841.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">times growth; decimal shifts; one pool of</text>
+<text x="370.0" y="858.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">scam receivers; senders who paid</text>
+<text x="370.0" y="876.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">before</text>
+<text x="370.0" y="897.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> which payments are hit</text>
+</g>
+<g class="step" data-step="11" tabindex="0" role="button" aria-label="Step 11: Receivers">
+<rect x="658" y="704" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#536675" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="682" cy="731" r="14" fill="#142D4E"/>
+<text x="682.0" y="736.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">11</text>
+<text x="704.0" y="737.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Receivers</text>
+<text x="674" y="762" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Parties · <tspan fill="#536675">not recovered</tspan></text>
+<text x="674.0" y="788.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> the receiver&#x27;s country, given the</text>
+<text x="674.0" y="805.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">two bank countries; how often a sender</text>
+<text x="674.0" y="823.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">pays an earlier payee</text>
+<text x="674.0" y="844.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> the payee: who pays whom is</text>
+<text x="674.0" y="862.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">not recovered</text>
+</g>
+<g class="step" data-step="12" tabindex="0" role="button" aria-label="Step 12: Route fields">
+<rect x="962" y="704" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="986" cy="731" r="14" fill="#142D4E"/>
+<text x="986.0" y="736.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">12</text>
+<text x="1008.0" y="737.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Route fields</text>
+<text x="978.0" y="762.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#142D4E" font-weight="700">Routing · Currency</text>
+<text x="978.0" y="780.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#E8780A" font-weight="700">R003, R004, R011</text>
+<text x="978.0" y="806.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#142D4E">EXACT</tspan> payment type from the first and</text>
+<text x="978.0" y="823.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">last bank; conversions = currency-zone</text>
+<text x="978.0" y="841.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">changes; flag and bank count from the</text>
+<text x="978.0" y="858.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">hidden parts</text>
+<text x="978.0" y="880.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> Covered or Indirect for bank</text>
+<text x="978.0" y="897.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">pairs not seen before July</text>
+</g>
+<g class="step" data-step="13" tabindex="0" role="button" aria-label="Step 13: Party details">
+<rect x="1266" y="704" width="284" height="212" rx="6" fill="#FFFFFF" stroke="#D9E3E7" stroke-width="1.4"/>
+<circle cx="1290" cy="731" r="14" fill="#142D4E"/>
+<text x="1290.0" y="736.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">13</text>
+<text x="1312.0" y="737.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">Party details</text>
+<text x="1282" y="762" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#142D4E">Party details · <tspan fill="#E8780A">R009, R010</tspan></text>
+<text x="1282.0" y="788.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> 626 masked account formats;</text>
+<text x="1282.0" y="805.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">structured layouts break after 33</text>
+<text x="1282.0" y="823.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">characters; city layouts</text>
+<text x="1282.0" y="844.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675"><tspan font-weight="700" fill="#6B4FA0">FAKER</tspan> names, companies, street</text>
+<text x="1282.0" y="862.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">addresses and cities: four seeded lists</text>
+<text x="1282.0" y="879.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14" fill="#536675">of 4,096</text>
+</g>
+<path d="M 334.0 282.0 L 352.0 282.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 638.0 282.0 L 656.0 282.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 334.0 546.0 L 352.0 546.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 638.0 546.0 L 656.0 546.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 942.0 546.0 L 960.0 546.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1246.0 546.0 L 1264.0 546.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 334.0 810.0 L 352.0 810.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 638.0 810.0 L 656.0 810.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 942.0 810.0 L 960.0 810.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1246.0 810.0 L 1264.0 810.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 800.0 388.0 L 800.0 414.0 L 192.0 414.0 L 192.0 438.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1408.0 652.0 L 1408.0 678.0 L 192.0 678.0 L 192.0 702.0" fill="none" stroke="#536675" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="962" y="176" width="588" height="212" rx="6" fill="#E9F4F6" stroke="#D9E3E7"/>
+<text x="982.0" y="209.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="19" fill="#142D4E" font-weight="700">How close the rebuild is</text>
+<text x="982.0" y="234.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">Three files of 10,000,000 payments, seeds 2026, 7 and 42: all pass 26 of 26</text>
+<text x="982.0" y="251.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">structural checks.</text>
+<text x="982.0" y="273.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">39 of 44 distribution comparisons stay below one point in every file; median worst</text>
+<text x="982.0" y="290.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">gap 0.19 points.</text>
+<text x="982.0" y="312.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">Largest gaps: July sender country against receiver country (2.99 points) and</text>
+<text x="982.0" y="329.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">receiver-bank country (2.66), from who pays whom.</text>
+<text x="982.0" y="351.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">Romance scams in July: first payment median USD 37 to 53 (file 40.87); growth 1.46</text>
+<text x="982.0" y="368.5" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">to 1.55 per payment (file 1.49).</text>
+<text x="50" y="960" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675"><tspan font-weight="700" fill="#008FA4">FITTED</tspan> estimated from the payments before July</text>
+<text x="410.6945" y="960" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675"><tspan font-weight="700" fill="#142D4E">EXACT</tspan> follows from earlier steps</text>
+<text x="667.4095" y="960" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675"><tspan font-weight="700" fill="#536675">RANDOM</tspan> drawn with NumPy for each payment</text>
+<text x="1016.794" y="960" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675"><tspan font-weight="700" fill="#6B4FA0">FAKER</tspan> placeholder text, not fitted from the file</text>
+<text x="50.0" y="988.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">Dashed box: not recovered. The generator draws the payee from fitted shares, which is where the rebuild differs most from the file.</text>
+<text x="50.0" y="1012.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="14.5" fill="#536675">For payments without a label, steps 4, 7 and 8 are refined again after step 10 (versions 6 and 7), so the payments of a duplicate or romance group keep the fields they copied.</text>
+<text x="50.0" y="1036.0" font-family="Arial, Liberation Sans, Helvetica, sans-serif" font-size="13" fill="#536675">Source: GitHub cbaeda1, generator code (synthetic_generator.py and its modules) and outputs/generation_v10. 20 November 2026.</text>
 </svg>

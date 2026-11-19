@@ -1,27 +1,33 @@
 # Business-rule map
 
-This is a local, offline evidence map, generated from commit `e840f177f51427b77827422b2d42896f891f660a` on 17 November 2026. It connects all 20 current rule IDs to the latest Overview's ten overlapping business topics, eight tracked dashboard PDFs, eight PNG drafts (including alternatives), seven follow-up evidence items and the organiser's recall definition.
+How version 10 of the generator builds a payment from the 21 recovered rules, in the order of the code, and
+where each rule is shown in the submitted dashboards and slides. The GitHub-readable version is
+[`../BUSINESS_RULE_MAP.md`](../BUSINESS_RULE_MAP.md).
 
-Open `index.html` directly in a browser. Select a topic to inspect its primary rules, related evidence, input/output relationships and boundaries. The dashboard gallery preserves the pinned PDFs and preview images under `dashboard_snapshots/`, so it remains consistent when the working checkout changes. It also links to commit-pinned GitHub sources. Routing, Time and Parties have PNG drafts; repeated-topic PNGs are separate alternatives.
+Open `index.html` in a browser. It has four parts: the picture of the 13 generator steps (select a step to see
+its rules, what it takes from earlier steps, the code and the dashboard page and slide), the 21 rules with
+their cards, the 11 submitted dashboard pages and 19 slides, and the rebuild results, open questions and
+follow-up checks.
 
-Files:
+| File | Content |
+|---|---|
+| `business_rule_map.svg`, `.png` | The picture of the 13 steps, for editing or for a slide |
+| `output/pdf/business_rule_map.pdf` | The same picture as a one-page PDF |
+| `index.html` | Interactive page; all data is embedded |
+| `rules.json` | Register: groups, rules, steps, links, rebuild results, open questions, checks, pages and slides |
+| `relationships.json` | What each step takes from earlier steps, and the links between feature groups |
+| `map.mmd` | Mermaid source of the diagram in `BUSINESS_RULE_MAP.md` |
+| `dashboard_pages/` | Previews of the 11 submitted dashboard pages |
+| `source_manifest.json` | Commit, path, size and SHA-256 of every file read |
+| `build.py`, `template.html` | The builder and the page template |
 
-- `../BUSINESS_RULE_MAP.md`: GitHub-readable Mermaid map and complete rule cards.
-- `index.html`: interactive map with embedded aggregate evidence.
-- `business_rule_map.svg` and `.png`: overview for editing, sharing or inserting in a slide.
-- `output/pdf/business_rule_map.pdf`: one-page landscape overview.
-- `rules.json`: full rule/topic/evidence register.
-- `relationships.json`: all 17 typed cross-topic relationships. The overview draws a smaller readable subset.
-- `map.mmd`: editable Mermaid source.
-- `source_manifest.json`: commit, source paths, bytes and SHA-256 values.
-- `build.py` and `template.html`: reproducible authoring sources.
-
-Rebuild with Python 3 and the existing PDF dependencies (`reportlab`, `pypdfium2`):
+Rebuild (needs pypdf, pdfplumber, pypdfium2, Pillow, reportlab, and `rsvg-convert` from librsvg for `--pdf`):
 
 ```bash
-python business_rule_map/build.py --commit e840f177f51427b77827422b2d42896f891f660a --pdf
+python business_rule_map/build.py --pdf
 ```
 
-Without `--pdf`, the builder updates Markdown, JSON, Mermaid, SVG and HTML. It reads tracked source blobs using `git show`, never the participant transaction file, fitted model or generated records. Numeric evidence is carried from existing aggregates and is not a fresh execution. A new revision should be reviewed before changing the commit argument, since authored rule wording may also need updating.
-
-The map keeps structural identities, conditional dependencies, fitted mechanisms, retrospective signatures, exploratory associations and organiser definitions distinct. July was already explored. CUSTOMER_RECALL has a defined meaning but an unresolved selection mechanism, reason and reimbursement outcome.
+The builder reads tracked files at the commit pinned in `DEFAULT_COMMIT` with `git show` (use `--commit` to
+choose another), never the payment file, a fitted model or generated payments. It stops if a step box
+overflows, if a rule has no group or step, or if a number it quotes from the submission is missing from the
+two submitted PDFs. The rule wording is written in `build.py`; review it before pinning a new commit.

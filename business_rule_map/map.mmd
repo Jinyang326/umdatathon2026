@@ -1,26 +1,31 @@
-flowchart LR
-  P["Parties: role/account profiles<br/>R012"]
-  I["Institutions: customer-bank presence<br/>R017"]
-  T["Time: UTC activity profiles<br/>R013"]
-  R["Routing: count, gaps and pair type<br/>R003 / R011"]
-  C["Currency: zones, first bank and daily FX<br/>R004 / R007 / R018"]
-  D["Duration: fitted bank contributions<br/>R002 / R015"]
-  A["Amounts: level, scatter and rounding<br/>R001 / R005 / R006 / R008"]
-  F["Party details: supported text/token grammar<br/>R009 / R010"]
-  S["Scams: roles, receivers and romance groups<br/>R014 / R016 / R019"]
-  E["Payment errors: duplicate groups and decimal shifts<br/>R016 / R020"]
-  Q["CUSTOMER_RECALL: request defined<br/>selection / reason / refund outcome unresolved"]
-  P -->|"type / country context"| A
-  I -.->|"customer versus route banks"| R
-  R -->|"zone crossings / first bank"| C
-  R -.->|"bank composition"| D
-  T -.->|"UTC date indexes FX"| C
-  C -.->|"local-unit writing"| A
-  P -->|"profile / representation checks"| F
-  P -->|"sender roles / receiver history"| S
-  A -->|"growth reference"| S
-  A -->|"equality / decimal shifts"| E
-  R -->|"recorded route in signatures"| S
-  R -->|"copied route in groups"| E
-  T -->|"series timing"| S
-  T -->|"duplicate event window"| E
+flowchart TB
+  subgraph A["Steps 1 to 3: route and customers"]
+    direction LR
+    S1["1 · Route<br/>Routing<br/>earlier routes"]
+    S2["2 · Customer banks<br/>Institutions<br/>R017"]
+    S3["3 · Customer types<br/>Parties<br/>R012"]
+    S1 --> S2 --> S3
+  end
+  subgraph B["Steps 4 to 8: the payment"]
+    direction LR
+    S4["4 · Currency<br/>Currency<br/>R018"]
+    S5["5 · Day and hour<br/>Time<br/>R013, R022"]
+    S6["6 · Accounts<br/>Parties<br/>R012"]
+    S7["7 · Amount<br/>Amounts<br/>R001, R005, R006, R007, R008"]
+    S8["8 · Duration<br/>Duration<br/>R002, R015"]
+    S4 --> S5 --> S6 --> S7 --> S8
+  end
+  subgraph C["Steps 9 to 13: anomalies, receivers and text"]
+    direction LR
+    S9["9 · Hidden route parts<br/>Routing<br/>R011"]
+    S10["10 · Anomalies<br/>Scams · Payment errors<br/>R014, R016, R019, R020"]
+    S11["11 · Receivers<br/>Parties<br/>not recovered"]
+    S12["12 · Route fields<br/>Routing · Currency<br/>R003, R004, R011"]
+    S13["13 · Party details<br/>Party details<br/>R009, R010"]
+    S9 --> S10 --> S11 --> S12 --> S13
+    F(["Faker: names, companies,<br/>addresses, cities"]) -.-> S13
+  end
+  A --> B
+  B --> C
+  classDef open stroke-dasharray: 5 5
+  class S11 open
