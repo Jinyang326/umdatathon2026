@@ -141,8 +141,8 @@ page(OUT, 'party_details_v4', 'PARTY DETAILS',
      [('party_details_v4_chart_01', pd_chart1), ('party_details_v4_chart_02', pd_chart2), ('party_details_v4_chart_03', pd_chart3)],
      [('ECONOMIC INTERPRETATION', "A sending bank knows its own customer, while beneficiary identification follows a different process (FATF, n.d.). Copying the bank's country into the sender address would also fit the records."),
       ('BANKING PRACTICE', 'The cut after 33 matches the numbered Swift MT line: a line number, a slash and up to 33 characters (PMPG, 2019). '
-                                              'No real customer list follows the alphabet, so the Z-to-A ladder is most likely a step of the generator.'),
-      ('LIMITS', f"Only {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of name blocks have a fixed layout that can be checked. The ladder is strong for accounts with "
+                                              'The alphabetical pattern suggests an ordering choice in the generator.'),
+      ('LIMITS', f"Checkable name blocks account for {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of all party texts. The ladder is strong for accounts with "
                  f"51 payments or more (correlation {PD.activity['51 or more']:.2f}) and weak for accounts with one payment ({PD.activity['1']:.2f}).")],
      '**Details** = the name and address text of a sender or receiver. **Ladder correlation** = correlation between the places of two countries in the alphabet (0 none, 1 perfect). '
      '**Real-world sources:** Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; '
@@ -438,7 +438,7 @@ page(OUT, 'payment_errors_v4', 'PAYMENT ERRORS',
      'Duplicates shared both accounts, amount, currency, route and duration, with gaps of up to two hours. Five decimal shifts captured the amount pattern in typing errors.',
      [('WHEN', 'a payment is **written again** within two hours, or its amount is far from the expected amount'),
       ('THEN', 'a **duplicate** repeats both accounts, amount, currency, route and duration. A **typing mistake** shifts the decimal point.'),
-      ('JULY TEST', f'**{PE.copies_found} of {PE.copies_labelled}** duplicates found, precision {pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}; sizes within {PE.gap:.1f} points of the five moves'),
+      ('JULY TEST', f'**{PE.copies_found} of {PE.copies_labelled}** duplicates found, precision {pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}; largest size-band gap {PE.gap:.1f} percentage points'),
       ('BASELINE', f'pair and timing alone: precision {pct(100 * PE.copy_steps[0][0] / PE.copy_steps[0][1])}')],
      (['holds'], f'rules from {PE.n_groups} duplicate groups and the mistakes before July'),
      [('payment_errors_v4_chart_01', pe_chart1), ('payment_errors_v4_chart_02', pe_chart2), ('payment_errors_v4_chart_03', pe_chart3)],

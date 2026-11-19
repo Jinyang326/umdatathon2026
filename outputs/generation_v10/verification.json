@@ -115,8 +115,8 @@
     "slides": {
       "name": "PEARSEN_slides.pdf",
       "pages": 19,
-      "sha256": "55cb4183a7b584104aec7e00f7854e369bfade2b17e9c1e94f74738d3b9cbc38",
-      "bytes": 513713,
+      "sha256": "c6c74d2d717dbf226238716bc100ccff131740df8c46574638cef1ac43245fed",
+      "bytes": 716040,
       "link_areas": 42,
       "rendered_pages": 19,
       "method_heading_pages": [
@@ -136,8 +136,8 @@
     "dashboard": {
       "name": "PEARSEN_dashboard.pdf",
       "pages": 11,
-      "sha256": "5f3c711ed70f236c2056c2671be5e314789d9bb2b8d4f152144250e01c7ec102",
-      "bytes": 546065,
+      "sha256": "2d9e95b93b2e1f1751460063dcc2f5626f8119cc58e3ba086aa7982e5a72cfbe",
+      "bytes": 798193,
       "link_areas": 15,
       "rendered_pages": 11
     }
@@ -265,6 +265,21 @@
       "New Covered-pair denominator",
       "Applicable rules and fraud metrics",
       "Data provenance, privacy and retrospective July scope"
+    ]
+  },
+  "latest_review": {
+    "reviewed_commit": "a6c885024608dc98a4bb8f12807a36c4b868874f",
+    "passed_tests": 63,
+    "rendered_pages": 30,
+    "all_seed_comparison_count": 44,
+    "comparisons_below_1_pp_in_every_seed": 39,
+    "median_of_worst_seed_gaps_pp": 0.19403968076755573,
+    "structural_checks_passed_per_run": 26,
+    "corrected_labels": [
+      "4.3% denominator",
+      "synthetic account provenance",
+      "categorical and cumulative gap measures",
+      "typing size-band gap"
     ]
   }
 }

@@ -4,6 +4,7 @@ Numbers come from pages.py and pages_more.py (the dashboard data) and from outpu
 Run: python slides_more.py -> out/UMDAC_2026_PEARSEN_slides.pptx"""
 import json
 from pathlib import Path
+from statistics import median
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / 'dashboard' / 'v4'))     # in the repository: slides/v4 -> dashboard/v4
 from slides import *
@@ -61,7 +62,7 @@ def s01():
               + [[g, str(n_rules[g]), num, guess] for g, _, num, guess, _ in P.STEPS],
               size=11, head=10, pad=0.05)
     box(s, x2, yy + 0.22, RIGHT - x2, 1.08, fill=LIGHT); box(s, x2, yy + 0.22, 0.05, 1.08, fill=ACCENT)
-    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'The rules cover all 20 analytical fields. A rebuild of the file from the rules passes all 26 rule checks and stays within 1 point of the file in 39 of 44 comparisons (slide 15).', 11, max_h=0.9)
+    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'The rules cover all 20 analytical fields. All rebuilds pass 26 structural checks. The same 39 of 44 gaps stay below one percentage point (slide 15).', 11, max_h=0.9)
     footer(s, 'Rules: two rules serve both Scams and Payment errors, so the column adds up to 23 for 21 rules. '
               'Precision: share of flagged payments that carry the label. '
               'Baseline: a simpler rule, scored on the same July payments.')
@@ -219,7 +220,7 @@ def party_details_slide():
                 "The sending bank fills in its own customer's verified record; the receiver only has to be named, with an account (FATF, n.d.). **Alternative ruled out:** receivers' details copy their bank's country "
                 f"(only {pct(100 * PD.r_match / PD.r_scope)} do, below the {PD.chance:.2f}% expected by chance).",
                 'The cut matches the numbered Swift MT line of 33 characters (PMPG, 2019). No real customer list follows a Z-to-A ladder of countries.',
-                f"Only {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of name blocks have a fixed layout to check. Ladder correlation {PD.activity['51 or more']:.2f} for accounts with 51+ payments, {PD.activity['1']:.2f} for one payment.",
+                f"Checkable name blocks account for {100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of all party texts. Ladder correlation {PD.activity['51 or more']:.2f} for accounts with 51+ payments, {PD.activity['1']:.2f} for one payment.",
                 f"Party details dashboard, page {DP['party_details_v4']}. " 'Sources: FATF. (n.d.). Recommendation 16. '
                 'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; PMPG. (2019). Structured ordering and beneficiary customer data in payments. '
                 'https://www.swift.com/sites/default/files/documents/pmpg_structured_customer_data_mpg.pdf')
@@ -346,7 +347,7 @@ def payment_errors_slide():
                  '**5  The rule.** Duplicates match on both accounts, amount, currency, route and duration, with gaps of up to two hours. Typing mistakes shift the decimal point.'],
                 f'{PE.copies_found} of {PE.copies_labelled}',
                 f'July duplicates found, precision {pct(prec)}; account pair and timing alone: precision {pct(100 * PE.copy_steps[0][0] / PE.copy_steps[0][1])}. '
-                f"Typing-mistake sizes within {PE.gap:.1f} points of the five moves.",
+                f"The five-move model's largest size-band gap is {PE.gap:.1f} percentage points.",
                 ['holds'], 'rules learned before July',
                 [('The account pair and timing alone are not enough to find a duplicate', 'July: share of flagged payments labelled duplicate.', c1),
                  ('Moves by whole decimal places fit July better than any rival', 'Largest gap to the July size ranges, in points, one simulated draw; the file itself is 0. Lower is better.', c2)],
@@ -386,7 +387,6 @@ def s15():
 
 # ================================================================ 16  the generated file
 def s16():
-    s = frame('Rebuilding the file from the rules', 'A rebuild from the 21 rules matches the file closely, except who pays whom')
     reports = [json.loads((GEN.parent / 'generation_v10' / f'final-{seed}.json').read_text()) for seed in (2026, 7, 42)]
     assert all(all(r['gates'].values()) and r['rows'] == 10_000_000 for r in reports)
     july = [r['metrics']['july'] for r in reports]
@@ -395,31 +395,32 @@ def s16():
     for r in reports:
         for g in r['distribution_gaps']: gaps.setdefault((g['period'], g['feature']), []).append(g['v10_pp'])
     worst = sorted(((max(v), k) for k, v in gaps.items()), reverse=True)
-    typical = sorted(max(v) for v in gaps.values())[len(gaps) // 2]
+    typical = median(max(v) for v in gaps.values())
     under1 = sum(max(v) < 1 for v in gaps.values())
+    s = frame('Rebuilding the file from the rules', f'The rebuild stays within one point in {under1} of {len(gaps)} distribution comparisons')
     assert worst[0][1] == ('July', 'sender_country x receiver_country') and worst[1][1] == ('July', 'sender_country x receiver_bank_country') and worst[2][0] < 2
     n_checks = len(reports[0]['structural_checks'])
     text(s, LEFT, TOP, 7.0, 'HOW THE RULES BUILD A PAYMENT, IN ORDER', 11, ACCENT, True)
     grid(s, LEFT, TOP + 0.3, [1.25, 3.85, 2.0], [['Step', 'Rule and number', 'Random part'],
-         ['Parties', 'Each account has one type and country, set once', 'accounts and bank pairs taken from earlier payments'],
+         ['Parties', 'Each account has one type and country, set once', 'synthetic accounts and bank links drawn from earlier patterns'],
          ['Time', 'One weekly pattern, shifted by whole hours per country; weekly totals near multiples of 50,000', 'the hour of each payment'],
-         ['Route', 'First and last bank fix Covered or Indirect', 'a hidden part: 5% chance at each place'],
+         ['Route', 'Known endpoint pairs fix the type on routes with at least three banks', 'a hidden part: 5% chance at each place'],
          ['Currency', "First bank's home currency; one conversion per currency-zone change", 'another currency for 6.6%'],
          ['Amount', 'Sender country level × 7.4 for each business side', 'bell curve on a log scale'],
          ['Duration', "Sum of each bank's own time; some bank pairs add a fixed delay", 'small noise'],
-         ['Details', "Sender details in the sending bank's country; lines cut after 33 characters", 'Faker writes names and addresses'],
+         ['Details', "Sender details use bank country. Fixed layouts break after 33 characters.", 'Faker writes names and addresses'],
          ['Anomalies', 'Romance series about 1.5 times per step; duplicates within two hours; decimal moves', 'which payments are hit']],
          size=10.5, head=9.5, pad=0.05)
     x2 = 8.75
     yy = text(s, x2, TOP, RIGHT - x2, 'HOW CLOSE THE REBUILD IS', 11, ACCENT, True) + .13
-    yy = text(s, x2, yy, RIGHT - x2, f"Three rebuilds of 10 million payments each, one per random seed. All three pass **{n_checks} of {n_checks}** rule checks, such as one profile per account.", 13) + .2
-    yy = text(s, x2, yy, RIGHT - x2, f"Across **44 distribution comparisons** with the file, the typical gap is **{typical:.2f} percentage points**; {under1} of 44 stay under 1 point.", 13) + .2
-    yy = text(s, x2, yy, RIGHT - x2, f"The two largest gaps, {worst[0][0]:.2f} and {worst[1][0]:.2f} points, are July sender countries against receiver countries. That is who pays whom, which slide 16 lists as not recovered.", 13) + .2
+    yy = text(s, x2, yy, RIGHT - x2, f"Three rebuilds of 10 million payments each, one per random seed. All three pass **{n_checks} of {n_checks}** structural checks, including one profile per account.", 13) + .2
+    yy = text(s, x2, yy, RIGHT - x2, f"Across **{len(gaps)} distribution comparisons**, {under1} stay below one point in every run. The median gap across comparisons, using the worst seed for each, is **{typical:.2f} percentage points**.", 13) + .2
+    yy = text(s, x2, yy, RIGHT - x2, f"The largest July gaps are sender versus receiver country ({worst[0][0]:.2f} points) and sender country versus receiver-bank country ({worst[1][0]:.2f} points).", 13) + .2
     box(s, x2, yy, RIGHT - x2, 1.1, fill=LIGHT)
     text(s, x2 + .14, yy + .12, RIGHT - x2 - .28, f"Romance scams in July: first payment median USD {min(q['v10']['median_usd'] for q in july):.0f} to {max(q['v10']['median_usd'] for q in july):.0f} "
-                                                 f"against {source['median_usd']:.0f} in the file; each payment {min(q['v10']['median_growth'] for q in july):.2f} to "
+                                                 f"against {source['median_usd']:.2f} in the file; each payment {min(q['v10']['median_growth'] for q in july):.2f} to "
                                                  f"{max(q['v10']['median_growth'] for q in july):.2f} times the one before, against {source['median_growth']:.2f}.", 11.5, max_h=.9)
-    footer(s, 'Rebuild = 10 million payments generated from the recovered rules with NumPy random draws and Faker. Gap = the largest difference between the cumulative shares of file and rebuild.')
+    footer(s, 'Each rebuild generates new rows from patterns fitted before July. Gaps use total variation for categorical shares and the largest cumulative-share difference for amounts and durations.')
 
 def s17():
     s = frame('Limits of reconstruction', 'Four in five July payments from known senders went to payees outside their pre-July history')
