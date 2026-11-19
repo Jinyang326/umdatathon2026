@@ -115,10 +115,9 @@
     "slides": {
       "name": "PEARSEN_slides.pdf",
       "pages": 19,
-      "sha256": "d5de26995c81ead2c027dd72ddb7441e25cf39e45566828db18b560357deeb4c",
-      "bytes": 510018,
-      "link_areas": 43,
-      "links_match_V9_per_page": true,
+      "sha256": "39c8f7405b72cd61435c8ef5255818ef9927970571c87fef1ac6c46be8601b6c",
+      "bytes": 513652,
+      "link_areas": 42,
       "rendered_pages": 19,
       "method_heading_pages": [
         5,
@@ -132,15 +131,14 @@
         13,
         14
       ],
-      "presentation_base_commit": "3d5ba81"
+      "presentation_base_commit": "20186c3"
     },
     "dashboard": {
       "name": "PEARSEN_dashboard.pdf",
       "pages": 11,
-      "sha256": "447ce6b24494654feddad91e96e40413a86f2d6983c353bf74da1489406d8d30",
-      "bytes": 546136,
+      "sha256": "2d03a570524459c7d3f3cffbc3af354ea237da9bd346681f645f6d5058a8d70d",
+      "bytes": 546053,
       "link_areas": 15,
-      "links_match_V9_per_page": true,
       "rendered_pages": 11
     }
   },
@@ -163,5 +161,110 @@
   },
   "independent_crosscheck_sha256": "41cb27dfb112775c88959af3ed27c89e6f2bf03ef4b9bedb22e18676be2c4a3e",
   "tracker_updated": true,
-  "form_submission_performed": false
+  "form_submission_performed": false,
+  "final_numbers_audit": {
+    "source_revision": "20186c3ea3ef33b794a9211d3fef14bb749c55ca",
+    "pages_verified": 30,
+    "fresh_notebooks_with_matching_numeric_outputs": [
+      "R004_currency_conversions.ipynb",
+      "R006_random_remainder.ipynb",
+      "R015_duration_bank_times.ipynb",
+      "R016_duplicate_and_romance_series.ipynb",
+      "R020_typing_mistakes_power_of_ten.ipynb"
+    ],
+    "independently_reproduced": [
+      "Source and July totals",
+      "Known and new Covered pairs",
+      "Scam receiver pool and anomaly counts",
+      "Account type coverage",
+      "Missing customer banks",
+      "Country hourly fit",
+      "Account-split exchange rates",
+      "Payee-history comparisons",
+      "V10 first-payment summaries"
+    ],
+    "chart_values_match_base": true,
+    "updated_reference": "https://www.swift.com/sites/default/files/documents/pmpg_structured_customer_data_mpg.pdf",
+    "numeric_token_changes": {
+      "slides": {
+        "6": {
+          "old_only": [
+            "2022",
+            "2022"
+          ],
+          "new_only": [
+            "2019",
+            "2019",
+            "51",
+            "9"
+          ]
+        },
+        "11": {
+          "old_only": [],
+          "new_only": [
+            "102"
+          ]
+        },
+        "18": {
+          "old_only": [],
+          "new_only": [
+            "58.6%"
+          ]
+        },
+        "19": {
+          "old_only": [
+            "2022"
+          ],
+          "new_only": [
+            "2019"
+          ]
+        }
+      },
+      "dashboard": {
+        "1": {
+          "old_only": [
+            "2.6%"
+          ],
+          "new_only": [
+            "2.65%"
+          ]
+        },
+        "2": {
+          "old_only": [
+            "2022",
+            "2022"
+          ],
+          "new_only": [
+            "2019",
+            "2019"
+          ]
+        },
+        "7": {
+          "old_only": [
+            "3%"
+          ],
+          "new_only": [
+            "2.7%"
+          ]
+        }
+      }
+    }
+  },
+  "final_rubric_check": {
+    "judging_scale": "15 published criteria out of 20 per criterion, weighted",
+    "editorial_score_on_observable_criteria": 81.6,
+    "observable_weight": 91,
+    "private_key_weight": 9,
+    "scorecard": "reviews/final_submission_scorecard_20261119.md",
+    "chart_values_match_previous_exports": true,
+    "link_destinations_match_previous_exports": true,
+    "dashboard_chart_panels": 33,
+    "tests_passed": 63,
+    "edits": [
+      "Account-pair and completed-group scopes",
+      "New Covered-pair denominator",
+      "Applicable rules and fraud metrics",
+      "Data provenance, privacy and retrospective July scope"
+    ]
+  }
 }

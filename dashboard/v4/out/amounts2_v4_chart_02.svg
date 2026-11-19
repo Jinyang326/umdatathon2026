@@ -16,5 +16,5 @@
 <rect x="18.00" y="222.17" width="12.34" height="30.00" rx="3" fill="#A3B1C6"/>
 <text x="37.34" y="248.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.5%</text>
 <text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Rates were worked out from half of the sender accounts and tested on the</text>
-<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">other half, July included. A rate is known for 97.3% of payments.</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">other half, July included. A rate is known for 97.3% of all unlabelled payments.</text>
 </svg>

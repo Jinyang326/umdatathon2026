@@ -290,7 +290,7 @@ def amounts_slide():
                 'Businesses move larger sums, and countries differ in their usual size; many small effects that multiply give a bell curve on a log scale (NIST/SEMATECH, n.d.). '
                 '**Alternative ruled out:** the currency sets the level (one currency, yet euro countries span USD 54 to 3,075).',
                 'Amounts are round in their own currency and converted at one rate per day, weekends too; reference rates exist on working days only (ECB, n.d.).',
-                f'{100 - P.am_r2:.1f}% of the differences stay unexplained. The country levels say nothing about real wealth.',
+                f'{100 - P.am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely.',
                 f"Amounts I and II dashboards, pages {DP['amounts_v4']} and {DP['amounts2_v4']}. " 'Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
                 'European Central Bank. (n.d.). Euro reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
 

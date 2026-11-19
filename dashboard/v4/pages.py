@@ -248,8 +248,7 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
      [('ECONOMIC INTERPRETATION', 'Businesses tend to make larger payments. Several influences that multiply the amount can produce a bell-shaped distribution on a log scale (NIST/SEMATECH, n.d.).'),
       ('BANKING PRACTICE', 'Real payment sizes depend on purpose: the World Bank measures remittance costs on a transfer of 200 US dollars (World Bank, n.d.). '
                                               f"In the file a business multiplies the amount by about the same factor, {bf:.1f}, in every country and on both sides."),
-      ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely. The country levels belong to this '
-                 'fictitious file and say nothing about real wealth.')],
+      ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely.')],
      '**Explained** = share of the differences, log scale. '
      '**Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
      'World Bank. (n.d.). Average transaction cost of sending remittances (SI.RMT.COST.OB.ZS). '

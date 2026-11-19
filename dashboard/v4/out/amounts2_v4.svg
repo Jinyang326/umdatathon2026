@@ -94,7 +94,7 @@
 <rect x="575.00" y="514.17" width="12.34" height="30.00" rx="3" fill="#A3B1C6"/>
 <text x="594.34" y="540.67" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.5%</text>
 <text x="575.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Rates were worked out from half of the sender accounts and tested on the</text>
-<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">other half, July included. A rate is known for 97.3% of payments.</text>
+<text x="575.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">other half, July included. A rate is known for 97.3% of all unlabelled payments.</text>
 <rect x="1066.00" y="292.00" width="486.00" height="404.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="321.00" font-family="Arial, sans-serif" font-size="16" fill="#142D4E" font-weight="700" text-anchor="start">03 Amounts rebuilt from the rules give the July shares</text>
 <text x="1084.00" y="342.50" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">July payments of 100 US dollars or more: the file against amounts built only</text>
@@ -132,8 +132,8 @@
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
 <text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The rates are worked out from the payments, not taken from a market, for 86</text>
-<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">currencies; 3% of payments have none. We found nothing that tells which</text>
-<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">payment is chosen round.</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">currencies. 2.7% of unlabelled payments have no rate. We found nothing that</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">tells which payment is chosen round.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Round amount</text>
 <text x="132.32" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= one digit, then only zeros.</text>

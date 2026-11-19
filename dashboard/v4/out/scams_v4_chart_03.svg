@@ -44,6 +44,6 @@
 <text x="57.00" y="305.57" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">0.44</text>
 <text x="446.00" y="145.74" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="end">8.0 times</text>
 <text x="252.00" y="349.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Payment number in the series</text>
-<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">A simpler rule (the same receiver again within two hours) marks 3,932 July</text>
-<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">payments; 20.0% are romance scams. The full rule marks 787; 99.7% are.</text>
+<text x="18.00" y="373.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Same individual and payee, varying amounts, up to two-hour gaps: 3,932</text>
+<text x="18.00" y="390.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">flagged, 20.0% labelled. The full rule marks 787; 99.7% are.</text>
 </svg>
