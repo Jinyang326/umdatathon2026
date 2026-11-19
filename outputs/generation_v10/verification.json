@@ -115,17 +115,30 @@
     "slides": {
       "name": "PEARSEN_slides.pdf",
       "pages": 19,
-      "sha256": "88ea72adab0aa6a4e144f48217277fff62989b9f0dbede6994619d73cd4fe695",
-      "bytes": 685128,
+      "sha256": "d5de26995c81ead2c027dd72ddb7441e25cf39e45566828db18b560357deeb4c",
+      "bytes": 510018,
       "link_areas": 43,
       "links_match_V9_per_page": true,
-      "rendered_pages": 19
+      "rendered_pages": 19,
+      "method_heading_pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "presentation_base_commit": "3d5ba81"
     },
     "dashboard": {
       "name": "PEARSEN_dashboard.pdf",
       "pages": 11,
-      "sha256": "4245eeea8fce3d4e499a38f0a39d89e5a23a82499be8302b237dc1295d51522c",
-      "bytes": 798943,
+      "sha256": "447ce6b24494654feddad91e96e40413a86f2d6983c353bf74da1489406d8d30",
+      "bytes": 546136,
       "link_areas": 15,
       "links_match_V9_per_page": true,
       "rendered_pages": 11

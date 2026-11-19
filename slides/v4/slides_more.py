@@ -173,19 +173,22 @@ def parties_slide():
         v = [100 * PA.form[r]['bank_conflicting_keys'] / PA.form[r]['repeated_keys'] for r in rows]
         one(s, x, y, w, h, ['Receiver, other number', 'Receiver, IBAN', 'Sender, other number', 'Sender, IBAN'], v, [BLUE, ORANGE, ORANGE, ORANGE], [pct(a) for a in v], 30)
     group_slide('Feature group  ·  Parties', f'Customer type and country stayed fixed across {PA.n_type:,} repeated accounts',
-                'Account history and the next payee',
-                ['We followed accounts that appeared at least twice. Their type and country stayed fixed. Only receiver numbers outside the IBAN format appeared at more than one bank.',
-                 f"For July receivers seen before, the account's earlier country was always correct. Using the bank's most common country gave {PA.r_bank['match_percent']:.1f}% accuracy.",
-                 f'Choosing the next payee was harder. Only {PM.PAYEE_RETURN:.1f}% of July payments from known senders went to a payee in their pre-July history.'],
+                'What stays fixed about a customer from one payment to the next?',
+                ['**1  Hypotheses.** An account keeps its customer type, its country and its bank; or these follow the bank.',
+                 f"**2  Baseline.** The bank's most common country: {PA.r_bank['match_percent']:.1f}% of July receiver records correct.",
+                 '**3  Stability test.** Accounts seen twice or more: changes of type, country, bank and text, by number format.',
+                 '**4  July check.** Give each July record the country its account had before July.',
+                 '**5  The rule.** An account number keeps its customer type and country, and its bank, except receiver numbers that are not IBANs.'],
                 f"{PA.r_account['matches']:,} of {PA.r_account['eligible']:,}",
                 f"July receiver records of known accounts get the correct country (the bank's usual country: {PA.r_bank['match_percent']:.1f}%).",
                 ['exact', 'holds'], f'{PA.n_type:,} accounts',
                 [("In July the account, not its bank, gives the receiver's country", f"{PA.r_account['eligible']:,} July receiver records of accounts seen before July.", c1),
                  ('Only receiver numbers that are not IBANs appear at more than one bank', 'Accounts seen at least twice; the rule: never at two banks.', c2)],
                 chips_strip([('account', ACCENT), ('keeps type', ORANGE), ('keeps country', ORANGE)]),
-                'A bank can reuse the same customer record each time an account appears. The stable type and country fit that practice.',
+                'Each account number is one customer profile, set once, and every payment copies its type and country. **Alternative ruled out:** the bank sets the country '
+                f"({PA.r_bank['match_percent']:.1f}% correct).",
                 f'An IBAN holds the bank identifier at a fixed place (ISO, 2007), so it cannot move bank. Yet {PA.changed:,} other receiver numbers do.',
-                f"Earlier receiver records cover {PA.cover(PA.RECEIVER, 'type'):.1f}% of July records. A stable profile does not identify a sender's next payee.",
+                f"It needs an account seen before: {PA.cover(PA.SENDER, 'type'):.1f}% of July sender and {PA.cover(PA.RECEIVER, 'type'):.1f}% of receiver records.",
                 f"Parties dashboard, page {DP['parties_v4']}. " 'Source: International Organization for Standardization. '
                 '(2007). ISO 13616-2:2007 Financial services: IBAN, Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
 
@@ -201,19 +204,22 @@ def party_details_slide():
         bars(s, x, y, w, h, [f'Cut after {c}' + (' (the rule)' if c == 33 else '') for c in cuts], [('Business names', nm, BLUE, {1: ORANGE}), ('Addresses', ad, LB, {1: ORANGE})],
              [[f'{v:.1f}k' if v else '0' for v in nm], [f'{v:.1f}k' if v else '0' for v in ad]], vmax=66, gap=45)
     group_slide('Feature group  ·  Party details', 'Every identifiable sender address names the sending bank\'s country',
-                'Two ways to write a customer record',
-                ["We compared the country in each address with the bank's country. The two agreed for every identifiable sender. Receiver addresses matched less often than a random pairing.",
-                 f'The 16 largest bank countries showed an alphabetical pattern in receiver countries (correlation {PD.link:.2f}; {abs(PD.link_shuffled):.2f} after shuffling).',
-                 'We tried line breaks after 32 through 35 characters. Only a break after 33 reproduced every business-name and address block with a checkable layout.'],
+                'What do the name and address of a sender and a receiver tell about them?',
+                ["**1  Hypotheses.** The details name the bank's country, and no line is longer than 35 characters.",
+                 f'**2  Baseline.** Countries paired by chance: {PD.chance:.1f}% match.',
+                 "**3  Country and cut tests.** Each detail's country against its bank's; blocks cut after 32 to 35 characters.",
+                 f"**4  Receiver pattern.** The 16 largest bank countries, Z to A, against their receivers' usual country, A to Z: correlation {PD.link:.2f}, {abs(PD.link_shuffled):.2f} after shuffling.",
+                 "**5  The rule.** A sender's details name its bank's country; a receiver's country is fixed per account; long lines are cut after 33 characters."],
                 '100%',
                 f"of sender details name the sender's bank country; receivers {pct(100 * PD.r_match / PD.r_scope)}, below chance ({PD.chance:.2f}%).",
                 ['exact', 'reading'], 'alphabet ladder: our reading',
                 [("The sender's details name its bank's country; the receiver's do not", 'Details that name one country. Whole file.', c1),
                  ('Only a cut after 33 characters fits every name and address', 'Blocks that do not fit, in thousands, for each place of the cut.', c2)],
                 chips_strip([("sender: bank's country", ORANGE), ('line cut after 33', ORANGE)]),
-                'The sending bank knows its own customer. That helps explain why sender details align with its records (FATF, n.d.). The alphabetical pattern in receiver addresses points to the generator.',
+                "The sending bank fills in its own customer's verified record; the receiver only has to be named, with an account (FATF, n.d.). **Alternative ruled out:** receivers' details copy their bank's country "
+                f"(only {pct(100 * PD.r_match / PD.r_scope)} do, below the {PD.chance:.2f}% expected by chance).",
                 'The cut matches the Swift numbered line of 33 characters (Deutsche Bank, 2022). No real customer list follows a Z-to-A ladder of countries.',
-                f"The cut is checked only in fixed layouts ({100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of names). Ladder link {PD.activity['51 or more']:.2f} for active accounts, {PD.activity['1']:.2f} for one payment.",
+                f"The cut is checked only in fixed layouts ({100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of names). Ladder correlation {PD.activity['51 or more']:.2f} for active accounts, {PD.activity['1']:.2f} for one payment.",
                 f"Party details dashboard, page {DP['party_details_v4']}. " 'Sources: Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. '
                 'https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382 ; Deutsche Bank AG. (2022). Payments formatting guide. '
                 'https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf')
@@ -240,17 +246,20 @@ def time_slide():
         v = [C[k] for k in keys]
         one(s, x, y, w, h, ['Baseline: one worldwide pattern', 'Rival: shifted inside the day', 'Shifted along the week', "Rival: each country's own"], v, [GREY, GREY, ORANGE, GREY], [f'{a:.1f}%' for a in v], 25)
     group_slide('Feature group  ·  Time', f'Local time shifts explain {TI.explained:.1f}% of variation in July hourly counts when country totals are known',
-                'Local hours and weekly volume',
-                ['We learned a weekly payment pattern before July and shifted it by whole hours for each country. We also tried a single clock and one profile per country.',
-                 f'With July country totals supplied, the shifted pattern explained {TI.explained:.1f}% of variation in hourly counts. The unshifted pattern explained {TI.explained_one:.1f}%.',
-                 'A separate weekly count clustered near multiples of 50,000. The order of those targets remains unresolved.'],
+                'When in the week are payments sent?',
+                ["**1  Hypotheses.** One worldwide clock, a shift inside the day or along the week, or each country's own pattern.",
+                 f'**2  Baseline.** One pattern with no shift: {TI.explained_one:.1f}% explained.',
+                 "**3  Fit.** Patterns, shifts and the week boundary are learned before July; each week is compared with the nearest multiple of 50,000 and with other start days.",
+                 f"**4  July check.** July payments placed in another hour of the week ({TI.G['groups']} countries); July totals given.",
+                 "**5  The rule.** One weekly pattern, shifted by whole hours per country; weekly totals sit near multiples of 50,000."],
                 f'{TI.explained:.1f}%  against  {TI.explained_one:.1f}%',
-                f"of variation in country-hour counts, with and without the shift. Weekly totals are within {PM.WV['max_pct_before_july']:.2f}% of a round total before July, {PM.WV['max_pct_july']:.2f}% in July.",
+                f"of the hourly differences explained, with the shift and without it. Each week lies within {PM.WV['max_pct_before_july']:.2f}% of a round total before July, {PM.WV['max_pct_july']:.2f}% in July.",
                 ['holds'], 'patterns and shifts learned before July',
                 [("Each week lies close to a round total", f"Thousands of payments in weeks 1 to 13 (10 to 13: July); the targets add up to {PM.WV['targets_sum']:,}.", c1),
                  ("One shared pattern, shifted along the week, fits almost as well as each country's own", 'July payments placed in another hour of the week; the file itself is 0%. Lower is better.', c2)],
                 chips_strip([('round weeks', ACCENT), ('one pattern', ACCENT), ('+ country shift', ORANGE)]),
-                'Working hours differ across countries. The time shifts fit that difference, while the round weekly totals suggest a separate volume target in this synthetic file.',
+                "People and firms pay in working hours on working days, and each country's day starts at its own hour. **Alternative ruled out:** one worldwide clock "
+                f"({TI.C['Global earlier profile']:.1f}% of July payments in another hour, against {TI.C['Shared template / whole-week shift']:.1f}%).",
                 f"Fedwire runs no business day on Saturday or Sunday (Federal Reserve Financial Services, n.d.). The file still has one weekend-day payment for every {TI.W['july']:.1f} on a weekday.",
                 f"The shifts are not checked against time zones. Which round total a week gets follows no order we found.",
                 f"Time dashboard, page {DP['time_v4']}. " 'Source: Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
@@ -268,17 +277,20 @@ def institutions_slide():
         bars(s, x, y, w, h, ["Sender's bank", "Receiver's bank", 'Both banks'], [('July: the file', a, BLUE), ('Earlier rates and their independence benchmark', b, ORANGE)],
              [[f'{v:.2f}%' if v > 1 else f'{v:.3f}%' for v in a], [f'{v:.2f}%' if v > 1 else f'{v:.3f}%' for v in b]], vmax=6.5, gap=45)
     group_slide('Feature group  ·  Institutions', 'Each customer bank was absent from about one route in twenty',
-                'Where routes begin and end',
-                ['We compared the visible endpoints with the ordering and beneficiary banks. Each customer bank was missing from about one route in twenty.',
-                 'Among unlabelled payments, both were missing in 0.245% of cases. Independent omissions would give 0.247%. July rates were close to earlier ones.',
-                 'Scams were the exception. Every labelled scam kept the beneficiary bank on the route.'],
+                "Does every route start and end at the customers' own banks?",
+                ['**1  Hypotheses.** A missing bank depends on the customer type, the payment type, the bank, or nothing.',
+                 f"**2  Group test.** Share missing for each pair of customer types and each payment type; {IN.spread['banks']:,} sender banks against chance.",
+                 f'**3  Independence test.** If the ends were independent, both banks would be missing in {IN.independent}% of payments.',
+                 '**4  July check and labels.** July against before July, and each anomaly label.',
+                 "**5  The rule.** At each end, on its own, the customer's bank is missing in about 1 route in 20; a scam keeps its receiver's bank."],
                 f'{IN.july_s:.2f}% and {IN.july_r:.2f}%',
                 f"of July payments miss the sender's and the receiver's bank (before July {IN.before_s:.2f}% and {IN.before_r:.2f}%).",
                 ['holds', 'exact'], f'scams: 0 of {IN.n_scam:,}',
                 [("A scam payment always reaches the receiver's bank", "Payments missing the receiver's bank, by label; the rule: never for a scam.", c1),
                  ('Both banks are missing about as often as chance gives', 'Share of payments without a label missing the bank.', c2)],
                 chips_strip([('each end: 1 in 20', ACCENT), ('scam: bank always kept', ORANGE)]),
-                'A correspondent can take over after the customer instructs its bank. A record starting at that handoff could omit the ordering bank. The file gives no reason for an omission.',
+                "The record may start after the customer's bank has handed the payment on; a scam needs its receiving account, so that bank stays. **Alternative ruled out:** some banks drop out more; "
+                f"the {IN.spread['banks']:,} banks spread only as chance gives ({IN.spread['actual_percent']:.2f} points).",
                 'The ordering institution starts the transfer and the beneficiary institution receives it (FATF, n.d.). The file leaves one of them out of about 1 route in 20.',
                 f'It tells how often a bank is left out, not for which payment or why. Only the {IN.TESTED["tested"]:,} larger sender banks were compared.',
                 f"Institutions dashboard, page {DP['institutions_v4']}. " 'Source: Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. '
@@ -296,17 +308,20 @@ def scams_slide():
         one(s, x, y, w, h, ['Romance scam', 'CEO scam', 'Account replacement', 'Typing mistake', 'Duplicate', 'Customer recall', 'No label'], v,
             [ORANGE, ORANGE, ORANGE, GREY, GREY, GREY, GREY], [pct(a) for a in v], 85, gap=40)
     group_slide('Feature group  ·  Scams', f'Earlier scam recipients received {SC.pool_share}% of July scam payments',
-                'Repeated receivers and escalating payments',
-                [f"We listed the {SC.N['pool_accounts_before_july']} accounts that had received scam money before July. In July, {SC.pool_precision}% of payments to them carried a scam label, against {SC.scam_rate}% overall.",
-                 f'Romance scams had an additional signature. The {SC.series_before} pre-July series sent several payments to a new receiver minutes apart, usually increasing the amount at each step.',
-                 f'We checked both signals against July labels. The receiver list caught {SC.pool_share}% of scam payments, leaving many outside the list.'],
+                'Which payments are scams, and how can a bank spot them?',
+                ['**1  Hypotheses.** Scams share receivers; each type has its own kind of sender; a romance scam is a series.',
+                 f'**2  Baselines.** All July payments ({SC.scam_rate}% scams); the same receiver within two hours.',
+                 f'**3  List test.** List the receivers of scam money before July ({SC.N["pool_accounts_before_july"]} accounts); flag July payments to them.',
+                 f'**4  Series test.** {SC.series_before} romance series before July: a new receiver, minutes apart, each about 1.5 times the last.',
+                 f'**5  The rule.** A payment to a listed account is a scam in {SC.pool_precision}% of cases, against {SC.scam_rate}% of all; romance scams come in series.'],
                 f'{SC.pool_precision}%  against  {SC.scam_rate}%',
                 f'of flagged July payments are scams, against all July payments. The list finds {SC.pool_share}% of July scams, and the series rule {SC.series_found} of {SC.series_labelled} romance payments.',
                 ['holds', 'exact'], 'kind of sender: exact',
                 [('Flags from the rules are correct far more often than the baselines', 'July: share of the flagged payments that carry a scam label.', c1),
                  ('Scam payments go back to listed accounts; other payments almost never do', 'July payments paid to a listed account, by label.', c2)],
                 chips_strip([('listed receiver', ORANGE), ('series × 1.5', ORANGE)]),
-                'Repeated collecting accounts are consistent with several victims paying the same recipient. Escalating amounts fit the pattern of building trust described by UK Finance (2026).',
+                'A few collecting accounts receive money from many victims and several scam types; romance scams target individuals and CEO fraud mostly businesses (UK Finance, 2026). '
+                f'**Alternative ruled out:** a new account for every scam ({SC.pool_share}% of July scams go to a listed one).',
                 'A real romance scam runs longer, with 9.7 payments per case on average (UK Finance, 2026). In the file a series has 2 to 8 payments, minutes apart.',
                 f'The list misses {100 - SC.pool_share:.1f}% of July scams; {100 - SC.pool_precision:.1f}% of its flags have no scam label.',
                 f"Scams dashboard, page {DP['scams_v4']}. " 'Source: UK Finance. (2026). Annual fraud report 2026. '
@@ -323,10 +338,12 @@ def payment_errors_slide():
         one(s, x, y, w, h, [nm[r['explanation']] for r in rows], v, [ORANGE if 'our rule' in r['explanation'] else GREY for r in rows], [f'{a:.1f}' for a in v], 70, gap=50)
     prec = 100 * PE.copies_found / (PE.copies_found + PE.copies_others)
     group_slide('Feature group  ·  Payment errors', f'Repeated payment details found all {PE.copies_labelled} July duplicates in completed groups',
-                'Repeats and misplaced decimals',
-                [f'We matched payments to the same receiver within two hours, then required agreement on amount, currency, route and duration. The full signature found all {PE.copies_labelled} July duplicates in completed groups.',
-                 f'For a check against earlier records only, the first payment in a group could not be flagged when it arrived. That reduced matches to {PE.copies_arrive}.',
-                 'Typing mistakes had a different pattern. Five decimal shifts reproduced the July amount distribution more closely than a freely varying multiplier.'],
+                'How can a bank tell a payment error from an ordinary payment?',
+                ['**1  Hypotheses.** A duplicate repeats a payment; a typing mistake moves the decimal point of the amount.',
+                 '**2  Baselines.** The same receiver within two hours; for sizes, no change or any factor.',
+                 f'**3  Tests.** {PE.n_groups} groups before July: receiver in two hours, then amount, currency, route, duration; five size moves.',
+                 '**4  July check.** Duplicates in completed groups and against earlier records only; July sizes.',
+                 '**5  The rule.** A duplicate repeats receiver, amount, currency, route and duration within two hours; a typing mistake moves the decimal point.'],
                 f'{PE.copies_found} of {PE.copies_labelled}',
                 f'July duplicates found, precision {pct(prec)}; simpler rule, receiver and time alone: precision {pct(100 * PE.copy_steps[0][0] / PE.copy_steps[0][1])}. '
                 f'Typing mistake sizes within {PE.gap:.1f} points of the five moves.',
@@ -334,9 +351,10 @@ def payment_errors_slide():
                 [('The receiver and the time alone are not enough to find a duplicate', 'July: share of flagged payments labelled duplicate.', c1),
                  ('Moves by whole decimal places fit July better than any rival', 'Largest gap to the July size ranges, in points, one simulated draw; the file itself is 0. Lower is better.', c2)],
                 chips_strip([('copy within 2 hours', ORANGE), ('amount × 10, 100, 1,000', ORANGE)]),
-                'Resending an instruction can duplicate the whole payment. Adding or dropping zeros changes its size while leaving other details intact. Banks also screen for repeats over short windows (Swift, 2025).',
+                'Someone sends a payment twice, or adds or drops zeros; banks flag repeats within 1 or 24 hours (Swift, 2025). **Alternative ruled out:** a mistake multiplies by any factor '
+                f"({PM.TYP['sizes'][1]['largest gap to the actual July size ranges (points)']:.1f} points off in one simulated draw, against {PM.TYP['sizes'][0]['largest gap to the actual July size ranges (points)']:.1f}).",
                 'Real mistakes can be far larger: 280 dollars was credited as 81 trillion, and 15 pre-filled zeros were left in (The Irish Times, 2025).',
-                f'Using earlier records and the completed route and duration finds {PE.copies_arrive} of {PE.copies_labelled}. The {PE.N["customer_recall"]} recalls give no reason or outcome.',
+                f'Matching each completed route and duration to earlier records finds {PE.copies_arrive} of {PE.copies_labelled}. The {PE.N["customer_recall"]} recall requests record no reason or outcome.',
                 f"Payment errors dashboard, page {DP['payment_errors_v4']}. " 'Sources: Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '
                 'The Irish Times. (2025). https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss')
 

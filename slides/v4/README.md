@@ -21,10 +21,11 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 
 Each group slide has the same parts:
 
-- a feature-specific heading and three short paragraphs explaining the observed pattern, tested alternative and result;
+- the business question;
+- "How we found and tested it", in five steps ending on the rule;
 - a result box with the confidence chips;
 - two native PowerPoint charts, each against a baseline or a rival, with one colour key beside "Evidence" (orange: our rule; grey: baseline, rival or comparison; blue: the file) and, for two series, a legend row in the order of the bars;
-- three boxes covering economic interpretation, banking practice and limits;
+- three boxes: our reading (ending with an alternative that the data rules out), where the file differs from reality, and limits;
 - a footer with the data, the dashboard and the outside sources. No notebook, file or rule number is named: a judge can only check what is in the submission (rubric 3.2).
 
 ## Build
