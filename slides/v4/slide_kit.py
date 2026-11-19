@@ -1,4 +1,4 @@
-"""Helpers for the version 4 slides: measured text, plain shapes, chips, native bar charts. Frame colours of slides/build.py."""
+"""Helpers for the version 4 slides: measured text, plain shapes, chips, native bar charts. Frame colours of the version 3 deck (archive/slides_v3_20261117/build.py)."""
 from pathlib import Path
 import re
 from PIL import ImageFont

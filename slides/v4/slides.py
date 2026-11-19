@@ -1,6 +1,6 @@
 """Version 4 slides: the story slide (the rules together) and four group slides (Routing, Currency, Amounts, Duration); slides_more.py builds the full deck.
 No speaker notes: everything a judge needs is on the slide. Two native evidence charts per group slide (methodology is 65% of the slide score);
-the business picture is one small strip inside "Our reading". Frame colours of slides/build.py; data colours as on the dashboards.
+the business picture is one small strip inside "Our reading". Frame colours of the version 3 deck (archive/slides_v3_20261117/build.py); data colours as on the dashboards.
 pages.py is imported for the numbers (and rebuilds its dashboard pages)."""
 import math
 from pptx.chart.data import XyChartData

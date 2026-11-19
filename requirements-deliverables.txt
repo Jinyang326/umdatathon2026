@@ -1,0 +1,7 @@
+# Packages to rebuild the submitted dashboards and slides (versions used for the 19 Nov 2026 build)
+reportlab==5.0.1
+pypdf==6.17.0
+pdfplumber==0.11.10
+python-pptx==1.0.2
+Pillow==12.3.0
+# Also needed: LibreOffice (soffice) to export the slides PDF
