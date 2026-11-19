@@ -6,7 +6,7 @@ Source: organiser/developer answers forwarded by the user in this project conver
 
 The organiser asks teams to define logically coherent groups of business topics or related business rules. There are no predefined feature groups and no requirement that a dataset column belong to only one group. The same column can appear on multiple dashboards/slides when each use addresses a distinct aspect, such as representation versus content or relationships.
 
-The analysis ledger uses nine groups with anomalies combined; the overview dashboard uses ten topics with Scams and Payment errors separate. These are team choices, not official categories. Reuse columns where the question requires it, while keeping the same definitions, populations and denominators across pages. Do not add repeated evidence together as if each appearance were an independent discovery.
+The analysis ledger uses nine groups with anomalies combined; the submitted dashboards and slides use ten groups with Scams and Payment errors separate. These are team choices, not official categories. Reuse columns where the question requires it, while keeping the same definitions, populations and denominators across pages. Do not add repeated evidence together as if each appearance were an independent discovery.
 
 | Dataset feature | Examples of coherent overlapping uses |
 |---|---|

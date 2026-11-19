@@ -9,8 +9,8 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 | 3 | The method loop, the three kinds of result and the confidence tags |
 | 4 | Data problems and decisions |
 | 5 to 14 | One slide per feature group, in the order of slide 1 and of the dashboards: Parties, Party details, Routing, Institutions, Currency, Amounts, Time, Duration, Scams, Payment errors |
-| 15 | Three matched V9/V10 simulations compared with the source on romance-scam opening amounts and subsequent growth |
-| 16 | Payee-history prediction, unresolved mechanisms and fields missing from the file |
+| 15 | Rebuilding the file from the rules: the steps that build a payment, in order, and how close three generator version 10 rebuilds are to the file |
+| 16 | Limits: payee choice from earlier records, other open questions and fields the file never recorded |
 | 17 | Conclusion and proposed uses |
 | 18 | Tools, code and limits |
 | 19 | References |
@@ -57,3 +57,7 @@ The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v
 - Sentences that described the deck or answered the brief were removed or rewritten: slide 2 ("as the organisers allow"), slide 3 footer, slide 4 row on small groups, slide 17 footer, slide 18 footer and coverage line, and slide 19 footer ("in APA style").
 
 The 19 November refutation tightened the local export after commit `b0b0516`. Slide 1 leads with the measured duration result. Slide 11 identifies the country totals used to score the daily hourly profile. Slide 15 gives the July sender-history ranges across all three V9 files and the limits on distribution changes. Slides 14 and 17 give the timing requirements for duplicate matching. The dated review records the evidence and rubric scores. [Final review](../../reviews/refutation_b0b0516_20261119.md)
+
+## Submitted state (commit 374400a)
+
+The submitted deck is the build of commit `374400a`. Its slide 15 replaces the generator-version table described in the reviews above: it lists the steps that build a payment with the rule and the random part of each, then compares three version 10 rebuilds with the file (26 of 26 structural checks; 39 of 44 comparisons below one point in every run). The full order of the generator steps is in [BUSINESS_RULE_MAP.md](../../BUSINESS_RULE_MAP.md).

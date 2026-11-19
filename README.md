@@ -28,8 +28,8 @@ evidence, exceptions, and limitations.
 The organiser confirms that feature groups are **overlapping business topics**
 chosen by the team. A column can appear on multiple dashboards/slides for its
 structure, meaning or relationships. The analysis ledger combines anomalies in
-one of nine groups; the overview dashboard splits Scams and Payment errors into
-ten topics. Both are our data-model/presentation choices. See
+one of nine groups; the submitted dashboards and slides split Scams and Payment
+errors into ten groups. Both are our data-model/presentation choices. See
 [organiser clarifications](ORGANISER_CLARIFICATIONS.md).
 
 ## Competition Deliverables
@@ -89,72 +89,30 @@ aggregate outputs on the Backup drive in `Datathon-open-gaps-20261119/`). These 
 
 ## Current Status
 
-Initial data quality checks have been completed on all 10,000,000 records.
+The analysis is complete for the preliminary round; the submitted files are listed above.
 
-The notebook `read_data.ipynb` checks dataset structure, blank values, numeric
-values, timestamps, selected categories, surrounding spaces in checked fields,
-and agreement between path gaps and continuity flags.
-No cleaning is indicated by the checks completed so far. The original data
-has not been modified.
-
-Individual studies now support scoped structural and statistical rules. The final
-reconstruction reports accuracy, coverage, baselines, exceptions and unresolved
-mechanisms separately; it does not claim the complete generator is recovered.
-
-Start with `final_rules_rebuild.ipynb` and `amounts_rebuild_test.ipynb`.
-Both use `notebook_support.py` and export aggregate evidence. See
-[RECONSTRUCTION.md](RECONSTRUCTION.md) for the reproducible run, output definitions
-and validation conditions. Jinyang's completed R009/R010 formatting refinements
-retain **Supported / High within their explicit scopes**.
-
-The newer standalone experiment is documented in [GENERATION.md](GENERATION.md).
-It generates all 21 columns using fresh identities and seeded Faker/NumPy values,
-then compares distributions and relationships with the original data. See
-`standalone_regeneration.ipynb` for the saved results. This generator uses explicit
-approximations for unresolved mechanisms; its existence does not establish complete
-recovery of the original Swift generator. Generated rows and fitted models stay local.
-The [v2 refinement report](reviews/generation_refinements_20261116.md) records the
-new activity-weighted accounts, recurring payees, scam-receiver reuse and account
-format mixtures. `outputs/generation_v2/` contains the new three-seed evidence;
-`outputs/generation/` preserves the first experiment. Party types and anomaly
-labels are separate axes; unlabelled payments are not certified normal.
-The [generator upgrade plan](GENERATOR_UPGRADE_PLAN.md) sets out the next stages,
-proposed fidelity targets and limits requiring additional evidence. Its targets
-are planned work, not completed results.
-The [November 17 population report](reviews/population_upgrade_20261117.md)
-evaluates the opt-in v3 actor candidate against v2 using six 10M-row runs.
-Account-count targets pass; reuse, concentration and calendar limits remain.
-V2 stays the default. The standalone notebook shows the matched comparison,
-failed calendar experiment and remaining targets.
-
-The [November 18 V4 comparison](reviews/route_candidate_20261118.md) tests three
-isolated route and account changes on three matched 10M runs. V4 remains opt-in;
-the [R021 notebook](R021_route_currency_and_account_checks.ipynb) provides the
-source evidence for those changes.
-
-The [V5 three-bank experiment](reviews/three_bank_routes_20261118.md) tests joint
-middle-bank/currency selection and a separate duration change. The final opt-in
-candidate passed the comparison across three matched 10M runs.
-
-The [V6 two-bank currency experiment](reviews/two_bank_currency_20261118.md)
-improves currency matching while keeping routes and duration fixed. The opt-in
-candidate passed all gates across three matched 10M runs.
-
-The [V7 payment benchmark](reviews/payment_fidelity_20261118.md) compares fresh simulations with V6 and the source on route currency, individual payment delays, account relationships, daily activity, amounts and text. The [standalone notebook](standalone_regeneration.ipynb) shows the measured gaps.
-
-The [V8 review](reviews/payment_fidelity_v8_20261118.md) describes the weekly calendar. The 13 inferred targets sum to the file size. Observed weekly counts cluster around those targets. Across three seeds, the July weekday gap fell from 3.52–3.56 to 0.22–0.24 percentage points of total variation.
-
-The [V9 refutation and rubric review](reviews/refutation_b0b0516_20261119.md) tests sender history against matched V8 runs. Across three 10-million-payment V9 files, 91.6–92.9% of July CEO scam senders and 18.7–25.5% of romance scam senders had an earlier unlabelled payment. Both rates were zero in V8. The [standalone notebook](standalone_regeneration.ipynb) walks through V9, including the remaining gap against the source.
-
-The [V10 review](reviews/v10_20261119.md) tests romance-scam opening amounts across three matched runs and measures how often a known sender pays a previous recipient. The [standalone notebook](standalone_regeneration.ipynb) includes both comparisons.
-
-The original complete local audit ran all 23 notebooks then present in fresh kernels through
-`scripts/run_all_notebooks.py`; setup and comparison requirements are documented
-in [RECONSTRUCTION.md](RECONSTRUCTION.md#complete-local-notebook-audit).
-The [16 November execution record](reviews/local_rerun_20261116.md) verifies
-23/23 successful notebooks and unchanged analytical results after row alignment.
-The [18 November audit](reviews/notebook_audit_20261118.md) verifies the current
-26 notebooks, including the paired FX test, R021 and the V4 comparison.
+- **Data checks.** `read_data.ipynb` checks structure, blank values, numbers, timestamps, categories,
+  surrounding spaces and the agreement between route gaps and the continuity flag on all 10,000,000
+  records. No cleaning was needed and the original data was not modified.
+- **Rules.** 21 rules (R001 to R020 and R022) in ten feature groups, each studied in its own notebook
+  (table below). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) lists every rule, its group, its dashboard
+  page and slide, and the step of the generator that uses it.
+- **Reconstruction.** `final_rules_rebuild.ipynb` re-creates every feature group from its rules and scores
+  it on July; `amounts_rebuild_test.ipynb` does the same for the amount rules. Both use
+  `notebook_support.py`. See [RECONSTRUCTION.md](RECONSTRUCTION.md).
+- **Generator.** Version 10 is the final standalone generator: it writes all 21 columns from a model fitted
+  on the payments before July, with NumPy draws and Faker placeholder names and addresses. Three files of
+  10,000,000 payments (seeds 2026, 7 and 42) pass all 26 structural checks, and 39 of 44 distribution
+  comparisons stay below one point in every run (slide 15). Evidence: `outputs/generation_v10/`; method and
+  the earlier versions 1 to 9: [GENERATION.md](GENERATION.md) and `standalone_regeneration.ipynb`. Generated
+  rows and fitted models stay local. Party types and anomaly labels are separate axes; unlabelled payments
+  are not certified normal.
+- **Audits.** The latest notebook check (19 November) covers all 27 notebooks: six ran again in fresh
+  kernels (R003, R007, R019, R021, R022 and the standalone notebook), and the other 21 have the same source
+  as their earlier successful run; see `outputs/generation_v10/verification.json`, the
+  [19 November review](reviews/refutation_b0b0516_20261119.md) and the
+  [V10 review](reviews/v10_20261119.md). Earlier records: [16 November rerun](reviews/local_rerun_20261116.md)
+  (23 notebooks) and [18 November audit](reviews/notebook_audit_20261118.md) (26 notebooks).
 
 ## Notebooks
 

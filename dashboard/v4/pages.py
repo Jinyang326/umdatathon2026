@@ -1,6 +1,7 @@
 """Version 4 of five dashboard pages: Overview, Routing, Currency, Amounts I, Duration. Every number is read from the aggregate files
-in ../src*/ and ./extra/ (two chart tables re-created by running notebook cells R006:6 and R018:10 unchanged; the rival test summary).
-Build all twelve pages with build_dashboards.py -> out/*.pdf, *.png, *.svg (one set per page and per chart) and the merged PDF."""
+in ../<group>/data/ and ./data/ (two chart tables re-created by running notebook cells R006:6 and R018:10 unchanged; the rival test summary).
+Build every page with build_dashboards.py -> out/*.pdf, *.png, *.svg (one set per page and per chart) and the merged 11-page PDF
+(the Overview page is built but not merged)."""
 from pathlib import Path
 import csv, json, math
 from layout_v4 import *

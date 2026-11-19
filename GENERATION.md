@@ -2,7 +2,9 @@
 
 This experiment extends the conditional reconstruction into a generator for all **21 source-schema columns**. Generation takes a frozen model and a seed; it does not read or resample original transaction rows. Banks, accounts, names, addresses, amounts, timestamps, routes and labels are newly generated. This is a complete-schema simulation with explicit approximations, rather than proof that Swift's original generator has been recovered.
 
-The original 23-notebook audit and its metrics remain a separate result. The newer generator is judged by comparing freshly generated populations with the original population, not by predicting the original row values. The default fitted model remains **v2**; [the refinement report](reviews/generation_refinements_20261116.md) compares it with the preserved v1 baseline. The opt-in **v3 actor candidate** is evaluated in the [population upgrade report](reviews/population_upgrade_20261117.md), using six matched 10M-row runs. It is not the default because important fidelity targets remain unmet.
+The original 23-notebook audit and its metrics remain a separate result. The newer generator is judged by comparing freshly generated populations with the original population, not by predicting the original row values.
+
+**Final version: V10** (19 November 2026). Each version from V3 to V10 refines the frozen model of the version before it, fitted on payments before July; V10 is the model behind slide 15 of the submitted deck. Its three 10,000,000-row runs (seeds 2026, 7 and 42) pass all 26 structural checks, and 39 of the 44 distribution comparisons stay below one percentage point in every run. Evidence: [`outputs/generation_v10/`](outputs/generation_v10/). The order in which V10 builds a payment, with the rules each step uses, is drawn in [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md). The sections below keep the history: the table under *What is fitted and what is approximated* and the *Reproduce* commands describe the first full-schema versions (V1 and V2); the later sections add V4 to V10 in order.
 
 ## Feature groups and labels
 

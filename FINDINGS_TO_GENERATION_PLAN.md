@@ -1,5 +1,7 @@
 # Findings, interpretation and generation: updated flow
 
+**Status (20 November 2026):** superseded by the submission. The dashboards and slides that were submitted are in `dashboard/v4/` and `slides/v4/`; the generator steps and the rules they use are in [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md). The text below is the plan of 18 November as written.
+
 18 November 2026. Based on the supplied workshop, organiser clarifications and the refutation of snapshot `21311ed`. This is an implementation plan, not a claim that the production notebooks, dashboards, slides or generator have already been amended.
 
 ## One evidence chain

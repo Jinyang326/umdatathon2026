@@ -5,7 +5,7 @@ The organiser permits columns to appear in multiple groups and leaves group
 definitions to the team; see [organiser clarifications](ORGANISER_CLARIFICATIONS.md).
 The dedicated
 `amounts_rebuild_test.ipynb` uses the same engine in `notebook_support.py`.
-The overview dashboard presents ten topics by separating Scams and Payment errors;
+The submitted dashboards and slides present ten groups by separating Scams and Payment errors;
 the analytical ledger retains its combined Anomalies group. This is a presentation
 mapping, not an additional recovered rule.
 No downloaded reference code or outside training data enters these calculations.
@@ -194,8 +194,8 @@ The later [standalone generator](GENERATION.md) creates fresh values for all 21
 columns from a frozen pre-July model, including newly generated identities and
 explicit approximations for unresolved mechanisms. Its population-comparison
 metrics are distinct from the conditional reconstruction scores above. See
-`standalone_regeneration.ipynb` and `outputs/generation_v2/` for its current evidence;
-the experiment does not establish complete recovery of Swift's generator.
+`standalone_regeneration.ipynb` and `outputs/generation_v10/` (version 10, the final generator) for its
+current evidence; the experiment does not establish complete recovery of Swift's generator.
 The v1 baseline remains in `outputs/generation/`. The [v2 refinement report](reviews/generation_refinements_20261116.md)
 compares relationship and account-format improvements and retains unresolved
 global account counts, calendar volume, victim selection and recall mechanisms.

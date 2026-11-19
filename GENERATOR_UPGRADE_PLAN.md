@@ -1,5 +1,7 @@
 # Generator upgrade plan
 
+**Status (20 November 2026):** executed. The stages below were carried out as versions V3 to V10; V10 is the final generator. Results: [GENERATION.md](GENERATION.md) and `outputs/generation_v10/`. The text below is the plan as written.
+
 Baseline: commit `6db2258`, v2 generator and frozen model. Scope: improve fidelity to the supplied synthetic payment dataset and strengthen the evidence for the recovered mechanisms. This document is a plan; the changes and targets below are not completed results.
 
 The receiver-country follow-up added in commit `3adb903` is included in the [26-notebook audit](reviews/notebook_audit_20261118.md).

@@ -1,4 +1,5 @@
-"""Build all twelve version 4 dashboard pages and merge them into one PDF, in the order of the slides and of the Overview numbering."""
+"""Build the version 4 dashboard pages and merge the 11 pages of layout_v4.ORDER into one PDF, in the order of the slides.
+The Overview page is still built on its own but is not part of the merged PDF."""
 import pages, pages_more
 from pypdf import PdfWriter
 from layout_v4 import ORDER
