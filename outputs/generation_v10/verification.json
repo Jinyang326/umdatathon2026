@@ -1,0 +1,154 @@
+{
+  "reviewed_head": "b0b051696253d3e2c10d3756c1c8a389a6c7072f",
+  "tests_passed": 63,
+  "notebooks": {
+    "R020_typing_mistakes_power_of_ten.ipynb": {
+      "source_sha256": "70fe7c12b2e325422075aba4941c6dc9ca715464fe690453fa283794deb7b691",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R019_scam_receiver_pool.ipynb": {
+      "source_sha256": "cb1b955e3d5970516ab9a709ba27929b329380c81aac67be0a4ca48d9ff8cc9f",
+      "execution": "19 November fresh kernel (V9 audit)"
+    },
+    "R009_R010_party_text_patterns.ipynb": {
+      "source_sha256": "1504c69487780dd159b33b08e5a4554367c51d07e9d7a51062edb428324471c3",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R005_sender_country_level.ipynb": {
+      "source_sha256": "149062a8daf5b984f28601739e4e001585a696530bd36613e4599fc66fd091bb",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "rival_tests_and_column_sweep.ipynb": {
+      "source_sha256": "1a3affe4339b5b56696b5a69e469b1f91a2421597c1900b1de334623fa287ca3",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R004_currency_conversions.ipynb": {
+      "source_sha256": "be3954a83f8495a7379a0a4475d713c050feda625b1098e394f609328b6f3082",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R003_covered_or_indirect.ipynb": {
+      "source_sha256": "e479cebedbce4b2ee2b85a6850d1b05f27604cda7e4545a19c11444d630e7d27",
+      "execution": "19 November fresh kernel (V9 audit)"
+    },
+    "R011_route_gaps.ipynb": {
+      "source_sha256": "7b4c9a14948cb37666e6f1443d3ab4f5d63f3454460cee551f06e4bdcd47b2bc",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R017_missing_customer_bank.ipynb": {
+      "source_sha256": "4dd47e582b31fcf17a9135138780772c935532e1c04537d9c6f2e2d1bd115e69",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "read_data.ipynb": {
+      "source_sha256": "f090b8d2c86a7a81eb3559dcf564f76226e8400cb8ada31301d2e45f13349f6e",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R009_R010_format_followup.ipynb": {
+      "source_sha256": "75e16f6fe144a3d42004b03627cb2aeb1f9b7e9df56d6f5109dc9a09e27be9d3",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R012_account_profiles.ipynb": {
+      "source_sha256": "9a800f9ae93305299b68973b385573c60faaa0351eb0b9a73e4a17e44716af53",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "standalone_regeneration.ipynb": {
+      "source_sha256": "0f13caaff8488166eaf12c381242470276022099696c8d4a2eb756f8436fc19d",
+      "execution": "V10 fresh kernel"
+    },
+    "R013_arrival_timing.ipynb": {
+      "source_sha256": "43122384e56a0897f3b15b25839c6b63816c9d845f80de067ef910f1ed0c2395",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R008_round_numbers.ipynb": {
+      "source_sha256": "df1c3126d6428445fcdca3f4e8159959be9a4eca5d0403831c1c1ac0491e2cd3",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R021_route_currency_and_account_checks.ipynb": {
+      "source_sha256": "c97a3c6f93b305bb13ad0249c7dbe23178ed8f712ca62cabfff7bc0300d570c5",
+      "execution": "19 November fresh kernel (V9 audit)"
+    },
+    "R001_payment_amounts.ipynb": {
+      "source_sha256": "b9f6d3f73f199de574f66319c7c3101507cb21993debb262f61b5a8a997a3b38",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R014_anomaly_rules.ipynb": {
+      "source_sha256": "7048c214c2b4091238b55fa68d9a4f9751022b688978669e41f2523d17d80dc0",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R002_payment_duration.ipynb": {
+      "source_sha256": "43d33570a300bcf0223b3ad215b7d8ab4ad4ffe200a954a30b9a4a040abd91fe",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R006_random_remainder.ipynb": {
+      "source_sha256": "b79fdf07de2d59b68efbae321ee9bf8b2abdebc19f7cf845c287c4bba97f79ef",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R018_currency_of_first_bank.ipynb": {
+      "source_sha256": "47f9af8712d2ca7f92d3bd57b52d3b508375f8315c293485a605c1320f18030e",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R015_duration_bank_times.ipynb": {
+      "source_sha256": "31c5e4cadd94ddb27ca19b083ab40f7684787e3d7060e4f322026f451dba4cf5",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R007_rate_of_the_day.ipynb": {
+      "source_sha256": "7c6400a7425313d2e602b50eb13e559504cd6ce80de2e5a2836ab5e2396c8d87",
+      "execution": "19 November fresh kernel (V9 audit)"
+    },
+    "R016_duplicate_and_romance_series.ipynb": {
+      "source_sha256": "290e5b8fd5b3f17647f2a62f3834592a3abcb480beccb67bc4f3b9fecb01bae8",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "R022_weekly_volume.ipynb": {
+      "source_sha256": "5e7ce3d15f24eb4c0ab2661c3b89c0943a1ec26ff3b4fd0f257c259d8671c182",
+      "execution": "19 November fresh kernel (V9 audit)"
+    },
+    "amounts_rebuild_test.ipynb": {
+      "source_sha256": "15e430720e559e5d57c0cb744153141a7592c6f13e77c652648236af77493a4e",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    },
+    "final_rules_rebuild.ipynb": {
+      "source_sha256": "29edfc12c96916dd32ba0f67782fe52214b6b5dce0703142cff4b248e84045d8",
+      "execution": "earlier successful execution, source hash matched (V9 audit)"
+    }
+  },
+  "pdfs": {
+    "slides": {
+      "name": "PEARSEN_slides.pdf",
+      "pages": 19,
+      "sha256": "88ea72adab0aa6a4e144f48217277fff62989b9f0dbede6994619d73cd4fe695",
+      "bytes": 685128,
+      "link_areas": 43,
+      "links_match_V9_per_page": true,
+      "rendered_pages": 19
+    },
+    "dashboard": {
+      "name": "PEARSEN_dashboard.pdf",
+      "pages": 11,
+      "sha256": "4245eeea8fce3d4e499a38f0a39d89e5a23a82499be8302b237dc1295d51522c",
+      "bytes": 798943,
+      "link_areas": 15,
+      "links_match_V9_per_page": true,
+      "rendered_pages": 11
+    }
+  },
+  "generator": {
+    "2026": {
+      "report_sha256": "19a1f45d2bac93b373505c4f711a4412f5bb7f7e65da0aea3da107664afec3b7",
+      "rows": 10000000,
+      "all_checks_passed": true
+    },
+    "7": {
+      "report_sha256": "aed9521bd0b9e3ec02e9cafd72658b6ccf1c320df2cd40a82d538d4be4e6d886",
+      "rows": 10000000,
+      "all_checks_passed": true
+    },
+    "42": {
+      "report_sha256": "5278cb622d310f0fcce6832ec56dfbed61c01ad02a2f5847f3b0b92de3555412",
+      "rows": 10000000,
+      "all_checks_passed": true
+    }
+  },
+  "independent_crosscheck_sha256": "41cb27dfb112775c88959af3ed27c89e6f2bf03ef4b9bedb22e18676be2c4a3e",
+  "tracker_updated": true,
+  "form_submission_performed": false
+}

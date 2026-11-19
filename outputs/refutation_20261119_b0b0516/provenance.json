@@ -1,0 +1,20 @@
+{
+  "revision": "b0b051696253d3e2c10d3756c1c8a389a6c7072f",
+  "source": {
+    "filename": "official_source.csv",
+    "bytes": 4952194328,
+    "sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "crc32": "d0c02491"
+  },
+  "source_unchanged": true,
+  "script_sha256": "25faeb8e900d2881f9d1fa1b9809092e37d7553f5d17c0bbc2d5f146c2230e24",
+  "packages": {
+    "duckdb": "1.5.4",
+    "numpy": "2.3.3",
+    "pandas": "2.3.2"
+  },
+  "source_rows": 10000000,
+  "saved_generated_rows_scanned": 40000000,
+  "full_notebook_execution": false,
+  "existing_notebooks_and_dashboard_inputs_modified": false
+}

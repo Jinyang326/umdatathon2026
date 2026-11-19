@@ -1,0 +1,28 @@
+{
+  "seed": 2026,
+  "accounts": 10000,
+  "pre_observations_per_account": 30,
+  "test_observations_per_account": 30,
+  "true_population_account_sd": 0.005,
+  "realized_nonzero_account_variance": 2.5281851282295077e-05,
+  "noise_sd": 0.9,
+  "grid": [
+    {
+      "k": 0,
+      "test_mse_gain_percent": -3.4898667627397906
+    },
+    {
+      "k": 50,
+      "test_mse_gain_percent": -0.5192537585988255
+    },
+    {
+      "k": 200,
+      "test_mse_gain_percent": -0.07316173838813889
+    },
+    {
+      "k": 500,
+      "test_mse_gain_percent": -0.017672907697163787
+    }
+  ],
+  "interpretation": "Negative gains tending to zero under shrinkage can occur with a nonzero stable account effect. The limit is forced by shrinking predictions to baseline."
+}

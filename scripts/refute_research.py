@@ -4,15 +4,13 @@ This does not edit notebooks, dashboard inputs, frozen models or the source CSV.
 Source projection databases and generated transaction files stay outside Git.
 """
 from pathlib import Path
-from types import SimpleNamespace
+from unittest.mock import patch
 import argparse
-import ast
 import csv
 import hashlib
 import json
 import math
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,7 +22,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from notebook_support import explained, fingerprint, infer_rates
+from notebook_support import NAME, explained, fingerprint, infer_rates, source_csv
 from synthetic_generator import generated_files, sql_literal
 
 
@@ -51,35 +49,29 @@ def shrinkage_counterexample():
 
 
 def cache_counterexample():
-    nb = json.loads((ROOT / 'R006_random_remainder.ipynb').read_text())
-    src = ''.join(nb['cells'][2]['source'])
-    module = ast.parse('\n'.join(line for line in src.splitlines() if not line.startswith('%')))
-    function = next(x for x in module.body if isinstance(x, ast.FunctionDef) and x.name == 'find_data')
-    name = 'swift_umdac_datathon_2026_fictitious_payment_data'
-    original_cwd = Path.cwd()
+    """Challenge the shared notebook loader with conflicting inputs in an isolated cache."""
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
-        project = root / 'project'; project.mkdir()
-        cache = root / 'cache'; spare = cache / 'swift_payment_data'; spare.mkdir(parents=True)
-        old = spare / f'{name}.csv'; old.write_text('old source sentinel\n')
-        with zipfile.ZipFile(project / f'{name}.zip', 'w') as archive:
-            archive.writestr(f'{name}.csv', 'new requested source sentinel\n')
-        env = dict(Path=Path, tempfile=SimpleNamespace(gettempdir=lambda: str(cache)),
-                   zipfile=zipfile, shutil=shutil, NAME=name)
-        exec(compile(ast.Module(body=[function], type_ignores=[]), 'loader_reproduction', 'exec'), env)
-        try:
-            os.chdir(project)
-            selected = env['find_data']()
-            picked_old = selected == old
-        finally:
-            os.chdir(original_cwd)
-    assert picked_old
-    affected = [p.relative_to(ROOT).as_posix() for p in sorted(ROOT.glob('**/*.ipynb'))
-                if '.venv' not in p.parts and 'def find_data' in p.read_text()
-                and 'places, spare' in p.read_text()]
-    return dict(current_project_has_fresh_zip=True, selected_unverified_historical_cache=picked_old,
-                notebooks_with_loader_pattern=affected,
-                interpretation='Reproduced loader vulnerability, not proof that saved official-data results used another dataset.')
+        archive_path = root / f'{NAME}.zip'
+        with zipfile.ZipFile(archive_path, 'w') as archive:
+            archive.writestr(f'{NAME}.csv', b'new requested source sentinel')
+        old = root / 'swift_payment_data' / f'{NAME}.csv'
+        old.parent.mkdir()
+        old.write_bytes(b'old source sentinel')
+        with patch.dict(os.environ, DATATHON_DATA=str(archive_path), DATATHON_WORK_DIR=str(root)):
+            selected = source_csv()
+            fresh = selected != old and selected.read_bytes() == b'new requested source sentinel'
+            assert fresh and source_csv() == selected
+            selected.write_bytes(b'X' * selected.stat().st_size)
+            try:
+                source_csv()
+            except ValueError as exc:
+                if 'Cached CSV does not match' not in str(exc):
+                    raise
+            else:
+                raise AssertionError('Modified cached content was accepted')
+    return dict(shared_loader='notebook_support.source_csv',fresh_zip_selected=fresh,
+                selected_unverified_historical_cache=False,modified_equal_length_cache_rejected=True)
 
 
 def time_audit(con):

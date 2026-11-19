@@ -3,10 +3,25 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
 <text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023</text>
 <text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">DURATION  ·  PAGE 9 OF 11</text>
-<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">Why does one payment take seconds and another half an hour?</text>
-<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">The banks on the route, not their number, explain 98.2% of July durations</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">The number of banks alone explains 2.2%. A fast bank adds about 5 seconds, a slow bank about 22 minutes, and the times add up.</text>
+<text x="760.00" y="40.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">PERIOD</text>
+<rect x="814.09" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="815.09" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="823.09" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">01</text>
+<text x="844.99" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="873.22,34.00 881.22,34.00 877.22,38.50" fill="#536675"/>
+<rect x="900.22" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="901.22" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="909.22" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">02</text>
+<text x="931.13" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="959.36,34.00 967.36,34.00 963.36,38.50" fill="#536675"/>
+<rect x="986.36" y="25.00" width="118.43" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="987.36" y="26.00" width="116.43" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="995.36" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">03</text>
+<text x="1017.26" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Before July</text>
+<polygon points="1085.79,34.00 1093.79,34.00 1089.79,38.50" fill="#536675"/>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="14" fill="#008FA4" font-weight="700" text-anchor="start">Elapsed time across the banks on a route</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">Bank-specific times explain 98.2% of variation in July payment duration</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">The number of banks alone explained 2.2%. A fast bank typically added about 5 seconds and a slow bank about 22 minutes.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
@@ -135,14 +150,12 @@
 <text x="1485.63" y="652.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">1 hour</text>
 <text x="1084.00" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Log scale. Only 225 banks lie between 20 and 100 seconds.</text>
 <rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Each bank takes its own time to check a payment and pass it on, so the times</text>
-<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">add up along the route. A slow bank may batch payments or run longer</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">checks.</text>
-<text x="113.68" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="247.30" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator draws a delay for each bank.</text>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">ECONOMIC INTERPRETATION</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Banks can each spend time checking and forwarding a payment. Adding their</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">estimated processing times fits the observed durations. The file records no</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">timestamps for individual banks.</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BANKING PRACTICE</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">A Swift gpi study found most of the delay at the beneficiary bank (Nilsson et</text>
 <text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">al., 2022). In the file every bank adds its own time: in two-bank July payments</text>
 <text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the first bank alone explains 60.8%, the last bank 53.2%.</text>

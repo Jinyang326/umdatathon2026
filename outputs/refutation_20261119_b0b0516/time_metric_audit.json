@@ -1,0 +1,9 @@
+{
+  "countries": 102,
+  "July_payments": 2819100,
+  "oracle_country_total_raw_count_R2": 0.9991764345115233,
+  "equal_country_hour_share_R2": 0.9726851907314868,
+  "oracle_country_total_uniform_hour_R2": 0.7347181531527687,
+  "equal_country_median_profile_TV_percent": 3.0120335158522407,
+  "interpretation": "The displayed 99.9% uses raw country-hour counts and actual July country totals. A score over hourly shares has another denominator and weighting."
+}

@@ -79,13 +79,12 @@ def evidence(s, x, y, w, title, note, draw, bottom):
     if bottom - yy < 1.6: PROBLEMS.append(f'chart "{title[:40]}" has only {bottom - yy:.2f} in')
     draw(s, x - 0.05, yy, w + 0.1, bottom - yy)
 
-def group_slide(kicker, title, question, steps, result, result_note, levels, reason, charts, strip, reading, departs, limits, foot):
+def group_slide(kicker, title, section, paragraphs, result, result_note, levels, reason, charts, strip, reading, departs, limits, foot):
     s = frame(kicker, title)
     A, AW = LEFT, 3.95
-    y = label(s, A, TOP, 'BUSINESS QUESTION')
-    y = text(s, A, y, AW, question, 14, INK, True, max_h=0.5) + 0.12
-    y = label(s, A, y, 'HOW WE FOUND AND TESTED IT')
-    y = text(s, A, y, AW, steps, 11, INK, gap=2.5, lead=1.12) + 0.1
+    y = TOP
+    y = text(s, A, y, AW, section, 14, INK, True, max_h=0.5) + 0.12
+    y = text(s, A, y, AW, paragraphs, 12, INK, gap=8, lead=1.12) + 0.1
     chips_w = sum(font(10, True).getlength({'exact': 'EXACT IN THE FILE', 'holds': 'HOLDS IN JULY', 'reading': 'OUR READING'}[lv]) / 7200 + 0.32 for lv in levels)
     beside = height(reason, 10, AW - 0.36 - chips_w - 0.04) <= 10 * 1.2 / 72 + 0.01
     rh = 0.1 + 0.4 + height(result_note, 11, AW - 0.36) + 0.1 + 0.26 + (0 if beside else 0.05 + height(reason, 10, AW - 0.36)) + 0.1
@@ -101,19 +100,19 @@ def group_slide(kicker, title, question, steps, result, result_note, levels, rea
     # our reading (with a one-line picture), where the file differs, limits: as tall as the longest needs
     RX = 4.8; RW = RIGHT - RX; CW = (RW - 0.25) / 2
     ws = (3.55, 2.2, RW - 3.55 - 2.2 - 0.2)
-    items = (('OUR READING  ·  BUSINESS RATIONALE', reading, LIGHT), ('DIFFERS FROM REALITY', departs, None), ('LIMITS', limits, None))
-    BH = max(0.34 + (0.44 if head.startswith('OUR') else 0) + height(body, 11, bw - 0.26) + 0.1 for (head, body, _), bw in zip(items, ws))
+    items = (('ECONOMIC INTERPRETATION', reading, LIGHT), ('BANKING PRACTICE', departs, None), ('LIMITS', limits, None))
+    BH = max(0.34 + (0.44 if head == 'ECONOMIC INTERPRETATION' else 0) + height(body, 11, bw - 0.26) + 0.1 for (head, body, _), bw in zip(items, ws))
     BY = BOT - BH; CB = BY - 0.14
     bx = RX
     for (head, body, fill), bw in zip(items, ws):
         box(s, bx, BY, bw, BH, fill=fill, line=None if fill else RULE)
-        text(s, bx + 0.13, BY + 0.1, bw - 0.26, head, 10, ORANGE if head.startswith('OUR') else ACCENT, True)
+        text(s, bx + 0.13, BY + 0.1, bw - 0.26, head, 10, ORANGE if head == 'ECONOMIC INTERPRETATION' else ACCENT, True)
         ty = BY + 0.34
-        if head.startswith('OUR'): strip(s, bx + 0.13, ty - 0.02, bw - 0.26, 0.38); ty += 0.44
+        if head == 'ECONOMIC INTERPRETATION': strip(s, bx + 0.13, ty - 0.02, bw - 0.26, 0.38); ty += 0.44
         text(s, bx + 0.13, ty, bw - 0.26, body, 11, INK)
         bx += bw + 0.1
     # two evidence charts in the space left
-    label(s, RX, TOP, 'EVIDENCE: HOW THE RULE WAS FOUND AND TESTED', w=RW)
+    label(s, RX, TOP, 'EVIDENCE', w=RW)
     for (t, nte, draw), cx in zip(charts, (RX, RX + CW + 0.25)):
         evidence(s, cx, TOP + 0.27, CW, t, nte, draw, CB)
     line(s, RX + CW + 0.125, TOP + 0.3, RX + CW + 0.125, CB, RULE)
@@ -213,13 +212,11 @@ def r_c2(s, x, y, w, h):
 
 def routing_slide():
     group_slide('Feature group  ·  Routing',
-                f"The first and last bank fix the payment type: 0 of {P.pair['groups_with_two_payments_or_more']:,} pairs mix the two",
-                'What decides whether a payment is Covered or Indirect?',
-                ["**1  Hypotheses.** The type follows the first bank, the last bank, the customers' banks, or the pair of first and last.",
-                 f"**2  Baseline.** Always \"Indirect\", the most common type: {P.JT['always_indirect_percent']}% correct.",
-                 '**3  Grouping test.** Group payments with three banks or more each way, and count the groups holding both types, against a random draw.',
-                 "**4  July check.** Learn each pair's type before July; predict every July payment on a known pair.",
-                 '**5  The rule.** With three banks or more, the first and last bank fix the type; a new pair gets no answer.'],
+                'Every repeated pair of endpoint banks kept the same payment type',
+                'The same two banks keep the same arrangement',
+                ['We grouped routes with at least three visible banks by their endpoints. A single endpoint could appear on both Covered and Indirect routes. Each repeated, directed pair had just one type.',
+                 f"We assigned each known pair its pre-July type. It matched every eligible July payment. Always choosing Indirect got {P.JT['always_indirect_percent']}% right and missed every Covered payment.",
+                 f"For a new pair, the opposite direction was a weak guide: only {P.NEW_PAIRS['reverse_right']} of {P.NEW_PAIRS['reverse_flagged']} flags were correct."],
                 f"{P.JT['right']:,} of {P.JT['right']:,}",
                 f"July payments on a known pair get the correct type. Baseline, always \"Indirect\": {P.JT['always_indirect_percent']}%, which finds no Covered payment.",
                 ['exact', 'holds'], f"{P.pair['payments_in_them']:,} payments",
@@ -227,8 +224,7 @@ def routing_slide():
                  ("In July, the pair's earlier type is always correct", f"{P.JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July "
                                                                          f"({P.cover:.1f}% of those with three banks or more).", r_c2)],
                 r_strip,
-                'Two banks keep one standing arrangement, serial or cover, and most commercial payments go serial (PMPG, 2026). **Alternative ruled out:** the first bank alone decides; only '
-                f"{100 * (1 - G[0]['groups_with_both_types'] / G[0]['groups_with_two_payments_or_more']):.1f}% of its groups hold one type.",
+                'A standing settlement arrangement would explain the consistency within pairs. Serial settlement is common in commercial payments (PMPG, 2026).',
                 'In practice the sending bank chooses the method for each payment (PMPG, 2026). In the file a pair never changes method.',
                 f"New pairs get no answer: copying the reverse direction flags {P.NEW_PAIRS['reverse_flagged']} as Covered, and only {P.NEW_PAIRS['reverse_right']} are.",
                 f"Routing dashboard, page {DP['routing_v4']}. " 'Source: Payments Market Practice Group. (2026, April). '
@@ -246,13 +242,11 @@ def c_c2(s, x, y, w, h):
 
 def currency_slide():
     group_slide('Feature group  ·  Currency',
-                f'A payment converts each time its route enters another currency zone: {P.conv_share:.4f}% correct in July',
-                'When does a payment change currency, and in which currency is it sent?',
-                ['**1  Hypotheses.** Conversions follow the ends, each extra bank, each border, or each home-currency change.',
-                 f'**2  Baseline.** The number of banks alone gives the count: {P.conv_guess:.1f}% of July payments correct.',
-                 f"**3  Count test.** Each country's usual currency before July ({C['countries_and_home_currencies'][0]} countries); count each change on the route.",
-                 f"**4  July check.** Every July count predicted; sender's bank off the route: first bank {P.miss['first_bank_percent']}%, sender's bank {P.miss['sender_bank_percent']}%.",
-                 f"**5  The rule.** One conversion each time the route enters another home currency; the payment is usually in the first bank's home currency ({P.shares[0][1]:.1f}%)."],
+                f'Currency-zone changes predict {P.conv_share:.4f}% of July conversion counts',
+                'Following the currency along the route',
+                ["We inferred each country's usual currency from payments before July, then counted changes between adjacent banks' home currencies.",
+                 f'The count matched {P.conv_share:.4f}% of July payments. The number of banks alone gave {P.conv_guess:.1f}% accuracy. A border within the euro area added no conversion.',
+                 f"When the sender's bank was off the route, the first visible bank's home currency matched the payment currency {P.miss['first_bank_percent']}% of the time."],
                 f'{P.conv_right:,} of {P.conv_all:,}',
                 "July payments get the recorded number of conversions.",
                 ['holds'], 'home currencies learned before July',
@@ -260,8 +254,7 @@ def currency_slide():
                  (f"Each country keeps its habit for other currencies: correlation {P.HAB['correlation']:.2f}",
                   f"Share in another currency; {P.HAB['countries']} first-bank countries.", c_c2)],
                 c_strip,
-                'Each bank holds its home currency, so money converts only when it enters another zone; a border inside the euro area adds none (ECB, n.d.). **Alternative ruled out:** a conversion at every border '
-                f"({dict(P.expl)['Each country border adds one conversion']}% correct).",
+                'Euro-area banks can settle across borders in the same currency (ECB, n.d.). That explains why a currency-zone change is a better guide than a national border.',
                 'A real bank can pass a foreign currency on unchanged (Swift workshop). The file always converts at a zone change.',
                 f'Home currencies are worked out from the payments. Why {100 - P.shares[0][1]:.1f}% of payments use another currency is not explained.',
                 f"Currency dashboard, page {DP['currency_v4']}; " 'Swift workshop of 17 Nov 2026. '
@@ -274,21 +267,18 @@ def a_c1(s, x, y, w, h):
 
 def amounts_slide():
     group_slide('Feature group  ·  Amounts',
-                f"A business on either side makes a payment {P.bf:.1f} times larger, and the sender's country sets the level",
-                'What sets the size of a payment?',
-                [f"**1  Hypotheses.** The currency sets the level; or the customer types and the sender's country do.",
-                 f'**2  Baseline.** Customer types alone: {P.am_types:.1f}% of the differences explained.',
-                 '**3  Fit and rivals.** Typical amount of each sender country and customer types, log scale, before July; the 23 euro countries run from 54 to 3,075 US dollars.',
-                 f'**4  July check.** Share explained; share within 8 times of the expected amount: {P.jul_in}%, predicted {P.jul_pred}%.',
-                 f"**5  The rule.** Expected amount = the sender country's level, × {P.bf:.1f} for each business side; the amount scatters around it in a bell curve (log scale)."],
+                f'Typical payment size rises about {P.bf:.1f}-fold for each business party',
+                'Comparing like payments across countries',
+                ['Payment size rose with a business on either side. We estimated the typical amount for each sender country and customer type on a log scale before July.',
+                 'The 23 euro countries had typical amounts from USD 54 to USD 3,075. A common currency could not explain this spread.',
+                 f'In July, customer types alone explained {P.am_types:.1f}% of variation in log amounts. Adding sender country and bank raised that to {P.am_r2:.1f}%. Individual payments still varied widely.'],
                 f'{P.am_r2:.1f}%  against  {P.am_types:.1f}%',
                 "of the differences between July amounts explained (log scale): the rule with the sender's bank, against customer types alone.",
                 ['holds'], f'July business factor: sender {P.bf_july[0]}, receiver {P.bf_july[1]}',
                 [(f"Types and sender country explain {P.am_level:.1f}%", 'Share of the differences in July amounts explained, log scale.', a_c1),
                  ('Around the expected amount, payments scatter in a bell curve', f"{P.within8:.1f}% lie within 8 times of the expected amount. Whole file.", bell)],
                 a_strip,
-                'Businesses move larger sums, and countries differ in their usual size; many small effects that multiply give a bell curve on a log scale (NIST/SEMATECH, n.d.). '
-                '**Alternative ruled out:** the currency sets the level (the euro countries in step 3).',
+                'Businesses generally move larger sums. Several influences that multiply payment size can produce the bell-shaped distribution on a log scale (NIST/SEMATECH, n.d.).',
                 'Amounts are round in their own currency and converted at one rate per day, weekends too; reference rates exist on working days only (ECB, n.d.).',
                 f'{100 - P.am_r2:.1f}% of the differences stay unexplained. The country levels say nothing about real wealth.',
                 f"Amounts I and II dashboards, pages {DP['amounts_v4']} and {DP['amounts2_v4']}. " 'Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
@@ -305,21 +295,18 @@ def d_c2(s, x, y, w, h):
 
 def duration_slide():
     group_slide('Feature group  ·  Duration',
-                f'The banks on the route, not their number, explain {P.r2(P.bsum):.1f}% of July durations',
-                'Why does one payment take seconds and another half an hour?',
-                ['**1  Hypotheses.** Duration grows with the number of banks, depends on which banks are on the route, or follows the slowest bank.',
-                 f'**2  Baseline.** The number of banks alone: {P.r2(P.cnt):.1f}% of the differences explained.',
-                 f"**3  Bank times.** One time per bank, fitted before July ({P.nums['banks_with_fitted_time']:,} banks); rivals: slowest bank, conversions, hour.",
-                 "**4  July check.** Add up each July payment's bank times; compare with the recorded duration.",
-                 f"**5  The rule.** Duration = the sum of its banks' times, plus a fixed delay for one neighbouring pair in {round(100 / P.pair_pct)}."],
+                f'Bank-specific times explain {P.r2(P.bsum):.1f}% of variation in July payment duration',
+                'Adding the delays along a route',
+                ['We fitted one processing time per bank from pre-July routes. For each July payment, we added the times of the banks on its route.',
+                 f'The sum explained {P.r2(P.bsum):.1f}% of variation in duration. Counting banks explained {P.r2(P.cnt):.1f}%. Routes with several slow banks also favoured adding their times over taking the longest.',
+                 'A few neighbouring bank pairs added a repeatable extra delay. The file records only the total time.'],
                 f'{P.r2(P.bsum):.1f}%  against  {P.r2(P.cnt):.1f}%',
                 f'of the differences in July duration explained, bank times against the number of banks. Within 30 seconds: {P.w30(P.bsum):.1f}% against {P.w30(P.cnt):.1f}%.',
                 ['holds'], 'bank times learned before July',
                 [('The banks on the route explain the time; their number does not', f'The same {P.n_july:,} July payments.', d_c1),
                  ('The times add up: the slowest bank alone is not enough', f"{P.two_slow['payments']:,} July payments with two or more slow banks.", d_c2)],
                 d_strip,
-                'Each bank takes its own time to check a payment and pass it on, and the times add up. **Alternative ruled out:** the slowest bank holds up the payment '
-                f"({P.two_slow['explained by the largest alone (%)']:.1f}% against {P.two_slow['explained by the sum (%)']:.1f}%).",
+                'Several banks can each spend time checking and forwarding a transfer. Their combined processing time fits the observed delays. It cannot identify which check held up an individual payment.',
                 f'A Swift gpi study found most delay at the beneficiary bank (Nilsson et al., 2022); in the file the first bank alone explains {P.r2(P.first_only):.1f}% of two-bank durations.',
                 f'Bank times are estimated, not measured, and {100 - P.w30(P.bsum):.1f}% of July payments are more than 30 seconds off. Why a bank is slow is not in the file.',
                 f"Duration dashboard, page {DP['duration_v4']}. " 'Source: Nilsson, T., Bouther, R., '

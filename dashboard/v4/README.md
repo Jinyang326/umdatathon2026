@@ -18,11 +18,11 @@ The submission file is [`out/UMDAC_2026_PEARSEN_dashboards.pdf`](out/UMDAC_2026_
 
 Each page runs from top to bottom:
 
-1. The business question.
+1. The population or feature covered by the page.
 2. The finding as the title, with its number.
 3. The rule band: When, Then, July test, Baseline, and the confidence tags.
 4. Three evidence charts. Each one compares the file with a baseline, a rival explanation or a random draw.
-5. Three boxes: our reading (ending with another explanation), where the file differs from reality, and limits.
+5. Three boxes covering economic interpretation, banking practice and limits.
 6. A footer with the definitions, the data and the outside sources (APA, with URL). No notebook or rule number is named on a page.
 
 There are no icon graphics. The colours mean the same thing on every page and slide: blue is the provided file, orange is the recovered rule, and grey is the comparison.
@@ -74,3 +74,8 @@ The outside sources were read again on 18 November 2026. They only explain a rul
 - Citations: one title for each source on every page and slide (Recommendation 16: Wire transfers).
 - Tableau copy: `~/Downloads/Datathon-References/tableau/dashboard_set/PEARSEN_dashboard_tableau_v9.pdf`, printed from Tableau Desktop. It has the same characters in the same order on all 11 pages (largest shift 0.65 pt) and the same 15 links.
 - Notes that described the charts instead of the data were rewritten: page 1, chart 01 (the text of the details changes, unlike type and country) and page 10, chart 02 (an account replacement scam has nearly the same mix as payments with no label).
+- Filter boxes in the page header (PERIOD, one box per chart: 01, 02, 03) show the period each chart uses: Whole file, Before July, July, or Before July and July. They are set in `PERIOD` in `layout_v4.py`; in the PDF they cannot be changed.
+
+The 19 November refutation updated pages 3, 4, 7, 8 and 11. The revised script-built PDF includes the period headers, the account-split FX test, the 1,296 of 1,297 weekend currency-day count and the timing limits of the duplicate check. The Tableau character comparison above applies to the earlier print of commit `b0b0516`. [Final review](../../reviews/refutation_b0b0516_20261119.md)
+
+The V10 submission gives each feature a declarative headline, its tested business rule, three charts and an economic interpretation. The Parties page also uses the June and July payee audit in `outputs/generation_v10/payee_history.json`.

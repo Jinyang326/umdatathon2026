@@ -241,7 +241,7 @@ The [V7 benchmark](reviews/payment_fidelity_20261118.md) reports the earlier var
 
 ## V8 weekly rule
 
-V8 refines the frozen V7 model with two components fitted on payments before July. `weeks` applies R022: each week (Sunday 23:00 to Sunday 23:00 UTC) holds a round multiple of 50,000 payments, and the 13 weekly targets add up to the file size. The 8 earlier weeks keep their observed days, the week that crosses 1 July gets the target implied by its days before July (950,000), and the later weeks share what the file size leaves in equal round targets (700,000 each for 10,000,000 rows). `scam_routes` lowers how often a scam payment on a route of three or more banks keeps a Covered receiver, by the ratio of the source rate to the V7 rate before July. Two further components, `top_receivers` and `layouts`, were tested and rejected; the [V8 review](reviews/payment_fidelity_v8_20261118.md) gives the reasons and the results.
+V8 refines the frozen V7 model with two components fitted on payments before July. `weeks` applies R022: each week (Sunday 23:00 to Sunday 23:00 UTC) has a target on a grid of 50,000 payments. Actual weekly counts vary around those targets, and the 13 weekly targets add up to the file size. The 8 earlier weeks keep their observed days, the week that crosses 1 July gets the target implied by its days before July (950,000), and the later weeks share what the file size leaves in equal round targets (700,000 each for 10,000,000 rows). `scam_routes` lowers how often a scam payment on a route of three or more banks keeps a Covered receiver, by the ratio of the source rate to the V7 rate before July. Two further components, `top_receivers` and `layouts`, were tested and rejected; the [V8 review](reviews/payment_fidelity_v8_20261118.md) gives the reasons and the results.
 
 ```bash
 set -e
@@ -265,3 +265,50 @@ python scripts/audit_v8_scam_routes.py --work "$CALIBRATION" \
 
 The fit refuses any parent other than the frozen V7 model and any calibration run made with a supplied total. With 10,000,000 rows the file size already fixes July's volume, so `--window-total 10000000` gives the same calendar; a pilot too small for the fitted earlier weeks falls back to targets drawn from the earlier ones. [Scorecard](outputs/generation_v8/scorecard.json) · [Limits audit](outputs/generation_v8/limits_audit.json)
 
+
+## V9 scam sender history
+
+V9 can draw a CEO or romance scam sender from the existing synthetic sender accounts at its bank and of its customer type. The outcome is a strictly earlier unlabelled payment by that account. A first-pass simulation estimates how often reusing an account produces that history. The final fit uses only events before July from the source and the first-pass simulation. For the released fit, the first-pass run has 10 million rows and seed 2026.
+
+Set `V9_WORK` to a new working directory. Use `CALIBRATION` and the V8 model, runs and validation directories from the preceding section.
+
+```bash
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" --base-model "$V8_WORK/model" \
+  --route-candidate v9-fidelity --output "$V9_WORK/first-model"
+python scripts/regenerate_dataset.py generate --model "$V9_WORK/first-model" \
+  --rows 10000000 --seed 2026 --output "$V9_WORK/first-2026"
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" --base-model "$V8_WORK/model" \
+  --route-candidate v9-fidelity --baseline-run "$V9_WORK/first-2026" --output "$V9_WORK/final-model"
+for seed in 2026 7 42; do
+  python scripts/regenerate_dataset.py generate --model "$V9_WORK/final-model" \
+    --rows 10000000 --seed "$seed" --output "$V9_WORK/final-$seed"
+  python scripts/regenerate_dataset.py validate --work "$CALIBRATION" --generated "$V9_WORK/final-$seed" \
+    --output "$V9_WORK/validation-$seed"
+  python scripts/report_v9.py --work "$CALIBRATION" --baseline "$V8_WORK/run-$seed" \
+    --baseline-validation "$V8_WORK/validation-$seed" --candidate "$V9_WORK/final-$seed" \
+    --candidate-validation "$V9_WORK/validation-$seed" --output "$V9_WORK/final-$seed.json"
+done
+python scripts/refute_v9.py --work "$CALIBRATION" --reports "$V9_WORK" \
+  --candidate "$V9_WORK"/final-{2026,7,42} --output "$V9_WORK/independent-check.json"
+```
+
+The [V9 review](reviews/refutation_b0b0516_20261119.md) compares the six earlier and July label groups, the 26 structural checks and the 44 distribution comparisons. The notebook reads the saved reports. The commands above build and test new payment files.
+
+## V10 — first payments in romance-scam series
+
+V10 uses the calibrated V9 model as its parent. It fits the distribution of opening amounts across pre-July labelled sender–receiver pairs and retains the escalation within a series. The matched-run comparison, including the first unsuccessful specification, is in the [V10 review](reviews/v10_20261119.md).
+
+```sh
+python scripts/regenerate_dataset.py refine --work "$CALIBRATION" --base-model "$V9_WORK/final-model" \
+  --route-candidate v10-fidelity --output "$V10_WORK/model"
+for seed in 2026 7 42; do
+  python scripts/regenerate_dataset.py generate --model "$V10_WORK/model" --seed "$seed" --rows 10000000 --output "$V10_WORK/run-$seed"
+  python scripts/regenerate_dataset.py validate --work "$CALIBRATION" --generated "$V10_WORK/run-$seed" --output "$V10_WORK/validation-$seed"
+  python scripts/report_v10.py --work "$CALIBRATION" --baseline "$V9_WORK/final-$seed" --candidate "$V10_WORK/run-$seed" \
+    --baseline-validation "$V9_WORK/validation-$seed" --candidate-validation "$V10_WORK/validation-$seed" \
+    --output "$V10_WORK/reports/final-$seed.json"
+done
+python scripts/audit_payee_history.py --work "$CALIBRATION" --output "$V10_WORK/reports/payee_history.json"
+python scripts/refute_v10.py --source "$CALIBRATION/official_source.csv" --reports "$V10_WORK/reports" \
+  --baseline "$V9_WORK"/final-{2026,7,42} --candidate "$V10_WORK"/run-{2026,7,42} --output "$V10_WORK/reports/independent.json"
+```

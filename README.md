@@ -101,7 +101,11 @@ candidate passed all gates across three matched 10M runs.
 
 The [V7 payment benchmark](reviews/payment_fidelity_20261118.md) compares fresh simulations with V6 and the source on route currency, individual payment delays, account relationships, daily activity, amounts and text. The [standalone notebook](standalone_regeneration.ipynb) shows the measured gaps.
 
-The [V8 review](reviews/payment_fidelity_v8_20261118.md) adds the weekly rule (R022) to the generator: each week holds a round number of payments and the 13 weeks add up to the file size. On three seeds the total variation of the July weekday mix falls from 3.52–3.56 to 0.22–0.24 percentage points, and every structural check and distribution guardrail holds. It also records the components that were tested and rejected, and the gaps that sit at the noise floor.
+The [V8 review](reviews/payment_fidelity_v8_20261118.md) describes the weekly calendar. The 13 inferred targets sum to the file size. Observed weekly counts cluster around those targets. Across three seeds, the July weekday gap fell from 3.52–3.56 to 0.22–0.24 percentage points of total variation.
+
+The [V9 refutation and rubric review](reviews/refutation_b0b0516_20261119.md) tests sender history against matched V8 runs. Across three 10-million-payment V9 files, 91.6–92.9% of July CEO scam senders and 18.7–25.5% of romance scam senders had an earlier unlabelled payment. Both rates were zero in V8. The [standalone notebook](standalone_regeneration.ipynb) walks through V9, including the remaining gap against the source.
+
+The [V10 review](reviews/v10_20261119.md) tests romance-scam opening amounts across three matched runs and measures how often a known sender pays a previous recipient. The [standalone notebook](standalone_regeneration.ipynb) includes both comparisons.
 
 The original complete local audit ran all 23 notebooks then present in fresh kernels through
 `scripts/run_all_notebooks.py`; setup and comparison requirements are documented

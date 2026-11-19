@@ -5,6 +5,12 @@ import math
 from pages import *
 import numbers_more as NM
 
+_july_romance = json.loads((Path(__file__).resolve().parents[2] / 'outputs/generation_v10/final-2026.json').read_text())['metrics']['july']['source']
+_payee = json.loads((Path(__file__).resolve().parents[2] / 'outputs/generation_v10/payee_history.json').read_text())['july']
+PAYEE_RETURN = 100 * _payee['known_edge'] / _payee['known']
+PAYEE_TOP = 100 * _payee['top1'] / _payee['known']
+
+
 def pct(v): return '100%' if v == 100 else ('0%' if v == 0 else (f'{v:.2f}%' if v < 1 else f'{v:.1f}%'))
 def vbars(p, left, right, top, bottom, cats, series, ceiling, ticks, fmt=lambda t: f'{t}%', bar=22, label=lambda v: f'{v:.1f}', label_series=None):
     """Vertical grouped bars. cats: names; series: [(colour, [value per category])]."""
@@ -60,21 +66,19 @@ def pa_chart3(p, x0, y0, w, h):
                              f"({bj['matches']:,} of {bj['eligible_predictions']:,}) and for every sender record.", 2)
 
 page(OUT, 'parties_v4', 'PARTIES',
-     'What stays fixed about a customer from one payment to the next?',
-     f'An account keeps its customer type and country: no change in {PA.n_type:,} accounts seen twice or more',
-     "In July, a receiver's earlier payments give its country every time. Only receiver numbers that are not IBANs appear at more than one bank.",
+     'Account histories across repeated payments',
+     f'Customer type and country stayed fixed across {PA.n_type:,} repeated accounts',
+     'For previously seen receivers, the earlier country matched every July record. Only non-IBAN receiver numbers appeared at multiple banks.',
      [('WHEN', 'an account number was **seen before**, as a sender or as a receiver'),
       ('THEN', 'it keeps its **customer type** and **country**, and its **bank**, except receiver numbers that are not IBANs'),
       ('JULY TEST', f"**{PA.r_account['matches']:,} of {PA.r_account['eligible']:,}** receiver countries correct; no change of type"),
       ('BASELINE', f"the most common country at the receiver's bank: {PA.r_bank['match_percent']:.1f}% correct")],
      (['exact', 'holds'], f'{PA.n_type:,} accounts seen twice or more'),
      [('parties_v4_chart_01', pa_chart1), ('parties_v4_chart_02', pa_chart2), ('parties_v4_chart_03', pa_chart3)],
-     [('OUR READING', 'Each account number is one customer profile, set once, and every payment copies its type and country, as a bank reuses its customer record. '
-                      '**Another explanation:** the generator draws one fixed profile per account number.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'An IBAN carries the bank identifier at a fixed place (ISO, 2007), so it cannot move bank, and in the file none does. '
+     [('ECONOMIC INTERPRETATION', "A bank can reuse an account's customer record across payments. A generator that gives each account one fixed profile would do the same."),
+      ('BANKING PRACTICE', 'An IBAN carries the bank identifier at a fixed place (ISO, 2007), so it cannot move bank, and in the file none does. '
                                               f'Yet {PA.changed:,} receiver numbers in other formats appear at more than one bank.'),
-      ('LIMITS', f"The rules need an account seen before: in July, {PA.cover(SND, 'type'):.1f}% of sender and {PA.cover(RCV, 'type'):.1f}% of receiver records. "
-                 'We did not check whether an account number stands for one real customer.')],
+      ('LIMITS', f"Earlier accounts cover {PA.cover(RCV, 'type'):.1f}% of July receiver records. Among payments from known senders, {PAYEE_RETURN:.1f}% went to a pre-July payee. The sender's favourite was right {PAYEE_TOP:.1f}% of the time.")],
      '**Account** = an account number as written, counted apart as a sender and as a receiver. **IBAN** = the international format of an account number. '
      '**Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
      'account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
@@ -126,18 +130,17 @@ def pd_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, 'Example: a line states 40 characters and character 33 is a space; the line is cut there and the space dropped, so 39 are visible.', 2)
 
 page(OUT, 'party_details_v4', 'PARTY DETAILS',
-     'What do the name and address of a sender and a receiver tell about them?',
-     f"A sender's details always name the country of its bank: {PD.s_match:,} of {PD.s_scope:,}",
-     "A receiver's details name another country, fixed for each account, in a pattern that follows the alphabet. Long lines are cut after 33 characters, and the token fields restate the text exactly.",
+     'Countries in names and addresses',
+     'Every identifiable sender address names the sending bank\'s country',
+     'Receiver countries followed an alphabetical pattern across banks. The token fields reproduced the text, and a 33-character break matched the checkable long lines.',
      [('WHEN', 'the details name **one country**, or a line in a fixed layout is too long'),
       ('THEN', "a sender's country is **its bank's country**; a receiver's is fixed per account; long lines are **cut after 33**"),
       ('JULY TEST', f"the cut fits **{PD.names['checked_july']:,} of {PD.names['checked_july']:,}** July name blocks; ladder link {PD.link_july:.2f}"),
       ('BASELINE', f"receivers name their bank's country in {pct(100 * PD.r_match / PD.r_scope)}; chance gives {PD.chance:.2f}%")],
      (['exact', 'reading'], 'why the alphabet order exists is our reading'),
      [('party_details_v4_chart_01', pd_chart1), ('party_details_v4_chart_02', pd_chart2), ('party_details_v4_chart_03', pd_chart3)],
-     [('OUR READING', "The sending bank fills in its own customer's verified record, while the receiver only has to be named, with an account (FATF, n.d.). "
-                      "**Another explanation:** the generator writes the bank's country into every sender address."),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'The cut after 33 matches the Swift numbered line: a line number, a slash and up to 33 characters (Deutsche Bank, 2022). '
+     [('ECONOMIC INTERPRETATION', "A sending bank knows its own customer, while beneficiary identification follows a different process (FATF, n.d.). Copying the bank's country into the sender address would also fit the records."),
+      ('BANKING PRACTICE', 'The cut after 33 matches the Swift numbered line: a line number, a slash and up to 33 characters (Deutsche Bank, 2022). '
                                               'No real customer list follows the alphabet, so the Z-to-A ladder looks like a mark of the generator.'),
       ('LIMITS', f"The cut is checked only where the layout is fixed ({100 * PD.names['checked'] / PD.N['party_texts']:.1f}% of name details). The ladder is strong for accounts with "
                  f"51 payments or more (link {PD.activity['51 or more']:.2f}) and weak for accounts with one payment ({PD.activity['1']:.2f}).")],
@@ -190,18 +193,17 @@ def ti_chart3(p, x0, y0, w, h):
         text(p, end + 8, yy + 26 + 17 * k, ', '.join(TI.earlier[hrs]), 11, GREY_T, fit=x0 + w - 18 - end - 8)
 
 page(OUT, 'time_v4', 'TIME',
-     'When in the week are payments sent?',
-     f"One weekly pattern, shifted by whole hours for each country, explains {TI.explained:.1f}%",
-     f"That is the share of the differences between hourly July counts by country; without the shift it is {TI.explained_one:.1f}%. Each week's total lies close to a multiple of 50,000.",
+     'Hourly payment counts and complete weeks',
+     f'Local time shifts explain {TI.explained:.1f}% of variation in July hourly counts when country totals are known',
+     f'One common clock explained {TI.explained_one:.1f}%. A separate count of complete weeks placed payment totals close to multiples of 50,000.',
      [('WHEN', 'a payment is sent from a **sender country**'),
       ('THEN', "its hour follows **one shared weekly pattern**, shifted by **whole hours** for each country; each week's total is close to a **round number**"),
       ('JULY TEST', f"**{TI.explained:.1f}%** of hourly differences explained ({TI.countries_of_day_check} countries); each July week within {WV['max_pct_july']:.2f}% of its round total"),
       ('BASELINE', f'the same pattern without the shift: {TI.explained_one:.1f}%')],
      (['holds'], 'patterns, shifts and weeks learned before July'),
      [('time_v4_chart_01', ti_chart1), ('time_v4_chart_02', ti_chart2), ('time_v4_chart_03', ti_chart3)],
-     [('OUR READING', "People and firms pay in working hours on working days, and each country's working day starts at its own hour. "
-                      '**Another explanation:** the generator aims each week at a round number of payments and fills it from one weekly template, shifted for each country.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'Fedwire runs no business day on a Saturday or Sunday; it opens at 9 p.m. ET on Sunday for Monday (Federal Reserve Financial Services, n.d.). '
+     [('ECONOMIC INTERPRETATION', 'Payments cluster during local working hours. The hourly shifts fit that behaviour. The round weekly totals suggest the generator sets a volume target for each week.'),
+      ('BANKING PRACTICE', 'Fedwire runs no business day on a Saturday or Sunday; it opens at 9 p.m. ET on Sunday for Monday (Federal Reserve Financial Services, n.d.). '
                                               f"The file still has about one payment on a weekend day for every {TI.W['july']:.1f} on a weekday."),
       ('LIMITS', f"The shifts are worked out from the payments, not checked against time zones. For {TI.G['noon_window_does_not_lead']} of {TI.G['groups']} countries, 12:00 to 18:00 "
                  'is not the busier window. Which round total a week gets follows no order we found.')],
@@ -212,7 +214,7 @@ page(OUT, 'time_v4', 'TIME',
 # ================================================================ INSTITUTIONS (R017)
 IN = NM.institutions(SRC2)
 def in_chart1(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '01  Every customer type and payment type misses its bank equally often',
+    x, y = heading(p, x0, y0, w, '01  Missing-bank rates cluster around 5% across groups',
                    'Payments without a label missing that bank. Axis from 4% to 6%.', 1)
     legend(p, x, y + 12, [(BLUE, "Sender's bank missing"), (LIGHT_B, "Receiver's bank missing"), (ORANGE, 'Rule: 1 in 20')], 11.5)
     rows = IN.N['groups']; name_w = 178; left = x + name_w; right = x0 + w - 112; lo, hi = 4, 6
@@ -231,9 +233,9 @@ def in_chart1(p, x0, y0, w, h):
                              f"one equal share for all banks gives {IN.spread['by_chance_percent']:.2f}.", 2)
 
 def in_chart2(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '02  Two independent ends; July repeats the share',
+    x, y = heading(p, x0, y0, w, '02  Both banks are missing about as often as chance gives',
                    'Share of payments without a label. The two groups use different scales.', 1)
-    legend(p, x, y + 12, [(BLUE, 'Actual'), (ORANGE, 'The rule: before July; both: independent ends')])
+    legend(p, x, y + 12, [(BLUE, 'Actual'), (ORANGE, 'Earlier rates and the independence benchmark')])
     yy = pair_bars(p, x, y + 32, w - 36, [('Both banks missing: actual, and if the ends were independent', [IN.both, IN.independent])],
                    (BLUE, ORANGE), pitch=74, bar=16, fmt=lambda v: f'{v:.3f}%', ceiling=0.3)
     pair_bars(p, x, yy + 6, w - 36, [("Sender's bank missing: July, and before July", [IN.july_s, IN.before_s]),
@@ -252,18 +254,17 @@ def in_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"At the usual share, about {IN.expected_scam} of {IN.n_scam:,} scam payments would miss it.", 1)
 
 page(OUT, 'institutions_v4', 'INSTITUTIONS',
-     "Does every route start and end at the customers' own banks?",
-     "At each end, the customer's bank is missing from about 1 route in 20; scams keep the receiver's bank",
-     "The share is the same for every customer type, payment type and sender bank tested, and the two ends are missing independently. No scam payment misses the receiver's bank.",
+     'Ordering and beneficiary banks at the route endpoints',
+     'Each customer bank was absent from about one route in twenty',
+     'Both endpoints were absent in 0.245% of unlabelled payments, close to the 0.247% expected under independence. Every labelled scam kept the beneficiary bank.',
      [('WHEN', 'any payment, at each end of the route'),
       ('THEN', f"the customer's bank is **left out** with a chance of about **1 in 20** ({IN.miss_s}% sender, {IN.miss_r}% receiver), but never a scam receiver's bank"),
       ('JULY TEST', f"**{IN.july_s:.2f}%** and **{IN.july_r:.2f}%**; both ends {IN.N['july_both_missing_percent']}%"),
       ('BASELINE', f"before July {IN.before_s:.2f}% and {IN.before_r:.2f}%; independent ends {IN.independent}%")],
      (['holds', 'exact'], f'scam exception: 0 of {IN.n_scam:,}, whole file'),
      [('institutions_v4_chart_01', in_chart1), ('institutions_v4_chart_02', in_chart2), ('institutions_v4_chart_03', in_chart3)],
-     [('OUR READING', "The record may start only after the customer's bank has handed the payment to a correspondent, in about 1 case in 20. A scam needs the receiving account, "
-                      "so the receiver's bank always stays. **Another explanation:** the generator drops a bank with a fixed chance."),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'The ordering institution starts the transfer and the beneficiary institution receives it (FATF, n.d.), so a real route begins '
+     [('ECONOMIC INTERPRETATION', 'A record that begins after handoff to a correspondent could omit the ordering bank. The similar omission rates at each end also fit a generator that occasionally drops an endpoint.'),
+      ('BANKING PRACTICE', 'The ordering institution starts the transfer and the beneficiary institution receives it (FATF, n.d.), so a real route begins '
                                               "and ends at the customers' banks. The file leaves one of them out of about 1 route in 20."),
       ('LIMITS', f"The rule tells **how often** a bank is left out, not for which payment, and the reason is not in the file. Only the {IN.TESTED['tested']:,} larger "
                  'sender banks were compared.')],
@@ -277,7 +278,7 @@ RATE = j(SRC / 'currency/data/rate_of_the_day_numbers.json')
 pair_t = RATE['half_test_on_the_same_payments']; n_pair = pair_t['payments_tested']
 same_pct, before_pct = 100 * pair_t['same_day_round_payments'] / n_pair, 100 * pair_t['day_before_round_payments'] / n_pair
 assert round(same_pct, 1) == pair_t['same_day_rate'] and round(before_pct, 1) == pair_t['rate_of_the_day_before']
-rw = RATE['rates_worked_out']; wk = RATE['weekend']; assert wk['percent_with_a_new_rate'] == 100
+rw = RATE['rates_worked_out']; wk = RATE['weekend']; assert round(100 * wk['currency_days_changed'] / wk['days'], 1) == wk['percent_with_a_new_rate']
 r_usd, r_oth, r_whole = (AN.shape[k] for k in ('One significant digit, USD >= 100', 'One significant digit, non-USD >= 100', 'Whole USD amounts'))
 accident = AN.accident
 
@@ -291,7 +292,7 @@ def a2_chart1(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"**Round amount** = one digit followed only by zeros. US dollar payments with no cents: {100 * float(r_whole['real']):.1f}%.", 2)
 
 def a2_chart2(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, "02  Only the rate of the same day makes the amounts round",
+    x, y = heading(p, x0, y0, w, "02  More amounts are round at the same day's rate",
                    f"{n_pair:,} payments in other currencies, on accounts not used to work out the rates: share round after converting back.", 2)
     legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Rival')])
     hbars(p, x, y + 34, w - 36, [('Rate of the same day', same_pct, f'{same_pct:.1f}%', ORANGE, f"{pair_t['same_day_round_payments']:,} payments"),
@@ -310,19 +311,18 @@ def a2_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"Amount rebuild test, {int(r_usd['real_n']) + int(r_oth['real_n']):,} July payments.", 1)
 
 page(OUT, 'amounts2_v4', 'AMOUNTS II',
-     'How is the amount of a payment chosen and written?',
-     "About 1 in 8 payments is a round amount in its own currency, converted at the rate of the day",
-     f"Converted back at the same day's rate, {same_pct:.1f}% of tested amounts are round; with the rate of the day before, only {before_pct:.1f}%. By chance, {accident}% would be.",
+     'Round amounts and same-day exchange rates',
+     'About one in eight tested payments was round in its original currency',
+     f'Using the same day\'s rate recovered a round amount in {same_pct:.1f}% of tested payments. The previous day\'s rate recovered {before_pct:.1f}%, close to the {accident}% chance baseline.',
      [('WHEN', 'a payment of **100 US dollars or more**'),
       ('THEN', 'about **1 in 8** is a round amount in its own currency, converted at **one rate per currency and day**'),
       ('ACCOUNT TEST', f"**{same_pct:.1f}%** round on held-out accounts with the same day's rate"),
       ('BASELINE', f'rate of the day before: {before_pct:.1f}%; amounts not chosen round: {accident}%')],
-     (['holds'], 'rates from other accounts, July included'),
+     (['accounts'], 'rates tested on other accounts, July included'),
      [('amounts2_v4_chart_01', a2_chart1), ('amounts2_v4_chart_02', a2_chart2), ('amounts2_v4_chart_03', a2_chart3)],
-     [('OUR READING', 'People pay round sums such as 1,000 in their own currency, and the bank converts them at the rate of the day. Round transfers are common, so a round '
-                      'amount alone is no evidence of crime (FFIEC, n.d.). **Another explanation:** the generator draws a round amount, then converts it.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', f"The file has one rate per currency and day, weekends included: all {wk['days']:,} weekend days have a new rate. Reference rates "
-                                              'are published on working days only, and for information (ECB, n.d.).'),
+     [('ECONOMIC INTERPRETATION', 'A customer can instruct a round sum in local currency. Conversion into dollars can hide that choice. Round amounts are listed as a red flag, but a red flag alone is not evidence of crime (FFIEC, n.d.).'),
+      ('BANKING PRACTICE', f"The inferred rate changed by over 0.01% in {wk['currency_days_changed']:,} of {wk['days']:,} weekend currency-day observations with a previous-day rate. "
+                                              'The ECB publishes reference rates on working days (ECB, n.d.).'),
       ('LIMITS', f"The rates are worked out from the payments, not taken from a market, for {rw['currencies']} currencies; {RATE['payments_without_a_rate_percent']}% of payments have none. "
                  'We found nothing that tells which payment is chosen round.')],
      '**Round amount** = one digit, then only zeros. '
@@ -365,7 +365,7 @@ def sc_chart2(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, 'An account replacement scam has nearly the same mix as payments with **no anomaly label**.', 2)
 
 def sc_chart3(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '03  A romance scam is a series that grows about 1.5 times each payment',
+    x, y = heading(p, x0, y0, w, '03  Romance-scam payments rise about 50% at each step',
                    'Typical amount of each payment in a series. 1 = an ordinary payment with the same sender country and customer types.', 2)
     legend(p, x, y + 12, [(BLUE, 'Actual'), (ORANGE, 'Rule: 1.5 times the one before'), (SOFT, 'Ordinary')], 11.5)
     left, right, top, bottom = x + 30, x0 + w - 30, y + 36, y0 + h - 88
@@ -383,21 +383,19 @@ def sc_chart3(p, x0, y0, w, h):
                              f"The full rule marks {SC.full_marked}; {pct(100 * SC.full_found / SC.full_marked)} are.", 2)
 
 page(OUT, 'scams_v4', 'SCAMS',
-     'Which payments are scams, and how can a bank spot them?',
-     f'Scam money returns to the same receiver accounts: {SC.pool_precision}% of July payments to them are scams',
-     f'Among all July payments, {SC.scam_rate}% are scams. The list of receivers built before July finds {SC.pool_share}% of July scam payments, and romance scams also come as growing series.',
+     'Labelled scams and the accounts that receive them',
+     f'Earlier scam recipients received {SC.pool_share}% of July scam payments',
+     f'Of July payments to those recipients, {SC.pool_precision}% carried a scam label, compared with {SC.scam_rate}% overall. Romance scams also formed short series of escalating payments.',
      [('WHEN', 'a payment goes to an account that **received scam money before**'),
       ('THEN', f'**{SC.pool_precision}%** of them are scams (all July: **{SC.scam_rate}%**); a romance scam is a **series** of 2 to 8 payments, each about **1.5 times** the one before'),
       ('JULY TEST', f'precision **{SC.pool_precision}%**, recall {SC.pool_share}%; romance series **{SC.series_found} of {SC.series_labelled}** found'),
       ('BASELINE', f'all July payments: {SC.scam_rate}% scams; simpler series rule: precision {pct(100 * SC.simple_found / SC.simple_marked)}')],
      (['holds', 'exact'], 'list and series rule from before July; senders exact'),
      [('scams_v4_chart_01', sc_chart1), ('scams_v4_chart_02', sc_chart2), ('scams_v4_chart_03', sc_chart3)],
-     [('OUR READING', 'A few collecting accounts receive money from many victims and from several scam types. Romance scams start small and grow, which fits building '
-                      'trust before asking for more (UK Finance, 2026). **Another explanation:** the generator draws scam receivers from one shared list.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'UK Finance reports 9.7 payments per romance scam case on average, built up over a longer period (UK Finance, 2026). '
-                                              'In the file a series has 2 to 8 payments, minutes apart.'),
-      ('LIMITS', f'The list misses {100 - SC.pool_share:.1f}% of July scam payments, and {100 - SC.pool_precision:.1f}% of its flags carry no scam label. '
-                 'Apart from the receiver account, nothing we tested marks a CEO or account replacement scam.')],
+     [('ECONOMIC INTERPRETATION', 'Several victims paying the same collecting account would explain the repeated receivers. Rising romance-scam payments also fit a pattern of building trust (UK Finance, 2026).'),
+      ('BANKING PRACTICE', 'UK Finance reports 9.7 payments per romance scam case on average, built up over a longer period (UK Finance, 2026). '
+                                              f"The file's {_july_romance['series']} July series opened at a median USD {_july_romance['median_usd']:.2f}, with payments only minutes apart."),
+      ('LIMITS', f'The list misses {100 - SC.pool_share:.1f}% of July scam payments. Of flagged payments, {100 - SC.pool_precision:.1f}% have no scam label. The file identifies recipients more reliably than it identifies future victims.')],
      f'**Scam payment** = labelled romance, CEO or account replacement scam ({SC.n_scam:,} in the file, {SC.pool_scams:,} in July). **Listed account** = a receiver that received a scam '
      'payment before 1 July 2023. **Real-world source:** UK Finance. (2026). Annual fraud report 2026. '
      'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
@@ -435,20 +433,19 @@ def pe_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f'US dollar typing mistakes with no cents: {PE.whole_typo}%; ordinary payments {PE.whole_ord}%; the five moves predict {PE.whole_pred}%.', 2)
 
 page(OUT, 'payment_errors_v4', 'PAYMENT ERRORS',
-     'How can a bank tell a payment error from an ordinary payment?',
-     f'A payment error repeats a payment or moves its decimal point: all {PE.copies_labelled} July duplicates found',
-     'A duplicate repeats the receiver, amount, currency, route and duration within two hours. A typing mistake multiplies an ordinary amount by 10, 100, 1,000 or 10,000, or divides it by 100.',
+     'Duplicate payments, typing mistakes and customer recalls',
+     f'Repeated payment details found all {PE.copies_labelled} July duplicates in completed groups',
+     'Duplicates shared the receiver, amount, currency, route and duration within two hours. Five decimal shifts captured the amount pattern in typing errors.',
      [('WHEN', 'a payment is **written again** within two hours, or its amount is far from the expected amount'),
       ('THEN', 'a **duplicate** repeats receiver, amount, currency, route and duration; a **typing mistake** moves the **decimal point**'),
       ('JULY TEST', f'**{PE.copies_found} of {PE.copies_labelled}** duplicates found, precision {pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}; sizes within {PE.gap:.1f} points of the five moves'),
       ('BASELINE', f'receiver and time alone: precision {pct(100 * PE.copy_steps[0][0] / PE.copy_steps[0][1])}')],
      (['holds'], f'rules from {PE.n_groups} duplicate groups and the mistakes before July'),
      [('payment_errors_v4_chart_01', pe_chart1), ('payment_errors_v4_chart_02', pe_chart2), ('payment_errors_v4_chart_03', pe_chart3)],
-     [('OUR READING', 'Someone sends the same payment twice, or adds or drops zeros. Banks flag repeats of the same amount and currency within 1 or 24 hours '
-                      '(Swift, 2025). **Another explanation:** the generator copies a payment, or multiplies its amount by a power of ten.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'Real mistakes can be far larger: a 280-dollar payment was credited as 81 trillion dollars, and a screen pre-filled with 15 zeros was not cleared '
+     [('ECONOMIC INTERPRETATION', 'Resending an instruction can repeat the receiver, amount and currency. Adding or dropping zeros can change the amount by a power of ten. Banks screen for repeated payments over short windows (Swift, 2025).'),
+      ('BANKING PRACTICE', 'Real mistakes can be far larger: a 280-dollar payment was credited as 81 trillion dollars, and a screen pre-filled with 15 zeros was not cleared '
                                               '(The Irish Times, 2025). In the file the largest move is 10,000 times.'),
-      ('LIMITS', f'As payments arrive, using only earlier payments, the rule finds {PE.copies_arrive} of {PE.copies_labelled} duplicates. Size alone finds {PE.limit_found}% of typing mistakes. '
+      ('LIMITS', f'Matching each completed route and duration to earlier records finds {PE.copies_arrive} of {PE.copies_labelled} duplicates. Size alone finds {PE.limit_found}% of typing mistakes. '
                  f'The {PE.N["customer_recall"]} customer recall requests record no reason or outcome.')],
      '**Expected amount** = typical amount for the sender country and customer types. '
      '**Real-world sources:** Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download ; '

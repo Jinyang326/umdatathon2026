@@ -3,10 +3,25 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
 <text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023</text>
 <text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">AMOUNTS I  ·  PAGE 6 OF 11</text>
-<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">What sets the size of a payment?</text>
-<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">A business on either side makes a payment 7.4 times larger, and the sender&#x27;s country sets the level</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">With the sender&#x27;s bank, these explain 38.3% of the differences between July amounts on a log scale. The rest scatters around them in a bell curve.</text>
+<text x="760.00" y="40.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">PERIOD</text>
+<rect x="814.09" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="815.09" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="823.09" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">01</text>
+<text x="844.99" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="873.22,34.00 881.22,34.00 877.22,38.50" fill="#536675"/>
+<rect x="900.22" y="25.00" width="110.79" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="901.22" y="26.00" width="108.79" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="909.22" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">02</text>
+<text x="931.13" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Whole file</text>
+<polygon points="992.01,34.00 1000.01,34.00 996.01,38.50" fill="#536675"/>
+<rect x="1019.01" y="25.00" width="110.79" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="1020.01" y="26.00" width="108.79" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="1028.01" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">03</text>
+<text x="1049.91" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Whole file</text>
+<polygon points="1110.80,34.00 1118.80,34.00 1114.80,38.50" fill="#536675"/>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="14" fill="#008FA4" font-weight="700" text-anchor="start">Payment size by customer type, country and bank</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">Typical payment size rises about 7.4-fold for each business party</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Customer types, sender country and sending bank explained 38.3% of variation in July log amounts. Payments with the same profile still spanned a wide range.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
@@ -363,15 +378,12 @@
 <text x="1471.92" y="541.67" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="700" text-anchor="end">Monaco 3,075</text>
 <text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">All countries: 3 to 3,075 US dollars. One currency, a 57-fold spread.</text>
 <rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Businesses pay and receive larger sums than individuals, and countries differ</text>
-<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">in their usual payment size. Many small effects that multiply give a bell curve</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">on a log scale (NIST/SEMATECH, n.d.).</text>
-<text x="300.08" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="433.69" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator</text>
-<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">multiplies by a random factor.</text>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">ECONOMIC INTERPRETATION</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Businesses tend to make larger payments. Several influences that multiply</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the amount can produce a bell-shaped distribution on a log scale</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">(NIST/SEMATECH, n.d.).</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BANKING PRACTICE</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Real payment sizes depend on purpose: the World Bank measures</text>
 <text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">remittance costs on a transfer of 200 US dollars (World Bank, n.d.). In the file</text>
 <text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">a business multiplies the amount by about the same factor, 7.4, in every</text>

@@ -1,0 +1,117 @@
+{
+  "source": {
+    "before_july ACCOUNT_REPLACEMENT_SCAM": {
+      "accounts": 433,
+      "prior": 409
+    },
+    "before_july CEO_SCAM": {
+      "accounts": 646,
+      "prior": 586
+    },
+    "before_july ROMANCE_SCAM": {
+      "accounts": 341,
+      "prior": 57
+    },
+    "july ACCOUNT_REPLACEMENT_SCAM": {
+      "accounts": 200,
+      "prior": 196
+    },
+    "july CEO_SCAM": {
+      "accounts": 256,
+      "prior": 250
+    },
+    "july ROMANCE_SCAM": {
+      "accounts": 159,
+      "prior": 46
+    }
+  },
+  "runs": {
+    "2026": {
+      "history": {
+        "before_july ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 407,
+          "prior": 384
+        },
+        "before_july CEO_SCAM": {
+          "accounts": 639,
+          "prior": 578
+        },
+        "before_july ROMANCE_SCAM": {
+          "accounts": 354,
+          "prior": 62
+        },
+        "july ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 189,
+          "prior": 185
+        },
+        "july CEO_SCAM": {
+          "accounts": 285,
+          "prior": 261
+        },
+        "july ROMANCE_SCAM": {
+          "accounts": 145,
+          "prior": 37
+        }
+      },
+      "mixed_multibank_endpoint_pairs": 0
+    },
+    "7": {
+      "history": {
+        "before_july ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 446,
+          "prior": 422
+        },
+        "before_july CEO_SCAM": {
+          "accounts": 618,
+          "prior": 556
+        },
+        "before_july ROMANCE_SCAM": {
+          "accounts": 344,
+          "prior": 63
+        },
+        "july ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 160,
+          "prior": 156
+        },
+        "july CEO_SCAM": {
+          "accounts": 274,
+          "prior": 253
+        },
+        "july ROMANCE_SCAM": {
+          "accounts": 150,
+          "prior": 28
+        }
+      },
+      "mixed_multibank_endpoint_pairs": 0
+    },
+    "42": {
+      "history": {
+        "before_july ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 448,
+          "prior": 430
+        },
+        "before_july CEO_SCAM": {
+          "accounts": 630,
+          "prior": 570
+        },
+        "before_july ROMANCE_SCAM": {
+          "accounts": 384,
+          "prior": 78
+        },
+        "july ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 182,
+          "prior": 180
+        },
+        "july CEO_SCAM": {
+          "accounts": 283,
+          "prior": 263
+        },
+        "july ROMANCE_SCAM": {
+          "accounts": 131,
+          "prior": 31
+        }
+      },
+      "mixed_multibank_endpoint_pairs": 0
+    }
+  }
+}

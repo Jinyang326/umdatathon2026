@@ -22,7 +22,7 @@ PAGE_NO = {name: k + 1 for k, name in enumerate(ORDER)}
 NAVY, TEAL, GREY_T, LIGHT, RULE, PAGE, WHITE = '#142D4E', '#008FA4', '#536675', '#E9F4F6', '#D9E3E7', '#F4F7F9', '#FFFFFF'
 # data: the same meaning on every page and slide
 BLUE, ORANGE, SOFT, LIGHT_O, LIGHT_B = '#0866FF', '#E8780A', '#A3B1C6', '#F3C08A', '#8DB4FF'     # blue: the provided file; orange: the recovered rule; grey: the comparison
-TAGS = {'exact': ('EXACT IN THE FILE', '#10243E'), 'holds': ('HOLDS IN JULY', BLUE), 'reading': ('OUR READING', ORANGE)}
+TAGS = {'exact': ('EXACT IN THE FILE', '#10243E'), 'holds': ('HOLDS IN JULY', BLUE), 'accounts': ('ACCOUNT SPLIT', BLUE), 'reading': ('OUR READING', ORANGE)}
 
 # Smallest sizes on the page (18 November, "moderate"): body text at least 13 pt, chart labels at least 11.5 pt, footer 11.5 pt.
 # Every size below 13 that a chart asks for is raised by this table; the leading of a paragraph grows with it.
@@ -47,6 +47,33 @@ def legend(p, x, y, items, size=11.5):
     for col, name in items:
         p.box(x, y - 9, 10, 10, col); x = text(p, x + 16, y, name, size, NAVY) + 18
     return x
+
+# The period each chart shows, drawn as a row of filter boxes in the page header (chart 01, 02, 03).
+# "Before July and July" = the chart compares the two periods; "Whole file" = 30 April to 31 July 2023.
+PERIOD = {
+    'parties_v4_chart_01': 'Whole file', 'parties_v4_chart_02': 'July', 'parties_v4_chart_03': 'Whole file',
+    'party_details_v4_chart_01': 'Whole file', 'party_details_v4_chart_02': 'Whole file', 'party_details_v4_chart_03': 'Whole file',
+    'routing_v4_chart_01': 'Whole file', 'routing_v4_chart_02': 'July', 'routing_v4_chart_03': 'July',
+    'institutions_v4_chart_01': 'Whole file', 'institutions_v4_chart_02': 'Before July and July', 'institutions_v4_chart_03': 'Whole file',
+    'currency_v4_chart_01': 'Whole file', 'currency_v4_chart_02': 'Whole file', 'currency_v4_chart_03': 'Before July and July',
+    'amounts_v4_chart_01': 'July', 'amounts_v4_chart_02': 'Whole file', 'amounts_v4_chart_03': 'Whole file',
+    'amounts2_v4_chart_01': 'July', 'amounts2_v4_chart_02': 'Whole file', 'amounts2_v4_chart_03': 'July',
+    'time_v4_chart_01': 'Before July and July', 'time_v4_chart_02': 'Whole file', 'time_v4_chart_03': 'July',
+    'duration_v4_chart_01': 'July', 'duration_v4_chart_02': 'July', 'duration_v4_chart_03': 'Before July',
+    'scams_v4_chart_01': 'July', 'scams_v4_chart_02': 'Whole file', 'scams_v4_chart_03': 'Before July',
+    'payment_errors_v4_chart_01': 'July', 'payment_errors_v4_chart_02': 'July', 'payment_errors_v4_chart_03': 'July'}
+
+def filter_bar(p, x, y, charts):
+    """PERIOD and one filter box per chart (number and period), in the style of a filter control. Returns the right edge."""
+    x = text(p, x, y, 'PERIOD', 10, TEAL, True) + 10
+    for k, (gname, _) in enumerate(charts, 1):
+        value = PERIOD[gname]
+        bw = width(f'{k:02d}', S(11.5), True) + 8 + width(value, S(11.5)) + 34
+        p.box(x, y - 15, bw, 22, '#B8C7D1', 4); p.box(x + 1, y - 14, bw - 2, 20, WHITE, 3)
+        tx = text(p, x + 9, y, f'{k:02d}', 11.5, TEAL, True); text(p, tx + 8, y, value, 11.5, NAVY)
+        cx = x + bw - 15; polygon(p, [(cx - 4, y - 6), (cx + 4, y - 6), (cx, y - 1.5)], GREY_T)
+        x += bw + 8
+    return x - 8
 
 def heading(p, x0, y0, w, title, note, note_lines=2):
     """Takeaway title and one line on how to read the chart. Returns x and the y below the note."""
@@ -82,15 +109,16 @@ def pair_bars(p, x, y, w, groups, cols, pitch=64, bar=14, fmt=lambda v: f'{v:.1f
         y += pitch
     return y
 
-def page(out, name, group, question, title, subtitle, rule_rows, rule_tags, charts, boxes, foot):
+def page(out, name, group, scope, title, subtitle, rule_rows, rule_tags, charts, boxes, foot):
     """rule_rows = [(LABEL, text)] * 4; rule_tags = ([levels], reason); charts = [(graph name, draw(p, x, y, w, h))] * 3; boxes = [(heading, text)] * 3."""
     p = Page(out, name, 1600, 900, group.title(), count=True)
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
     # margins: 48 left and right, at least 24 above the header and below the footer
     text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023', 13, TEAL, True)
     text(p, 1552, 40, f'{group}  ·  PAGE {PAGE_NO[name]} OF {len(ORDER)}', 13, GREY_T, True, 'end')
-    x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
-    text(p, x + 12, 72, question, 15, NAVY, fit=1552 - x - 12)
+    right = filter_bar(p, 760, 40, charts)
+    if right > 1552 - width(f'{group}  ·  PAGE {PAGE_NO[name]} OF {len(ORDER)}', S(13), True) - 24: PROBLEMS.append(f'{name}: the filter boxes reach the page number')
+    text(p, 48, 72, scope, 14, TEAL, True, fit=1504)
     text(p, 48, 112, title, 30, NAVY, True, fit=1504)
     text(p, 48, 141, subtitle, 16, GREY_T, fit=1504)
     # the rule band
@@ -113,7 +141,7 @@ def page(out, name, group, question, title, subtitle, rule_rows, rule_tags, char
     BT = CT + CH + 12; BBH = 116
     for (bhead, btext), bx in zip(boxes, (48, 557, 1066)):
         p.box(bx, BT, 486, BBH, WHITE, 8)
-        text(p, bx + 18, BT + 24, bhead, 11.5, ORANGE if bhead.startswith('OUR READING') else TEAL, True)
+        text(p, bx + 18, BT + 24, bhead, 11.5, ORANGE if bhead == 'ECONOMIC INTERPRETATION' else TEAL, True)
         para(p, bx + 18, BT + 47, btext, 450, 12, 17, NAVY, max_lines=4)
     FY = BT + BBH + 14
     p.line(48, FY, 1552, FY, RULE, 1)

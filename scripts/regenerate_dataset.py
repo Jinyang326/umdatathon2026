@@ -27,7 +27,7 @@ def main():
     refine=sub.add_parser('refine');refine.add_argument('--base-model',type=Path,required=True);refine.add_argument('--work',type=Path,required=True);refine.add_argument('--output',type=Path,required=True)
     refine.add_argument('--formats-only',action='store_true')
     refine.add_argument('--population',action='store_true',help='Fit v3 global actors and calendar from a frozen v2 model')
-    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout','v8-fidelity','v9-fidelity'],help='Fit an isolated route refinement from its frozen predecessor')
+    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout','v8-fidelity','v9-fidelity','v10-fidelity'],help='Fit an isolated route refinement from its frozen predecessor')
     refine.add_argument('--v8-components',default='weeks,scam_routes',help='Comma-separated V8 components: weeks and scam_routes (released); top_receivers and layouts (tested and rejected)')
     refine.add_argument('--baseline-run',type=Path,help='Frozen simulation used for the selected V7 calibration stage')
     refine.add_argument('--two-bank-v5-share',type=float,default=0.,help='Share of two-bank draws that retain the frozen V5 currency')
@@ -75,7 +75,10 @@ def main():
             if args.population or args.formats_only:parser.error('--route-candidate is a separate refinement')
             if args.output.exists():raise FileExistsError(f'Choose a new model directory: {args.output}')
             parent_hash=hashlib.sha256(base_model).hexdigest()
-            if args.route_candidate=='v9-fidelity':
+            if args.route_candidate=='v10-fidelity':
+                from v10_fidelity import fit_v10
+                model=fit_v10(con,model,parent_hash)
+            elif args.route_candidate=='v9-fidelity':
                 from v9_fidelity import fit_v9
                 model=fit_v9(con,model,parent_hash,args.baseline_run)
             elif args.route_candidate=='v8-fidelity':
@@ -122,7 +125,7 @@ def main():
             model=fit_population(con,model,args.experimental_weekly)
         else:model=(fit_account_formats if args.formats_only else fit_refinements)(con,model,args.work/'official_source.csv')
         summary=save_model(model,args.output);con.close()
-        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits','v8_fit','v9_fit'] if k in summary},indent=2,default=str))
+        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits','v8_fit','v9_fit','v10_fit'] if k in summary},indent=2,default=str))
     else:
         from synthetic_generator import generate_dataset,validate_dataset,extra_diagnostics
         results=[]

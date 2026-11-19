@@ -34,10 +34,11 @@
  "weekend": {
   "value": {
    "days": 1297,
-   "percent_with_a_new_rate": 100
+   "currency_days_changed": 1296,
+   "percent_with_a_new_rate": 99.9
   },
   "notebook": "R007",
-  "sentence": "The file has 1,297 Saturdays and Sundays with a rate on the day before. On 100% of them, the rate differs from the rate of the day before."
+  "sentence": "Of 1,297 weekend currency-day observations with a previous-day rate, 1,296 (99.9%) differ by more than 0.01%."
  },
  "payments_without_a_rate_percent": {
   "value": 3,

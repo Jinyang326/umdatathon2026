@@ -1,0 +1,23 @@
+{
+  "june": {
+    "test": 4047382,
+    "known": 3909161,
+    "known_edge": 628014,
+    "top1": 92846,
+    "recent": 32580,
+    "bank1": 111835,
+    "single_payee_rows": 108963,
+    "single_hit": 1496
+  },
+  "july": {
+    "test": 2897152,
+    "known": 2847043,
+    "known_edge": 611970,
+    "top1": 75310,
+    "recent": 24239,
+    "bank1": 83833,
+    "single_payee_rows": 42463,
+    "single_hit": 657
+  },
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363"
+}

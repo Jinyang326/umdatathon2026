@@ -3,10 +3,25 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
 <text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023</text>
 <text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">PAYMENT ERRORS  ·  PAGE 11 OF 11</text>
-<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">How can a bank tell a payment error from an ordinary payment?</text>
-<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">A payment error repeats a payment or moves its decimal point: all 198 July duplicates found</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">A duplicate repeats the receiver, amount, currency, route and duration within two hours. A typing mistake multiplies an ordinary amount by 10, 100, 1,000 or 10,000, or divides it by 100.</text>
+<text x="760.00" y="40.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">PERIOD</text>
+<rect x="814.09" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="815.09" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="823.09" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">01</text>
+<text x="844.99" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="873.22,34.00 881.22,34.00 877.22,38.50" fill="#536675"/>
+<rect x="900.22" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="901.22" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="909.22" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">02</text>
+<text x="931.13" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="959.36,34.00 967.36,34.00 963.36,38.50" fill="#536675"/>
+<rect x="986.36" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="987.36" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="995.36" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">03</text>
+<text x="1017.26" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="1045.49,34.00 1053.49,34.00 1049.49,38.50" fill="#536675"/>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="14" fill="#008FA4" font-weight="700" text-anchor="start">Duplicate payments, typing mistakes and customer recalls</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">Repeated payment details found all 198 July duplicates in completed groups</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">Duplicates shared the receiver, amount, currency, route and duration within two hours. Five decimal shifts captured the amount pattern in typing errors.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="103.54" height="19.00" rx="9" fill="#0866FF"/>
@@ -128,21 +143,19 @@
 <text x="1084.00" y="665.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">US dollar typing mistakes with no cents: 77.5%; ordinary payments 38.6%;</text>
 <text x="1084.00" y="682.33" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">the five moves predict 73.3%.</text>
 <rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Someone sends the same payment twice, or adds or drops zeros. Banks flag</text>
-<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">repeats of the same amount and currency within 1 or 24 hours (Swift, 2025).</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="199.62" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator copies a payment, or multiplies its</text>
-<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">amount by a power of ten.</text>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">ECONOMIC INTERPRETATION</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Resending an instruction can repeat the receiver, amount and currency.</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Adding or dropping zeros can change the amount by a power of ten. Banks</text>
+<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">screen for repeated payments over short windows (Swift, 2025).</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BANKING PRACTICE</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Real mistakes can be far larger: a 280-dollar payment was credited as 81</text>
 <text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">trillion dollars, and a screen pre-filled with 15 zeros was not cleared (The Irish</text>
 <text x="575.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Times, 2025). In the file the largest move is 10,000 times.</text>
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
-<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">As payments arrive, using only earlier payments, the rule finds 147 of 198</text>
-<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">duplicates. Size alone finds 31.1% of typing mistakes. The 317 customer</text>
+<text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Matching each completed route and duration to earlier records finds 147 of</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">198 duplicates. Size alone finds 31.1% of typing mistakes. The 317 customer</text>
 <text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">recall requests record no reason or outcome.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Expected amount</text>

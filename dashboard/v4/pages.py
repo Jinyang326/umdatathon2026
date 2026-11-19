@@ -116,21 +116,20 @@ def r_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f'Off by {err_rule:.2f} points on average, against {err_fixed:.1f} for one fixed share.', 1)
 
 page(OUT, 'routing_v4', 'ROUTING',
-     'What decides whether a payment with three or more banks is Covered or Indirect?',
-     f"The first and last bank fix the payment type: all {pair['groups_with_two_payments_or_more']:,} repeated pairs keep one type",
-     "On pairs seen before July, every July payment with three or more banks has its pair's earlier type. The number of banks and the continuity flag follow from the route in all 10,000,000 payments.",
+     'Covered and Indirect routes with at least three visible banks',
+     'Every repeated pair of endpoint banks kept the same payment type',
+     'For routes with three or more banks, the pair\'s earlier type matched every July payment on a known pair. The route also determined the bank count and continuity flag throughout the file.',
      [('WHEN', 'a route has **three or more banks**; a two-bank route is always Direct'),
       ('THEN', 'the payment has the type that its **first and last bank** always have: Covered or Indirect'),
       ('JULY TEST', f"**{JT['right']:,} of {JT['right']:,} correct** on pairs seen before July"),
       ('BASELINE', f"always \"Indirect\": {JT['always_indirect_percent']}% correct, and no Covered payment found")],
      (['exact', 'holds'], f"{pair['payments_in_them']:,} payments"),
      [('routing_v4_chart_01', r_chart1), ('routing_v4_chart_02', r_chart2), ('routing_v4_chart_03', r_chart3)],
-     [('OUR READING', f'Two banks agree once how they settle with each other, serial or cover, and keep to it. Indirect is {indirect_share:.0f}% of these payments, '
-                      'as most real commercial payments go serial (PMPG, 2026). **Another explanation:** the generator draws one type per pair.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'In practice the sending bank chooses the method for each payment, weighing the transaction and the cover chain (PMPG, 2026). '
+     [('ECONOMIC INTERPRETATION', 'A standing arrangement between two banks would explain why the route type repeats. Serial settlement is common in commercial payments (PMPG, 2026).'),
+      ('BANKING PRACTICE', 'In practice the sending bank chooses the method for each payment, weighing the transaction and the cover chain (PMPG, 2026). '
                                               'In the file a pair **never** changes method.'),
-      ('LIMITS', f"The rule answers {cover:.1f}% of July payments with three or more banks, not new pairs. Copying the type of the reverse direction flags "
-                 f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. What makes a pair Covered is **not in the file**.")],
+      ('LIMITS', f"The rule answers {cover:.1f}% of July payments with three or more banks, not new pairs. Copying the reverse direction flags "
+                 f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. No clue we tested explains which new pairs are Covered.")],
      '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. '
      '**Real-world source:** Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
@@ -172,18 +171,17 @@ def c_chart3(p, x0, y0, w, h):
     text(p, left + 8, top + 4, 'July', 11, GREY_T, True); text(p, right, bottom + 32, 'Before July', 11, GREY_T, True, 'end')
 
 page(OUT, 'currency_v4', 'CURRENCY',
-     'When does a cross-border payment change currency, and in which currency is it sent?',
-     f'A payment converts each time its route enters another currency zone: {conv_share:.4f}% correct in July',
-     f"The payment starts in the home currency of the first bank's country ({shares[0][1]}%). A border inside one zone, such as the euro area, adds no conversion.",
+     'Home currencies at successive banks',
+     f'Currency-zone changes predict {conv_share:.4f}% of July conversion counts',
+     f'The payment currency matched the first bank\'s home currency in {shares[0][1]}% of cases. Crossing a border inside the euro area added no conversion.',
      [('WHEN', 'the payment passes from one bank to the next'),
       ('THEN', "**one conversion** if the two banks' countries have **different home currencies**, none if they share one"),
       ('JULY TEST', f'**{conv_right:,} of {conv_all:,} correct** ({conv_all - conv_right} wrong)'),
       ('BASELINE', f'the number of banks alone: {conv_guess:.1f}% correct')],
      (['holds'], 'home currencies learned before July'),
      [('currency_v4_chart_01', c_chart1), ('currency_v4_chart_02', c_chart2), ('currency_v4_chart_03', c_chart3)],
-     [('OUR READING', 'Each bank settles in its home currency, so money is exchanged only when it enters a bank of another zone; inside the euro area it crosses borders in euros. '
-                      '**Another explanation:** the generator adds one conversion per change of home currency, with no market behind it.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'A real bank can pass a foreign currency on unchanged: in the Swift workshop example, the US dollars stay in the United States. '
+     [('ECONOMIC INTERPRETATION', "Euro-area banks can settle across borders in euros (ECB, n.d.). Counting currency-zone changes explains the file's conversions without requiring a conversion at every border."),
+      ('BANKING PRACTICE', 'A real bank can pass a foreign currency on unchanged: in the Swift workshop example, the US dollars stay in the United States. '
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
                  f'Why {100 - shares[0][1]:.1f}% of payments use another currency is **not explained**.')],
@@ -238,18 +236,17 @@ def a_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"All countries: {lo_usd} to {hi_usd:,} US dollars. One currency, a {emax['typical_usd'] / emin['typical_usd']:.0f}-fold spread.", 2)
 
 page(OUT, 'amounts_v4', 'AMOUNTS I',
-     'What sets the size of a payment?',
-     f"A business on either side makes a payment {bf:.1f} times larger, and the sender's country sets the level",
-     f"With the sender's bank, these explain {am_r2:.1f}% of the differences between July amounts on a log scale. The rest scatters around them in a bell curve.",
+     'Payment size by customer type, country and bank',
+     f'Typical payment size rises about {bf:.1f}-fold for each business party',
+     f'Customer types, sender country and sending bank explained {am_r2:.1f}% of variation in July log amounts. Payments with the same profile still spanned a wide range.',
      [('WHEN', 'every payment whose sender country was **seen before July**'),
       ('THEN', f"expected amount = the **country level**, × {bf:.1f} for a **business sender** and × {bf:.1f} for a **business receiver**; the amount scatters around it"),
       ('JULY TEST', f'**{am_r2:.1f}% explained**; {jul_in}% within 8 times (predicted {jul_pred}%)'),
       ('BASELINE', f'customer types alone: {am_types:.1f}% explained')],
      (['holds'], f'levels learned before July; July factors {bf_july[0]} and {bf_july[1]}'),
      [('amounts_v4_chart_01', a_chart1), ('amounts_v4_chart_02', a_chart2), ('amounts_v4_chart_03', a_chart3)],
-     [('OUR READING', 'Businesses pay and receive larger sums than individuals, and countries differ in their usual payment size. Many small effects that multiply '
-                      'give a bell curve on a log scale (NIST/SEMATECH, n.d.). **Another explanation:** the generator multiplies by a random factor.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'Real payment sizes depend on purpose: the World Bank measures remittance costs on a transfer of 200 US dollars (World Bank, n.d.). '
+     [('ECONOMIC INTERPRETATION', 'Businesses tend to make larger payments. Several influences that multiply the amount can produce a bell-shaped distribution on a log scale (NIST/SEMATECH, n.d.).'),
+      ('BANKING PRACTICE', 'Real payment sizes depend on purpose: the World Bank measures remittance costs on a transfer of 200 US dollars (World Bank, n.d.). '
                                               f"In the file a business multiplies the amount by about the same factor, {bf:.1f}, in every country and on both sides."),
       ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely. The country levels belong to this '
                  'fictitious file and say nothing about real wealth.')],
@@ -295,18 +292,17 @@ def d_chart3(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"Log scale. Only {nums['banks_between_20_and_100_seconds']} banks lie between 20 and 100 seconds.", 1)
 
 page(OUT, 'duration_v4', 'DURATION',
-     'Why does one payment take seconds and another half an hour?',
-     f'The banks on the route, not their number, explain {r2(bsum):.1f}% of July durations',
-     f'The number of banks alone explains {r2(cnt):.1f}%. A fast bank adds about {fast_s:.0f} seconds, a slow bank about {slow_m:.0f} minutes, and the times add up.',
+     'Elapsed time across the banks on a route',
+     f'Bank-specific times explain {r2(bsum):.1f}% of variation in July payment duration',
+     f'The number of banks alone explained {r2(cnt):.1f}%. A fast bank typically added about {fast_s:.0f} seconds and a slow bank about {slow_m:.0f} minutes.',
      [('WHEN', 'its banks were **seen before July**'),
       ('THEN', f'the **times of its banks add up**; one neighbouring pair in {round(100 / pair_pct)} adds a fixed delay, typically {pair_med_m:.0f} minutes'),
       ('JULY TEST', f'**{r2(bsum):.1f}% explained**; {w30(bsum):.1f}% within 30 seconds'),
       ('BASELINE', f'number of banks alone: {r2(cnt):.1f}% explained, {w30(cnt):.1f}% within 30 seconds')],
      (['holds'], 'times learned before July'),
      [('duration_v4_chart_01', d_chart1), ('duration_v4_chart_02', d_chart2), ('duration_v4_chart_03', d_chart3)],
-     [('OUR READING', 'Each bank takes its own time to check a payment and pass it on, so the times add up along the route. A slow bank may batch payments or '
-                      'run longer checks. **Another explanation:** the generator draws a delay for each bank.'),
-      ('WHERE THE FILE DIFFERS FROM REALITY', 'A Swift gpi study found most of the delay at the beneficiary bank (Nilsson et al., 2022). In the file every bank adds its own time: '
+     [('ECONOMIC INTERPRETATION', 'Banks can each spend time checking and forwarding a payment. Adding their estimated processing times fits the observed durations. The file records no timestamps for individual banks.'),
+      ('BANKING PRACTICE', 'A Swift gpi study found most of the delay at the beneficiary bank (Nilsson et al., 2022). In the file every bank adds its own time: '
                                               f'in two-bank July payments the first bank alone explains {r2(first_only):.1f}%, the last bank {r2(last_only):.1f}%.'),
       ('LIMITS', f'Bank times are estimated from the payments, not measured. {100 * (n_avail - n_july) / n_avail:.1f}% of July payments have a bank not seen before July, '
                  f'and {100 - w30(bsum):.1f}% are more than 30 seconds off. **Why** a bank is slow is not in the file.')],

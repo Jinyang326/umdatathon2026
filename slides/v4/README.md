@@ -9,8 +9,8 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 | 3 | The method loop, the three kinds of result and the confidence tags |
 | 4 | Data problems and decisions |
 | 5 to 14 | One slide per feature group, in the order of slide 1 and of the dashboards: Parties, Party details, Routing, Institutions, Currency, Amounts, Time, Duration, Scams, Payment errors |
-| 15 | The generated file: original against Steps 1 to 6 (generator versions 3 to 8, seed 2026), the currency match by step, and Step 7 (version 9) in the reading line |
-| 16 | What we rejected, and what is still open |
+| 15 | Three matched V9/V10 simulations compared with the source on romance-scam opening amounts and subsequent growth |
+| 16 | Payee-history prediction, unresolved mechanisms and fields missing from the file |
 | 17 | Conclusion and proposed uses |
 | 18 | Tools, code and limits |
 | 19 | References |
@@ -21,11 +21,10 @@ The submission files are [`out/UMDAC_2026_PEARSEN_slides.pdf`](out/UMDAC_2026_PE
 
 Each group slide has the same parts:
 
-- the business question;
-- "How we found and tested it", in five steps ending on the rule;
+- a feature-specific heading and three short paragraphs explaining the observed pattern, tested alternative and result;
 - a result box with the confidence chips;
 - two native PowerPoint charts, each against a baseline or a rival, with one colour key beside "Evidence" (orange: our rule; grey: baseline, rival or comparison; blue: the file) and, for two series, a legend row in the order of the bars;
-- three boxes: our reading (ending with an alternative that the data rules out), where the file differs from reality, and limits;
+- three boxes covering economic interpretation, banking practice and limits;
 - a footer with the data, the dashboard and the outside sources. No notebook, file or rule number is named: a judge can only check what is in the submission (rubric 3.2).
 
 ## Build
@@ -35,7 +34,7 @@ cd slides/v4
 python slides_more.py
 ```
 
-The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. For slide 15 it reads `outputs/generation_v4`, `generation_v5` and `generation_v6` (`seed-*.json`), `outputs/generation_v7` (`city-*.json`, the three matched release runs), `outputs/generation_v8` (`report-final-*.json`) and `outputs/generation_v9` (`final-*.json`). The PDF is exported from the PPTX with LibreOffice; then run `python ../../dashboard/v4/link_urls.py out/UMDAC_2026_PEARSEN_slides.pdf` once to make the web addresses clickable.
+The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v4`, which it rebuilds on the way. Slide 15 reads the three matched reports in `outputs/generation_v10`. Slide 16 also uses the payee-history audit. Earlier generator comparisons remain in the standalone notebook. The PDF is exported from the PPTX with LibreOffice; then run `python ../../dashboard/v4/link_urls.py out/UMDAC_2026_PEARSEN_slides.pdf` once to make the web addresses clickable.
 
 ## Review of 18 November
 
@@ -55,3 +54,5 @@ The build needs python-pptx and Pillow. It imports the numbers from `dashboard/v
 - Slide 16 lists what stays open; slide 17 title: "The rules can explain a payment, check it, and show where to look first".
 - References: one title for each source, the same as on the dashboards (Recommendation 16, ISO 13616-2, World Bank, Nilsson et al. with its full date).
 - Sentences that described the deck or answered the brief were removed or rewritten: slide 2 ("as the organisers allow"), slide 3 footer, slide 4 row on small groups, slide 17 footer, slide 18 footer and coverage line, and slide 19 footer ("in APA style").
+
+The 19 November refutation tightened the local export after commit `b0b0516`. Slide 1 leads with the measured duration result. Slide 11 identifies the country totals used to score the daily hourly profile. Slide 15 gives the July sender-history ranges across all three V9 files and the limits on distribution changes. Slides 14 and 17 give the timing requirements for duplicate matching. The dated review records the evidence and rubric scores. [Final review](../../reviews/refutation_b0b0516_20261119.md)

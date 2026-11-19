@@ -1,0 +1,12 @@
+{
+  "all_sender_banks": 8392,
+  "tested_sender_banks_at_least_400": 2450,
+  "unlabelled_payments": 9992994,
+  "payments_in_tested_sender_banks": 9533732,
+  "sender_missing": 496102,
+  "receiver_missing": 496660,
+  "both_missing": 24478,
+  "both_missing_percent": 0.24495161310013797,
+  "independent_product_percent": 0.2467396297794783,
+  "interpretation": "Close marginal joint/product shares support approximate marginal independence. They do not establish identical rates for every bank or conditional/serial independence."
+}

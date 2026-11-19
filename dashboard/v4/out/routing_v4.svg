@@ -3,10 +3,25 @@
 <rect x="0.00" y="0.00" width="12.00" height="900.00" rx="0" fill="#008FA4"/>
 <text x="48.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS SWIFT PAYMENTS, APR–JUL 2023</text>
 <text x="1552.00" y="40.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="700" text-anchor="end">ROUTING  ·  PAGE 3 OF 11</text>
-<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BUSINESS QUESTION</text>
-<text x="192.66" y="72.00" font-family="Arial, sans-serif" font-size="15" fill="#142D4E" font-weight="400" text-anchor="start">What decides whether a payment with three or more banks is Covered or Indirect?</text>
-<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">The first and last bank fix the payment type: all 322,631 repeated pairs keep one type</text>
-<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">On pairs seen before July, every July payment with three or more banks has its pair&#x27;s earlier type. The number of banks and the continuity flag follow from the route in all 10,000,000 payments.</text>
+<text x="760.00" y="40.00" font-family="Arial, sans-serif" font-size="11.5" fill="#008FA4" font-weight="700" text-anchor="start">PERIOD</text>
+<rect x="814.09" y="25.00" width="110.79" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="815.09" y="26.00" width="108.79" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="823.09" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">01</text>
+<text x="844.99" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">Whole file</text>
+<polygon points="905.88,34.00 913.88,34.00 909.88,38.50" fill="#536675"/>
+<rect x="932.88" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="933.88" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="941.88" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">02</text>
+<text x="963.78" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="992.01,34.00 1000.01,34.00 996.01,38.50" fill="#536675"/>
+<rect x="1019.01" y="25.00" width="78.13" height="22.00" rx="4" fill="#B8C7D1"/>
+<rect x="1020.01" y="26.00" width="76.13" height="20.00" rx="3" fill="#FFFFFF"/>
+<text x="1028.01" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">03</text>
+<text x="1049.91" y="40.00" font-family="Arial, sans-serif" font-size="12.5" fill="#142D4E" font-weight="400" text-anchor="start">July</text>
+<polygon points="1078.14,34.00 1086.14,34.00 1082.14,38.50" fill="#536675"/>
+<text x="48.00" y="72.00" font-family="Arial, sans-serif" font-size="14" fill="#008FA4" font-weight="700" text-anchor="start">Covered and Indirect routes with at least three visible banks</text>
+<text x="48.00" y="112.00" font-family="Arial, sans-serif" font-size="30" fill="#142D4E" font-weight="700" text-anchor="start">Every repeated pair of endpoint banks kept the same payment type</text>
+<text x="48.00" y="141.00" font-family="Arial, sans-serif" font-size="16" fill="#536675" font-weight="400" text-anchor="start">For routes with three or more banks, the pair&#x27;s earlier type matched every July payment on a known pair. The route also determined the bank count and continuity flag throughout the file.</text>
 <rect x="48.00" y="156.00" width="1504.00" height="124.00" rx="8" fill="#E9F4F6"/>
 <text x="68.00" y="183.00" font-family="Arial, sans-serif" font-size="13" fill="#008FA4" font-weight="700" text-anchor="start">THE BUSINESS RULE</text>
 <rect x="68.00" y="197.00" width="123.98" height="19.00" rx="9" fill="#10243E"/>
@@ -140,15 +155,11 @@
 <text x="1324.00" y="662.00" font-family="Arial, sans-serif" font-size="12" fill="#536675" font-weight="400" text-anchor="middle">Number of banks on the route</text>
 <text x="1084.00" y="682.00" font-family="Arial, sans-serif" font-size="13" fill="#536675" font-weight="400" text-anchor="start">Off by 0.03 points on average, against 3.4 for one fixed share.</text>
 <rect x="48.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">OUR READING</text>
-<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Two banks agree once how they settle with each other, serial or cover, and</text>
-<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">keep to it. Indirect is 89% of these payments, as most real commercial</text>
-<text x="66.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">payments go serial (PMPG, 2026).</text>
-<text x="269.03" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">Another explanation:</text>
-<text x="402.65" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the generator</text>
-<text x="66.00" y="810.25" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">draws one type per pair.</text>
+<text x="66.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#E8780A" font-weight="700" text-anchor="start">ECONOMIC INTERPRETATION</text>
+<text x="66.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">A standing arrangement between two banks would explain why the route type</text>
+<text x="66.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">repeats. Serial settlement is common in commercial payments (PMPG, 2026).</text>
 <rect x="557.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
-<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">WHERE THE FILE DIFFERS FROM REALITY</text>
+<text x="575.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">BANKING PRACTICE</text>
 <text x="575.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">In practice the sending bank chooses the method for each payment, weighing</text>
 <text x="575.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">the transaction and the cover chain (PMPG, 2026). In the file a pair</text>
 <text x="963.77" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">never</text>
@@ -156,10 +167,8 @@
 <rect x="1066.00" y="708.00" width="486.00" height="116.00" rx="8" fill="#FFFFFF"/>
 <text x="1084.00" y="732.00" font-family="Arial, sans-serif" font-size="12.5" fill="#008FA4" font-weight="700" text-anchor="start">LIMITS</text>
 <text x="1084.00" y="755.00" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">The rule answers 89.9% of July payments with three or more banks, not new</text>
-<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">pairs. Copying the type of the reverse direction flags 182 new July pairs as</text>
-<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">Covered; only 2 are. What makes a pair Covered is</text>
-<text x="1382.41" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="700" text-anchor="start">not in the file</text>
-<text x="1463.29" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">.</text>
+<text x="1084.00" y="773.42" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">pairs. Copying the reverse direction flags 182 new July pairs as Covered; only</text>
+<text x="1084.00" y="791.83" font-family="Arial, sans-serif" font-size="13" fill="#142D4E" font-weight="400" text-anchor="start">2 are. No clue we tested explains which new pairs are Covered.</text>
 <line x1="48.00" y1="838.00" x2="1552.00" y2="838.00" stroke="#D9E3E7" stroke-width="1"/>
 <text x="48.00" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="700" text-anchor="start">Pair</text>
 <text x="72.93" y="856.00" font-family="Arial, sans-serif" font-size="11.5" fill="#536675" font-weight="400" text-anchor="start">= the first and the last bank of a route.</text>

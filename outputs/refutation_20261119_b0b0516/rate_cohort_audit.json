@@ -1,0 +1,30 @@
+{
+  "rates_from_account_half_zero": 4798,
+  "comparison": [
+    {
+      "cohort": "original_same_day",
+      "records": 3674615,
+      "round_amounts": 477088,
+      "round_percent": 12.983346554673075
+    },
+    {
+      "cohort": "original_previous_day",
+      "records": 3647990,
+      "round_amounts": 17824,
+      "round_percent": 0.4885978305861584
+    },
+    {
+      "cohort": "paired_same_day",
+      "records": 3607321,
+      "round_amounts": 469165,
+      "round_percent": 13.005912143665618
+    },
+    {
+      "cohort": "paired_previous_day",
+      "records": 3607321,
+      "round_amounts": 17762,
+      "round_percent": 0.492387564067628
+    }
+  ],
+  "interpretation": "Original same-day and previous-day tests use different rows. The paired test checks whether the daily-grid finding survives on a common cohort."
+}

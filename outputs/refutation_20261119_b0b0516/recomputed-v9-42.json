@@ -1,0 +1,527 @@
+{
+  "seed": 42,
+  "rows": 10000000,
+  "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+  "model_sha256": "33d8ae4685f899af6a7be68f942fb77dbc529d162ad899198a459566be91c2a5",
+  "fit": {
+    "cutoff": 1688169600,
+    "parent_sha256": "328929383b263a58a4e12216aadde93860e56747d5bb73ed39dbe2bf0fe2e7d9",
+    "labels": {
+      "CEO_SCAM": {
+        "accounts": 646,
+        "matched": 638,
+        "prior": 578,
+        "expected_prior": 617.1351219600638,
+        "roster_probability": 0.9439960207821463,
+        "source_earlier": [
+          586,
+          646
+        ],
+        "trial_earlier": [
+          576,
+          640
+        ],
+        "first_pass_probability": 0.9365858131104775
+      },
+      "ROMANCE_SCAM": {
+        "accounts": 341,
+        "matched": 271,
+        "prior": 51,
+        "expected_prior": 90.34526234083269,
+        "roster_probability": 0.2259490908452225,
+        "source_earlier": [
+          57,
+          341
+        ],
+        "trial_earlier": [
+          147,
+          352
+        ],
+        "first_pass_probability": 0.564501100318903
+      }
+    },
+    "fit_sha256": "86c724ef7a3a8b1dbe8069ce625c53d60394e7f8433d9754a3e741778e4cc479",
+    "calibration": {
+      "model_sha256": "232c1157ff7327c27b15d391d73775c9dc68c3a9ab95b3a1d71a102b62ddd433",
+      "seed": 2026,
+      "rows": 10000000
+    }
+  },
+  "history": {
+    "source": {
+      "before_july": {
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 433,
+          "prior": 409,
+          "payments": 446,
+          "percent": 94.45727482678984
+        },
+        "CEO_SCAM": {
+          "accounts": 646,
+          "prior": 586,
+          "payments": 682,
+          "percent": 90.71207430340557
+        },
+        "ROMANCE_SCAM": {
+          "accounts": 341,
+          "prior": 57,
+          "payments": 1691,
+          "percent": 16.715542521994134
+        }
+      },
+      "july": {
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 200,
+          "prior": 196,
+          "payments": 203,
+          "percent": 98.0
+        },
+        "CEO_SCAM": {
+          "accounts": 256,
+          "prior": 250,
+          "payments": 263,
+          "percent": 97.65625
+        },
+        "ROMANCE_SCAM": {
+          "accounts": 159,
+          "prior": 46,
+          "payments": 785,
+          "percent": 28.930817610062892
+        }
+      }
+    },
+    "v8": {
+      "before_july": {
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 448,
+          "prior": 430,
+          "payments": 463,
+          "percent": 95.98214285714286
+        },
+        "CEO_SCAM": {
+          "accounts": 686,
+          "prior": 0,
+          "payments": 686,
+          "percent": 0.0
+        },
+        "ROMANCE_SCAM": {
+          "accounts": 384,
+          "prior": 0,
+          "payments": 1943,
+          "percent": 0.0
+        }
+      },
+      "july": {
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 182,
+          "prior": 180,
+          "payments": 183,
+          "percent": 98.9010989010989
+        },
+        "CEO_SCAM": {
+          "accounts": 291,
+          "prior": 0,
+          "payments": 291,
+          "percent": 0.0
+        },
+        "ROMANCE_SCAM": {
+          "accounts": 131,
+          "prior": 0,
+          "payments": 660,
+          "percent": 0.0
+        }
+      }
+    },
+    "v9": {
+      "before_july": {
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 448,
+          "prior": 430,
+          "payments": 463,
+          "percent": 95.98214285714286
+        },
+        "CEO_SCAM": {
+          "accounts": 630,
+          "prior": 570,
+          "payments": 686,
+          "percent": 90.47619047619048
+        },
+        "ROMANCE_SCAM": {
+          "accounts": 384,
+          "prior": 78,
+          "payments": 1943,
+          "percent": 20.3125
+        }
+      },
+      "july": {
+        "ACCOUNT_REPLACEMENT_SCAM": {
+          "accounts": 182,
+          "prior": 180,
+          "payments": 183,
+          "percent": 98.9010989010989
+        },
+        "CEO_SCAM": {
+          "accounts": 283,
+          "prior": 263,
+          "payments": 291,
+          "percent": 92.93286219081273
+        },
+        "ROMANCE_SCAM": {
+          "accounts": 131,
+          "prior": 31,
+          "payments": 660,
+          "percent": 23.66412213740458
+        }
+      }
+    }
+  },
+  "gates": {
+    "26_structural": true,
+    "44_distributions": true,
+    "protected_row_hashes": true,
+    "targeted_history_closer": true,
+    "replacement_history_preserved": true
+  },
+  "protected_hash_differences": [
+    0,
+    0
+  ],
+  "structural_checks": {
+    "expected_row_count": true,
+    "same_21_column_schema": true,
+    "null_required_field_rows": 0,
+    "invalid_amount_rows": 0,
+    "invalid_duration_rows": 0,
+    "outside_calendar_rows": 0,
+    "participant_count_errors": 0,
+    "continuity_errors": 0,
+    "direct_type_errors": 0,
+    "romance_sender_errors": 0,
+    "ceo_sender_errors": 0,
+    "ordering_account_token_errors": 0,
+    "ordering_unexplained_overlong_line_rows": 0,
+    "ordering_account_attribute_conflicts": 0,
+    "beneficiary_account_token_errors": 0,
+    "beneficiary_unexplained_overlong_line_rows": 0,
+    "beneficiary_account_attribute_conflicts": 0,
+    "ordering_iban_country_errors": 0,
+    "ordering_iban_multibank_errors": 0,
+    "beneficiary_iban_country_errors": 0,
+    "beneficiary_iban_multibank_errors": 0,
+    "source_bank_code_overlap": 0,
+    "conversion_count_errors": 0,
+    "source_account_identifier_overlap": 0,
+    "duplicate_group_signature_errors": 0,
+    "romance_group_signature_errors": 0
+  },
+  "distribution_gaps": [
+    {
+      "feature": "sender_country",
+      "period": "all",
+      "v8_pp": 0.18472999999999948,
+      "v9_pp": 0.18472999999999948,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "receiver_bank_country",
+      "period": "all",
+      "v8_pp": 0.1334700000000004,
+      "v9_pp": 0.1334700000000004,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "receiver_country",
+      "period": "all",
+      "v8_pp": 0.1440700000000004,
+      "v9_pp": 0.1440700000000004,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "currency",
+      "period": "all",
+      "v8_pp": 0.3642999999999998,
+      "v9_pp": 0.3642999999999998,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "party_types",
+      "period": "all",
+      "v8_pp": 0.028790000000001106,
+      "v9_pp": 0.028790000000001106,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "route_length",
+      "period": "all",
+      "v8_pp": 0.03463999999999922,
+      "v9_pp": 0.03463999999999922,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "transaction_type",
+      "period": "all",
+      "v8_pp": 0.01807999999999775,
+      "v9_pp": 0.01807999999999775,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "conversions",
+      "period": "all",
+      "v8_pp": 0.031669999999995785,
+      "v9_pp": 0.031669999999995785,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "continuity",
+      "period": "all",
+      "v8_pp": 0.002469999999998862,
+      "v9_pp": 0.002469999999998862,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "weekday",
+      "period": "all",
+      "v8_pp": 0.08086999999999712,
+      "v9_pp": 0.08086999999999712,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "hour",
+      "period": "all",
+      "v8_pp": 0.28795999999999944,
+      "v9_pp": 0.28795999999999944,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "anomaly",
+      "period": "all",
+      "v8_pp": 0.0015899999999952228,
+      "v9_pp": 0.0015899999999952228,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "duration_band",
+      "period": "all",
+      "v8_pp": 0.2303400000000011,
+      "v9_pp": 0.2303400000000011,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "amount_band",
+      "period": "all",
+      "v8_pp": 0.12790000000000223,
+      "v9_pp": 0.12790000000000223,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country x currency",
+      "period": "all",
+      "v8_pp": 0.6392700000000007,
+      "v9_pp": 0.6392700000000007,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country x receiver_bank_country",
+      "period": "all",
+      "v8_pp": 1.14795,
+      "v9_pp": 1.14795,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country x receiver_country",
+      "period": "all",
+      "v8_pp": 1.2328800000000002,
+      "v9_pp": 1.2328800000000002,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "party_types x amount_band",
+      "period": "all",
+      "v8_pp": 0.19281000000000223,
+      "v9_pp": 0.19281000000000223,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "route_length x duration_band",
+      "period": "all",
+      "v8_pp": 0.23750000000000254,
+      "v9_pp": 0.23750000000000254,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "route_length x conversions",
+      "period": "all",
+      "v8_pp": 0.05114999999999858,
+      "v9_pp": 0.05114999999999858,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "amount_cdf",
+      "period": "all",
+      "v8_pp": 0.3407980285509482,
+      "v9_pp": 0.3407980285509482,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "duration_cdf",
+      "period": "all",
+      "v8_pp": 0.17340612149510173,
+      "v9_pp": 0.17340612149510173,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country",
+      "period": "July",
+      "v8_pp": 0.5471876924617446,
+      "v9_pp": 0.5471876924617446,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "receiver_bank_country",
+      "period": "July",
+      "v8_pp": 0.32105299649961966,
+      "v9_pp": 0.32105299649961966,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "receiver_country",
+      "period": "July",
+      "v8_pp": 0.3535548794000786,
+      "v9_pp": 0.3535548794000786,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "currency",
+      "period": "July",
+      "v8_pp": 0.5770477966963563,
+      "v9_pp": 0.5770477966963563,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "party_types",
+      "period": "July",
+      "v8_pp": 0.05302290824495126,
+      "v9_pp": 0.05302290824495126,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "route_length",
+      "period": "July",
+      "v8_pp": 0.07736115915844026,
+      "v9_pp": 0.07736115915844026,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "transaction_type",
+      "period": "July",
+      "v8_pp": 0.04712431052624581,
+      "v9_pp": 0.04712431052624581,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "conversions",
+      "period": "July",
+      "v8_pp": 0.06594123259133589,
+      "v9_pp": 0.06594123259133589,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "continuity",
+      "period": "July",
+      "v8_pp": 0.040829077940853636,
+      "v9_pp": 0.040829077940853636,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "weekday",
+      "period": "July",
+      "v8_pp": 0.21513492504469134,
+      "v9_pp": 0.21513492504469134,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "hour",
+      "period": "July",
+      "v8_pp": 0.4956647863244618,
+      "v9_pp": 0.4956647863244618,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "anomaly",
+      "period": "July",
+      "v8_pp": 0.00602853749492882,
+      "v9_pp": 0.00602853749492882,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "duration_band",
+      "period": "July",
+      "v8_pp": 0.17793894191274612,
+      "v9_pp": 0.17793894191274612,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "amount_band",
+      "period": "July",
+      "v8_pp": 0.14316775059125073,
+      "v9_pp": 0.14316775059125073,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country x currency",
+      "period": "July",
+      "v8_pp": 1.2221187152361723,
+      "v9_pp": 1.2221187152361723,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country x receiver_bank_country",
+      "period": "July",
+      "v8_pp": 2.617265843133925,
+      "v9_pp": 2.617265843133925,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "sender_country x receiver_country",
+      "period": "July",
+      "v8_pp": 2.9660524810533913,
+      "v9_pp": 2.9660524810533913,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "party_types x amount_band",
+      "period": "July",
+      "v8_pp": 0.22831724534248796,
+      "v9_pp": 0.22831724534248796,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "route_length x duration_band",
+      "period": "July",
+      "v8_pp": 0.2313796830794387,
+      "v9_pp": 0.2313796830794387,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "route_length x conversions",
+      "period": "July",
+      "v8_pp": 0.09939828254656762,
+      "v9_pp": 0.09939828254656762,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "amount_cdf",
+      "period": "July",
+      "v8_pp": 0.5155663560809876,
+      "v9_pp": 0.5155663560809876,
+      "change_pp": 0.0
+    },
+    {
+      "feature": "duration_cdf",
+      "period": "July",
+      "v8_pp": 0.17593899529478926,
+      "v9_pp": 0.17593899529478926,
+      "change_pp": 0.0
+    }
+  ]
+}
