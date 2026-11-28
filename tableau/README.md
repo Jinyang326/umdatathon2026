@@ -8,7 +8,7 @@ sent on.
 |---|---|
 | `capture_chart_values.py DASHBOARD_DIR OUT_DIR` | `chart_values.csv`: every value drawn on the 11 dashboard pages of `dashboard/v5`, with each page's rule and boxes |
 | `build_audit.py REPO OUT_DIR` | `audit.csv`: results by feature group, the 26 structural checks, the 44 comparisons against chance, the final-round tests and the outside sources |
-| `make_interactive_v6.py CHART_CSV AUDIT_CSV OUT_DIR DEVICE_DIR` | `PEARSEN_dashboard_interactive_v6.twb`, reading both CSV files from `DEVICE_DIR` |
+| `make_interactive_v6.py CHART_CSV AUDIT_CSV OUT_DIR DEVICE_DIR` | `PEARSEN_dashboard_interactive_v6.twb`, reading both CSV files from `DEVICE_DIR`, and `PEARSEN_dashboard_interactive_v6.twbx`, which carries both CSV files inside it and opens on another laptop |
 
 Dashboards: **Search** (type a word; matching rules and every matching drawn value), **Explorer** (choose a page; the
 rule, three native charts and the three reading boxes follow), **Rule lookup** (every rule, by confidence) and

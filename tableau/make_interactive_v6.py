@@ -7,8 +7,9 @@ tests and the outside sources (build_audit.py).
 Dashboards: 'Search' (type any word: matching rules and every matching value), 'Explorer' (choose a page: rule, three
 native charts, readings), 'Rule lookup' (all rules, by confidence), 'Audit' (choose a section; the search box also filters it).
 Usage: python make_interactive_v6.py CHART_CSV AUDIT_CSV OUTPUT_DIR DEVICE_DIR
+Writes the .twb with its two CSV files (read from DEVICE_DIR) and a packaged .twbx that carries both CSV files.
 """
-import csv, html, shutil, sys, uuid
+import csv, html, shutil, sys, uuid, zipfile
 from pathlib import Path
 
 CSV, ACSV, OUT, DEVICE_DIR = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4].rstrip('/')
@@ -226,4 +227,10 @@ wb = ("<?xml version='1.0' encoding='utf-8' ?>\n\n<workbook source-build='2026.3
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / 'PEARSEN_dashboard_interactive_v6.twb').write_text(wb, encoding='utf-8')
 shutil.copy(CSV, OUT / 'chart_values.csv'); shutil.copy(ACSV, OUT / 'audit.csv')
+# Packaged copy (.twbx) for another laptop: the two CSV files travel inside it under Data/PEARSEN.
+packed = wb.replace(f"directory='{e(DEVICE_DIR)}'", "directory='Data/PEARSEN'")
+assert packed.count("directory='Data/PEARSEN'") == 2, 'both data sources must point inside the package'
+with zipfile.ZipFile(OUT / 'PEARSEN_dashboard_interactive_v6.twbx', 'w', zipfile.ZIP_DEFLATED) as z:
+    z.writestr('PEARSEN_dashboard_interactive_v6.twb', packed)
+    z.write(CSV, 'Data/PEARSEN/chart_values.csv'); z.write(ACSV, 'Data/PEARSEN/audit.csv')
 print('pages', len(PAGES), 'values', len(rows), 'audit rows', len(arows), 'sheets', len(sheets))
