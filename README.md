@@ -74,6 +74,12 @@ The final-round work started on the `final-round` branch and was merged into `ma
 branch is kept. Drafts for the final round: [slides/v5](slides/v5/README.md) and [dashboard/v5](dashboard/v5/README.md),
 which change only the sentences the final-round tests made out of date. Queued work on weak explanations and partly
 explained findings: [reviews/final_round_queue_20261128.md](reviews/final_round_queue_20261128.md). The tag `preliminary-submission` marks commit `374400a`, the build of the two submitted PDFs.
+Queue results of 29 November (cards written first; results in [reviews/final_round_results_20261128.md](reviews/final_round_results_20261128.md)):
+no bank holidays in the file (H1); the share of payments in another currency rises with the number of banks, 6.0% with two
+to 11.9% with five or more (P1, passed); information known before a new pair's first payment ranks Covered pairs better but
+finds no exact rule (P2, not passed); account replacement victims are drawn in proportion to their payments, CEO victims are
+not explained (P4). The generator receiver repair (P5) is scheduled for 1 and 2 December. A Codex review of `bb46dde` corrected
+four wordings in version 5; all four are applied.
 Generator version 10 stays the reference (table below).
 
 ## Remaining Gaps to Close

@@ -29,6 +29,7 @@ t1, t1b, t2, t4 = load('t1_receiver_at_bank'), load('t1b_country_links'), load('
 t5, t6, t7, tz = load('t5_pair_amount_level'), load('t6_currency_against_chance'), load('t7_hour_shift_by_country'), load('t7b_shift_against_time_zones')
 t8, t9, noise = load('t8_duration_bunching'), load('t9_address_country'), load('comparison_noise_floor')
 v10, v11 = load('generated_checks_v10'), load('v11_report')
+h1, p1, p2, p4 = load('h1_bank_holidays'), load('p1_currency_choice'), load('p2_covered_prior_info'), load('p4_victim_choice')
 
 # ------------------------------------------------------------------ numbers, each checked against its file
 local = tz['quietest_local_days']
@@ -70,22 +71,36 @@ s3_v10 = [v10[f'v10-seed-{s}']['T1_receivers_july']['S3_to_the_bank_top_receiver
 s3_v11 = [v11['runs'][str(s)]['receivers_july']['v11']['S3'] for s in (2026, 7, 42)]
 assert (min(s3_v10), max(s3_v10), min(s3_v11), max(s3_v11), v11['passed']) == (10.13, 10.16, 10.69, 10.72, False)
 
+sa_eid = [d['ratio'] for d in h1['SA']['test_days']]
+assert (min(sa_eid), max(sa_eid), h1['SA']['pass'], h1['US']['pass']) == (1.136, 1.632, False, False)
+banks = p1['July']['features']['number of banks']
+assert (round(banks['2']['pct'], 1), round(banks['5 or more']['pct'], 1), p1['verdict']['number of banks']['passes']) == (6.0, 11.9, True)
+auc0, auc1 = p2['start bank share alone']['auc_july'], p2['all inputs known before the first payment']['auc_july']
+assert (auc0, auc1, p2['pass']) == (0.7799, 0.8303, False)
+ks = {k: v['draws']['A: in proportion to its payments']['ks_distance'] for k, v in p4.items()}
+crit = {k: v['critical_value_5pct'] for k, v in p4.items()}
+assert [p4[k]['pass'] for k in ('ACCOUNT_REPLACEMENT_SCAM / individual sender', 'ACCOUNT_REPLACEMENT_SCAM / business sender', 'CEO_SCAM / business sender')] == [True, True, False]
+
 CHANGES = [
     ('R013', 'Time', 'Weekdays are busier than weekends, and each sender country has its own busy hours.',
      f"Each country's week is the United States week moved by a whole number of hours, the same in May, June and July ({t7['stable_countries']} of {t7['countries']} countries). "
-     f"The shifts equal January time zones (IANA time zone database, version 2026f) for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time. "
+     f"The shifts equal January time zones (IANA time zone database, version 2026f) for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time, and no bank holidays: on the Saudi working days of the 2023 Eid al-Adha holiday, Saudi payments ran at "
+     f"{min(sa_eid):.2f} to {max(sa_eid):.2f} times nearby weeks, as every other country's did (H1). "
      f"On each country's own clock, Saturday and Sunday are the two quietest days ({local['saturday_and_sunday']} of {local['countries_with_one_whole_hour_january_offset']} countries with one whole-hour offset).",
-     'Stronger', 'T7'),
+     'Stronger', 'T7, H1'),
     ('R018, with R021', 'Currency', 'The currency is the home currency of the country of the first bank on the route (93.4% of payments).',
      f"Adds: another currency is nearly always that of a country on the route, {pct(july6['share_pct'])} of other-currency July payments against {pct(july6['chance_share_pct'])} "
-     f"with routes swapped at random. {pct(last)} take the currency of the last bank's country.",
-     'Stronger', 'T6'),
+     f"with routes swapped at random. {pct(last)} take the currency of the last bank's country. The share rises with the number of banks: "
+     f"{pct(banks['2']['pct'])} with two, {pct(banks['5 or more']['pct'])} with five or more (P1).",
+     'Stronger', 'T6, P1'),
     ('R014', 'Scams', 'Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts.',
-     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}) and fall on active senders "
+     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}); the victim is drawn in proportion to its ordinary payments "
+     f"(P4: Kolmogorov-Smirnov distance {ks['ACCOUNT_REPLACEMENT_SCAM / individual sender']} and {ks['ACCOUNT_REPLACEMENT_SCAM / business sender']}, below the 5% limits "
+     f"{crit['ACCOUNT_REPLACEMENT_SCAM / individual sender']} and {crit['ACCOUNT_REPLACEMENT_SCAM / business sender']}; how CEO victims are chosen stays unknown) "
      f"(victims' median {ar_i['victims_median_earlier_payments']:g} and {ar_b['victims_median_earlier_payments']:g} earlier payments; the sender of a random payment "
      f"{ar_i['reference_every_payment_equally_likely']:g} and {ar_b['reference_every_payment_equally_likely']:g}). "
      f"{romance['scam_payments_from_accounts_without_unlabelled_payments']:,} of {romance['scam_payments']:,} romance scam payments come from accounts with no ordinary payment.",
-     'New finding', 'T4'),
+     'New finding', 'T4, P4'),
     ('R012', 'Parties', 'An account keeps its customer type and its country when it appears again in the same role.',
      f"Unchanged, and confirmed on the whole file with the exact account strings ({r9['accounts_showing_two_or_more_countries_in_all']} of {r9['accounts']:,} receiver accounts with two countries). "
      f"{pct(t9['receiver']['pct'], 2)} of receiver addresses show no country; the text after the account line repeats exactly for "
@@ -94,8 +109,9 @@ CHANGES = [
     ('R003', 'Routing', 'With three or more banks, the first and the last bank together decide whether a payment is Covered or Indirect.',
      f"Adds: for a new bank pair, only the start bank's earlier Covered share tells anything (July: {pct(bands['below 2%']['covered_pct'], 2)} Covered below 2%, "
      f"{pct(bands['15% or more']['covered_pct'], 2)} at 15% or more). A direct link between the two banks raises the chance "
-     f"({pct(direct['covered_with_pct'], 2)} against {pct(direct['covered_without_pct'], 2)} in July).",
-     'Narrower limit', 'T2a, T2b'),
+     f"({pct(direct['covered_with_pct'], 2)} against {pct(direct['covered_without_pct'], 2)} in July). Inputs known before a pair's first payment rank new pairs "
+     f"better (area under the curve {auc1:.2f} against {auc0:.2f}), with no exact rule (P2).",
+     'Narrower limit', 'T2a, T2b, P2'),
     ('R006', 'Amounts', 'Around the expected amount, the real amounts are scattered in one bell curve on a logarithmic scale.',
      'Adds: a pair of sender and receiver has no amount level of its own (correlation 0.003 in June and -0.001 in July).',
      'Narrower limit', 'T5'),
