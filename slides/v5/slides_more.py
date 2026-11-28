@@ -263,10 +263,10 @@ def time_slide():
                 chips_strip([('round weeks', ACCENT), ('one pattern', ACCENT), ('+ country shift', ORANGE)]),
                 "People and firms pay in working hours on working days, and each country's day starts at its own hour. **Alternative ruled out:** one worldwide clock "
                 f"({TI.C['Global earlier profile']:.1f}% of July payments in another hour, against {TI.C['Shared template / whole-week shift']:.1f}%).",
-                "Saudi Arabia's weekend has been Friday and Saturday since June 2013 (Arab News, 2013). "
-                f"In the file every country is quiet on Saturday and Sunday, with one weekend-day payment for every {TI.W['july']:.1f} on a weekday.",
+                "Saudi banks work Sunday to Thursday (Saudi Central Bank, 2018). "
+                "In the file every country is quiet on Saturday and Sunday, and the volume ignores Saudi and US bank holidays.",
                 f"The shifts match January time zones for {FR.TZ_JANUARY} of {FR.TZ_COUNTRIES} countries (IANA, 2026): no summer time. The order of the weekly round totals follows no pattern we found.",
-                f"Time dashboard, page {DP['time_v4']}. " f'Sources: {FR.ARAB_NEWS} ; {FR.IANA}')
+                f"Time dashboard, page {DP['time_v4']}. " f'Sources: {FR.SAMA_RULE} ; {FR.IANA}')
 
 def institutions_slide():
     def c1(s, x, y, w, h):
@@ -327,8 +327,7 @@ def scams_slide():
                 f'**Alternative ruled out:** a new account for every scam ({SC.pool_share}% of July scams go to a listed one).',
                 'A real romance scam runs longer, with 9.7 payments per case on average (UK Finance, 2026). In the file a series has 2 to 8 payments, minutes apart.',
                 f'The list misses {100 - SC.pool_share:.1f}% of July scams; {100 - SC.pool_precision:.1f}% of flags are unlabelled. '
-                f"Account replacement victims: median {FR.AR_BUSINESS['victims_median_earlier_payments']:g} earlier payments (a random payment's sender "
-                f"{FR.AR_BUSINESS['reference_every_payment_equally_likely']:g}, a random account {FR.AR_BUSINESS['reference_every_account_equally_likely']:g}); how they are chosen is unknown.",
+                'Account replacement victims are drawn in proportion to their payments; how CEO victims are chosen remains unknown.',
                 f"Scams dashboard, page {DP['scams_v4']}. " f'Sources: {FR.FDIC} ; UK Finance. (2026). Annual fraud report 2026. '
                 'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
 
@@ -449,9 +448,9 @@ def s17():
     y = TOP+.34
     for heading, body in [
         ('Covered routes on new bank pairs', f"Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged {P.NEW_PAIRS['reverse_flagged']} and got {P.NEW_PAIRS['reverse_right']} right. "
-                                             f"The start bank's earlier Covered share ranks them ({FR.NEW_LOW}% to {FR.NEW_HIGH}%); no exact rule was found."),
-        ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims are active senders; '
-                                           'how they are chosen is unresolved.'),
+                                             f"Information known before the first payment ranks them (area under the curve {FR.AUC_ALL:.2f}); no exact rule was found."),
+        ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims are drawn in '
+                                           'proportion to their payments; how CEO victims are chosen is unresolved.'),
         ('Details the file never recorded', 'Only total duration is observed. There are no per-bank timestamps, recall reasons or recall outcomes. Banking arrangements and customer motives are interpretations.')]:
         y = text(s, x, y, RIGHT-x, heading, 13, INK, True) + .055
         y = text(s, x, y, RIGHT-x, body, 12, INK) + .20
@@ -477,7 +476,7 @@ def s18():
         text(s, x + 0.2, TOP + 0.2, cw - 0.4, name, 20, ACCENT, True); text(s, x + 0.2, TOP + 0.6, cw - 0.4, sub, 12, MUTED)
         text(s, x + 0.2, TOP + 1.02, cw - 0.4, items, 12.5, gap=8, max_h=1.85)
         text(s, x + 0.2, TOP + 2.95, cw - 0.4, clock, 11, MUTED, max_h=0.5)
-    text(s, LEFT, TOP + 3.7, RIGHT - LEFT, "Next tests: a fixed popularity for each receiver account, and the start bank's share for new Covered pairs.", 12.5, max_h=0.5)
+    text(s, LEFT, TOP + 3.7, RIGHT - LEFT, 'Next test: the generator chooses the receiver before its address shows a country (receiver repair).', 12.5, max_h=0.5)
     text(s, LEFT, TOP + 4.2, RIGHT - LEFT, 'With 7,006 labelled payments in 10,000,000 (0.07%), a flag is useful only if it is precise.', 12.5, max_h=0.65)
     footer(s, '')
 
@@ -507,8 +506,8 @@ def s20():
     s = frame('References', 'References')
     refs = ['Swift. (2026). UMDAC Datathon 2026: Swift payments [Case study]. https://drive.google.com/file/d/15xjre50-Pa7RU_eOH5JCGj6HOy9inJeE/view',
             'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript]. Slides: Jacobs, T. Correspondent banking for dummies (and data scientists). Swift.',
-            FR.ARAB_NEWS,
             FR.BASEL,
+            FR.FED_FRPS,
             'European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; Euro foreign exchange reference rates. '
             'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
             FR.FDIC,
@@ -520,6 +519,7 @@ def s20():
             'Nilsson, T., Bouther, R., Van Acoleyen, M., & Cohen, L. (2022, February 8). SWIFT gpi data indicate drivers of fast cross-border payments. Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf',
             'NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm',
             'Payments Market Practice Group. (2019, November). Structured ordering and beneficiary customer data in payments (Version 1.0). https://www.swift.com/sites/default/files/documents/pmpg_structured_customer_data_mpg.pdf',
+            FR.SAMA_RULE,
             'Swift. (2025, January). Payment Controls fact sheet. https://www.swift.com/swift-resource/222941/download',
             'The Irish Times. (2025, February 28). Citigroup erroneously credited client account with $81tn in "near miss". '
             'https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss',

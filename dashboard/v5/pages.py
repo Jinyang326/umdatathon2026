@@ -128,12 +128,12 @@ page(OUT, 'routing_v4', 'ROUTING',
       ('BASELINE', f"always \"Indirect\": {JT['always_indirect_percent']}% correct, and no Covered payment found")],
      (['exact', 'holds'], f"{pair['payments_in_them']:,} payments"),
      [('routing_v4_chart_01', r_chart1), ('routing_v4_chart_02', r_chart2), ('routing_v4_chart_03', r_chart3)],
-     [('ECONOMIC INTERPRETATION', 'A standing arrangement between two banks would explain why the route type repeats. Serial settlement is common in commercial payments (PMPG, 2026).'),
+     [('ECONOMIC INTERPRETATION', 'A standing arrangement saves two banks choosing a method for each payment. Serial settlement is common in commercial payments (PMPG, 2026).'),
       ('BANKING PRACTICE', 'Cover payments are typically used when the two banks cannot settle with each other directly (Basel Committee, 2009). '
                            f"In the file, new pairs with an earlier two-bank route between the same banks are Covered **more** often: {FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}% in July."),
       ('LIMITS', f"The rule answers {cover:.1f}% of July payments with three or more banks, not new pairs. Copying the reverse direction flags "
-                 f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. Only the start bank's earlier Covered share ranks new pairs: "
-                 f"{FR.NEW_LOW}% Covered below 2%, {FR.NEW_HIGH}% at 15% or more.")],
+                 f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. Information known before a new pair's first payment ranks it "
+                 f"(area under the curve {FR.AUC_ALL:.2f}, start bank alone {FR.AUC_START:.2f}) without an exact rule.")],
      '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. '
      f'**Real-world sources:** {FR.BASEL} ; Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
 
@@ -188,8 +188,8 @@ page(OUT, 'currency_v4', 'CURRENCY',
       ('BANKING PRACTICE', 'A real bank can pass a foreign currency on unchanged: in the workshop example, the US dollars stay in the United States (UMDAC & Swift, 2026). '
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
-                 f'Why {100 - shares[0][1]:.1f}% of payments use another currency is only **partly explained**: in July {FR.CUR_SHARE:.1f}% of them pass a bank of a country with that currency, '
-                 f'against {FR.CUR_CHANCE:.1f}% by chance.')],
+                 f'The {100 - shares[0][1]:.1f}% in another currency are only **partly explained**: in July {FR.CUR_SHARE:.1f}% pass a bank of that currency\'s country (chance: {FR.CUR_CHANCE:.1f}%); '
+                 f'the share rises with the banks on the route ({FR.CUR_TWO_BANKS:.1f}% with two, {FR.CUR_FIVE_BANKS:.1f}% with five or more).')],
      '**Currency zone** = the countries that share one home currency, such as the euro area. '
      '**Real-world sources:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; '
      'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript].')
@@ -251,14 +251,13 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
       ('BASELINE', f'customer types alone: {am_types:.1f}% explained')],
      (['holds'], f'levels learned before July; July factors {bf_july[0]} and {bf_july[1]}'),
      [('amounts_v4_chart_01', a_chart1), ('amounts_v4_chart_02', a_chart2), ('amounts_v4_chart_03', a_chart3)],
-     [('ECONOMIC INTERPRETATION', 'Businesses tend to make larger payments. Several influences that multiply the amount can produce a bell-shaped distribution on a log scale (NIST/SEMATECH, n.d.).'),
-      ('BANKING PRACTICE', 'The World Bank measures remittance costs on a standard transfer of USD 200 (World Bank, n.d.). '
-                                              f"In the file one factor, about {bf:.1f}, fits both sides: the typical amount of {AMN.within_25} of {len(AMN.cells)} July groups of sender country and customer types lies within 25% of the rule."),
+     [('ECONOMIC INTERPRETATION', 'Businesses move larger sums because their turnover is larger. Several influences that multiply the amount can produce a bell-shaped distribution on a log scale (NIST/SEMATECH, n.d.).'),
+      ('BANKING PRACTICE', 'US business cheques averaged 2.9 times consumer cheques in 2021 (Board of Governors of the Federal Reserve System, n.d.). '
+                                              f"In the file one factor, about {bf:.1f}, fits both sides: {AMN.within_25} of {len(AMN.cells)} July groups of sender country and customer types lie within 25% of the rule."),
       ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely.')],
      '**Explained** = share of the differences, log scale. '
      '**Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
-     'World Bank. (n.d.). Average transaction cost of sending remittances (SI.RMT.COST.OB.ZS). '
-     'https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.RMT.COST.OB.ZS')
+     f'{FR.FED_FRPS}')
 
 # ================================================================ DURATION
 def d_chart1(p, x0, y0, w, h):

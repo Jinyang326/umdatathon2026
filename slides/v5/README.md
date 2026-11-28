@@ -28,3 +28,11 @@ python ../../dashboard/v5/link_urls.py out/UMDAC_2026_PEARSEN_slides_v5.pdf
 
 The new numbers are read from `outputs/final_round_20261128/` by `dashboard/v5/final_round_numbers.py`, which checks each of
 them; a changed result stops the build.
+
+## Changes on 29 November 2026 (Codex review and queue results)
+
+- Slide 5: shares of July sender and receiver records. Slide 7: the comparison names an earlier two-bank route; "Our reading" names the saving of a standing arrangement; "Limits" gives the P2 ranking (area under the curve 0.83, start bank alone 0.78).
+- Slide 10: "Differs from reality" compares the file's factor of 7.4 with US business and consumer cheques in 2021 (2.9 times; Board of Governors of the Federal Reserve System).
+- Slide 11: Saudi banks work Sunday to Thursday (Saudi Central Bank rulebook) and the volume ignores Saudi and US bank holidays (test H1).
+- Slides 13 and 16: account replacement victims are drawn in proportion to their payments (test P4); CEO victims are not explained. Slide 17: the next test is the receiver repair.
+- Slide 19: Arab News replaced by the Saudi Central Bank; the Federal Reserve Payments Study added.

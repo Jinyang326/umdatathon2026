@@ -18,3 +18,13 @@ PDF is kept in Git; the build writes the page and chart files beside it.
 cd dashboard/v5
 python build_dashboards.py
 ```
+
+## Changes on 29 November 2026 (Codex review and queue results)
+
+- Header: "10 MILLION FICTITIOUS PAYMENTS, APRIL TO JULY 2023", with a check that it ends before the filter boxes.
+- Page 3: earlier two-bank route; a standing arrangement saves choosing a method for each payment; P2 in "Limits".
+- Page 5: the share in another currency rises with the number of banks (test P1: 6.0% with two, 11.9% with five or more).
+- Page 6: the World Bank sentence is replaced by the Federal Reserve cheque comparison.
+- Page 7: the card study (70% of manual credit card repayments below the full balance are round; Sakaguchi et al., 2020) replaces the red-flag sentence.
+- Page 8: the Saudi Eid al-Adha bank holiday (test H1) replaces the Fedwire note.
+- Page 10: account replacement victims drawn in proportion to their payments (test P4, Kolmogorov-Smirnov distance 0.057 against 0.061).

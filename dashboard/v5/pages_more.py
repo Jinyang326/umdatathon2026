@@ -204,13 +204,13 @@ page(OUT, 'time_v4', 'TIME',
      (['holds'], 'patterns, shifts and weeks learned before July'),
      [('time_v4_chart_01', ti_chart1), ('time_v4_chart_02', ti_chart2), ('time_v4_chart_03', ti_chart3)],
      [('ECONOMIC INTERPRETATION', 'Payments cluster during local working hours. The hourly shifts fit that behaviour. The round weekly totals suggest the generator sets a volume target for each week.'),
-      ('BANKING PRACTICE', 'Fedwire runs no business day on a Saturday or Sunday; it opens at 9 p.m. ET on Sunday for Monday (Federal Reserve Financial Services, n.d.). '
-                                              f"The file still has about one payment on a weekend day for every {TI.W['july']:.1f} on a weekday."),
+      ('BANKING PRACTICE', 'Saudi banks closed for Eid al-Adha from 23 June to 1 July 2023 (Saudi Expatriates, 2023). '
+                                              f"In the file Saudi payments on its working days ran at {min(FR.SA_EID):.2f} to {max(FR.SA_EID):.2f} times nearby weeks, as every other "
+                                              f"country's did, and every country's quiet days are Saturday and Sunday."),
       ('LIMITS', f"The shifts match each country's January time zone for {FR.TZ_JANUARY} of {FR.TZ_COUNTRIES} countries (IANA, 2026), so the file has no summer time. "
                  f"For {TI.G['noon_window_does_not_lead']} of {TI.G['groups']} countries, 12:00 to 18:00 Coordinated Universal Time (UTC) is not busier than 00:00 to 06:00 UTC. Which round total a week gets follows no order we found.")],
      "**Full weeks** (chart 01) = 1 May to 25 June and 3 to 30 July 2023. **Week** (chart 02) = Sunday 23:00 to Sunday 23:00 UTC. The hour check uses each country's July total. "
-     '**Real-world sources:** Federal Reserve Financial Services. (n.d.). Fedwire Funds Service and National Settlement Service operating hours. '
-     f'https://frbservices.org/resources/financial-services/wires/operating-hours.html ; {FR.IANA}')
+     f'**Real-world sources:** {FR.IANA} ; {FR.SAUDI_EXPAT}')
 
 # ================================================================ INSTITUTIONS (R017)
 IN = NM.institutions(SRC2)
@@ -321,14 +321,14 @@ page(OUT, 'amounts2_v4', 'AMOUNTS II',
       ('BASELINE', f'rate of the day before: {before_pct:.1f}%; amounts not chosen round: {accident}%')],
      (['accounts'], 'rates tested on other accounts, July included'),
      [('amounts2_v4_chart_01', a2_chart1), ('amounts2_v4_chart_02', a2_chart2), ('amounts2_v4_chart_03', a2_chart3)],
-     [('ECONOMIC INTERPRETATION', 'A customer can instruct a round sum in local currency. Conversion into dollars can hide that choice. Round amounts are listed as a red flag, but a red flag alone is not evidence of crime (FFIEC, n.d.).'),
+     [('ECONOMIC INTERPRETATION', 'A customer can instruct a round sum in local currency; conversion into dollars hides it. People like round numbers: 70% of manual credit card repayments below the full balance are round (Sakaguchi et al., 2020), against about 1 in 8 payments of USD 100 or more here.'),
       ('BANKING PRACTICE', f"The inferred rate changed by over 0.01% in {wk['currency_days_changed']:,} of {wk['days']:,} weekend currency-day observations with a previous-day rate. "
                                               'The ECB publishes reference rates on working days (ECB, n.d.).'),
       ('LIMITS', f"The rates are worked out from the payments, not taken from a market, for {rw['currencies']} currencies. {100 - rw['percent']:.1f}% of unlabelled payments have no rate. "
                  'We found nothing that tells which payment is chosen round.')],
      '**Round amount** = one digit, then only zeros. '
-     '**Real-world sources:** Federal Financial Institutions Examination Council. (n.d.). Appendix F: Money laundering and terrorist financing "red flags". https://bsaaml.ffiec.gov/manual/Appendices/07 ; '
-     'European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
+     '**Real-world sources:** European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html ; '
+     f'{FR.SAKAGUCHI}')
 
 # ================================================================ SCAMS (R014, R016, R019)
 SC = NM.scams(SRC2)
@@ -398,9 +398,8 @@ page(OUT, 'scams_v4', 'SCAMS',
       ('BANKING PRACTICE', 'UK Finance reports 9.7 payments per romance scam case on average, built up over a longer period (UK Finance, 2026). '
                                               f"The file's {_july_romance['series']} July series opened at a median USD {_july_romance['median_usd']:.2f}, with payments only minutes apart."),
       ('LIMITS', f'The list misses {100 - SC.pool_share:.1f}% of July scam payments; {100 - SC.pool_precision:.1f}% of its flags have no scam label. '
-                 f"Account replacement victims look like the sender of a random payment (businesses: median {FR.AR_BUSINESS['victims_median_earlier_payments']:g} earlier payments, "
-                 f"against {FR.AR_BUSINESS['reference_every_payment_equally_likely']:g}; a random account has {FR.AR_BUSINESS['reference_every_account_equally_likely']:g}). "
-                 "Which sender is hit is not known.")],
+                 f"Account replacement victims are drawn in proportion to their payments (Kolmogorov-Smirnov distance {FR.KS_AR_B:.3f} against a 5% limit of {FR.CRIT_AR_B:.3f}, businesses). "
+                 "How CEO victims are chosen is not known.")],
      f'**Scam payment** = labelled romance, CEO or account replacement scam ({SC.n_scam:,} in the file, {SC.pool_scams:,} in July). **Listed account** = a receiver that received a scam '
      f'payment before 1 July 2023. **Real-world sources:** {FR.FDIC} ; UK Finance. (2026). Annual fraud report 2026. '
      'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')

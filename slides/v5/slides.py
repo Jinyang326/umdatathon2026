@@ -228,12 +228,12 @@ def routing_slide():
                  ("In July, the pair's earlier type is always correct", f"{P.JT['on_a_pair_seen_before_july']:,} July payments on a pair seen before July "
                                                                          f"({P.cover:.1f}% of those with three banks or more).", r_c2)],
                 r_strip,
-                'A standing arrangement between the two banks, serial or cover, would fix the type. **Alternative ruled out:** the first bank alone decides; only '
+                'A standing arrangement, serial or cover, saves the two banks choosing a method for each payment. **Alternative ruled out:** the first bank alone decides; only '
                 f"{100 * (1 - G[0]['groups_with_both_types'] / G[0]['groups_with_two_payments_or_more']):.1f}% of its groups hold one type.",
                 'Cover is typically used when the two banks cannot settle directly (Basel Committee, 2009). '
                 f'In the file, new pairs with an earlier two-bank route between the same banks are Covered more often ({FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}%).',
-                f"New pairs: only the start bank's earlier Covered share ranks them ({FR.NEW_LOW}% to {FR.NEW_HIGH}% Covered in July). "
-                f"Copying the reverse direction gets {P.NEW_PAIRS['reverse_right']} of {P.NEW_PAIRS['reverse_flagged']} right.",
+                f"New pairs: earlier information ranks them (area under the curve {FR.AUC_ALL:.2f}; start bank alone {FR.AUC_START:.2f}), with no exact rule. "
+                f"Copying the reverse direction: {P.NEW_PAIRS['reverse_right']} of {P.NEW_PAIRS['reverse_flagged']} right.",
                 f"Routing dashboard, page {DP['routing_v4']}. " f'Source: {FR.BASEL}')
 
 C = P.C
@@ -292,10 +292,9 @@ def amounts_slide():
                 a_strip,
                 'Businesses move larger sums, and countries differ in their usual size; many small effects that multiply give a bell curve on a log scale (NIST/SEMATECH, n.d.). '
                 '**Alternative ruled out:** the currency sets the level (one currency, yet euro countries span USD 54 to 3,075).',
-                'About 1 in 8 amounts is round in its own currency; the rate changes every day, weekends included, while ECB reference rates are published on working days only (ECB, n.d.).',
+                f'US business cheques averaged 2.9 times consumer cheques in 2021 (Board of Governors of the Federal Reserve System, n.d.); the file multiplies the amount by about {P.bf:.1f} for each business side.',
                 f'{100 - P.am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely.',
-                f"Amounts I and II dashboards, pages {DP['amounts_v4']} and {DP['amounts2_v4']}. " 'Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
-                'European Central Bank. (n.d.). Euro foreign exchange reference rates. https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html')
+                f"Amounts I and II dashboards, pages {DP['amounts_v4']} and {DP['amounts2_v4']}. " 'Sources: NIST/SEMATECH. (n.d.). Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; ' f'{FR.FED_FRPS}')
 
 def d_c1(s, x, y, w, h):
     a, b = [P.r2(P.bsum), P.w30(P.bsum)], [P.r2(P.cnt), P.w30(P.cnt)]

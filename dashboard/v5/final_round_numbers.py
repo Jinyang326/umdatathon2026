@@ -65,3 +65,33 @@ FDIC = 'FDIC Office of Inspector General. (n.d.). Public service alert: Money mu
 ARAB_NEWS = 'Arab News. (2013, June 28). It\'s a Friday-Saturday weekend. https://www.arabnews.com/news/455923'
 IANA = 'Internet Assigned Numbers Authority. (2026, October 27). Time zone database (Version 2026f) [Data set]. https://www.iana.org/time-zones'
 NIST_DST = 'National Institute of Standards and Technology. (n.d.). Daylight saving time (DST). https://www.nist.gov/pml/div688/dst.cfm'
+
+# Queue tests (29 November 2026): H1 bank holidays, P1 currency choice, P2 Covered on new pairs, P4 victim choice
+_h1, _p1, _p2, _p4 = (_load(n) for n in ('h1_bank_holidays', 'p1_currency_choice', 'p2_covered_prior_info', 'p4_victim_choice'))
+SA_EID = [d['ratio'] for d in _h1['SA']['test_days']]
+SA_EID_CONTROL = [d['control_ratio'] for d in _h1['SA']['test_days']]
+US_HOLIDAYS = [d['ratio'] for d in _h1['US']['test_days']]
+assert (min(SA_EID), max(SA_EID), _h1['SA']['pass'], _h1['US']['pass']) == (1.136, 1.632, False, False)
+_banks = _p1['July']['features']['number of banks']
+CUR_TWO_BANKS, CUR_FIVE_BANKS = _banks['2']['pct'], _banks['5 or more']['pct']
+assert (round(CUR_TWO_BANKS, 1), round(CUR_FIVE_BANKS, 1), _p1['verdict']['number of banks']['passes']) == (6.0, 11.9, True)
+AUC_START, AUC_ALL = _p2['start bank share alone']['auc_july'], _p2['all inputs known before the first payment']['auc_july']
+TOP_START, TOP_ALL = _p2['start bank share alone']['top_group_covered_pct'], _p2['all inputs known before the first payment']['top_group_covered_pct']
+assert (AUC_START, AUC_ALL, TOP_START, TOP_ALL, _p2['pass']) == (0.7799, 0.8303, 20.97, 22.84, False)
+_ar_i, _ar_b, _ceo = (_p4[k] for k in ('ACCOUNT_REPLACEMENT_SCAM / individual sender', 'ACCOUNT_REPLACEMENT_SCAM / business sender', 'CEO_SCAM / business sender'))
+KS_AR_I, KS_AR_B = _ar_i['draws']['A: in proportion to its payments']['ks_distance'], _ar_b['draws']['A: in proportion to its payments']['ks_distance']
+CRIT_AR_I, CRIT_AR_B = _ar_i['critical_value_5pct'], _ar_b['critical_value_5pct']
+assert (KS_AR_I, CRIT_AR_I, KS_AR_B, CRIT_AR_B, _ar_i['pass'], _ar_b['pass'], _ceo['pass']) == (0.0502, 0.1166, 0.0568, 0.0606, True, True, False)
+
+# Sources fetched on 28 and 29 November 2026 for the queue results
+FED_FRPS = ('Board of Governors of the Federal Reserve System. (n.d.). Federal Reserve Payments Study: 2021 detailed data. '
+            'https://www.federalreserve.gov/paymentsystems/frps-dfips-cy-2021.htm')
+SAKAGUCHI = ('Sakaguchi, H., Gathergood, J., & Stewart, N. (2020). How preferences for round numbers affect choices: Stickiness and jumpiness '
+             'in credit card payments (CeDEx Discussion Paper No. 2020-20). University of Nottingham. https://nottingham.ac.uk/cedex/documents/papers/cedex-discussion-paper-2020-20.pdf')
+SAMA_RULE = ("Saudi Central Bank. (2018). Working hours of banks' remittance centers. https://www.rulebook.sama.gov.sa/en/node/1835")
+SAUDI_EXPAT = ('Saudi Expatriates. (2023, March 6). Central bank announces Ramadan working hours, Eid al-Fitr holidays. '
+               'https://saudi-expatriates.com/2023/03/central-bank-announces-ramadan-working-hours-eid-al-fitr-holidays.html')
+NWS = 'National Weather Service. (n.d.). Astronomical data. https://www.weather.gov/fwd/astrodata'
+OPM = 'U.S. Office of Personnel Management. (n.d.). Federal holidays. https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/'
+SANKAR = ('Sankar, V. (2009, May 26). SWIFT message MT202 COV: What are the background and impact points for banks? The Global Treasurer. '
+          'https://www.theglobaltreasurer.com/2009/05/26/swift-message-mt202-cov-what-are-the-background-and-impact-points-for-banks/')
