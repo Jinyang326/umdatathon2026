@@ -1,0 +1,90 @@
+{
+  "payments_read": 10000000,
+  "receiver_accounts_with_two_or_more_payments": {
+    "accounts": 567583,
+    "payments": 7976706,
+    "same_text_every_time_pct_of_accounts": 0.44,
+    "same_name_key_every_time_pct_of_accounts": 10.19,
+    "same_name_key_every_time_pct_of_payments": 1.75
+  },
+  "name_keys": {
+    "distinct": 1749545,
+    "used_by_one_account_only_pct": 75.42
+  },
+  "senders_with_an_account_replacement_scam": [
+    622,
+    862288
+  ],
+  "May": {
+    "account_replacement_scams": 194,
+    "copy_an_earlier_payee": 0,
+    "copy_pct": 0.0,
+    "to_an_account_paid_before": 0,
+    "sender_has_earlier_payments": 179,
+    "control_payments_to_a_new_account": 203480,
+    "control_copy_an_earlier_payee": 30697,
+    "control_copy_pct": 15.086
+  },
+  "June": {
+    "account_replacement_scams": 252,
+    "copy_an_earlier_payee": 2,
+    "copy_pct": 0.79,
+    "to_an_account_paid_before": 0,
+    "sender_has_earlier_payments": 243,
+    "control_payments_to_a_new_account": 223720,
+    "control_copy_an_earlier_payee": 38570,
+    "control_copy_pct": 17.24
+  },
+  "July": {
+    "account_replacement_scams": 203,
+    "copy_an_earlier_payee": 3,
+    "copy_pct": 1.48,
+    "to_an_account_paid_before": 0,
+    "sender_has_earlier_payments": 199,
+    "control_payments_to_a_new_account": 145108,
+    "control_copy_an_earlier_payee": 25948,
+    "control_copy_pct": 17.882
+  },
+  "victim_activity": {
+    "ACCOUNT_REPLACEMENT_SCAM / individual sender": {
+      "scam_payments": 141,
+      "victim_accounts": 132,
+      "scam_payments_from_accounts_without_unlabelled_payments": 5,
+      "victims_median_earlier_payments": 20.0,
+      "victims_with_no_earlier_payment_pct": 11.0,
+      "reference_every_account_equally_likely": 1,
+      "reference_every_payment_equally_likely": 23,
+      "closer": "every payment equally likely"
+    },
+    "ACCOUNT_REPLACEMENT_SCAM / business sender": {
+      "scam_payments": 508,
+      "victim_accounts": 480,
+      "scam_payments_from_accounts_without_unlabelled_payments": 5,
+      "victims_median_earlier_payments": 134.0,
+      "victims_with_no_earlier_payment_pct": 1.0,
+      "reference_every_account_equally_likely": 2,
+      "reference_every_payment_equally_likely": 180,
+      "closer": "every payment equally likely"
+    },
+    "CEO_SCAM / business sender": {
+      "scam_payments": 945,
+      "victim_accounts": 862,
+      "scam_payments_from_accounts_without_unlabelled_payments": 29,
+      "victims_median_earlier_payments": 35.0,
+      "victims_with_no_earlier_payment_pct": 4.9,
+      "reference_every_account_equally_likely": 2,
+      "reference_every_payment_equally_likely": 167,
+      "closer": "every payment equally likely"
+    },
+    "ROMANCE_SCAM / individual sender": {
+      "scam_payments": 2476,
+      "victim_accounts": 156,
+      "scam_payments_from_accounts_without_unlabelled_payments": 1685,
+      "victims_median_earlier_payments": 1.0,
+      "victims_with_no_earlier_payment_pct": 34.6,
+      "reference_every_account_equally_likely": 1,
+      "reference_every_payment_equally_likely": 24,
+      "closer": "every account equally likely"
+    }
+  }
+}

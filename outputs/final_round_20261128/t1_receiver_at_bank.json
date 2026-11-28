@@ -1,0 +1,185 @@
+{
+  "June": {
+    "new_account_share_in_the_month_before_pct": 32.132,
+    "new_account_share_in_the_test_month_pct": 27.27,
+    "fitted_probability_of_D_from_the_month_before": 0.1562,
+    "same_probability_fitted_on_the_test_month": 0.1794,
+    "with_new_account_shares_of_the_month_before": {
+      "payments": 3909161,
+      "payments_at_banks_without_history": 885,
+      "sender_has_an_earlier_payee_at_the_bank_pct": 50.126,
+      "file": {
+        "S1": 15.898,
+        "S2": 27.073,
+        "S3": 16.908,
+        "S4": 41.425
+      },
+      "A": {
+        "S2": 32.119,
+        "S1": 0.918,
+        "S3": 0.315,
+        "S4": 2.523
+      },
+      "B": {
+        "S2": 32.119,
+        "S1": 8.012,
+        "S3": 11.855,
+        "S4": 29.517
+      },
+      "D": {
+        "S2": 29.791,
+        "S1": 14.591,
+        "S3": 12.203,
+        "S4": 30.461
+      },
+      "S5": {
+        "A": 19.318,
+        "B": 12.073,
+        "chance_alone_under_B": 1.694,
+        "D": 11.194,
+        "receiver_country_independent_of_the_bank": 15.682
+      },
+      "pass": {
+        "A": false,
+        "B": false,
+        "D": false
+      }
+    },
+    "with_new_account_shares_of_the_test_month": {
+      "payments": 3909161,
+      "payments_at_banks_without_history": 885,
+      "sender_has_an_earlier_payee_at_the_bank_pct": 50.126,
+      "file": {
+        "S1": 15.898,
+        "S2": 27.073,
+        "S3": 16.908,
+        "S4": 41.425
+      },
+      "A": {
+        "S2": 27.254,
+        "S1": 0.963,
+        "S3": 0.338,
+        "S4": 2.711
+      },
+      "B": {
+        "S2": 27.254,
+        "S1": 8.417,
+        "S3": 12.465,
+        "S4": 31.265
+      },
+      "D": {
+        "S2": 25.303,
+        "S1": 14.932,
+        "S3": 12.768,
+        "S4": 32.081
+      },
+      "S5": {
+        "A": 19.314,
+        "B": 11.957,
+        "chance_alone_under_B": 1.697,
+        "D": 11.094,
+        "receiver_country_independent_of_the_bank": 15.682
+      },
+      "pass": {
+        "A": false,
+        "B": false,
+        "D": false
+      }
+    }
+  },
+  "July": {
+    "new_account_share_in_the_month_before_pct": 27.27,
+    "new_account_share_in_the_test_month_pct": 22.759,
+    "fitted_probability_of_D_from_the_month_before": 0.1794,
+    "same_probability_fitted_on_the_test_month": 0.2049,
+    "with_new_account_shares_of_the_month_before": {
+      "payments": 2847043,
+      "payments_at_banks_without_history": 221,
+      "sender_has_an_earlier_payee_at_the_bank_pct": 58.886,
+      "file": {
+        "S1": 21.262,
+        "S2": 22.636,
+        "S3": 16.999,
+        "S4": 41.722
+      },
+      "A": {
+        "S2": 27.258,
+        "S1": 0.89,
+        "S3": 0.174,
+        "S4": 1.457
+      },
+      "B": {
+        "S2": 27.258,
+        "S1": 11.033,
+        "S3": 12.448,
+        "S4": 31.012
+      },
+      "D": {
+        "S2": 24.586,
+        "S1": 19.617,
+        "S3": 12.864,
+        "S4": 32.113
+      },
+      "S5": {
+        "A": 21.42,
+        "B": 12.208,
+        "chance_alone_under_B": 1.991,
+        "D": 11.027,
+        "receiver_country_independent_of_the_bank": 15.867
+      },
+      "pass": {
+        "A": false,
+        "B": false,
+        "D": false
+      }
+    },
+    "with_new_account_shares_of_the_test_month": {
+      "payments": 2847043,
+      "payments_at_banks_without_history": 221,
+      "sender_has_an_earlier_payee_at_the_bank_pct": 58.886,
+      "file": {
+        "S1": 21.262,
+        "S2": 22.636,
+        "S3": 16.999,
+        "S4": 41.722
+      },
+      "A": {
+        "S2": 22.75,
+        "S1": 0.927,
+        "S3": 0.182,
+        "S4": 1.542
+      },
+      "B": {
+        "S2": 22.75,
+        "S1": 11.567,
+        "S3": 13.052,
+        "S4": 32.672
+      },
+      "D": {
+        "S2": 20.552,
+        "S1": 20.055,
+        "S3": 13.407,
+        "S4": 33.605
+      },
+      "S5": {
+        "A": 21.416,
+        "B": 12.089,
+        "chance_alone_under_B": 2.009,
+        "D": 10.926,
+        "receiver_country_independent_of_the_bank": 15.867
+      },
+      "pass": {
+        "A": false,
+        "B": false,
+        "D": false
+      }
+    }
+  },
+  "share_in_june_against_share_before": {
+    "receivers_with_20_or_more_earlier_payments": 17212,
+    "slope_through_zero": 0.9714,
+    "correlation": 0.9881,
+    "total_share_before_pct_points": 1409.7,
+    "ratio_of_total_shares": 0.9788
+  }
+}

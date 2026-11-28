@@ -109,3 +109,26 @@ tests ran; the results are in `final_round_results_20261128.md`.
 - **Pass mark:** M1 or M2 is at least twice its chance value for slow pairs in May, June and July, and below
   1.5 times for fast pairs.
 - **Also reported:** the typical error of the pair's earlier median duration, for short and long durations.
+
+## V11. The receiver's country is drawn for the beneficiary's bank itself
+
+Added on 28 November 2026 after T1 to T8 had run and before any version 11 file was generated.
+
+- **Why.** T1 measured that a bank's busiest earlier receiver gets 17.0% of the bank's July payments and its
+  ten busiest 41.7%. Version 10 gives 10.2% and 30.5% in its three runs. Version 10 draws the receiver's
+  country from the sender's country and the country of the beneficiary's bank, and then an account of that
+  bank, customer type and country. A bank's own mix of receiver countries is lost in the first of these two
+  draws.
+- **Change.** For a sender country and a bank with 20 or more payments before July, the receiver's country is
+  drawn from the earlier payments of that sender country to that bank with probability n / (n + 10), where n
+  is their number; otherwise it is drawn as in version 10. Nothing else changes. The parent is the version 10
+  model and the fit uses payments before July only.
+- **Pass mark,** on three files of 10,000,000 payments (seeds 2026, 7 and 42):
+  1. the 26 structural checks pass;
+  2. in July, S3 and S4 lie at most half as far from the file as in version 10 (S3 within 3.4 points of 17.0%,
+     S4 within 5.6 points of 41.7%), and S1 and S2 stay within one point of the file;
+  3. none of the 44 comparisons is worse than in version 10 by more than 0.2 percentage points.
+- **If any part fails,** version 10 stays the reference and the change is reported as rejected.
+- **Withdrawn target.** The earlier target, both country comparisons below one point, cannot be met by any
+  generator: two files drawn from the same rules differ by 2.58 and 2.30 points on those comparisons
+  (`outputs/final_round_20261128/comparison_noise_floor.json`).

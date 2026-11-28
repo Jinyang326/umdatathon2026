@@ -1,0 +1,124 @@
+{
+  "June": {
+    "payments_with_mapped_first_bank": 4047382,
+    "other_currency_payments": 266404,
+    "other_currency_share_pct": 6.582,
+    "pass_a_bank_of_that_currency": 215099,
+    "share_pct": 80.74,
+    "chance_share_pct": 34.66,
+    "difference_points": 46.09,
+    "route_passes_another_zone": {
+      "payments": 3606606,
+      "other_currency": 260919,
+      "pct": 7.23
+    },
+    "route_stays_in_home_zone": {
+      "payments": 440776,
+      "other_currency": 5485,
+      "pct": 1.24
+    },
+    "largest_other_currencies": [
+      [
+        "EUR",
+        149031
+      ],
+      [
+        "USD",
+        68441
+      ],
+      [
+        "GBP",
+        16281
+      ]
+    ],
+    "currency_is_home_currency_of": {
+      "last_bank_country": 153536,
+      "a_middle_bank_country_only": 61563,
+      "no_bank_on_the_route": 51305
+    },
+    "largest_currencies_when_no_bank_matches": [
+      [
+        "EUR",
+        23372
+      ],
+      [
+        "USD",
+        16365
+      ],
+      [
+        "GBP",
+        935
+      ],
+      [
+        "CNY",
+        883
+      ]
+    ],
+    "last_bank_in_another_zone": {
+      "payments": 3411628,
+      "in_last_bank_currency": 153536,
+      "in_first_bank_currency": 3160855
+    }
+  },
+  "July": {
+    "payments_with_mapped_first_bank": 2897152,
+    "other_currency_payments": 191165,
+    "other_currency_share_pct": 6.598,
+    "pass_a_bank_of_that_currency": 154445,
+    "share_pct": 80.79,
+    "chance_share_pct": 34.66,
+    "difference_points": 46.13,
+    "route_passes_another_zone": {
+      "payments": 2581403,
+      "other_currency": 187248,
+      "pct": 7.25
+    },
+    "route_stays_in_home_zone": {
+      "payments": 315749,
+      "other_currency": 3917,
+      "pct": 1.24
+    },
+    "largest_other_currencies": [
+      [
+        "EUR",
+        107345
+      ],
+      [
+        "USD",
+        48838
+      ],
+      [
+        "GBP",
+        11787
+      ]
+    ],
+    "currency_is_home_currency_of": {
+      "last_bank_country": 110324,
+      "a_middle_bank_country_only": 44121,
+      "no_bank_on_the_route": 36720
+    },
+    "largest_currencies_when_no_bank_matches": [
+      [
+        "EUR",
+        16941
+      ],
+      [
+        "USD",
+        11717
+      ],
+      [
+        "GBP",
+        686
+      ],
+      [
+        "CNY",
+        631
+      ]
+    ],
+    "last_bank_in_another_zone": {
+      "payments": 2441696,
+      "in_last_bank_currency": 110324,
+      "in_first_bank_currency": 2261813
+    }
+  }
+}

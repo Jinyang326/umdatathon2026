@@ -1,0 +1,774 @@
+{
+  "tz_database_version": "2026f",
+  "anchor": "the reference country (US) on New York time",
+  "countries": 102,
+  "15 January 2023": {
+    "shift_equals_a_zone_of_the_country": 100,
+    "not_equal": [
+      {
+        "country": "JO",
+        "implied_utc_offset": 2.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "XK",
+        "implied_utc_offset": 1.0,
+        "zone_offsets": []
+      }
+    ]
+  },
+  "15 June 2023": {
+    "shift_equals_a_zone_of_the_country": 50,
+    "not_equal": [
+      {
+        "country": "SG",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          8.0
+        ]
+      },
+      {
+        "country": "CN",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          6.0,
+          8.0
+        ]
+      },
+      {
+        "country": "HK",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          8.0
+        ]
+      },
+      {
+        "country": "JP",
+        "implied_utc_offset": 10.0,
+        "zone_offsets": [
+          9.0
+        ]
+      },
+      {
+        "country": "AU",
+        "implied_utc_offset": 12.0,
+        "zone_offsets": [
+          8.0,
+          8.75,
+          9.5,
+          10.0,
+          10.5
+        ]
+      },
+      {
+        "country": "KR",
+        "implied_utc_offset": 10.0,
+        "zone_offsets": [
+          9.0
+        ]
+      },
+      {
+        "country": "AE",
+        "implied_utc_offset": 5.0,
+        "zone_offsets": [
+          4.0
+        ]
+      },
+      {
+        "country": "SA",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "PA",
+        "implied_utc_offset": -4.0,
+        "zone_offsets": [
+          -5.0
+        ]
+      },
+      {
+        "country": "QA",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "TR",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "MY",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          8.0
+        ]
+      },
+      {
+        "country": "AR",
+        "implied_utc_offset": -2.0,
+        "zone_offsets": [
+          -3.0
+        ]
+      },
+      {
+        "country": "ZA",
+        "implied_utc_offset": 3.0,
+        "zone_offsets": [
+          2.0
+        ]
+      },
+      {
+        "country": "KY",
+        "implied_utc_offset": -4.0,
+        "zone_offsets": [
+          -5.0
+        ]
+      },
+      {
+        "country": "TW",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          8.0
+        ]
+      },
+      {
+        "country": "BH",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "VN",
+        "implied_utc_offset": 8.0,
+        "zone_offsets": [
+          7.0
+        ]
+      },
+      {
+        "country": "MQ",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "CO",
+        "implied_utc_offset": -4.0,
+        "zone_offsets": [
+          -5.0
+        ]
+      },
+      {
+        "country": "BW",
+        "implied_utc_offset": 3.0,
+        "zone_offsets": [
+          2.0
+        ]
+      },
+      {
+        "country": "CL",
+        "implied_utc_offset": -2.0,
+        "zone_offsets": [
+          -6.0,
+          -4.0,
+          -3.0
+        ]
+      },
+      {
+        "country": "BB",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "KZ",
+        "implied_utc_offset": 7.0,
+        "zone_offsets": [
+          5.0,
+          6.0
+        ]
+      },
+      {
+        "country": "BD",
+        "implied_utc_offset": 7.0,
+        "zone_offsets": [
+          6.0
+        ]
+      },
+      {
+        "country": "MU",
+        "implied_utc_offset": 5.0,
+        "zone_offsets": [
+          4.0
+        ]
+      },
+      {
+        "country": "KW",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "GT",
+        "implied_utc_offset": -5.0,
+        "zone_offsets": [
+          -6.0
+        ]
+      },
+      {
+        "country": "CK",
+        "implied_utc_offset": -9.0,
+        "zone_offsets": [
+          -10.0
+        ]
+      },
+      {
+        "country": "NZ",
+        "implied_utc_offset": 14.0,
+        "zone_offsets": [
+          12.0,
+          12.75
+        ]
+      },
+      {
+        "country": "MO",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          8.0
+        ]
+      },
+      {
+        "country": "SN",
+        "implied_utc_offset": 1.0,
+        "zone_offsets": [
+          0.0
+        ]
+      },
+      {
+        "country": "PR",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "PY",
+        "implied_utc_offset": -2.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "KH",
+        "implied_utc_offset": 8.0,
+        "zone_offsets": [
+          7.0
+        ]
+      },
+      {
+        "country": "IQ",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "EC",
+        "implied_utc_offset": -4.0,
+        "zone_offsets": [
+          -6.0,
+          -5.0
+        ]
+      },
+      {
+        "country": "SX",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "UG",
+        "implied_utc_offset": 4.0,
+        "zone_offsets": [
+          3.0
+        ]
+      },
+      {
+        "country": "IS",
+        "implied_utc_offset": 1.0,
+        "zone_offsets": [
+          0.0
+        ]
+      },
+      {
+        "country": "TH",
+        "implied_utc_offset": 8.0,
+        "zone_offsets": [
+          7.0
+        ]
+      },
+      {
+        "country": "PH",
+        "implied_utc_offset": 9.0,
+        "zone_offsets": [
+          8.0
+        ]
+      },
+      {
+        "country": "DO",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "LC",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "NG",
+        "implied_utc_offset": 2.0,
+        "zone_offsets": [
+          1.0
+        ]
+      },
+      {
+        "country": "DZ",
+        "implied_utc_offset": 2.0,
+        "zone_offsets": [
+          1.0
+        ]
+      },
+      {
+        "country": "PE",
+        "implied_utc_offset": -4.0,
+        "zone_offsets": [
+          -5.0
+        ]
+      },
+      {
+        "country": "BQ",
+        "implied_utc_offset": -3.0,
+        "zone_offsets": [
+          -4.0
+        ]
+      },
+      {
+        "country": "LA",
+        "implied_utc_offset": 8.0,
+        "zone_offsets": [
+          7.0
+        ]
+      },
+      {
+        "country": "AO",
+        "implied_utc_offset": 2.0,
+        "zone_offsets": [
+          1.0
+        ]
+      },
+      {
+        "country": "XK",
+        "implied_utc_offset": 2.0,
+        "zone_offsets": []
+      },
+      {
+        "country": "OM",
+        "implied_utc_offset": 5.0,
+        "zone_offsets": [
+          4.0
+        ]
+      }
+    ]
+  },
+  "countries_whose_difference_changes_with_the_season": {
+    "count": 61,
+    "fit_january_only": 51,
+    "fit_june_only": 1,
+    "fit_both": 9,
+    "fit_neither": 0,
+    "list": [
+      {
+        "country": "US",
+        "shift": 0,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "SG",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "CN",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "HK",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "JP",
+        "shift": 14,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "AU",
+        "shift": 16,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "KR",
+        "shift": 14,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "AE",
+        "shift": 9,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "SA",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "RU",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "UA",
+        "shift": 7,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "PA",
+        "shift": 0,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "QA",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "TR",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "MY",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "IN",
+        "shift": 10,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "AR",
+        "shift": 2,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "ZA",
+        "shift": 7,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "KY",
+        "shift": 0,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "TW",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "BH",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "VN",
+        "shift": 12,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "MQ",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "CO",
+        "shift": 0,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "BW",
+        "shift": 7,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "CL",
+        "shift": 2,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "BB",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "KZ",
+        "shift": 11,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "BD",
+        "shift": 11,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "MU",
+        "shift": 9,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "BR",
+        "shift": 2,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "MX",
+        "shift": -1,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "KW",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "GT",
+        "shift": -1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "CK",
+        "shift": -5,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "LK",
+        "shift": 10,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "NZ",
+        "shift": 18,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "MO",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "SN",
+        "shift": 5,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "PR",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "PY",
+        "shift": 2,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "KH",
+        "shift": 12,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "IQ",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "EC",
+        "shift": 0,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "SX",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "UG",
+        "shift": 8,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "ID",
+        "shift": 12,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "IS",
+        "shift": 5,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "TH",
+        "shift": 12,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "PH",
+        "shift": 13,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "DO",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "LC",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "NG",
+        "shift": 6,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "DZ",
+        "shift": 6,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "PE",
+        "shift": 0,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "BQ",
+        "shift": 1,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "LA",
+        "shift": 12,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "AO",
+        "shift": 6,
+        "fits_january": true,
+        "fits_june": false
+      },
+      {
+        "country": "MM",
+        "shift": 11,
+        "fits_january": true,
+        "fits_june": true
+      },
+      {
+        "country": "JO",
+        "shift": 7,
+        "fits_january": false,
+        "fits_june": true
+      },
+      {
+        "country": "OM",
+        "shift": 9,
+        "fits_january": true,
+        "fits_june": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "May (16 to 31)": {
+    "fast pairs": {
+      "payments": 320178,
+      "median_duration_seconds": 24.0,
+      "M1_whole_minute_durations_pct": 0.178,
+      "M1_times_chance": 0.11,
+      "M2_ends_in_first_minute_after_a_five_minute_mark_pct": 20.133,
+      "M2_times_chance": 1.007,
+      "ends_exactly_on_a_whole_minute_pct": 1.648,
+      "ends_in_first_minute_of_an_hour_pct": 1.697,
+      "typical_error_of_earlier_median_seconds": 4.0,
+      "typical_error_as_share_of_median_pct": 18.8
+    },
+    "slow pairs": {
+      "payments": 238587,
+      "median_duration_seconds": 1014.0,
+      "M1_whole_minute_durations_pct": 1.591,
+      "M1_times_chance": 0.95,
+      "M2_ends_in_first_minute_after_a_five_minute_mark_pct": 20.166,
+      "M2_times_chance": 1.008,
+      "ends_exactly_on_a_whole_minute_pct": 1.645,
+      "ends_in_first_minute_of_an_hour_pct": 1.708,
+      "typical_error_of_earlier_median_seconds": 4.0,
+      "typical_error_as_share_of_median_pct": 0.4
+    }
+  },
+  "June": {
+    "fast pairs": {
+      "payments": 1024928,
+      "median_duration_seconds": 24.0,
+      "M1_whole_minute_durations_pct": 0.185,
+      "M1_times_chance": 0.11,
+      "M2_ends_in_first_minute_after_a_five_minute_mark_pct": 19.996,
+      "M2_times_chance": 1.0,
+      "ends_exactly_on_a_whole_minute_pct": 1.66,
+      "ends_in_first_minute_of_an_hour_pct": 1.686,
+      "typical_error_of_earlier_median_seconds": 4.0,
+      "typical_error_as_share_of_median_pct": 18.4
+    },
+    "slow pairs": {
+      "payments": 660705,
+      "median_duration_seconds": 1034.0,
+      "M1_whole_minute_durations_pct": 1.581,
+      "M1_times_chance": 0.95,
+      "M2_ends_in_first_minute_after_a_five_minute_mark_pct": 19.947,
+      "M2_times_chance": 0.997,
+      "ends_exactly_on_a_whole_minute_pct": 1.651,
+      "ends_in_first_minute_of_an_hour_pct": 1.673,
+      "typical_error_of_earlier_median_seconds": 4.0,
+      "typical_error_as_share_of_median_pct": 0.4
+    }
+  },
+  "July": {
+    "fast pairs": {
+      "payments": 887857,
+      "median_duration_seconds": 25.0,
+      "M1_whole_minute_durations_pct": 0.175,
+      "M1_times_chance": 0.1,
+      "M2_ends_in_first_minute_after_a_five_minute_mark_pct": 20.004,
+      "M2_times_chance": 1.0,
+      "ends_exactly_on_a_whole_minute_pct": 1.67,
+      "ends_in_first_minute_of_an_hour_pct": 1.644,
+      "typical_error_of_earlier_median_seconds": 4.0,
+      "typical_error_as_share_of_median_pct": 18.2
+    },
+    "slow pairs": {
+      "payments": 545367,
+      "median_duration_seconds": 1092.0,
+      "M1_whole_minute_durations_pct": 1.615,
+      "M1_times_chance": 0.97,
+      "M2_ends_in_first_minute_after_a_five_minute_mark_pct": 19.995,
+      "M2_times_chance": 1.0,
+      "ends_exactly_on_a_whole_minute_pct": 1.656,
+      "ends_in_first_minute_of_an_hour_pct": 1.667,
+      "typical_error_of_earlier_median_seconds": 4.0,
+      "typical_error_as_share_of_median_pct": 0.4
+    }
+  },
+  "last_digit_of_durations_of_100_seconds_or_more_pct": {
+    "0": 10.07,
+    "1": 10.01,
+    "2": 9.97,
+    "3": 9.98,
+    "4": 9.97,
+    "5": 9.96,
+    "6": 9.98,
+    "7": 10.03,
+    "8": 10.01,
+    "9": 10.0
+  },
+  "completion_second_of_the_minute_long_durations": {
+    "lowest_pct": 1.649,
+    "highest_pct": 1.682,
+    "even_pct": 1.667
+  }
+}

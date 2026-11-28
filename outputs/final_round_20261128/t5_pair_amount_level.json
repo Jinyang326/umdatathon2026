@@ -1,0 +1,44 @@
+{
+  "June": {
+    "all_payments": {
+      "payments": 4031682,
+      "explained_expected_amount_pct": 34.95,
+      "explained_with_sender_bank_pct": 38.02
+    },
+    "payments_to_an_earlier_payee": 626342,
+    "mean_earlier_payments_of_the_pair": 12.61,
+    "median_earlier_payments_of_the_pair": 2.0,
+    "explained_base_pct": 34.37,
+    "explained_with_pair_level_pct": -0.24,
+    "explained_with_shrunk_pair_level_pct": 28.21,
+    "rise_points": -34.61,
+    "rise_points_shrunk": -6.16,
+    "correlation_of_distance_with_pair_level": 0.0032,
+    "pairs_with_five_or_more_earlier_payments": {
+      "payments": 202828,
+      "left_over_base": 0.7755,
+      "left_over_with_pair_level": 0.8428
+    }
+  },
+  "July": {
+    "all_payments": {
+      "payments": 2893513,
+      "explained_expected_amount_pct": 35.18,
+      "explained_with_sender_bank_pct": 38.33
+    },
+    "payments_to_an_earlier_payee": 611605,
+    "mean_earlier_payments_of_the_pair": 21.63,
+    "median_earlier_payments_of_the_pair": 3.0,
+    "explained_base_pct": 34.71,
+    "explained_with_pair_level_pct": 2.95,
+    "explained_with_shrunk_pair_level_pct": 28.69,
+    "rise_points": -31.76,
+    "rise_points_shrunk": -6.02,
+    "correlation_of_distance_with_pair_level": -0.0008,
+    "pairs_with_five_or_more_earlier_payments": {
+      "payments": 235725,
+      "left_over_base": 0.7749,
+      "left_over_with_pair_level": 0.8377
+    }
+  }
+}

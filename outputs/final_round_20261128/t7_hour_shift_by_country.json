@@ -1,0 +1,3101 @@
+{
+  "reference_country": "US",
+  "countries": 102,
+  "stable_countries": 102,
+  "stable_pct": 100.0,
+  "reference_quietest_days_utc": [
+    "Sat",
+    "Sun"
+  ],
+  "reference_busiest_hour_utc": 23,
+  "reference_share_on_two_quietest_days_pct": 12.59,
+  "afternoon_not_busier_than_night": {
+    "before_shift": 20,
+    "after_shift": 0
+  },
+  "shift_hours_count": {
+    "-5": 1,
+    "-1": 2,
+    "0": 8,
+    "1": 8,
+    "2": 4,
+    "5": 7,
+    "6": 26,
+    "7": 14,
+    "8": 8,
+    "9": 3,
+    "10": 2,
+    "11": 3,
+    "12": 5,
+    "13": 7,
+    "14": 2,
+    "16": 1,
+    "18": 1
+  },
+  "quietest_days_after_shift_count": {
+    "Sat-Sun": 102
+  },
+  "lowest_match": 0.884,
+  "per_country": [
+    {
+      "country": "US",
+      "payments": 1581563,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CH",
+      "payments": 785903,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.996,
+        0.995,
+        0.993
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "GB",
+      "payments": 662252,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.996,
+        0.995,
+        0.994
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "FR",
+      "payments": 538477,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.995,
+        0.995,
+        0.993
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "DE",
+      "payments": 509096,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.996,
+        0.995,
+        0.994
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SG",
+      "payments": 392987,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.993,
+        0.992,
+        0.993
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CN",
+      "payments": 341599,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.994,
+        0.992,
+        0.991
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IT",
+      "payments": 298435,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.995,
+        0.994,
+        0.992
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BE",
+      "payments": 295799,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.995,
+        0.994,
+        0.991
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LU",
+      "payments": 289965,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.995,
+        0.995,
+        0.992
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "NL",
+      "payments": 210504,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.994,
+        0.993,
+        0.99
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "HK",
+      "payments": 209793,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.991,
+        0.991,
+        0.992
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "JP",
+      "payments": 193213,
+      "shift_hours_may_june_july": [
+        14,
+        14,
+        14
+      ],
+      "match_may_june_july": [
+        0.992,
+        0.989,
+        0.991
+      ],
+      "shift_all_months": 14,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "AU",
+      "payments": 183204,
+      "shift_hours_may_june_july": [
+        16,
+        16,
+        16
+      ],
+      "match_may_june_july": [
+        0.991,
+        0.988,
+        0.991
+      ],
+      "shift_all_months": 16,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IM",
+      "payments": 180077,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.991,
+        0.99,
+        0.989
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "FI",
+      "payments": 153190,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.975,
+        0.98,
+        0.977
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "ES",
+      "payments": 151472,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.993,
+        0.993,
+        0.989
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CA",
+      "payments": 124446,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.996,
+        0.997,
+        0.995
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "KR",
+      "payments": 119491,
+      "shift_hours_may_june_july": [
+        14,
+        14,
+        14
+      ],
+      "match_may_june_july": [
+        0.989,
+        0.989,
+        0.99
+      ],
+      "shift_all_months": 14,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "AT",
+      "payments": 107028,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.992,
+        0.993,
+        0.99
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "AE",
+      "payments": 106543,
+      "shift_hours_may_june_july": [
+        9,
+        9,
+        9
+      ],
+      "match_may_june_july": [
+        0.991,
+        0.991,
+        0.986
+      ],
+      "shift_all_months": 9,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SA",
+      "payments": 102805,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.992,
+        0.993,
+        0.987
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "RU",
+      "payments": 87916,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.99,
+        0.99,
+        0.989
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "UA",
+      "payments": 72939,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.962,
+        0.966,
+        0.974
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IE",
+      "payments": 69821,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.988,
+        0.988,
+        0.984
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PA",
+      "payments": 68077,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.984,
+        0.983,
+        0.983
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "DK",
+      "payments": 67659,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.991,
+        0.991,
+        0.987
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "QA",
+      "payments": 65441,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.982,
+        0.984,
+        0.982
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LI",
+      "payments": 58547,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.983,
+        0.986,
+        0.977
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "TR",
+      "payments": 57961,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.99,
+        0.992,
+        0.987
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MY",
+      "payments": 56542,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.977,
+        0.98,
+        0.979
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IN",
+      "payments": 55544,
+      "shift_hours_may_june_july": [
+        10,
+        10,
+        10
+      ],
+      "match_may_june_july": [
+        0.958,
+        0.955,
+        0.949
+      ],
+      "shift_all_months": 10,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "JE",
+      "payments": 50897,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.984,
+        0.988,
+        0.986
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "AR",
+      "payments": 50439,
+      "shift_hours_may_june_july": [
+        2,
+        2,
+        2
+      ],
+      "match_may_june_july": [
+        0.985,
+        0.989,
+        0.98
+      ],
+      "shift_all_months": 2,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IL",
+      "payments": 50356,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.982,
+        0.985,
+        0.983
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MC",
+      "payments": 49229,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.989,
+        0.989,
+        0.981
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "ZA",
+      "payments": 47652,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.989,
+        0.988,
+        0.982
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "KY",
+      "payments": 44353,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.987,
+        0.987,
+        0.983
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PL",
+      "payments": 43847,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.979,
+        0.982,
+        0.984
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CZ",
+      "payments": 42905,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.986,
+        0.989,
+        0.986
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "TW",
+      "payments": 40840,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.975,
+        0.981,
+        0.98
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CY",
+      "payments": 40768,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.98,
+        0.982,
+        0.974
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MT",
+      "payments": 40055,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.981,
+        0.986,
+        0.98
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SE",
+      "payments": 39538,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.985,
+        0.985,
+        0.971
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BH",
+      "payments": 38402,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.982,
+        0.984,
+        0.98
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "HU",
+      "payments": 36804,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.985,
+        0.988,
+        0.973
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BS",
+      "payments": 36615,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.988,
+        0.991,
+        0.979
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "RO",
+      "payments": 32780,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.986,
+        0.984,
+        0.982
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "VN",
+      "payments": 32430,
+      "shift_hours_may_june_july": [
+        12,
+        12,
+        12
+      ],
+      "match_may_june_july": [
+        0.979,
+        0.988,
+        0.98
+      ],
+      "shift_all_months": 12,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MQ",
+      "payments": 32051,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.981,
+        0.976,
+        0.975
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CO",
+      "payments": 31980,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.983,
+        0.989,
+        0.98
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BW",
+      "payments": 30141,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.976,
+        0.981,
+        0.971
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CL",
+      "payments": 29463,
+      "shift_hours_may_june_july": [
+        2,
+        2,
+        2
+      ],
+      "match_may_june_july": [
+        0.986,
+        0.984,
+        0.981
+      ],
+      "shift_all_months": 2,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "AL",
+      "payments": 27485,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.971,
+        0.974,
+        0.954
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BB",
+      "payments": 26277,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.977,
+        0.978,
+        0.966
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "KZ",
+      "payments": 25337,
+      "shift_hours_may_june_july": [
+        11,
+        11,
+        11
+      ],
+      "match_may_june_july": [
+        0.977,
+        0.98,
+        0.973
+      ],
+      "shift_all_months": 11,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "NO",
+      "payments": 25094,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.974,
+        0.978,
+        0.97
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SI",
+      "payments": 24095,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.977,
+        0.971,
+        0.961
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BD",
+      "payments": 23906,
+      "shift_hours_may_june_july": [
+        11,
+        11,
+        11
+      ],
+      "match_may_june_july": [
+        0.98,
+        0.982,
+        0.978
+      ],
+      "shift_all_months": 11,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MU",
+      "payments": 23854,
+      "shift_hours_may_june_july": [
+        9,
+        9,
+        9
+      ],
+      "match_may_june_july": [
+        0.964,
+        0.961,
+        0.961
+      ],
+      "shift_all_months": 9,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BR",
+      "payments": 21506,
+      "shift_hours_may_june_july": [
+        2,
+        2,
+        2
+      ],
+      "match_may_june_july": [
+        0.972,
+        0.978,
+        0.969
+      ],
+      "shift_all_months": 2,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MX",
+      "payments": 21108,
+      "shift_hours_may_june_july": [
+        -1,
+        -1,
+        -1
+      ],
+      "match_may_june_july": [
+        0.974,
+        0.986,
+        0.969
+      ],
+      "shift_all_months": -1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LT",
+      "payments": 19815,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.978,
+        0.978,
+        0.971
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "KW",
+      "payments": 19295,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.956,
+        0.965,
+        0.948
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "GT",
+      "payments": 18244,
+      "shift_hours_may_june_july": [
+        -1,
+        -1,
+        -1
+      ],
+      "match_may_june_july": [
+        0.978,
+        0.977,
+        0.959
+      ],
+      "shift_all_months": -1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "CK",
+      "payments": 17235,
+      "shift_hours_may_june_july": [
+        -5,
+        -5,
+        -5
+      ],
+      "match_may_june_july": [
+        0.94,
+        0.943,
+        0.922
+      ],
+      "shift_all_months": -5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PT",
+      "payments": 16855,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.97,
+        0.974,
+        0.963
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LK",
+      "payments": 15697,
+      "shift_hours_may_june_july": [
+        10,
+        10,
+        10
+      ],
+      "match_may_june_july": [
+        0.933,
+        0.947,
+        0.925
+      ],
+      "shift_all_months": 10,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LB",
+      "payments": 14840,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.966,
+        0.965,
+        0.945
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "NZ",
+      "payments": 14345,
+      "shift_hours_may_june_july": [
+        18,
+        18,
+        18
+      ],
+      "match_may_june_july": [
+        0.962,
+        0.965,
+        0.943
+      ],
+      "shift_all_months": 18,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MO",
+      "payments": 14012,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.956,
+        0.963,
+        0.949
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SN",
+      "payments": 13651,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.958,
+        0.977,
+        0.961
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PR",
+      "payments": 13566,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.955,
+        0.966,
+        0.945
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PY",
+      "payments": 13387,
+      "shift_hours_may_june_july": [
+        2,
+        2,
+        2
+      ],
+      "match_may_june_july": [
+        0.962,
+        0.975,
+        0.955
+      ],
+      "shift_all_months": 2,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "KH",
+      "payments": 12627,
+      "shift_hours_may_june_july": [
+        12,
+        12,
+        12
+      ],
+      "match_may_june_july": [
+        0.955,
+        0.96,
+        0.947
+      ],
+      "shift_all_months": 12,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IQ",
+      "payments": 12405,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.955,
+        0.963,
+        0.956
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "EC",
+      "payments": 11855,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.965,
+        0.97,
+        0.945
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SX",
+      "payments": 11782,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.951,
+        0.955,
+        0.933
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "UG",
+      "payments": 11304,
+      "shift_hours_may_june_july": [
+        8,
+        8,
+        8
+      ],
+      "match_may_june_july": [
+        0.948,
+        0.957,
+        0.945
+      ],
+      "shift_all_months": 8,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "ID",
+      "payments": 10880,
+      "shift_hours_may_june_july": [
+        12,
+        12,
+        12
+      ],
+      "match_may_june_july": [
+        0.957,
+        0.967,
+        0.95
+      ],
+      "shift_all_months": 12,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "IS",
+      "payments": 10703,
+      "shift_hours_may_june_july": [
+        5,
+        5,
+        5
+      ],
+      "match_may_june_july": [
+        0.954,
+        0.966,
+        0.951
+      ],
+      "shift_all_months": 5,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "EG",
+      "payments": 10663,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.95,
+        0.958,
+        0.937
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BG",
+      "payments": 10481,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.954,
+        0.958,
+        0.934
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LV",
+      "payments": 10340,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.953,
+        0.956,
+        0.933
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "TH",
+      "payments": 10195,
+      "shift_hours_may_june_july": [
+        12,
+        12,
+        12
+      ],
+      "match_may_june_july": [
+        0.939,
+        0.95,
+        0.913
+      ],
+      "shift_all_months": 12,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "HR",
+      "payments": 10064,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.953,
+        0.963,
+        0.938
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PH",
+      "payments": 9808,
+      "shift_hours_may_june_july": [
+        13,
+        13,
+        13
+      ],
+      "match_may_june_july": [
+        0.95,
+        0.957,
+        0.949
+      ],
+      "shift_all_months": 13,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BM",
+      "payments": 9555,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.924,
+        0.952,
+        0.933
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "DO",
+      "payments": 9343,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.952,
+        0.954,
+        0.938
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LC",
+      "payments": 9027,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.94,
+        0.955,
+        0.932
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "NG",
+      "payments": 8906,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.933,
+        0.943,
+        0.93
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "DZ",
+      "payments": 8666,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.946,
+        0.965,
+        0.928
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "PE",
+      "payments": 8535,
+      "shift_hours_may_june_july": [
+        0,
+        0,
+        0
+      ],
+      "match_may_june_july": [
+        0.944,
+        0.948,
+        0.945
+      ],
+      "shift_all_months": 0,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "BQ",
+      "payments": 8311,
+      "shift_hours_may_june_july": [
+        1,
+        1,
+        1
+      ],
+      "match_may_june_july": [
+        0.947,
+        0.963,
+        0.947
+      ],
+      "shift_all_months": 1,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "GR",
+      "payments": 8117,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.945,
+        0.964,
+        0.926
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "SK",
+      "payments": 8065,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.934,
+        0.943,
+        0.925
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "LA",
+      "payments": 8055,
+      "shift_hours_may_june_july": [
+        12,
+        12,
+        12
+      ],
+      "match_may_june_july": [
+        0.943,
+        0.942,
+        0.919
+      ],
+      "shift_all_months": 12,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "AO",
+      "payments": 7803,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.929,
+        0.953,
+        0.916
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "MM",
+      "payments": 7695,
+      "shift_hours_may_june_july": [
+        11,
+        12,
+        12
+      ],
+      "match_may_june_july": [
+        0.912,
+        0.922,
+        0.884
+      ],
+      "shift_all_months": 11,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "JO",
+      "payments": 7555,
+      "shift_hours_may_june_july": [
+        7,
+        7,
+        7
+      ],
+      "match_may_june_july": [
+        0.931,
+        0.957,
+        0.916
+      ],
+      "shift_all_months": 7,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "XK",
+      "payments": 7448,
+      "shift_hours_may_june_july": [
+        6,
+        6,
+        6
+      ],
+      "match_may_june_july": [
+        0.938,
+        0.953,
+        0.929
+      ],
+      "shift_all_months": 6,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "country": "OM",
+      "payments": 7365,
+      "shift_hours_may_june_july": [
+        9,
+        9,
+        9
+      ],
+      "match_may_june_july": [
+        0.936,
+        0.939,
+        0.891
+      ],
+      "shift_all_months": 9,
+      "quietest_days_after_shift": [
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ],
+        [
+          "Sat",
+          "Sun"
+        ]
+      ],
+      "stable": true
+    }
+  ]
+}

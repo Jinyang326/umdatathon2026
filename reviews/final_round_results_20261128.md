@@ -1,0 +1,289 @@
+# Final-round test results (28 November 2026)
+
+The test cards are in [`final_round_test_cards_20261128.md`](final_round_test_cards_20261128.md). Cards T1 to T8
+were committed before any test ran (commit `62347f8`). The scripts are in
+[`scripts/final_round_20261128/`](../scripts/final_round_20261128/) and the aggregate results in
+[`outputs/final_round_20261128/`](../outputs/final_round_20261128/). Figures use payments without an anomaly
+label unless a label is named. June and July were both seen during the preliminary round, so a pass means that
+a rule written down first also holds on later payments.
+
+## How each gap ends
+
+| # | Gap | Test | Result | The gap ends as |
+|---|---|---|---|---|
+| 1 | Who pays whom | T1 | None of the three ways of drawing the receiver passes | Stated limit, with four measured facts and one change to the generator (card V11) |
+| 2 | Covered routes on new bank pairs | T2a | Rejected: the difference has the opposite sign | Rejected hypothesis |
+| 2 | | T2b | Not passed | Stated limit: only the start bank's own Covered share tells anything |
+| 3 | Weekly volume targets | none | No order found (preliminary round) | Stated limit |
+| 4 | Scam victims | T4 | Name rule rejected; victim activity measured | Rejected hypothesis and a new finding for R014 |
+| 5 | Amounts | T5 | Rejected | Rejected hypothesis; the rest of the amount is a fresh random draw |
+| 6 | Currency | T6 | Passed | New rule, added to R018 and R021 |
+| 7 | Time | T7 | Passed | New rule, added to R013 |
+| 8 | Duration | T8 | Rejected | Rejected hypothesis; R015 holds |
+| 9 | Recalls | none | The file records no reason or outcome | Stated limit |
+
+## T6 (gap 6). Another currency is nearly always the currency of a country on the route: passed
+
+| | June | July |
+|---|---|---|
+| Payments in a currency other than the home currency of the first bank's country | 266,404 (6.58%) | 191,165 (6.60%) |
+| Their route passes a bank in a country with that currency | 80.74% | 80.79% |
+| The same share when routes are swapped at random (same first-bank country, same number of banks) | 34.66% | 34.66% |
+| Difference (pass mark: 10 points or more) | 46.09 points | 46.13 points |
+
+Second step of the card. A route that passes a country with another home currency carries another currency
+in 7.23% of June payments and 7.25% of July payments. A route that stays among countries with the first
+bank's home currency does so in 1.24% in both months.
+
+Which bank carries the currency (reported after the pass mark was met):
+
+| The payment's currency is the home currency of | June | July |
+|---|---|---|
+| the last bank's country | 153,536 (57.6%) | 110,324 (57.7%) |
+| a bank in the middle of the route only | 61,563 (23.1%) | 44,121 (23.1%) |
+| no bank on the route | 51,305 (19.3%) | 36,720 (19.2%) |
+
+When no bank matches, the currency is the euro (23,372 in June) or the US dollar (16,365) in 77% of cases.
+When the last bank is in a country with another home currency, the payment is still in the first bank's
+currency 92.6% of the time.
+
+## T7 (gap 7). One whole-hour shift for each country, and the same two quiet days: passed
+
+- 102 sender-bank countries qualify. The largest is the United States.
+- For 102 of 102 countries, the shift found in May is within one hour of the shifts found in June and in July,
+  and the two quietest days after the shift are the same in the three months (pass mark: 90%).
+- The lowest match between a shifted country profile and the United States profile is 0.884 (1 is identical).
+- Before the shift, 12:00 to 18:00 is not busier than 00:00 to 06:00 in 20 countries. After the shift, in none.
+- After the shift, the two quietest days are Saturday and Sunday in every country, as in the United States.
+- The shifts run from 5 hours behind the United States to 18 hours ahead.
+
+Added after the result (`t7b_shift_against_time_zones.py`): the shifts were compared with the time zones of
+each country in the IANA time zone database (version 2026f, installed with the operating system), with the
+United States on New York time. The database is used to read the result, not as data.
+
+| Offsets taken on | Countries whose shift equals a time zone of the country |
+|---|---|
+| 15 January 2023 | 100 of 102 |
+| 15 June 2023 | 50 of 102 |
+
+For 61 countries the difference from New York changes with the season. 51 fit January only, 1 fits June only,
+9 fit both. The file runs from 30 April to 31 July 2023, yet its hours follow the January offsets: daylight
+saving time is not applied. The two countries that do not fit January are Jordan (one hour off) and Kosovo
+(no entry in the database's country list).
+
+## T5 (gap 5). A pair of sender and receiver has no amount level of its own: rejected
+
+| On payments to an earlier payee | June | July |
+|---|---|---|
+| Payments | 626,342 | 611,605 |
+| Variation explained by the expected amount and the sender's bank | 34.37% | 34.71% |
+| With the pair's own level added | -0.24% | 2.95% |
+| With the pair's level shrunk towards zero | 28.21% | 28.69% |
+| Correlation between a payment's distance from its expected amount and its pair's earlier level | 0.003 | -0.001 |
+
+The pass mark was a rise of five percentage points. The share explained falls instead. On all payments the
+script reproduces R006: 35.18% and 38.33% in July. The part of an amount that the rules do not explain is drawn
+again for every payment, also between the same two accounts.
+
+## T8 (gap 8). Durations at slow bank pairs do not bunch: rejected
+
+| | Slow pairs, 16 to 31 May | June | July | Fast pairs, July |
+|---|---|---|---|---|
+| Payments | 238,587 | 660,705 | 545,367 | 887,857 |
+| Durations that are whole minutes, as a multiple of chance | 0.95 | 0.95 | 0.97 | 0.10 |
+| Completion in the first minute after a five-minute mark, as a multiple of chance | 1.01 | 1.00 | 1.00 | 1.00 |
+| Typical distance from the pair's earlier median duration | 4 seconds | 4 seconds | 4 seconds | 4 seconds |
+
+The pass mark was twice chance. Slow pairs do not process in batches. A slow pair takes its own fixed time,
+and a payment differs from that time by about 4 seconds (0.4% of the median for slow pairs, 18% for fast
+pairs). May has no earlier month in the file, so its test uses 16 to 31 May with the days before as history.
+
+## T4 (gap 4). Account replacement scams: the name rule is rejected; victims are as active as a random payment's sender
+
+First check of the card. Among 567,583 receiver accounts with two or more payments, the beneficiary text
+after the account line is the same every time for 0.44%. The name key is the same every time for 10.19% of
+these accounts (1.75% of their payments). Names and addresses are written again for every payment, so the file
+cannot show a payee whose name is kept while the account changes.
+
+| | May | June | July |
+|---|---|---|---|
+| Account replacement scam payments | 194 | 252 | 203 |
+| To an account the sender paid before | 0 | 0 | 0 |
+| Name key equal to that of an earlier payee with another account | 0 | 2 (0.79%) | 3 (1.48%) |
+| Same match among the senders' ordinary payments to a new account | 15.09% | 17.24% | 17.88% |
+
+The pass mark was 90% or more. The control is counted by payment, so senders with long histories weigh most in
+it; it is not a like-for-like rate. The rule is rejected either way.
+
+Victim activity: the number of ordinary payments the victim's account made before the day of the scam payment.
+
+| Scam type, sender type | Scam payments | Victims' median | A random account of that type | The sender of a random payment of that type |
+|---|---|---|---|---|
+| Account replacement, individual | 141 | 20 | 1 | 23 |
+| Account replacement, business | 508 | 134 | 2 | 180 |
+| CEO scam, business | 945 | 35 | 2 | 167 |
+| Romance scam, individual | 2,476 | 1 | 1 | 24 |
+
+- Account replacement scams fall on senders in proportion to the payments they make. This is what one would
+  see if an ordinary payment were taken and its receiver account replaced.
+- CEO scam victims lie between the two reference draws.
+- 1,685 of the 2,476 romance scam payments come from accounts with no ordinary payment in the file.
+
+## T2a (gap 2). Bank pairs with a direct link are Covered more often, not less: rejected
+
+| New bank pairs | June | July |
+|---|---|---|
+| New pairs, of which Covered | 191,551, 4,727 | 95,890, 1,979 |
+| Covered share with an earlier two-bank route in the same direction | 3.12% (73,076 pairs) | 2.46% (44,508 pairs) |
+| Covered share without one | 2.06% (118,475 pairs) | 1.72% (51,382 pairs) |
+| Difference | +1.06 points | +0.74 points |
+| Middle 95% of 999 shuffles inside each country pair | -0.04 to +0.22 | +0.03 to +0.36 |
+
+The rule on the card predicted fewer Covered pairs where the two end banks already pay each other directly.
+The file shows more, in both months and in either direction (+0.89 and +0.61 points). The rule is rejected.
+
+## T2b (gap 2). One Covered tendency for each bank: not passed
+
+| | June (fitted on 16 to 31 May) | July (fitted on June) |
+|---|---|---|
+| Card model, tendencies as they are: expected against observed Covered pairs | 4,853 against 4,727 | 2,012 against 1,979 |
+| Groups of ten inside the 95% range (pass mark: nine) | 1 | 2 |
+| Same model on the logit scale (added, not on the card): expected against observed | 4,690 against 4,727 | 1,931 against 1,979 |
+| Groups of ten inside the 95% range | 5 | 9 |
+| Covered pairs among the 1% with the highest predicted chance (logit scale) | 483 of 1,916 | 222 of 959 |
+
+What the fit shows:
+
+- The start bank's tendency carries the signal (fitted weight 0.89 and 0.95 on the logit scale). The end
+  bank's tendency adds nothing once the start bank is known (-0.03 and 0.00).
+- In July, new pairs of a start bank with an earlier Covered share below 2% are Covered 0.77% of the time;
+  with a share of 15% or more, 16.79%.
+- Covered pairs are the busier pairs. Before June, 2.73% of pairs used once are Covered, and 20.85% of pairs
+  used 30 times or more. Busy pairs are seen early, so new pairs are Covered less often than the same bank's
+  earlier pairs (2.06% against 3.72% in July).
+
+Beyond the start bank's own share, nothing tested tells which new pairs are Covered.
+
+## T1 (gap 1). The receiver at the beneficiary's bank: none of the three mechanisms passes
+
+A: every earlier receiver of the bank equally likely. B: in proportion to earlier payments received.
+D: with a fitted probability one of the sender's own earlier payees at that bank, otherwise B.
+
+| July, 2,847,043 payments | File | A | B | D |
+|---|---|---|---|---|
+| S1: to a payee the sender paid before | 21.26% | 0.89% | 11.03% | 19.62% |
+| S2: to an account not seen before at that bank | 22.64% | 27.26% | 27.26% | 24.59% |
+| S3: to the bank's busiest earlier receiver | 17.00% | 0.17% | 12.45% | 12.86% |
+| S4: to the bank's ten busiest earlier receivers | 41.72% | 1.46% | 31.01% | 32.11% |
+| S5: sender country against receiver country, distance in points | | 21.42 | 12.21 | 11.03 |
+
+| June, 3,909,161 payments | File | A | B | D |
+|---|---|---|---|---|
+| S1 | 15.90% | 0.92% | 8.01% | 14.59% |
+| S2 | 27.07% | 32.12% | 32.12% | 29.79% |
+| S3 | 16.91% | 0.32% | 11.86% | 12.20% |
+| S4 | 41.43% | 2.52% | 29.52% | 30.46% |
+| S5 | | 19.32 | 12.07 | 11.19 |
+
+Pass mark: S1, S3 and S4 within one point and S5 below one point. No mechanism meets it. Using the test
+month's own share of new accounts instead of the month before does not change the verdict (B in July: S3
+13.05%, S4 32.67%).
+
+Four facts the test measures:
+
+1. **An even draw is ruled out.** The busiest receiver of a bank gets 17.0% of the bank's payments; an even
+   draw gives 0.2%.
+2. **A bank's busy accounts keep their share.** For the 17,212 accounts with 20 or more payments before June,
+   the share of their bank's payments in June is 0.97 times the earlier share (correlation 0.988). New
+   accounts do not take payments away from them, which is why B, which scales every earlier receiver down by
+   the share of new accounts, comes out too low on S3 and S4.
+3. **Senders return to their own payees more often than a bank's popularity gives.** 21.26% against 11.57%
+   in July. The fitted probability of D rises with the length of the history (0.156 from late May, 0.179
+   from June, 0.205 from July), so a single fixed probability is not the rule.
+4. **The sender's country matters beyond the bank.** Drawing the receiver's country from the beneficiary bank
+   alone leaves a distance of 11.86 points in July (chance alone: 1.95; no link at all: 15.97). Before June,
+   senders in the United States pay receivers in Brazil twice as often as all senders do, senders in
+   Switzerland pay receivers in Ukraine 3.2 times as often, and senders in the United Kingdom pay receivers
+   in Japan 3.0 times as often (`t1b_country_links.json`).
+
+How the receiver account is drawn stays a stated limit.
+
+## Version 10 against the facts measured above
+
+`generated_checks.py` runs the same queries on the payment file and on the three version 10 files
+(`generated_checks_v10.json`).
+
+| July | File | Version 10 (three runs) |
+|---|---|---|
+| Other-currency payments whose route passes a bank of that currency's country (T6) | 80.79% | 80.45% to 80.48% |
+| Other-currency payments in the currency of the last bank's country (T6) | 57.71% | 57.25% to 57.48% |
+| Countries with the same hour shift as in the file (T7) | | 105 of 105 |
+| Typical distance from a pair's earlier median duration (T8) | 4 seconds | 4 seconds |
+| To a payee the sender paid before (S1) | 21.26% | 20.91% to 20.95% |
+| To an account not seen before at that bank (S2) | 22.64% | 22.54% to 22.58% |
+| To the bank's busiest earlier receiver (S3) | 17.00% | 10.13% to 10.16% |
+| To the bank's ten busiest earlier receivers (S4) | 41.73% | 30.49% to 30.55% |
+| New bank pairs on routes of three or more banks | 95,890 | 40,995 to 41,489 |
+| Covered share of those new pairs | 2.06% | 2.34% to 2.45% |
+| Median earlier payments of account replacement scam victims | 96 | 111 to 128 |
+| Median earlier payments of CEO scam victims | 31 | 128 to 158 |
+
+Version 10 already reproduces the two rules that passed (T6, T7) and the duration fact of T8. It misses three
+things: the share of a bank's payments that goes to its busiest receivers, the number of new bank pairs in
+July, and how active CEO scam victims are.
+
+## How much of the 44 comparisons is chance
+
+Each of the 44 comparisons measures the distance between the payment file and a generated file. Two files drawn
+from the very same rules would also differ. `comparison_noise_floor.py` draws two random samples of the
+compared sizes from the file's own shares, 20 times, for every comparison.
+
+| July comparison | Version 10 (largest of three runs) | Chance alone (typical, largest of 20) | The file's June against its July |
+|---|---|---|---|
+| Sender country against receiver country | 2.99 | 2.58, 2.63 | 2.53 |
+| Sender country against receiver-bank country | 2.66 | 2.30, 2.34 | 2.26 |
+| Sender country against currency | 1.24 | 0.76, 0.80 | 0.87 |
+| Hour of the day | 0.54 | 0.16, 0.19 | 0.43 |
+| Amount curve | 0.55 | 0.07, 0.11 | |
+
+- 15 of the 44 comparisons are within chance. For the whole file, the two country comparisons are below it
+  (1.16 against 1.28; 1.23 against 1.44).
+- The two comparisons reported as the largest gaps of version 10 are 1.2 times chance. Their excess over
+  chance is about 0.4 points each.
+- The comparisons furthest above chance are small in points: the amount curve (0.55 against 0.07 in July), the
+  duration bands (0.23 against 0.05) and the hour of the day (0.54 against 0.16).
+- Chance distances are drawn from the shares seen in the file, so the true chance distance is a little larger.
+
+The target set earlier for version 11, both country comparisons below one point, cannot be met by any
+generator: chance alone gives 2.58 and 2.30 points.
+
+## What changes in the rules
+
+| Rule | Change |
+|---|---|
+| R013 (time) | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July. The hours match each country's January time zone; daylight saving time is not applied. After the shift, Saturday and Sunday are the two quietest days in every country. |
+| R018, R021 (currency) | A payment in another currency is nearly always in the currency of a country on its route: 80.8% against 34.7% by chance. 57.7% take the currency of the last bank's country. |
+| R014 (anomalies) | Account replacement scams always go to an account the sender never paid, and fall on senders in proportion to their number of payments. Most romance scam payments come from accounts with no ordinary payment. |
+| R003 (Covered or Indirect) | For a new bank pair, only the start bank's own Covered share tells anything; a direct link between the two banks does not lower the chance. |
+| R006 (amounts) | No amount level for a pair of sender and receiver; the unexplained part is drawn again for every payment. |
+| R015 (duration) | No batches at slow pairs; a pair's time is fixed to within about 4 seconds. |
+| R009, R010 (party text) | Names and addresses are written again for every payment; they do not belong to the account (0.44% of receiver accounts keep one text). |
+
+Two findings differ from real payments and need a checked source before they are used on a slide: every
+country keeps a Saturday and Sunday weekend, and no country changes its clock for the summer.
+
+## Where the runs differ from the cards
+
+- **T1.** The share of new accounts was measured for each bank in the month before (the card) and, as a
+  second reading, in the test month itself. "Not seen before" means no earlier payment received at that bank.
+  S1 is 21.26% here and 21.49% in the 19 November follow-up, which counted payees across banks.
+- **T2b.** The card's model takes the two tendencies as they are. The logit-scale version was added after the
+  first run and is labelled.
+- **T4.** The beneficiary text comes from the organisers' CSV; the control is counted by payment.
+- **T6.** The table of which bank carries the currency was added after the pass mark was met.
+- **S4.** 41.72% in T1 and 41.73% in `generated_checks.py`: receivers with equal counts at a bank are ordered
+  differently in the two scripts.
+- **T7.** The comparison with time zones was added after the result.
+- **T8.** May is tested on 16 to 31 May.
+- `t1b_country_links.py`, `generated_checks.py` and `comparison_noise_floor.py` have no card: they describe
+  and compare, and set no pass mark.

@@ -1,0 +1,515 @@
+{
+  "new_pairs": {
+    "16 to 31 May": [
+      130662,
+      3965
+    ],
+    "June": [
+      191551,
+      4727
+    ],
+    "July": [
+      95890,
+      1979
+    ]
+  },
+  "covered_share_of_earlier_pairs_pct": {
+    "before 16 May": 5.359,
+    "before June": 4.443,
+    "before July": 3.72
+  },
+  "T2a": {
+    "June": {
+      "same_direction": {
+        "pairs_with_a_direct_link": 73076,
+        "covered_with_pct": 3.123,
+        "pairs_without": 118475,
+        "covered_without_pct": 2.064,
+        "difference_points": 1.059,
+        "shuffles_middle_95_points": [
+          -0.036,
+          0.221
+        ],
+        "outside_the_shuffles": true
+      },
+      "either_direction": {
+        "pairs_with_a_direct_link": 81445,
+        "covered_with_pct": 2.977,
+        "pairs_without": 110106,
+        "covered_without_pct": 2.091,
+        "difference_points": 0.887,
+        "shuffles_middle_95_points": [
+          -0.057,
+          0.231
+        ],
+        "outside_the_shuffles": true
+      }
+    },
+    "July": {
+      "same_direction": {
+        "pairs_with_a_direct_link": 44508,
+        "covered_with_pct": 2.46,
+        "pairs_without": 51382,
+        "covered_without_pct": 1.72,
+        "difference_points": 0.74,
+        "shuffles_middle_95_points": [
+          0.031,
+          0.358
+        ],
+        "outside_the_shuffles": true
+      },
+      "either_direction": {
+        "pairs_with_a_direct_link": 48047,
+        "covered_with_pct": 2.366,
+        "pairs_without": 47843,
+        "covered_without_pct": 1.76,
+        "difference_points": 0.607,
+        "shuffles_middle_95_points": [
+          -0.011,
+          0.335
+        ],
+        "outside_the_shuffles": true
+      }
+    }
+  },
+  "T2b": {
+    "tendencies_as_they_are": {
+      "June (fitted on 16 to 31 May)": {
+        "fitted_numbers": [
+          -4.2151,
+          8.6754,
+          0.6225
+        ],
+        "pairs": 191551,
+        "covered_observed": 4727,
+        "covered_expected": 4853.2,
+        "expected_over_observed": 1.027,
+        "groups_inside_95_range": 1,
+        "groups": [
+          {
+            "pairs": 19156,
+            "expected": 297.6,
+            "observed": 84,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 307.7,
+            "observed": 108,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 316.2,
+            "observed": 162,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 326.0,
+            "observed": 166,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 337.0,
+            "observed": 213,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 349.0,
+            "observed": 280,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 363.7,
+            "observed": 383,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 19155,
+            "expected": 388.2,
+            "observed": 516,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 437.6,
+            "observed": 587,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 1730.1,
+            "observed": 2228,
+            "inside_95_range": false
+          }
+        ],
+        "top_1_pct": {
+          "pairs": 1916,
+          "covered": 486,
+          "expected": 494.3
+        }
+      },
+      "July (fitted on June)": {
+        "fitted_numbers": [
+          -4.5065,
+          10.3136,
+          2.4739
+        ],
+        "pairs": 95890,
+        "covered_observed": 1979,
+        "covered_expected": 2011.8,
+        "expected_over_observed": 1.017,
+        "groups_inside_95_range": 2,
+        "groups": [
+          {
+            "pairs": 9589,
+            "expected": 116.3,
+            "observed": 31,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 121.3,
+            "observed": 45,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 125.4,
+            "observed": 72,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 129.6,
+            "observed": 71,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 134.2,
+            "observed": 106,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 139.6,
+            "observed": 132,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 146.4,
+            "observed": 132,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 156.5,
+            "observed": 195,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 176.5,
+            "observed": 252,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 765.9,
+            "observed": 943,
+            "inside_95_range": false
+          }
+        ],
+        "top_1_pct": {
+          "pairs": 959,
+          "covered": 222,
+          "expected": 254.4
+        }
+      }
+    },
+    "tendencies_on_the_logit_scale": {
+      "June (fitted on 16 to 31 May)": {
+        "fitted_numbers": [
+          -0.8446,
+          0.8946,
+          -0.0284
+        ],
+        "pairs": 191551,
+        "covered_observed": 4727,
+        "covered_expected": 4690.0,
+        "expected_over_observed": 0.992,
+        "groups_inside_95_range": 5,
+        "groups": [
+          {
+            "pairs": 19156,
+            "expected": 73.6,
+            "observed": 89,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 19155,
+            "expected": 125.1,
+            "observed": 100,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 163.9,
+            "observed": 157,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 19155,
+            "expected": 209.6,
+            "observed": 175,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 258.4,
+            "observed": 215,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 308.2,
+            "observed": 289,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 19155,
+            "expected": 365.5,
+            "observed": 387,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 19155,
+            "expected": 457.1,
+            "observed": 500,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 19155,
+            "expected": 617.6,
+            "observed": 603,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 19155,
+            "expected": 2110.9,
+            "observed": 2212,
+            "inside_95_range": false
+          }
+        ],
+        "top_1_pct": {
+          "pairs": 1916,
+          "covered": 483,
+          "expected": 418.0
+        }
+      },
+      "July (fitted on June)": {
+        "fitted_numbers": [
+          -0.5949,
+          0.9472,
+          0.0044
+        ],
+        "pairs": 95890,
+        "covered_observed": 1979,
+        "covered_expected": 1930.5,
+        "expected_over_observed": 0.975,
+        "groups_inside_95_range": 9,
+        "groups": [
+          {
+            "pairs": 9589,
+            "expected": 22.9,
+            "observed": 32,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 43.0,
+            "observed": 38,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 60.6,
+            "observed": 57,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 75.8,
+            "observed": 92,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 95.6,
+            "observed": 96,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 118.1,
+            "observed": 129,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 145.4,
+            "observed": 172,
+            "inside_95_range": false
+          },
+          {
+            "pairs": 9589,
+            "expected": 182.0,
+            "observed": 190,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 253.3,
+            "observed": 245,
+            "inside_95_range": true
+          },
+          {
+            "pairs": 9589,
+            "expected": 933.8,
+            "observed": 928,
+            "inside_95_range": true
+          }
+        ],
+        "top_1_pct": {
+          "pairs": 959,
+          "covered": 222,
+          "expected": 204.1
+        }
+      }
+    }
+  },
+  "covered_share_by_tendency_july": [
+    {
+      "tendency_of": "first bank",
+      "from_pct": 0.1,
+      "to_pct": 1.61,
+      "pairs": 47964,
+      "covered_pct": 0.66
+    },
+    {
+      "tendency_of": "first bank",
+      "from_pct": 1.61,
+      "to_pct": 3.29,
+      "pairs": 28949,
+      "covered_pct": 1.72
+    },
+    {
+      "tendency_of": "first bank",
+      "from_pct": 3.29,
+      "to_pct": 5.14,
+      "pairs": 9789,
+      "covered_pct": 2.51
+    },
+    {
+      "tendency_of": "first bank",
+      "from_pct": 5.14,
+      "to_pct": 12.73,
+      "pairs": 5155,
+      "covered_pct": 3.86
+    },
+    {
+      "tendency_of": "first bank",
+      "from_pct": 12.73,
+      "to_pct": 27.44,
+      "pairs": 4190,
+      "covered_pct": 14.06
+    },
+    {
+      "tendency_of": "first bank",
+      "from_pct": 27.44,
+      "to_pct": 35.22,
+      "pairs": 1076,
+      "covered_pct": 23.88
+    },
+    {
+      "tendency_of": "last bank",
+      "from_pct": 0.34,
+      "to_pct": 3.38,
+      "pairs": 48036,
+      "covered_pct": 1.69
+    },
+    {
+      "tendency_of": "last bank",
+      "from_pct": 3.38,
+      "to_pct": 5.4,
+      "pairs": 29132,
+      "covered_pct": 1.78
+    },
+    {
+      "tendency_of": "last bank",
+      "from_pct": 5.4,
+      "to_pct": 6.98,
+      "pairs": 9692,
+      "covered_pct": 3.0
+    },
+    {
+      "tendency_of": "last bank",
+      "from_pct": 6.98,
+      "to_pct": 8.43,
+      "pairs": 4845,
+      "covered_pct": 3.8
+    },
+    {
+      "tendency_of": "last bank",
+      "from_pct": 8.43,
+      "to_pct": 11.86,
+      "pairs": 3954,
+      "covered_pct": 3.97
+    },
+    {
+      "tendency_of": "last bank",
+      "from_pct": 11.86,
+      "to_pct": 23.01,
+      "pairs": 1045,
+      "covered_pct": 4.78
+    }
+  ],
+  "covered_share_by_pair_volume_before_june": [
+    {
+      "payments_on_the_pair": "1",
+      "pairs": 190368,
+      "covered_pct": 2.73
+    },
+    {
+      "payments_on_the_pair": "2",
+      "pairs": 55183,
+      "covered_pct": 3.81
+    },
+    {
+      "payments_on_the_pair": "3 to 4",
+      "pairs": 40781,
+      "covered_pct": 5.19
+    },
+    {
+      "payments_on_the_pair": "5 to 9",
+      "pairs": 26923,
+      "covered_pct": 8.41
+    },
+    {
+      "payments_on_the_pair": "10 to 29",
+      "pairs": 14210,
+      "covered_pct": 15.53
+    },
+    {
+      "payments_on_the_pair": "30 or more",
+      "pairs": 4048,
+      "covered_pct": 20.85
+    }
+  ]
+}

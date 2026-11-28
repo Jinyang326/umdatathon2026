@@ -1,0 +1,127 @@
+{
+  "16 to 31 May": {
+    "payments": 1705804,
+    "cases": [
+      {
+        "target": "receiver's country",
+        "drawn": "independent of the sender country",
+        "distance_points": 16.15,
+        "chance_alone_points": 2.65
+      },
+      {
+        "target": "receiver's country",
+        "drawn": "given the beneficiary bank",
+        "distance_points": 12.12,
+        "chance_alone_points": 2.53
+      },
+      {
+        "target": "receiver's country",
+        "drawn": "given the country of the beneficiary bank",
+        "distance_points": 12.72,
+        "chance_alone_points": 2.53
+      },
+      {
+        "target": "country of the beneficiary bank",
+        "drawn": "independent of the sender country",
+        "distance_points": 11.53,
+        "chance_alone_points": 2.46
+      },
+      {
+        "target": "country of the beneficiary bank",
+        "drawn": "given the receiver's country",
+        "distance_points": 11.59,
+        "chance_alone_points": 2.44
+      }
+    ]
+  },
+  "June": {
+    "payments": 4047382,
+    "cases": [
+      {
+        "target": "receiver's country",
+        "drawn": "independent of the sender country",
+        "distance_points": 15.85,
+        "chance_alone_points": 1.77
+      },
+      {
+        "target": "receiver's country",
+        "drawn": "given the beneficiary bank",
+        "distance_points": 11.74,
+        "chance_alone_points": 1.66
+      },
+      {
+        "target": "receiver's country",
+        "drawn": "given the country of the beneficiary bank",
+        "distance_points": 12.35,
+        "chance_alone_points": 1.68
+      },
+      {
+        "target": "country of the beneficiary bank",
+        "drawn": "independent of the sender country",
+        "distance_points": 11.26,
+        "chance_alone_points": 1.63
+      },
+      {
+        "target": "country of the beneficiary bank",
+        "drawn": "given the receiver's country",
+        "distance_points": 11.37,
+        "chance_alone_points": 1.59
+      }
+    ]
+  },
+  "July": {
+    "payments": 2897152,
+    "cases": [
+      {
+        "target": "receiver's country",
+        "drawn": "independent of the sender country",
+        "distance_points": 15.97,
+        "chance_alone_points": 2.05
+      },
+      {
+        "target": "receiver's country",
+        "drawn": "given the beneficiary bank",
+        "distance_points": 11.86,
+        "chance_alone_points": 1.95
+      },
+      {
+        "target": "receiver's country",
+        "drawn": "given the country of the beneficiary bank",
+        "distance_points": 12.49,
+        "chance_alone_points": 2.0
+      },
+      {
+        "target": "country of the beneficiary bank",
+        "drawn": "independent of the sender country",
+        "distance_points": 11.32,
+        "chance_alone_points": 1.88
+      },
+      {
+        "target": "country of the beneficiary bank",
+        "drawn": "given the receiver's country",
+        "distance_points": 11.47,
+        "chance_alone_points": 1.87
+      }
+    ]
+  },
+  "examples_before_june": [
+    {
+      "sender_country": "US",
+      "receiver_country": "BR",
+      "share_pct": 15.0,
+      "times_the_overall_share": 2.0
+    },
+    {
+      "sender_country": "CH",
+      "receiver_country": "UA",
+      "share_pct": 18.8,
+      "times_the_overall_share": 3.2
+    },
+    {
+      "sender_country": "GB",
+      "receiver_country": "JP",
+      "share_pct": 10.7,
+      "times_the_overall_share": 3.0
+    }
+  ]
+}

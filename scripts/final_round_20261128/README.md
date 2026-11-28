@@ -1,0 +1,26 @@
+# Final-round tests (28 November 2026)
+
+One script for each test card in [`reviews/final_round_test_cards_20261128.md`](../../reviews/final_round_test_cards_20261128.md).
+Results: [`reviews/final_round_results_20261128.md`](../../reviews/final_round_results_20261128.md).
+
+The scripts read a local DuckDB database built from the payment file (table `pay`, one row for each payment)
+and save aggregate results only to `outputs/final_round_20261128/`. No payment row, bank code or account number
+is written. Set `PEARSEN_DB` to the database path. `t4_scam_victims.py` also reads the organisers' CSV for the
+beneficiary text (`PEARSEN_CSV`) and keeps a working copy outside the repository (`PEARSEN_T4_WORK`).
+
+| Script | Card | What it measures |
+|---|---|---|
+| `t1_receiver_at_bank.py` | T1 | Three ways of drawing the receiver at the beneficiary's bank, against the file |
+| `t1b_country_links.py` | none | How the sender's country is linked to the receiver's country and bank |
+| `t2_covered_on_new_pairs.py` | T2a, T2b | Covered share of new bank pairs: direct link, and one tendency for each bank |
+| `t4_scam_victims.py` | T4 | Account replacement scams: name match and how active the victims are |
+| `t5_pair_amount_level.py` | T5 | An amount level for each pair of sender and receiver |
+| `t6_currency_against_chance.py` | T6 | Other-currency payments and the banks on their route, against chance |
+| `t7_hour_shift_by_country.py` | T7 | Hour shift and quietest days for each country |
+| `t7b_shift_against_time_zones.py` | none | The shifts against the IANA time zone database (run after T7) |
+| `t8_duration_bunching.py` | T8 | Bunching of durations and completion times at slow bank pairs |
+| `generated_checks.py` | none | The same facts on the payment file and on generated files |
+| `comparison_noise_floor.py` | none | The chance distance for each of the 44 comparisons of version 10 |
+
+Run from this folder with the project's Python, for example `../../.venv/bin/python t6_currency_against_chance.py`.
+`generated_checks.py` takes an output name and one `label=folder` for each generated file.
