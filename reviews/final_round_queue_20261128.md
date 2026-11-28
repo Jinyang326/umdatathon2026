@@ -22,3 +22,18 @@ a new rule, a rejected hypothesis or a stated limit. Results so far: [final_roun
 | P4 | Scams | Account replacement victims are about as active as the sender of a random payment. CEO scam victims (median 35 earlier payments) lie between a random account (2) and a random payment's sender (167). 1,685 of 2,476 romance scam payments come from accounts with no ordinary payment. | How CEO and romance victims are chosen. | Victim drawn by activity within its bank, or by the age of the account in the file. |
 | P5 | Generator | 18.28% of receiver addresses show no country; version 10 gives those payments accounts of their own. | The repair, and two further misses: new bank pairs in July (about 41,000 against 95,890) and CEO victim activity. | Draw the address layout without a country after the receiver is chosen; read the receiver country the same way on both files. |
 | P6 | Time, Amounts, Duration | Stated limits so far. | Which round total a week gets; 61.7% of the amount variation and which payment is round; 16.1% of July durations more than 30 seconds off and why a bank is slow. | Only if time allows. |
+
+## Status (29 November 2026, 12 am)
+
+| # | Outcome |
+|---|---|
+| W1 | Closed as our reading. Cover sends the customer message straight to the beneficiary's bank to speed up the payment, while the money goes through correspondents (Sankar, 2009, https://www.theglobaltreasurer.com/2009/05/26/swift-message-mt202-cov-what-are-the-background-and-impact-points-for-banks/). Two banks with an earlier two-bank route already exchange payments directly, so the message can go direct even when the money in that currency cannot; that fits the higher Covered share (2.46% against 1.72%). Not proven by the file. |
+| W2 | Closed. Saudi Central Bank rulebook: remittance centres work Sunday to Thursday, Saturday optional, Friday off (https://www.rulebook.sama.gov.sa/en/node/1835, in force since 2018). 2023 clock changes in the United States: 12 March and 5 November (https://www.weather.gov/fwd/astrodata). New test H1: no bank holidays in the file. |
+| W3 | Open: question for Workshop 2 on 30 November (is the IANA time-zone table reference statistics under handbook 3.3?). |
+| W4 | In progress: the boxes of slides 10 and 13 and dashboard pages 6, 7 and 10 (Federal Reserve and card-study figures with their populations named; victims drawn in proportion to payments). |
+| P1 | Passed: the share in another currency rises with the number of banks, 6.0% with two to 11.9% with five or more. |
+| P2 | Not passed: inputs known before the first payment raise the area under the curve from 0.780 to 0.830, but the top group only from 20.97% to 22.84%. Stated limit. |
+| P3 | Tested through P5. |
+| P4 | Passed for account replacement scams (victims drawn in proportion to their ordinary payments); not passed for CEO scams. |
+| P5 | Card written; run scheduled for 1 and 2 December, after the Tableau workbook. |
+| P6 | Left as stated limits. |

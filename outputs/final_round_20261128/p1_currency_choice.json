@@ -1,0 +1,361 @@
+{
+  "June": {
+    "payments": 3606606,
+    "in_another_currency_pct": 7.234,
+    "features": {
+      "sender type": {
+        "business": {
+          "payments": 2843260,
+          "pct": 7.256
+        },
+        "individual": {
+          "payments": 763346,
+          "pct": 7.154
+        }
+      },
+      "receiver type": {
+        "business": {
+          "payments": 1035392,
+          "pct": 7.353
+        },
+        "individual": {
+          "payments": 2571214,
+          "pct": 7.187
+        }
+      },
+      "number of banks": {
+        "2": {
+          "payments": 2156792,
+          "pct": 6.007
+        },
+        "3": {
+          "payments": 906690,
+          "pct": 8.13
+        },
+        "4": {
+          "payments": 342863,
+          "pct": 9.865
+        },
+        "5 or more": {
+          "payments": 200261,
+          "pct": 11.894
+        }
+      },
+      "last bank's currency differs from the first bank's": {
+        "differs": {
+          "payments": 3411628,
+          "pct": 7.351
+        },
+        "same": {
+          "payments": 194978,
+          "pct": 5.204
+        }
+      },
+      "first bank's country": {
+        "AE": {
+          "payments": 42549,
+          "pct": 10.451
+        },
+        "AU": {
+          "payments": 72835,
+          "pct": 11.871
+        },
+        "BE": {
+          "payments": 93122,
+          "pct": 3.911
+        },
+        "CA": {
+          "payments": 50082,
+          "pct": 11.323
+        },
+        "CH": {
+          "payments": 295977,
+          "pct": 7.385
+        },
+        "CN": {
+          "payments": 132968,
+          "pct": 9.768
+        },
+        "DE": {
+          "payments": 157012,
+          "pct": 2.752
+        },
+        "ES": {
+          "payments": 48086,
+          "pct": 2.477
+        },
+        "FI": {
+          "payments": 49339,
+          "pct": 3.482
+        },
+        "FR": {
+          "payments": 169238,
+          "pct": 3.267
+        },
+        "GB": {
+          "payments": 247433,
+          "pct": 7.743
+        },
+        "HK": {
+          "payments": 83213,
+          "pct": 7.134
+        },
+        "IM": {
+          "payments": 69440,
+          "pct": 7.573
+        },
+        "IT": {
+          "payments": 94257,
+          "pct": 4.212
+        },
+        "JP": {
+          "payments": 76452,
+          "pct": 7.333
+        },
+        "KR": {
+          "payments": 47741,
+          "pct": 9.78
+        },
+        "LU": {
+          "payments": 94074,
+          "pct": 3.589
+        },
+        "NL": {
+          "payments": 67517,
+          "pct": 3.423
+        },
+        "SG": {
+          "payments": 152492,
+          "pct": 8.298
+        },
+        "US": {
+          "payments": 529198,
+          "pct": 6.474
+        }
+      },
+      "hour of the day (UTC)": {
+        "00 to 06": {
+          "payments": 574892,
+          "pct": 8.032
+        },
+        "06 to 12": {
+          "payments": 1019152,
+          "pct": 7.182
+        },
+        "12 to 18": {
+          "payments": 1165204,
+          "pct": 6.984
+        },
+        "18 to 24": {
+          "payments": 847358,
+          "pct": 7.101
+        }
+      }
+    }
+  },
+  "July": {
+    "payments": 2581403,
+    "in_another_currency_pct": 7.254,
+    "features": {
+      "sender type": {
+        "business": {
+          "payments": 2033813,
+          "pct": 7.282
+        },
+        "individual": {
+          "payments": 547590,
+          "pct": 7.15
+        }
+      },
+      "receiver type": {
+        "business": {
+          "payments": 741721,
+          "pct": 7.408
+        },
+        "individual": {
+          "payments": 1839682,
+          "pct": 7.192
+        }
+      },
+      "number of banks": {
+        "2": {
+          "payments": 1543979,
+          "pct": 6.024
+        },
+        "3": {
+          "payments": 648063,
+          "pct": 8.149
+        },
+        "4": {
+          "payments": 245288,
+          "pct": 9.921
+        },
+        "5 or more": {
+          "payments": 144073,
+          "pct": 11.863
+        }
+      },
+      "last bank's currency differs from the first bank's": {
+        "differs": {
+          "payments": 2441696,
+          "pct": 7.367
+        },
+        "same": {
+          "payments": 139707,
+          "pct": 5.272
+        }
+      },
+      "first bank's country": {
+        "AE": {
+          "payments": 30342,
+          "pct": 11.014
+        },
+        "AU": {
+          "payments": 51996,
+          "pct": 11.778
+        },
+        "BE": {
+          "payments": 66943,
+          "pct": 3.947
+        },
+        "CA": {
+          "payments": 36352,
+          "pct": 11.812
+        },
+        "CH": {
+          "payments": 212253,
+          "pct": 7.382
+        },
+        "CN": {
+          "payments": 94599,
+          "pct": 9.716
+        },
+        "DE": {
+          "payments": 111646,
+          "pct": 2.738
+        },
+        "ES": {
+          "payments": 34808,
+          "pct": 2.468
+        },
+        "FI": {
+          "payments": 34945,
+          "pct": 3.534
+        },
+        "FR": {
+          "payments": 120632,
+          "pct": 3.245
+        },
+        "GB": {
+          "payments": 175181,
+          "pct": 7.744
+        },
+        "HK": {
+          "payments": 59471,
+          "pct": 7.234
+        },
+        "IM": {
+          "payments": 49212,
+          "pct": 7.584
+        },
+        "IT": {
+          "payments": 67099,
+          "pct": 4.17
+        },
+        "JP": {
+          "payments": 54570,
+          "pct": 7.229
+        },
+        "KR": {
+          "payments": 34248,
+          "pct": 9.709
+        },
+        "LU": {
+          "payments": 66718,
+          "pct": 3.68
+        },
+        "NL": {
+          "payments": 47970,
+          "pct": 3.369
+        },
+        "SG": {
+          "payments": 109212,
+          "pct": 8.225
+        },
+        "US": {
+          "payments": 382674,
+          "pct": 6.503
+        }
+      },
+      "hour of the day (UTC)": {
+        "00 to 06": {
+          "payments": 420454,
+          "pct": 8.034
+        },
+        "06 to 12": {
+          "payments": 726761,
+          "pct": 7.182
+        },
+        "12 to 18": {
+          "payments": 828752,
+          "pct": 6.999
+        },
+        "18 to 24": {
+          "payments": 605436,
+          "pct": 7.146
+        }
+      }
+    }
+  },
+  "verdict": {
+    "sender type": {
+      "largest_consistent_gap_points": 0.102,
+      "levels": [
+        "business",
+        "individual"
+      ],
+      "passes": false
+    },
+    "receiver type": {
+      "largest_consistent_gap_points": 0.166,
+      "levels": [
+        "business",
+        "individual"
+      ],
+      "passes": false
+    },
+    "number of banks": {
+      "largest_consistent_gap_points": 5.839,
+      "levels": [
+        "5 or more",
+        "2"
+      ],
+      "passes": true
+    },
+    "last bank's currency differs from the first bank's": {
+      "largest_consistent_gap_points": 2.095,
+      "levels": [
+        "differs",
+        "same"
+      ],
+      "passes": false
+    },
+    "first bank's country": {
+      "largest_consistent_gap_points": 9.31,
+      "levels": [
+        "AU",
+        "ES"
+      ],
+      "passes": true
+    },
+    "hour of the day (UTC)": {
+      "largest_consistent_gap_points": 1.035,
+      "levels": [
+        "00 to 06",
+        "12 to 18"
+      ],
+      "passes": false
+    }
+  },
+  "pass": true
+}

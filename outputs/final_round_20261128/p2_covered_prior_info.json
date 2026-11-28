@@ -1,0 +1,41 @@
+{
+  "pairs": {
+    "June": 191551,
+    "July": 95890
+  },
+  "covered": {
+    "June": 4727,
+    "July": 1979
+  },
+  "start bank share alone": {
+    "auc_june_fit": 0.7807,
+    "auc_july": 0.7799,
+    "top_group_size": 1979,
+    "covered_in_top_group": 415,
+    "top_group_covered_pct": 20.97,
+    "coefficients": {
+      "intercept": -4.0007,
+      "tf": 0.6081
+    }
+  },
+  "all inputs known before the first payment": {
+    "auc_june_fit": 0.8263,
+    "auc_july": 0.8303,
+    "top_group_size": 1979,
+    "covered_in_top_group": 452,
+    "top_group_covered_pct": 22.84,
+    "coefficients": {
+      "intercept": -4.2769,
+      "tf": 0.6131,
+      "tl": -0.0105,
+      "log_routes_from_start": -0.4042,
+      "log_routes_to_end": -0.7668,
+      "days_start_known": -0.0595,
+      "days_end_known": -0.0082,
+      "earlier_two_bank_route": 0.4336
+    }
+  },
+  "auc_gain": 0.0504,
+  "top_group_gain_points": 1.87,
+  "pass": false
+}

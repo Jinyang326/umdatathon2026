@@ -338,7 +338,7 @@ generator and the same reading of the receiver's country on both files. It is no
 |---|---|
 | R013 (time) | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July. The hours match each country's January time zone; daylight saving time is not applied. After the shift, Saturday and Sunday are the two quietest days in every country. |
 | R018, R021 (currency) | A payment in another currency is nearly always in the currency of a country on its route: 80.8% against 34.7% by chance. 57.7% take the currency of the last bank's country. |
-| R014 (anomalies) | Account replacement scams always go to an account the sender never paid, and fall on active senders (medians close to those of a random payment's sender). Most romance scam payments come from accounts with no ordinary payment. |
+| R014 (anomalies) | Account replacement scams always go to an account the sender never paid, and fall on senders in proportion to their ordinary payments (P4: the whole distribution matches for both customer types). Most romance scam payments come from accounts with no ordinary payment. |
 | R003 (Covered or Indirect) | For a new bank pair, only the start bank's own Covered share tells anything. A direct link between the two banks raises the chance (R003 had counted it for July; T2a adds June and the shuffle test). |
 | R006 (amounts) | No amount level for a pair of sender and receiver; the unexplained part is drawn again for every payment. |
 | R015 (duration) | No batches at slow pairs. Half of the payments on a known pair are within 4 seconds of its earlier median time, as R015 describes. |
@@ -393,3 +393,81 @@ References:
   addresses without a country, so it is not reported as a rule.
 - `t1b_country_links.py`, `generated_checks.py`, `comparison_noise_floor.py` and `receiver_concentration.py`
   have no card: they describe and compare, and set no pass mark.
+
+# Queue tests (run 28 November 2026, 11:39 pm, after the cards were committed in f7da3c8)
+
+## H1. Bank holidays: the file has none (rejected)
+
+Ratio of a test day's payments to the same local weekday one and two weeks before and after
+(`h1_bank_holidays.json`). The control is every other country on the same local dates.
+
+| Country and day | Test day | Ratio | Control |
+|---|---|---|---|
+| Saudi Arabia, Eid al-Adha | Sunday 25 June | 1.632 | 1.564 |
+| | Monday 26 June | 1.182 | 1.222 |
+| | Tuesday 27 June | 1.195 | 1.206 |
+| | Wednesday 28 June | 1.136 | 1.206 |
+| | Thursday 29 June | 1.208 | 1.201 |
+| United States | Memorial Day, 29 May | 1.151 | 1.151 |
+| | Juneteenth, 19 June | 1.569 | 1.573 |
+| | Independence Day, 4 July | 0.561 | 0.570 |
+
+The pass mark was a ratio below 0.5 with the control between 0.8 and 1.2. Every test day moves with the control:
+country volumes follow the whole file's weekly totals (R022), and no country has a bank holiday. This is a
+difference from reality: the Saudi Central Bank closed for Eid al-Adha from 23 June to 1 July 2023, and the
+three days are United States federal holidays.
+
+## P1. The more banks on the route, the more payments in another currency (passed)
+
+Payments whose route passes a bank of another currency zone (`p1_currency_choice.json`).
+
+| Share in another currency | June | July |
+|---|---|---|
+| All | 7.23% of 3,606,606 | 7.25% of 2,581,403 |
+| Two banks | 6.01% | 6.02% |
+| Three banks | 8.13% | 8.15% |
+| Four banks | 9.87% | 9.92% |
+| Five banks or more | 11.89% | 11.86% |
+| Sender business, individual | 7.26%, 7.15% | 7.28%, 7.15% |
+| Receiver business, individual | 7.35%, 7.19% | 7.41%, 7.19% |
+| Last bank in another zone than the first, same zone | 7.35%, 5.20% | 7.37%, 5.27% |
+| Hours 00 to 06 and 12 to 18 UTC | 8.03%, 6.98% | 8.03%, 7.00% |
+
+Two features pass the card: the number of banks (5.8 points from two banks to five or more, in both months) and
+the first bank's country (2.7% for Germany to 9.7% for China in July), which R021 already states as each country's
+habit. Customer types, the hour and the last bank's zone differ by 2.1 points or less. A route with more banks may
+pass more currency zones; the test does not separate the two. Which payment inside a group gets another currency
+is still not known.
+
+## P2. Information known before a new pair's first payment ranks it better, but not at the top (not passed)
+
+New pairs on routes with three banks or more; fitted on June, scored on July (`p2_covered_prior_info.json`).
+
+| July | Start bank's share alone | All inputs known before the first payment |
+|---|---|---|
+| Area under the ROC curve | 0.780 | 0.830 |
+| Covered among the top 1,979 pairs | 415 (20.97%) | 452 (22.84%) |
+
+The area under the curve rises by 0.050 (pass mark 0.02), but the top group gains 1.87 points (pass mark 5), so
+the card is not passed. In the fitted model, pairs whose banks had fewer earlier routes, and pairs with an earlier
+two-bank route between the same banks, are Covered more often. No exact rule for new pairs; stated limit.
+
+## P4. Account replacement victims are drawn in proportion to their payments (passed); CEO victims are not
+
+Kolmogorov-Smirnov distance between the victims' activity and each draw (`p4_victim_choice.json`).
+
+| Victims | Scam payments | A: in proportion to payments | B: every account equally | C: square root of payments | D: as A, active accounts | 5% critical value |
+|---|---|---|---|---|---|---|
+| Account replacement, individual | 136 | **0.050** | 0.583 | 0.375 | 0.110 | 0.117 |
+| Account replacement, business | 503 | **0.057** | 0.696 | 0.379 | 0.067 | 0.061 |
+| CEO scam, business | 916 | 0.259 | 0.500 | 0.147 | 0.277 | 0.045 |
+
+For account replacement scams, draw A is within the critical value for both customer types and closer than every
+other draw: the victim is the sender of a randomly chosen ordinary payment. This now tests the whole distribution,
+not the median (Codex review, 28 November). For CEO scams no draw passes; the victims lie between B and A, closest
+to C. How CEO victims are chosen stays unknown.
+
+## P5 (also P3). Generator receiver repair: scheduled
+
+The card is written. The change touches how version 10 forms the receiver account from its country, and needs three
+runs of 10 million payments; it is scheduled for 1 and 2 December, after the Tableau workbook.

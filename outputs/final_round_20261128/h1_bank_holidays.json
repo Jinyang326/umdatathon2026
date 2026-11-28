@@ -1,0 +1,120 @@
+{
+  "shift_hours": {
+    "SA": 3,
+    "US": -5
+  },
+  "SA": {
+    "test_days": [
+      {
+        "local_day": "2023-06-25",
+        "weekday": "Sunday",
+        "reference_days": [
+          "2023-06-11",
+          "2023-06-18",
+          "2023-07-02",
+          "2023-07-09"
+        ],
+        "payments": 841,
+        "ratio": 1.632,
+        "control_ratio": 1.564
+      },
+      {
+        "local_day": "2023-06-26",
+        "weekday": "Monday",
+        "reference_days": [
+          "2023-06-12",
+          "2023-06-19",
+          "2023-07-03",
+          "2023-07-10"
+        ],
+        "payments": 1813,
+        "ratio": 1.182,
+        "control_ratio": 1.222
+      },
+      {
+        "local_day": "2023-06-27",
+        "weekday": "Tuesday",
+        "reference_days": [
+          "2023-06-13",
+          "2023-06-20",
+          "2023-07-04",
+          "2023-07-11"
+        ],
+        "payments": 1656,
+        "ratio": 1.195,
+        "control_ratio": 1.206
+      },
+      {
+        "local_day": "2023-06-28",
+        "weekday": "Wednesday",
+        "reference_days": [
+          "2023-06-14",
+          "2023-06-21",
+          "2023-07-05",
+          "2023-07-12"
+        ],
+        "payments": 1566,
+        "ratio": 1.136,
+        "control_ratio": 1.206
+      },
+      {
+        "local_day": "2023-06-29",
+        "weekday": "Thursday",
+        "reference_days": [
+          "2023-06-15",
+          "2023-06-22",
+          "2023-07-06",
+          "2023-07-13"
+        ],
+        "payments": 1771,
+        "ratio": 1.208,
+        "control_ratio": 1.201
+      }
+    ],
+    "pass": false
+  },
+  "US": {
+    "test_days": [
+      {
+        "local_day": "2023-05-29",
+        "weekday": "Monday",
+        "reference_days": [
+          "2023-05-15",
+          "2023-05-22",
+          "2023-06-05",
+          "2023-06-12"
+        ],
+        "payments": 25616,
+        "ratio": 1.151,
+        "control_ratio": 1.151
+      },
+      {
+        "local_day": "2023-06-19",
+        "weekday": "Monday",
+        "reference_days": [
+          "2023-06-05",
+          "2023-06-12",
+          "2023-06-26",
+          "2023-07-03"
+        ],
+        "payments": 36118,
+        "ratio": 1.569,
+        "control_ratio": 1.573
+      },
+      {
+        "local_day": "2023-07-04",
+        "weekday": "Tuesday",
+        "reference_days": [
+          "2023-06-20",
+          "2023-06-27",
+          "2023-07-11",
+          "2023-07-18"
+        ],
+        "payments": 13188,
+        "ratio": 0.561,
+        "control_ratio": 0.57
+      }
+    ],
+    "pass": false
+  }
+}
