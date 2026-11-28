@@ -49,5 +49,22 @@
       "fewer than 10": 34.5
     },
     "receivers_with_1000_or_more_payments": 372
+  },
+  "p5-seed-2026": {
+    "payments_whose_country_is_the_bank_country_pct": 19.07,
+    "busiest_receiver_share_of_its_bank_before_july_pct, all payments": 12.48,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country other than the bank country": 12.62,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country equal to the bank country": 12.78,
+    "accounts_with_20_or_more_payments_before_july": {
+      "accounts": 44263,
+      "show_more_than_one_country": 43205
+    },
+    "share_of_payments_by_size_of_the_receiver_pct": {
+      "1,000 or more payments": 11.1,
+      "100 to 999": 23.9,
+      "10 to 99": 30.2,
+      "fewer than 10": 34.8
+    },
+    "receivers_with_1000_or_more_payments": 460
   }
 }

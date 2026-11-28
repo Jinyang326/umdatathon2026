@@ -25,6 +25,8 @@ beneficiary text (`PEARSEN_CSV`) and keeps a working copy outside the repository
 | `v11_rejected/` | V11 | The rejected generator change: code, unit tests and the patch for the generator |
 | `t9_address_country.py` | none | Which country an address shows, for senders and receivers (reads the CSV) |
 | `receiver_concentration.py` | none | How concentrated receivers are in the payment file and in generated files |
+| `p5_report.py` | P5 | The receiver repair against version 10: structural checks, the 44 comparisons, S1 to S4 |
+| `p5_receiver_repair/` | P5 | The repair that did not pass: code and the patch for the generator and the validator |
 
 Run from this folder with the project's Python, for example `../../.venv/bin/python t6_currency_against_chance.py`.
 `generated_checks.py` takes an output name and one `label=folder` for each generated file.

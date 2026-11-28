@@ -467,7 +467,51 @@ other draw: the victim is the sender of a randomly chosen ordinary payment. This
 not the median (Codex review, 28 November). For CEO scams no draw passes; the victims lie between B and A, closest
 to C. How CEO victims are chosen stays unknown.
 
-## P5 (also P3). Generator receiver repair: scheduled
+## P5 (also P3). Generator receiver repair: not passed (run 29 November 2026, 12:44 am)
 
-The card is written. The change touches how version 10 forms the receiver account from its country, and needs three
-runs of 10 million payments; it is scheduled for 1 and 2 December, after the Tableau workbook.
+The card was committed in `f7da3c8` before any file was generated. The change (code and patch in
+[`scripts/final_round_20261128/p5_receiver_repair/`](../scripts/final_round_20261128/p5_receiver_repair/)), on the
+final version 10 model (`model_sha256` beginning `76d23791`):
+
+1. The receiver's country is drawn from the file's addresses that show a country, before July: 5,798,498 unlabelled
+   payments, 0.99% of them showing the bank's country.
+2. The receiver account is then chosen as in version 10.
+3. The address then leaves the country out for 18.28% of payments (the file's share before July). The choice is made
+   once for each pair of sender and receiver, because the file keeps it for the pair (T9). The details then hold
+   the account and the name, as most of the file's addresses without a country do.
+
+The validator now reads the receiver's country on a generated file as the calibration database reads it on the
+payment file (the address's country, else its city's country, else the bank's country), and counts an account as
+showing two countries only when two countries are written. On a version 10 file both changes leave all 44
+comparisons and the 26 checks exactly as they were (largest change 0.0 points).
+Results: [`p5_report.json`](../outputs/final_round_20261128/p5_report.json),
+[`generated_checks_p5.json`](../outputs/final_round_20261128/generated_checks_p5.json),
+[`receiver_concentration.json`](../outputs/final_round_20261128/receiver_concentration.json).
+
+| July | File | Version 10 (three runs) | Repair (three runs) |
+|---|---|---|---|
+| S3: to the bank's busiest earlier receiver | 17.00% | 10.13% to 10.16% | 12.36% to 12.37% |
+| S4: to the bank's ten busiest earlier receivers | 41.73% | 30.49% to 30.55% | 34.70% to 34.75% |
+| S1: to a payee the sender paid before | 21.26% | 20.91% to 20.95% | 22.21% to 22.28% |
+| S2: to an account not seen before at that bank | 22.64% | 22.54% to 22.58% | 22.71% to 22.75% |
+
+| Before July, seed 2026 | File | Version 10 | Repair |
+|---|---|---|---|
+| Payments read as going to a receiver in the bank's country | 19.09% | 19.06% | 19.07% |
+| Share of a bank's payments to its busiest receiver | 17.09% | 10.28% | 12.48% |
+| Share of payments to receivers with 1,000 or more payments | 16.4% | 8.0% | 11.1% |
+| Share of payments to receivers with 10 to 99 payments | 20.8% | 36.0% | 30.2% |
+
+Pass mark:
+
+- Part 1, all 26 structural checks pass: met in the three runs.
+- Part 2, no comparison worse than version 10 by more than 0.2 points: not met. Four comparisons change, all on the
+  receiver's country; the largest rises are 0.414, 0.398 and 0.454 points
+  (whole file, sender country against receiver country). The other 40 are identical. 39 of 44 stay below one point.
+- Part 3, S3 rises by at least 1 point on every seed: met, by 2.21 points or more.
+- The receiver gap is not closed: S3 stays 4.6 points below the file (closed would be within 3.4).
+
+The change is not adopted and version 10 stays the reference; the generator files in the repository root are
+unchanged. What the run shows: addresses without a country explain about a third of the busiest-receiver gap
+(S3 moves 2.2 of 6.8 points, S4 4.2 of 11.2). S1 moves from 0.3 points below the file to about 1 point above it (0.95 to 1.02).
+The rest of the receiver concentration is not explained, and how the receiver account is drawn stays a stated limit.

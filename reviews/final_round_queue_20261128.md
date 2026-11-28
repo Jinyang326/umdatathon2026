@@ -33,7 +33,7 @@ a new rule, a rejected hypothesis or a stated limit. Results so far: [final_roun
 | W4 | In progress: the boxes of slides 10 and 13 and dashboard pages 6, 7 and 10 (Federal Reserve and card-study figures with their populations named; victims drawn in proportion to payments). |
 | P1 | Passed: the share in another currency rises with the number of banks, 6.0% with two to 11.9% with five or more. |
 | P2 | Not passed: inputs known before the first payment raise the area under the curve from 0.780 to 0.830, but the top group only from 20.97% to 22.84%. Stated limit. |
-| P3 | Tested through P5. |
+| P3 | Tested through P5: addresses without a country explain about a third of the busiest-receiver gap; the rest stays a limit. |
 | P4 | Passed for account replacement scams (victims drawn in proportion to their ordinary payments); not passed for CEO scams. |
-| P5 | Card written; run scheduled for 1 and 2 December, after the Tableau workbook. |
+| P5 | Not passed (29 November): S3 rises 2.2 points on every seed, but four receiver-country comparisons get worse, by up to 0.45 points. Version 10 stays the reference. |
 | P6 | Left as stated limits. |
