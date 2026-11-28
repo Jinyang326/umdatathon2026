@@ -104,7 +104,7 @@ are within 4 seconds of the pair's earlier median time (0.4% of the median for s
 pairs), which is what R015 describes: fitted bank times plus a few seconds of chance. May has no earlier month
 in the file, so its test uses 16 to 31 May with the days before as history.
 
-## T4 (gap 4). Account replacement scams: the name rule is rejected; victims are as active as a random payment's sender
+## T4 (gap 4). Account replacement scams: the name rule is rejected; victims are active senders
 
 First check of the card. Among 567,583 receiver accounts with two or more payments, the beneficiary text
 after the account line is the same every time for 0.44%. R012 had already found that the text changes
@@ -131,8 +131,9 @@ Victim activity: the number of ordinary payments the victim's account made befor
 | CEO scam, business | 945 | 35 | 2 | 167 |
 | Romance scam, individual | 2,476 | 1 | 1 | 24 |
 
-- Account replacement scams fall on senders in proportion to the payments they make. This is what one would
-  see if an ordinary payment were taken and its receiver account replaced.
+- Account replacement victims are active senders: their medians are close to those of the sender of a random
+  payment (20 against 23; 134 against 180) and far from a random account (1; 2). That fits taking an ordinary
+  payment and replacing its receiver account, but a median does not show how victims are chosen (card P4).
 - CEO scam victims lie between the two reference draws.
 - 1,685 of the 2,476 romance scam payments come from accounts with no ordinary payment in the file.
 
@@ -146,7 +147,7 @@ Victim activity: the number of ordinary payments the victim's account made befor
 | Difference | +1.06 points | +0.74 points |
 | Middle 95% of 999 shuffles inside each country pair | -0.04 to +0.22 | +0.03 to +0.36 |
 
-The rule on the card predicted fewer Covered pairs where the two end banks already pay each other directly.
+The rule on the card predicted fewer Covered pairs where the two end banks have an earlier two-bank route, read as a sign that they can settle directly.
 The file shows more, in both months and in either direction (+0.89 and +0.61 points). The rule is rejected.
 
 R003 had already counted this clue for July: earlier direct traffic flagged 44,508 new pairs and found 1,095
@@ -337,7 +338,7 @@ generator and the same reading of the receiver's country on both files. It is no
 |---|---|
 | R013 (time) | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July. The hours match each country's January time zone; daylight saving time is not applied. After the shift, Saturday and Sunday are the two quietest days in every country. |
 | R018, R021 (currency) | A payment in another currency is nearly always in the currency of a country on its route: 80.8% against 34.7% by chance. 57.7% take the currency of the last bank's country. |
-| R014 (anomalies) | Account replacement scams always go to an account the sender never paid, and fall on senders in proportion to their number of payments. Most romance scam payments come from accounts with no ordinary payment. |
+| R014 (anomalies) | Account replacement scams always go to an account the sender never paid, and fall on active senders (medians close to those of a random payment's sender). Most romance scam payments come from accounts with no ordinary payment. |
 | R003 (Covered or Indirect) | For a new bank pair, only the start bank's own Covered share tells anything. A direct link between the two banks raises the chance (R003 had counted it for July; T2a adds June and the shuffle test). |
 | R006 (amounts) | No amount level for a pair of sender and receiver; the unexplained part is drawn again for every payment. |
 | R015 (duration) | No batches at slow pairs. Half of the payments on a known pair are within 4 seconds of its earlier median time, as R015 describes. |

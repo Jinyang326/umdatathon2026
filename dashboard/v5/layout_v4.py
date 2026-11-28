@@ -114,7 +114,9 @@ def page(out, name, group, scope, title, subtitle, rule_rows, rule_tags, charts,
     p = Page(out, name, 1600, 900, group.title(), count=True)
     p.box(0, 0, 1600, 900, PAGE); p.box(0, 0, 12, 900, TEAL)
     # margins: 48 left and right, at least 24 above the header and below the footer
-    text(p, 48, 40, f'UMDAC DATATHON 2026  ·  {TEAM}  ·  10 MILLION SWIFT PAYMENTS, 30 APRIL TO 31 JULY 2023', 13, TEAL, True)
+    head = f'UMDAC DATATHON 2026  ·  {TEAM}  ·  10 MILLION FICTITIOUS PAYMENTS, APRIL TO JULY 2023'
+    if 48 + width(head, S(13), True) > 760 - 24: PROBLEMS.append(f'{name}: the header reaches the filter boxes')
+    text(p, 48, 40, head, 13, TEAL, True)
     text(p, 1552, 40, f'{group}  ·  PAGE {PAGE_NO[name]} OF {len(ORDER)}', 13, GREY_T, True, 'end')
     right = filter_bar(p, 760, 40, charts)
     if right > 1552 - width(f'{group}  ·  PAGE {PAGE_NO[name]} OF {len(ORDER)}', S(13), True) - 24: PROBLEMS.append(f'{name}: the filter boxes reach the page number')

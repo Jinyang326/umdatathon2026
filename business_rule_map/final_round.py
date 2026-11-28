@@ -81,7 +81,7 @@ CHANGES = [
      f"with routes swapped at random. {pct(last)} take the currency of the last bank's country.",
      'Stronger', 'T6'),
     ('R014', 'Scams', 'Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts.',
-     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}) and fall on senders in proportion to their payments "
+     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}) and fall on active senders "
      f"(victims' median {ar_i['victims_median_earlier_payments']:g} and {ar_b['victims_median_earlier_payments']:g} earlier payments; the sender of a random payment "
      f"{ar_i['reference_every_payment_equally_likely']:g} and {ar_b['reference_every_payment_equally_likely']:g}). "
      f"{romance['scam_payments_from_accounts_without_unlabelled_payments']:,} of {romance['scam_payments']:,} romance scam payments come from accounts with no ordinary payment.",

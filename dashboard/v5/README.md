@@ -6,7 +6,7 @@ date ([reviews/final_round_results_20261128.md](../../reviews/final_round_result
 
 | Page | Change |
 |---|---|
-| 3 Routing | "Banking practice": cover payments are typically used when the two banks cannot settle directly (Basel Committee, 2009); in the file new pairs whose banks already pay each other directly are Covered more often (2.46% against 1.72%). "Limits": the start bank's earlier Covered share ranks new pairs (0.77% to 16.79%). |
+| 3 Routing | "Banking practice": cover payments are typically used when the two banks cannot settle directly (Basel Committee, 2009); in the file new pairs with an earlier two-bank route between the same banks are Covered more often (2.46% against 1.72%). "Limits": the start bank's earlier Covered share ranks new pairs (0.77% to 16.79%). |
 | 5 Currency | "Limits": the other currency is only partly explained; 80.8% of those payments pass a bank of a country with that currency, against 34.7% by chance. |
 | 8 Time | "Limits": the shifts match January time zones for 100 of 102 countries (IANA, 2026), so there is no summer time. The footer definitions are shorter to make room for the reference. |
 | 10 Scams | "Economic interpretation" cites the FDIC Office of Inspector General for mule accounts. "Limits": account replacement victims are about as active as the sender of a random payment. |

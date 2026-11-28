@@ -130,7 +130,7 @@ page(OUT, 'routing_v4', 'ROUTING',
      [('routing_v4_chart_01', r_chart1), ('routing_v4_chart_02', r_chart2), ('routing_v4_chart_03', r_chart3)],
      [('ECONOMIC INTERPRETATION', 'A standing arrangement between two banks would explain why the route type repeats. Serial settlement is common in commercial payments (PMPG, 2026).'),
       ('BANKING PRACTICE', 'Cover payments are typically used when the two banks cannot settle with each other directly (Basel Committee, 2009). '
-                           f"In the file, new pairs whose banks already pay each other directly are Covered **more** often: {FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}% in July."),
+                           f"In the file, new pairs with an earlier two-bank route between the same banks are Covered **more** often: {FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}% in July."),
       ('LIMITS', f"The rule answers {cover:.1f}% of July payments with three or more banks, not new pairs. Copying the reverse direction flags "
                  f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. Only the start bank's earlier Covered share ranks new pairs: "
                  f"{FR.NEW_LOW}% Covered below 2%, {FR.NEW_HIGH}% at 15% or more.")],

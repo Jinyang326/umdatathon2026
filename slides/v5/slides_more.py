@@ -190,7 +190,7 @@ def parties_slide():
                 'Each account number is one customer profile, set once, and every payment copies its type and country. **Alternative ruled out:** the bank sets the country '
                 f"({PA.r_bank['match_percent']:.1f}% correct).",
                 f'An IBAN holds the bank identifier at a fixed place (ISO, 2007), so it cannot move bank. Yet {PA.changed:,} other receiver numbers do.',
-                f"Earlier records give the type of {PA.cover(PA.SENDER, 'type'):.1f}% of July senders and {PA.cover(PA.RECEIVER, 'type'):.1f}% of July receivers.",
+                f"Earlier records give the type of {PA.cover(PA.SENDER, 'type'):.1f}% of sender records and {PA.cover(PA.RECEIVER, 'type'):.1f}% of receiver records in July.",
                 f"Parties dashboard, page {DP['parties_v4']}. " 'Source: International Organization for Standardization. '
                 '(2007). ISO 13616-2:2007 Financial services: IBAN, Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
 
@@ -326,8 +326,9 @@ def scams_slide():
                 'Criminals send victims\' money to mule accounts to hide who they are (FDIC OIG, n.d.). UK romance cases are almost all on personal accounts; CEO fraud mostly hits businesses (UK Finance, 2026). '
                 f'**Alternative ruled out:** a new account for every scam ({SC.pool_share}% of July scams go to a listed one).',
                 'A real romance scam runs longer, with 9.7 payments per case on average (UK Finance, 2026). In the file a series has 2 to 8 payments, minutes apart.',
-                f'The list misses {100 - SC.pool_share:.1f}% of July scams; {100 - SC.pool_precision:.1f}% of its flags have no scam label. '
-                'Account replacement scams hit senders in proportion to their payments; which sender is hit is unknown.',
+                f'The list misses {100 - SC.pool_share:.1f}% of July scams; {100 - SC.pool_precision:.1f}% of flags are unlabelled. '
+                f"Account replacement victims: median {FR.AR_BUSINESS['victims_median_earlier_payments']:g} earlier payments (a random payment's sender "
+                f"{FR.AR_BUSINESS['reference_every_payment_equally_likely']:g}, a random account {FR.AR_BUSINESS['reference_every_account_equally_likely']:g}); how they are chosen is unknown.",
                 f"Scams dashboard, page {DP['scams_v4']}. " f'Sources: {FR.FDIC} ; UK Finance. (2026). Annual fraud report 2026. '
                 'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
 
@@ -449,8 +450,8 @@ def s17():
     for heading, body in [
         ('Covered routes on new bank pairs', f"Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged {P.NEW_PAIRS['reverse_flagged']} and got {P.NEW_PAIRS['reverse_right']} right. "
                                              f"The start bank's earlier Covered share ranks them ({FR.NEW_LOW}% to {FR.NEW_HIGH}%); no exact rule was found."),
-        ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement scams hit senders in proportion to their payments; '
-                                           'which sender is hit is unresolved.'),
+        ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims are active senders; '
+                                           'how they are chosen is unresolved.'),
         ('Details the file never recorded', 'Only total duration is observed. There are no per-bank timestamps, recall reasons or recall outcomes. Banking arrangements and customer motives are interpretations.')]:
         y = text(s, x, y, RIGHT-x, heading, 13, INK, True) + .055
         y = text(s, x, y, RIGHT-x, body, 12, INK) + .20

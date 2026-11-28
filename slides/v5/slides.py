@@ -231,7 +231,7 @@ def routing_slide():
                 'A standing arrangement between the two banks, serial or cover, would fix the type. **Alternative ruled out:** the first bank alone decides; only '
                 f"{100 * (1 - G[0]['groups_with_both_types'] / G[0]['groups_with_two_payments_or_more']):.1f}% of its groups hold one type.",
                 'Cover is typically used when the two banks cannot settle directly (Basel Committee, 2009). '
-                f'In the file, new pairs whose banks already pay each other directly are Covered more often ({FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}%).',
+                f'In the file, new pairs with an earlier two-bank route between the same banks are Covered more often ({FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}%).',
                 f"New pairs: only the start bank's earlier Covered share ranks them ({FR.NEW_LOW}% to {FR.NEW_HIGH}% Covered in July). "
                 f"Copying the reverse direction gets {P.NEW_PAIRS['reverse_right']} of {P.NEW_PAIRS['reverse_flagged']} right.",
                 f"Routing dashboard, page {DP['routing_v4']}. " f'Source: {FR.BASEL}')
