@@ -9,7 +9,9 @@ import numpy as np
 from common import AUG, JUL, JUN, MAY16, connect, save
 
 con = connect()
-con.execute("CREATE TEMP TABLE u AS SELECT es, bb, sc, bc, rc, 'x' AS one FROM src.pay WHERE label = ''")
+# The database's receiver country falls back to the bank's country when the address shows no country (19.1% of
+# payments, see t9_address_country.py). Those payments are left out here: rows whose country equals the bank's.
+con.execute("CREATE TEMP TABLE u AS SELECT es, bb, sc, bc, rc, 'x' AS one FROM src.pay WHERE label = '' AND rc <> bc")
 rng = np.random.default_rng(2026)
 CASES = [('independent of the sender country', 'one', 'rc'), ('given the beneficiary bank', 'bb', 'rc'), ('given the country of the beneficiary bank', 'bc', 'rc'),
          ('independent of the sender country', 'one', 'bc'), ("given the receiver's country", 'rc', 'bc')]

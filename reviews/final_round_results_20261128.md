@@ -11,7 +11,7 @@ a rule written down first also holds on later payments.
 
 | # | Gap | Test | Result | The gap ends as |
 |---|---|---|---|---|
-| 1 | Who pays whom | T1 | None of the three ways of drawing the receiver passes | Stated limit, with four measured facts and one change to the generator (card V11) |
+| 1 | Who pays whom | T1, V11, T9 | None of the three ways of drawing the receiver passes; generator change V11 rejected | Stated limit, with four measured facts and the cause of version 10's miss (T9) |
 | 2 | Covered routes on new bank pairs | T2a | Rejected: the difference has the opposite sign | Rejected hypothesis |
 | 2 | | T2b | Not passed | Stated limit: only the start bank's own Covered share tells anything |
 | 3 | Weekly volume targets | none | No order found (preliminary round) | Stated limit |
@@ -200,18 +200,22 @@ Four facts the test measures:
 3. **Senders return to their own payees more often than a bank's popularity gives.** 21.26% against 11.57%
    in July. The fitted probability of D rises with the length of the history (0.156 from late May, 0.179
    from June, 0.205 from July), so a single fixed probability is not the rule.
-4. **The sender's country matters beyond the bank.** Drawing the receiver's country from the beneficiary bank
-   alone leaves a distance of 11.86 points in July (chance alone: 1.95; no link at all: 15.97). Before June,
-   senders in the United States pay receivers in Brazil twice as often as all senders do, senders in
-   Switzerland pay receivers in Ukraine 3.2 times as often, and senders in the United Kingdom pay receivers
-   in Japan 3.0 times as often (`t1b_country_links.json`).
+4. **The sender's country matters beyond the bank.** On payments whose address shows a country other than
+   the bank's, drawing the receiver's country from the beneficiary bank alone leaves a distance of 14.13
+   points in July (chance alone: 2.00; no link at all: 18.00). Before June, senders in the United States pay
+   receivers in Brazil twice as often as all senders do, and senders in Switzerland pay receivers in Ukraine
+   and senders in the United Kingdom pay receivers in Japan 3.2 times as often (`t1b_country_links.json`).
+
+S5 in the two tables uses the receiver country of the calibration database. That field holds the bank's
+country when the address shows no country (18.3% of payments, see T9), so fact 4 is measured without those
+payments.
 
 How the receiver account is drawn stays a stated limit.
 
 ## Version 10 against the facts measured above
 
-`generated_checks.py` runs the same queries on the payment file and on the three version 10 files
-(`generated_checks_v10.json`).
+`generated_checks.py` runs the same queries on the payment file and on the three files of the final version
+10 model (`model_sha256` beginning `76d23791`; results in `generated_checks_v10.json`).
 
 | July | File | Version 10 (three runs) |
 |---|---|---|
@@ -229,8 +233,8 @@ How the receiver account is drawn stays a stated limit.
 | Median earlier payments of CEO scam victims | 31 | 128 to 158 |
 
 Version 10 already reproduces the two rules that passed (T6, T7) and the duration fact of T8. It misses three
-things: the share of a bank's payments that goes to its busiest receivers, the number of new bank pairs in
-July, and how active CEO scam victims are.
+things: the share of a bank's payments that goes to its busiest receivers (see V11 and T9 below), the number
+of new bank pairs in July, and how active CEO scam victims are.
 
 ## How much of the 44 comparisons is chance
 
@@ -257,6 +261,65 @@ compared sizes from the file's own shares, 20 times, for every comparison.
 The target set earlier for version 11, both country comparisons below one point, cannot be met by any
 generator: chance alone gives 2.58 and 2.30 points.
 
+## V11. Drawing the receiver's country for the bank itself: rejected
+
+The card was added before any version 11 file was generated. The change gives 41,439 pairs of sender country
+and bank their own shares of receiver countries; these pairs hold 6,235,545 of the 7,095,842 payments before
+July. Three files of 10,000,000 payments were generated and checked (`v11_report.json`).
+
+| July | File | Version 10 | Version 11 | Pass mark |
+|---|---|---|---|---|
+| S3: to the bank's busiest earlier receiver | 17.00% | 10.13% to 10.16% | 10.69% to 10.72% | 13.6% or more |
+| S4: to the bank's ten busiest earlier receivers | 41.73% | 30.49% to 30.55% | 31.30% to 31.37% | 36.1% or more |
+| S1: to a payee the sender paid before | 21.26% | 20.91% to 20.95% | 21.42% to 21.46% | within one point |
+| S2: to an account not seen before at that bank | 22.64% | 22.54% to 22.58% | 22.09% to 22.13% | within one point |
+
+- Part 1: the 26 structural checks pass in the three runs.
+- Part 2: not met. S3 and S4 move by 0.6 and 0.8 points; they needed 3.4 and 5.6.
+- Part 3: met. Four of the 44 comparisons change, all on the receiver's country; the largest rise is 0.135
+  points. The other 40 are identical.
+
+The change is rejected and version 10 stays the reference. The code is kept in
+[`scripts/final_round_20261128/v11_rejected/`](../scripts/final_round_20261128/v11_rejected/); the generator
+files in the repository root are unchanged.
+
+## T9. Why version 10 spreads a bank's payments over too many receivers
+
+Run after V11 failed, on the organisers' CSV (`t9_address_country.json`, `receiver_concentration.json`).
+
+What the file shows:
+
+- 18.28% of receiver addresses and 18.50% of sender addresses show no country.
+- A sender's address that shows a country always shows the country of the sender's bank (212,798 accounts
+  with two or more payments, no exception). R009 already states this.
+- A receiver account has one home country. Of 479,257 receiver accounts with two or more payments that show
+  a country, 470,424 show one country other than their bank's, 8,806 show only their bank's, and 27 show two
+  or more others (312 payments).
+- The receiver's country equals the country of the receiver's bank in 0.99% of the addresses that show a
+  country (0.19% when the account is written as an IBAN, 1.66% otherwise).
+
+What this means for the generator:
+
+- The calibration database fills an address without a country with the bank's country. Its receiver country
+  therefore equals the bank's country in 19.09% of payments; 18.28 points of that are addresses without a
+  country.
+- Version 10 was fitted on that field. It draws 19.06% of payments as receivers who live in their bank's
+  country and gives them accounts of their own. In the file those payments go to the same accounts as the
+  others: 35,457 of the 35,700 accounts with 20 or more payments before July show more than one country in
+  that field, against none of 53,001 in version 10.
+
+| Before July | File | Version 10 | Version 11 |
+|---|---|---|---|
+| Share of a bank's payments that goes to its busiest receiver | 17.09% | 10.28% | 10.82% |
+| The same, among payments with a country other than the bank's | 17.28% | 12.61% | 13.29% |
+| The same, among payments with the bank's country | 16.94% | 11.93% | 11.97% |
+| Share of all payments that goes to receivers with 1,000 or more payments | 16.4% | 8.0% | 8.4% |
+| Share that goes to receivers with 10 to 99 payments | 20.8% | 36.0% | 35.4% |
+
+The split into two kinds of account explains part of the miss (10.28% against about 12.6% within one kind).
+The rest, 12.61% against 17.28%, is not explained yet. A repair needs addresses without a country in the
+generator and the same reading of the receiver's country on both files. It is not built.
+
 ## What changes in the rules
 
 | Rule | Change |
@@ -267,7 +330,7 @@ generator: chance alone gives 2.58 and 2.30 points.
 | R003 (Covered or Indirect) | For a new bank pair, only the start bank's own Covered share tells anything; a direct link between the two banks does not lower the chance. |
 | R006 (amounts) | No amount level for a pair of sender and receiver; the unexplained part is drawn again for every payment. |
 | R015 (duration) | No batches at slow pairs; a pair's time is fixed to within about 4 seconds. |
-| R009, R010 (party text) | Names and addresses are written again for every payment; they do not belong to the account (0.44% of receiver accounts keep one text). |
+| R009, R010 (party text) | Names and street lines are written again for every payment (0.44% of receiver accounts keep one text). The country stays with the account: a receiver account shows one home country (27 exceptions among 479,257 accounts). 18.3% of receiver addresses and 18.5% of sender addresses show no country. |
 
 Two findings differ from real payments and need a checked source before they are used on a slide: every
 country keeps a Saturday and Sunday weekend, and no country changes its clock for the summer.
@@ -285,5 +348,8 @@ country keeps a Saturday and Sunday weekend, and no country changes its clock fo
   differently in the two scripts.
 - **T7.** The comparison with time zones was added after the result.
 - **T8.** May is tested on 16 to 31 May.
-- `t1b_country_links.py`, `generated_checks.py` and `comparison_noise_floor.py` have no card: they describe
-  and compare, and set no pass mark.
+- **T9.** No card: it was run after V11 failed, to find the cause. A first reading suggested that an address
+  shows the bank's country in 19% of payments. The CSV showed that this came from the database's fill-in for
+  addresses without a country, so it is not reported as a rule.
+- `t1b_country_links.py`, `generated_checks.py`, `comparison_noise_floor.py` and `receiver_concentration.py`
+  have no card: they describe and compare, and set no pass mark.

@@ -1,0 +1,53 @@
+{
+  "payment file": {
+    "payments_whose_country_is_the_bank_country_pct": 19.09,
+    "busiest_receiver_share_of_its_bank_before_july_pct, all payments": 17.09,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country other than the bank country": 17.28,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country equal to the bank country": 16.94,
+    "accounts_with_20_or_more_payments_before_july": {
+      "accounts": 35700,
+      "show_more_than_one_country": 35457
+    },
+    "share_of_payments_by_size_of_the_receiver_pct": {
+      "1,000 or more payments": 16.4,
+      "100 to 999": 27.0,
+      "10 to 99": 20.8,
+      "fewer than 10": 35.9
+    },
+    "receivers_with_1000_or_more_payments": 673
+  },
+  "v10-seed-2026": {
+    "payments_whose_country_is_the_bank_country_pct": 19.06,
+    "busiest_receiver_share_of_its_bank_before_july_pct, all payments": 10.28,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country other than the bank country": 12.61,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country equal to the bank country": 11.93,
+    "accounts_with_20_or_more_payments_before_july": {
+      "accounts": 53001,
+      "show_more_than_one_country": 0
+    },
+    "share_of_payments_by_size_of_the_receiver_pct": {
+      "1,000 or more payments": 8.0,
+      "100 to 999": 21.2,
+      "10 to 99": 36.0,
+      "fewer than 10": 34.8
+    },
+    "receivers_with_1000_or_more_payments": 347
+  },
+  "v11-seed-2026": {
+    "payments_whose_country_is_the_bank_country_pct": 19.07,
+    "busiest_receiver_share_of_its_bank_before_july_pct, all payments": 10.82,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country other than the bank country": 13.29,
+    "busiest_receiver_share_of_its_bank_before_july_pct, country equal to the bank country": 11.97,
+    "accounts_with_20_or_more_payments_before_july": {
+      "accounts": 51998,
+      "show_more_than_one_country": 0
+    },
+    "share_of_payments_by_size_of_the_receiver_pct": {
+      "1,000 or more payments": 8.4,
+      "100 to 999": 21.7,
+      "10 to 99": 35.4,
+      "fewer than 10": 34.5
+    },
+    "receivers_with_1000_or_more_payments": 372
+  }
+}

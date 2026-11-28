@@ -21,6 +21,10 @@ beneficiary text (`PEARSEN_CSV`) and keeps a working copy outside the repository
 | `t8_duration_bunching.py` | T8 | Bunching of durations and completion times at slow bank pairs |
 | `generated_checks.py` | none | The same facts on the payment file and on generated files |
 | `comparison_noise_floor.py` | none | The chance distance for each of the 44 comparisons of version 10 |
+| `v11_report.py` | V11 | Version 11 against version 10: structural checks, the 44 comparisons, S1 to S4 |
+| `v11_rejected/` | V11 | The rejected generator change: code, unit tests and the patch for the generator |
+| `t9_address_country.py` | none | Which country an address shows, for senders and receivers (reads the CSV) |
+| `receiver_concentration.py` | none | How concentrated receivers are in the payment file and in generated files |
 
 Run from this folder with the project's Python, for example `../../.venv/bin/python t6_currency_against_chance.py`.
 `generated_checks.py` takes an output name and one `label=folder` for each generated file.

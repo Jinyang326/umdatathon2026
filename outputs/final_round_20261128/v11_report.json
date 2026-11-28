@@ -1,0 +1,1258 @@
+{
+  "file_july": {
+    "S1": 21.26,
+    "S2": 22.64,
+    "S3": 17.0,
+    "S4": 41.73
+  },
+  "runs": {
+    "2026": {
+      "structural_checks": 26,
+      "structural_checks_passed": true,
+      "receivers_july": {
+        "v10": {
+          "S1": 20.95,
+          "S2": 22.54,
+          "S3": 10.16,
+          "S4": 30.55
+        },
+        "v11": {
+          "S1": 21.46,
+          "S2": 22.11,
+          "S3": 10.72,
+          "S4": 31.37
+        }
+      },
+      "part_2_met": false,
+      "comparisons_worse_by_more_than_0_2": [],
+      "largest_rises": [
+        {
+          "period": "all",
+          "comparison": "receiver_country",
+          "version_10": 0.137,
+          "version_11": 0.272,
+          "change": 0.135
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 1.233,
+          "version_11": 1.346,
+          "change": 0.113
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_country",
+          "version_10": 0.352,
+          "version_11": 0.463,
+          "change": 0.111
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 2.993,
+          "version_11": 3.031,
+          "change": 0.039
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country",
+          "version_10": 0.193,
+          "version_11": 0.193,
+          "change": 0.0
+        }
+      ],
+      "largest_falls": [
+        {
+          "period": "July",
+          "comparison": "duration_cdf",
+          "version_10": 0.177,
+          "version_11": 0.177,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_cdf",
+          "version_10": 0.414,
+          "version_11": 0.414,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x conversions",
+          "version_10": 0.131,
+          "version_11": 0.131,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.261,
+          "version_11": 0.261,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.203,
+          "version_11": 0.203,
+          "change": 0.0
+        }
+      ],
+      "comparisons_better": 0,
+      "comparisons_worse": 4,
+      "country_type_medians_within_25_percent": [
+        397,
+        397
+      ],
+      "all_44": [
+        {
+          "period": "all",
+          "comparison": "receiver_country",
+          "version_10": 0.137,
+          "version_11": 0.272,
+          "change": 0.135
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 1.233,
+          "version_11": 1.346,
+          "change": 0.113
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_country",
+          "version_10": 0.352,
+          "version_11": 0.463,
+          "change": 0.111
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 2.993,
+          "version_11": 3.031,
+          "change": 0.039
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country",
+          "version_10": 0.193,
+          "version_11": 0.193,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_bank_country",
+          "version_10": 0.128,
+          "version_11": 0.128,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "currency",
+          "version_10": 0.374,
+          "version_11": 0.374,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "party_types",
+          "version_10": 0.045,
+          "version_11": 0.045,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length",
+          "version_10": 0.018,
+          "version_11": 0.018,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "transaction_type",
+          "version_10": 0.021,
+          "version_11": 0.021,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "conversions",
+          "version_10": 0.052,
+          "version_11": 0.052,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "continuity",
+          "version_10": 0.006,
+          "version_11": 0.006,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "weekday",
+          "version_10": 0.091,
+          "version_11": 0.091,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "hour",
+          "version_10": 0.291,
+          "version_11": 0.291,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "anomaly",
+          "version_10": 0.001,
+          "version_11": 0.001,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "duration_band",
+          "version_10": 0.199,
+          "version_11": 0.199,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "amount_band",
+          "version_10": 0.1,
+          "version_11": 0.1,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x currency",
+          "version_10": 0.67,
+          "version_11": 0.67,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_bank_country",
+          "version_10": 1.158,
+          "version_11": 1.158,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.164,
+          "version_11": 0.164,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.206,
+          "version_11": 0.206,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length x conversions",
+          "version_10": 0.064,
+          "version_11": 0.064,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "amount_cdf",
+          "version_10": 0.344,
+          "version_11": 0.344,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "duration_cdf",
+          "version_10": 0.168,
+          "version_11": 0.168,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country",
+          "version_10": 0.538,
+          "version_11": 0.538,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_bank_country",
+          "version_10": 0.31,
+          "version_11": 0.31,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "currency",
+          "version_10": 0.619,
+          "version_11": 0.619,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types",
+          "version_10": 0.042,
+          "version_11": 0.042,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length",
+          "version_10": 0.063,
+          "version_11": 0.063,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "transaction_type",
+          "version_10": 0.048,
+          "version_11": 0.048,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "conversions",
+          "version_10": 0.118,
+          "version_11": 0.118,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "continuity",
+          "version_10": 0.005,
+          "version_11": 0.005,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "weekday",
+          "version_10": 0.227,
+          "version_11": 0.227,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "hour",
+          "version_10": 0.536,
+          "version_11": 0.536,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "anomaly",
+          "version_10": 0.006,
+          "version_11": 0.006,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "duration_band",
+          "version_10": 0.193,
+          "version_11": 0.193,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_band",
+          "version_10": 0.126,
+          "version_11": 0.126,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x currency",
+          "version_10": 1.242,
+          "version_11": 1.242,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_bank_country",
+          "version_10": 2.632,
+          "version_11": 2.632,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.203,
+          "version_11": 0.203,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.261,
+          "version_11": 0.261,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x conversions",
+          "version_10": 0.131,
+          "version_11": 0.131,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_cdf",
+          "version_10": 0.414,
+          "version_11": 0.414,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "duration_cdf",
+          "version_10": 0.177,
+          "version_11": 0.177,
+          "change": 0.0
+        }
+      ]
+    },
+    "7": {
+      "structural_checks": 26,
+      "structural_checks_passed": true,
+      "receivers_july": {
+        "v10": {
+          "S1": 20.93,
+          "S2": 22.57,
+          "S3": 10.13,
+          "S4": 30.49
+        },
+        "v11": {
+          "S1": 21.43,
+          "S2": 22.09,
+          "S3": 10.71,
+          "S4": 31.34
+        }
+      },
+      "part_2_met": false,
+      "comparisons_worse_by_more_than_0_2": [],
+      "largest_rises": [
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 1.229,
+          "version_11": 1.346,
+          "change": 0.117
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_country",
+          "version_10": 0.147,
+          "version_11": 0.258,
+          "change": 0.112
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_country",
+          "version_10": 0.372,
+          "version_11": 0.43,
+          "change": 0.058
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 2.953,
+          "version_11": 3.006,
+          "change": 0.054
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country",
+          "version_10": 0.182,
+          "version_11": 0.182,
+          "change": 0.0
+        }
+      ],
+      "largest_falls": [
+        {
+          "period": "July",
+          "comparison": "duration_cdf",
+          "version_10": 0.172,
+          "version_11": 0.172,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_cdf",
+          "version_10": 0.554,
+          "version_11": 0.554,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x conversions",
+          "version_10": 0.093,
+          "version_11": 0.093,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.252,
+          "version_11": 0.252,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.266,
+          "version_11": 0.266,
+          "change": 0.0
+        }
+      ],
+      "comparisons_better": 0,
+      "comparisons_worse": 4,
+      "country_type_medians_within_25_percent": [
+        402,
+        402
+      ],
+      "all_44": [
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 1.229,
+          "version_11": 1.346,
+          "change": 0.117
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_country",
+          "version_10": 0.147,
+          "version_11": 0.258,
+          "change": 0.112
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_country",
+          "version_10": 0.372,
+          "version_11": 0.43,
+          "change": 0.058
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 2.953,
+          "version_11": 3.006,
+          "change": 0.054
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country",
+          "version_10": 0.182,
+          "version_11": 0.182,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_bank_country",
+          "version_10": 0.147,
+          "version_11": 0.147,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "currency",
+          "version_10": 0.374,
+          "version_11": 0.374,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "party_types",
+          "version_10": 0.036,
+          "version_11": 0.036,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length",
+          "version_10": 0.025,
+          "version_11": 0.025,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "transaction_type",
+          "version_10": 0.018,
+          "version_11": 0.018,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "conversions",
+          "version_10": 0.024,
+          "version_11": 0.024,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "continuity",
+          "version_10": 0.01,
+          "version_11": 0.01,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "weekday",
+          "version_10": 0.053,
+          "version_11": 0.053,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "hour",
+          "version_10": 0.294,
+          "version_11": 0.294,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "anomaly",
+          "version_10": 0.002,
+          "version_11": 0.002,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "duration_band",
+          "version_10": 0.244,
+          "version_11": 0.244,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "amount_band",
+          "version_10": 0.115,
+          "version_11": 0.115,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x currency",
+          "version_10": 0.647,
+          "version_11": 0.647,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_bank_country",
+          "version_10": 1.148,
+          "version_11": 1.148,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.176,
+          "version_11": 0.176,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.25,
+          "version_11": 0.25,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length x conversions",
+          "version_10": 0.046,
+          "version_11": 0.046,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "amount_cdf",
+          "version_10": 0.363,
+          "version_11": 0.363,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "duration_cdf",
+          "version_10": 0.175,
+          "version_11": 0.175,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country",
+          "version_10": 0.487,
+          "version_11": 0.487,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_bank_country",
+          "version_10": 0.354,
+          "version_11": 0.354,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "currency",
+          "version_10": 0.613,
+          "version_11": 0.613,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types",
+          "version_10": 0.045,
+          "version_11": 0.045,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length",
+          "version_10": 0.045,
+          "version_11": 0.045,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "transaction_type",
+          "version_10": 0.045,
+          "version_11": 0.045,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "conversions",
+          "version_10": 0.07,
+          "version_11": 0.07,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "continuity",
+          "version_10": 0.047,
+          "version_11": 0.047,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "weekday",
+          "version_10": 0.237,
+          "version_11": 0.237,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "hour",
+          "version_10": 0.517,
+          "version_11": 0.517,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "anomaly",
+          "version_10": 0.004,
+          "version_11": 0.004,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "duration_band",
+          "version_10": 0.231,
+          "version_11": 0.231,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_band",
+          "version_10": 0.193,
+          "version_11": 0.193,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x currency",
+          "version_10": 1.184,
+          "version_11": 1.184,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_bank_country",
+          "version_10": 2.658,
+          "version_11": 2.658,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.266,
+          "version_11": 0.266,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.252,
+          "version_11": 0.252,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x conversions",
+          "version_10": 0.093,
+          "version_11": 0.093,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_cdf",
+          "version_10": 0.554,
+          "version_11": 0.554,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "duration_cdf",
+          "version_10": 0.172,
+          "version_11": 0.172,
+          "change": 0.0
+        }
+      ]
+    },
+    "42": {
+      "structural_checks": 26,
+      "structural_checks_passed": true,
+      "receivers_july": {
+        "v10": {
+          "S1": 20.91,
+          "S2": 22.58,
+          "S3": 10.16,
+          "S4": 30.49
+        },
+        "v11": {
+          "S1": 21.42,
+          "S2": 22.13,
+          "S3": 10.69,
+          "S4": 31.3
+        }
+      },
+      "part_2_met": false,
+      "comparisons_worse_by_more_than_0_2": [],
+      "largest_rises": [
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 1.233,
+          "version_11": 1.355,
+          "change": 0.122
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_country",
+          "version_10": 0.144,
+          "version_11": 0.239,
+          "change": 0.095
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_country",
+          "version_10": 0.354,
+          "version_11": 0.42,
+          "change": 0.066
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 2.966,
+          "version_11": 3.03,
+          "change": 0.064
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country",
+          "version_10": 0.185,
+          "version_11": 0.185,
+          "change": 0.0
+        }
+      ],
+      "largest_falls": [
+        {
+          "period": "July",
+          "comparison": "duration_cdf",
+          "version_10": 0.176,
+          "version_11": 0.176,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_cdf",
+          "version_10": 0.516,
+          "version_11": 0.516,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x conversions",
+          "version_10": 0.099,
+          "version_11": 0.099,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.231,
+          "version_11": 0.231,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.229,
+          "version_11": 0.229,
+          "change": 0.0
+        }
+      ],
+      "comparisons_better": 0,
+      "comparisons_worse": 4,
+      "country_type_medians_within_25_percent": [
+        391,
+        391
+      ],
+      "all_44": [
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 1.233,
+          "version_11": 1.355,
+          "change": 0.122
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_country",
+          "version_10": 0.144,
+          "version_11": 0.239,
+          "change": 0.095
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_country",
+          "version_10": 0.354,
+          "version_11": 0.42,
+          "change": 0.066
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_country",
+          "version_10": 2.966,
+          "version_11": 3.03,
+          "change": 0.064
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country",
+          "version_10": 0.185,
+          "version_11": 0.185,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "receiver_bank_country",
+          "version_10": 0.133,
+          "version_11": 0.133,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "currency",
+          "version_10": 0.364,
+          "version_11": 0.364,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "party_types",
+          "version_10": 0.029,
+          "version_11": 0.029,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length",
+          "version_10": 0.035,
+          "version_11": 0.035,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "transaction_type",
+          "version_10": 0.018,
+          "version_11": 0.018,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "conversions",
+          "version_10": 0.032,
+          "version_11": 0.032,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "continuity",
+          "version_10": 0.002,
+          "version_11": 0.002,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "weekday",
+          "version_10": 0.081,
+          "version_11": 0.081,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "hour",
+          "version_10": 0.288,
+          "version_11": 0.288,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "anomaly",
+          "version_10": 0.002,
+          "version_11": 0.002,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "duration_band",
+          "version_10": 0.23,
+          "version_11": 0.23,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "amount_band",
+          "version_10": 0.127,
+          "version_11": 0.127,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x currency",
+          "version_10": 0.639,
+          "version_11": 0.639,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "sender_country x receiver_bank_country",
+          "version_10": 1.148,
+          "version_11": 1.148,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.195,
+          "version_11": 0.195,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.238,
+          "version_11": 0.238,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "route_length x conversions",
+          "version_10": 0.051,
+          "version_11": 0.051,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "amount_cdf",
+          "version_10": 0.341,
+          "version_11": 0.341,
+          "change": 0.0
+        },
+        {
+          "period": "all",
+          "comparison": "duration_cdf",
+          "version_10": 0.173,
+          "version_11": 0.173,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country",
+          "version_10": 0.547,
+          "version_11": 0.547,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "receiver_bank_country",
+          "version_10": 0.321,
+          "version_11": 0.321,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "currency",
+          "version_10": 0.577,
+          "version_11": 0.577,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types",
+          "version_10": 0.053,
+          "version_11": 0.053,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length",
+          "version_10": 0.077,
+          "version_11": 0.077,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "transaction_type",
+          "version_10": 0.047,
+          "version_11": 0.047,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "conversions",
+          "version_10": 0.066,
+          "version_11": 0.066,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "continuity",
+          "version_10": 0.041,
+          "version_11": 0.041,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "weekday",
+          "version_10": 0.215,
+          "version_11": 0.215,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "hour",
+          "version_10": 0.496,
+          "version_11": 0.496,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "anomaly",
+          "version_10": 0.006,
+          "version_11": 0.006,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "duration_band",
+          "version_10": 0.178,
+          "version_11": 0.178,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_band",
+          "version_10": 0.142,
+          "version_11": 0.142,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x currency",
+          "version_10": 1.222,
+          "version_11": 1.222,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "sender_country x receiver_bank_country",
+          "version_10": 2.617,
+          "version_11": 2.617,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "party_types x amount_band",
+          "version_10": 0.229,
+          "version_11": 0.229,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x duration_band",
+          "version_10": 0.231,
+          "version_11": 0.231,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "route_length x conversions",
+          "version_10": 0.099,
+          "version_11": 0.099,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "amount_cdf",
+          "version_10": 0.516,
+          "version_11": 0.516,
+          "change": 0.0
+        },
+        {
+          "period": "July",
+          "comparison": "duration_cdf",
+          "version_10": 0.176,
+          "version_11": 0.176,
+          "change": 0.0
+        }
+      ]
+    }
+  },
+  "pass_mark": {
+    "1_structural_checks": true,
+    "2_receivers": false,
+    "3_no_comparison_worse_by_more_than_0_2": true,
+    "largest_rise_points": 0.135
+  },
+  "passed": false,
+  "version_11_fit": {
+    "parent_sha256": "76d23791d4e47a82826439dca0fca149ce1be10577943cd607d3e13bc48aa730",
+    "cutoff": 1688169600,
+    "minimum": 20,
+    "pseudo": 10,
+    "pairs": 41439,
+    "cells": 648535,
+    "payments_in_these_pairs": 6235545,
+    "payments": 7095842,
+    "code_sha256": "6783757eeb8e313133fd05ed8091e972763d5592c810b3920073ba953dee8c84"
+  }
+}

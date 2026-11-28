@@ -1,0 +1,78 @@
+diff --git a/scripts/regenerate_dataset.py b/scripts/regenerate_dataset.py
+index 973c052..e5b3580 100644
+--- a/scripts/regenerate_dataset.py
++++ b/scripts/regenerate_dataset.py
+@@ -27,7 +27,7 @@ def main():
+     refine=sub.add_parser('refine');refine.add_argument('--base-model',type=Path,required=True);refine.add_argument('--work',type=Path,required=True);refine.add_argument('--output',type=Path,required=True)
+     refine.add_argument('--formats-only',action='store_true')
+     refine.add_argument('--population',action='store_true',help='Fit v3 global actors and calendar from a frozen v2 model')
+-    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout','v8-fidelity','v9-fidelity','v10-fidelity'],help='Fit an isolated route refinement from its frozen predecessor')
++    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout','v8-fidelity','v9-fidelity','v10-fidelity','v11-fidelity'],help='Fit an isolated route refinement from its frozen predecessor')
+     refine.add_argument('--v8-components',default='weeks,scam_routes',help='Comma-separated V8 components: weeks and scam_routes (released); top_receivers and layouts (tested and rejected)')
+     refine.add_argument('--baseline-run',type=Path,help='Frozen simulation used for the selected V7 calibration stage')
+     refine.add_argument('--two-bank-v5-share',type=float,default=0.,help='Share of two-bank draws that retain the frozen V5 currency')
+@@ -75,7 +75,10 @@ def main():
+             if args.population or args.formats_only:parser.error('--route-candidate is a separate refinement')
+             if args.output.exists():raise FileExistsError(f'Choose a new model directory: {args.output}')
+             parent_hash=hashlib.sha256(base_model).hexdigest()
+-            if args.route_candidate=='v10-fidelity':
++            if args.route_candidate=='v11-fidelity':
++                from v11_fidelity import fit_v11
++                model=fit_v11(con,model,parent_hash)
++            elif args.route_candidate=='v10-fidelity':
+                 from v10_fidelity import fit_v10
+                 model=fit_v10(con,model,parent_hash)
+             elif args.route_candidate=='v9-fidelity':
+@@ -125,7 +128,7 @@ def main():
+             model=fit_population(con,model,args.experimental_weekly)
+         else:model=(fit_account_formats if args.formats_only else fit_refinements)(con,model,args.work/'official_source.csv')
+         summary=save_model(model,args.output);con.close()
+-        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits','v8_fit','v9_fit','v10_fit'] if k in summary},indent=2,default=str))
++        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits','v8_fit','v9_fit','v10_fit','v11_fit'] if k in summary},indent=2,default=str))
+     else:
+         from synthetic_generator import generate_dataset,validate_dataset,extra_diagnostics
+         results=[]
+diff --git a/synthetic_generator.py b/synthetic_generator.py
+index e18a75d..95cde22 100644
+--- a/synthetic_generator.py
++++ b/synthetic_generator.py
+@@ -392,6 +392,9 @@ def save_model(model, path):
+         summary['v7_fit']=model['v7_fit']
+         summary['limitations'][3]='V7 unlabelled payments use supported historical daily mantissas, a currency median fallback and simulated future weeks.'
+         summary['limitations'].append('V7 uses pre-period distribution calibration. Close marginal timing does not identify bank delays.')
++    if 'v11_fit' in model:
++        summary['v11_fit'] = model['v11_fit']
++        summary['limitations'].append('V11 draws the receiver country from earlier payments of the same sender country to the same bank. It is an empirical conditional, not a recovered rule for choosing the receiver.')
+     if 'v10_fit' in model:
+         summary['v10_fit'] = model['v10_fit']
+     if 'v9_fit' in model:
+@@ -675,6 +678,10 @@ class PaymentGenerator:
+             context=m['bank_country'][ob[ordinary]]*len(m['countries'])+m['bank_country'][bb[ordinary]]
+             entity_draw=mix64(rid[ordinary]+context.astype(np.uint64)*np.uint64(1000003)+np.uint64(self.seed))
+             ri[ordinary]=m['joint_residence'].draw_uniform(context,(entity_draw%2**32)/2**32,(mix64(entity_draw)%2**32)/2**32)
++            if 'v11_fit' in m:
++                # V11: the receiver's country follows the beneficiary's bank itself where it has enough history.
++                from v11_fidelity import bank_residence
++                ri[ordinary]=bank_residence(m,m['bank_country'][ob[ordinary]],bb[ordinary],ri[ordinary],entity_draw)
+             nr=len(m['residence_names'])
+             slot_key=bb[ordinary].astype(np.int64)*2*nr+rb[ordinary].astype(int)*nr+ri[ordinary]
+             if 'receiver_activity' in m:
+@@ -817,7 +824,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
+     model_path=Path(model_dir)/'model.pkl'
+     # Only load model.pkl created locally by this project's fit command.
+     model=pickle.loads(model_path.read_bytes())
+-    if model['version'] not in (1,2,VERSION,4,5,6,7,8,9,10):raise ValueError('Incompatible frozen model version')
++    if model['version'] not in (1,2,VERSION,4,5,6,7,8,9,10,11):raise ValueError('Incompatible frozen model version')
+     generator=PaymentGenerator(model,seed,rows,window_total);con=duckdb.connect();con.execute('SET threads=4')
+     started=time.monotonic();parts=[]
+     for offset in range(0,rows,chunk_size):
+@@ -839,7 +846,8 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
+         'population_code_sha256':hashlib.sha256(Path(__file__).with_name('population_refinements.py').read_bytes()).hexdigest() if model['version']>=3 else None,
+         'three_bank_code_sha256':hashlib.sha256(Path(__file__).with_name('three_bank_routes.py').read_bytes()).hexdigest() if model['version']>=5 else None,
+         'two_bank_currency_code_sha256':hashlib.sha256(Path(__file__).with_name('two_bank_currency.py').read_bytes()).hexdigest() if model['version']>=6 else None,
+-        **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8,9,10) else {}),
++        **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8,9,10,11) else {}),
++        **({'v11_code_sha256':hashlib.sha256(Path(__file__).with_name('v11_fidelity.py').read_bytes()).hexdigest()} if 'v11_fit' in model else {}),
+         **({'v10_code_sha256':hashlib.sha256(Path(__file__).with_name('v10_fidelity.py').read_bytes()).hexdigest()} if 'v10_fit' in model else {}),
+         **({'v9_code_sha256':hashlib.sha256(Path(__file__).with_name('v9_fidelity.py').read_bytes()).hexdigest()} if 'v9_fit' in model else {}),
+         **({'v8_code_sha256':hashlib.sha256(Path(__file__).with_name('v8_fidelity.py').read_bytes()).hexdigest(),'v8_calendar':generator.v8_calendar} if 'v8_fit' in model else {}),

@@ -1,0 +1,277 @@
+{
+  "payment file": {
+    "T6_currency_july": {
+      "other_currency_pct": 6.6,
+      "pass_a_bank_of_that_currency_pct": 80.79,
+      "chance_pct": 34.66,
+      "currency_of_the_last_bank_country_pct": 57.71
+    },
+    "T2_covered_new_pairs_july": {
+      "earlier_pairs_covered_pct": 3.72,
+      "new_pairs": 95890,
+      "new_pairs_covered_pct": 2.06,
+      "by_first_bank_tendency": {
+        "below 2%": {
+          "pairs": 56721,
+          "covered_pct": 0.77
+        },
+        "2% to 5%": {
+          "pairs": 28926,
+          "covered_pct": 2.06
+        },
+        "5% to 15%": {
+          "pairs": 6073,
+          "covered_pct": 4.07
+        },
+        "15% or more": {
+          "pairs": 4170,
+          "covered_pct": 16.79
+        }
+      }
+    },
+    "T1_receivers_july": {
+      "payments": 2847043,
+      "S1_to_an_earlier_payee_pct": 21.26,
+      "S2_to_a_new_account_pct": 22.64,
+      "S3_to_the_bank_top_receiver_pct": 17.0,
+      "S4_to_the_bank_top_ten_pct": 41.73
+    },
+    "T4_victims": {
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "scam_payments": 649,
+        "median_earlier_payments": 96.0,
+        "without_any_unlabelled_payment_pct": 1.5
+      },
+      "CEO_SCAM": {
+        "scam_payments": 945,
+        "median_earlier_payments": 31.0,
+        "without_any_unlabelled_payment_pct": 3.1
+      },
+      "ROMANCE_SCAM": {
+        "scam_payments": 2476,
+        "median_earlier_payments": 0.0,
+        "without_any_unlabelled_payment_pct": 68.1
+      }
+    },
+    "T8_durations_july": {
+      "fast pairs": {
+        "payments": 887857,
+        "typical_error_seconds": 4.0
+      },
+      "slow pairs": {
+        "payments": 545367,
+        "typical_error_seconds": 4.0
+      }
+    }
+  },
+  "v11-seed-2026": {
+    "T6_currency_july": {
+      "other_currency_pct": 6.57,
+      "pass_a_bank_of_that_currency_pct": 80.45,
+      "chance_pct": 32.51,
+      "currency_of_the_last_bank_country_pct": 57.25
+    },
+    "T2_covered_new_pairs_july": {
+      "earlier_pairs_covered_pct": 4.1,
+      "new_pairs": 41207,
+      "new_pairs_covered_pct": 2.45,
+      "by_first_bank_tendency": {
+        "below 2%": {
+          "pairs": 22283,
+          "covered_pct": 0.8
+        },
+        "2% to 5%": {
+          "pairs": 13732,
+          "covered_pct": 2.45
+        },
+        "5% to 15%": {
+          "pairs": 3184,
+          "covered_pct": 4.02
+        },
+        "15% or more": {
+          "pairs": 2008,
+          "covered_pct": 18.18
+        }
+      }
+    },
+    "T1_receivers_july": {
+      "payments": 2848549,
+      "S1_to_an_earlier_payee_pct": 21.46,
+      "S2_to_a_new_account_pct": 22.11,
+      "S3_to_the_bank_top_receiver_pct": 10.72,
+      "S4_to_the_bank_top_ten_pct": 31.37
+    },
+    "T4_victims": {
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "scam_payments": 610,
+        "median_earlier_payments": 128.0,
+        "without_any_unlabelled_payment_pct": 1.6
+      },
+      "CEO_SCAM": {
+        "scam_payments": 981,
+        "median_earlier_payments": 128.0,
+        "without_any_unlabelled_payment_pct": 7.4
+      },
+      "ROMANCE_SCAM": {
+        "scam_payments": 2452,
+        "median_earlier_payments": 0.0,
+        "without_any_unlabelled_payment_pct": 78.3
+      }
+    },
+    "T8_durations_july": {
+      "fast pairs": {
+        "payments": 907676,
+        "typical_error_seconds": 4.0
+      },
+      "slow pairs": {
+        "payments": 567570,
+        "typical_error_seconds": 4.0
+      }
+    },
+    "T7_hour_shift": {
+      "countries_compared": 105,
+      "same_shift": 105,
+      "within_one_hour": 105
+    }
+  },
+  "v11-seed-7": {
+    "T6_currency_july": {
+      "other_currency_pct": 6.57,
+      "pass_a_bank_of_that_currency_pct": 80.48,
+      "chance_pct": 32.42,
+      "currency_of_the_last_bank_country_pct": 57.42
+    },
+    "T2_covered_new_pairs_july": {
+      "earlier_pairs_covered_pct": 4.11,
+      "new_pairs": 40995,
+      "new_pairs_covered_pct": 2.34,
+      "by_first_bank_tendency": {
+        "below 2%": {
+          "pairs": 22194,
+          "covered_pct": 0.85
+        },
+        "2% to 5%": {
+          "pairs": 13576,
+          "covered_pct": 2.29
+        },
+        "5% to 15%": {
+          "pairs": 3083,
+          "covered_pct": 3.31
+        },
+        "15% or more": {
+          "pairs": 2142,
+          "covered_pct": 16.67
+        }
+      }
+    },
+    "T1_receivers_july": {
+      "payments": 2847955,
+      "S1_to_an_earlier_payee_pct": 21.43,
+      "S2_to_a_new_account_pct": 22.09,
+      "S3_to_the_bank_top_receiver_pct": 10.71,
+      "S4_to_the_bank_top_ten_pct": 31.34
+    },
+    "T4_victims": {
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "scam_payments": 621,
+        "median_earlier_payments": 111.0,
+        "without_any_unlabelled_payment_pct": 1.8
+      },
+      "CEO_SCAM": {
+        "scam_payments": 935,
+        "median_earlier_payments": 158.0,
+        "without_any_unlabelled_payment_pct": 7.0
+      },
+      "ROMANCE_SCAM": {
+        "scam_payments": 2468,
+        "median_earlier_payments": 0.0,
+        "without_any_unlabelled_payment_pct": 80.9
+      }
+    },
+    "T8_durations_july": {
+      "fast pairs": {
+        "payments": 907733,
+        "typical_error_seconds": 4.0
+      },
+      "slow pairs": {
+        "payments": 566617,
+        "typical_error_seconds": 4.0
+      }
+    },
+    "T7_hour_shift": {
+      "countries_compared": 105,
+      "same_shift": 105,
+      "within_one_hour": 105
+    }
+  },
+  "v11-seed-42": {
+    "T6_currency_july": {
+      "other_currency_pct": 6.58,
+      "pass_a_bank_of_that_currency_pct": 80.48,
+      "chance_pct": 32.51,
+      "currency_of_the_last_bank_country_pct": 57.48
+    },
+    "T2_covered_new_pairs_july": {
+      "earlier_pairs_covered_pct": 4.1,
+      "new_pairs": 41489,
+      "new_pairs_covered_pct": 2.4,
+      "by_first_bank_tendency": {
+        "below 2%": {
+          "pairs": 21962,
+          "covered_pct": 0.77
+        },
+        "2% to 5%": {
+          "pairs": 14201,
+          "covered_pct": 2.27
+        },
+        "5% to 15%": {
+          "pairs": 3129,
+          "covered_pct": 4.03
+        },
+        "15% or more": {
+          "pairs": 2197,
+          "covered_pct": 17.16
+        }
+      }
+    },
+    "T1_receivers_july": {
+      "payments": 2844392,
+      "S1_to_an_earlier_payee_pct": 21.42,
+      "S2_to_a_new_account_pct": 22.13,
+      "S3_to_the_bank_top_receiver_pct": 10.69,
+      "S4_to_the_bank_top_ten_pct": 31.3
+    },
+    "T4_victims": {
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "scam_payments": 646,
+        "median_earlier_payments": 112.0,
+        "without_any_unlabelled_payment_pct": 1.1
+      },
+      "CEO_SCAM": {
+        "scam_payments": 977,
+        "median_earlier_payments": 145.0,
+        "without_any_unlabelled_payment_pct": 6.3
+      },
+      "ROMANCE_SCAM": {
+        "scam_payments": 2603,
+        "median_earlier_payments": 0.0,
+        "without_any_unlabelled_payment_pct": 77.7
+      }
+    },
+    "T8_durations_july": {
+      "fast pairs": {
+        "payments": 906940,
+        "typical_error_seconds": 4.0
+      },
+      "slow pairs": {
+        "payments": 565364,
+        "typical_error_seconds": 4.0
+      }
+    },
+    "T7_hour_shift": {
+      "countries_compared": 105,
+      "same_shift": 105,
+      "within_one_hour": 105
+    }
+  }
+}
