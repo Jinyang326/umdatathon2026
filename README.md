@@ -83,13 +83,13 @@ hypothesis or a stated limit. A real-world rule counts only when it predicts som
 | # | Gap | Decision | Next test | Pass mark | Owner | Result |
 |---|---|---|---|---|---|---|
 | 1 | Who pays whom | Full work | Account-network patterns. Fit on earlier payments, then simulate the later month, with four ways of drawing the receiver at the beneficiary's bank: evenly; in proportion to earlier payments received; by a fixed hidden popularity of each account; from each sender's own payee pool plus a share of new payees. Measure how new accounts appear (how often, at which banks). | The simulated July is within one percentage point of the file on the repeat-payee share (21.49%), the new-account share (20.94%), the match at the last visible bank (16.22%) and the shares of sender country against receiver country. | Eugene | T1: none of the three ways passes. An even draw is ruled out (0.2% against 17.0% for a bank's busiest receiver). A bank's busy accounts keep their share (0.97 times the earlier share). Senders return to their own payees more than popularity gives (21.3% against 11.6% in July). The sender's country matters beyond the bank (11.9 points against 2.0 by chance). Stated limit. Generator change V11 tested and rejected (the bank's busiest receiver gets 10.7% against 17.0% in the file). |
-| 2 | Covered routes on new bank pairs | Full work | (a) Direct link: before the test month, did the two end banks ever pay each other on a two-bank route? Compare the Covered share with and without one. (b) One Covered tendency for each sending bank and each receiving bank, fitted on known pairs; expected against observed Covered counts on new pairs, in ten groups ordered by score. | (a) The difference is larger than in 999 shuffles inside each country pair. (b) Observed counts lie within the expected range in all ten groups. Fallback: the simple ranking (205 of the top 959). | Eugene | T2a rejected: pairs with a direct link are Covered more often (2.46% against 1.72% in July). T2b not passed: 1 and 2 of 10 groups inside the range (5 and 9 on the logit scale). Only the start bank's own Covered share tells anything. Stated limit. |
+| 2 | Covered routes on new bank pairs | Full work | (a) Direct link: before the test month, did the two end banks ever pay each other on a two-bank route? Compare the Covered share with and without one. (b) One Covered tendency for each sending bank and each receiving bank, fitted on known pairs; expected against observed Covered counts on new pairs, in ten groups ordered by score. | (a) The difference is larger than in 999 shuffles inside each country pair. (b) Observed counts lie within the expected range in all ten groups. Fallback: the simple ranking (205 of the top 959). | Eugene | T2a rejected: pairs with a direct link are Covered more often (2.46% against 1.72% in July; R003 had counted the July clue). T2b not passed: 1 and 2 of 10 groups inside the range (5 and 9 on the logit scale). Only the start bank's own Covered share tells anything. Stated limit. |
 | 3 | Weekly volume targets | Stated limit | None | None | None | No order found |
-| 4 | Scam victims | Quick test | Account replacement scams: does the payment carry the name of a payee the sender paid before, with a different account? Are victims drawn in proportion to their activity? | The name match holds for nearly all labelled payments in June and in July, and is rare among unlabelled payments. | Eugene | T4: name rule rejected. Names are written again for every payment (0.44% of receiver accounts keep one text); 0 of 649 scam payments go to an account paid before. New: these scams fall on senders in proportion to their payments (victims' median 20 earlier payments; 23 for a random payment's sender; 1 for a random account). |
+| 4 | Scam victims | Quick test | Account replacement scams: does the payment carry the name of a payee the sender paid before, with a different account? Are victims drawn in proportion to their activity? | The name match holds for nearly all labelled payments in June and in July, and is rare among unlabelled payments. | Eugene | T4: name rule rejected. Names are written again for every payment (0.44% of receiver accounts keep one text; R012 had found that the text changes); 0 of 649 scam payments go to an account paid before. New: these scams fall on senders in proportion to their payments (victims' median 20 earlier payments; 23 for a random payment's sender; 1 for a random account). |
 | 5 | Amounts | Small check | Only the untested part: an own amount level for each pair of sender and receiver, on payments to an earlier payee. The levels of the sender's bank and the sender's account are already tested (R006). | On these payments, the July variation explained rises from 38.3% by at least 5 percentage points; otherwise a stated limit. | Eugene | T5 rejected: the pair's earlier level and the payment's distance from its expected amount have correlation 0.003 (June) and -0.001 (July). Stated limit. |
 | 6 | Currency | Small check | Only the untested part: compare the 80.7% of other-currency payments that pass a bank of that currency's country (R021) with the share when routes are shuffled among payments of the same sender country. Which currency is used is already answered (R018). | The share is clearly above the shuffled share in June and in July; only then test whether the route tells which payments get another currency. | Eugene | T6 passed: 80.7% against 34.7% by chance in June, 80.8% against 34.7% in July. 57.7% take the currency of the last bank's country. |
 | 7 | Time | Small check | From the country profiles of R013: list each country's hour shift and its two quietest days, and check whether the shift accounts for the 19 countries. Real time zones stay a stated limit. | The same shift and the same two days in May, June and July. | Eugene | T7 passed: 102 of 102 countries keep their shift and their two quietest days. The shifts equal January time zones for 100 of 102 countries (June time zones: 50). |
-| 8 | Duration | Quick test | At the slowest banks: do durations bunch at regular values, and does the error grow with the bank's time? The hour of the day is already rejected (R015). | The same bunching in May, June and July, and none at fast banks. | Eugene | T8 rejected: no bunching at slow pairs (0.95 to 0.97 and 1.00 times chance). A pair's time is fixed to within about 4 seconds. |
+| 8 | Duration | Quick test | At the slowest banks: do durations bunch at regular values, and does the error grow with the bank's time? The hour of the day is already rejected (R015). | The same bunching in May, June and July, and none at fast banks. | Eugene | T8 rejected: no bunching at slow pairs (0.95 to 0.97 and 1.00 times chance). Half of the payments on a known pair are within 4 seconds of its earlier median time, as R015 describes. |
 | 9 | Recalls | Stated limit | None | None | None | The file records no reason or outcome |
 | 10 | Validation | Rule for every new test | Written down first; found before June, confirmed on June, July last. | None | None | Applies to gaps 1, 2 and 4 to 8 |
 | 11 | Deliverables | After the briefing | Explanation and source fixes; fewer words per page; the two lone words; the Tableau layout. | None | Not assigned | Open |
@@ -114,8 +114,9 @@ accounts of their own. Generator change V11 was tested and rejected; version 10 
    2.94%. Weekly or monthly payment cadence (1.37%), payees shared by similar senders (0.90%) and splitting by
    sender type (43.40% against 43.61%) add nothing. Given the route's last visible bank, a ten-name list holds
    the payee 39.74% of the time, or 43.61% with the sender's history, but that uses the route, which comes after
-   the payee is chosen. The rebuild's largest gaps are here: July sender country against receiver country
-   (2.99 points) and against receiver-bank country (2.66 points).
+   the payee is chosen. The rebuild's two largest comparisons are here: July sender country against receiver
+   country (2.99 points) and against receiver-bank country (2.66 points). Two files drawn from the same rules
+   differ by 2.58 and 2.30 points on these comparisons, so about 0.4 points of each is a real difference.
 2. **Covered routes on new bank pairs.** 1,979 of 95,890 new July pairs (2.06%) are Covered. Copying the reverse
    route gets 2 of 182 right. Ranking new pairs by the earlier Covered rates of their two banks and their country
    pair puts 205 Covered pairs in the top 959 (21.4%, about 10 times the base rate); a boosted ranking reaches 270
@@ -170,14 +171,18 @@ tracked under [Final Round](#final-round) and [Remaining Gaps to Close](#remaini
   records. No cleaning was needed and the original data was not modified.
 - **Rules.** 21 rules (R001 to R020 and R022) in ten feature groups, each studied in its own notebook
   (table below). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) lists every rule, its group, its dashboard
-  page and slide, and the step of the generator that uses it.
+  page and slide, and the step of the generator that uses it, as submitted. The final-round tests of
+  28 November change eight statements: [business_rule_map/FINAL_ROUND_CHANGES.md](business_rule_map/FINAL_ROUND_CHANGES.md);
+  each changed notebook ends with a dated "Final-round check" section.
 - **Reconstruction.** `final_rules_rebuild.ipynb` re-creates every feature group from its rules and scores
   it on July; `amounts_rebuild_test.ipynb` does the same for the amount rules. Both use
   `notebook_support.py`. See [RECONSTRUCTION.md](RECONSTRUCTION.md).
 - **Generator.** Version 10 is the final standalone generator: it writes all 21 columns from a model fitted
   on the payments before July, with NumPy draws and Faker placeholder names and addresses. Three files of
   10,000,000 payments (seeds 2026, 7 and 42) pass all 26 structural checks, and 39 of 44 distribution
-  comparisons stay below one point in every run (slide 15). Evidence: `outputs/generation_v10/`; method and
+  comparisons stay below one point in every run (slide 15). For the two largest comparisons, chance alone
+  gives 2.58 and 2.30 of the 2.99 and 2.66 points (final-round checks in [GENERATION.md](GENERATION.md)).
+  Evidence: `outputs/generation_v10/`; method and
   the earlier versions 1 to 9: [GENERATION.md](GENERATION.md) and `standalone_regeneration.ipynb`. Generated
   rows and fitted models stay local. Party types and anomaly labels are separate axes; unlabelled payments
   are not certified normal.
@@ -186,7 +191,9 @@ tracked under [Final Round](#final-round) and [Remaining Gaps to Close](#remaini
   as their earlier successful run; see `outputs/generation_v10/verification.json`, the
   [19 November review](reviews/refutation_b0b0516_20261119.md) and the
   [V10 review](reviews/v10_20261119.md). Earlier records: [16 November rerun](reviews/local_rerun_20261116.md)
-  (23 notebooks) and [18 November audit](reviews/notebook_audit_20261118.md) (26 notebooks).
+  (23 notebooks) and [18 November audit](reviews/notebook_audit_20261118.md) (26 notebooks). On 28 November,
+  R003, R006, R012, R013, R014, R015, R018 and R021 gained a final section; its cell was run on its own in a
+  fresh kernel, and the earlier cells are unchanged and were not run again.
 
 ## Notebooks
 

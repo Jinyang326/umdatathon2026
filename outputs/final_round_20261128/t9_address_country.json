@@ -8,12 +8,12 @@
     "addresses_with_a_country_that_show_the_bank_country_pct, June": 0.984,
     "addresses_with_a_country_that_show_the_bank_country_pct, July": 0.988,
     "accounts_with_two_or_more_payments": {
-      "accounts": 479257,
+      "accounts": 479239,
       "no_country_other_than_the_bank_country": 8806,
-      "one_other_country": 470424,
-      "two_or_more_other_countries": 27,
-      "payments_of_accounts_with_two_or_more_other_countries": 312,
-      "accounts_showing_two_or_more_countries_in_all": 27
+      "one_other_country": 470433,
+      "two_or_more_other_countries": 0,
+      "payments_of_accounts_with_two_or_more_other_countries": 0,
+      "accounts_showing_two_or_more_countries_in_all": 0
     }
   },
   "sender": {
@@ -24,8 +24,8 @@
     "addresses_with_a_country_that_show_the_bank_country_pct, June": 100.0,
     "addresses_with_a_country_that_show_the_bank_country_pct, July": 100.0,
     "accounts_with_two_or_more_payments": {
-      "accounts": 212798,
-      "no_country_other_than_the_bank_country": 212798,
+      "accounts": 212800,
+      "no_country_other_than_the_bank_country": 212800,
       "one_other_country": 0,
       "two_or_more_other_countries": 0,
       "payments_of_accounts_with_two_or_more_other_countries": 0,

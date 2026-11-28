@@ -20,9 +20,11 @@ con = duckdb.connect(config={'threads': 8, 'memory_limit': '8GB', 'temp_director
 # as the calibration database, which then falls back to the bank's country when the address shows none).
 CODE = ("coalesce(nullif(regexp_extract({side}_TOKENS, '<country_code:([A-Z]{{2}})>', 1), ''), "
         "regexp_extract({side}_TOKENS, '<city:([A-Z]{{2}}):', 1))")
+# Accounts are compared as the exact strings of the file. (A first run compared 64-bit hashes of them and
+# reported 27 accounts with two countries; those were hash collisions.)
 con.execute(f"""CREATE TABLE p AS SELECT EPOCH_SECONDS::BIGINT AS es, coalesce(ANOMALY_TYPE, '') AS label,
-        hash(ORDERING_ACCOUNT) AS sa, substr(ORDERING_BIC8, 5, 2) AS sbank, {CODE.format(side='ORDERING')} AS sshown,
-        hash(BENEFICIARY_ACCOUNT) AS ra, substr(BENEFICIARY_BIC8, 5, 2) AS rbank, {CODE.format(side='BENEFICIARY')} AS rshown,
+        ORDERING_ACCOUNT AS sa, substr(ORDERING_BIC8, 5, 2) AS sbank, {CODE.format(side='ORDERING')} AS sshown,
+        BENEFICIARY_ACCOUNT AS ra, substr(BENEFICIARY_BIC8, 5, 2) AS rbank, {CODE.format(side='BENEFICIARY')} AS rshown,
         starts_with(BENEFICIARY_TOKENS, '/<iban:') AS riban
     FROM read_csv('{CSV.name}', header=true, all_varchar=true)""")
 result = {'payments': con.execute("SELECT count(*) FROM p").fetchone()[0]}

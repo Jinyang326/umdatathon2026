@@ -1,0 +1,155 @@
+"""Write FINAL_ROUND_CHANGES.md: how the final-round tests of 28 November 2026 change the business-rule map.
+
+The map itself (build.py, BUSINESS_RULE_MAP.md) records the rules as submitted and stays pinned to that
+snapshot. This page reads the aggregate results in outputs/final_round_20261128/, checks every number it
+quotes against them and records the SHA-256 value of each file read. It reads no payment data.
+
+    python business_rule_map/final_round.py
+"""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / 'outputs' / 'final_round_20261128'
+READ = {}
+
+
+def load(name):
+    raw = (RESULTS / f'{name}.json').read_bytes()
+    READ[f'outputs/final_round_20261128/{name}.json'] = hashlib.sha256(raw).hexdigest()
+    return json.loads(raw)
+
+
+def pct(x, digits=1):
+    return f'{x:.{digits}f}%'
+
+
+t1, t1b, t2, t4 = load('t1_receiver_at_bank'), load('t1b_country_links'), load('t2_covered_on_new_pairs'), load('t4_scam_victims')
+t5, t6, t7, tz = load('t5_pair_amount_level'), load('t6_currency_against_chance'), load('t7_hour_shift_by_country'), load('t7b_shift_against_time_zones')
+t8, t9, noise = load('t8_duration_bunching'), load('t9_address_country'), load('comparison_noise_floor')
+v10, v11 = load('generated_checks_v10'), load('v11_report')
+
+# ------------------------------------------------------------------ numbers, each checked against its file
+local = tz['quietest_local_days']
+assert (t7['countries'], t7['stable_countries']) == (102, 102)
+assert tz['15 January 2023']['shift_equals_a_zone_of_the_country'] == 100
+assert (local['countries_with_one_whole_hour_january_offset'], local['saturday_and_sunday']) == (83, 83)
+july6 = t6['July']
+assert (july6['share_pct'], july6['chance_share_pct']) == (80.79, 34.66)
+last = round(100 * july6['currency_is_home_currency_of']['last_bank_country'] / july6['other_currency_payments'], 1)
+assert last == 57.7
+victims = t4['victim_activity']
+ar_i, ar_b = victims['ACCOUNT_REPLACEMENT_SCAM / individual sender'], victims['ACCOUNT_REPLACEMENT_SCAM / business sender']
+romance = victims['ROMANCE_SCAM / individual sender']
+scams = sum(t4[m]['account_replacement_scams'] for m in ('May', 'June', 'July'))
+assert scams == 649 and sum(t4[m]['to_an_account_paid_before'] for m in ('May', 'June', 'July')) == 0
+assert (ar_i['victims_median_earlier_payments'], ar_b['victims_median_earlier_payments']) == (20, 134)
+assert (ar_i['reference_every_payment_equally_likely'], ar_b['reference_every_payment_equally_likely']) == (23, 180)
+assert (romance['scam_payments_from_accounts_without_unlabelled_payments'], romance['scam_payments']) == (1685, 2476)
+r9 = t9['receiver']['accounts_with_two_or_more_payments']
+assert (r9['accounts'], r9['accounts_showing_two_or_more_countries_in_all'], t9['receiver']['pct']) == (479239, 0, 18.28)
+assert t4['receiver_accounts_with_two_or_more_payments']['same_text_every_time_pct_of_accounts'] == 0.44
+bands = v10['payment file']['T2_covered_new_pairs_july']['by_first_bank_tendency']
+assert (bands['below 2%']['covered_pct'], bands['15% or more']['covered_pct']) == (0.77, 16.79)
+direct = t2['T2a']['July']['same_direction']
+assert (direct['covered_with_pct'], direct['covered_without_pct']) == (2.46, 1.72)
+assert (round(t5['June']['correlation_of_distance_with_pair_level'], 3), round(t5['July']['correlation_of_distance_with_pair_level'], 3)) == (0.003, -0.001)
+slow = t8['July']['slow pairs']
+assert (slow['M1_times_chance'], slow['typical_error_of_earlier_median_seconds']) == (0.97, 4.0)
+f1 = t1['July']['with_new_account_shares_of_the_month_before']['file']
+assert (f1['S1'], f1['S3']) == (21.262, 16.999)
+keep = t1['share_in_june_against_share_before']
+assert round(keep['slope_through_zero'], 2) == 0.97
+bank_link = next(c for c in t1b['July']['cases'] if c['drawn'] == 'given the beneficiary bank')
+assert (bank_link['distance_points'], bank_link['chance_alone_points']) == (14.13, 2.0)
+rows = {(r['period'], r['comparison']): r for r in noise['rows']}
+a, b = rows[('July', 'sender_country x receiver_country')], rows[('July', 'sender_country x receiver_bank_country')]
+assert (a['version_10_largest_of_three_runs'], a['chance_typical'], b['version_10_largest_of_three_runs'], b['chance_typical']) == (2.993, 2.58, 2.658, 2.302)
+s3_v10 = [v10[f'v10-seed-{s}']['T1_receivers_july']['S3_to_the_bank_top_receiver_pct'] for s in (2026, 7, 42)]
+s3_v11 = [v11['runs'][str(s)]['receivers_july']['v11']['S3'] for s in (2026, 7, 42)]
+assert (min(s3_v10), max(s3_v10), min(s3_v11), max(s3_v11), v11['passed']) == (10.13, 10.16, 10.69, 10.72, False)
+
+CHANGES = [
+    ('R013', 'Time', 'Weekdays are busier than weekends, and each sender country has its own busy hours.',
+     f"Each country's week is the United States week moved by a whole number of hours, the same in May, June and July ({t7['stable_countries']} of {t7['countries']} countries). "
+     f"The shifts equal January time zones for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time. "
+     f"On each country's own clock, Saturday and Sunday are the two quietest days ({local['saturday_and_sunday']} of {local['countries_with_one_whole_hour_january_offset']} countries with one whole-hour offset).",
+     'Stronger', 'T7'),
+    ('R018, with R021', 'Currency', 'The currency is the home currency of the country of the first bank on the route (93.4% of payments).',
+     f"Adds: another currency is nearly always that of a country on the route, {pct(july6['share_pct'])} of other-currency July payments against {pct(july6['chance_share_pct'])} "
+     f"with routes swapped at random. {pct(last)} take the currency of the last bank's country.",
+     'Stronger', 'T6'),
+    ('R014', 'Scams', 'Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts.',
+     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}) and fall on senders in proportion to their payments "
+     f"(victims' median {ar_i['victims_median_earlier_payments']:g} and {ar_b['victims_median_earlier_payments']:g} earlier payments; the sender of a random payment "
+     f"{ar_i['reference_every_payment_equally_likely']:g} and {ar_b['reference_every_payment_equally_likely']:g}). "
+     f"{romance['scam_payments_from_accounts_without_unlabelled_payments']:,} of {romance['scam_payments']:,} romance scam payments come from accounts with no ordinary payment.",
+     'New finding', 'T4'),
+    ('R012', 'Parties', 'An account keeps its customer type and its country when it appears again in the same role.',
+     f"Unchanged, and confirmed on the whole file with the exact account strings ({r9['accounts_showing_two_or_more_countries_in_all']} of {r9['accounts']:,} receiver accounts with two countries). "
+     f"{pct(t9['receiver']['pct'], 2)} of receiver addresses show no country; the text after the account line repeats exactly for "
+     f"{pct(t4['receiver_accounts_with_two_or_more_payments']['same_text_every_time_pct_of_accounts'], 2)} of repeated receiver accounts.",
+     'Confirmed', 'T4, T9'),
+    ('R003', 'Routing', 'With three or more banks, the first and the last bank together decide whether a payment is Covered or Indirect.',
+     f"Adds: for a new bank pair, only the start bank's earlier Covered share tells anything (July: {pct(bands['below 2%']['covered_pct'], 2)} Covered below 2%, "
+     f"{pct(bands['15% or more']['covered_pct'], 2)} at 15% or more). A direct link between the two banks raises the chance "
+     f"({pct(direct['covered_with_pct'], 2)} against {pct(direct['covered_without_pct'], 2)} in July).",
+     'Narrower limit', 'T2a, T2b'),
+    ('R006', 'Amounts', 'Around the expected amount, the real amounts are scattered in one bell curve on a logarithmic scale.',
+     'Adds: a pair of sender and receiver has no amount level of its own (correlation 0.003 in June and -0.001 in July).',
+     'Narrower limit', 'T5'),
+    ('R015', 'Duration', 'A fitted time for each bank on the route explains the duration (and the trend of R002).',
+     f"Adds: no batches at slow bank pairs (whole-minute durations {slow['M1_times_chance']:.2f} times chance in July); half of the payments on a known pair are "
+     f"within {slow['typical_error_of_earlier_median_seconds']:.0f} seconds of its earlier median time.",
+     'Narrower limit', 'T8'),
+    ('Step 11, receivers', 'Parties', 'Who pays whom is not recovered.',
+     f"Still not recovered. Measured: a bank's busiest earlier receiver gets {pct(f1['S3'])} of its July payments; busy receivers keep their share "
+     f"({keep['slope_through_zero']:.2f} times the earlier share); senders return to an earlier payee {pct(f1['S1'])} of the time; the sender's country matters beyond the bank "
+     f"({bank_link['distance_points']:.1f} points against {bank_link['chance_alone_points']:.1f} by chance).",
+     'Clearer limit', 'T1'),
+]
+
+lines = [
+    '# Business-rule map: changes from the final-round tests',
+    '',
+    'The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted on 19 November 2026 (snapshot `cbaeda1`). '
+    'The tests of 28 November change the statements below. Full record: '
+    '[`reviews/final_round_results_20261128.md`](../reviews/final_round_results_20261128.md); the cards, written before the tests: '
+    '[`reviews/final_round_test_cards_20261128.md`](../reviews/final_round_test_cards_20261128.md).',
+    '',
+    '| Rule | Group | As submitted | After the final-round tests | Change | Test |',
+    '| --- | --- | --- | --- | --- | --- |',
+    *[f'| {r} | {g} | {old} | {new} | {kind} | {test} |' for r, g, old, new, kind, test in CHANGES],
+    '',
+    '## How close the rebuild is',
+    '',
+    f"- **As submitted:** the largest gaps are July sender country against receiver country ({a['version_10_largest_of_three_runs']:.2f} points) and against receiver-bank country "
+    f"({b['version_10_largest_of_three_runs']:.2f} points): who pays whom.",
+    f"- **After the final-round tests:** two files drawn from the same rules differ by {a['chance_typical']:.2f} and {b['chance_typical']:.2f} points on these two comparisons, "
+    f"so about 0.4 points of each is a real difference. {noise['comparisons'] - noise['above_chance']} of the {noise['comparisons']} comparisons are within chance.",
+    f"- **The largest real miss** is how concentrated receivers are: a bank's busiest earlier receiver gets {pct(f1['S3'], 2)} of its July payments in the file and "
+    f"{min(s3_v10):.2f}% to {max(s3_v10):.2f}% in version 10. Version 11, which draws the receiver's country for the bank itself, reached {min(s3_v11):.2f}% to {max(s3_v11):.2f}% "
+    'and was rejected; version 10 stays.',
+    '',
+    '## Where the file differs from reality',
+    '',
+    '- In the United States, clocks move one hour forward from the second Sunday of March to the first Sunday of November '
+    '([NIST](https://www.nist.gov/pml/div688/dst.cfm)). In the file, the hour shifts between countries keep their winter values from May to July.',
+    '- Saudi Arabia moved its official weekend to Friday and Saturday in 2013, for its ministries, its central bank and all financial institutions '
+    '([Crowell & Moring](https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013)). '
+    'In December 2021 the United Arab Emirates became the only Gulf country without a Friday and Saturday weekend '
+    '([Al Jazeera](https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector)). '
+    'In the file, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman have their quietest local days on Saturday and Sunday, like every other country.',
+    '',
+    '## Files read',
+    '',
+    'Built by `business_rule_map/final_round.py`. Every number above is read from these files and checked against them.',
+    '',
+    '| File | SHA-256 |',
+    '| --- | --- |',
+    *[f'| `{p}` | `{h}` |' for p, h in sorted(READ.items())],
+    '',
+]
+(Path(__file__).resolve().parent / 'FINAL_ROUND_CHANGES.md').write_text('\n'.join(lines))
+print('\n'.join(lines[:16]))

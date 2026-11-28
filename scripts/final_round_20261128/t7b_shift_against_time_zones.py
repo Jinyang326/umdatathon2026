@@ -53,4 +53,32 @@ result['countries_whose_difference_changes_with_the_season'] = {
     'fit_june_only': sum(x['fits_june'] and not x['fits_january'] for x in changed),
     'fit_both': sum(x['fits_january'] and x['fits_june'] for x in changed),
     'fit_neither': sum(not x['fits_january'] and not x['fits_june'] for x in changed), 'list': changed}
+# Each country's quietest days on its own clock (offset of 15 January 2023), for countries whose zones all
+# have the same January offset. Weekly profiles of unlabelled payments, all months.
+import numpy as np
+
+from common import connect
+
+DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+january = datetime(2023, 1, 15, 12)
+con = connect()
+prof = {}
+for sc, h, n in con.execute("SELECT sc, ((es // 3600) + 72) % 168, count(*) FROM src.pay WHERE label = '' GROUP BY 1, 2").fetchall():
+    prof.setdefault(sc, np.zeros(168))[h] = n
+local = {}
+for c in t7['per_country']:
+    offs = sorted(set(offsets(c['country'], january)))
+    if len(offs) != 1 or offs[0] != int(offs[0]):
+        continue
+    day_totals = np.roll(prof[c['country']], int(offs[0])).reshape(7, 24).sum(axis=1)
+    local[c['country']] = {'january_offset_hours': int(offs[0]), 'two_quietest_local_days': [DAYS[d] for d in sorted(np.argsort(day_totals)[:2])],
+                           'share_on_saturday_and_sunday_pct': round(100 * float(day_totals[5:].sum() / day_totals.sum()), 2)}
+ny = np.roll(prof['US'], -5).reshape(7, 24).sum(axis=1)
+result['quietest_local_days'] = {
+    'countries_with_one_whole_hour_january_offset': len(local),
+    'saturday_and_sunday': sum(v['two_quietest_local_days'] == ['Sat', 'Sun'] for v in local.values()),
+    'other_days': {k: v for k, v in local.items() if v['two_quietest_local_days'] != ['Sat', 'Sun']},
+    'united_states_on_new_york_time': {'two_quietest_local_days': [DAYS[d] for d in sorted(np.argsort(ny)[:2])],
+                                       'share_on_saturday_and_sunday_pct': round(100 * float(ny[5:].sum() / ny.sum()), 2)},
+    'gulf_countries': {k: local[k] for k in ('SA', 'QA', 'BH', 'KW', 'OM', 'AE') if k in local}}
 save('t7b_shift_against_time_zones', result)

@@ -1,0 +1,45 @@
+# Business-rule map: changes from the final-round tests
+
+The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted on 19 November 2026 (snapshot `cbaeda1`). The tests of 28 November change the statements below. Full record: [`reviews/final_round_results_20261128.md`](../reviews/final_round_results_20261128.md); the cards, written before the tests: [`reviews/final_round_test_cards_20261128.md`](../reviews/final_round_test_cards_20261128.md).
+
+| Rule | Group | As submitted | After the final-round tests | Change | Test |
+| --- | --- | --- | --- | --- | --- |
+| R013 | Time | Weekdays are busier than weekends, and each sender country has its own busy hours. | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July (102 of 102 countries). The shifts equal January time zones for 100 of 102 countries, so the file has no daylight saving time. On each country's own clock, Saturday and Sunday are the two quietest days (83 of 83 countries with one whole-hour offset). | Stronger | T7 |
+| R018, with R021 | Currency | The currency is the home currency of the country of the first bank on the route (93.4% of payments). | Adds: another currency is nearly always that of a country on the route, 80.8% of other-currency July payments against 34.7% with routes swapped at random. 57.7% take the currency of the last bank's country. | Stronger | T6 |
+| R014 | Scams | Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts. | Adds: account replacement scams go to an account the sender never paid (0 of 649) and fall on senders in proportion to their payments (victims' median 20 and 134 earlier payments; the sender of a random payment 23 and 180). 1,685 of 2,476 romance scam payments come from accounts with no ordinary payment. | New finding | T4 |
+| R012 | Parties | An account keeps its customer type and its country when it appears again in the same role. | Unchanged, and confirmed on the whole file with the exact account strings (0 of 479,239 receiver accounts with two countries). 18.28% of receiver addresses show no country; the text after the account line repeats exactly for 0.44% of repeated receiver accounts. | Confirmed | T4, T9 |
+| R003 | Routing | With three or more banks, the first and the last bank together decide whether a payment is Covered or Indirect. | Adds: for a new bank pair, only the start bank's earlier Covered share tells anything (July: 0.77% Covered below 2%, 16.79% at 15% or more). A direct link between the two banks raises the chance (2.46% against 1.72% in July). | Narrower limit | T2a, T2b |
+| R006 | Amounts | Around the expected amount, the real amounts are scattered in one bell curve on a logarithmic scale. | Adds: a pair of sender and receiver has no amount level of its own (correlation 0.003 in June and -0.001 in July). | Narrower limit | T5 |
+| R015 | Duration | A fitted time for each bank on the route explains the duration (and the trend of R002). | Adds: no batches at slow bank pairs (whole-minute durations 0.97 times chance in July); half of the payments on a known pair are within 4 seconds of its earlier median time. | Narrower limit | T8 |
+| Step 11, receivers | Parties | Who pays whom is not recovered. | Still not recovered. Measured: a bank's busiest earlier receiver gets 17.0% of its July payments; busy receivers keep their share (0.97 times the earlier share); senders return to an earlier payee 21.3% of the time; the sender's country matters beyond the bank (14.1 points against 2.0 by chance). | Clearer limit | T1 |
+
+## How close the rebuild is
+
+- **As submitted:** the largest gaps are July sender country against receiver country (2.99 points) and against receiver-bank country (2.66 points): who pays whom.
+- **After the final-round tests:** two files drawn from the same rules differ by 2.58 and 2.30 points on these two comparisons, so about 0.4 points of each is a real difference. 15 of the 44 comparisons are within chance.
+- **The largest real miss** is how concentrated receivers are: a bank's busiest earlier receiver gets 17.00% of its July payments in the file and 10.13% to 10.16% in version 10. Version 11, which draws the receiver's country for the bank itself, reached 10.69% to 10.72% and was rejected; version 10 stays.
+
+## Where the file differs from reality
+
+- In the United States, clocks move one hour forward from the second Sunday of March to the first Sunday of November ([NIST](https://www.nist.gov/pml/div688/dst.cfm)). In the file, the hour shifts between countries keep their winter values from May to July.
+- Saudi Arabia moved its official weekend to Friday and Saturday in 2013, for its ministries, its central bank and all financial institutions ([Crowell & Moring](https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013)). In December 2021 the United Arab Emirates became the only Gulf country without a Friday and Saturday weekend ([Al Jazeera](https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector)). In the file, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman have their quietest local days on Saturday and Sunday, like every other country.
+
+## Files read
+
+Built by `business_rule_map/final_round.py`. Every number above is read from these files and checked against them.
+
+| File | SHA-256 |
+| --- | --- |
+| `outputs/final_round_20261128/comparison_noise_floor.json` | `34ec210335e309693b5d4e64381c5fec2013c0cb522cf667880c492f627c2ba8` |
+| `outputs/final_round_20261128/generated_checks_v10.json` | `4d48dfb7b916efccb75e1514b0559248fa2293b17bac2c610858338226ab731f` |
+| `outputs/final_round_20261128/t1_receiver_at_bank.json` | `3bce968c7d3b600daf9280d7831ef9855190ee362ed2b788fa98494989cadf15` |
+| `outputs/final_round_20261128/t1b_country_links.json` | `299d9e0ad63e3f654a4e2d842adb7372ca41cf9de9dc145d41d35d2767beccf7` |
+| `outputs/final_round_20261128/t2_covered_on_new_pairs.json` | `5935bc092aa5c54729aae4d6a1a69d570ddf765f531defbcb2b6d040ccc02d4f` |
+| `outputs/final_round_20261128/t4_scam_victims.json` | `23ccd048d64665a6ee9ab9ef247d4d99d01c7d11774fc5099fc689fd753e5ac8` |
+| `outputs/final_round_20261128/t5_pair_amount_level.json` | `9151f212da03f6b5914fd2e2c06f7c37e8fe6cc92324ad61f7fada0cb18df043` |
+| `outputs/final_round_20261128/t6_currency_against_chance.json` | `33bac4b2001de2fd852418d2f54ac877a2cd8561a3927199d9268d59df5394a7` |
+| `outputs/final_round_20261128/t7_hour_shift_by_country.json` | `37a1ca049741a49ee531d44ccc9b9d27385b14d5174d28dbee1ae90fdaeb6eef` |
+| `outputs/final_round_20261128/t7b_shift_against_time_zones.json` | `89fbfdd6b915874d1ef9a5ebee6d9f159d6edfc7fa89f3f03983735ef8c5c68c` |
+| `outputs/final_round_20261128/t8_duration_bunching.json` | `5825ef5061940d6b79b14bcbacf179f42b0dc67f04787b73621424799eb8e179` |
+| `outputs/final_round_20261128/t9_address_country.json` | `b37fe3891d151fed43439552bb6a53a262ebf58c799a14465afcc599e5aba44c` |
+| `outputs/final_round_20261128/v11_report.json` | `4ae4c877203d744288ec24bcd4e71b6a10b168ecb37d855cabdc0d5cc4e0aa03` |

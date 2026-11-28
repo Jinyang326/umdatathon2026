@@ -314,3 +314,33 @@ python scripts/audit_payee_history.py --work "$CALIBRATION" --output "$V10_WORK/
 python scripts/refute_v10.py --source "$CALIBRATION/official_source.csv" --reports "$V10_WORK/reports" \
   --baseline "$V9_WORK"/final-{2026,7,42} --candidate "$V10_WORK"/run-{2026,7,42} --output "$V10_WORK/reports/independent.json"
 ```
+
+## Final-round checks of version 10 (28 November 2026)
+
+Version 10 stays the released model; the generator files in this repository are unchanged. The checks are
+recorded in [reviews/final_round_results_20261128.md](reviews/final_round_results_20261128.md), with the cards
+in [reviews/final_round_test_cards_20261128.md](reviews/final_round_test_cards_20261128.md) and the scripts in
+[scripts/final_round_20261128/](scripts/final_round_20261128/). The final version 10 model is the one whose
+SHA-256 value begins `76d23791`.
+
+- **Chance in the 44 comparisons.** Two files drawn from the same rules also differ. For July sender country
+  against receiver country and against receiver-bank country, chance alone gives 2.58 and 2.30 points;
+  version 10 has 2.99 and 2.66, and the file's own June against its July 2.53 and 2.26. 15 of the 44
+  comparisons are within chance (`outputs/final_round_20261128/comparison_noise_floor.json`).
+- **Rules that passed.** Version 10 reproduces the currency of a country on the route (80.45% to 80.48% of
+  other-currency payments in July, against 80.79% in the file) and each country's hour shift (105 of 105
+  countries).
+- **What it misses.** In July a bank's busiest earlier receiver gets 17.00% of its payments in the file and
+  10.13% to 10.16% in version 10; its ten busiest 41.73% against 30.49% to 30.55%. Version 10 has about 41,000
+  new bank pairs on routes of three or more banks in July, against 95,890 in the file. CEO scam victims have
+  a median of 128 to 158 earlier payments, against 31.
+- **Version 11, rejected.** Drawing the receiver's country from the earlier payments of the same sender
+  country to the same bank moved the busiest-receiver share to 10.69% to 10.72%; its card needed 13.6%. The
+  26 structural checks passed and no comparison rose by more than 0.135 points. The code is kept in
+  [scripts/final_round_20261128/v11_rejected/](scripts/final_round_20261128/v11_rejected/).
+- **One cause found.** 18.28% of receiver addresses show no country. The calibration database fills them with
+  the bank's country, so its receiver-country field equals the bank's country in 19.09% of unlabelled
+  payments. Version 10 was fitted on that field and gives those payments accounts of their own: in the file,
+  35,457 of the 35,700 receiver accounts with 20 or more payments before July show both kinds; in version 10,
+  none of 53,001. This explains part of the miss. A repair needs addresses without a country in the
+  generator; it is not built.

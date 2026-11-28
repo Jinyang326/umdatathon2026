@@ -67,7 +67,11 @@ United States on New York time. The database is used to read the result, not as 
 | 15 June 2023 | 50 of 102 |
 
 For 61 countries the difference from New York changes with the season. 51 fit January only, 1 fits June only,
-9 fit both. The file runs from 30 April to 31 July 2023, yet its hours follow the January offsets: daylight
+9 fit both.
+
+On each country's own clock (its offset of 15 January 2023), Saturday and Sunday are the two quietest days in
+all 83 countries whose zones share one whole-hour offset. In the United States and six Gulf countries, 9.88% to
+10.54% of payments fall on those two days. The file runs from 30 April to 31 July 2023, yet its hours follow the January offsets: daylight
 saving time is not applied. The two countries that do not fit January are Jordan (one hour off) and Kosovo
 (no entry in the database's country list).
 
@@ -94,14 +98,16 @@ again for every payment, also between the same two accounts.
 | Completion in the first minute after a five-minute mark, as a multiple of chance | 1.01 | 1.00 | 1.00 | 1.00 |
 | Typical distance from the pair's earlier median duration | 4 seconds | 4 seconds | 4 seconds | 4 seconds |
 
-The pass mark was twice chance. Slow pairs do not process in batches. A slow pair takes its own fixed time,
-and a payment differs from that time by about 4 seconds (0.4% of the median for slow pairs, 18% for fast
-pairs). May has no earlier month in the file, so its test uses 16 to 31 May with the days before as history.
+The pass mark was twice chance. Slow pairs do not process in batches. Half of the payments on a known pair
+are within 4 seconds of the pair's earlier median time (0.4% of the median for slow pairs, 18% for fast
+pairs), which is what R015 describes: fitted bank times plus a few seconds of chance. May has no earlier month
+in the file, so its test uses 16 to 31 May with the days before as history.
 
 ## T4 (gap 4). Account replacement scams: the name rule is rejected; victims are as active as a random payment's sender
 
 First check of the card. Among 567,583 receiver accounts with two or more payments, the beneficiary text
-after the account line is the same every time for 0.44%. The name key is the same every time for 10.19% of
+after the account line is the same every time for 0.44%. R012 had already found that the text changes
+(its hypothesis H5); this gives the share. The name key is the same every time for 10.19% of
 these accounts (1.75% of their payments). Names and addresses are written again for every payment, so the file
 cannot show a payee whose name is kept while the account changes.
 
@@ -141,6 +147,10 @@ Victim activity: the number of ordinary payments the victim's account made befor
 
 The rule on the card predicted fewer Covered pairs where the two end banks already pay each other directly.
 The file shows more, in both months and in either direction (+0.89 and +0.61 points). The rule is rejected.
+
+R003 had already counted this clue for July: earlier direct traffic flagged 44,508 new pairs and found 1,095
+Covered ones (2.46%). T2a adds June, the comparison with the pairs without a direct link, and the shuffle
+test.
 
 ## T2b (gap 2). One Covered tendency for each bank: not passed
 
@@ -290,11 +300,11 @@ Run after V11 failed, on the organisers' CSV (`t9_address_country.json`, `receiv
 What the file shows:
 
 - 18.28% of receiver addresses and 18.50% of sender addresses show no country.
-- A sender's address that shows a country always shows the country of the sender's bank (212,798 accounts
-  with two or more payments, no exception). R009 already states this.
-- A receiver account has one home country. Of 479,257 receiver accounts with two or more payments that show
-  a country, 470,424 show one country other than their bank's, 8,806 show only their bank's, and 27 show two
-  or more others (312 payments).
+- A sender's address that shows a country always shows the country of the sender's bank (212,800 accounts
+  with two or more payments that show a country, no exception). R009 already states this.
+- A receiver account has one home country. Of 479,239 receiver accounts with two or more payments that show
+  a country, 470,433 show one country other than their bank's, 8,806 show only their bank's, and none shows
+  two countries. R012 already states this, with the same 479,239 accounts.
 - The receiver's country equals the country of the receiver's bank in 0.99% of the addresses that show a
   country (0.19% when the account is written as an IBAN, 1.66% otherwise).
 
@@ -327,13 +337,26 @@ generator and the same reading of the receiver's country on both files. It is no
 | R013 (time) | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July. The hours match each country's January time zone; daylight saving time is not applied. After the shift, Saturday and Sunday are the two quietest days in every country. |
 | R018, R021 (currency) | A payment in another currency is nearly always in the currency of a country on its route: 80.8% against 34.7% by chance. 57.7% take the currency of the last bank's country. |
 | R014 (anomalies) | Account replacement scams always go to an account the sender never paid, and fall on senders in proportion to their number of payments. Most romance scam payments come from accounts with no ordinary payment. |
-| R003 (Covered or Indirect) | For a new bank pair, only the start bank's own Covered share tells anything; a direct link between the two banks does not lower the chance. |
+| R003 (Covered or Indirect) | For a new bank pair, only the start bank's own Covered share tells anything. A direct link between the two banks raises the chance (R003 had counted it for July; T2a adds June and the shuffle test). |
 | R006 (amounts) | No amount level for a pair of sender and receiver; the unexplained part is drawn again for every payment. |
-| R015 (duration) | No batches at slow pairs; a pair's time is fixed to within about 4 seconds. |
-| R009, R010 (party text) | Names and street lines are written again for every payment (0.44% of receiver accounts keep one text). The country stays with the account: a receiver account shows one home country (27 exceptions among 479,257 accounts). 18.3% of receiver addresses and 18.5% of sender addresses show no country. |
+| R015 (duration) | No batches at slow pairs. Half of the payments on a known pair are within 4 seconds of its earlier median time, as R015 describes. |
+| R012 (account profiles) | Adds two numbers to R012: 0.44% of repeated receiver accounts keep one text; 18.3% of receiver addresses and 18.5% of sender addresses show no country. The calibration database fills those with the bank's country (see T9). |
 
-Two findings differ from real payments and need a checked source before they are used on a slide: every
-country keeps a Saturday and Sunday weekend, and no country changes its clock for the summer.
+Two findings differ from reality. Sources checked on 28 November 2026:
+
+- **No daylight saving time.** In the United States, clocks move one hour forward from the second Sunday of
+  March to the first Sunday of November (NIST, https://www.nist.gov/pml/div688/dst.cfm). In the file, the
+  hour shifts between countries keep their winter values from May to July.
+- **The same weekend everywhere.** On each country's own January clock, Saturday and Sunday are the two
+  quietest days in all 83 countries whose zones share one whole-hour offset (`t7b_shift_against_time_zones.json`).
+  Saudi Arabia moved its official weekend to Friday and Saturday in 2013, for its ministries, its central bank
+  and all financial institutions (Crowell & Moring,
+  https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013).
+  In December 2021 the United Arab Emirates became the only Gulf country without a Friday and Saturday weekend
+  (Al Jazeera,
+  https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector).
+  In the file, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman have their quietest local days on Saturday and
+  Sunday. The sources date from 2013 and 2021; none checked here covers 2023 itself.
 
 ## Where the runs differ from the cards
 
@@ -346,8 +369,12 @@ country keeps a Saturday and Sunday weekend, and no country changes its clock fo
 - **T6.** The table of which bank carries the currency was added after the pass mark was met.
 - **S4.** 41.72% in T1 and 41.73% in `generated_checks.py`: receivers with equal counts at a bank are ordered
   differently in the two scripts.
-- **T7.** The comparison with time zones was added after the result.
+- **T7.** The comparison with time zones, and the quietest days on each country's own clock, were added after
+  the result.
 - **T8.** May is tested on 16 to 31 May.
+- **T9.** The first run compared 64-bit hashes of the account strings and reported 27 receiver accounts with
+  two countries. They were hash collisions: with the exact strings there are none, as R012 found. The script
+  now compares the exact strings.
 - **T9.** No card: it was run after V11 failed, to find the cause. A first reading suggested that an address
   shows the bank's country in 19% of payments. The CSV showed that this came from the database's fill-in for
   addresses without a country, so it is not reported as a rule.

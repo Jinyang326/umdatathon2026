@@ -420,3 +420,8 @@ def export_ledger(rows, manifest, directory: Path):
     pd.DataFrame(data).to_csv(directory / "results_ledger.csv", index=False)
     (directory / "results_ledger.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     (directory / "run_manifest.json").write_text(json.dumps(json_value(manifest), indent=2, allow_nan=False) + "\n")
+
+
+def final_round_result(name: str) -> dict:
+    """Aggregate result of a final-round test, saved by scripts/final_round_20261128 (no payment rows)."""
+    return json.loads((Path(__file__).resolve().parent / "outputs" / "final_round_20261128" / f"{name}.json").read_text())

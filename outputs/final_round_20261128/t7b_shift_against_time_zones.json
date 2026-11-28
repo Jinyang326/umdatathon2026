@@ -770,5 +770,67 @@
         "fits_june": false
       }
     ]
+  },
+  "quietest_local_days": {
+    "countries_with_one_whole_hour_january_offset": 83,
+    "saturday_and_sunday": 83,
+    "other_days": {},
+    "united_states_on_new_york_time": {
+      "two_quietest_local_days": [
+        "Sat",
+        "Sun"
+      ],
+      "share_on_saturday_and_sunday_pct": 10.1
+    },
+    "gulf_countries": {
+      "SA": {
+        "january_offset_hours": 3,
+        "two_quietest_local_days": [
+          "Sat",
+          "Sun"
+        ],
+        "share_on_saturday_and_sunday_pct": 10.12
+      },
+      "QA": {
+        "january_offset_hours": 3,
+        "two_quietest_local_days": [
+          "Sat",
+          "Sun"
+        ],
+        "share_on_saturday_and_sunday_pct": 9.88
+      },
+      "BH": {
+        "january_offset_hours": 3,
+        "two_quietest_local_days": [
+          "Sat",
+          "Sun"
+        ],
+        "share_on_saturday_and_sunday_pct": 10.03
+      },
+      "KW": {
+        "january_offset_hours": 3,
+        "two_quietest_local_days": [
+          "Sat",
+          "Sun"
+        ],
+        "share_on_saturday_and_sunday_pct": 9.93
+      },
+      "OM": {
+        "january_offset_hours": 4,
+        "two_quietest_local_days": [
+          "Sat",
+          "Sun"
+        ],
+        "share_on_saturday_and_sunday_pct": 10.54
+      },
+      "AE": {
+        "january_offset_hours": 4,
+        "two_quietest_local_days": [
+          "Sat",
+          "Sun"
+        ],
+        "share_on_saturday_and_sunday_pct": 9.96
+      }
+    }
   }
 }
