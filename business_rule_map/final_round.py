@@ -73,7 +73,7 @@ assert (min(s3_v10), max(s3_v10), min(s3_v11), max(s3_v11), v11['passed']) == (1
 CHANGES = [
     ('R013', 'Time', 'Weekdays are busier than weekends, and each sender country has its own busy hours.',
      f"Each country's week is the United States week moved by a whole number of hours, the same in May, June and July ({t7['stable_countries']} of {t7['countries']} countries). "
-     f"The shifts equal January time zones for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time. "
+     f"The shifts equal January time zones (IANA time zone database, version 2026f) for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time. "
      f"On each country's own clock, Saturday and Sunday are the two quietest days ({local['saturday_and_sunday']} of {local['countries_with_one_whole_hour_january_offset']} countries with one whole-hour offset).",
      'Stronger', 'T7'),
     ('R018, with R021', 'Currency', 'The currency is the home currency of the country of the first bank on the route (93.4% of payments).',
@@ -141,6 +141,15 @@ lines = [
     'In December 2021 the United Arab Emirates became the only Gulf country without a Friday and Saturday weekend '
     '([Al Jazeera](https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector)). '
     'In the file, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman have their quietest local days on Saturday and Sunday, like every other country.',
+    '',
+    '## References',
+    '',
+    '- Al Jazeera. (2021, December 7). *UAE announces 4.5-day workweek, Saturday-Sunday weekend*. '
+    'https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector',
+    '- Crowell & Moring. (2013, June 24). *Saudi Arabia changes weekend to Friday/Saturday from 29 June 2013* [Client alert]. '
+    'https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013',
+    '- Internet Assigned Numbers Authority. (2026, October 27). *Time zone database* (Version 2026f) [Data set]. https://www.iana.org/time-zones',
+    '- National Institute of Standards and Technology. (n.d.). *Daylight saving time (DST)*. https://www.nist.gov/pml/div688/dst.cfm',
     '',
     '## Files read',
     '',

@@ -1,7 +1,8 @@
 """T7, added after the result: do the hour shifts equal real time-zone differences, and for which season?
 
-Outside reference used to read the result, not as data: the IANA time zone database installed with the
-operating system (country to zone list in zone.tab; offsets through Python's zoneinfo).
+Outside reference used to read the result, not as data: the IANA time zone database (version 2026f,
+https://www.iana.org/time-zones), the copy installed with the operating system (country to zone list in
+zone.tab; offsets through Python's zoneinfo).
 """
 import json
 from datetime import datetime

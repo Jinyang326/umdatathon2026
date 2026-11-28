@@ -4,7 +4,7 @@ The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted 
 
 | Rule | Group | As submitted | After the final-round tests | Change | Test |
 | --- | --- | --- | --- | --- | --- |
-| R013 | Time | Weekdays are busier than weekends, and each sender country has its own busy hours. | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July (102 of 102 countries). The shifts equal January time zones for 100 of 102 countries, so the file has no daylight saving time. On each country's own clock, Saturday and Sunday are the two quietest days (83 of 83 countries with one whole-hour offset). | Stronger | T7 |
+| R013 | Time | Weekdays are busier than weekends, and each sender country has its own busy hours. | Each country's week is the United States week moved by a whole number of hours, the same in May, June and July (102 of 102 countries). The shifts equal January time zones (IANA time zone database, version 2026f) for 100 of 102 countries, so the file has no daylight saving time. On each country's own clock, Saturday and Sunday are the two quietest days (83 of 83 countries with one whole-hour offset). | Stronger | T7 |
 | R018, with R021 | Currency | The currency is the home currency of the country of the first bank on the route (93.4% of payments). | Adds: another currency is nearly always that of a country on the route, 80.8% of other-currency July payments against 34.7% with routes swapped at random. 57.7% take the currency of the last bank's country. | Stronger | T6 |
 | R014 | Scams | Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts. | Adds: account replacement scams go to an account the sender never paid (0 of 649) and fall on senders in proportion to their payments (victims' median 20 and 134 earlier payments; the sender of a random payment 23 and 180). 1,685 of 2,476 romance scam payments come from accounts with no ordinary payment. | New finding | T4 |
 | R012 | Parties | An account keeps its customer type and its country when it appears again in the same role. | Unchanged, and confirmed on the whole file with the exact account strings (0 of 479,239 receiver accounts with two countries). 18.28% of receiver addresses show no country; the text after the account line repeats exactly for 0.44% of repeated receiver accounts. | Confirmed | T4, T9 |
@@ -23,6 +23,13 @@ The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted 
 
 - In the United States, clocks move one hour forward from the second Sunday of March to the first Sunday of November ([NIST](https://www.nist.gov/pml/div688/dst.cfm)). In the file, the hour shifts between countries keep their winter values from May to July.
 - Saudi Arabia moved its official weekend to Friday and Saturday in 2013, for its ministries, its central bank and all financial institutions ([Crowell & Moring](https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013)). In December 2021 the United Arab Emirates became the only Gulf country without a Friday and Saturday weekend ([Al Jazeera](https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector)). In the file, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman have their quietest local days on Saturday and Sunday, like every other country.
+
+## References
+
+- Al Jazeera. (2021, December 7). *UAE announces 4.5-day workweek, Saturday-Sunday weekend*. https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector
+- Crowell & Moring. (2013, June 24). *Saudi Arabia changes weekend to Friday/Saturday from 29 June 2013* [Client alert]. https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013
+- Internet Assigned Numbers Authority. (2026, October 27). *Time zone database* (Version 2026f) [Data set]. https://www.iana.org/time-zones
+- National Institute of Standards and Technology. (n.d.). *Daylight saving time (DST)*. https://www.nist.gov/pml/div688/dst.cfm
 
 ## Files read
 

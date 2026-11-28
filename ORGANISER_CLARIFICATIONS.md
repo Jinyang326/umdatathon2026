@@ -33,3 +33,21 @@ Consequences for this project:
 - Further work should compare rate and observable cohort/timing patterns where sample sizes permit, using earlier fits and later checks. No recovered feature rule or strong recall-detection score is required merely because the label exists. Retain uncertainty and do not force a connection to mistakes or the scam-receiver pool.
 
 The definition is resolved. The customer's true reason and the original generator's choice of recalled payments remain unobserved.
+
+## Participant handbook rules that bind the final-round work
+
+Source: Datathon 2026 Official Handbook, copy received on 28 November 2026 (section numbers in brackets). The
+file is not stored in this repository.
+
+- Only the organisers' dataset may be used for analysis; external primary datasets must not be used for any
+  part of it (3.2; FAQ 6).
+- External reference statistics from credible sources (research papers, government reports, industry
+  publications) may be used to calibrate, justify and scale the analysis (3.3). In this project they explain a
+  finding or set it against reality; the rules rest on the file alone. The IANA time zone database is used the
+  same way in T7: to read the hour shifts, not to fit them.
+- References are cited in APA format, with the URL of any web-searched content in the citation (3.4).
+- Work is created by the registered team members during the Datathon period; pre-existing code, models or
+  analysis are cited and used under their licences (2.5.1). Plagiarism leads to disqualification (2.5.2).
+- The final round is a closed-door 15-minute pitch on 4 December 2026 in DK1 and The Cube, FSKTM (2.4.3;
+  FAQ 6, 7). Its deliverables are to be announced after the preliminary round (2.4.3); finalists are
+  encouraged to refine solutions, findings and visualisations before the final submission (2.4.5).

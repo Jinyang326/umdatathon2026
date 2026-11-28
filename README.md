@@ -47,20 +47,32 @@ The editable `.pptx` is next to the slides PDF. See [dashboard/v4/README.md](das
 
 ## Final Round
 
-Team PEARSEN is a finalist in the Swift case (announced on 28 November 2026).
+Team PEARSEN is one of the 10 finalist teams in the Swift case (announced on 28 November 2026). Dates and
+rules below are from the Datathon 2026 Official Handbook (copy received on 28 November 2026; section numbers in
+brackets). The handbook itself is not stored in this repository.
 
 | Date | Event |
 |---|---|
-| Saturday 28 November 2026 | Finalist announcement and briefing |
-| Monday 30 November 2026 | Workshop 2 |
-| Friday 4 December 2026 | Final at the Faculty of Computer Science and Information Technology, Universiti Malaya: a 15-minute closed-door pitch |
+| Saturday 28 November 2026 | Finalist announcement and online finalist briefing (2.3.4, 2.4.2) |
+| Monday 30 November 2026 | Workshop 2, online, to prepare the finalists (2.2.2). The schedule table gives Tuesday; 30 November 2026 is a Monday |
+| Friday 4 December 2026 | Final Round and Closing Ceremony: a physical, closed-door 15-minute pitch to the judging panel in Dewan Kuliah 1 (DK1) and The Cube, Faculty of Computer Science and Information Technology, Universiti Malaya (2.4.3; FAQ 6, 7, 13). Winners are announced at the Closing Ceremony (section 4) |
 
-The final-round deliverables, their deadline and the judging criteria are not confirmed yet; add them here
-after the briefing.
+- **Deliverables.** The handbook does not list the final-round deliverables or their deadline: "further
+  details shall be relayed after the preliminary round" (2.4.3). It encourages finalists to refine their
+  solutions, findings and visualisations before the final submission (2.4.5). Late, incomplete or erroneous
+  submissions are not considered (2.5.3; FAQ 11).
+- **Data.** Only the organisers' dataset may be used for the analysis; no external primary dataset (3.2).
+  External reference statistics from credible sources, such as research papers, government reports and
+  industry publications, may be used to calibrate, justify and scale the analysis (3.3). In this repository
+  outside sources only explain or read a finding: the time-zone comparison of T7 uses the IANA time zone
+  database as such a reference, and nothing is fitted on it.
+- **Citations.** References in APA format, with the URL of any web-searched content in the citation (3.4).
+- **Own work.** Work must be created by the registered team members during the Datathon period; pre-existing
+  code, models or analysis must be cited and used under their licences (2.5.1).
 
-Final-round work is done on the `final-round` branch. The tag `preliminary-submission` marks commit `374400a`,
-the build of the two submitted PDFs. Generator version 10 stays the reference until a new mechanism passes its
-test (table below).
+The final-round work started on the `final-round` branch and was merged into `main` on 28 November 2026; the
+branch is kept. The tag `preliminary-submission` marks commit `374400a`, the build of the two submitted PDFs.
+Generator version 10 stays the reference (table below).
 
 ## Remaining Gaps to Close
 

@@ -58,7 +58,8 @@ currency 92.6% of the time.
 - The shifts run from 5 hours behind the United States to 18 hours ahead.
 
 Added after the result (`t7b_shift_against_time_zones.py`): the shifts were compared with the time zones of
-each country in the IANA time zone database (version 2026f, installed with the operating system), with the
+each country in the IANA time zone database (version 2026f, released on 27 October 2026; the copy installed
+with the operating system), with the
 United States on New York time. The database is used to read the result, not as data.
 
 | Offsets taken on | Countries whose shift equals a time zone of the country |
@@ -357,6 +358,17 @@ Two findings differ from reality. Sources checked on 28 November 2026:
   https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector).
   In the file, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman have their quietest local days on Saturday and
   Sunday. The sources date from 2013 and 2021; none checked here covers 2023 itself.
+
+References:
+
+- Al Jazeera. (2021, December 7). *UAE announces 4.5-day workweek, Saturday-Sunday weekend*.
+  https://www.aljazeera.com/amp/economy/2021/12/7/uae-announces-changes-to-workweek-for-employees-of-govt-sector
+- Crowell & Moring. (2013, June 24). *Saudi Arabia changes weekend to Friday/Saturday from 29 June 2013*
+  [Client alert]. https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013
+- Internet Assigned Numbers Authority. (2026, October 27). *Time zone database* (Version 2026f) [Data set].
+  https://www.iana.org/time-zones
+- National Institute of Standards and Technology. (n.d.). *Daylight saving time (DST)*.
+  https://www.nist.gov/pml/div688/dst.cfm
 
 ## Where the runs differ from the cards
 
