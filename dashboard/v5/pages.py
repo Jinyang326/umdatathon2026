@@ -45,6 +45,7 @@ expl = C['simpler_explanations_right_percent']; miss = C['sender_bank_missing'];
 HAB = json.loads((EXTRA / 'r018_chart_numbers.json').read_text()); assert round(HAB['correlation'], 2) == C['july_country_habit'][1] and HAB['countries'] == C['july_country_habit'][0]
 
 AM = j(SRC2 / 'amounts/data/amount_rule_numbers.json')
+import numbers_more as _NM; AMN = _NM.amounts(SRC2)                 # July groups of sender country and customer types against the rule (audit, 28 November)
 ALED = {r['metric']: r for r in rows(SRC2 / 'amounts/data/results_ledger.csv')}
 am_r2 = 100 * float(ALED['Log-amount R²']['value']); am_types = 100 * float(ALED['Log-amount R²']['baseline'])
 am_level = 35.2                                     # R006 cell 12 (asserted there): the expected amount learned before July explains 35.2% of July amounts; 38.3% with the sender's bank
@@ -115,7 +116,7 @@ def r_chart3(p, x0, y0, w, h):
     text(p, X(len(hp_actual) - 1), Y(hp_actual[-1]) - 12, f'{hp_actual[-1]:.1f}%', 12, NAVY, True, 'end')
     text(p, (left + right) / 2, bottom + 32, 'Number of banks on the route', 11, GREY_T, anchor='middle')
     err_rule, err_fixed = HP['july_error_points']['repeated_insertion_prediction'], HP['july_error_points']['constant_payment_prediction']
-    caption(p, x0, y0, w, h, f'Off by {err_rule:.2f} points on average, against {err_fixed:.1f} for one fixed share.', 1)
+    caption(p, x0, y0, w, h, f'Off by {err_rule:.2f} percentage points on average, against {err_fixed:.1f} for one fixed share.', 1)
 
 page(OUT, 'routing_v4', 'ROUTING',
      'Covered and Indirect routes with at least three visible banks',
@@ -183,24 +184,25 @@ page(OUT, 'currency_v4', 'CURRENCY',
       ('BASELINE', f'the number of banks alone: {conv_guess:.1f}% correct')],
      (['holds'], 'home currencies learned before July'),
      [('currency_v4_chart_01', c_chart1), ('currency_v4_chart_02', c_chart2), ('currency_v4_chart_03', c_chart3)],
-     [('ECONOMIC INTERPRETATION', "Euro-area banks can settle across borders in euros (ECB, n.d.). Counting currency-zone changes explains the file's conversions without requiring a conversion at every border."),
-      ('BANKING PRACTICE', 'A real bank can pass a foreign currency on unchanged: in the Swift workshop example, the US dollars stay in the United States. '
+     [('ECONOMIC INTERPRETATION', "The euro is legal tender in 21 of the 27 EU member states (ECB, n.d.), so a border inside the euro area needs no conversion. Counting currency-zone changes explains the file's conversions without requiring a conversion at every border."),
+      ('BANKING PRACTICE', 'A real bank can pass a foreign currency on unchanged: in the workshop example, the US dollars stay in the United States (UMDAC & Swift, 2026). '
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
       ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
                  f'Why {100 - shares[0][1]:.1f}% of payments use another currency is only **partly explained**: in July {FR.CUR_SHARE:.1f}% of them pass a bank of a country with that currency, '
                  f'against {FR.CUR_CHANCE:.1f}% by chance.')],
      '**Currency zone** = the countries that share one home currency, such as the euro area. '
-     '**Real-world source:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html')
+     '**Real-world sources:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; '
+     'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript].')
 
 # ================================================================ AMOUNTS
 def a_chart1(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, f"01  Customer types and sender country explain {am_level:.1f}%; the sender's bank adds {am_r2 - am_level:.1f} points",
+    x, y = heading(p, x0, y0, w, f"01  Customer types and sender country explain {am_level:.1f}%; the sender's bank adds {am_r2 - am_level:.1f} percentage points",
                    'Share of the differences between July amounts explained (log scale), with levels learned before July.')
     legend(p, x, y + 12, [(ORANGE, 'Recovered rule'), (SOFT, 'Baseline or comparison')])
     hbars(p, x, y + 32, w - 36, [('Customer types alone', am_types, f'{am_types:.1f}%', SOFT),
                                  ("+ the sender's country", am_level, f'{am_level:.1f}%', LIGHT_O),
                                  ("+ the level of the sender's bank", am_r2, f'{am_r2:.1f}%', ORANGE)], pitch=76, bar=30, ceiling=60)
-    caption(p, x0, y0, w, h, f"No other column explains more: the receiver's country {AM['receiver_country_explains_percent']}%; type, banks, weekday and hour under 0.1% each.", 2)
+    caption(p, x0, y0, w, h, f"No other column explains more: the receiver's country {AM['receiver_country_explains_percent']}%; payment type, banks, weekday and hour under 0.1% each.", 2)
 
 def a_chart2(p, x0, y0, w, h):
     x, y = heading(p, x0, y0, w, '02  A bell curve around the expected amount',
@@ -222,7 +224,7 @@ def a_chart2(p, x0, y0, w, h):
     caption(p, x0, y0, w, h, f"**{within8:.1f}%** lie within {10 ** sd:.0f} times of the expected amount. In July {jul_in}%, against {jul_pred}% predicted.", 2)
 
 def a_chart3(p, x0, y0, w, h):
-    x, y = heading(p, x0, y0, w, '03  The country sets the level, not the currency: the euro countries run from 54 to 3,075 US dollars',
+    x, y = heading(p, x0, y0, w, '03  The country sets the level, not the currency: the euro countries run from USD 54 to 3,075',
                    'Typical amount between two individuals, by country of the sender\'s bank (US dollars, log scale).')
     legend(p, x, y + 12, [(ORANGE, f"The rule: {len(all_usd)} country levels"), (BLUE, f"{len(euro)} euro countries")])
     left, right = x + 6, x0 + w - 24
@@ -237,7 +239,7 @@ def a_chart3(p, x0, y0, w, h):
     emin = min(euro, key=lambda e: e['typical_usd']); emax = max(euro, key=lambda e: e['typical_usd'])
     text(p, X(emin['typical_usd']), ye - 12, f"{emin['typical_usd']:.0f}", 11.5, NAVY, True, 'middle')
     text(p, X(emax['typical_usd']), ye - 12, f"{emax['country']} {emax['typical_usd']:,.0f}", 11.5, NAVY, True, 'end')
-    caption(p, x0, y0, w, h, f"All countries: {lo_usd} to {hi_usd:,} US dollars. One currency, a {emax['typical_usd'] / emin['typical_usd']:.0f}-fold spread.", 2)
+    caption(p, x0, y0, w, h, f"All countries: USD {lo_usd} to {hi_usd:,}. One currency, a {emax['typical_usd'] / emin['typical_usd']:.0f}-fold spread.", 2)
 
 page(OUT, 'amounts_v4', 'AMOUNTS I',
      'Payment size by customer type, country and bank',
@@ -250,8 +252,8 @@ page(OUT, 'amounts_v4', 'AMOUNTS I',
      (['holds'], f'levels learned before July; July factors {bf_july[0]} and {bf_july[1]}'),
      [('amounts_v4_chart_01', a_chart1), ('amounts_v4_chart_02', a_chart2), ('amounts_v4_chart_03', a_chart3)],
      [('ECONOMIC INTERPRETATION', 'Businesses tend to make larger payments. Several influences that multiply the amount can produce a bell-shaped distribution on a log scale (NIST/SEMATECH, n.d.).'),
-      ('BANKING PRACTICE', 'Real payment sizes depend on purpose: the World Bank measures remittance costs on a transfer of 200 US dollars (World Bank, n.d.). '
-                                              f"In the file a business multiplies the amount by about the same factor, {bf:.1f}, in every country and on both sides."),
+      ('BANKING PRACTICE', 'The World Bank measures remittance costs on a standard transfer of USD 200 (World Bank, n.d.). '
+                                              f"In the file one factor, about {bf:.1f}, fits both sides: the typical amount of {AMN.within_25} of {len(AMN.cells)} July groups of sender country and customer types lies within 25% of the rule."),
       ('LIMITS', f'{100 - am_r2:.1f}% of the differences stay unexplained, so a single amount cannot be predicted closely.')],
      '**Explained** = share of the differences, log scale. '
      '**Real-world sources:** NIST/SEMATECH. (n.d.). 8.1.6.4 Lognormal. https://itl.nist.gov/div898/handbook/apr/section1/apr164.htm ; '
@@ -305,7 +307,7 @@ page(OUT, 'duration_v4', 'DURATION',
      (['holds'], 'times learned before July'),
      [('duration_v4_chart_01', d_chart1), ('duration_v4_chart_02', d_chart2), ('duration_v4_chart_03', d_chart3)],
      [('ECONOMIC INTERPRETATION', 'Banks can each spend time checking and forwarding a payment. Adding their estimated processing times fits the observed durations. The file records no timestamps for individual banks.'),
-      ('BANKING PRACTICE', 'A Swift gpi study found most of the delay at the beneficiary bank (Nilsson et al., 2022). In the file every bank adds its own time: '
+      ('BANKING PRACTICE', 'Swift gpi (global payments innovation) data show that long processing times come mainly from time at the beneficiary bank (Nilsson et al., 2022). In the file every bank adds its own time: '
                                               f'in two-bank July payments the first bank alone explains {r2(first_only):.1f}%, the last bank {r2(last_only):.1f}%.'),
       ('LIMITS', f'Bank times are estimated from the payments, not measured. {100 * (n_avail - n_july) / n_avail:.1f}% of July payments have a bank not seen before July, '
                  f'and {100 - w30(bsum):.1f}% are more than 30 seconds off. **Why** a bank is slow is not in the file.')],
@@ -332,8 +334,8 @@ STEPS = [  # in the order a payment is built (slide 15): group, rule, number, co
     ('Parties', 'An account keeps its type and country', '100% correct', f'from the bank: {parties_guess:.1f}%', ['holds']),
     ('Party details', "A sender's details name its bank's country", '100% correct', f"receiver's details: {party_guess:.2f}%", ['exact']),
     ('Routing', 'First and last bank fix Covered or Indirect', '100% correct', f"always Indirect: {JT['always_indirect_percent']}%", ['exact', 'holds']),
-    ('Institutions', "The customer's bank is missing at each end in 1 route in 20", f"{100 * float(s_miss['value']):.2f}% / {100 * float(r_miss['value']):.2f}%",
-     f"before July: {100 * float(s_miss['baseline']):.2f}% / {100 * float(r_miss['baseline']):.2f}%", ['holds']),
+    ('Institutions', "The customer's bank is missing at each end in 1 route in 20", f"{100 * float(s_miss['value']):.2f}% and {100 * float(r_miss['value']):.2f}%",
+     f"before July: {100 * float(s_miss['baseline']):.2f}% and {100 * float(r_miss['baseline']):.2f}%", ['holds']),
     ('Currency', 'One conversion each time the route enters another currency zone', f'{conv_share:.4f}% correct', f'number of banks alone: {conv_guess:.1f}%', ['holds']),
     ('Amounts', 'Customer types and sender country set the typical amount', f'{am_r2:.1f}% explained', f'customer types alone: {am_types:.1f}%', ['holds']),
     ('Time', 'One weekly pattern, shifted by whole hours for each country', f'{time_r2:.1f}% explained', f'without the shift: {time_base:.1f}%', ['holds']),
