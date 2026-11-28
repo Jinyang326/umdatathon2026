@@ -1,0 +1,67 @@
+"""Numbers from the final-round tests of 28 November 2026, read from outputs/final_round_20261128 (aggregate results only).
+
+Each value used on a dashboard page or slide of version 5 is checked here against its file, so a changed result stops the build.
+"""
+import json
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[2] / 'outputs' / 'final_round_20261128'
+
+
+def _load(name):
+    return json.loads((RESULTS / f'{name}.json').read_text())
+
+
+_t6, _t7, _tz = _load('t6_currency_against_chance'), _load('t7_hour_shift_by_country'), _load('t7b_shift_against_time_zones')
+_t2, _t4, _noise = _load('t2_covered_on_new_pairs'), _load('t4_scam_victims'), _load('comparison_noise_floor')
+_v10 = _load('generated_checks_v10')
+
+# Currency (T6), July
+CUR_SHARE, CUR_CHANCE = _t6['July']['share_pct'], _t6['July']['chance_share_pct']
+assert (CUR_SHARE, CUR_CHANCE) == (80.79, 34.66)
+CUR_LAST = round(100 * _t6['July']['currency_is_home_currency_of']['last_bank_country'] / _t6['July']['other_currency_payments'], 1)
+assert CUR_LAST == 57.7
+
+# Time (T7, T7b)
+TZ_COUNTRIES, TZ_JANUARY, TZ_JUNE = _t7['countries'], _tz['15 January 2023']['shift_equals_a_zone_of_the_country'], _tz['15 June 2023']['shift_equals_a_zone_of_the_country']
+assert (TZ_COUNTRIES, TZ_JANUARY, TZ_JUNE, _t7['stable_countries']) == (102, 100, 50, 102)
+TZ_LOCAL = _tz['quietest_local_days']
+assert (TZ_LOCAL['countries_with_one_whole_hour_january_offset'], TZ_LOCAL['saturday_and_sunday']) == (83, 83)
+assert TZ_LOCAL['gulf_countries']['SA']['two_quietest_local_days'] == ['Sat', 'Sun']
+
+# Routing (T2a, T2b), July
+_direct = _t2['T2a']['July']['same_direction']
+NEW_DIRECT, NEW_NO_DIRECT = _direct['covered_with_pct'], _direct['covered_without_pct']
+assert (NEW_DIRECT, NEW_NO_DIRECT, _direct['outside_the_shuffles']) == (2.46, 1.72, True)
+_bands = _v10['payment file']['T2_covered_new_pairs_july']['by_first_bank_tendency']
+NEW_LOW, NEW_HIGH = _bands['below 2%']['covered_pct'], _bands['15% or more']['covered_pct']
+assert (NEW_LOW, NEW_HIGH) == (0.77, 16.79)
+
+# Scam victims (T4)
+_v = _t4['victim_activity']
+AR_BUSINESS = _v['ACCOUNT_REPLACEMENT_SCAM / business sender']
+AR_INDIVIDUAL = _v['ACCOUNT_REPLACEMENT_SCAM / individual sender']
+assert (AR_BUSINESS['victims_median_earlier_payments'], AR_BUSINESS['reference_every_payment_equally_likely'], AR_BUSINESS['reference_every_account_equally_likely']) == (134, 180, 2)
+assert (AR_INDIVIDUAL['victims_median_earlier_payments'], AR_INDIVIDUAL['reference_every_payment_equally_likely']) == (20, 23)
+AR_PAID_BEFORE = sum(_t4[m]['to_an_account_paid_before'] for m in ('May', 'June', 'July'))
+AR_TOTAL = sum(_t4[m]['account_replacement_scams'] for m in ('May', 'June', 'July'))
+assert (AR_PAID_BEFORE, AR_TOTAL) == (0, 649)
+
+# Generator (chance in the comparisons; receivers)
+_rows = {(r['period'], r['comparison']): r for r in _noise['rows']}
+CHANCE_RC = _rows[('July', 'sender_country x receiver_country')]['chance_typical']
+CHANCE_BC = _rows[('July', 'sender_country x receiver_bank_country')]['chance_typical']
+assert (CHANCE_RC, CHANCE_BC) == (2.58, 2.302)
+TOP1_FILE = _v10['payment file']['T1_receivers_july']['S3_to_the_bank_top_receiver_pct']
+TOP1_V10 = [_v10[f'v10-seed-{s}']['T1_receivers_july']['S3_to_the_bank_top_receiver_pct'] for s in (2026, 7, 42)]
+assert (TOP1_FILE, min(TOP1_V10), max(TOP1_V10)) == (17.0, 10.13, 10.16)
+
+# Sources fetched on 28 November 2026 for these additions
+BASEL = ('Basel Committee on Banking Supervision. (2009, May). Due diligence and transparency regarding cover payment messages related to '
+         'cross-border wire transfers. https://comptrollerofthecurrency.gov/news-issuances/bulletins/2009/bulletin-2009-36b.pdf')
+CROWELL = ('Crowell & Moring. (2013, June 24). Saudi Arabia changes weekend to Friday/Saturday from 29 June 2013 [Client alert]. '
+           'https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013')
+FDIC = 'FDIC Office of Inspector General. (n.d.). Public service alert: Money mules. https://www.fdicoig.gov/public-service-alert-money-mules'
+ARAB_NEWS = 'Arab News. (2013, June 28). It\'s a Friday-Saturday weekend. https://www.arabnews.com/news/455923'
+IANA = 'Internet Assigned Numbers Authority. (2026, October 27). Time zone database (Version 2026f) [Data set]. https://www.iana.org/time-zones'
+NIST_DST = 'National Institute of Standards and Technology. (n.d.). Daylight saving time (DST). https://www.nist.gov/pml/div688/dst.cfm'

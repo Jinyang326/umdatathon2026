@@ -71,7 +71,9 @@ brackets). The handbook itself is not stored in this repository.
   code, models or analysis must be cited and used under their licences (2.5.1).
 
 The final-round work started on the `final-round` branch and was merged into `main` on 28 November 2026; the
-branch is kept. The tag `preliminary-submission` marks commit `374400a`, the build of the two submitted PDFs.
+branch is kept. Drafts for the final round: [slides/v5](slides/v5/README.md) and [dashboard/v5](dashboard/v5/README.md),
+which change only the sentences the final-round tests made out of date. Queued work on weak explanations and partly
+explained findings: [reviews/final_round_queue_20261128.md](reviews/final_round_queue_20261128.md). The tag `preliminary-submission` marks commit `374400a`, the build of the two submitted PDFs.
 Generator version 10 stays the reference (table below).
 
 ## Remaining Gaps to Close
