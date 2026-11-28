@@ -65,7 +65,8 @@ test (table below).
 ## Remaining Gaps to Close
 
 What the submitted analysis does not yet explain. The table gives the final-round decision for each gap
-(proposed on 28 November 2026; owners are not assigned yet). The list under it gives the measured state of each
+(proposed on 28 November 2026; owners are not assigned yet). A test is listed only for what the rule notebooks
+have not already tested. The list under it gives the measured state of each
 gap and the tests already run.
 
 The first two gaps were followed up on 19 November, after the PDFs were final, so these results are not in the
@@ -85,10 +86,10 @@ hypothesis or a stated limit. A real-world rule counts only when it predicts som
 | 2 | Covered routes on new bank pairs | Full work | (a) Direct link: before the test month, did the two end banks ever pay each other on a two-bank route? Compare the Covered share with and without one. (b) One Covered tendency for each sending bank and each receiving bank, fitted on known pairs; expected against observed Covered counts on new pairs, in ten groups ordered by score. | (a) The difference is larger than in 999 shuffles inside each country pair. (b) Observed counts lie within the expected range in all ten groups. Fallback: the simple ranking (205 of the top 959). | Not assigned | Open |
 | 3 | Weekly volume targets | Stated limit | None | None | None | No order found |
 | 4 | Scam victims | Quick test | Account replacement scams: does the payment carry the name of a payee the sender paid before, with a different account? Are victims drawn in proportion to their activity? | The name match holds for nearly all labelled payments in June and in July, and is rare among unlabelled payments. | Not assigned | Open |
-| 5 | Amounts | Quick test | An own amount level for each account, or for each pair of sender and receiver, fitted on earlier payments. | On accounts seen before, the July variation explained rises from 38.3% by at least 5 percentage points. | Not assigned | Open |
-| 6 | Currency | Quick test | Among the 6.6%: is the currency the home currency of the last bank or of another bank on the route, or one of the few most used currencies? | One answer covers at least 9 in 10 of these payments in June and in July, and clearly more than when currencies are shuffled among them. | Not assigned | Open |
-| 7 | Time | Quick test | For the 19 countries: the two quietest days of the week, and whether a fixed hour offset makes 12:00 to 18:00 the busier window. | The same two days and the same offset in May, June and July. | Not assigned | Open |
-| 8 | Duration | Quick test | At the slowest banks: do durations, or start time plus duration, bunch at regular values? | The same bunching in May, June and July, and none at fast banks. | Not assigned | Open |
+| 5 | Amounts | Small check | Only the untested part: an own amount level for each pair of sender and receiver, on payments to an earlier payee. The levels of the sender's bank and the sender's account are already tested (R006). | On these payments, the July variation explained rises from 38.3% by at least 5 percentage points; otherwise a stated limit. | Not assigned | Open |
+| 6 | Currency | Small check | Only the untested part: compare the 80.7% of other-currency payments that pass a bank of that currency's country (R021) with the share when routes are shuffled among payments of the same sender country. Which currency is used is already answered (R018). | The share is clearly above the shuffled share in June and in July; only then test whether the route tells which payments get another currency. | Not assigned | Open |
+| 7 | Time | Small check | From the country profiles of R013: list each country's hour shift and its two quietest days, and check whether the shift accounts for the 19 countries. Real time zones stay a stated limit. | The same shift and the same two days in May, June and July. | Not assigned | Open |
+| 8 | Duration | Quick test | At the slowest banks: do durations bunch at regular values, and does the error grow with the bank's time? The hour of the day is already rejected (R015). | The same bunching in May, June and July, and none at fast banks. | Not assigned | Open |
 | 9 | Recalls | Stated limit | None | None | None | The file records no reason or outcome |
 | 10 | Validation | Rule for every new test | Written down first; found before June, confirmed on June, July last. | None | None | Applies to gaps 1, 2 and 4 to 8 |
 | 11 | Deliverables | After the briefing | Explanation and source fixes; fewer words per page; the two lone words; the Tableau layout. | None | Not assigned | Open |
@@ -114,13 +115,31 @@ hypothesis or a stated limit. A real-world rule counts only when it predicts som
    follows no order we found.
 4. **Scam victims.** The receiver list finds 57.2% of July scam payments and 72.7% of its flags carry no scam
    label. How victims are chosen is unknown; CEO and account replacement scams have no mark besides the receiver.
+   Already tested: the receiver side (R019) and the sender types (R014). Not tested: the sender side, that is,
+   who becomes a victim.
 5. **Amounts.** 61.7% of the variation in log amounts is unexplained, and nothing we tested tells which payment
    is chosen round.
+   Already tested (R006): the route, the payment type, the weekday, the hour, the receiver's country and the
+   currency explain none of it; the sender's bank raises the July share explained from 35.2% to 38.3%; beyond
+   its bank, the sender's account adds nothing (the remaining scatter grows by 0.5%). Not tested: a level for
+   each pair of sender and receiver.
 6. **Currency.** Why 6.6% of payments use a currency other than the first bank's home currency.
+   Already tested: the other payments are mostly in euro (3.7% of payments) or US dollars (1.7%); the receiver
+   country's home currency matches only 18.9% of payments; each country has its own stable share of other
+   currencies, from 1.7% to 27.1% (R018). 80.7% of other-currency payments before July, and 80.8% in July, pass
+   a bank of that currency's country, with no comparison against chance (R021). Not known: which payments of a
+   country get another currency.
 7. **Time.** The hour shifts are worked out from the payments, not checked against time zones; for 19 of 97
    countries, 12:00 to 18:00 is not the busier window.
+   Already tested (R013): each sender country's own weekly profile improves all 97 country groups, and one
+   whole-hour shift for each country reproduces the July hours almost as well (2.815 against 2.713 percentage
+   points). Not done: a list, country by country, of the shift and the two quietest days. Real time zones
+   would need outside data.
 8. **Duration.** Bank times are estimated, not measured; 16.1% of July payments are more than 30 seconds off,
    and why a bank is slow is not in the file.
+   Already tested (R015): the position of a bank on the route does not matter; a currency conversion or the
+   hour of the day each explains less than 0.1%; a missing customer bank adds no time. Not tested: whether
+   durations at slow banks bunch at regular values.
 9. **Recalls.** The 317 customer recall requests record no reason or outcome; the file cannot answer this.
 10. **Validation.** July was seen while the rules were found, so the July results show stability, not a blind
     test. A period not seen during discovery would be the stronger test.
