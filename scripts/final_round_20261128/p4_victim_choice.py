@@ -42,6 +42,6 @@ for label, sb, n in pay.execute("SELECT label, sb, count(*) FROM scam GROUP BY A
     out['victims_median_earlier_payments'] = support[int(np.searchsorted(v, 0.5))]
     best = min(out['draws'], key=lambda d: out['draws'][d]['ks_distance'])
     out['closest_draw'] = best
-    out['pass'] = out['draws'][best]['ks_distance'] < out['critical_value_5pct']
+    out['pass'] = bool(out['draws'][best]['ks_distance'] < out['critical_value_5pct'])
     result[f"{label} / {'business' if sb else 'individual'} sender"] = out
 save('p4_victim_choice', result)

@@ -65,5 +65,5 @@ for name, cols in (('start bank share alone', ['tf']), ('all inputs known before
 base, full = result['start bank share alone'], result['all inputs known before the first payment']
 result['auc_gain'] = round(full['auc_july'] - base['auc_july'], 4)
 result['top_group_gain_points'] = round(full['top_group_covered_pct'] - base['top_group_covered_pct'], 2)
-result['pass'] = result['auc_gain'] >= 0.02 and result['top_group_gain_points'] >= 5
+result['pass'] = bool(result['auc_gain'] >= 0.02 and result['top_group_gain_points'] >= 5)
 save('p2_covered_prior_info', result)
