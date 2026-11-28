@@ -51,7 +51,7 @@ def page(out, name, group, scope, title, subtitle, rule_rows, rule_tags, charts,
         wrapped.append((gname, w))
     rr = dict(rule_rows)
     RULES[name] = dict(group=group, page_title=strip(title), subtitle=strip(subtitle), when=strip(rr.get('WHEN')), then=strip(rr.get('THEN')),
-                       july_test=strip(rr.get('JULY TEST')), baseline=strip(rr.get('BASELINE')), confidence=', '.join(rule_tags[0]),
+                       july_test=strip(rr.get('JULY TEST') or rr.get('ACCOUNT TEST')), baseline=strip(rr.get('BASELINE')), confidence=', '.join(rule_tags[0]),
                        **{b[0].lower().replace(' ', '_'): strip(b[1]) for b in boxes})
     return op_page(out, name, group, scope, title, subtitle, rule_rows, rule_tags, wrapped, boxes, foot)
 L.heading, L.hbars, L.pair_bars, L.page, L.legend = heading, hbars, pair_bars, page, legend

@@ -99,7 +99,9 @@ ATEXT = ' + " " + '.join(f'[{c}]' for c in ('Section', 'Item', 'Detail', 'Value'
 AC = {'Calc_section': ('In this section and the search', 'boolean',
                        f"[Section] = [Parameters].[Parameter_section] AND ({SEARCH} = '' OR CONTAINS(LOWER({ATEXT}), LOWER(TRIM({SEARCH}))))"),
       'Calc_gaps': ('A comparison against chance', 'boolean', "LEFT([Section], 1) = '3'"),
-      'Calc_ablank': ('Blank', 'string', "' '")}
+      'Calc_ablank': ('Blank', 'string', "' '"),
+      'Calc_adetail': ('Details', 'string', "IFNULL([Detail], '')"), 'Calc_avalue': ('Result', 'string', "IFNULL([Value], '')"),
+      'Calc_acomp': ('Compared with', 'string', "IFNULL([Comparison], '')"), 'Calc_alink': ('Source link', 'string', "IFNULL([Link], '')")}
 V = Source('values', 'Dashboard chart values', 'chart_values.csv', list(rows[0]), {'Page number': 'integer', 'Category order': 'integer', 'Value': 'real'}, VC)
 A = Source('audit', 'Audit', 'audit.csv', list(arows[0]), {'Order': 'integer', 'Number': 'real'}, AC)
 
@@ -134,8 +136,7 @@ for k in (1, 2, 3):
                (f" bold='true' fontcolor='{NAVY}' fontsize='13'", f"Æ&#10;&lt;{R('Chart title')}&gt;"),
                (f" fontcolor='{GREY_T}' fontsize='10'", f"Æ&#10;&lt;{R('How to read')}&gt;")])
     enc = (f"              <color column='{R('Role')}' />\n              <text column='{R('Value shown')}' />\n"
-           + ''.join(f"              <tooltip column='{R(n)}' />\n" for n in ('Series', 'Value shown', 'Period')) +
-           f"              <lod column='{R('Chart title')}' />\n              <lod column='{R('How to read')}' />\n")
+           + ''.join(f"              <lod column='{R(n)}' />\n" for n in ('Series', 'Period', 'Chart title', 'How to read')))
     sheets.append(ws(f'Chart {k:02d}', t, V, f, ['Calc_page', 'Calc_bar', f'Calc_c{k}'],
                      [f'Calc_c{k}', 'Calc_bar', ('Category order', 'sum', 'qk'), ('Value', 'sum', 'qk'), 'Role', 'Value shown', 'Series', 'Period', 'Chart title', 'How to read'],
                      [f'Calc_c{k}'], 'Bar', enc, R('Calc_bar'), R('Value', 'sum', 'qk'),
@@ -166,20 +167,22 @@ sheets.append(ws('Search results', title([(f" bold='true' fontcolor='{NAVY}' fon
                                             (f" fontcolor='{GREY_T}' fontsize='10'", f"Æ&#10;Searched: &lt;{SEARCH}&gt;  ·  open the page in Explorer to see its charts")]),
                  V, sr, ['Calc_match', 'Calc_blank'], ['Calc_match', 'Calc_blank', ('Page number', 'none', 'ok')] + sr[1:], ['Calc_match'], 'Text', blank, rows_sr, ''))
 mv = ['Feature group', 'Chart title', 'Category', 'Series', 'Value shown']
-sheets.append(ws('Matching values', title([(f" bold='true' fontcolor='{NAVY}' fontsize='14'", 'Every drawn value that matches'),
+sheets.append(ws('Matching values', title([(f" bold='true' fontcolor='{NAVY}' fontsize='14'", 'Values on the matching pages and charts'),
                                              (f" fontcolor='{GREY_T}' fontsize='10'", 'Æ&#10;Feature group, chart, category, series and the value shown on the dashboard')]),
                  V, mv, ['Calc_match', 'Calc_blank'], ['Calc_match', 'Calc_blank'] + mv, ['Calc_match'], 'Text', blank, ' / '.join(R(n) for n in mv), ''))
 # Audit
 AR = A.ref
-at = ['Order', 'Item', 'Detail', 'Value', 'Comparison', 'Outcome', 'Link']
+at = ['Order', 'Item', 'Calc_adetail', 'Calc_avalue', 'Calc_acomp', 'Outcome', 'Calc_alink']
+at_fields = ['Order', 'Item', 'Detail', 'Value', 'Comparison', 'Outcome', 'Link']
 rows_at = ' / '.join(AR(n, 'none', 'ok') if n == 'Order' else AR(n) for n in at)
 ablank = f"              <text column='{AR('Calc_ablank')}' />\n"
 sheets.append(ws('Audit table', title([(f" bold='true' fontcolor='{NAVY}' fontsize='14'", f"&lt;{AR('Section')}&gt;"),
                                          (f" fontcolor='{GREY_T}' fontsize='10'", 'Æ&#10;Choose a section at the top right; the search box filters this table too.')]),
-                 A, at + ['Section'], ['Calc_section', 'Calc_ablank'], ['Calc_section', 'Calc_ablank', ('Order', 'none', 'ok')] + at[1:] + ['Section'], ['Calc_section'], 'Text',
+                 A, at_fields + ['Section'], ['Calc_section', 'Calc_ablank', 'Calc_adetail', 'Calc_avalue', 'Calc_acomp', 'Calc_alink'],
+                 ['Calc_section', 'Calc_ablank', ('Order', 'none', 'ok')] + at[1:] + ['Section'], ['Calc_section'], 'Text',
                  ablank + f"              <lod column='{AR('Section')}' />\n", rows_at, ''))
 genc = (f"              <color column='{AR('Outcome')}' />\n              <text column='{AR('Value')}' />\n"
-        f"              <tooltip column='{AR('Comparison')}' />\n              <tooltip column='{AR('Detail')}' />\n")
+        f"              <lod column='{AR('Comparison')}' />\n              <lod column='{AR('Detail')}' />\n")
 sheets.append(ws('Gaps against chance', title([(f" bold='true' fontcolor='{NAVY}' fontsize='14'", 'Largest gap of three rebuilds in each of the 44 comparisons'),
                                                  (f" fontcolor='{GREY_T}' fontsize='10'", 'Æ&#10;Percentage points (total variation). Hover a bar for the gap that chance alone gives.')]),
                  A, ['Section', 'Item', 'Order', 'Number', 'Outcome', 'Value', 'Comparison', 'Detail'], ['Calc_gaps'],
@@ -192,10 +195,11 @@ def head(i, note): return (f"          <zone {Z(48, 14, 1000, 60)} id='{i}' type
                            f"<run fontcolor='{GREY_T}' fontsize='11'>Æ&#10;{e(note)}</run></formatted-text></zone>\n")
 def ctrl(i, x, w, param, mode='compact'): return f"          <zone {Z(x, 16, w, 56)} id='{i}' mode='{mode}' param='[Parameters].[{param}]' type-v2='paramctrl' />\n"
 def board(name, body):
+    # the empty root keeps Tableau from re-tiling; each zone is a sibling placed at its own position (as in the static set that rendered correctly)
     return (f"    <dashboard name='{e(name)}'>\n      <style />\n      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />\n      <zones>\n"
-            f"        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>\n{body}        </zone>\n      </zones>\n      <simple-id uuid='{uid()}' />\n    </dashboard>\n")
+            f"        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0' />\n{body}      </zones>\n      <simple-id uuid='{uid()}' />\n    </dashboard>\n")
 boards = [
-    ('Search', head(2, 'Type any word: a rule, a country, a currency, a scam type or a number. Rules and every drawn value that match are listed.')
+    ('Search', head(2, 'Type any word: a rule, a country, a currency, a scam type or a number. The matching rules and the values on their charts are listed.')
      + ctrl(3, 1100, 452, 'Parameter_search', 'type_in') + zone(4, 48, 82, 1504, 300, 'Search results') + zone(5, 48, 392, 1504, 490, 'Matching values')),
     ('Explorer', head(2, 'Choose a dashboard page at the top right; the rule, the three charts and the readings follow it. Hover a bar for its exact value.')
      + ctrl(3, 1180, 372, 'Parameter_page') + zone(4, 48, 82, 1504, 150, 'Business rule') + zone(5, 48, 240, 494, 500, 'Chart 01')
@@ -210,8 +214,10 @@ boards = [
 VIEW = {'Search': ['Search results', 'Matching values'], 'Explorer': ['Business rule', 'Chart 01', 'Chart 02', 'Chart 03', 'Economic interpretation', 'Banking practice', 'Limits'],
         'Rule lookup': ['Rule table'], 'Audit': ['Audit table', 'Gaps against chance']}
 names = [n for v in VIEW.values() for n in v]
+# tables stretch to the zone width; the rule band, the reading boxes and the charts fill their zones
+FIT = {n: 'fit-width' for n in ('Search results', 'Matching values', 'Rule table', 'Audit table')}
 windows = ''.join(f"    <window class='worksheet' name='{e(n)}'>\n      <cards>\n        <edge name='left'>\n          <strip size='160'>\n            <card type='pages' />\n            <card type='filters' />\n            <card type='marks' />\n          </strip>\n        </edge>\n        <edge name='top'>\n          <strip size='2147483647'>\n            <card type='columns' />\n          </strip>\n          <strip size='2147483647'>\n            <card type='rows' />\n          </strip>\n          <strip size='31'>\n            <card type='title' />\n          </strip>\n        </edge>\n      </cards>\n      <simple-id uuid='{uid()}' />\n    </window>\n" for n in names)
-windows += ''.join(f"    <window class='dashboard'{' maximized=' + repr('true') if d == 'Search' else ''} name='{e(d)}'>\n      <viewpoints>\n" + ''.join(f"        <viewpoint name='{e(n)}' />\n" for n in vp) + f"      </viewpoints>\n      <active id='-1' />\n      <simple-id uuid='{uid()}' />\n    </window>\n"
+windows += ''.join(f"    <window class='dashboard'{' maximized=' + repr('true') if d == 'Search' else ''} name='{e(d)}'>\n      <viewpoints>\n" + ''.join(f"        <viewpoint name='{e(n)}'>\n          <zoom type='{FIT.get(n, 'entire-view')}' />\n        </viewpoint>\n" for n in vp) + f"      </viewpoints>\n      <active id='-1' />\n      <simple-id uuid='{uid()}' />\n    </window>\n"
                    for d, vp in VIEW.items())
 palette = {'Recovered rule': '#E8780A', 'The file': '#0866FF', 'Baseline or rival': '#A3B1C6'}
 apal = {'above chance': '#E8780A', 'within chance': '#0A8C8C'}
