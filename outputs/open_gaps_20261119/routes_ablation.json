@@ -1,0 +1,132 @@
+{
+  "june": [
+    191551,
+    4727
+  ],
+  "july": [
+    95890,
+    1979
+  ],
+  "reverse_july": [
+    182,
+    2
+  ],
+  "models": {
+    "earlier_direct_and_reverse": {
+      "average_precision": 0.025385642028638744,
+      "roc_auc": 0.5620648325557872,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 39,
+          "precision": 0.040667361835245046,
+          "recall": 0.019706922688226377
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 169,
+          "precision": 0.03525239883187317,
+          "recall": 0.0853966649823143
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 293,
+          "precision": 0.03055584523933674,
+          "recall": 0.1480545730166751
+        }
+      },
+      "p50_confusion": {
+        "flagged": 0,
+        "correct_covered": 0,
+        "n_correct": 93911
+      }
+    },
+    "country_pair_only": {
+      "average_precision": 0.04871645735550258,
+      "roc_auc": 0.6519697035675608,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 106,
+          "precision": 0.1105318039624609,
+          "recall": 0.053562405255179385
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 335,
+          "precision": 0.06987901543596162,
+          "recall": 0.16927741283476502
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 534,
+          "precision": 0.055688810094900405,
+          "recall": 0.269833249115715
+        }
+      },
+      "p50_confusion": {
+        "flagged": 0,
+        "correct_covered": 0,
+        "n_correct": 93911
+      }
+    },
+    "endpoint_bank_histories": {
+      "average_precision": 0.14139224279351087,
+      "roc_auc": 0.8360112457222125,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 236,
+          "precision": 0.24608967674661106,
+          "recall": 0.1192521475492673
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 818,
+          "precision": 0.1706299541093033,
+          "recall": 0.4133400707427994
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 1088,
+          "precision": 0.11346334341432891,
+          "recall": 0.5497726124305204
+        }
+      },
+      "p50_confusion": {
+        "flagged": 0,
+        "correct_covered": 0,
+        "n_correct": 93911
+      }
+    },
+    "endpoint_banks_and_country": {
+      "average_precision": 0.16610258417656792,
+      "roc_auc": 0.843082291868605,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 265,
+          "precision": 0.27632950990615224,
+          "recall": 0.13390601313794845
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 848,
+          "precision": 0.1768877763871506,
+          "recall": 0.4284992420414351
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 1131,
+          "precision": 0.11794764834706434,
+          "recall": 0.5715007579585649
+        }
+      },
+      "p50_confusion": {
+        "flagged": 8,
+        "correct_covered": 4,
+        "n_correct": 93911
+      }
+    }
+  }
+}

@@ -45,12 +45,55 @@ Both files are the build of commit `374400a`; their full fingerprints are in
 [`outputs/generation_v10/verification.json`](outputs/generation_v10/verification.json).
 The editable `.pptx` is next to the slides PDF. See [dashboard/v4/README.md](dashboard/v4/README.md) and [slides/v4/README.md](slides/v4/README.md).
 
+## Final Round
+
+Team PEARSEN is a finalist in the Swift case (announced on 28 November 2026).
+
+| Date | Event |
+|---|---|
+| Saturday 28 November 2026 | Finalist announcement and briefing |
+| Monday 30 November 2026 | Workshop 2 |
+| Friday 4 December 2026 | Final at the Faculty of Computer Science and Information Technology, Universiti Malaya: a 15-minute closed-door pitch |
+
+The final-round deliverables, their deadline and the judging criteria are not confirmed yet; add them here
+after the briefing.
+
+Final-round work is done on the `final-round` branch. The tag `preliminary-submission` marks commit `374400a`,
+the build of the two submitted PDFs. Generator version 10 stays the reference until a new mechanism passes its
+test (table below).
+
 ## Remaining Gaps to Close
 
-What the submitted analysis does not yet explain, with the measured state of each gap. The first two were
-followed up on 19 November with further tests (local review notes `2026-11-19-open-gaps-follow-up.md`,
-`2026-11-19-reconstruction-control-tests.md` and `2026-11-19-banking-hypothesis-tests.md`; scripts and
-aggregate outputs on the Backup drive in `Datathon-open-gaps-20261119/`). These follow-ups are not in the submission.
+What the submitted analysis does not yet explain. The table gives the final-round decision for each gap
+(proposed on 28 November 2026; owners are not assigned yet). The list under it gives the measured state of each
+gap and the tests already run.
+
+The first two gaps were followed up on 19 November, after the PDFs were final, so these results are not in the
+submission: [open gaps follow-up](reviews/open_gaps_follow_up_20261119.md),
+[control tests](reviews/reconstruction_control_tests_20261119.md) and
+[banking hypothesis tests](reviews/banking_hypothesis_tests_20261119.md), with their scripts in
+[`scripts/open_gaps_20261119/`](scripts/open_gaps_20261119/) and aggregate results in
+[`outputs/open_gaps_20261119/`](outputs/open_gaps_20261119/).
+
+Every new test is written down before it runs (the rule, what it predicts and the pass mark). It is found on
+the payments before June, confirmed on June and reported on July last. Each gap ends as a new rule, a rejected
+hypothesis or a stated limit. A real-world rule counts only when it predicts something the file then shows.
+
+| # | Gap | Decision | Next test | Pass mark | Owner | Result |
+|---|---|---|---|---|---|---|
+| 1 | Who pays whom | Full work | Account-network patterns. Fit on earlier payments, then simulate the later month, with four ways of drawing the receiver at the beneficiary's bank: evenly; in proportion to earlier payments received; by a fixed hidden popularity of each account; from each sender's own payee pool plus a share of new payees. Measure how new accounts appear (how often, at which banks). | The simulated July is within one percentage point of the file on the repeat-payee share (21.49%), the new-account share (20.94%), the match at the last visible bank (16.22%) and the shares of sender country against receiver country. | Not assigned | Open |
+| 2 | Covered routes on new bank pairs | Full work | (a) Direct link: before the test month, did the two end banks ever pay each other on a two-bank route? Compare the Covered share with and without one. (b) One Covered tendency for each sending bank and each receiving bank, fitted on known pairs; expected against observed Covered counts on new pairs, in ten groups ordered by score. | (a) The difference is larger than in 999 shuffles inside each country pair. (b) Observed counts lie within the expected range in all ten groups. Fallback: the simple ranking (205 of the top 959). | Not assigned | Open |
+| 3 | Weekly volume targets | Stated limit | None | None | None | No order found |
+| 4 | Scam victims | Quick test | Account replacement scams: does the payment carry the name of a payee the sender paid before, with a different account? Are victims drawn in proportion to their activity? | The name match holds for nearly all labelled payments in June and in July, and is rare among unlabelled payments. | Not assigned | Open |
+| 5 | Amounts | Quick test | An own amount level for each account, or for each pair of sender and receiver, fitted on earlier payments. | On accounts seen before, the July variation explained rises from 38.3% by at least 5 percentage points. | Not assigned | Open |
+| 6 | Currency | Quick test | Among the 6.6%: is the currency the home currency of the last bank or of another bank on the route, or one of the few most used currencies? | One answer covers at least 9 in 10 of these payments in June and in July, and clearly more than when currencies are shuffled among them. | Not assigned | Open |
+| 7 | Time | Quick test | For the 19 countries: the two quietest days of the week, and whether a fixed hour offset makes 12:00 to 18:00 the busier window. | The same two days and the same offset in May, June and July. | Not assigned | Open |
+| 8 | Duration | Quick test | At the slowest banks: do durations, or start time plus duration, bunch at regular values? | The same bunching in May, June and July, and none at fast banks. | Not assigned | Open |
+| 9 | Recalls | Stated limit | None | None | None | The file records no reason or outcome |
+| 10 | Validation | Rule for every new test | Written down first; found before June, confirmed on June, July last. | None | None | Applies to gaps 1, 2 and 4 to 8 |
+| 11 | Deliverables | After the briefing | Explanation and source fixes; fewer words per page; the two lone words; the Tableau layout. | None | Not assigned | Open |
+
+### Measured state and tests already run
 
 1. **Who pays whom (payee choice).** Of 2,847,043 unlabelled July payments from senders seen before July,
    611,970 (21.49%) went to a payee already in that sender's history, and 20.94% went to a payee never seen
@@ -59,15 +102,14 @@ aggregate outputs on the Backup drive in `Datathon-open-gaps-20261119/`). These 
    sender type (43.40% against 43.61%) add nothing. Given the route's last visible bank, a ten-name list holds
    the payee 39.74% of the time, or 43.61% with the sender's history, but that uses the route, which comes after
    the payee is chosen. The rebuild's largest gaps are here: July sender country against receiver country
-   (2.99 points) and against receiver-bank country (2.66 points). Next: graph measures (in- and out-degree,
-   communities) and how new accounts are created.
+   (2.99 points) and against receiver-bank country (2.66 points).
 2. **Covered routes on new bank pairs.** 1,979 of 95,890 new July pairs (2.06%) are Covered. Copying the reverse
    route gets 2 of 182 right. Ranking new pairs by the earlier Covered rates of their two banks and their country
    pair puts 205 Covered pairs in the top 959 (21.4%, about 10 times the base rate); a boosted ranking reaches 270
    (28.2%) but finds only 13.6% of them. With Covered labels shuffled inside each country pair, the same shortlist
    averages 74 Covered pairs (highest of 999 shuffles: 106), so the signal comes from the banks. Earlier
    same-currency paths add nothing (265 against 270); pairs with a common intermediary are Covered less often
-   (1.90% against 2.86% in July). The exact rule is still open; for the final round, prefer the simple ranking.
+   (1.90% against 2.86% in July). The exact rule is still open.
 3. **Weekly volume targets.** Each week lies within 0.19% of a round total in July, but which total a week gets
    follows no order we found.
 4. **Scam victims.** The receiver list finds 57.2% of July scam payments and 72.7% of its flags carry no scam
@@ -89,7 +131,8 @@ aggregate outputs on the Backup drive in `Datathon-open-gaps-20261119/`). These 
 
 ## Current Status
 
-The analysis is complete for the preliminary round; the submitted files are listed above.
+The analysis is complete for the preliminary round; the submitted files are listed above. Final-round work is
+tracked under [Final Round](#final-round) and [Remaining Gaps to Close](#remaining-gaps-to-close).
 
 - **Data checks.** `read_data.ipynb` checks structure, blank values, numbers, timestamps, categories,
   surrounding spaces and the agreement between route gaps and the continuity flag on all 10,000,000
@@ -177,7 +220,8 @@ umdatathon2026/
 │   …                              three_bank_routes.py, two_bank_currency.py and
 │                                  receiver_affiliations.py modules add its later steps
 ├── scripts/                       run, audit and report scripts (run_all_notebooks.py,
-│                                  run_reconstruction.py, report_v*.py, audit_*.py, refute_*.py)
+│                                  run_reconstruction.py, report_v*.py, audit_*.py, refute_*.py);
+│                                  open_gaps_20261119/ holds the 19 Nov follow-up tests on the open gaps
 ├── tests/                         unit tests: python -m unittest discover -s tests
 │
 ├── outputs/                       aggregate results only, no payment rows
@@ -185,7 +229,7 @@ umdatathon2026/
 │   ├── final/                     results of final_rules_rebuild.ipynb
 │   ├── generation/ … generation_v10/   generator runs; generation_v10/verification.json
 │   │                              holds the fingerprints of the submitted PDFs
-│   └── refutation_*/, validation/, reviews_20261116/   review evidence
+│   └── refutation_*/, validation/, reviews_20261116/, open_gaps_20261119/   review evidence
 │
 ├── dashboard/
 │   ├── v4/                        the submitted dashboards: build_dashboards.py,
@@ -336,3 +380,4 @@ Run with `FIT_REPORT=1` to list any text that does not fit its box. Install `req
 - Document the evidence behind each finding.
 - Distinguish observations, proposed rules, and economic interpretations.
 - Review important findings with another team member.
+- Do final-round work on the `final-round` branch; the tag `preliminary-submission` marks the submitted build.

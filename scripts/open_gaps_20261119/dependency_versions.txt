@@ -1,0 +1,17 @@
+Using CPython 3.14.0rc2 interpreter at: .venv/bin/python
+Resolved 7 packages in 2.59s
+Downloading scipy (19.5MiB)
+Downloading numpy (5.3MiB)
+Downloading scikit-learn (7.9MiB)
+ Downloaded numpy
+ Downloaded scikit-learn
+ Downloaded scipy
+Prepared 7 packages in 5.68s
+Installed 7 packages in 59ms
+ + cloudpickle==3.1.3
+ + joblib==1.6.0
+ + narwhals==2.29.0
+ + numpy==2.5.5
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + threadpoolctl==3.8.0

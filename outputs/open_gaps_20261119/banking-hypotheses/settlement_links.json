@@ -1,0 +1,178 @@
+{
+  "may_to_june": {
+    "gateway_counts": {
+      "shared_main_gateway": {
+        "n": 19431,
+        "covered": 335
+      },
+      "different_main_gateway": {
+        "n": 130784,
+        "covered": 3119
+      },
+      "no_comparable_previous_gateway": {
+        "n": 41336,
+        "covered": 1273
+      }
+    },
+    "earlier_network": {
+      "average_precision": 0.1756703728285781,
+      "roc_auc": 0.8324536149142486,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 1916,
+          "covered": 592,
+          "precision": 0.3089770354906054,
+          "recall": 0.12523799449968268
+        },
+        "0.05": {
+          "flagged": 9578,
+          "covered": 1873,
+          "precision": 0.19555230737105866,
+          "recall": 0.39623439813835415
+        },
+        "0.1": {
+          "flagged": 19155,
+          "covered": 2647,
+          "precision": 0.13818846254241712,
+          "recall": 0.5599746139200339
+        }
+      }
+    },
+    "network_plus_currency_gateway": {
+      "average_precision": 0.17469752267589267,
+      "roc_auc": 0.830418375639828,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 1916,
+          "covered": 574,
+          "precision": 0.29958246346555323,
+          "recall": 0.1214300825047599
+        },
+        "0.05": {
+          "flagged": 9578,
+          "covered": 1858,
+          "precision": 0.1939862184172061,
+          "recall": 0.39306113814258514
+        },
+        "0.1": {
+          "flagged": 19155,
+          "covered": 2621,
+          "precision": 0.13683111459149047,
+          "recall": 0.5544742965940342
+        }
+      }
+    },
+    "currency_gateway_only": {
+      "average_precision": 0.05575905908391178,
+      "roc_auc": 0.6851085361450298,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 1916,
+          "covered": 69,
+          "precision": 0.0360125260960334,
+          "recall": 0.014596995980537339
+        },
+        "0.05": {
+          "flagged": 9578,
+          "covered": 888,
+          "precision": 0.09271246606807267,
+          "recall": 0.187856991749524
+        },
+        "0.1": {
+          "flagged": 19155,
+          "covered": 1413,
+          "precision": 0.07376664056382146,
+          "recall": 0.29892109160143854
+        }
+      }
+    }
+  },
+  "june_to_july": {
+    "gateway_counts": {
+      "shared_main_gateway": {
+        "n": 13016,
+        "covered": 152
+      },
+      "different_main_gateway": {
+        "n": 65246,
+        "covered": 1351
+      },
+      "no_comparable_previous_gateway": {
+        "n": 17628,
+        "covered": 476
+      }
+    },
+    "earlier_network": {
+      "average_precision": 0.16669330135362914,
+      "roc_auc": 0.843768655010459,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 270,
+          "precision": 0.28154327424400416,
+          "recall": 0.13643254168772107
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 844,
+          "precision": 0.17605340008343762,
+          "recall": 0.426478019201617
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 1132,
+          "precision": 0.11805193450829075,
+          "recall": 0.5720060636685195
+        }
+      }
+    },
+    "network_plus_currency_gateway": {
+      "average_precision": 0.1665658176373041,
+      "roc_auc": 0.8431199378461762,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 266,
+          "precision": 0.2773722627737226,
+          "recall": 0.13441131884790297
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 847,
+          "precision": 0.17667918231122237,
+          "recall": 0.42799393633148053
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 1132,
+          "precision": 0.11805193450829075,
+          "recall": 0.5720060636685195
+        }
+      }
+    },
+    "currency_gateway_only": {
+      "average_precision": 0.05793809641136098,
+      "roc_auc": 0.7075126725001889,
+      "top_fractions": {
+        "0.01": {
+          "flagged": 959,
+          "covered": 103,
+          "precision": 0.10740354535974973,
+          "recall": 0.052046488125315815
+        },
+        "0.05": {
+          "flagged": 4794,
+          "covered": 446,
+          "precision": 0.09303295786399667,
+          "recall": 0.22536634663971702
+        },
+        "0.1": {
+          "flagged": 9589,
+          "covered": 676,
+          "precision": 0.07049744498904996,
+          "recall": 0.3415866599292572
+        }
+      }
+    }
+  }
+}

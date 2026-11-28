@@ -1,0 +1,32 @@
+{
+  "6": {
+    "known_senders": 3909161,
+    "previously_seen_payee": 628014,
+    "sender_hits": 92846,
+    "bank_hits": 111835,
+    "sender_context_eligible": 3434222,
+    "sender_context_hits": 76791,
+    "bank_context_hits": 102959,
+    "bank_context_eligible": 3812264,
+    "graph_eligible": 3854888,
+    "graph_new_hits": 4143,
+    "bank_new_hits": 18517,
+    "bank_context_new_hits": 15767,
+    "graph_hits": 32393
+  },
+  "7": {
+    "known_senders": 2847043,
+    "previously_seen_payee": 611970,
+    "sender_hits": 75310,
+    "bank_hits": 83833,
+    "sender_context_eligible": 2596290,
+    "sender_context_hits": 65349,
+    "bank_context_hits": 81928,
+    "bank_context_eligible": 2798246,
+    "graph_eligible": 2827471,
+    "graph_new_hits": 2484,
+    "bank_new_hits": 9884,
+    "bank_context_new_hits": 9167,
+    "graph_hits": 25625
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "6": {
+    "known_senders": 3909161,
+    "prior_sender_payee": 628014,
+    "prior_clean_receiver_in_file": 2878665,
+    "prior_receiver_in_file_any_label": 2878789,
+    "prior_account_either_role": 2938712,
+    "guess_given_receiver_bank_correct": 428747,
+    "guess_given_receiver_bank_available": 3418274,
+    "backed_off_known_bank_correct": 523128,
+    "bank_pair_backoff_correct": 543009,
+    "beneficiary_bank_only_correct": 661063,
+    "sender_at_bank_available": 1959517
+  },
+  "7": {
+    "known_senders": 2847043,
+    "prior_sender_payee": 611970,
+    "prior_clean_receiver_in_file": 2226462,
+    "prior_receiver_in_file_any_label": 2226532,
+    "prior_account_either_role": 2250815,
+    "guess_given_receiver_bank_correct": 361325,
+    "guess_given_receiver_bank_available": 2617839,
+    "backed_off_known_bank_correct": 405601,
+    "bank_pair_backoff_correct": 417936,
+    "beneficiary_bank_only_correct": 484071,
+    "sender_at_bank_available": 1676522
+  }
+}

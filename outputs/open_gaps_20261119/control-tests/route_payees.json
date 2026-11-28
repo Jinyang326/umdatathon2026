@@ -1,0 +1,90 @@
+{
+  "6": [
+    {
+      "cohort": "all",
+      "n": 3909161,
+      "hit1": 630653,
+      "hit3": 1070295,
+      "hit10": 1541173,
+      "sender_then_visible": 576794,
+      "origin_then_visible": 513210,
+      "true_bank_top1": 661063,
+      "exists": 2878665,
+      "known_last_bic": 3908300
+    },
+    {
+      "cohort": "endpoint_is_beneficiary",
+      "n": 3713279,
+      "hit1": 630653,
+      "hit3": 1070295,
+      "hit10": 1541172,
+      "sender_then_visible": 576792,
+      "origin_then_visible": 513208,
+      "true_bank_top1": 630669,
+      "exists": 2738602,
+      "known_last_bic": 3712450
+    },
+    {
+      "cohort": "endpoint_is_different",
+      "n": 195882,
+      "hit1": 0,
+      "hit3": 0,
+      "hit10": 1,
+      "sender_then_visible": 2,
+      "origin_then_visible": 2,
+      "true_bank_top1": 30394,
+      "exists": 140063,
+      "known_last_bic": 195850
+    }
+  ],
+  "7": [
+    {
+      "cohort": "all",
+      "n": 2847043,
+      "hit1": 461650,
+      "hit3": 784566,
+      "hit10": 1131539,
+      "sender_then_visible": 429797,
+      "origin_then_visible": 397014,
+      "true_bank_top1": 484071,
+      "exists": 2226462,
+      "known_last_bic": 2846819
+    },
+    {
+      "cohort": "endpoint_is_beneficiary",
+      "n": 2705208,
+      "hit1": 461650,
+      "hit3": 784566,
+      "hit10": 1131538,
+      "sender_then_visible": 429794,
+      "origin_then_visible": 397013,
+      "true_bank_top1": 461782,
+      "exists": 2118510,
+      "known_last_bic": 2704998
+    },
+    {
+      "cohort": "endpoint_is_different",
+      "n": 141835,
+      "hit1": 0,
+      "hit3": 0,
+      "hit10": 1,
+      "sender_then_visible": 3,
+      "origin_then_visible": 1,
+      "true_bank_top1": 22289,
+      "exists": 107952,
+      "known_last_bic": 141821
+    },
+    {
+      "cohort": "prior_bank_share_at_least_80%",
+      "n": 16,
+      "hit1": 10,
+      "hit3": 10,
+      "hit10": 10,
+      "sender_then_visible": 9,
+      "origin_then_visible": 10,
+      "true_bank_top1": 10,
+      "exists": 12,
+      "known_last_bic": 16
+    }
+  ]
+}
