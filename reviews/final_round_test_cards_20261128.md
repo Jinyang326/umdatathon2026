@@ -132,3 +132,76 @@ Added on 28 November 2026 after T1 to T8 had run and before any version 11 file 
 - **Withdrawn target.** The earlier target, both country comparisons below one point, cannot be met by any
   generator: two files drawn from the same rules differ by 2.58 and 2.30 points on those comparisons
   (`outputs/final_round_20261128/comparison_noise_floor.json`).
+
+# Queue cards (written 28 November 2026, 11:55 pm, before any of these tests ran)
+
+From `final_round_queue_20261128.md` and the Codex review of commit `bb46dde`. Same shared definitions as above.
+P3 (receiver popularity) is tested through P5: T1 already showed that no simple draw of the receiver passes, and
+T9 showed that half of version 10's miss comes from how the generator reads the receiver's country.
+
+## H1 (from W2). Bank holidays in 2023
+
+- **Rule tested:** payments sent from a country fall on that country's 2023 bank holidays.
+- **Days.** Saudi Arabia: the Saudi Central Bank's Eid al-Adha holiday, work ending Thursday 22 June 2023 and
+  resuming Sunday 2 July 2023 (https://saudi-expatriates.com/2023/03/central-bank-announces-ramadan-working-hours-eid-al-fitr-holidays.html);
+  test days are the Saudi working days inside it, Sunday 25 to Thursday 29 June. United States: the federal
+  holidays Memorial Day (29 May), Juneteenth (19 June) and Independence Day (4 July)
+  (https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/#url=2023).
+- **Local day:** UTC time plus the sender country's whole-hour shift found in T7 (Saudi Arabia +3, United States -5).
+- **Measure:** for each test day, the unlabelled payments of senders in that country, divided by the mean of the
+  same local weekday one and two weeks before and after (days that are themselves holidays are left out).
+  Control: the same ratio for the senders of every other country on the same local dates.
+- **Pass mark (the file has bank holidays):** the ratio is below 0.5 on every test day of the country while the
+  control ratio is between 0.8 and 1.2. Otherwise the file has no bank holidays for that country, which is a
+  difference from reality.
+
+## P1. Which payments on a route through another currency zone get another currency
+
+- **Payments:** unlabelled payments of June and of July whose route passes a bank of another currency zone
+  (step 2 of T6; home currencies from earlier payments, as in T6).
+- **Features, one at a time:** sender type, receiver type, number of banks, whether the last bank's home currency
+  differs from the first bank's, the first bank's country (20 largest), the hour of the week (four blocks of six
+  hours, UTC).
+- **Measure:** the share in another currency at each level of each feature.
+- **Pass mark (a feature tells which payments get another currency):** two levels with at least 1,000 payments
+  each differ by 5 percentage points or more, in the same direction in June and in July. Otherwise a stated
+  limit: no column tells which payments get another currency.
+
+## P2. Covered on new bank pairs, with information known before the pair's first payment
+
+- **Pairs:** new ordered pairs of first and last bank on routes with three or more banks, first payment in the
+  test month (as T2a). History: everything before the test month.
+- **Inputs:** the start bank's and the end bank's earlier Covered shares (shrunk towards the overall share, as T2a),
+  the number of earlier routes from the start bank and to the end bank (log), the days since each bank's first
+  payment, and an earlier two-bank route between the same banks. How busy the pair later becomes is left out.
+- **Model:** a logistic model fitted on June's new pairs (history before June), scored on July's new pairs
+  (history before July). Baseline: the start bank's share alone, fitted the same way.
+- **Measures (July):** area under the ROC curve; Covered share among the top-ranked pairs, as many as July has
+  Covered pairs.
+- **Pass mark (a better ranking to state):** area under the curve at least 0.02 above the baseline and a top-group
+  share at least 5 percentage points above it. An exact rule would need 90% or more of the Covered pairs found at
+  90% precision; it is not expected.
+
+## P4. How CEO and account replacement scam victims are chosen
+
+- **Victims:** the sender account of each scam payment, by scam type and customer type; activity is the number of
+  the account's ordinary payments before the scam day (as T4).
+- **Candidate draws among the accounts of that customer type, on the same days:** A, in proportion to the
+  account's ordinary payments in the file; B, every account equally likely; C, in proportion to the square root
+  of its payments; D, as A, but only accounts with an ordinary payment before the day.
+- **Measure:** the Kolmogorov-Smirnov distance between the victims' activity and each draw's.
+- **Pass mark (a draw describes the choice):** the distance is below the 5% critical value for the number of
+  victims (1.36 divided by the square root of that number), and below every other candidate's. Otherwise the
+  choice stays unknown, with the medians reported.
+
+## P5 (also P3). Generator: receivers chosen before their address shows a country
+
+- **Change to version 10 (version 12 if it passes):** the receiver's country is drawn as in the file's addresses
+  that show a country (0.99% equal to the bank's country); the receiver account is chosen without regard to
+  whether its address shows a country; afterwards, the address of each payment shows no country with the file's
+  share (18.28%). The validation reads the receiver's country in the same way on both files.
+- **Runs:** three seeds (2026, 7, 42), 10 million payments each, fitted on payments before July, as version 10.
+- **Pass mark:** all 26 structural checks pass; no distribution comparison is worse than version 10's by more than
+  0.2 percentage points; the share of a bank's July payments to its busiest earlier receiver rises by at least
+  1 percentage point on every seed. The receiver gap counts as closed only if that share is within 3.4 points of
+  the file's 17.0%.
