@@ -25,11 +25,16 @@ beneficiary text (`PEARSEN_CSV`) and keeps a working copy outside the repository
 | `v11_rejected/` | V11 | The rejected generator change: code, unit tests and the patch for the generator |
 | `t9_address_country.py` | none | Which country an address shows, for senders and receivers (reads the CSV) |
 | `receiver_concentration.py` | none | How concentrated receivers are in the payment file and in generated files |
+| `h1_bank_holidays.py` | H1 | Payments on the 2023 Saudi Eid al-Adha working days and three US federal holidays, against nearby weeks and other countries |
+| `p1_currency_choice.py` | P1 | Which payments on a route through another currency zone get another currency |
+| `p2_covered_prior_info.py` | P2 | Covered on new bank pairs from information known before the pair's first payment |
+| `p4_victim_choice.py` | P4 | How scam victims are chosen: four draws against the victims' activity, for victims with an ordinary payment and for every labelled payment |
 | `p5_report.py` | P5 | The receiver repair against version 10: structural checks, the 44 comparisons, S1 to S4 |
 | `impact_numbers.py` | none | Expected impact of the scam review list in July: flags, scam payments and their US dollar value (slide 18) |
 | `p5_receiver_repair/` | P5 | The repair that did not pass: code and the patch for the generator and the validator |
 | `p5b_report.py` | P5b | The second receiver repair against version 10, as `p5_report.py` |
 | `p5b_receiver_repair/` | P5b | The second repair, which did not pass: code and patch |
+| `receiver_history/` | RH | Receiver country from earlier addresses (run by Codex), which did not pass: code, patch and report script |
 
 Run from this folder with the project's Python, for example `../../.venv/bin/python t6_currency_against_chance.py`.
 `generated_checks.py` takes an output name and one `label=folder` for each generated file.

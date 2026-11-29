@@ -354,3 +354,7 @@ SHA-256 value begins `76d23791`.
 - **Receiver repair, second version (P5b), not adopted.** Drawing the receiver's country as the account's home
   country, and leaving the country out only for other accounts, gives 12.22% to 12.27% for the busiest receiver,
   but the same four comparisons get worse by up to 1.09 points. Code: [scripts/final_round_20261128/p5b_receiver_repair/](scripts/final_round_20261128/p5b_receiver_repair/).
+- **Receiver country from earlier addresses (run by Codex), not adopted.** Reading each receiver account's country
+  from its addresses before July gives 14.90% to 15.01% for the busiest receiver and matches both address measures,
+  but the same four comparisons get worse by up to 2.04 points and payees repeat too often (26.3% against 21.3%).
+  The card was committed with its results. Code: [scripts/final_round_20261128/receiver_history/](scripts/final_round_20261128/receiver_history/).

@@ -350,7 +350,7 @@ def overview():
     x = text(p, 48, 72, 'BUSINESS QUESTION', 11.5, TEAL, True)
     text(p, x + 12, 72, 'Which rules build a payment, and how sure is each one?', 15, NAVY)
     text(p, 48, 112, 'From the route and the accounts, ten groups of rules rebuild most of a July payment', 30, NAVY, True, fit=1504)
-    text(p, 48, 141, f'One feature group per page, each with its insight and business rules. Most rules were learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
+    text(p, 48, 141, f'Swift UMDAC 2026 file: {10_000_000:,} fictitious payments, 30 April to 31 July 2023. Most rules were learned on the payments before July and checked on the {2899279:,} July payments, against a baseline.', 16, GREY_T, fit=1504)
     # the story: ten steps in the order a payment is built
     W5 = (1504 - 4 * 12) / 5; T0 = 156; CARD = 122
     SHORT = {'exact': 'EXACT', 'holds': 'HOLDS IN JULY'}

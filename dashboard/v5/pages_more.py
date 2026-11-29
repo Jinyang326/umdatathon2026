@@ -398,8 +398,8 @@ page(OUT, 'scams_v4', 'SCAMS',
       ('BANKING PRACTICE', 'UK Finance reports 9.7 payments per romance scam case on average, built up over a longer period (UK Finance, 2026). '
                                               f"The file's {_july_romance['series']} July series opened at a median USD {_july_romance['median_usd']:.2f}, with payments only minutes apart."),
       ('LIMITS', f'The list misses {100 - SC.pool_share:.1f}% of July scam payments; {100 - SC.pool_precision:.1f}% of its flags have no scam label. '
-                 f"Account replacement victims are drawn in proportion to their payments (Kolmogorov-Smirnov distance {FR.KS_AR_B:.3f} against a 5% limit of {FR.CRIT_AR_B:.3f}, businesses). "
-                 "How CEO victims are chosen is not known.")],
+                 f"Account replacement victims with an ordinary payment fit a draw in proportion to their payments; with all {FR.N_AR_B_ALL} business victims "
+                 f"the test fails narrowly ({FR.KS_AR_B_ALL:.3f} against {FR.CRIT_AR_B_ALL:.3f}). How CEO victims are chosen is not known.")],
      f'**Scam payment** = labelled romance, CEO or account replacement scam ({SC.n_scam:,} in the file, {SC.pool_scams:,} in July). **Listed account** = a receiver that received a scam '
      f'payment before 1 July 2023. **Real-world sources:** {FR.FDIC} ; UK Finance. (2026). Annual fraud report 2026. '
      'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')

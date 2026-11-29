@@ -10,7 +10,7 @@ Three files from one set of slide functions, so that every slide carries the sam
  Version 4 in `slides/v4/` is the
 preliminary-round submission and stays unchanged. Version 5 starts from the same code and changes only the sentences
 that the final-round tests made out of date ([reviews/final_round_results_20261128.md](../../reviews/final_round_results_20261128.md)).
-The final-round format is not announced yet; the 19 slides are kept until it is.
+The final-round format is not announced yet, so three decks are built: 20 slides, 15 slides and 6 backup slides.
 
 | Slide | Change |
 |---|---|
@@ -65,3 +65,16 @@ them; a changed result stops the build.
   one payment in ten more than 250 seconds off, adds the baselines of the consistency checks (87.7% and 77.8%) and drops
   "provided" from the footer. Each deck lists only the works its own slides cite (20 slides: 17; 15 slides: 12; backup: 5 on B6).
   The dashboard header no longer repeats "fictitious" on every page.
+
+## Changes on 29 November 2026 (Codex audit of a0171ca)
+
+- Scams slide and slide 16 (20-slide deck): account replacement victims with an ordinary payment look drawn in proportion to their
+  payments; with all 508 business victims the test fails narrowly (distance 0.0617 against 0.0603, `p4_victim_choice_all_victims.json`).
+- Time slide: the Saudi rule names banks' remittance centres; "the volume ignores Saudi and US bank holidays" becomes "On the eight
+  holiday dates tested, no country dips more than the others" (on 4 July US payments ran at 0.561 of nearby weeks, other countries 0.570).
+- Rebuild slide: the two largest gaps are 0.41 and 0.36 "above the simulated average"; the simulation draws payments
+  independently, so the difference is not a measure of model error.
+- Party details slide: the 100% result names its scope, the 6,084,595 sender texts with one identified country.
+- Implementation slide: the flags "cover" USD 211.5 million of July scam value; the workload cell adds the 1,907 flags that are not
+  scams; rollout step 2 reviews flagged payments instead of holding them.
+- Dashboard page 1 names the file once: 10,000,000 fictitious payments, 30 April to 31 July 2023.

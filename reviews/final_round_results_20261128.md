@@ -417,6 +417,12 @@ country volumes follow the whole file's weekly totals (R022), and no country has
 difference from reality: the Saudi Central Bank closed for Eid al-Adha from 23 June to 1 July 2023, and the
 three days are United States federal holidays.
 
+**After the Codex audit (29 November).** The result holds for the eight dates tested only: on them there is no
+holiday drop beyond other countries. On 4 July both the United States (0.561) and the other countries (0.570) fall,
+and all five Saudi controls lie outside the 0.8 to 1.2 band of the pass mark (1.201 to 1.564), so the card's control
+condition is not met on those days either. Slides and dashboards now say "on the eight holiday dates tested" instead
+of "the volume ignores bank holidays". The Saudi rule cited for the working week covers banks' remittance centres.
+
 ## P1. The more banks on the route, the more payments in another currency (passed)
 
 Payments whose route passes a bank of another currency zone (`p1_currency_choice.json`).
@@ -466,6 +472,21 @@ For account replacement scams, draw A is within the critical value for both cust
 other draw: the victim is the sender of a randomly chosen ordinary payment. This now tests the whole distribution,
 not the median (Codex review, 28 November). For CEO scams no draw passes; the victims lie between B and A, closest
 to C. How CEO victims are chosen stays unknown.
+
+**With every labelled payment (after the Codex audit, 29 November; not on the card).** The victim table keeps only
+senders with an ordinary payment somewhere in the file: 136 of 141 and 503 of 508 account replacement payments, and
+916 of 945 CEO scam payments. Counting the others as zero earlier payments (`p4_victim_choice_all_victims.json`; the
+published file reproduces unchanged):
+
+| Victims | Scam payments | A: in proportion to payments | Closest draw | 5% critical value | Result |
+|---|---|---|---|---|---|
+| Account replacement, individual | 141 | 0.064 | A | 0.115 | passes |
+| Account replacement, business | 508 | 0.062 | A | 0.060 | fails narrowly |
+| CEO scam, business | 945 | 0.271 | C, 0.127 | 0.044 | fails |
+
+The business result depends on including these ten victims, so it is reported as: among victims with an ordinary
+payment in the file, activity resembles a draw in proportion to ordinary payments. The draw weights use ordinary
+payments over the whole file, later dates included, so the comparison looks back over the file.
 
 ## P5 (also P3). Generator receiver repair: not passed (run 29 November 2026, 12:44 am)
 
@@ -546,3 +567,23 @@ share by about 2 points either way. Reading the country of each payment from its
 country of each account (as the roster keys it) give different country shares for the same payments, and neither
 repair keeps the receiver-country comparisons within 0.2 points of version 10. Tying the address of each payment to
 its account's country is the open part.
+
+## Codex audit of a0171ca (29 November 2026)
+
+Full audit: [`final_round_audit_20261129.md`](final_round_audit_20261129.md). Each point was checked against the files
+before it was applied.
+
+| Point | Check | Applied |
+|---|---|---|
+| P4 leaves out victims with no ordinary payment | Confirmed: inner join; 10 of 649 account replacement payments | All-victims result added (P4 section above); slides, dashboard page 10, R014 and the map say "with an ordinary payment" |
+| Holiday sentence goes beyond eight dates | Confirmed (`h1_bank_holidays.json`) | "On the eight holiday dates tested, no country dips more than the others" |
+| Saudi working-week source covers remittance centres | Confirmed on the rulebook page (https://www.rulebook.sama.gov.sa/en/node/1835, read 29 November) | Time slide names banks' remittance centres |
+| 2.99 and 2.66 gaps read as model error | The simulation draws payments independently | "0.41 and 0.36 above the simulated average"; not a measure of model error |
+| Dashboard PDF never names the file as fictitious | Confirmed: no mention in the 11 pages | Page 1 names the file and its dates once |
+| Party details 100% drops its scope | Confirmed | "of the 6,084,595 sender texts with one identified country" |
+| Impact read as prevention | USD 211.5 million is flagged value; 1,907 of 2,622 flags are not scams | "The flags cover"; workload names the 1,907; step 2 reviews instead of holds |
+| False passes as 0 in the Tableau audit; 0.2 gate after rounding | Confirmed | Shared check in `common.py`, unit test `tests/test_structural_check_reading.py`; both repair reports reproduce unchanged |
+| Tableau audit shows P5 as scheduled | Confirmed | P5, P5b and the receiver-history test rebuilt from their reports |
+| Slide README says 19 slides | Confirmed | Updated |
+| Notebook pointers R003, R013, R014, R018 | The queue tests were not in the notebooks | A dated section in each |
+

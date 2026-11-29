@@ -111,3 +111,29 @@ IMPACT_USD_FOUND = IMPACT['usd_scam_value_flagged'] / 1e6
 IMPACT_USD_ALL = IMPACT['usd_scam_value_july'] / 1e6
 IMPACT_ONE_IN = IMPACT['july_payments'] / IMPACT['scam_payments_july']
 assert (f'{IMPACT_USD_FOUND:.1f}', f'{IMPACT_USD_ALL:.1f}', round(IMPACT_ONE_IN, -2)) == ('211.5', '353.7', 2300)
+
+# P4 with every labelled payment (Codex audit, 29 November 2026): 10 of 649 account replacement payments come from a
+# sender with no ordinary payment; counting them as zero earlier payments, the business result fails narrowly.
+_p4_all = _load('p4_victim_choice_all_victims')
+_ar_b_all = _p4_all['ACCOUNT_REPLACEMENT_SCAM / business sender']
+_ar_i_all = _p4_all['ACCOUNT_REPLACEMENT_SCAM / individual sender']
+KS_AR_B_ALL, CRIT_AR_B_ALL, N_AR_B_ALL = _ar_b_all['draws']['A: in proportion to its payments']['ks_distance'], _ar_b_all['critical_value_5pct'], _ar_b_all['scam_payments_matched']
+N_AR_B, N_AR_I, N_AR_I_ALL = _ar_b['scam_payments_matched'], _ar_i['scam_payments_matched'], _ar_i_all['scam_payments_matched']
+assert (KS_AR_B_ALL, CRIT_AR_B_ALL, N_AR_B_ALL, _ar_b_all['pass'], _ar_i_all['pass'], N_AR_B, N_AR_I, N_AR_I_ALL) == (0.0617, 0.0603, 508, False, True, 503, 136, 141)
+
+# Second receiver repair (P5b) and the receiver-history test (Codex): neither adopted.
+_p5b = _load('p5b_report')
+TOP1_P5B = [_p5b['runs'][str(s)]['receivers_july']['p5b']['S3'] for s in (2026, 7, 42)]
+P5B_WORSE = _p5b['pass_mark']['largest_rise_points']
+assert not _p5b['passed'] and (min(TOP1_P5B), max(TOP1_P5B), P5B_WORSE) == (12.22, 12.27, 1.086)
+_rh = _load('receiver_history_report')
+TOP1_RH = [r['candidate']['july']['top_1_pct'] for r in _rh['runs']]
+RH_WORSE = max(g['change_pp'] for r in _rh['runs'] for g in r['distribution_gaps'])
+assert not _rh['adopt'] and (f'{min(TOP1_RH):.2f}', f'{max(TOP1_RH):.2f}', f'{RH_WORSE:.2f}') == ('14.90', '15.01', '2.04')
+
+# Saudi and US holiday dates tested (H1): five Saudi working days inside the Eid al-Adha closure and three US holidays.
+H1_DATES = len(_h1['SA']['test_days']) + len(_h1['US']['test_days'])
+_jul4 = [d for d in _h1['US']['test_days'] if d['local_day'] == '2023-07-04'][0]
+assert (H1_DATES, _jul4['ratio'], _jul4['control_ratio']) == (8, 0.561, 0.57)
+IMPACT_NOT_SCAM = IMPACT['flagged_july_payments'] - IMPACT['scam_payments_flagged']
+assert IMPACT_NOT_SCAM == 1907

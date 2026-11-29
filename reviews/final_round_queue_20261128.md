@@ -34,7 +34,8 @@ a new rule, a rejected hypothesis or a stated limit. Results so far: [final_roun
 | P1 | Passed: the share in another currency rises with the number of banks, 6.0% with two to 11.9% with five or more. |
 | P2 | Not passed: inputs known before the first payment raise the area under the curve from 0.780 to 0.830, but the top group only from 20.97% to 22.84%. Stated limit. |
 | P3 | Tested through P5: addresses without a country explain about a third of the busiest-receiver gap; the rest stays a limit. |
-| P4 | Passed for account replacement scams (victims drawn in proportion to their ordinary payments); not passed for CEO scams. |
+| P4 | Passed for account replacement scams among victims with an ordinary payment in the file; with every labelled payment the business result fails narrowly (0.0617 against 0.0603; check added after the Codex audit of 29 November). Not passed for CEO scams. |
 | P5 | Not passed (29 November): S3 rises 2.2 points on every seed, but four receiver-country comparisons get worse, by up to 0.45 points. Version 10 stays the reference. |
 | P5b | Not passed (29 November): S3 rises about 2.1 points, but the four receiver-country comparisons get worse by up to 1.09 points. Version 10 stays the reference. |
+| RH | Not passed (29 November, run by Codex): reading each receiver's country from its earlier addresses gives 14.90% to 15.01% for the busiest receiver, but four country comparisons get worse by up to 2.04 points. The card was committed with its results. Version 10 stays the reference. |
 | P6 | Left as stated limits. |

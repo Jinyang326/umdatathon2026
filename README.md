@@ -77,11 +77,13 @@ explained findings: [reviews/final_round_queue_20261128.md](reviews/final_round_
 Queue results of 29 November (cards written first; results in [reviews/final_round_results_20261128.md](reviews/final_round_results_20261128.md)):
 no bank holidays in the file (H1); the share of payments in another currency rises with the number of banks, 6.0% with two
 to 11.9% with five or more (P1, passed); information known before a new pair's first payment ranks Covered pairs better but
-finds no exact rule (P2, not passed); account replacement victims are drawn in proportion to their payments, CEO victims are
-not explained (P4). The generator receiver repair (P5) raises a bank's busiest receiver from 10.1% to 12.4% of its July
+finds no exact rule (P2, not passed); account replacement victims with an ordinary payment look drawn in proportion to their
+payments, but with every labelled payment the business result fails narrowly, and CEO victims are not explained (P4). The generator receiver repair (P5) raises a bank's busiest receiver from 10.1% to 12.4% of its July
 payments (file 17.0%) but makes four receiver-country comparisons worse by up to 0.45 points, so it is not adopted;
-a second version (P5b) gives 12.2% with those comparisons worse by up to 1.09 points. A Codex review of `bb46dde` corrected
-four wordings in version 5; all four are applied.
+a second version (P5b) gives 12.2% with those comparisons worse by up to 1.09 points, and a third (receiver history, run by
+Codex) 14.9% to 15.0% with them worse by up to 2.04 points. A Codex review of `bb46dde` corrected four wordings in version 5,
+and a Codex audit of `a0171ca` ten more points ([reviews/final_round_audit_20261129.md](reviews/final_round_audit_20261129.md));
+all are applied.
 Generator version 10 stays the reference (table below).
 
 ## Remaining Gaps to Close

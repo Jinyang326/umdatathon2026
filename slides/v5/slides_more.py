@@ -220,7 +220,7 @@ def party_details_slide():
                  f"**4  Receiver pattern.** The 16 largest bank countries, Z to A, against their receivers' usual country, A to Z: correlation {PD.link:.2f}, {abs(PD.link_shuffled):.2f} after shuffling.",
                  "**5  The rule.** A sender's details name its bank's country; a receiver's country is fixed per account; long lines are cut after 33 characters."],
                 '100%',
-                f"of sender details name the sender's bank country; receivers {pct(100 * PD.r_match / PD.r_scope)}, below chance ({PD.chance:.2f}%).",
+                f"of the {PD.s_scope:,} sender texts with one identified country name the sending bank's country; receivers {pct(100 * PD.r_match / PD.r_scope)}, below chance ({PD.chance:.2f}%).",
                 ['exact', 'reading'], 'alphabet ladder',
                 [("The sender's details name its bank's country; the receiver's do not", 'Details that name one country. Whole file.', c1),
                  ('Only a cut after 33 characters fits every name and address', 'Blocks that do not fit, in thousands, for each place of the cut.', c2)],
@@ -270,8 +270,8 @@ def time_slide():
                 chips_strip([('round weeks', ACCENT), ('one pattern', ACCENT), ('+ country shift', ORANGE)]),
                 "People and firms pay in working hours on working days, and each country's day starts at its own hour. **Alternative ruled out:** one worldwide clock "
                 f"({TI.C['Global earlier profile']:.1f}% of July payments in another hour, against {TI.C['Shared template / whole-week shift']:.1f}%).",
-                "Saudi banks work Sunday to Thursday (Saudi Central Bank, 2018). "
-                "In the file every country is quiet on Saturday and Sunday, and the volume ignores Saudi and US bank holidays.",
+                "Saudi banks' remittance centres work Sunday to Thursday (Saudi Central Bank, 2018). "
+                "In the file every country is quiet on Saturday and Sunday. On the eight holiday dates tested, no country dips more than the others.",
                 f"The shifts match January time zones for {FR.TZ_JANUARY} of {FR.TZ_COUNTRIES} countries (IANA, 2026): no summer time. The order of the weekly round totals follows no pattern we found.",
                 f"Time dashboard, page {DP['time_v4']}. " f'Sources: {FR.SAMA_RULE} ; {FR.IANA}')
 
@@ -334,7 +334,7 @@ def scams_slide():
                 f'**Alternative ruled out:** a new account for every scam ({SC.pool_share}% of July scams go to a listed one).',
                 'A real romance scam runs longer, with 9.7 payments per case on average (UK Finance, 2026). In the file a series has 2 to 8 payments, minutes apart.',
                 f'The list misses {100 - SC.pool_share:.1f}% of July scams; {100 - SC.pool_precision:.1f}% of flags are unlabelled. '
-                'Account replacement victims are drawn in proportion to their payments; how CEO victims are chosen remains unknown.',
+                'Account replacement victims with ordinary payments fit a draw weighted by payments; how CEO victims are chosen is unknown.',
                 f"Scams dashboard, page {DP['scams_v4']}. " f'Sources: {FR.FDIC} ; UK Finance. (2026). Annual fraud report 2026. '
                 'https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf')
 
@@ -426,7 +426,7 @@ def s16():
     yy = text(s, x2, yy, RIGHT - x2, f"Three rebuilds of 10 million payments, one per random seed, all pass **{n_checks} of {n_checks}** structural checks, including one profile per account.", 13) + .2
     yy = text(s, x2, yy, RIGHT - x2, f"Across **{len(gaps)} distribution comparisons**, {under1} stay below one percentage point in every run; the median gap, taking the worst seed, is **{typical:.2f} percentage points**.", 13) + .2
     yy = text(s, x2, yy, RIGHT - x2, f"The largest July gaps (sender against receiver country, {worst[0][0]:.2f} percentage points; against receiver-bank country, {worst[1][0]:.2f}) "
-                                     f"exceed chance ({FR.CHANCE_RC:.2f} and {FR.CHANCE_BC:.2f}) by {worst[0][0] - FR.CHANCE_RC:.2f} and {worst[1][0] - FR.CHANCE_BC:.2f}.", 13) + .2
+                                     f"are {worst[0][0] - FR.CHANCE_RC:.2f} and {worst[1][0] - FR.CHANCE_BC:.2f} above the simulated average ({FR.CHANCE_RC:.2f} and {FR.CHANCE_BC:.2f}).", 13) + .2
     words = {4: 'four'}
     yy = text(s, x2, yy, RIGHT - x2, f"**Clearest miss:** a bank's busiest receiver gets {FR.TOP1_FILE:.1f}% of its July payments in the file, {min(FR.TOP1_V10):.1f}% in the rebuild. "
                                      f"Choosing the receiver before its address shows a country gives {min(FR.TOP1_P5):.1f}%, but {words[FR.P5_WORSE_COUNT]} receiver-country gaps "
@@ -460,8 +460,9 @@ def s17():
     for heading, body in [
         ('Covered routes on new bank pairs', f"Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged {P.NEW_PAIRS['reverse_flagged']} and got {P.NEW_PAIRS['reverse_right']} right. "
                                              f"Information known before the first payment ranks them (area under the curve {FR.AUC_ALL:.2f}); no exact rule was found."),
-        ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims are drawn in '
-                                           'proportion to their payments; how CEO victims are chosen is not known.'),
+        ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims with an ordinary '
+                                           'payment look drawn in proportion to their payments, but the business result depends on including all victims. '
+                                           'How CEO victims are chosen is not known.'),
         ('Details the file never recorded', 'Only total duration is observed. There are no per-bank timestamps, recall reasons or recall outcomes. Banking arrangements and customer motives are interpretations.')]:
         y = text(s, x, y, RIGHT-x, heading, 13, INK, True) + .055
         y = text(s, x, y, RIGHT-x, body, 12, INK) + .20
@@ -497,10 +498,10 @@ def s_impl():
                                                      'as many random reviews would find about one')
     med, p90, base = (float(P.bsum['median_abs_error_seconds']), float(P.bsum['p90_abs_error_seconds']), float(P.cnt['median_abs_error_seconds']))
     end = grid(s, LEFT, TOP, [1.75, 2.8, 5.45, 2.133], [['Use', 'What it does', 'July result on the file', 'Workload in July'],
-         ['Scam review list', 'Holds a payment whose receiver got scam money before July',
+         ['Scam review list', 'Flags a payment whose receiver got scam money before July',
           f"{I['scam_payments_flagged']} of the {I['flagged_july_payments']:,} flags are scams ({I['precision_pct']}%; all payments: {I['scam_rate_pct']}%). "
-          f"They are {I['share_found_pct']}% of July scam payments and USD {FR.IMPACT_USD_FOUND:.1f} million of the USD {FR.IMPACT_USD_ALL:.1f} million paid in July scams.",
-          f"{I['flagged_per_million_july_payments']:,.0f} per million payments"],
+          f"The flags cover {I['share_found_pct']}% of July scam payments and USD {FR.IMPACT_USD_FOUND:.1f} million of the USD {FR.IMPACT_USD_ALL:.1f} million paid in July scams.",
+          f"{I['flagged_per_million_july_payments']:,.0f} per million payments; {FR.IMPACT_NOT_SCAM:,} flags are not scams"],
          ['Duplicate check', 'Matches a payment to an earlier one with the same details within two hours',
           f"{PE.copies_found} of {PE.copies_labelled} duplicates in completed groups, {PE.copies_others} other flags (precision "
           f"{pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}); checking each payment as it arrives finds {PE.copies_arrive} of them.",
@@ -520,7 +521,7 @@ def s_impl():
     y += 0.62
     text(s, LEFT, y, 8, 'ROLLOUT IN THREE STEPS', 10, ACCENT, True)
     steps = [('1  Check stored payments', 'Run the consistency checks and expected durations on past payments; processing does not change.', 'Payment operations'),
-             ('2  Add a review queue', 'Hold flagged payments before release; add each newly confirmed scam receiver to the list.', 'Fraud team'),
+             ('2  Add a review queue', 'Review flagged payments before release; add each newly confirmed scam receiver to the list.', 'Fraud team'),
              ('3  Measure each month', "The list's precision and share found, duplicates caught, payments beyond their expected time; refit the bank times.", 'Risk and compliance')]
     cw = (RIGHT - LEFT - 2 * 0.15) / 3; yy = y + 0.24
     bh = max(height(b, 11, cw - 0.28) for _, b, _ in steps); hh = 0.4 + bh + 0.1 + 0.3

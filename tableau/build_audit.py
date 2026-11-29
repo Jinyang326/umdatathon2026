@@ -47,15 +47,18 @@ TESTS = [
     ('T8', 'Durations at slow bank pairs come in batches', 'no batches', 'rejected'),
     ('T9', 'Why the rebuild spreads payments over too many receivers', '18.28% of receiver addresses show no country', 'explained in part'),
     ('V11', 'Generator: the receiver country drawn for the bank itself', 'busiest receiver 10.69% to 10.72% against 13.6% needed', 'rejected'),
-    ('H1', 'Payments fall on 2023 bank holidays', f'Saudi Eid al-Adha working days {min(FR.SA_EID):.2f} to {max(FR.SA_EID):.2f} times nearby weeks, as every other country', 'rejected'),
+    ('H1', 'Payments fall on 2023 bank holidays', f'on the {FR.H1_DATES} dates tested, no drop beyond other countries; Saudi Eid al-Adha working days {min(FR.SA_EID):.2f} to {max(FR.SA_EID):.2f} times nearby weeks', 'rejected'),
     ('P1', 'A feature tells which payments get another currency', f'number of banks: {FR.CUR_TWO_BANKS:.1f}% with two, {FR.CUR_FIVE_BANKS:.1f}% with five or more', 'passed'),
     ('P2', 'Information known before the first payment ranks new Covered pairs', f'area under the curve {FR.AUC_ALL:.3f} against {FR.AUC_START:.3f}; top group {FR.TOP_ALL}% against {FR.TOP_START}%', 'not passed'),
-    ('P4', 'Account replacement victims are drawn in proportion to their payments', f'Kolmogorov-Smirnov distance {FR.KS_AR_B} against {FR.CRIT_AR_B} (businesses), {FR.KS_AR_I} against {FR.CRIT_AR_I} (individuals)', 'passed'),
+    ('P4', 'Account replacement victims with an ordinary payment are drawn in proportion to their payments', f'Kolmogorov-Smirnov distance {FR.KS_AR_B} against {FR.CRIT_AR_B} (businesses), {FR.KS_AR_I} against {FR.CRIT_AR_I} (individuals)', 'passed'),
+    ('P4', 'The same draw with every labelled payment', f'businesses {FR.KS_AR_B_ALL} against {FR.CRIT_AR_B_ALL} ({FR.N_AR_B_ALL} payments); individuals still pass', 'not passed: the result is sensitive'),
     ('P4', 'CEO scam victims follow one of four draws', 'closest: square root of payments, 0.147 against 0.045', 'not passed'),
-    ('P5', 'Generator: receivers chosen before their address shows a country', 'card written; run on 1 and 2 December', 'scheduled'),
+    ('P5', 'Generator: receivers chosen before their address shows a country', f'busiest receiver {min(FR.TOP1_P5):.2f}% to {max(FR.TOP1_P5):.2f}% against 17.00%; country gaps grow by up to {FR.P5_WORSE:.3f} points', 'not adopted'),
+    ('P5b', "Generator: P5 with each receiver's home country and blank-address rate", f'busiest receiver {min(FR.TOP1_P5B):.2f}% to {max(FR.TOP1_P5B):.2f}%; country gaps grow by up to {FR.P5B_WORSE:.3f} points', 'not adopted'),
+    ('RH', "Generator: the receiver's country read from its earlier addresses (card committed with its results)", f'busiest receiver {min(FR.TOP1_RH):.2f}% to {max(FR.TOP1_RH):.2f}%; country gaps grow by up to {FR.RH_WORSE:.2f} points', 'not adopted'),
 ]
 for k, (tid, what, result, outcome) in enumerate(TESTS, 1):
-    add('4 Final-round tests (card written before each run)', k, f'{tid}  {what}', '', result, '', '', outcome)
+    add('4 Final-round tests', k, f'{tid}  {what}', '', result, '', '', outcome)
 
 SOURCES = [
     ('ISO 13616-2 (2007)', 'the bank identifier has a fixed length and position in the IBAN', 'https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf'),
