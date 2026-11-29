@@ -1,0 +1,2486 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<workbook source-build='2026.3.0 (20263.26.1022.1645)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+  <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+    <aliases enabled='yes' />
+    <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+      <calculation class='tableau' formula='&quot;Parties&quot;' />
+      <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+      </members>
+    </column>
+    <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+      <calculation class='tableau' formula='&quot;All&quot;' />
+      <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+      </members>
+    </column>
+    <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+      <calculation class='tableau' formula='&quot;&quot;' />
+    </column>
+    <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+      <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+      <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+      </members>
+    </column>
+  </datasource>
+  <datasource caption='Dashboard chart values' inline='true' name='federated.0pearsen0values' version='18.1'>
+    <connection class='federated'>
+      <named-connections>
+        <named-connection caption='chart_values' name='textscan.0pearsen0values'>
+          <connection class='textscan' directory='/Users/eugenelim/Downloads/Datathon-References/tableau_v6' filename='chart_values.csv' password='' server='' />
+        </named-connection>
+      </named-connections>
+      <relation connection='textscan.0pearsen0values' name='chart_values.csv' table='[chart_values#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='integer' name='Page number' ordinal='0' />
+            <column datatype='string' name='Feature group' ordinal='1' />
+            <column datatype='string' name='Chart' ordinal='2' />
+            <column datatype='string' name='Chart title' ordinal='3' />
+            <column datatype='string' name='How to read' ordinal='4' />
+            <column datatype='string' name='Period' ordinal='5' />
+            <column datatype='string' name='Category' ordinal='6' />
+            <column datatype='integer' name='Category order' ordinal='7' />
+            <column datatype='string' name='Series' ordinal='8' />
+            <column datatype='string' name='Role' ordinal='9' />
+            <column datatype='real' name='Value' ordinal='10' />
+            <column datatype='string' name='Value shown' ordinal='11' />
+            <column datatype='string' name='Rule: when' ordinal='12' />
+            <column datatype='string' name='Rule: then' ordinal='13' />
+            <column datatype='string' name='July test' ordinal='14' />
+            <column datatype='string' name='Baseline' ordinal='15' />
+            <column datatype='string' name='Confidence' ordinal='16' />
+            <column datatype='string' name='Economic interpretation' ordinal='17' />
+            <column datatype='string' name='Banking practice' ordinal='18' />
+            <column datatype='string' name='Limits' ordinal='19' />
+          </columns>
+        </relation>
+      <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Page number</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Page number]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Page number</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Feature group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Feature group]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Feature group</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Chart</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Chart]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Chart</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Chart title</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Chart title]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Chart title</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>How to read</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[How to read]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>How to read</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Period</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Period]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Period</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Category]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Category</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Category order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Category order]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Category order</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Series</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Series]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Series</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Role</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Role]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Role</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Value</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Value]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Value</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Value shown</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Value shown]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Value shown</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Rule: when</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Rule: when]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Rule: when</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Rule: then</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Rule: then]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Rule: then</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>July test</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[July test]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>July test</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Baseline</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Baseline]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Baseline</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Confidence</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Confidence]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Confidence</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Economic interpretation</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Economic interpretation]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Economic interpretation</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Banking practice</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Banking practice]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Banking practice</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Limits</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Limits]</local-name>
+            <parent-name>[chart_values.csv]</parent-name>
+            <remote-alias>Limits</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+      </metadata-records>
+    </connection>
+    <aliases enabled='yes' />
+    <column datatype='integer' name='[Page number]' role='measure' type='quantitative' />
+    <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Chart]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Chart title]' role='dimension' type='nominal' />
+    <column datatype='string' name='[How to read]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Period]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+    <column datatype='integer' name='[Category order]' role='measure' type='quantitative' />
+    <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Role]' role='dimension' type='nominal' />
+    <column datatype='real' name='[Value]' role='measure' type='quantitative' />
+    <column datatype='string' name='[Value shown]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Rule: when]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+    <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Baseline]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Economic interpretation]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Banking practice]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Limits]' role='dimension' type='nominal' />
+    <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+    <column caption='Bar' datatype='string' name='[Calc_bar]' role='dimension' type='nominal'><calculation class='tableau' formula='IF [Series] = &#x27;Value&#x27; THEN [Category] ELSE [Category] + &#x27;  ·  &#x27; + [Series] END' /></column>
+    <column caption='Confidence chosen' datatype='boolean' name='[Calc_conf]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_conf] = &#x27;All&#x27; OR CONTAINS([Confidence], [Parameters].[Parameter_conf])' /></column>
+    <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+    <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Feature group] + &quot; &quot; + [Rule: when] + &quot; &quot; + [Rule: then] + &quot; &quot; + [July test] + &quot; &quot; + [Baseline] + &quot; &quot; + [Confidence] + &quot; &quot; + [Economic interpretation] + &quot; &quot; + [Banking practice] + &quot; &quot; + [Limits] + &quot; &quot; + [Chart title] + &quot; &quot; + [How to read] + &quot; &quot; + [Category] + &quot; &quot; + [Series]), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
+    <column caption='Chart 01 of this page' datatype='boolean' name='[Calc_c1]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;01&#x27;' /></column>
+    <column caption='Chart 02 of this page' datatype='boolean' name='[Calc_c2]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;02&#x27;' /></column>
+    <column caption='Chart 03 of this page' datatype='boolean' name='[Calc_c3]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;03&#x27;' /></column>
+    <column caption='Migrated Data' datatype='table' name='[__tableau_internal_object_id__].[Migrated Data]' role='measure' type='quantitative' />
+    <column-instance column='[Role]' derivation='None' name='[none:Role:nk]' pivot='key' type='nominal' />
+    <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+    <style>
+      <style-rule element='mark'>
+        <encoding attr='color' field='[none:Role:nk]' type='palette'>
+          <map to='#E8780A'><bucket>&quot;Recovered rule&quot;</bucket></map>
+          <map to='#0866FF'><bucket>&quot;The file&quot;</bucket></map>
+          <map to='#A3B1C6'><bucket>&quot;Baseline or rival&quot;</bucket></map>
+        </encoding>
+      </style-rule>
+    </style>
+    <semantic-values>
+      <semantic-value key='[Country].[Name]' value='&quot;Malaysia&quot;' />
+    </semantic-values>
+    <object-graph>
+      <objects>
+        <object caption='Migrated Data' id='Migrated Data'>
+          <properties context=''>
+            <relation connection='textscan.0pearsen0values' name='chart_values.csv' table='[chart_values#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='integer' name='Page number' ordinal='0' />
+            <column datatype='string' name='Feature group' ordinal='1' />
+            <column datatype='string' name='Chart' ordinal='2' />
+            <column datatype='string' name='Chart title' ordinal='3' />
+            <column datatype='string' name='How to read' ordinal='4' />
+            <column datatype='string' name='Period' ordinal='5' />
+            <column datatype='string' name='Category' ordinal='6' />
+            <column datatype='integer' name='Category order' ordinal='7' />
+            <column datatype='string' name='Series' ordinal='8' />
+            <column datatype='string' name='Role' ordinal='9' />
+            <column datatype='real' name='Value' ordinal='10' />
+            <column datatype='string' name='Value shown' ordinal='11' />
+            <column datatype='string' name='Rule: when' ordinal='12' />
+            <column datatype='string' name='Rule: then' ordinal='13' />
+            <column datatype='string' name='July test' ordinal='14' />
+            <column datatype='string' name='Baseline' ordinal='15' />
+            <column datatype='string' name='Confidence' ordinal='16' />
+            <column datatype='string' name='Economic interpretation' ordinal='17' />
+            <column datatype='string' name='Banking practice' ordinal='18' />
+            <column datatype='string' name='Limits' ordinal='19' />
+          </columns>
+        </relation>
+          </properties>
+        </object>
+      </objects>
+    </object-graph>
+  </datasource>
+  <datasource caption='Audit' inline='true' name='federated.0pearsen0audit' version='18.1'>
+    <connection class='federated'>
+      <named-connections>
+        <named-connection caption='audit' name='textscan.0pearsen0audit'>
+          <connection class='textscan' directory='/Users/eugenelim/Downloads/Datathon-References/tableau_v6' filename='audit.csv' password='' server='' />
+        </named-connection>
+      </named-connections>
+      <relation connection='textscan.0pearsen0audit' name='audit.csv' table='[audit#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='string' name='Section' ordinal='0' />
+            <column datatype='integer' name='Order' ordinal='1' />
+            <column datatype='string' name='Item' ordinal='2' />
+            <column datatype='string' name='Detail' ordinal='3' />
+            <column datatype='string' name='Value' ordinal='4' />
+            <column datatype='string' name='Comparison' ordinal='5' />
+            <column datatype='string' name='Unit' ordinal='6' />
+            <column datatype='string' name='Outcome' ordinal='7' />
+            <column datatype='string' name='Link' ordinal='8' />
+            <column datatype='real' name='Number' ordinal='9' />
+          </columns>
+        </relation>
+      <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Section</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Section]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Section</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Order]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Order</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Item</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Item]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Item</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Detail</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Detail]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Detail</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Value</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Value]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Value</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Comparison</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Comparison]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Comparison</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Unit</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Unit]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Unit</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Outcome</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Outcome]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Outcome</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Link</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Link]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Link</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Number</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Number]</local-name>
+            <parent-name>[audit.csv]</parent-name>
+            <remote-alias>Number</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+      </metadata-records>
+    </connection>
+    <aliases enabled='yes' />
+    <column datatype='string' name='[Section]' role='dimension' type='nominal' />
+    <column datatype='integer' name='[Order]' role='measure' type='quantitative' />
+    <column datatype='string' name='[Item]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Detail]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Value]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Comparison]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Unit]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Outcome]' role='dimension' type='nominal' />
+    <column datatype='string' name='[Link]' role='dimension' type='nominal' />
+    <column datatype='real' name='[Number]' role='measure' type='quantitative' />
+    <column caption='In this section and the search' datatype='boolean' name='[Calc_section]' role='dimension' type='nominal'><calculation class='tableau' formula='[Section] = [Parameters].[Parameter_section] AND ([Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Section] + &quot; &quot; + [Item] + &quot; &quot; + [Detail] + &quot; &quot; + [Value] + &quot; &quot; + [Comparison] + &quot; &quot; + [Outcome]), LOWER(TRIM([Parameters].[Parameter_search]))))' /></column>
+    <column caption='A comparison against chance' datatype='boolean' name='[Calc_gaps]' role='dimension' type='nominal'><calculation class='tableau' formula='LEFT([Section], 1) = &#x27;3&#x27;' /></column>
+    <column caption='Blank' datatype='string' name='[Calc_ablank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+    <column caption='Details' datatype='string' name='[Calc_adetail]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Detail], &#x27;&#x27;)' /></column>
+    <column caption='Result' datatype='string' name='[Calc_avalue]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Value], &#x27;&#x27;)' /></column>
+    <column caption='Compared with' datatype='string' name='[Calc_acomp]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Comparison], &#x27;&#x27;)' /></column>
+    <column caption='Source link' datatype='string' name='[Calc_alink]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Link], &#x27;&#x27;)' /></column>
+    <column caption='Migrated Data' datatype='table' name='[__tableau_internal_object_id__].[Migrated Data]' role='measure' type='quantitative' />
+    <column-instance column='[Outcome]' derivation='None' name='[none:Outcome:nk]' pivot='key' type='nominal' />
+    <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+    <style>
+      <style-rule element='mark'>
+        <encoding attr='color' field='[none:Outcome:nk]' type='palette'>
+          <map to='#E8780A'><bucket>&quot;above chance&quot;</bucket></map>
+          <map to='#0A8C8C'><bucket>&quot;within chance&quot;</bucket></map>
+        </encoding>
+      </style-rule>
+    </style>
+    <semantic-values>
+      <semantic-value key='[Country].[Name]' value='&quot;Malaysia&quot;' />
+    </semantic-values>
+    <object-graph>
+      <objects>
+        <object caption='Migrated Data' id='Migrated Data'>
+          <properties context=''>
+            <relation connection='textscan.0pearsen0audit' name='audit.csv' table='[audit#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='string' name='Section' ordinal='0' />
+            <column datatype='integer' name='Order' ordinal='1' />
+            <column datatype='string' name='Item' ordinal='2' />
+            <column datatype='string' name='Detail' ordinal='3' />
+            <column datatype='string' name='Value' ordinal='4' />
+            <column datatype='string' name='Comparison' ordinal='5' />
+            <column datatype='string' name='Unit' ordinal='6' />
+            <column datatype='string' name='Outcome' ordinal='7' />
+            <column datatype='string' name='Link' ordinal='8' />
+            <column datatype='real' name='Number' ordinal='9' />
+          </columns>
+        </relation>
+          </properties>
+        </object>
+      </objects>
+    </object-graph>
+  </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Chart 01'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='11'>01   PERIOD: &lt;[federated.0pearsen0values].[none:Period:nk]&gt;</run>
+            <run bold='true' fontcolor='#0E2A47' fontsize='13'>Æ&#10;&lt;[federated.0pearsen0values].[none:Chart title:nk]&gt;</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;&lt;[federated.0pearsen0values].[none:How to read:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Chart]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Category order]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Role]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Value]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Value shown]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Chart title]' role='dimension' type='nominal' />
+            <column datatype='string' name='[How to read]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Period]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Bar' datatype='string' name='[Calc_bar]' role='dimension' type='nominal'><calculation class='tableau' formula='IF [Series] = &#x27;Value&#x27; THEN [Category] ELSE [Category] + &#x27;  ·  &#x27; + [Series] END' /></column>
+            <column caption='Chart 01 of this page' datatype='boolean' name='[Calc_c1]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;01&#x27;' /></column>
+            <column-instance column='[Calc_c1]' derivation='None' name='[none:Calc_c1:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_bar]' derivation='None' name='[none:Calc_bar:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Category order]' derivation='Sum' name='[sum:Category order:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Value]' derivation='Sum' name='[sum:Value:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Role]' derivation='None' name='[none:Role:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Value shown]' derivation='None' name='[none:Value shown:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Series]' derivation='None' name='[none:Series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Period]' derivation='None' name='[none:Period:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Chart title]' derivation='None' name='[none:Chart title:nk]' pivot='key' type='nominal' />
+            <column-instance column='[How to read]' derivation='None' name='[none:How to read:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_c1:nk]'>
+            <groupfilter function='member' level='[none:Calc_c1:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0pearsen0values].[none:Calc_bar:nk]' direction='ASC' using='[federated.0pearsen0values].[sum:Category order:qk]' />
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_c1:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0pearsen0values].[none:Role:nk]' />
+              <text column='[federated.0pearsen0values].[none:Value shown:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Series:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Period:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Chart title:nk]' />
+              <lod column='[federated.0pearsen0values].[none:How to read:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0values].[none:Calc_bar:nk]</rows>
+        <cols>[federated.0pearsen0values].[sum:Value:qk]</cols>
+      </table>
+      <simple-id uuid='{696F83DF-E328-490F-B13E-BDEB4356C7E9}' />
+    </worksheet>
+    <worksheet name='Chart 02'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='11'>02   PERIOD: &lt;[federated.0pearsen0values].[none:Period:nk]&gt;</run>
+            <run bold='true' fontcolor='#0E2A47' fontsize='13'>Æ&#10;&lt;[federated.0pearsen0values].[none:Chart title:nk]&gt;</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;&lt;[federated.0pearsen0values].[none:How to read:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Chart]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Category order]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Role]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Value]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Value shown]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Chart title]' role='dimension' type='nominal' />
+            <column datatype='string' name='[How to read]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Period]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Bar' datatype='string' name='[Calc_bar]' role='dimension' type='nominal'><calculation class='tableau' formula='IF [Series] = &#x27;Value&#x27; THEN [Category] ELSE [Category] + &#x27;  ·  &#x27; + [Series] END' /></column>
+            <column caption='Chart 02 of this page' datatype='boolean' name='[Calc_c2]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;02&#x27;' /></column>
+            <column-instance column='[Calc_c2]' derivation='None' name='[none:Calc_c2:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_bar]' derivation='None' name='[none:Calc_bar:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Category order]' derivation='Sum' name='[sum:Category order:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Value]' derivation='Sum' name='[sum:Value:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Role]' derivation='None' name='[none:Role:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Value shown]' derivation='None' name='[none:Value shown:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Series]' derivation='None' name='[none:Series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Period]' derivation='None' name='[none:Period:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Chart title]' derivation='None' name='[none:Chart title:nk]' pivot='key' type='nominal' />
+            <column-instance column='[How to read]' derivation='None' name='[none:How to read:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_c2:nk]'>
+            <groupfilter function='member' level='[none:Calc_c2:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0pearsen0values].[none:Calc_bar:nk]' direction='ASC' using='[federated.0pearsen0values].[sum:Category order:qk]' />
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_c2:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0pearsen0values].[none:Role:nk]' />
+              <text column='[federated.0pearsen0values].[none:Value shown:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Series:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Period:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Chart title:nk]' />
+              <lod column='[federated.0pearsen0values].[none:How to read:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0values].[none:Calc_bar:nk]</rows>
+        <cols>[federated.0pearsen0values].[sum:Value:qk]</cols>
+      </table>
+      <simple-id uuid='{92FC9FE6-87B4-46AD-B353-82F9F5FF060C}' />
+    </worksheet>
+    <worksheet name='Chart 03'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='11'>03   PERIOD: &lt;[federated.0pearsen0values].[none:Period:nk]&gt;</run>
+            <run bold='true' fontcolor='#0E2A47' fontsize='13'>Æ&#10;&lt;[federated.0pearsen0values].[none:Chart title:nk]&gt;</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;&lt;[federated.0pearsen0values].[none:How to read:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Chart]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Category order]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Role]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Value]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Value shown]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Chart title]' role='dimension' type='nominal' />
+            <column datatype='string' name='[How to read]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Period]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Bar' datatype='string' name='[Calc_bar]' role='dimension' type='nominal'><calculation class='tableau' formula='IF [Series] = &#x27;Value&#x27; THEN [Category] ELSE [Category] + &#x27;  ·  &#x27; + [Series] END' /></column>
+            <column caption='Chart 03 of this page' datatype='boolean' name='[Calc_c3]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;03&#x27;' /></column>
+            <column-instance column='[Calc_c3]' derivation='None' name='[none:Calc_c3:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_bar]' derivation='None' name='[none:Calc_bar:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Category order]' derivation='Sum' name='[sum:Category order:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Value]' derivation='Sum' name='[sum:Value:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Role]' derivation='None' name='[none:Role:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Value shown]' derivation='None' name='[none:Value shown:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Series]' derivation='None' name='[none:Series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Period]' derivation='None' name='[none:Period:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Chart title]' derivation='None' name='[none:Chart title:nk]' pivot='key' type='nominal' />
+            <column-instance column='[How to read]' derivation='None' name='[none:How to read:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_c3:nk]'>
+            <groupfilter function='member' level='[none:Calc_c3:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0pearsen0values].[none:Calc_bar:nk]' direction='ASC' using='[federated.0pearsen0values].[sum:Category order:qk]' />
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_c3:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0pearsen0values].[none:Role:nk]' />
+              <text column='[federated.0pearsen0values].[none:Value shown:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Series:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Period:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Chart title:nk]' />
+              <lod column='[federated.0pearsen0values].[none:How to read:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0values].[none:Calc_bar:nk]</rows>
+        <cols>[federated.0pearsen0values].[sum:Value:qk]</cols>
+      </table>
+      <simple-id uuid='{CDD639D9-1471-4503-920D-D0A38EACD5AA}' />
+    </worksheet>
+    <worksheet name='Business rule'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='11'>THE BUSINESS RULE  ·  &lt;[federated.0pearsen0values].[none:Feature group:nk]&gt;  ·  confidence: &lt;[federated.0pearsen0values].[none:Confidence:nk]&gt;</run>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='10'>Æ&#10;WHEN   </run>
+            <run fontcolor='#0E2A47' fontsize='13'>&lt;[federated.0pearsen0values].[none:Rule: when:nk]&gt;</run>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='10'>Æ&#10;THEN   </run>
+            <run fontcolor='#0E2A47' fontsize='13'>&lt;[federated.0pearsen0values].[none:Rule: then:nk]&gt;</run>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='10'>Æ&#10;JULY TEST   </run>
+            <run fontcolor='#0E2A47' fontsize='13'>&lt;[federated.0pearsen0values].[none:July test:nk]&gt;</run>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='10'>Æ&#10;BASELINE   </run>
+            <run fontcolor='#0E2A47' fontsize='13'>&lt;[federated.0pearsen0values].[none:Baseline:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: when]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+            <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Baseline]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Economic interpretation]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Banking practice]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Limits]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_page]' derivation='None' name='[none:Calc_page:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: when]' derivation='None' name='[none:Rule: when:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: then]' derivation='None' name='[none:Rule: then:nk]' pivot='key' type='nominal' />
+            <column-instance column='[July test]' derivation='None' name='[none:July test:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Baseline]' derivation='None' name='[none:Baseline:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Confidence]' derivation='None' name='[none:Confidence:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Economic interpretation]' derivation='None' name='[none:Economic interpretation:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Banking practice]' derivation='None' name='[none:Banking practice:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Limits]' derivation='None' name='[none:Limits:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_page:nk]'>
+            <groupfilter function='member' level='[none:Calc_page:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_page:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Feature group:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: when:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: then:nk]' />
+              <lod column='[federated.0pearsen0values].[none:July test:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Baseline:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Confidence:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Economic interpretation:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Banking practice:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Limits:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{79483523-A926-44EF-BF22-5753D128799C}' />
+    </worksheet>
+    <worksheet name='Economic interpretation'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#E8780A' fontsize='11'>ECONOMIC INTERPRETATION</run>
+            <run fontcolor='#0E2A47' fontsize='12'>Æ&#10;&lt;[federated.0pearsen0values].[none:Economic interpretation:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: when]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+            <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Baseline]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Economic interpretation]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Banking practice]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Limits]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_page]' derivation='None' name='[none:Calc_page:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: when]' derivation='None' name='[none:Rule: when:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: then]' derivation='None' name='[none:Rule: then:nk]' pivot='key' type='nominal' />
+            <column-instance column='[July test]' derivation='None' name='[none:July test:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Baseline]' derivation='None' name='[none:Baseline:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Confidence]' derivation='None' name='[none:Confidence:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Economic interpretation]' derivation='None' name='[none:Economic interpretation:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Banking practice]' derivation='None' name='[none:Banking practice:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Limits]' derivation='None' name='[none:Limits:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_page:nk]'>
+            <groupfilter function='member' level='[none:Calc_page:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_page:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Feature group:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: when:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: then:nk]' />
+              <lod column='[federated.0pearsen0values].[none:July test:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Baseline:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Confidence:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Economic interpretation:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Banking practice:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Limits:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{033CF31C-E5AA-4DF4-A05F-13C49C2B9686}' />
+    </worksheet>
+    <worksheet name='Banking practice'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='11'>BANKING PRACTICE</run>
+            <run fontcolor='#0E2A47' fontsize='12'>Æ&#10;&lt;[federated.0pearsen0values].[none:Banking practice:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: when]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+            <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Baseline]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Economic interpretation]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Banking practice]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Limits]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_page]' derivation='None' name='[none:Calc_page:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: when]' derivation='None' name='[none:Rule: when:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: then]' derivation='None' name='[none:Rule: then:nk]' pivot='key' type='nominal' />
+            <column-instance column='[July test]' derivation='None' name='[none:July test:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Baseline]' derivation='None' name='[none:Baseline:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Confidence]' derivation='None' name='[none:Confidence:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Economic interpretation]' derivation='None' name='[none:Economic interpretation:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Banking practice]' derivation='None' name='[none:Banking practice:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Limits]' derivation='None' name='[none:Limits:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_page:nk]'>
+            <groupfilter function='member' level='[none:Calc_page:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_page:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Feature group:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: when:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: then:nk]' />
+              <lod column='[federated.0pearsen0values].[none:July test:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Baseline:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Confidence:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Economic interpretation:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Banking practice:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Limits:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{381CFFD6-45CA-445C-8F70-4717CB214EE3}' />
+    </worksheet>
+    <worksheet name='Limits'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0A8C8C' fontsize='11'>LIMITS</run>
+            <run fontcolor='#0E2A47' fontsize='12'>Æ&#10;&lt;[federated.0pearsen0values].[none:Limits:nk]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: when]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+            <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Baseline]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Economic interpretation]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Banking practice]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Limits]' role='dimension' type='nominal' />
+            <column caption='On this page' datatype='boolean' name='[Calc_page]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page]' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_page]' derivation='None' name='[none:Calc_page:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: when]' derivation='None' name='[none:Rule: when:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: then]' derivation='None' name='[none:Rule: then:nk]' pivot='key' type='nominal' />
+            <column-instance column='[July test]' derivation='None' name='[none:July test:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Baseline]' derivation='None' name='[none:Baseline:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Confidence]' derivation='None' name='[none:Confidence:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Economic interpretation]' derivation='None' name='[none:Economic interpretation:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Banking practice]' derivation='None' name='[none:Banking practice:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Limits]' derivation='None' name='[none:Limits:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_page:nk]'>
+            <groupfilter function='member' level='[none:Calc_page:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_page:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Feature group:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: when:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Rule: then:nk]' />
+              <lod column='[federated.0pearsen0values].[none:July test:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Baseline:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Confidence:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Economic interpretation:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Banking practice:nk]' />
+              <lod column='[federated.0pearsen0values].[none:Limits:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{066C48DB-4E1F-430F-890E-09A3A1D81027}' />
+    </worksheet>
+    <worksheet name='Rule table'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0E2A47' fontsize='15'>All recovered rules, by dashboard page</run>
+            <run fontcolor='#5B6B7F' fontsize='11'>Æ&#10;exact = in every payment of the group; holds = learned before July, tested on July; reading = interpretation.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='integer' name='[Page number]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: when]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+            <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Baseline]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+            <column caption='Confidence chosen' datatype='boolean' name='[Calc_conf]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_conf] = &#x27;All&#x27; OR CONTAINS([Confidence], [Parameters].[Parameter_conf])' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_conf]' derivation='None' name='[none:Calc_conf:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Page number]' derivation='None' name='[none:Page number:ok]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: when]' derivation='None' name='[none:Rule: when:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: then]' derivation='None' name='[none:Rule: then:nk]' pivot='key' type='nominal' />
+            <column-instance column='[July test]' derivation='None' name='[none:July test:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Baseline]' derivation='None' name='[none:Baseline:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Confidence]' derivation='None' name='[none:Confidence:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_conf:nk]'>
+            <groupfilter function='member' level='[none:Calc_conf:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_conf:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0values].[none:Page number:ok] / [federated.0pearsen0values].[none:Feature group:nk] / [federated.0pearsen0values].[none:Rule: when:nk] / [federated.0pearsen0values].[none:Rule: then:nk] / [federated.0pearsen0values].[none:July test:nk] / [federated.0pearsen0values].[none:Baseline:nk] / [federated.0pearsen0values].[none:Confidence:nk]</rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{094A6FC9-B0AA-4A3B-A184-B14D1A525C5A}' />
+    </worksheet>
+    <worksheet name='Search results'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0E2A47' fontsize='14'>Rules that match the search</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;Searched: &lt;[Parameters].[Parameter_search]&gt;  ·  open the page in Explorer to see its charts</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='integer' name='[Page number]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
+            <column datatype='string' name='[July test]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
+            <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Feature group] + &quot; &quot; + [Rule: when] + &quot; &quot; + [Rule: then] + &quot; &quot; + [July test] + &quot; &quot; + [Baseline] + &quot; &quot; + [Confidence] + &quot; &quot; + [Economic interpretation] + &quot; &quot; + [Banking practice] + &quot; &quot; + [Limits] + &quot; &quot; + [Chart title] + &quot; &quot; + [How to read] + &quot; &quot; + [Category] + &quot; &quot; + [Series]), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_match]' derivation='None' name='[none:Calc_match:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Page number]' derivation='None' name='[none:Page number:ok]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Rule: then]' derivation='None' name='[none:Rule: then:nk]' pivot='key' type='nominal' />
+            <column-instance column='[July test]' derivation='None' name='[none:July test:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Confidence]' derivation='None' name='[none:Confidence:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_match:nk]'>
+            <groupfilter function='member' level='[none:Calc_match:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_match:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0values].[none:Page number:ok] / [federated.0pearsen0values].[none:Feature group:nk] / [federated.0pearsen0values].[none:Rule: then:nk] / [federated.0pearsen0values].[none:July test:nk] / [federated.0pearsen0values].[none:Confidence:nk]</rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{4CF54641-D9D1-4357-B5A4-2064E9FAF7DD}' />
+    </worksheet>
+    <worksheet name='Matching values'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0E2A47' fontsize='14'>Values on the matching pages and charts</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;Feature group, chart, category, series and the value shown on the dashboard</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Dashboard chart values' name='federated.0pearsen0values' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0values'>
+            <column datatype='string' name='[Feature group]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Chart title]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Value shown]' role='dimension' type='nominal' />
+            <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Feature group] + &quot; &quot; + [Rule: when] + &quot; &quot; + [Rule: then] + &quot; &quot; + [July test] + &quot; &quot; + [Baseline] + &quot; &quot; + [Confidence] + &quot; &quot; + [Economic interpretation] + &quot; &quot; + [Banking practice] + &quot; &quot; + [Limits] + &quot; &quot; + [Chart title] + &quot; &quot; + [How to read] + &quot; &quot; + [Category] + &quot; &quot; + [Series]), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column-instance column='[Calc_match]' derivation='None' name='[none:Calc_match:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Feature group]' derivation='None' name='[none:Feature group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Chart title]' derivation='None' name='[none:Chart title:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Category]' derivation='None' name='[none:Category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Series]' derivation='None' name='[none:Series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Value shown]' derivation='None' name='[none:Value shown:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0values].[none:Calc_match:nk]'>
+            <groupfilter function='member' level='[none:Calc_match:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0values].[none:Calc_match:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0values].[none:Calc_blank:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0values].[none:Feature group:nk] / [federated.0pearsen0values].[none:Chart title:nk] / [federated.0pearsen0values].[none:Category:nk] / [federated.0pearsen0values].[none:Series:nk] / [federated.0pearsen0values].[none:Value shown:nk]</rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{A8EA9E99-4808-4ED0-9891-69D4AAEF7208}' />
+    </worksheet>
+    <worksheet name='Audit table'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0E2A47' fontsize='14'>&lt;[federated.0pearsen0audit].[none:Section:nk]&gt;</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;Choose a section at the top right; the search box filters this table too.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Audit' name='federated.0pearsen0audit' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0audit'>
+            <column datatype='integer' name='[Order]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Item]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Detail]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Value]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Comparison]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Outcome]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Link]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Section]' role='dimension' type='nominal' />
+            <column caption='In this section and the search' datatype='boolean' name='[Calc_section]' role='dimension' type='nominal'><calculation class='tableau' formula='[Section] = [Parameters].[Parameter_section] AND ([Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Section] + &quot; &quot; + [Item] + &quot; &quot; + [Detail] + &quot; &quot; + [Value] + &quot; &quot; + [Comparison] + &quot; &quot; + [Outcome]), LOWER(TRIM([Parameters].[Parameter_search]))))' /></column>
+            <column caption='Blank' datatype='string' name='[Calc_ablank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
+            <column caption='Details' datatype='string' name='[Calc_adetail]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Detail], &#x27;&#x27;)' /></column>
+            <column caption='Result' datatype='string' name='[Calc_avalue]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Value], &#x27;&#x27;)' /></column>
+            <column caption='Compared with' datatype='string' name='[Calc_acomp]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Comparison], &#x27;&#x27;)' /></column>
+            <column caption='Source link' datatype='string' name='[Calc_alink]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Link], &#x27;&#x27;)' /></column>
+            <column-instance column='[Calc_section]' derivation='None' name='[none:Calc_section:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_ablank]' derivation='None' name='[none:Calc_ablank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Order]' derivation='None' name='[none:Order:ok]' pivot='key' type='nominal' />
+            <column-instance column='[Item]' derivation='None' name='[none:Item:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_adetail]' derivation='None' name='[none:Calc_adetail:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_avalue]' derivation='None' name='[none:Calc_avalue:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_acomp]' derivation='None' name='[none:Calc_acomp:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Outcome]' derivation='None' name='[none:Outcome:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_alink]' derivation='None' name='[none:Calc_alink:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Section]' derivation='None' name='[none:Section:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0audit].[none:Calc_section:nk]'>
+            <groupfilter function='member' level='[none:Calc_section:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0pearsen0audit].[none:Calc_section:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0pearsen0audit].[none:Calc_ablank:nk]' />
+              <lod column='[federated.0pearsen0audit].[none:Section:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0audit].[none:Order:ok] / [federated.0pearsen0audit].[none:Item:nk] / [federated.0pearsen0audit].[none:Calc_adetail:nk] / [federated.0pearsen0audit].[none:Calc_avalue:nk] / [federated.0pearsen0audit].[none:Calc_acomp:nk] / [federated.0pearsen0audit].[none:Outcome:nk] / [federated.0pearsen0audit].[none:Calc_alink:nk]</rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{A7A84FC8-4E51-4E1C-A33F-3CE8B1B1965D}' />
+    </worksheet>
+    <worksheet name='Gaps against chance'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#0E2A47' fontsize='14'>Largest gap of three rebuilds in each of the 44 comparisons</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;Percentage points (total variation). Hover a bar for the gap that chance alone gives.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Audit' name='federated.0pearsen0audit' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Page' datatype='string' name='[Parameter_page]' param-domain-type='list' role='measure' type='nominal' value='&quot;Parties&quot;'>
+              <calculation class='tableau' formula='&quot;Parties&quot;' />
+              <members>
+        <member value='&quot;Parties&quot;' />
+        <member value='&quot;Party details&quot;' />
+        <member value='&quot;Routing&quot;' />
+        <member value='&quot;Institutions&quot;' />
+        <member value='&quot;Currency&quot;' />
+        <member value='&quot;Amounts I&quot;' />
+        <member value='&quot;Amounts II&quot;' />
+        <member value='&quot;Time&quot;' />
+        <member value='&quot;Duration&quot;' />
+        <member value='&quot;Scams&quot;' />
+        <member value='&quot;Payment errors&quot;' />
+              </members>
+            </column>
+            <column caption='Confidence' datatype='string' name='[Parameter_conf]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+              <members>
+        <member value='&quot;All&quot;' />
+        <member value='&quot;exact&quot;' />
+        <member value='&quot;holds&quot;' />
+        <member value='&quot;reading&quot;' />
+              </members>
+            </column>
+            <column caption='Search' datatype='string' name='[Parameter_search]' param-domain-type='any' role='measure' type='nominal' value='&quot;&quot;'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Audit section' datatype='string' name='[Parameter_section]' param-domain-type='list' role='measure' type='nominal' value='&quot;1 Results by feature group&quot;'>
+              <calculation class='tableau' formula='&quot;1 Results by feature group&quot;' />
+              <members>
+        <member value='&quot;1 Results by feature group&quot;' />
+        <member value='&quot;2 Structural checks of the rebuild&quot;' />
+        <member value='&quot;3 Distribution comparisons against chance&quot;' />
+        <member value='&quot;4 Final-round tests&quot;' />
+        <member value='&quot;5 Outside sources (opened 28 and 29 November 2026)&quot;' />
+              </members>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0pearsen0audit'>
+            <column datatype='string' name='[Section]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Item]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Order]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Number]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Outcome]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Value]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Comparison]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Detail]' role='dimension' type='nominal' />
+            <column caption='A comparison against chance' datatype='boolean' name='[Calc_gaps]' role='dimension' type='nominal'><calculation class='tableau' formula='LEFT([Section], 1) = &#x27;3&#x27;' /></column>
+            <column-instance column='[Calc_gaps]' derivation='None' name='[none:Calc_gaps:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Item]' derivation='None' name='[none:Item:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Order]' derivation='Sum' name='[sum:Order:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Number]' derivation='Sum' name='[sum:Number:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outcome]' derivation='None' name='[none:Outcome:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Value]' derivation='None' name='[none:Value:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Comparison]' derivation='None' name='[none:Comparison:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Detail]' derivation='None' name='[none:Detail:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0pearsen0audit].[none:Calc_gaps:nk]'>
+            <groupfilter function='member' level='[none:Calc_gaps:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0pearsen0audit].[none:Item:nk]' direction='ASC' using='[federated.0pearsen0audit].[sum:Order:qk]' />
+          <slices>
+            <column>[federated.0pearsen0audit].[none:Calc_gaps:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0pearsen0audit].[none:Outcome:nk]' />
+              <text column='[federated.0pearsen0audit].[none:Value:nk]' />
+              <lod column='[federated.0pearsen0audit].[none:Comparison:nk]' />
+              <lod column='[federated.0pearsen0audit].[none:Detail:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0pearsen0audit].[none:Item:nk]</rows>
+        <cols>[federated.0pearsen0audit].[sum:Number:qk]</cols>
+      </table>
+      <simple-id uuid='{02113C79-A1F5-4C3F-A52B-A2347C67835A}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Search'>
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0' />
+          <zone h='6666' w='62500' x='3000' y='1555' id='2' type-v2='text'><formatted-text><run bold='true' fontcolor='#0A8C8C' fontsize='12'>UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION PAYMENTS, APRIL TO JULY 2023</run><run fontcolor='#5B6B7F' fontsize='11'>Æ&#10;Type any word: a rule, a country, a currency, a scam type or a number. The matching rules and the values on their charts are listed.</run></formatted-text></zone>
+          <zone h='6222' w='28250' x='68750' y='1777' id='3' mode='type_in' param='[Parameters].[Parameter_search]' type-v2='paramctrl' />
+          <zone h='33333' w='94000' x='3000' y='9111' id='4' name='Search results' show-title='true' />
+          <zone h='54444' w='94000' x='3000' y='43555' id='5' name='Matching values' show-title='true' />
+      </zones>
+      <simple-id uuid='{60CF76DC-B921-4151-BCEC-0F28D93AB781}' />
+    </dashboard>
+    <dashboard name='Explorer'>
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0' />
+          <zone h='6666' w='62500' x='3000' y='1555' id='2' type-v2='text'><formatted-text><run bold='true' fontcolor='#0A8C8C' fontsize='12'>UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION PAYMENTS, APRIL TO JULY 2023</run><run fontcolor='#5B6B7F' fontsize='11'>Æ&#10;Choose a dashboard page at the top right; the rule, the three charts and the readings follow it. Hover a bar for its exact value.</run></formatted-text></zone>
+          <zone h='6222' w='23250' x='73750' y='1777' id='3' mode='compact' param='[Parameters].[Parameter_page]' type-v2='paramctrl' />
+          <zone h='16666' w='94000' x='3000' y='9111' id='4' name='Business rule' show-title='true' />
+          <zone h='55555' w='30875' x='3000' y='26666' id='5' name='Chart 01' show-title='true' />
+          <zone h='55555' w='30875' x='34562' y='26666' id='6' name='Chart 02' show-title='true' />
+          <zone h='55555' w='30875' x='66125' y='26666' id='7' name='Chart 03' show-title='true' />
+          <zone h='15555' w='30875' x='3000' y='83111' id='8' name='Economic interpretation' show-title='true' />
+          <zone h='15555' w='30875' x='34562' y='83111' id='9' name='Banking practice' show-title='true' />
+          <zone h='15555' w='30875' x='66125' y='83111' id='10' name='Limits' show-title='true' />
+      </zones>
+      <simple-id uuid='{FA9AFB28-DECE-406C-806F-57233D75B2EB}' />
+    </dashboard>
+    <dashboard name='Rule lookup'>
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0' />
+          <zone h='6666' w='62500' x='3000' y='1555' id='2' type-v2='text'><formatted-text><run bold='true' fontcolor='#0A8C8C' fontsize='12'>UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION PAYMENTS, APRIL TO JULY 2023</run><run fontcolor='#5B6B7F' fontsize='11'>Æ&#10;Every recovered rule, its July test and its baseline. Choose a confidence level at the top right.</run></formatted-text></zone>
+          <zone h='6222' w='23250' x='73750' y='1777' id='3' mode='compact' param='[Parameters].[Parameter_conf]' type-v2='paramctrl' />
+          <zone h='88888' w='94000' x='3000' y='9111' id='4' name='Rule table' show-title='true' />
+      </zones>
+      <simple-id uuid='{09539A8A-5B7B-4803-990B-FB10499F36EE}' />
+    </dashboard>
+    <dashboard name='Audit'>
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0' />
+          <zone h='6666' w='62500' x='3000' y='1555' id='2' type-v2='text'><formatted-text><run bold='true' fontcolor='#0A8C8C' fontsize='12'>UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION PAYMENTS, APRIL TO JULY 2023</run><run fontcolor='#5B6B7F' fontsize='11'>Æ&#10;Checks behind the findings: results by group, the rebuild checks, comparisons against chance, the tests and the sources.</run></formatted-text></zone>
+          <zone h='6222' w='16250' x='66250' y='1777' id='3' mode='compact' param='[Parameters].[Parameter_section]' type-v2='paramctrl' />
+          <zone h='6222' w='13875' x='83125' y='1777' id='4' mode='type_in' param='[Parameters].[Parameter_search]' type-v2='paramctrl' />
+          <zone h='88888' w='56250' x='3000' y='9111' id='5' name='Audit table' show-title='true' />
+          <zone h='88888' w='37125' x='59875' y='9111' id='6' name='Gaps against chance' show-title='true' />
+      </zones>
+      <simple-id uuid='{5C0CFF74-A6FB-4780-B950-780E70D551C6}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Search results'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{26899E31-89D3-41A0-B014-AAC6C75424FE}' />
+    </window>
+    <window class='worksheet' name='Matching values'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4BC3A17B-D0E5-44E9-846F-926F98248DEF}' />
+    </window>
+    <window class='worksheet' name='Business rule'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E5B4C11E-9BC9-43CC-9FCE-A4C3DABC2293}' />
+    </window>
+    <window class='worksheet' name='Chart 01'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{713A04CF-B81A-47C9-8875-780379C06E30}' />
+    </window>
+    <window class='worksheet' name='Chart 02'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{464E1F76-CFA8-4863-B4EE-912FC5BB7C8B}' />
+    </window>
+    <window class='worksheet' name='Chart 03'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E497C457-89E7-4030-826F-EC942712E9B0}' />
+    </window>
+    <window class='worksheet' name='Economic interpretation'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{713A949B-6A01-4167-BAD5-570E4BFF0846}' />
+    </window>
+    <window class='worksheet' name='Banking practice'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{9BF69018-4507-4621-8A05-A86261A1DEDA}' />
+    </window>
+    <window class='worksheet' name='Limits'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{68AAB2D6-6655-4137-A9FA-FB3E27D081E4}' />
+    </window>
+    <window class='worksheet' name='Rule table'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E38DEBE2-6766-4CB0-AF66-1BD3A130F08D}' />
+    </window>
+    <window class='worksheet' name='Audit table'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{A2BB2C87-52CF-4330-8C4A-51EA4D23DE66}' />
+    </window>
+    <window class='worksheet' name='Gaps against chance'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D3A4FCD6-7148-4C93-8CFA-4339F493FE7F}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Search'>
+      <viewpoints>
+        <viewpoint name='Search results'>
+          <zoom type='fit-width' />
+        </viewpoint>
+        <viewpoint name='Matching values'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{2A60180E-572E-4BC8-94A5-D26BBE7422BF}' />
+    </window>
+    <window class='dashboard' name='Explorer'>
+      <viewpoints>
+        <viewpoint name='Business rule'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Chart 01'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Chart 02'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Chart 03'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Economic interpretation'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Banking practice'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Limits'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{D02B9C14-041F-4BE9-AD4F-9824AF7E3A99}' />
+    </window>
+    <window class='dashboard' name='Rule lookup'>
+      <viewpoints>
+        <viewpoint name='Rule table'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{0DEFB41D-0CBF-46E0-BE9A-D0AB6268B1EB}' />
+    </window>
+    <window class='dashboard' name='Audit'>
+      <viewpoints>
+        <viewpoint name='Audit table'>
+          <zoom type='fit-width' />
+        </viewpoint>
+        <viewpoint name='Gaps against chance'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{5611D03D-8619-421D-B6E7-5F8C327C0CDC}' />
+    </window>
+  </windows>
+</workbook>

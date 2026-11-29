@@ -1,8 +1,8 @@
 # Interactive Tableau workbook (version 6)
 
-Scripts that write the interactive workbook from aggregate data only. The workbook and its two CSV files stay on
-the team's own computer: Tableau on the Mac is Desktop Free Edition, so the workbook is not published, pushed or
-sent on.
+Scripts that write the interactive workbook from aggregate data only (no payment rows, no bank codes, no account
+numbers). The built workbook is in [`workbook_v6/`](workbook_v6/): the files are written by these scripts, not saved
+from Tableau, and nothing is published to Tableau Public.
 
 | Script | Writes |
 |---|---|

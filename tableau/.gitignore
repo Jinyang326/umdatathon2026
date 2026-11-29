@@ -2,3 +2,6 @@
 *.twbx
 *.csv
 out/
+!workbook_v6/*.twb
+!workbook_v6/*.twbx
+!workbook_v6/*.csv
