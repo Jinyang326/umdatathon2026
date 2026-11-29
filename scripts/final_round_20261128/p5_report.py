@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from common import OUT, save
+from common import OUT, STRUCTURAL_CHECKS, check_passed, save
 
 v10, p5 = Path(sys.argv[1]), Path(sys.argv[2])
 SEEDS = (2026, 7, 42)
@@ -30,29 +30,34 @@ def metrics(path):
 _, before = metrics(v10 / 'val-2026' / 'validation.json')
 _, again = metrics(p5 / 'v10-revalidation-2026' / 'validation.json')
 reading_change = max(abs(before[k] - again[k]) for k in before)
+assert set(before) == set(again) and reading_change == 0, 'the patched validator reads version 10 differently'
 result = {'file_july': {s: file[k] for s, k in KEYS.items()}, 'patched_validator_on_version_10_largest_change_points': round(reading_change, 6), 'runs': {}}
-worst, structural, rises, s3_values = [], [], [], []
+worst, worst_full, structural, rises, s3_values = [], [], [], [], []
 for seed in SEEDS:
     old_v, a = metrics(v10 / f'val-{seed}' / 'validation.json')
     new_v, b = metrics(p5 / f'validation-{seed}' / 'validation.json')
     manifest = json.loads((p5 / f'run-{seed}' / 'run_manifest.json').read_text())
     assert manifest['model_summary']['p5_fit']['parent_sha256'] == old_v['model_sha256'], 'the repair was not fitted on this version 10 model'
     assert len(a) == len(b) == 44 and set(a) == set(b)
-    rows = sorted(({'period': k[0], 'comparison': k[1], 'version_10': round(a[k], 3), 'repair': round(b[k], 3), 'change': round(b[k] - a[k], 3)} for k in a),
+    hard = new_v['hard_checks']
+    assert len(hard) == STRUCTURAL_CHECKS and bool(all(check_passed(k, v) for k, v in hard.items())) == bool(new_v['all_hard_checks_passed'])
+    change = {k: b[k] - a[k] for k in a}   # full precision for the pass mark; the rows below are rounded for reading
+    rows = sorted(({'period': k[0], 'comparison': k[1], 'version_10': round(a[k], 3), 'repair': round(b[k], 3), 'change': round(change[k], 3)} for k in a),
                   key=lambda r: -r['change'])
+    over = {k for k in a if change[k] > 0.2}
     s = {v: {x: checks[v][f'{v}-seed-{seed}']['T1_receivers_july'][k] for x, k in KEYS.items()} for v in ('v10', 'p5')}
     rise = s['p5']['S3'] - s['v10']['S3']
     result['runs'][str(seed)] = {
         'structural_checks': len(new_v['hard_checks']), 'structural_checks_passed': bool(new_v['all_hard_checks_passed']),
-        'failed_checks': {k: v for k, v in new_v['hard_checks'].items() if v not in (0, True)},
+        'failed_checks': {k: v for k, v in hard.items() if not check_passed(k, v)},
         'receivers_july': s, 'S3_rise_points': round(rise, 2),
-        'comparisons_worse_by_more_than_0_2': [r for r in rows if r['change'] > 0.2],
+        'comparisons_worse_by_more_than_0_2': [r for r in rows if (r['period'], r['comparison']) in over],
         'largest_rises': rows[:5], 'largest_falls': rows[-5:][::-1],
         'comparisons_better': sum(r['change'] < 0 for r in rows), 'comparisons_worse': sum(r['change'] > 0 for r in rows),
         'below_one_point': [sum(r['version_10'] < 1 for r in rows), sum(r['repair'] < 1 for r in rows)],
         'all_44': rows}
-    worst.append(rows[0]['change']); structural.append(new_v['all_hard_checks_passed']); rises.append(rise); s3_values.append(s['p5']['S3'])
-result['pass_mark'] = {'1_structural_checks': bool(all(structural)), '2_no_comparison_worse_by_more_than_0_2': bool(max(worst) <= 0.2),
+    worst.append(rows[0]['change']); worst_full.append(max(change.values())); structural.append(new_v['all_hard_checks_passed']); rises.append(rise); s3_values.append(s['p5']['S3'])
+result['pass_mark'] = {'1_structural_checks': bool(all(structural)), '2_no_comparison_worse_by_more_than_0_2': bool(max(worst_full) <= 0.2),
                        '3_S3_rises_by_1_point_on_every_seed': bool(min(rises) >= 1), 'largest_rise_points': max(worst), 'smallest_S3_rise': round(min(rises), 2)}
 result['passed'] = bool(all(result['pass_mark'][k] for k in ('1_structural_checks', '2_no_comparison_worse_by_more_than_0_2', '3_S3_rises_by_1_point_on_every_seed')))
 result['receiver_gap_closed'] = bool(result['passed'] and max(abs(x - file[KEYS['S3']]) for x in s3_values) <= 3.4)

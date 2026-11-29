@@ -24,7 +24,8 @@ for k, (group, rule, result, baseline, levels) in enumerate(P.STEPS, 1):
 runs = {s: json.loads((REPO / f'outputs/generation_v10/final-{s}.json').read_text()) for s in (2026, 7, 42)}
 for k, name in enumerate(runs[2026]['structural_checks'], 1):
     vals = [runs[s]['structural_checks'][name] for s in runs]
-    ok = all(v is True or v == 0 for v in vals)
+    # yes-or-no checks must be True; every other check is a count of errors that must be 0 (as the validator decides)
+    ok = all((v is True) if name in ('expected_row_count', 'same_21_column_schema') else (not isinstance(v, bool) and v == 0) for v in vals)
     add('2 Structural checks of the rebuild', k, name.replace('_', ' ').capitalize(), 'three rebuilds, seeds 2026, 7 and 42',
         ' / '.join(str(v) for v in vals), 'True or 0 errors', '', 'passed in all three' if ok else 'failed')
 
