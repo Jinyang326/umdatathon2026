@@ -6,7 +6,7 @@ Three files from one set of slide functions, so that every slide carries the sam
 |---|---|---|
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
 | `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | Without expectations, Parties, Party details, Institutions and the conclusion; slide 1 still lists all ten groups |
-| `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 5 | Those five slides, numbered B1 to B5, for questions |
+| `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 6 | Those five slides, numbered B1 to B5, for questions, and their references (B6) |
  Version 4 in `slides/v4/` is the
 preliminary-round submission and stays unchanged. Version 5 starts from the same code and changes only the sentences
 that the final-round tests made out of date ([reviews/final_round_results_20261128.md](../../reviews/final_round_results_20261128.md)).
@@ -59,3 +59,9 @@ them; a changed result stops the build.
   gaps grow by up to 0.45 points, so it is not adopted. The romance box moves under the table.
 - Slide 17 (conclusion): the next-test line is removed; the test has run.
 - Slide 1 names the rebuild and limits slides by their number in each deck.
+- Sentence audit of the three decks and the dashboards (29 November): slide 15 says "percentage points"; slide 16 "is not known"
+  instead of a second "is unresolved"; slide 18 names the denominator of the dollar figure, says how the 147 duplicates are
+  found, gives the duration result in the measure of slide 12 (83.9% within 30 seconds; number of banks alone 0.7%) and
+  one payment in ten more than 250 seconds off, adds the baselines of the consistency checks (87.7% and 77.8%) and drops
+  "provided" from the footer. Each deck lists only the works its own slides cite (20 slides: 17; 15 slides: 12; backup: 5 on B6).
+  The dashboard header no longer repeats "fictitious" on every page.

@@ -20,7 +20,7 @@ SECTIONS = sorted({r['Section'] for r in arows})
 e = lambda s: html.escape(s, quote=True)
 uid = lambda: '{' + str(uuid.uuid4()).upper() + '}'
 NAVY, GREY_T, TEAL, ORANGE = '#0E2A47', '#5B6B7F', '#0A8C8C', '#E8780A'
-HEAD = 'UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION FICTITIOUS PAYMENTS, APRIL TO JULY 2023'
+HEAD = 'UMDAC DATATHON 2026  ·  TEAM PEARSEN  ·  10 MILLION PAYMENTS, APRIL TO JULY 2023'
 
 
 class Source:

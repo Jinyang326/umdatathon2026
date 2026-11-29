@@ -430,11 +430,11 @@ def s16():
     words = {4: 'four'}
     yy = text(s, x2, yy, RIGHT - x2, f"**Clearest miss:** a bank's busiest receiver gets {FR.TOP1_FILE:.1f}% of its July payments in the file, {min(FR.TOP1_V10):.1f}% in the rebuild. "
                                      f"Choosing the receiver before its address shows a country gives {min(FR.TOP1_P5):.1f}%, but {words[FR.P5_WORSE_COUNT]} receiver-country gaps "
-                                     f"grow by up to {FR.P5_WORSE:.2f} points, so the change is not adopted.", 13) + .2
+                                     f"grow by up to {FR.P5_WORSE:.2f} percentage points, so the change is not adopted.", 13) + .2
     rtext = (f"Romance scams in July: first payment median USD {min(q['v10']['median_usd'] for q in july):.0f} to {max(q['v10']['median_usd'] for q in july):.0f} "
                                                  f"against {source['median_usd']:.2f} in the file; each payment {min(q['v10']['median_growth'] for q in july):.2f} to "
                                                  f"{max(q['v10']['median_growth'] for q in july):.2f} times the one before, against {source['median_growth']:.2f}.")
-    if yy > BOT + 0.02: PROBLEMS.append(f'slide 15 right column ends at {yy:.2f}')
+    if yy - .2 > BOT + 0.02: PROBLEMS.append(f'slide 15 right column ends at {yy - .2:.2f}')
     rw = 7.1; rh = height(rtext, 11.5, rw - .28) + 0.24; ry = gend + 0.2
     if ry + rh > BOT + 0.02: PROBLEMS.append(f'slide 15 romance box ends at {ry + rh:.2f}')
     box(s, LEFT, ry, rw, rh, fill=LIGHT)
@@ -461,7 +461,7 @@ def s17():
         ('Covered routes on new bank pairs', f"Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged {P.NEW_PAIRS['reverse_flagged']} and got {P.NEW_PAIRS['reverse_right']} right. "
                                              f"Information known before the first payment ranks them (area under the curve {FR.AUC_ALL:.2f}); no exact rule was found."),
         ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims are drawn in '
-                                           'proportion to their payments; how CEO victims are chosen is unresolved.'),
+                                           'proportion to their payments; how CEO victims are chosen is not known.'),
         ('Details the file never recorded', 'Only total duration is observed. There are no per-bank timestamps, recall reasons or recall outcomes. Banking arrangements and customer motives are interpretations.')]:
         y = text(s, x, y, RIGHT-x, heading, 13, INK, True) + .055
         y = text(s, x, y, RIGHT-x, body, 12, INK) + .20
@@ -499,29 +499,30 @@ def s_impl():
     end = grid(s, LEFT, TOP, [1.75, 2.8, 5.45, 2.133], [['Use', 'What it does', 'July result on the file', 'Workload in July'],
          ['Scam review list', 'Holds a payment whose receiver got scam money before July',
           f"{I['scam_payments_flagged']} of the {I['flagged_july_payments']:,} flags are scams ({I['precision_pct']}%; all payments: {I['scam_rate_pct']}%). "
-          f"They are {I['share_found_pct']}% of July scam payments and USD {FR.IMPACT_USD_FOUND:.1f} million of USD {FR.IMPACT_USD_ALL:.1f} million.",
+          f"They are {I['share_found_pct']}% of July scam payments and USD {FR.IMPACT_USD_FOUND:.1f} million of the USD {FR.IMPACT_USD_ALL:.1f} million paid in July scams.",
           f"{I['flagged_per_million_july_payments']:,.0f} per million payments"],
          ['Duplicate check', 'Matches a payment to an earlier one with the same details within two hours',
           f"{PE.copies_found} of {PE.copies_labelled} duplicates in completed groups, {PE.copies_others} other flags (precision "
-          f"{pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}); {PE.copies_arrive} found as payments arrive.",
+          f"{pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}); checking each payment as it arrives finds {PE.copies_arrive} of them.",
           f"{PE.copies_found + PE.copies_others} flags"],
          ['Expected duration', 'Gives the expected time from the banks on the route',
-          f"Typical error {med:.1f} seconds; 90% within {p90:.0f} seconds. Number of banks alone: typical error {base:.0f} seconds.",
-          'An alert for payments far beyond their expected time'],
+          f"{P.w30(P.bsum):.1f}% within 30 seconds of the recorded time, 90% within {p90:.0f} seconds; number of banks alone: {P.w30(P.cnt):.1f}% within 30 seconds.",
+          f'One payment in ten is more than {p90:.0f} seconds off'],
          ['Consistency checks', 'Payment type on known bank pairs; conversions from currency zones; account type and country',
-          f"Payment type: {P.JT['right']:,} of {P.JT['right']:,} correct; conversion count: {P.conv_share:.4f}%.",
+          f"Payment type: {P.JT['right']:,} of {P.JT['right']:,} correct (always Indirect: {P.JT['always_indirect_percent']}%); conversion count: {P.conv_share:.4f}% "
+          f"(number of banks alone: {P.conv_guess:.1f}%).",
           'A list of mismatches']],
          size=11, head=9.5, pad=0.06)
     y = end + 0.2
     box(s, LEFT, y, RIGHT - LEFT, 0.5, fill=LIGHT); box(s, LEFT, y, 0.05, 0.5, fill=ACCENT)
     text(s, LEFT + 0.2, y + 0.12, RIGHT - LEFT - 0.35, f"**A reviewer's time is the cost.** About one flagged payment in four is a scam; without the list, one payment in "
                                                        f"{round(FR.IMPACT_ONE_IN, -2):,.0f} is.", 12.5, max_h=0.36)
-    y += 0.68
+    y += 0.62
     text(s, LEFT, y, 8, 'ROLLOUT IN THREE STEPS', 10, ACCENT, True)
     steps = [('1  Check stored payments', 'Run the consistency checks and expected durations on past payments; processing does not change.', 'Payment operations'),
              ('2  Add a review queue', 'Hold flagged payments before release; add each newly confirmed scam receiver to the list.', 'Fraud team'),
              ('3  Measure each month', "The list's precision and share found, duplicates caught, payments beyond their expected time; refit the bank times.", 'Risk and compliance')]
-    cw = (RIGHT - LEFT - 2 * 0.15) / 3; yy = y + 0.26
+    cw = (RIGHT - LEFT - 2 * 0.15) / 3; yy = y + 0.24
     bh = max(height(b, 11, cw - 0.28) for _, b, _ in steps); hh = 0.4 + bh + 0.1 + 0.3
     for k, (head, body, who) in enumerate(steps):
         x = LEFT + k * (cw + 0.15); box(s, x, yy, cw, hh, line=RULE)
@@ -529,7 +530,7 @@ def s_impl():
         text(s, x + 0.14, yy + 0.4, cw - 0.28, body, 11, INK)
         text(s, x + 0.14, yy + 0.4 + bh + 0.1, cw - 0.28, f'**Owner:** {who}', 10.5, MUTED)
     if yy + hh > BOT + 0.02: PROBLEMS.append(f'implementation slide ends at {yy + hh:.2f}')
-    footer(s, f"July results on the provided file; a bank would measure precision and workload on its own payments first. Scams, Payment errors, Duration, Routing and "
+    footer(s, f"July results in the payment file; a bank would first measure precision and workload on its own payments. Scams, Payment errors, Duration, Routing and "
               f"Currency dashboards, pages {DP['scams_v4']}, {DP['payment_errors_v4']}, {DP['duration_v4']}, {DP['routing_v4']} and {DP['currency_v4']}.")
 
 # ================================================================ 19  tools and limits
@@ -554,7 +555,18 @@ def s19():
     footer(s, 'Data: Swift UMDAC 2026 payment file, 10,000,000 payments, 30 April to 31 July 2023.')
 
 # ================================================================ 20  references
+CITE = {  # how each reference is cited on the slides; '& Swift, 2026' is the workshop, not the case study
+    'Swift. (2026)': ('Swift (2026)', '(Swift, 2026'), 'UMDAC & Swift': ('UMDAC & Swift',), 'Basel Committee': ('Basel Committee',), 'Board of Governors': ('Board of Governors',),
+    'European Central Bank': ('ECB, n.d.', 'European Central Bank'), 'FDIC': ('FDIC',), 'Financial Action Task Force': ('FATF', 'Financial Action Task Force'),
+    'International Organization for Standardization': ('ISO, 2007', 'International Organization for Standardization'), 'Internet Assigned Numbers Authority': ('IANA',),
+    'Konnova': ('Konnova',), 'Nilsson': ('Nilsson',), 'NIST/SEMATECH': ('NIST',), 'Payments Market Practice Group. (2019': ('PMPG, 2019', 'Payments Market Practice Group'),
+    'Saudi Central Bank': ('Saudi Central Bank',), 'Swift. (2025': ('Swift, 2025', 'Swift. (2025'), 'The Irish Times': ('Irish Times',), 'UK Finance': ('UK Finance',)}
+
+def deck_text():
+    return ' '.join(sh.text_frame.text for sl in prs.slides for sh in sl.shapes if sh.has_text_frame)
+
 def s20():
+    cited = deck_text()
     s = frame('References', 'References')
     refs = ['Swift. (2026). UMDAC Datathon 2026: Swift payments [Case study]. https://drive.google.com/file/d/15xjre50-Pa7RU_eOH5JCGj6HOy9inJeE/view',
             'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript]. Slides: Jacobs, T. Correspondent banking for dummies (and data scientists). Swift.',
@@ -577,6 +589,12 @@ def s20():
             'https://www.irishtimes.com/business/2025/02/28/citigroup-erroneously-credited-client-account-with-81tn-in-near-miss',
             'UK Finance. (2026). Annual fraud report 2026. https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf',
             ]
+    def keys(ref):
+        found = [v for k, v in CITE.items() if ref.startswith(k)]
+        assert len(found) == 1, f'no citation key for: {ref[:60]}'
+        return found[0]
+    refs = [r for r in refs if any(k in cited for k in keys(r))]
+    if MODE != 'backup': assert len(refs) == {'20': 17, '15': 12}[MODE], len(refs)
     half = (len(refs) + 1) // 2; cw = (RIGHT - LEFT - 0.4) / 2
     for k, part in enumerate((refs[:half], refs[half:])):
         end = text(s, LEFT + k * (cw + 0.4), TOP, cw, part, 10, INK, gap=5, lead=1.12)
@@ -587,7 +605,7 @@ DECKS = {'20': [s01, s02, s03, s04, parties_slide, party_details_slide, SL.routi
                 SL.duration_slide, scams_slide, payment_errors_slide, s16, s17, s18, s_impl, s19, s20],
          '15': [s01, s03, s04, SL.routing_slide, SL.currency_slide, SL.amounts_slide, time_slide, SL.duration_slide, scams_slide, payment_errors_slide,
                 s16, s17, s_impl, s19, s20],
-         'backup': [s02, parties_slide, party_details_slide, institutions_slide, s18]}
+         'backup': [s02, parties_slide, party_details_slide, institutions_slide, s18, s20]}
 ORDER = DECKS[MODE]
 assert set(DECKS['20']) == set(DECKS['15']) | set(DECKS['backup']), 'the short deck and the backup slides must hold every slide of the long deck'
 for name, nums in (('20', NUM), ('15', NUM)):
