@@ -342,5 +342,12 @@ SHA-256 value begins `76d23791`.
   the bank's country, so its receiver-country field equals the bank's country in 19.09% of unlabelled
   payments. Version 10 was fitted on that field and gives those payments accounts of their own: in the file,
   35,457 of the 35,700 receiver accounts with 20 or more payments before July show both kinds; in version 10,
-  none of 53,001. This explains part of the miss. A repair needs addresses without a country in the
-  generator; it is not built.
+  none of 53,001. This explains part of the miss.
+- **Receiver repair (P5), not adopted.** On the version 10 model, the receiver's country is drawn from the
+  addresses that show a country, the account is chosen as before, and then the address of 18.28% of pairs of
+  sender and receiver leaves the country out. The busiest-receiver share rises to 12.36% to 12.37% (file
+  17.00%) and the ten busiest to 34.70% to 34.75% (file 41.73%), and all 26 structural checks pass. But four
+  receiver-country comparisons get worse by up to 0.45 points (the card allowed 0.2), so version 10 stays the
+  reference. Addresses without a country explain about a third of the busiest-receiver gap. Code, patch and
+  how to repeat the run: [scripts/final_round_20261128/p5_receiver_repair/](scripts/final_round_20261128/p5_receiver_repair/);
+  result: [reviews/final_round_results_20261128.md](reviews/final_round_results_20261128.md).

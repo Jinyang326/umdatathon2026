@@ -1,6 +1,13 @@
-# Slides, version 5 (final round, draft of 28 November 2026)
+# Slides, version 5 (final round, drafts of 28 and 29 November 2026)
 
-`out/UMDAC_2026_PEARSEN_slides_v5.pdf` and `out/UMDAC_2026_PEARSEN_slides_v5.pptx`. Version 4 in `slides/v4/` is the
+Three files from one set of slide functions, so that every slide carries the same text in each file:
+
+| File | Slides | Contents |
+|---|---|---|
+| `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
+| `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | Without expectations, Parties, Party details, Institutions and the conclusion; slide 1 still lists all ten groups |
+| `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 5 | Those five slides, numbered B1 to B5, for questions |
+ Version 4 in `slides/v4/` is the
 preliminary-round submission and stays unchanged. Version 5 starts from the same code and changes only the sentences
 that the final-round tests made out of date ([reviews/final_round_results_20261128.md](../../reviews/final_round_results_20261128.md)).
 The final-round format is not announced yet; the 19 slides are kept until it is.
@@ -21,10 +28,15 @@ The final-round format is not announced yet; the 19 slides are kept until it is.
 
 ```bash
 cd slides/v5
-python slides_more.py
-soffice --headless --convert-to pdf out/UMDAC_2026_PEARSEN_slides_v5.pptx --outdir out
-python ../../dashboard/v5/link_urls.py out/UMDAC_2026_PEARSEN_slides_v5.pdf
+for deck in 20 15 backup; do python slides_more.py $deck; done
+for f in out/UMDAC_2026_PEARSEN_slides_v5 out/UMDAC_2026_PEARSEN_slides_v5_15 out/UMDAC_2026_PEARSEN_slides_v5_backup; do
+  soffice --headless --convert-to pdf $f.pptx --outdir out
+  python ../../dashboard/v5/link_urls.py $f.pdf
+done
 ```
+
+The build stops if the 15-slide deck and the backup slides do not together hold every slide of the 20-slide deck, or
+if slide 1 names the wrong number for the rebuild or limits slide.
 
 The new numbers are read from `outputs/final_round_20261128/` by `dashboard/v5/final_round_numbers.py`, which checks each of
 them; a changed result stops the build.
@@ -36,3 +48,14 @@ them; a changed result stops the build.
 - Slide 11: Saudi banks work Sunday to Thursday (Saudi Central Bank rulebook) and the volume ignores Saudi and US bank holidays (test H1).
 - Slides 13 and 16: account replacement victims are drawn in proportion to their payments (test P4); CEO victims are not explained. Slide 17: the next test is the receiver repair.
 - Slide 19: Arab News replaced by the Saudi Central Bank; the Federal Reserve Payments Study added.
+
+## Changes on 29 November 2026 (implementation slide and receiver repair)
+
+- New slide 18 (slide 13 of the 15-slide deck), "Implementation and expected impact": the scam review list flags 2,622 July payments, 715 of them scam payments
+  (27.3%; all payments 0.043%), 57.2% of July scam payments and USD 211.5 million of USD 353.7 million; the duplicate check, the expected
+  duration and the consistency checks with their July results; three rollout steps with owners. Numbers from
+  `outputs/final_round_20261128/impact_numbers.json` (`scripts/final_round_20261128/impact_numbers.py`, which first reproduces the Scams dashboard's counts).
+- Slide 15 (rebuild): the receiver repair gives 12.4% for the busiest receiver (file 17.0%, version 10 10.1%) but four receiver-country
+  gaps grow by up to 0.45 points, so it is not adopted. The romance box moves under the table.
+- Slide 17 (conclusion): the next-test line is removed; the test has run.
+- Slide 1 names the rebuild and limits slides by their number in each deck.

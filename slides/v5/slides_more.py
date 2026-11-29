@@ -1,7 +1,10 @@
-"""Version 4 slide deck, 19 slides: headline, expectations, method, data decisions, the ten group slides (in the order of slide 1),
-the generated file, rejected and unexplained, conclusion, tools and limits, references. No speaker notes: every source is on its slide.
-Numbers come from pages.py and pages_more.py (the dashboard data) and from outputs/generation_v4 to generation_v7 (generator comparison).
-Run: python slides_more.py -> out/UMDAC_2026_PEARSEN_slides.pptx"""
+"""Final-round slide decks, from one set of slide functions so that both decks carry the same text and numbers.
+  python slides_more.py         20 slides: headline, expectations, method, data decisions, the ten group slides (in the order of slide 1),
+                                the rebuild, limits, conclusion, implementation, tools and data use, references.
+  python slides_more.py 15      15 slides: the same slides without expectations, Parties, Party details, Institutions and the conclusion.
+  python slides_more.py backup  those five slides as backup slides B1 to B5.
+No speaker notes: every source is on its slide. Numbers come from pages.py and pages_more.py (the dashboard data), from
+outputs/generation_v10 (generator comparison) and from outputs/final_round_20261128 (final-round tests)."""
 import json
 from pathlib import Path
 from statistics import median
@@ -13,6 +16,10 @@ import pages_more as PM
 import final_round_numbers as FR
 
 GEN = P.GEN
+MODE = sys.argv[1] if len(sys.argv) > 1 else '20'
+assert MODE in ('20', '15', 'backup')
+# slide numbers named in the text
+NUM = {'20': {'rebuild': 15, 'limits': 16}, '15': {'rebuild': 11, 'limits': 12}, 'backup': {'rebuild': 15, 'limits': 16}}[MODE]
 def pct(v): return PM.pct(v)
 
 def chips_strip(items):
@@ -56,14 +63,14 @@ def s01():
         text(s, LEFT, yy, 1.75, number, 26, ACCENT, True)
         text(s, LEFT + 1.8, yy + 0.04, 3.85, words, 11.5, max_h=0.95); yy += 1.0
     box(s, LEFT, 5.62, 5.65, 0.88, fill=LIGHT); box(s, LEFT, 5.62, 0.05, 0.88, fill=ACCENT)
-    text(s, LEFT + 0.2, 5.72, 5.35, 'Two questions remain open: who pays whom, and which new bank pairs use Covered routes (slide 16).', 11, max_h=0.72)
+    text(s, LEFT + 0.2, 5.72, 5.35, f"Two questions remain open: who pays whom, and which new bank pairs use Covered routes (slide {NUM['limits']}).", 11, max_h=0.72)
     x2 = 6.6; text(s, x2, TOP, 6.1, 'JULY RESULTS BY GROUP, IN THE ORDER A PAYMENT IS BUILT', 10, ACCENT, True)
     n_rules = {'Parties': 1, 'Party details': 2, 'Routing': 2, 'Institutions': 1, 'Currency': 2, 'Amounts': 5, 'Time': 2, 'Duration': 2, 'Scams': 3, 'Payment errors': 3}
     yy = grid(s, x2, TOP + 0.28, [1.35, 0.6, 1.55, 2.63], [['Group', 'Rules', 'Recovered rule', 'Baseline or comparison']]
               + [[g, str(n_rules[g]), num, guess] for g, _, num, guess, _ in P.STEPS],
               size=11, head=10, pad=0.05)
     box(s, x2, yy + 0.22, RIGHT - x2, 1.08, fill=LIGHT); box(s, x2, yy + 0.22, 0.05, 1.08, fill=ACCENT)
-    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, 'The rules cover all 20 analytical fields. All rebuilds pass 26 structural checks. The same 39 of 44 gaps stay below one percentage point (slide 15).', 11, max_h=0.9)
+    text(s, x2 + 0.2, yy + 0.32, RIGHT - x2 - 0.35, f"The rules cover all 20 analytical fields. All rebuilds pass 26 structural checks. The same 39 of 44 gaps stay below one percentage point (slide {NUM['rebuild']}).", 11, max_h=0.9)
     footer(s, 'Rules: two rules serve both Scams and Payment errors, so the column adds up to 23 for 21 rules. '
               'Precision: share of flagged payments that carry the label. '
               'Baseline: a simpler rule, scored on the same July payments.')
@@ -404,7 +411,7 @@ def s16():
     assert worst[0][1] == ('July', 'sender_country x receiver_country') and worst[1][1] == ('July', 'sender_country x receiver_bank_country') and worst[2][0] < 2
     n_checks = len(reports[0]['structural_checks'])
     text(s, LEFT, TOP, 7.0, 'HOW THE RULES BUILD A PAYMENT, IN ORDER', 11, ACCENT, True)
-    grid(s, LEFT, TOP + 0.3, [1.25, 3.85, 2.0], [['Step', 'Rule and number', 'Random part'],
+    gend = grid(s, LEFT, TOP + 0.3, [1.25, 3.85, 2.0], [['Step', 'Rule and number', 'Random part'],
          ['Parties', 'Each account has one type and country, set once', 'synthetic accounts and bank links drawn from earlier patterns'],
          ['Time', 'One weekly pattern, shifted by whole hours per country; weekly totals near multiples of 50,000', 'the hour of each payment'],
          ['Route', 'Known endpoint pairs fix the type on routes with at least three banks', 'a hidden part: 5% chance at each place'],
@@ -419,15 +426,19 @@ def s16():
     yy = text(s, x2, yy, RIGHT - x2, f"Three rebuilds of 10 million payments, one per random seed, all pass **{n_checks} of {n_checks}** structural checks, including one profile per account.", 13) + .2
     yy = text(s, x2, yy, RIGHT - x2, f"Across **{len(gaps)} distribution comparisons**, {under1} stay below one percentage point in every run; the median gap, taking the worst seed, is **{typical:.2f} percentage points**.", 13) + .2
     yy = text(s, x2, yy, RIGHT - x2, f"The largest July gaps (sender against receiver country, {worst[0][0]:.2f} percentage points; against receiver-bank country, {worst[1][0]:.2f}) "
-                                     f"exceed chance ({FR.CHANCE_RC:.2f} and {FR.CHANCE_BC:.2f}) by {worst[0][0] - FR.CHANCE_RC:.2f} and {worst[1][0] - FR.CHANCE_BC:.2f}. Clearest miss: a bank's busiest receiver gets "
-                                     f"{FR.TOP1_FILE:.1f}% of its July payments in the file, {min(FR.TOP1_V10):.1f}% in the rebuild.", 13) + .2
+                                     f"exceed chance ({FR.CHANCE_RC:.2f} and {FR.CHANCE_BC:.2f}) by {worst[0][0] - FR.CHANCE_RC:.2f} and {worst[1][0] - FR.CHANCE_BC:.2f}.", 13) + .2
+    words = {4: 'four'}
+    yy = text(s, x2, yy, RIGHT - x2, f"**Clearest miss:** a bank's busiest receiver gets {FR.TOP1_FILE:.1f}% of its July payments in the file, {min(FR.TOP1_V10):.1f}% in the rebuild. "
+                                     f"Choosing the receiver before its address shows a country gives {min(FR.TOP1_P5):.1f}%, but {words[FR.P5_WORSE_COUNT]} receiver-country gaps "
+                                     f"grow by up to {FR.P5_WORSE:.2f} points, so the change is not adopted.", 13) + .2
     rtext = (f"Romance scams in July: first payment median USD {min(q['v10']['median_usd'] for q in july):.0f} to {max(q['v10']['median_usd'] for q in july):.0f} "
                                                  f"against {source['median_usd']:.2f} in the file; each payment {min(q['v10']['median_growth'] for q in july):.2f} to "
                                                  f"{max(q['v10']['median_growth'] for q in july):.2f} times the one before, against {source['median_growth']:.2f}.")
-    rh = height(rtext, 11.5, RIGHT - x2 - .28) + 0.24
-    if yy + rh > BOT + 0.02: PROBLEMS.append(f'slide 15 romance box ends at {yy + rh:.2f}')
-    box(s, x2, yy, RIGHT - x2, rh, fill=LIGHT)
-    text(s, x2 + .14, yy + .12, RIGHT - x2 - .28, rtext, 11.5)
+    if yy > BOT + 0.02: PROBLEMS.append(f'slide 15 right column ends at {yy:.2f}')
+    rw = 7.1; rh = height(rtext, 11.5, rw - .28) + 0.24; ry = gend + 0.2
+    if ry + rh > BOT + 0.02: PROBLEMS.append(f'slide 15 romance box ends at {ry + rh:.2f}')
+    box(s, LEFT, ry, rw, rh, fill=LIGHT)
+    text(s, LEFT + .14, ry + .12, rw - .28, rtext, 11.5)
     footer(s, 'Each rebuild generates new rows from patterns fitted before July. Gaps use total variation for categorical shares and the largest cumulative-share difference for amounts and durations.')
 
 def s17():
@@ -476,9 +487,50 @@ def s18():
         text(s, x + 0.2, TOP + 0.2, cw - 0.4, name, 20, ACCENT, True); text(s, x + 0.2, TOP + 0.6, cw - 0.4, sub, 12, MUTED)
         text(s, x + 0.2, TOP + 1.02, cw - 0.4, items, 12.5, gap=8, max_h=1.85)
         text(s, x + 0.2, TOP + 2.95, cw - 0.4, clock, 11, MUTED, max_h=0.5)
-    text(s, LEFT, TOP + 3.7, RIGHT - LEFT, 'Next test: the generator chooses the receiver before its address shows a country (receiver repair).', 12.5, max_h=0.5)
-    text(s, LEFT, TOP + 4.2, RIGHT - LEFT, 'With 7,006 labelled payments in 10,000,000 (0.07%), a flag is useful only if it is precise.', 12.5, max_h=0.65)
+    text(s, LEFT, TOP + 3.75, RIGHT - LEFT, 'With 7,006 labelled payments in 10,000,000 (0.07%), a flag is useful only if it is precise.', 12.5, max_h=0.65)
     footer(s, '')
+
+# ================================================================ implementation and expected impact
+def s_impl():
+    I = FR.IMPACT
+    s = frame('Implementation and expected impact', f"Reviewing {I['flagged_july_payments']:,} flagged July payments finds {I['scam_payments_flagged']} scam payments; "
+                                                     'as many random reviews would find about one')
+    med, p90, base = (float(P.bsum['median_abs_error_seconds']), float(P.bsum['p90_abs_error_seconds']), float(P.cnt['median_abs_error_seconds']))
+    end = grid(s, LEFT, TOP, [1.75, 2.8, 5.45, 2.133], [['Use', 'What it does', 'July result on the file', 'Workload in July'],
+         ['Scam review list', 'Holds a payment whose receiver got scam money before July',
+          f"{I['scam_payments_flagged']} of the {I['flagged_july_payments']:,} flags are scams ({I['precision_pct']}%; all payments: {I['scam_rate_pct']}%). "
+          f"They are {I['share_found_pct']}% of July scam payments and USD {FR.IMPACT_USD_FOUND:.1f} million of USD {FR.IMPACT_USD_ALL:.1f} million.",
+          f"{I['flagged_per_million_july_payments']:,.0f} per million payments"],
+         ['Duplicate check', 'Matches a payment to an earlier one with the same details within two hours',
+          f"{PE.copies_found} of {PE.copies_labelled} duplicates in completed groups, {PE.copies_others} other flags (precision "
+          f"{pct(100 * PE.copies_found / (PE.copies_found + PE.copies_others))}); {PE.copies_arrive} found as payments arrive.",
+          f"{PE.copies_found + PE.copies_others} flags"],
+         ['Expected duration', 'Gives the expected time from the banks on the route',
+          f"Typical error {med:.1f} seconds; 90% within {p90:.0f} seconds. Number of banks alone: typical error {base:.0f} seconds.",
+          'An alert for payments far beyond their expected time'],
+         ['Consistency checks', 'Payment type on known bank pairs; conversions from currency zones; account type and country',
+          f"Payment type: {P.JT['right']:,} of {P.JT['right']:,} correct; conversion count: {P.conv_share:.4f}%.",
+          'A list of mismatches']],
+         size=11, head=9.5, pad=0.06)
+    y = end + 0.2
+    box(s, LEFT, y, RIGHT - LEFT, 0.5, fill=LIGHT); box(s, LEFT, y, 0.05, 0.5, fill=ACCENT)
+    text(s, LEFT + 0.2, y + 0.12, RIGHT - LEFT - 0.35, f"**A reviewer's time is the cost.** About one flagged payment in four is a scam; without the list, one payment in "
+                                                       f"{round(FR.IMPACT_ONE_IN, -2):,.0f} is.", 12.5, max_h=0.36)
+    y += 0.68
+    text(s, LEFT, y, 8, 'ROLLOUT IN THREE STEPS', 10, ACCENT, True)
+    steps = [('1  Check stored payments', 'Run the consistency checks and expected durations on past payments; processing does not change.', 'Payment operations'),
+             ('2  Add a review queue', 'Hold flagged payments before release; add each newly confirmed scam receiver to the list.', 'Fraud team'),
+             ('3  Measure each month', "The list's precision and share found, duplicates caught, payments beyond their expected time; refit the bank times.", 'Risk and compliance')]
+    cw = (RIGHT - LEFT - 2 * 0.15) / 3; yy = y + 0.26
+    bh = max(height(b, 11, cw - 0.28) for _, b, _ in steps); hh = 0.4 + bh + 0.1 + 0.3
+    for k, (head, body, who) in enumerate(steps):
+        x = LEFT + k * (cw + 0.15); box(s, x, yy, cw, hh, line=RULE)
+        text(s, x + 0.14, yy + 0.1, cw - 0.28, head, 12, INK, True)
+        text(s, x + 0.14, yy + 0.4, cw - 0.28, body, 11, INK)
+        text(s, x + 0.14, yy + 0.4 + bh + 0.1, cw - 0.28, f'**Owner:** {who}', 10.5, MUTED)
+    if yy + hh > BOT + 0.02: PROBLEMS.append(f'implementation slide ends at {yy + hh:.2f}')
+    footer(s, f"July results on the provided file; a bank would measure precision and workload on its own payments first. Scams, Payment errors, Duration, Routing and "
+              f"Currency dashboards, pages {DP['scams_v4']}, {DP['payment_errors_v4']}, {DP['duration_v4']}, {DP['routing_v4']} and {DP['currency_v4']}.")
 
 # ================================================================ 19  tools and limits
 def s19():
@@ -531,12 +583,22 @@ def s20():
         if end > BOT + 0.05: PROBLEMS.append(f'slide 20 column {k + 1} ends at {end:.2f}')
     footer(s, '')
 
-ORDER = [s01, s02, s03, s04, parties_slide, party_details_slide, SL.routing_slide, institutions_slide, SL.currency_slide, SL.amounts_slide, time_slide,
-         SL.duration_slide, scams_slide, payment_errors_slide, s16, s17, s18, s19, s20]
+DECKS = {'20': [s01, s02, s03, s04, parties_slide, party_details_slide, SL.routing_slide, institutions_slide, SL.currency_slide, SL.amounts_slide, time_slide,
+                SL.duration_slide, scams_slide, payment_errors_slide, s16, s17, s18, s_impl, s19, s20],
+         '15': [s01, s03, s04, SL.routing_slide, SL.currency_slide, SL.amounts_slide, time_slide, SL.duration_slide, scams_slide, payment_errors_slide,
+                s16, s17, s_impl, s19, s20],
+         'backup': [s02, parties_slide, party_details_slide, institutions_slide, s18]}
+ORDER = DECKS[MODE]
+assert set(DECKS['20']) == set(DECKS['15']) | set(DECKS['backup']), 'the short deck and the backup slides must hold every slide of the long deck'
+for name, nums in (('20', NUM), ('15', NUM)):
+    if MODE == name:
+        assert ORDER.index(s16) + 1 == nums['rebuild'] and ORDER.index(s17) + 1 == nums['limits']
+if MODE == 'backup': SL.LABEL = 'B{n}'
 for fn in ORDER: fn()
-assert len(prs.slides) == 19
+assert len(prs.slides) == len(ORDER)
 cp = prs.core_properties; cp.title = 'UMDAC Datathon 2026, Swift payments: slides of Team PEARSEN'; cp.author = 'Team PEARSEN: Wei Min, Jinyang, Wee Ming'
 cp.subject = 'Reconstructed business rules of the provided payment file'; cp.keywords = ''; cp.comments = ''; cp.last_modified_by = 'Team PEARSEN'
 if PROBLEMS: print('PROBLEMS:', *PROBLEMS, sep='\n  ')
 OUT = Path(__file__).resolve().parent / 'out'; OUT.mkdir(exist_ok=True)
-dest = OUT / 'UMDAC_2026_PEARSEN_slides_v5.pptx'; prs.save(dest); print(dest, len(prs.slides), 'slides')
+dest = OUT / {'20': 'UMDAC_2026_PEARSEN_slides_v5.pptx', '15': 'UMDAC_2026_PEARSEN_slides_v5_15.pptx', 'backup': 'UMDAC_2026_PEARSEN_slides_v5_backup.pptx'}[MODE]
+prs.save(dest); print(dest, len(prs.slides), 'slides')

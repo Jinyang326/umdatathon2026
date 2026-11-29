@@ -15,13 +15,15 @@ LIGHT_O = 'F3C08A'
 # Sizes and margins (18 November, "moderate"): body text at least 11 pt, chart labels and footer 10 pt; at least 0.45 in above the kicker and below the footer.
 TOP, BOT, FOOT = 1.52, 6.5, 6.62          # content from TOP to BOT; footer rule at FOOT, footer text ends by 7.05
 
+LABEL = '{n:02d}'        # slide number in the corner; backup slides use 'B{n}'
+
 def frame(kicker, title):
     s = prs.slides.add_slide(BLANK); n = len(prs.slides)
     box(s, 0, 0, 0.14, H, fill=ACCENT)
     text(s, LEFT, 0.45, 8, kicker.upper(), 10, ACCENT, True)
     text(s, RIGHT - 4, 0.45, 4, 'TEAM PEARSEN', 10, MUTED, True, align='right')
     text(s, LEFT, 0.7, RIGHT - LEFT, title, 23, INK, True, lead=1.08, max_h=0.72)
-    text(s, RIGHT - 0.5, FOOT + 0.07, 0.5, f'{n:02d}', 10, ACCENT, True, align='right')
+    text(s, RIGHT - 0.5, FOOT + 0.07, 0.5, LABEL.format(n=n), 10, ACCENT, True, align='right')
     return s
 
 def footer(s, foot):

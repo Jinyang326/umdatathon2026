@@ -78,7 +78,8 @@ Queue results of 29 November (cards written first; results in [reviews/final_rou
 no bank holidays in the file (H1); the share of payments in another currency rises with the number of banks, 6.0% with two
 to 11.9% with five or more (P1, passed); information known before a new pair's first payment ranks Covered pairs better but
 finds no exact rule (P2, not passed); account replacement victims are drawn in proportion to their payments, CEO victims are
-not explained (P4). The generator receiver repair (P5) is scheduled for 1 and 2 December. A Codex review of `bb46dde` corrected
+not explained (P4). The generator receiver repair (P5) raises a bank's busiest receiver from 10.1% to 12.4% of its July
+payments (file 17.0%) but makes four receiver-country comparisons worse by up to 0.45 points, so it is not adopted. A Codex review of `bb46dde` corrected
 four wordings in version 5; all four are applied.
 Generator version 10 stays the reference (table below).
 
@@ -124,7 +125,8 @@ version 10, chance alone gives 2.58 and 2.30 points, against 2.99 and 2.66 for v
 comparisons are within chance. What version 10 misses is elsewhere: a bank's busiest receiver gets 17.0% of
 its July payments in the file and 10.2% in version 10. One cause is found: 18.3% of receiver addresses show
 no country, the calibration database fills them with the bank's country, and version 10 gives those payments
-accounts of their own. Generator change V11 was tested and rejected; version 10 stays the reference.
+accounts of their own. Generator changes V11 and P5 (the receiver repair, 12.4%) were tested and not adopted;
+version 10 stays the reference.
 
 ### Measured state and tests already run
 

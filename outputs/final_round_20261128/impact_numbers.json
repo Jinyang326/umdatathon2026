@@ -1,0 +1,16 @@
+{
+  "july_payments": 2899279,
+  "listed_receiver_accounts_before_july": 855,
+  "flagged_july_payments": 2622,
+  "flagged_receiver_accounts": 389,
+  "flagged_per_million_july_payments": 904.4,
+  "scam_payments_flagged": 715,
+  "scam_payments_july": 1251,
+  "precision_pct": 27.3,
+  "share_found_pct": 57.2,
+  "scam_rate_pct": 0.043,
+  "expected_scams_in_as_many_random_reviews": 1.13,
+  "usd_scam_value_flagged": 211503412.85,
+  "usd_scam_value_july": 353724367.82,
+  "usd_value_share_found_pct": 59.8
+}

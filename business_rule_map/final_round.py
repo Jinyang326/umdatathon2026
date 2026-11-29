@@ -30,6 +30,7 @@ t5, t6, t7, tz = load('t5_pair_amount_level'), load('t6_currency_against_chance'
 t8, t9, noise = load('t8_duration_bunching'), load('t9_address_country'), load('comparison_noise_floor')
 v10, v11 = load('generated_checks_v10'), load('v11_report')
 h1, p1, p2, p4 = load('h1_bank_holidays'), load('p1_currency_choice'), load('p2_covered_prior_info'), load('p4_victim_choice')
+p5 = load('p5_report')
 
 # ------------------------------------------------------------------ numbers, each checked against its file
 local = tz['quietest_local_days']
@@ -58,6 +59,9 @@ assert (direct['covered_with_pct'], direct['covered_without_pct']) == (2.46, 1.7
 assert (round(t5['June']['correlation_of_distance_with_pair_level'], 3), round(t5['July']['correlation_of_distance_with_pair_level'], 3)) == (0.003, -0.001)
 slow = t8['July']['slow pairs']
 assert (slow['M1_times_chance'], slow['typical_error_of_earlier_median_seconds']) == (0.97, 4.0)
+s3_p5 = [p5['runs'][str(s)]['receivers_july']['p5']['S3'] for s in (2026, 7, 42)]
+assert not p5['passed'] and (min(s3_p5), max(s3_p5), p5['pass_mark']['largest_rise_points']) == (12.36, 12.37, 0.454)
+assert p5['patched_validator_on_version_10_largest_change_points'] == 0.0
 f1 = t1['July']['with_new_account_shares_of_the_month_before']['file']
 assert (f1['S1'], f1['S3']) == (21.262, 16.999)
 keep = t1['share_in_june_against_share_before']
@@ -122,8 +126,10 @@ CHANGES = [
     ('Step 11, receivers', 'Parties', 'Who pays whom is not recovered.',
      f"Still not recovered. Measured: a bank's busiest earlier receiver gets {pct(f1['S3'])} of its July payments; busy receivers keep their share "
      f"({keep['slope_through_zero']:.2f} times the earlier share); senders return to an earlier payee {pct(f1['S1'])} of the time; the sender's country matters beyond the bank "
-     f"({bank_link['distance_points']:.1f} points against {bank_link['chance_alone_points']:.1f} by chance).",
-     'Clearer limit', 'T1'),
+     f"({bank_link['distance_points']:.1f} points against {bank_link['chance_alone_points']:.1f} by chance). "
+     f"Leaving the country out of {pct(t9['receiver']['pct'], 2)} of addresses after the receiver is chosen gives {min(s3_p5):.2f}% to {max(s3_p5):.2f}% for the busiest "
+     f"receiver in a rebuild, but four receiver-country comparisons get worse by up to {p5['pass_mark']['largest_rise_points']:.2f} points (P5, not adopted).",
+     'Clearer limit', 'T1, T9, P5'),
 ]
 
 lines = [
@@ -146,7 +152,9 @@ lines = [
     f"so about 0.4 points of each is a real difference. {noise['comparisons'] - noise['above_chance']} of the {noise['comparisons']} comparisons are within chance.",
     f"- **The largest real miss** is how concentrated receivers are: a bank's busiest earlier receiver gets {pct(f1['S3'], 2)} of its July payments in the file and "
     f"{min(s3_v10):.2f}% to {max(s3_v10):.2f}% in version 10. Version 11, which draws the receiver's country for the bank itself, reached {min(s3_v11):.2f}% to {max(s3_v11):.2f}% "
-    'and was rejected; version 10 stays.',
+    'and was rejected. The receiver repair (P5) reached '
+    f"{min(s3_p5):.2f}% to {max(s3_p5):.2f}% but made four receiver-country comparisons worse by up to {p5['pass_mark']['largest_rise_points']:.2f} points and is not adopted; "
+    'version 10 stays.',
     '',
     '## Where the file differs from reality',
     '',

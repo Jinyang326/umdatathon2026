@@ -95,3 +95,19 @@ NWS = 'National Weather Service. (n.d.). Astronomical data. https://www.weather.
 OPM = 'U.S. Office of Personnel Management. (n.d.). Federal holidays. https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/'
 SANKAR = ('Sankar, V. (2009, May 26). SWIFT message MT202 COV: What are the background and impact points for banks? The Global Treasurer. '
           'https://www.theglobaltreasurer.com/2009/05/26/swift-message-mt202-cov-what-are-the-background-and-impact-points-for-banks/')
+
+# Receiver repair (P5, run 29 November 2026): not adopted; the busiest receiver's share against version 10.
+_p5 = _load('p5_report')
+TOP1_P5 = [_p5['runs'][str(s)]['receivers_july']['p5']['S3'] for s in (2026, 7, 42)]
+P5_WORSE = _p5['pass_mark']['largest_rise_points']
+P5_WORSE_COUNT = max(len([r for r in _p5['runs'][str(s)]['all_44'] if r['change'] > 0]) for s in (2026, 7, 42))
+assert not _p5['passed'] and (min(TOP1_P5), max(TOP1_P5), P5_WORSE, P5_WORSE_COUNT) == (12.36, 12.37, 0.454, 4)
+
+# Expected impact of the scam review list in July (impact_numbers.py).
+IMPACT = _load('impact_numbers')
+assert (IMPACT['flagged_july_payments'], IMPACT['scam_payments_flagged'], IMPACT['scam_payments_july'], IMPACT['precision_pct'],
+        IMPACT['share_found_pct'], IMPACT['usd_value_share_found_pct']) == (2622, 715, 1251, 27.3, 57.2, 59.8)
+IMPACT_USD_FOUND = IMPACT['usd_scam_value_flagged'] / 1e6
+IMPACT_USD_ALL = IMPACT['usd_scam_value_july'] / 1e6
+IMPACT_ONE_IN = IMPACT['july_payments'] / IMPACT['scam_payments_july']
+assert (f'{IMPACT_USD_FOUND:.1f}', f'{IMPACT_USD_ALL:.1f}', round(IMPACT_ONE_IN, -2)) == ('211.5', '353.7', 2300)
