@@ -6,6 +6,10 @@ The original 23-notebook audit and its metrics remain a separate result. The new
 
 **Final version: V10** (19 November 2026). Each version from V3 to V10 refines the frozen model of the version before it, fitted on payments before July; V10 is the model behind slide 15 of the submitted deck. Its three 10,000,000-row runs (seeds 2026, 7 and 42) pass all 26 structural checks, and 39 of the 44 distribution comparisons stay below one percentage point in every run. Evidence: [`outputs/generation_v10/`](outputs/generation_v10/). The order in which V10 builds a payment, with the rules each step uses, is drawn in [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md). The sections below keep the history: the table under *What is fitted and what is approximated* and the *Reproduce* commands describe the first full-schema versions (V1 and V2); the later sections add V4 to V10 in order.
 
+## Grand Finale package
+
+The [final-round release](reviews/final_generator_release_20261130.md) documents the smaller submission model, the routing comparison and the rules for reproducing the one-million-row CSV. The records and fitted parameters are stored locally.
+
 ## Feature groups and labels
 
 The generator composes customer/account attributes, payment-network routes, currency/conversions, amounts, duration, calendar timing, party text and anomaly events. Dependencies connect the groups: customer types affect amounts; routes determine participant and conversion counts; duplicate events share their core payment fields; romance sequences use individual senders and increasing amounts. This is multi-feature construction, with both supported rules and fitted approximations.

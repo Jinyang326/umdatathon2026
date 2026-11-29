@@ -57,10 +57,13 @@ brackets). The handbook itself is not stored in this repository.
 | Monday 30 November 2026 | Workshop 2, online, to prepare the finalists (2.2.2). The schedule table gives Tuesday; 30 November 2026 is a Monday |
 | Friday 4 December 2026 | Final Round and Closing Ceremony: a physical, closed-door 15-minute pitch to the judging panel in Dewan Kuliah 1 (DK1) and The Cube, Faculty of Computer Science and Information Technology, Universiti Malaya (2.4.3; FAQ 6, 7, 13). Winners are announced at the Closing Ceremony (section 4) |
 
-- **Deliverables.** The handbook does not list the final-round deliverables or their deadline: "further
-  details shall be relayed after the preliminary round" (2.4.3). It encourages finalists to refine their
-  solutions, findings and visualisations before the final submission (2.4.5). Late, incomplete or erroneous
-  submissions are not considered (2.5.3; FAQ 11).
+- **Deliverables.** Swift’s final-round case study and the finalists’ briefing specify a Python generator ZIP
+  (5 MB uncompressed including reference data) and a 15-minute pitch with no slide limit. The generator
+  must produce one million rows in 60 minutes or less. The leaderboard cutoff still needs confirmation.
+  The [generator and pitch work plan](reviews/final_generator_and_pitch_plan_20261130.md) covers packaging,
+  similarity tests, the proposed routing experiment and the live presentation.
+  See the [release and verification notes](reviews/final_generator_release_20261130.md) and
+  the [live pitch](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf).
 - **Data.** Only the organisers' dataset may be used for the analysis; no external primary dataset (3.2).
   External reference statistics from credible sources, such as research papers, government reports and
   industry publications, may be used to calibrate, justify and scale the analysis (3.3). In this repository
@@ -185,7 +188,7 @@ version 10 stays the reference.
 9. **Recalls.** The 317 customer recall requests record no reason or outcome; the file cannot answer this.
 10. **Validation.** July was seen while the rules were found, so the July results show stability, not a blind
     test. A period not seen during discovery would be the stronger test.
-11. **Deliverables for the final round.** The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf)
+11. **Existing presentation materials.** The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf)
     uses one main chart per feature slide. The full deck and dashboard PDFs contain the detailed evidence.
     [Tableau V6](tableau/workbook_v6/README.md) packages the lookup and audit with both aggregate CSVs.
 

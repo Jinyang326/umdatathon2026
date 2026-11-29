@@ -11,7 +11,6 @@ import json
 import pickle
 from pathlib import Path
 
-import duckdb
 import numpy as np
 import pandas as pd
 
@@ -118,6 +117,7 @@ def prepare_source(source: Path, work: Path):
     identity = fingerprint(source)
     db = work / "source_profiles.duckdb"
     identity_file = work / "source_identity.json"
+    import duckdb
     con = duckdb.connect(str(db))
     con.execute("SET memory_limit='3GB'"); con.execute("SET threads=4")
     con.execute(f"SET temp_directory={sql_literal(work / 'spill')}")
@@ -273,6 +273,7 @@ def fit_model(con, identity):
     from notebook_support import infer_rates
     # infer_rates expects a table named pay and a hashed account parity column;
     # use a separate in-memory connection containing only training observations.
+    import duckdb
     ratecon=duckdb.connect();ratecon.execute("SET threads=4")
     rinput=_frame(con,"SELECT cur,dy,amt,la,label,sacct FROM train")
     ratecon.register('rate_training',rinput);ratecon.execute('CREATE VIEW pay AS SELECT * FROM rate_training')
@@ -443,6 +444,11 @@ class PaymentGenerator:
             self.seen_secondary=set()
             self.top_receiver_slots=model['top_receiver_transfer'][1]
             self.affiliations_requested=self.affiliations_placed=0
+        self.endpoint_p = probabilities(model['endpoint_p']) if model.get('compact_fit') else model.get('endpoint_p')
+        self.endpoint_novelty = None
+        if 'endpoint_novelty' in model:
+            from endpoint_novelty import EndpointNovelty
+            self.endpoint_novelty = EndpointNovelty(model, seed)
         self.scam_event_count=0
         self.country=np.asarray(model['countries'],dtype=object)[model['bank_country']]
         def letters(i):
@@ -516,10 +522,12 @@ class PaymentGenerator:
     def chunk(self,n,offset):
         m,rng=self.m,self.rng
         if 'endpoint_p' in m:
-            route_draw=rng.choice(len(m['endpoint_p']),n,p=m['endpoint_p'])
+            route_draw=rng.choice(len(m['endpoint_p']),n,p=self.endpoint_p)
             first=m['endpoint_a'][route_draw].astype(np.int32)
             target=m['endpoint_b'][route_draw].astype(np.int32)
             pc=m['endpoint_pc'][route_draw].astype(np.int32)
+            if self.endpoint_novelty is not None:
+                target = self.endpoint_novelty.replace(first, target, pc)
         else:
             first=rng.choice(m['first_values'],n,p=m['first_p']).astype(np.int32)
             pc=m['lengths'].draw(first,rng).astype(np.int32);target=None
@@ -735,6 +743,8 @@ class PaymentGenerator:
                 text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
             else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
             if 'v7_text' in m:
+                if 'account_formats' not in m:
+                    text_fields[side+'acc'] = out[side+'acc'].to_numpy()
                 from payment_fidelity import party_layout
                 party_layout(self,text_fields,side,int(side=='r'),business,ids,record_tags)
                 if 'city_layout_fit' in m:
@@ -808,6 +818,7 @@ def rendered_select(variable_layout=False):
 
 def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_000,window_total=None):
     """Run from the frozen local model only; fail rather than overwrite an existing run."""
+    import duckdb
     import importlib.metadata
     import time
     if rows<=0 or chunk_size<1000:raise ValueError('rows must be positive; chunk size at least 1000')
@@ -899,6 +910,7 @@ def validate_dataset(work,generated,output):
     import time
     started=time.monotonic();output=Path(output);output.mkdir(parents=True,exist_ok=True)
     files,manifest=generated_files(generated)
+    import duckdb
     con=duckdb.connect(str(Path(work)/'source_profiles.duckdb'),read_only=True)
     con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
     con.execute(f"SET temp_directory={sql_literal(output/'validation_spill')}")
@@ -1033,6 +1045,7 @@ def validate_dataset(work,generated,output):
 def extra_diagnostics(work,generated,output):
     """Expose account-network and text-template gaps beyond structural validity."""
     files,manifest=generated_files(generated);work=Path(work);output=Path(output)
+    import duckdb
     con=duckdb.connect(str(work/'source_profiles.duckdb'),read_only=True);con.execute("SET memory_limit='3GB'");con.execute('SET threads=4')
     con.execute(f"SET temp_directory={sql_literal(output/'extras_spill')}")
     con.register('generated_records',con.read_parquet(files))

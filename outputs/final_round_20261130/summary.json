@@ -1,0 +1,113 @@
+{
+  "selected": "v12",
+  "seeds": [
+    2026,
+    7,
+    42
+  ],
+  "failed_checks": [],
+  "variants": {
+    "v10": {
+      "singletons": 27722,
+      "new_pairs": 30192,
+      "reference_singletons": 32293,
+      "reference_new_pairs": 34727,
+      "receiver_top_one": 0.11683842573307011,
+      "reference_receiver_top_one": 0.18127733125918244,
+      "guard_js": {
+        "corridor": 0.08529524358541697,
+        "route_length": 0.002414662550710649,
+        "payment_type": 0.000831373508579492,
+        "conversions": 0.002090465995213382,
+        "duration_band": 0.0037675864018359663,
+        "route_profile": 0.01792064370333087,
+        "currency": 0.008111271075464867
+      },
+      "js": 0.008961920034662802,
+      "theil": 0.00029423887372339447
+    },
+    "compact": {
+      "singletons": 47,
+      "new_pairs": 119,
+      "reference_singletons": 32293,
+      "reference_new_pairs": 34727,
+      "receiver_top_one": 0.04505708392644453,
+      "reference_receiver_top_one": 0.18127733125918244,
+      "guard_js": {
+        "corridor": 0.14720620619836322,
+        "route_length": 0.005516232126713658,
+        "payment_type": 0.0016821372982271955,
+        "conversions": 0.022627718643500598,
+        "duration_band": 0.10971709790723894,
+        "route_profile": 0.1714474355700094,
+        "currency": 0.013409846094039155
+      },
+      "js": 0.10543766306436353,
+      "theil": 0.0024948590021499073
+    },
+    "v12": {
+      "singletons": 38712,
+      "new_pairs": 39330,
+      "reference_singletons": 32293,
+      "reference_new_pairs": 34727,
+      "receiver_top_one": 0.08345800772739156,
+      "reference_receiver_top_one": 0.18127733125918244,
+      "guard_js": {
+        "corridor": 0.14720620619836322,
+        "route_length": 0.005516232126713658,
+        "payment_type": 0.0021439322653309797,
+        "conversions": 0.022627718643500598,
+        "duration_band": 0.10977086783254132,
+        "route_profile": 0.17241516694866105,
+        "currency": 0.013409846094039155
+      },
+      "js": 0.1055257200170463,
+      "theil": 0.002469866395784087
+    }
+  },
+  "package": {
+    "filename": "PEARSEN_generator.zip",
+    "bytes": 4669186,
+    "zip_sha256": "a385f59ecbf548806b457e8f8401cb5f0da869a6dae68bf3d29bbcbca94f137a",
+    "model_sha256": "5d78f7737cab26f2914d51fa2896ffedb7970204b5d367248d46408b0b516ab1",
+    "source_sha256": "86762a76473bf7ffede73bf794274e94663a84cc9254e5923578dbf4300d8363",
+    "output_sha256": "405b8ffae19c3c13419f245a01fccafbe21ca42d005e7346bc2c00574f5c1118",
+    "image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+    "platform": "linux/arm64",
+    "dependencies": {
+      "Python": "3.13.18",
+      "NumPy": "2.5.5",
+      "pandas": "3.1.1",
+      "SciPy": "1.18.1",
+      "AnyAscii": "0.3.3",
+      "Faker": "40.63.0",
+      "GeoPandas": "1.2.0",
+      "Polars": "2.2.0",
+      "Pycountry": "26.2.16"
+    },
+    "seconds": 26.37365398899999,
+    "seconds_by_repeat": [
+      25.518233862999978,
+      26.37365398899999
+    ],
+    "rows": 1000000,
+    "columns": 20,
+    "overlap": 0,
+    "docker_seed_2026_profile": {
+      "prior_long_route_rows": 267227,
+      "july_long_route_rows": 101240,
+      "endpoint_pairs": 179241,
+      "july_new_pairs": 38936,
+      "july_new_singletons": 38303,
+      "rows": 1000000,
+      "min_epoch": 1682853746,
+      "max_epoch": 1690743509,
+      "invalid_rows": 0,
+      "receiver_top_one": 0.08345800772739156,
+      "receiver_top_ten": 0.2736760305609621,
+      "sender_payee_repeat_share": 0.00496034628010342
+    },
+    "network_enabled": false,
+    "fixed_seed_bytewise_reproduced": true
+  }
+}

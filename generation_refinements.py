@@ -255,7 +255,8 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     country=np.array([ci[c] for c in countries],dtype=np.int64)
     keys=((role*model['nb']+banks.astype(np.int64))*2+business.astype(int))*nc+country
     h=mix64(ids+np.uint64(seed+role*31337))
-    selected=model['account_formats'].draw_uniform(keys,(h%2**32)/2**32,(mix64(h)%2**32)/2**32)
+    format_key = (role * 2 + business.astype(int)) * nc + country if model.get('compact_fit') else keys
+    selected=model['account_formats'].draw_uniform(format_key,(h%2**32)/2**32,(mix64(h)%2**32)/2**32)
     if role==0:context=banks.astype(np.int64)*2+business.astype(int)
     else:
         rci={c:i for i,c in enumerate(model['residence_names'])}
@@ -266,7 +267,9 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     stride=model['nb']*16*max(nr,1)+2
     buckets=(36**6)//stride
     minimum_capacity=int(np.ceil(2**29/buckets))
-    probability=sparse_lookup(model['structured_keys'],model['structured_probabilities'],keys,model['structured_probability'][role])
+    probability = model['structured_probability'][role]
+    if len(model['structured_keys']):
+        probability = sparse_lookup(model['structured_keys'], model['structured_probabilities'], keys, probability)
     # Sender presentation is stable per account in training; receiver formatting
     # can vary across records. Duplicate/series rows share their presentation tag.
     presentation_ids=ids if role==0 else np.asarray(record_tags,dtype=np.uint64)
@@ -281,7 +284,10 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     if 'style_transfer' in model:
         from party_city_fidelity import calibrated_style
         structured=calibrated_style(model,role,business,country,structured,presentation_ids,seed)
-    presentation=sparse_lookup(model['iban_presentation_keys'],model['iban_presentation_probabilities'],keys*2+structured.astype(int),model['iban_presentation_fallback'])
+    presentation = np.full(len(ids), model['iban_presentation_fallback'])
+    if len(model['iban_presentation_keys']):
+        presentation = sparse_lookup(model['iban_presentation_keys'], model['iban_presentation_probabilities'],
+                                     keys*2+structured.astype(int), presentation)
     iban_draw=(mix64(record_hash)%2**32)/2**32
     if v8_draws is not None:
         iban_draw=np.where(np.isnan(v8_draws[1]),iban_draw,v8_draws[1])

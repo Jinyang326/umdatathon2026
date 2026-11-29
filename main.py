@@ -1,0 +1,63 @@
+"""Competition entry point. The package ships with a locally fitted model.pkl."""
+import csv
+import os
+import pickle
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from synthetic_generator import COLUMNS, PaymentGenerator, rendered_select
+
+OUTPUT_COLUMNS = tuple(column for column in COLUMNS if column != "DISCLAIMER")
+FINAL_ROWS = 1_000_000
+FINAL_SEED = 2026
+CHUNK_ROWS = 100_000
+
+
+def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHUNK_ROWS):
+    """Render bounded batches through the same SQL as the research export."""
+    generator = PaymentGenerator(model, seed, rows)
+    select = rendered_select("v7_text" in model).replace("chr(10)", "char(10)")
+    query = f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({select}) ORDER BY EPOCH_SECONDS"
+    pending = None
+    try:
+        with (
+            closing(sqlite3.connect(":memory:")) as connection,
+            NamedTemporaryFile(
+                mode="w", encoding="utf-8", newline="", dir=output.parent, delete=False
+            ) as stream,
+        ):
+            pending = Path(stream.name)
+            writer = csv.writer(stream)
+            writer.writerow(OUTPUT_COLUMNS)
+            for offset in range(0, rows, chunk_size):
+                frame = generator.chunk(min(chunk_size, rows - offset), offset)
+                fields = ", ".join(f'"{name}"' for name in frame.columns)
+                binds = ", ".join("?" for _ in frame.columns)
+                connection.execute(f"CREATE TABLE IF NOT EXISTS chunk_frame ({fields})")
+                connection.executemany(
+                    f"INSERT INTO chunk_frame VALUES ({binds})",
+                    frame.itertuples(index=False, name=None),
+                )
+                writer.writerows(connection.execute(query))
+                connection.execute("DELETE FROM chunk_frame")
+                connection.commit()
+        os.replace(pending, output)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+
+
+def __main__():
+    root = Path(__file__).resolve().parent
+    # This file is produced locally by the team's fit, then bundled with the source.
+    with (root / "model.pkl").open("rb") as stream:
+        model = pickle.load(stream)
+    if model["version"] != 10:
+        raise ValueError("The final package requires a V10 compatibility model.")
+    write_csv(model, root / "output.csv")
+
+
+if __name__ == "__main__":
+    __main__()

@@ -4,12 +4,14 @@ The full deck keeps the detailed evidence. The live pitch uses the same rule and
 
 | File | Slides | Contents |
 |---|---|---|
+| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 9 | Grand Finale live talk on the generator design, rule tests, selected ZIP and measured output |
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
 | `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | One main chart per feature slide, with the rule, how it was tested and why it matters. Slides 11–13 give V10 validation, the recovery follow-up and the scam review workload. |
 | `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 6 | Those five slides, numbered B1 to B5, for questions, and their references (B6) |
  Version 4 in `slides/v4/` is the
 preliminary-round submission. Version 5 adds the final-round tests and a compact pitch.
-The final-round format is not announced yet, so three decks are built: 20 slides, 15 slides and 6 backup slides.
+The final-round brief gives teams 15 minutes to present their generator and sets no slide limit.
+The [generator and pitch work plan](../../reviews/final_generator_and_pitch_plan_20261130.md) maps these drafts to the final talk.
 
 | Slide | Change |
 |---|---|
@@ -27,8 +29,8 @@ The final-round format is not announced yet, so three decks are built: 20 slides
 
 ```bash
 cd slides/v5
-for deck in 20 15 backup; do python slides_more.py $deck; done
-for f in out/UMDAC_2026_PEARSEN_slides_v5 out/UMDAC_2026_PEARSEN_slides_v5_15 out/UMDAC_2026_PEARSEN_slides_v5_backup; do
+for deck in 20 15 backup finale; do python slides_more.py $deck; done
+for f in out/UMDAC_2026_PEARSEN_slides_v5 out/UMDAC_2026_PEARSEN_slides_v5_15 out/UMDAC_2026_PEARSEN_slides_v5_backup out/UMDAC_2026_PEARSEN_final_pitch; do
   soffice --headless --convert-to pdf $f.pptx --outdir out
   python ../../dashboard/v5/link_urls.py $f.pdf
 done
