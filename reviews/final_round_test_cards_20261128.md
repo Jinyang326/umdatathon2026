@@ -205,3 +205,26 @@ T9 showed that half of version 10's miss comes from how the generator reads the 
   0.2 percentage points; the share of a bank's July payments to its busiest earlier receiver rises by at least
   1 percentage point on every seed. The receiver gap counts as closed only if that share is within 3.4 points of
   the file's 17.0%.
+
+## P5b. Generator: receiver repair, second version (written 29 November 2026, 3:25 am, after P5 and before any P5b file was generated)
+
+- **Why a second version:** P5 raised the busiest-receiver share from 10.1% to 12.4% but made four receiver-country
+  comparisons worse by up to 0.45 points. Two things were checked before this card. The share of addresses
+  without a country barely depends on the countries (by receiver-bank country, the 10th to 90th percentile is
+  17.2% to 18.9%), so it is not the cause. The worst countries come in pairs of a bank country and a residence
+  next to it (Switzerland down 0.11 points; Ukraine, Isle of Man, Jersey and Liechtenstein up). P5 draws the
+  receiver's country from addresses, but the account is then taken from the version 10 roster, which keys each
+  account by its most common country in the calibration database; for accounts whose addresses mostly leave the
+  country out, that is the bank's country, and P5 sends such accounts too few payments.
+- **Change to version 10 (version 12 if it passes):** the receiver's country is drawn as the home country of the
+  receiving account (its most common country in the calibration database, as the roster defines it), given the
+  sender's bank country and the receiver's bank country, from unlabelled payments before July. The account is
+  then chosen as in version 10. Afterwards, for payments whose drawn country is not the bank's country, the
+  address leaves the country out for the whole pair of sender and receiver, with the probability that gives the
+  file's share of payments read as going to the bank's country, for each pair of bank countries. The validator
+  reads the receiver's country as in P5.
+- **Runs:** three seeds (2026, 7, 42), 10 million payments each, fitted on payments before July, as version 10.
+- **Pass mark:** as P5. All 26 structural checks pass; no distribution comparison is worse than version 10's by
+  more than 0.2 percentage points; the share of a bank's July payments to its busiest earlier receiver rises by
+  at least 1 percentage point on every seed. The receiver gap counts as closed only if that share is within 3.4
+  points of the file's 17.0%.
