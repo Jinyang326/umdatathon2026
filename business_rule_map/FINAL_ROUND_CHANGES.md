@@ -17,7 +17,7 @@ The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted 
 
 - **As submitted:** the largest gaps are July sender country against receiver country (2.99 points) and against receiver-bank country (2.66 points): who pays whom.
 - **After the final-round tests:** two files drawn from the same rules differ by 2.58 and 2.30 points on these two comparisons, so about 0.4 points of each is a real difference. 15 of the 44 comparisons are within chance.
-- **The largest real miss** is how concentrated receivers are: a bank's busiest earlier receiver gets 17.00% of its July payments in the file and 10.13% to 10.16% in version 10. Version 11, which draws the receiver's country for the bank itself, reached 10.69% to 10.72% and was rejected. The receiver repair (P5) reached 12.36% to 12.37% but made four receiver-country comparisons worse by up to 0.45 points and is not adopted; version 10 stays.
+- **The largest real miss** is how concentrated receivers are: a bank's busiest earlier receiver gets 17.00% of its July payments in the file and 10.13% to 10.16% in version 10. Version 11, which draws the receiver's country for the bank itself, reached 10.69% to 10.72% and was rejected. The receiver repair (P5) reached 12.36% to 12.37% but made four receiver-country comparisons worse by up to 0.45 points and is not adopted; a second version (P5b) reached 12.22% to 12.27% with the same four comparisons worse by up to 1.09 points. Version 10 stays.
 
 ## Where the file differs from reality
 
@@ -44,6 +44,7 @@ Built by `business_rule_map/final_round.py`. Every number above is read from the
 | `outputs/final_round_20261128/p2_covered_prior_info.json` | `b619a7d0349992b4aaea225657305b5ed24988ebefd9a58c9c930a29092fb5df` |
 | `outputs/final_round_20261128/p4_victim_choice.json` | `0c5fa30369987dab8e7a214761526e777ece13cea5309d0def17ae6c1ab7548a` |
 | `outputs/final_round_20261128/p5_report.json` | `9ac62d40a555924fc38ba2155f45bc8b1077c67f466f4133fe34124a3675ed7e` |
+| `outputs/final_round_20261128/p5b_report.json` | `f5a1814c9ded21dfc17aa628179f43d82ba3174e928b7176be5589ec13c135d3` |
 | `outputs/final_round_20261128/t1_receiver_at_bank.json` | `3bce968c7d3b600daf9280d7831ef9855190ee362ed2b788fa98494989cadf15` |
 | `outputs/final_round_20261128/t1b_country_links.json` | `299d9e0ad63e3f654a4e2d842adb7372ca41cf9de9dc145d41d35d2767beccf7` |
 | `outputs/final_round_20261128/t2_covered_on_new_pairs.json` | `5935bc092aa5c54729aae4d6a1a69d570ddf765f531defbcb2b6d040ccc02d4f` |

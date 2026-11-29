@@ -30,7 +30,7 @@ t5, t6, t7, tz = load('t5_pair_amount_level'), load('t6_currency_against_chance'
 t8, t9, noise = load('t8_duration_bunching'), load('t9_address_country'), load('comparison_noise_floor')
 v10, v11 = load('generated_checks_v10'), load('v11_report')
 h1, p1, p2, p4 = load('h1_bank_holidays'), load('p1_currency_choice'), load('p2_covered_prior_info'), load('p4_victim_choice')
-p5 = load('p5_report')
+p5, p5b = load('p5_report'), load('p5b_report')
 
 # ------------------------------------------------------------------ numbers, each checked against its file
 local = tz['quietest_local_days']
@@ -62,6 +62,8 @@ assert (slow['M1_times_chance'], slow['typical_error_of_earlier_median_seconds']
 s3_p5 = [p5['runs'][str(s)]['receivers_july']['p5']['S3'] for s in (2026, 7, 42)]
 assert not p5['passed'] and (min(s3_p5), max(s3_p5), p5['pass_mark']['largest_rise_points']) == (12.36, 12.37, 0.454)
 assert p5['patched_validator_on_version_10_largest_change_points'] == 0.0
+s3_p5b = [p5b['runs'][str(s)]['receivers_july']['p5b']['S3'] for s in (2026, 7, 42)]
+assert not p5b['passed'] and (min(s3_p5b), max(s3_p5b), p5b['pass_mark']['largest_rise_points']) == (12.22, 12.27, 1.086)
 f1 = t1['July']['with_new_account_shares_of_the_month_before']['file']
 assert (f1['S1'], f1['S3']) == (21.262, 16.999)
 keep = t1['share_in_june_against_share_before']
@@ -154,7 +156,8 @@ lines = [
     f"{min(s3_v10):.2f}% to {max(s3_v10):.2f}% in version 10. Version 11, which draws the receiver's country for the bank itself, reached {min(s3_v11):.2f}% to {max(s3_v11):.2f}% "
     'and was rejected. The receiver repair (P5) reached '
     f"{min(s3_p5):.2f}% to {max(s3_p5):.2f}% but made four receiver-country comparisons worse by up to {p5['pass_mark']['largest_rise_points']:.2f} points and is not adopted; "
-    'version 10 stays.',
+    f"a second version (P5b) reached {min(s3_p5b):.2f}% to {max(s3_p5b):.2f}% with the same four comparisons worse by up to {p5b['pass_mark']['largest_rise_points']:.2f} points. "
+    'Version 10 stays.',
     '',
     '## Where the file differs from reality',
     '',
