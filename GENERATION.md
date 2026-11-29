@@ -351,3 +351,6 @@ SHA-256 value begins `76d23791`.
   reference. Addresses without a country explain about a third of the busiest-receiver gap. Code, patch and
   how to repeat the run: [scripts/final_round_20261128/p5_receiver_repair/](scripts/final_round_20261128/p5_receiver_repair/);
   result: [reviews/final_round_results_20261128.md](reviews/final_round_results_20261128.md).
+- **Receiver repair, second version (P5b), not adopted.** Drawing the receiver's country as the account's home
+  country, and leaving the country out only for other accounts, gives 12.22% to 12.27% for the busiest receiver,
+  but the same four comparisons get worse by up to 1.09 points. Code: [scripts/final_round_20261128/p5b_receiver_repair/](scripts/final_round_20261128/p5b_receiver_repair/).

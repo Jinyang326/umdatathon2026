@@ -28,6 +28,8 @@ beneficiary text (`PEARSEN_CSV`) and keeps a working copy outside the repository
 | `p5_report.py` | P5 | The receiver repair against version 10: structural checks, the 44 comparisons, S1 to S4 |
 | `impact_numbers.py` | none | Expected impact of the scam review list in July: flags, scam payments and their US dollar value (slide 18) |
 | `p5_receiver_repair/` | P5 | The repair that did not pass: code and the patch for the generator and the validator |
+| `p5b_report.py` | P5b | The second receiver repair against version 10, as `p5_report.py` |
+| `p5b_receiver_repair/` | P5b | The second repair, which did not pass: code and patch |
 
 Run from this folder with the project's Python, for example `../../.venv/bin/python t6_currency_against_chance.py`.
 `generated_checks.py` takes an output name and one `label=folder` for each generated file.

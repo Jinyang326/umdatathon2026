@@ -1,0 +1,143 @@
+diff --git a/scripts/regenerate_dataset.py b/scripts/regenerate_dataset.py
+index 973c052..a59cc26 100644
+--- a/scripts/regenerate_dataset.py
++++ b/scripts/regenerate_dataset.py
+@@ -27,7 +27,7 @@ def main():
+     refine=sub.add_parser('refine');refine.add_argument('--base-model',type=Path,required=True);refine.add_argument('--work',type=Path,required=True);refine.add_argument('--output',type=Path,required=True)
+     refine.add_argument('--formats-only',action='store_true')
+     refine.add_argument('--population',action='store_true',help='Fit v3 global actors and calendar from a frozen v2 model')
+-    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout','v8-fidelity','v9-fidelity','v10-fidelity'],help='Fit an isolated route refinement from its frozen predecessor')
++    refine.add_argument('--route-candidate',choices=['all','currency','middle','accounts','three-bank-joint','three-bank-middle','three-bank-joint-known-delays','two-bank-currency','payment-fidelity','supported-fidelity','additive-fidelity','bounded-fidelity','receiver-identity','receiver-affiliations','party-layout','v8-fidelity','v9-fidelity','v10-fidelity','p5b-fidelity'],help='Fit an isolated route refinement from its frozen predecessor')
+     refine.add_argument('--v8-components',default='weeks,scam_routes',help='Comma-separated V8 components: weeks and scam_routes (released); top_receivers and layouts (tested and rejected)')
+     refine.add_argument('--baseline-run',type=Path,help='Frozen simulation used for the selected V7 calibration stage')
+     refine.add_argument('--two-bank-v5-share',type=float,default=0.,help='Share of two-bank draws that retain the frozen V5 currency')
+@@ -75,7 +75,10 @@ def main():
+             if args.population or args.formats_only:parser.error('--route-candidate is a separate refinement')
+             if args.output.exists():raise FileExistsError(f'Choose a new model directory: {args.output}')
+             parent_hash=hashlib.sha256(base_model).hexdigest()
+-            if args.route_candidate=='v10-fidelity':
++            if args.route_candidate=='p5b-fidelity':
++                from p5b_fidelity import fit_p5b
++                model=fit_p5b(con,model,parent_hash)
++            elif args.route_candidate=='v10-fidelity':
+                 from v10_fidelity import fit_v10
+                 model=fit_v10(con,model,parent_hash)
+             elif args.route_candidate=='v9-fidelity':
+@@ -125,7 +128,7 @@ def main():
+             model=fit_population(con,model,args.experimental_weekly)
+         else:model=(fit_account_formats if args.formats_only else fit_refinements)(con,model,args.work/'official_source.csv')
+         summary=save_model(model,args.output);con.close()
+-        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits','v8_fit','v9_fit','v10_fit'] if k in summary},indent=2,default=str))
++        print(json.dumps({k:summary[k] for k in ['version','train_rows','format_fit_summary','activity_moment_fits','v8_fit','v9_fit','v10_fit','p5b_fit'] if k in summary},indent=2,default=str))
+     else:
+         from synthetic_generator import generate_dataset,validate_dataset,extra_diagnostics
+         results=[]
+diff --git a/synthetic_generator.py b/synthetic_generator.py
+index e18a75d..79fcd6d 100644
+--- a/synthetic_generator.py
++++ b/synthetic_generator.py
+@@ -392,6 +392,9 @@ def save_model(model, path):
+         summary['v7_fit']=model['v7_fit']
+         summary['limitations'][3]='V7 unlabelled payments use supported historical daily mantissas, a currency median fallback and simulated future weeks.'
+         summary['limitations'].append('V7 uses pre-period distribution calibration. Close marginal timing does not identify bank delays.')
++    if 'p5b_fit' in model:
++        summary['p5b_fit'] = model['p5b_fit']
++        summary['limitations'].append('P5b draws the receiver country as the home country of the receiving account and leaves the country out of the address for whole pairs of sender and receiver. The pair-level choice is a simulation choice; the file does not say why an address leaves the country out.')
+     if 'v10_fit' in model:
+         summary['v10_fit'] = model['v10_fit']
+     if 'v9_fit' in model:
+@@ -675,6 +678,10 @@ class PaymentGenerator:
+             context=m['bank_country'][ob[ordinary]]*len(m['countries'])+m['bank_country'][bb[ordinary]]
+             entity_draw=mix64(rid[ordinary]+context.astype(np.uint64)*np.uint64(1000003)+np.uint64(self.seed))
+             ri[ordinary]=m['joint_residence'].draw_uniform(context,(entity_draw%2**32)/2**32,(mix64(entity_draw)%2**32)/2**32)
++            if 'p5b_fit' in m:
++                # P5b: the receiver's country as the home country of the account it goes to.
++                from p5b_fidelity import home_residence
++                ri[ordinary]=home_residence(m,context,(entity_draw%2**32)/2**32,(mix64(entity_draw)%2**32)/2**32)
+             nr=len(m['residence_names'])
+             slot_key=bb[ordinary].astype(np.int64)*2*nr+rb[ordinary].astype(int)*nr+ri[ordinary]
+             if 'receiver_activity' in m:
+@@ -700,6 +707,13 @@ class PaymentGenerator:
+         rc=np.asarray(m['residence_names'],dtype=object)[ri.astype(int)]
+         sacc=np.array([f'{c}SYNS{int(i):014d}' for c,i in zip(sc,sid)],dtype=object)
+         racc=np.array([f'{c}SYNR{int(i):014d}' for c,i in zip(rc,rid)],dtype=object)
++        rno=np.zeros(n,dtype=bool)
++        if 'p5b_fit' in m:
++            # P5b: after the account is chosen, the address of the pair leaves the country out.
++            from p5b_fidelity import blank_addresses
++            pair_context=m['bank_country'][ob]*len(m['countries'])+m['bank_country'][bb]
++            eligible=~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'])&(rc!=bc)
++            rno=blank_addresses(m,sid,rid,eligible,pair_context,self.seed)
+         route=self.codes[path[:,0]].copy()
+         conv=np.zeros(n,dtype=np.int32)
+         for j in range(1,width):
+@@ -713,7 +727,7 @@ class PaymentGenerator:
+         out=pd.DataFrame(dict(es=es,cur=np.asarray(m['currency_names'])[cur],amt=amt,
+             ob=self.codes[ob],bb=self.codes[bb],route=route,dur=dur,
+             flag=np.where(hidden.any(axis=1),'N','Y'),conv=conv,pc=pc,ttype=ttype,
+-            sacc=sacc,racc=racc,sb=sb,rb=rb,label=label,scountry=sc,rcountry=rc))
++            sacc=sacc,racc=racc,sb=sb,rb=rb,label=label,scountry=sc,rcountry=rc,snocountry=np.zeros(n,dtype=bool),rnocountry=rno))
+         text_fields={'event_tag':record_tags}
+         for side,ids,business,prob in [('s',sid,sb,m['structured_probability'][0]),('r',rid,rb,m['structured_probability'][1])]:
+             hh=mix64(ids+np.uint64(self.seed+(side=='r')*31337))
+@@ -784,10 +798,10 @@ def rendered_select(variable_layout=False):
+                 return f"CASE WHEN {flag} THEN {fragment} ELSE '' END"
+             street_line=optional(street,"chr(10)||"+wrapped('addr',33,'2/'))
+             city_part=optional(city,f"'/'||{s}city")
+-            structured=wrapped('name',33,'1/')+f"||{street_line}||chr(10)||'3/'||{s}country||{city_part}"
++            structured=wrapped('name',33,'1/')+f"||CASE WHEN {s}nocountry THEN '' ELSE {street_line}||chr(10)||'3/'||{s}country||{city_part} END"
+             street_line=optional(street,"chr(10)||"+wrapped('addr',35,''))
+             city_part=optional(city,f"{s}city||' '")
+-            unstructured=wrapped('name',35,'')+f"||{street_line}||chr(10)||{city_part}||{s}country"
++            unstructured=wrapped('name',35,'')+f"||CASE WHEN {s}nocountry THEN '' ELSE {street_line}||chr(10)||{city_part}||{s}country END"
+             details=f"'/'||substr({s}acc,7)||chr(10)||CASE WHEN {s}struct THEN {structured} ELSE {unstructured} END"
+             city_tag=f"'<city:'||{s}country||':'||length({s}city)||'>'"
+             structured_street=optional(street,f"chr(10)||CASE WHEN length({s}addr)>33 THEN '<line_break:33>' ELSE '' END||'2/<street:'||length({s}addr)||'>'")
+@@ -796,8 +810,8 @@ def rendered_select(variable_layout=False):
+             plain_city=optional(city,city_tag+"||' '")
+             country_tag=f"'<country_code:'||{s}country||'>'"
+             tokens=(f"{s}account_token||chr(10)||CASE WHEN {s}struct THEN CASE WHEN length({s}name)>33 THEN '<line_break:33>' ELSE '' END"
+-                    f"||'1/<business:'||length({s}name)||'>'||{structured_street}||chr(10)||'3/'||{country_tag}||{structured_city}"
+-                    f" ELSE '<line_break:35><business:'||length({s}name)||'>'||{plain_street}||chr(10)||{plain_city}||{country_tag} END")
++                    f"||'1/<business:'||length({s}name)||'>'||CASE WHEN {s}nocountry THEN '' ELSE {structured_street}||chr(10)||'3/'||{country_tag}||{structured_city} END"
++                    f" ELSE '<line_break:35><business:'||length({s}name)||'>'||CASE WHEN {s}nocountry THEN '' ELSE {plain_street}||chr(10)||{plain_city}||{country_tag} END END")
+         parts.extend([f"{s}acc AS {role}_ACCOUNT",f"{details} AS {role}_DETAILS",f"{tokens} AS {role}_TOKENS"])
+     return ("SELECT 'SYNTHETIC RECONSTRUCTION; not an original Swift record' AS DISCLAIMER,"
+         "es AS EPOCH_SECONDS,cur AS CURRENCY_CODE,amt AS USD_AMOUNT,ob AS ORDERING_BIC8,bb AS BENEFICIARY_BIC8,"
+@@ -817,7 +831,7 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
+     model_path=Path(model_dir)/'model.pkl'
+     # Only load model.pkl created locally by this project's fit command.
+     model=pickle.loads(model_path.read_bytes())
+-    if model['version'] not in (1,2,VERSION,4,5,6,7,8,9,10):raise ValueError('Incompatible frozen model version')
++    if model['version'] not in (1,2,VERSION,4,5,6,7,8,9,10,12):raise ValueError('Incompatible frozen model version')
+     generator=PaymentGenerator(model,seed,rows,window_total);con=duckdb.connect();con.execute('SET threads=4')
+     started=time.monotonic();parts=[]
+     for offset in range(0,rows,chunk_size):
+@@ -839,7 +853,8 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
+         'population_code_sha256':hashlib.sha256(Path(__file__).with_name('population_refinements.py').read_bytes()).hexdigest() if model['version']>=3 else None,
+         'three_bank_code_sha256':hashlib.sha256(Path(__file__).with_name('three_bank_routes.py').read_bytes()).hexdigest() if model['version']>=5 else None,
+         'two_bank_currency_code_sha256':hashlib.sha256(Path(__file__).with_name('two_bank_currency.py').read_bytes()).hexdigest() if model['version']>=6 else None,
+-        **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8,9,10) else {}),
++        **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8,9,10,12) else {}),
++        **({'p5b_code_sha256':hashlib.sha256(Path(__file__).with_name('p5b_fidelity.py').read_bytes()).hexdigest()} if 'p5b_fit' in model else {}),
+         **({'v10_code_sha256':hashlib.sha256(Path(__file__).with_name('v10_fidelity.py').read_bytes()).hexdigest()} if 'v10_fit' in model else {}),
+         **({'v9_code_sha256':hashlib.sha256(Path(__file__).with_name('v9_fidelity.py').read_bytes()).hexdigest()} if 'v9_fit' in model else {}),
+         **({'v8_code_sha256':hashlib.sha256(Path(__file__).with_name('v8_fidelity.py').read_bytes()).hexdigest(),'v8_calendar':generator.v8_calendar} if 'v8_fit' in model else {}),
+@@ -929,7 +944,7 @@ def validate_dataset(work,generated,output):
+         else:
+             hard[side.lower()+'_overlong_line_rows']=bad(f"list_max(list_transform(string_split({side}_DETAILS,chr(10)),lambda x:length(x)))>35")
+         conflicts=con.execute(f"""SELECT count(*) FROM (SELECT {side}_ACCOUNT FROM generated_records GROUP BY 1
+-            HAVING count(DISTINCT {side}_TYPE)>1 OR count(DISTINCT regexp_extract({side}_TOKENS,'<country_code:([A-Z]{{2}})>',1))>1)""").fetchone()[0]
++            HAVING count(DISTINCT {side}_TYPE)>1 OR count(DISTINCT nullif(regexp_extract({side}_TOKENS,'<country_code:([A-Z]{{2}})>',1),''))>1)""").fetchone()[0]
+         hard[side.lower()+'_account_attribute_conflicts']=int(conflicts)
+     if 'accounts' in manifest['model_summary'].get('route_v4_components',[]):
+         from route_refinements import account_evidence
+@@ -954,7 +969,7 @@ def validate_dataset(work,generated,output):
+          OR max(EPOCH_SECONDS)-min(EPOCH_SECONDS)>7200)""").fetchone()[0])
+     columns={
+         'sender_country':"substr(ORDERING_BIC8,5,2)",'receiver_bank_country':"substr(BENEFICIARY_BIC8,5,2)",
+-        'receiver_country':"regexp_extract(BENEFICIARY_TOKENS,'<country_code:([A-Z]{2})>',1)",
++        'receiver_country':"coalesce(nullif(regexp_extract(BENEFICIARY_TOKENS,'<country_code:([A-Z]{2})>',1),''),nullif(regexp_extract(BENEFICIARY_TOKENS,'<city:([A-Z]{2}):',1),''),substr(BENEFICIARY_BIC8,5,2))",
+         'currency':'CURRENCY_CODE','party_types':"ORDERING_TYPE||BENEFICIARY_TYPE",'route_length':'PARTICIPANT_COUNT',
+         'transaction_type':'TRANSACTION_TYPE_CODE','conversions':'CURRENCY_CONVERSION_COUNT','continuity':'CONTINUITY_QFLAG',
+         'weekday':'(floor(EPOCH_SECONDS/86400)::INTEGER+3)%7','hour':'floor(EPOCH_SECONDS/3600)::INTEGER%24',

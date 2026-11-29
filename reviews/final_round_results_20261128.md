@@ -515,3 +515,34 @@ The change is not adopted and version 10 stays the reference; the generator file
 unchanged. What the run shows: addresses without a country explain about a third of the busiest-receiver gap
 (S3 moves 2.2 of 6.8 points, S4 4.2 of 11.2). S1 moves from 0.3 points below the file to about 1 point above it (0.95 to 1.02).
 The rest of the receiver concentration is not explained, and how the receiver account is drawn stays a stated limit.
+
+
+## P5b. Generator receiver repair, second version: not passed (run 29 November 2026, 11:15 am)
+
+The card was committed in `74b8d80` before any file was generated. Before the card, two possible causes of P5's
+worse receiver-country comparisons were checked. The share of addresses without a country barely depends on the
+countries (by receiver-bank country, 17.2% to 18.9% from the 10th to the 90th percentile), so it is not the cause.
+The change tested here draws the receiver's country as the home country of the receiving account (its most common
+country in the calibration database, as the version 10 roster keys accounts): 6.49%
+of unlabelled payments before July go to an account whose home country is its bank's country. For payments to
+other accounts, the address of the pair leaves the country out with the probability that gives the file's share
+of payments read as going to the bank's country (19.09% overall), for each pair of bank
+countries (13.48% overall). Code and patch:
+[`scripts/final_round_20261128/p5b_receiver_repair/`](../scripts/final_round_20261128/p5b_receiver_repair/); results:
+[`p5b_report.json`](../outputs/final_round_20261128/p5b_report.json), [`generated_checks_p5b.json`](../outputs/final_round_20261128/generated_checks_p5b.json).
+
+| July | File | Version 10 | P5 | P5b |
+|---|---|---|---|---|
+| S3: to the bank's busiest earlier receiver | 17.00% | 10.13% to 10.16% | 12.36% to 12.37% | 12.22% to 12.27% |
+| S4: to the bank's ten busiest earlier receivers | 41.73% | 30.49% to 30.55% | 34.70% to 34.75% | 34.40% to 34.42% |
+| S1: to a payee the sender paid before | 21.26% | 20.91% to 20.95% | 22.21% to 22.28% | 22.05% to 22.09% |
+
+Pass mark (as P5): all 26 structural checks pass in the three runs (met); S3 rises by 2.06 points or more
+(met); but the same four receiver-country comparisons get worse, by up to 1.029, 0.982 and 1.086 points
+(not met; P5 reached 0.45). Not adopted; version 10 stays the reference.
+
+What the two runs show together: choosing the account without regard to its address raises the busiest receiver's
+share by about 2 points either way. Reading the country of each payment from its address (as in the file) and the
+country of each account (as the roster keys it) give different country shares for the same payments, and neither
+repair keeps the receiver-country comparisons within 0.2 points of version 10. Tying the address of each payment to
+its account's country is the open part.

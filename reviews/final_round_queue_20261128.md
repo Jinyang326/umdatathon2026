@@ -36,4 +36,5 @@ a new rule, a rejected hypothesis or a stated limit. Results so far: [final_roun
 | P3 | Tested through P5: addresses without a country explain about a third of the busiest-receiver gap; the rest stays a limit. |
 | P4 | Passed for account replacement scams (victims drawn in proportion to their ordinary payments); not passed for CEO scams. |
 | P5 | Not passed (29 November): S3 rises 2.2 points on every seed, but four receiver-country comparisons get worse, by up to 0.45 points. Version 10 stays the reference. |
+| P5b | Not passed (29 November): S3 rises about 2.1 points, but the four receiver-country comparisons get worse by up to 1.09 points. Version 10 stays the reference. |
 | P6 | Left as stated limits. |
