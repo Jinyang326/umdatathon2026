@@ -1,8 +1,8 @@
-"""Final-round slide decks, from one set of slide functions so that both decks carry the same text and numbers.
+"""Final-round slide decks, with a compact live pitch and a full evidence deck.
   python slides_more.py         20 slides: headline, expectations, method, data decisions, the ten group slides (in the order of slide 1),
                                 the rebuild, limits, conclusion, implementation, tools and data use, references.
-  python slides_more.py 15      15 slides: the same slides without expectations, Parties, Party details, Institutions and the conclusion.
-  python slides_more.py backup  those five slides as backup slides B1 to B5.
+  python slides_more.py 15      15 slides for the live presentation.
+  python slides_more.py backup  five topics omitted from the live pitch, followed by references.
 No speaker notes: every source is on its slide. Numbers come from pages.py and pages_more.py (the dashboard data), from
 outputs/generation_v10 (generator comparison) and from outputs/final_round_20261128 (final-round tests)."""
 import json
@@ -18,6 +18,7 @@ import final_round_numbers as FR
 GEN = P.GEN
 MODE = sys.argv[1] if len(sys.argv) > 1 else '20'
 assert MODE in ('20', '15', 'backup')
+SL.COMPACT = MODE == '15'
 # slide numbers named in the text
 NUM = {'20': {'rebuild': 15, 'limits': 16}, '15': {'rebuild': 11, 'limits': 12}, 'backup': {'rebuild': 15, 'limits': 16}}[MODE]
 def pct(v): return PM.pct(v)
@@ -50,6 +51,21 @@ def one(s, x, y, w, h, cats, vals, cols, labs, vmax, gap=55, key=True):
 
 # ================================================================ 1  headline
 def s01():
+    if MODE == '15':
+        s = frame('UMDAC Datathon 2026  ·  Team PEARSEN', 'We recovered 21 business rules from 10 million synthetic payments')
+        pitch_cards(s, [
+            ('PAYMENT TYPE', '100%',
+             f"Correct on {P.JT['right']:,} July payments with at least three banks and an endpoint pair seen before July."),
+            ('CONVERSIONS', f'{P.conv_share:.4f}%',
+             'Correct July conversion counts from changes in home currency along the route.'),
+            ('PAYMENT DURATION', f'{P.r2(P.bsum):.1f}%',
+             f'Of July duration variation explained by adding bank times. Bank count alone explained {P.r2(P.cnt):.1f}%.'),
+        ])
+        y = label(s, LEFT, 4.44, 'FROM RULES TO A REBUILD', w=7)
+        text(s, LEFT, y, RIGHT - LEFT,
+             'Most rules were fitted to earlier payments and checked on July. We used the rules to generate three new files of 10 million payments each. The remaining gaps centre on who pays whom and how new bank pairs route.', 15)
+        footer(s, 'Wei Min, Jinyang and Wee Ming. Full results for the ten feature groups are in the evidence deck and dashboard set.')
+        return
     s = frame('UMDAC Datathon 2026  ·  Swift payments  ·  Team PEARSEN: Wei Min, Jinyang, Wee Ming',
               'Known bank pairs identify payment type. The banks on a route explain 98.2% of variation in duration')
     text(s, LEFT, TOP, 5.6, f'We recovered 21 business rules from 10,000,000 fictitious payments. Most were learned on the payments before July 2023, then checked '
@@ -197,9 +213,10 @@ def parties_slide():
                 'Each account number is one customer profile, set once, and every payment copies its type and country. **Alternative ruled out:** the bank sets the country '
                 f"({PA.r_bank['match_percent']:.1f}% correct).",
                 f'An IBAN holds the bank identifier at a fixed place (ISO, 2007), so it cannot move bank. Yet {PA.changed:,} other receiver numbers do.',
-                f"Earlier records give the type of {PA.cover(PA.SENDER, 'type'):.1f}% of sender records and {PA.cover(PA.RECEIVER, 'type'):.1f}% of receiver records in July.",
-                f"Parties dashboard, page {DP['parties_v4']}. " 'Source: International Organization for Standardization. '
-                '(2007). ISO 13616-2:2007 Financial services: IBAN, Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
+                f"Given July volume, earlier records estimate {FR.RECEIVER_LINK_FORECAST['estimated_new_pairs']:,} new bank–receiver links "
+                f"on unlabelled payments. The file has {FR.RECEIVER_LINK_FORECAST['actual_new_pairs']:,}.",
+                f"Parties dashboard, page {DP['parties_v4']}. ISO 13616-2 (2007). "
+                'https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf Good & Toulmin (1956) provides the count method.')
 
 def party_details_slide():
     def c1(s, x, y, w, h):
@@ -396,6 +413,17 @@ def s15():
               'holding. Source: Overview dashboard.')
 
 # ================================================================ 16  the generated file
+def pitch_cards(s, cards, y=TOP, h=2.55):
+    width = (RIGHT - LEFT - 0.36) / 3
+    for i, (heading, metric, detail) in enumerate(cards):
+        x = LEFT + i * (width + 0.18)
+        box(s, x, y, width, h, fill=LIGHT if i == 0 else None, line=RULE)
+        content = label(s, x + 0.18, y + 0.18, heading, w=width - 0.36)
+        content = text(s, x + 0.18, content + 0.07, width - 0.36, metric, 23, ACCENT, True) + 0.13
+        end = text(s, x + 0.18, content, width - 0.36, detail, 14, INK)
+        if end > y + h - 0.12: PROBLEMS.append(f'Pitch card {heading} ends at {end:.2f}')
+
+
 def s16():
     reports = [json.loads((GEN.parent / 'generation_v10' / f'final-{seed}.json').read_text()) for seed in (2026, 7, 42)]
     assert all(all(r['gates'].values()) and r['rows'] == 10_000_000 for r in reports)
@@ -410,6 +438,20 @@ def s16():
     s = frame('Rebuilding the file from the rules', f'The rebuild stays within one percentage point in {under1} of {len(gaps)} distribution comparisons')
     assert worst[0][1] == ('July', 'sender_country x receiver_country') and worst[1][1] == ('July', 'sender_country x receiver_bank_country') and worst[2][0] < 2
     n_checks = len(reports[0]['structural_checks'])
+    if MODE == '15':
+        pitch_cards(s, [
+            ('STRUCTURE', f'{n_checks} of {n_checks}',
+             'Checks passed in each of three rebuilds of 10 million payments, including a consistent profile for each account.'),
+            ('DISTRIBUTIONS', f'{under1} of {len(gaps)}',
+             f'Comparisons below one percentage point across all three seeds. The median gap, using the worst seed per comparison, is {typical:.2f} points.'),
+            ('LARGEST ACCOUNT-LEVEL MISS', f'{FR.TOP1_FILE:.1f}% vs {min(FR.TOP1_V10):.1f}%',
+             "The busiest receiver's July share at its bank, in the file and in V10."),
+        ])
+        y = label(s, LEFT, 4.44, 'WHAT WE TRIED AFTER PRELIM', w=7)
+        text(s, LEFT, y, RIGHT - LEFT,
+             f'Using earlier addresses raised the busiest-receiver share to {min(FR.TOP1_RH):.1f}–{max(FR.TOP1_RH):.1f}% and made some receiver-country gaps up to {FR.RH_WORSE:.2f} percentage points larger. We retained V10.', 15)
+        footer(s, 'The rebuild draws new payments from recovered rules. The full deck gives the generation steps and distribution gap definitions.')
+        return
     text(s, LEFT, TOP, 7.0, 'HOW THE RULES BUILD A PAYMENT, IN ORDER', 11, ACCENT, True)
     gend = grid(s, LEFT, TOP + 0.3, [1.25, 3.85, 2.0], [['Step', 'Rule and number', 'Random part'],
          ['Parties', 'Each account has one type and country, set once', 'synthetic accounts and bank links drawn from earlier patterns'],
@@ -442,8 +484,28 @@ def s16():
     footer(s, 'Each rebuild generates new rows from patterns fitted before July. Gaps use total variation for categorical shares and the largest cumulative-share difference for amounts and durations.')
 
 def s17():
-    s = frame('Limits of reconstruction', 'Four in five July payments from known senders went to payees outside their pre-July history')
+    title = ('Receiver choice and new routes are the hardest rules to recover' if MODE == '15'
+             else 'Four in five July payments from known senders went to payees outside their pre-July history')
+    s = frame('Limits of reconstruction', title)
     p = PM._payee
+    pairs, receiver_links = FR.PAIR_FORECAST, FR.RECEIVER_LINK_FORECAST
+    covered, route_score = FR.COVERED_FOLLOWUP, FR.COVERED_AFTER
+    if MODE == '15':
+        pitch_cards(s, [
+            ('NEW BANK–RECEIVER LINKS', f'{receiver_links["estimated_new_pairs"]:,}',
+             f'Estimated at July volume, against {receiver_links["actual_new_pairs"]:,} in the file. '
+             f'{FR.NEW_TO_BANK_PCT:.1f}% of unlabelled July payments went to a receiver new to its bank.'),
+            ('COVERED ON NEW PAIRS', f'{route_score["auc_july"]:.3f} AUC',
+             f'Using the observed first route, {route_score["top_group_precision"]:.1%} of the top '
+             f'{covered["july_covered"]:,} ranked pairs were Covered.'),
+            ('NEW-PAIR VOLUME', f'{pairs["estimated_new_pairs"]:,}',
+             f'Estimated new July bank pairs from earlier frequencies, given July volume. The file has {pairs["actual_new_pairs"]:,}.'),
+        ])
+        y = label(s, LEFT, 4.44, 'WHAT STILL HAS NO RULE', w=7)
+        text(s, LEFT, y, RIGHT - LEFT,
+             'Individual currency switches, the order of weekly volume targets and the choice of CEO scam victims remain open. Recall reasons and outcomes are absent from the file.', 15)
+        footer(s, 'Pairs use routes of at least three banks. Covered ranking supplies the route. Count estimates use Good & Toulmin (1956).')
+        return
     w = 6.03
     text(s, LEFT, TOP, w, 'PAYEE CHOICE  ·  JULY', 11, ACCENT, True)
     yy = text(s, LEFT, TOP+.34, w, f"{p['known']:,} unlabelled July payments came from senders with an unlabelled payment before July.", 13) + .18
@@ -453,20 +515,23 @@ def s17():
                ['The sender\'s most frequent payee', f"{100*p['top1']/p['known']:.2f}%"],
                ['The bank\'s most frequent payee', f"{100*p['bank1']/p['known']:.2f}%"],
                ['Any payee this sender had paid before', f"{100*p['known_edge']/p['known']:.2f}%"]], size=12, head=10, pad=.095)
-    text(s, LEFT, yy+.22, w, f"No method that picks only among a sender's previous payees can score above {100*p['known_edge']/p['known']:.2f}%. " 'Predicting a new recipient needs other information, such as links between accounts.', 12)
+    text(s, LEFT, yy+.22, w, f"At July volume, earlier frequencies estimate {receiver_links['estimated_new_pairs']:,} new bank–receiver links "
+                            f"on unlabelled payments. The file has {receiver_links['actual_new_pairs']:,}. Which receiver is chosen remains open.", 12)
     x = 7.05
     text(s, x, TOP, RIGHT-x, 'OTHER OPEN QUESTIONS', 11, ACCENT, True)
     y = TOP+.34
     for heading, body in [
-        ('Covered routes on new bank pairs', f"Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged {P.NEW_PAIRS['reverse_flagged']} and got {P.NEW_PAIRS['reverse_right']} right. "
-                                             f"Information known before the first payment ranks them (area under the curve {FR.AUC_ALL:.2f}); no exact rule was found."),
+        ('New bank pairs and Covered routes', f"Of {pairs['actual_new_pairs']:,} new July pairs, {covered['july_covered']:,} were Covered. "
+                                             f"Copying the reverse route flagged {P.NEW_PAIRS['reverse_flagged']} and got {P.NEW_PAIRS['reverse_right']} right. "
+                                             f"Using the first observed route raises AUC to {route_score['auc_july']:.3f}. "
+                                             f"Earlier frequencies estimate {pairs['estimated_new_pairs']:,} new pairs at July volume."),
         ('Weekly volume and scam victims', 'Weekly totals cluster near round targets; their order is unresolved. Account replacement victims with an ordinary '
                                            'payment look drawn in proportion to their payments, but the business result depends on including all victims. '
                                            'How CEO victims are chosen is not known.'),
         ('Details the file never recorded', 'Only total duration is observed. There are no per-bank timestamps, recall reasons or recall outcomes. Banking arrangements and customer motives are interpretations.')]:
         y = text(s, x, y, RIGHT-x, heading, 13, INK, True) + .055
         y = text(s, x, y, RIGHT-x, body, 12, INK) + .20
-    footer(s, 'Payee history uses strictly earlier months. June showed the same ranking of the three single-payee guesses. Parties, Routing, Time, Duration and Payment errors dashboards, pages 1, 3, 8, 9 and 11.')
+    footer(s, 'Payee history uses earlier months. Count estimates use Good & Toulmin (1956). Pairs use routes of at least three banks. See the Parties and Routing dashboards.')
 
 def s18():
     s = frame('Conclusion and proposed solutions', 'Three uses: expected values, consistency checks and a scam review list')
@@ -496,6 +561,20 @@ def s_impl():
     I = FR.IMPACT
     s = frame('Implementation and expected impact', f"Reviewing {I['flagged_july_payments']:,} flagged July payments finds {I['scam_payments_flagged']} scam payments; "
                                                      'as many random reviews would find about one')
+    if MODE == '15':
+        pitch_cards(s, [
+            ('REVIEW YIELD', f"{I['precision_pct']}%",
+             f"{I['scam_payments_flagged']:,} scams among {I['flagged_july_payments']:,} flags. The overall July scam rate was {I['scam_rate_pct']}%."),
+            ('SCAM PAYMENTS FOUND', f"{I['share_found_pct']}%",
+             f"The flags cover USD {FR.IMPACT_USD_FOUND:.1f} million of the USD {FR.IMPACT_USD_ALL:.1f} million in July scam payments."),
+            ('REVIEW WORKLOAD', f'{FR.IMPACT_NOT_SCAM:,}',
+             'Flagged July payments without a scam label. Reviewers still need to assess each flag.'),
+        ])
+        y = label(s, LEFT, 4.44, 'HOW TO PILOT IT', w=7)
+        text(s, LEFT, y, RIGHT - LEFT,
+             'Start with historical payments. Put flags into a review queue and track the share confirmed as scams, the share found and the time spent reviewing.', 15)
+        footer(s, 'Results are from the July payment file. The full deck also gives the duplicate, duration and consistency checks.')
+        return
     med, p90, base = (float(P.bsum['median_abs_error_seconds']), float(P.bsum['p90_abs_error_seconds']), float(P.cnt['median_abs_error_seconds']))
     end = grid(s, LEFT, TOP, [1.75, 2.8, 5.45, 2.133], [['Use', 'What it does', 'July result on the file', 'Workload in July'],
          ['Scam review list', 'Flags a payment whose receiver got scam money before July',
@@ -559,7 +638,8 @@ def s19():
 CITE = {  # how each reference is cited on the slides; '& Swift, 2026' is the workshop, not the case study
     'Swift. (2026)': ('Swift (2026)', '(Swift, 2026'), 'UMDAC & Swift': ('UMDAC & Swift',), 'Basel Committee': ('Basel Committee',), 'Board of Governors': ('Board of Governors',),
     'European Central Bank': ('ECB, n.d.', 'European Central Bank'), 'FDIC': ('FDIC',), 'Financial Action Task Force': ('FATF', 'Financial Action Task Force'),
-    'International Organization for Standardization': ('ISO, 2007', 'International Organization for Standardization'), 'Internet Assigned Numbers Authority': ('IANA',),
+    'Good, I. J.': ('Good & Toulmin (1956)',),
+    'International Organization for Standardization': ('ISO, 2007', 'ISO 13616-2', 'International Organization for Standardization'), 'Internet Assigned Numbers Authority': ('IANA',),
     'Konnova': ('Konnova',), 'Nilsson': ('Nilsson',), 'NIST/SEMATECH': ('NIST',), 'Payments Market Practice Group. (2019': ('PMPG, 2019', 'Payments Market Practice Group'),
     'Saudi Central Bank': ('Saudi Central Bank',), 'Swift. (2025': ('Swift, 2025', 'Swift. (2025'), 'The Irish Times': ('Irish Times',), 'UK Finance': ('UK Finance',)}
 
@@ -576,6 +656,7 @@ def s20():
             'European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; Euro foreign exchange reference rates. '
             'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
             FR.FDIC,
+            FR.GOOD_TOULMIN,
             'Financial Action Task Force. (n.d.). Recommendation 16: Wire transfers. https://www.cfatf-gafic.org/index.php/documents/fatf-40r/382',
             'International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf',
             FR.IANA,
@@ -595,7 +676,7 @@ def s20():
         assert len(found) == 1, f'no citation key for: {ref[:60]}'
         return found[0]
     refs = [r for r in refs if any(k in cited for k in keys(r))]
-    if MODE != 'backup': assert len(refs) == {'20': 17, '15': 12}[MODE], len(refs)
+    if MODE != 'backup': assert len(refs) == {'20': 18, '15': 13}[MODE], len(refs)
     half = (len(refs) + 1) // 2; cw = (RIGHT - LEFT - 0.4) / 2
     for k, part in enumerate((refs[:half], refs[half:])):
         end = text(s, LEFT + k * (cw + 0.4), TOP, cw, part, 10, INK, gap=5, lead=1.12)

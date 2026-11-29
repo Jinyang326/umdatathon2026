@@ -64,9 +64,12 @@ def manual(chart, rows):
     for r in rows: add(chart, *r)
 manual('routing_v4_chart_03', [(i, r['banks'], 'Actual', a, f'{a:.1f}%', L.BLUE) for i, (r, a) in enumerate(zip(G['by_banks'], G['hp_actual']))] +
                               [(i, r['banks'], 'Rule: 5% at each place', b, f'{b:.1f}%', L.ORANGE) for i, (r, b) in enumerate(zip(G['by_banks'], G['hp_rule']))])
-hab = sorted(G['HAB']['rows'], key=lambda r: -r['before'])[:20]
-manual('currency_v4_chart_03', [(i, r.get('country', r.get('code', i)), 'Before July', 100 * r['before'], f"{100 * r['before']:.1f}%", L.SOFT) for i, r in enumerate(hab)] +
-                               [(i, r.get('country', r.get('code', i)), 'July', 100 * r['july'], f"{100 * r['july']:.1f}%", L.BLUE) for i, r in enumerate(hab)])
+hab = sorted(G['HAB']['rows'], key=lambda r: (-r['before'], r['country']))
+manual('currency_v4_chart_03', [
+    (i, r['country'], label, 100 * r[key], f"{100 * r[key]:.1f}%", colour)
+    for i, r in enumerate(hab)
+    for key, label, colour in (('before', 'Before July', L.LIGHT_B), ('july', 'July', L.BLUE))
+])
 B = G['BELL']; tot = sum(B['n']); sd = G['sd']
 manual('amounts_v4_chart_02', [(i, f'{z * sd:+.1f}', 'Payments in the file', 100 * n / tot, f'{100 * n / tot:.2f}%', L.BLUE) for i, (z, n) in enumerate(zip(B['z'], B['n']))] +
                               [(i, f'{z * sd:+.1f}', 'Exact bell curve', 100 * 0.2 * math.exp(-z * z / 2) / math.sqrt(2 * math.pi), f'{100 * 0.2 * math.exp(-z * z / 2) / math.sqrt(2 * math.pi):.2f}%', L.ORANGE) for i, z in enumerate(B['z'])])

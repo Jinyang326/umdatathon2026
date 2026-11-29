@@ -31,9 +31,17 @@ for k, name in enumerate(runs[2026]['structural_checks'], 1):
 
 noise = json.loads((R / 'comparison_noise_floor.json').read_text())
 for k, r in enumerate(noise['rows'], 1):
+    curve = r['comparison'].endswith('_cdf')
+    if curve:
+        detail = 'Largest difference between cumulative shares. Chance comes from the analytical two-sample Kolmogorov–Smirnov distribution.'
+        unit = 'percentage points (maximum cumulative gap)'
+    else:
+        detail = 'Total variation across category shares. Chance comes from 20 pairs of random samples the same size as the file being compared.'
+        unit = 'percentage points (total variation)'
+    reference = '95th percentile' if curve else 'largest of 20'
     add('3 Distribution comparisons against chance', k, f"{r['period']}: {r['comparison'].replace('_', ' ')}",
-        'largest gap of the three rebuilds, against the typical gap between two random draws of the same size from the file\'s own shares (20 draws)',
-        f"{r['version_10_largest_of_three_runs']:.3f}", f"{r['chance_typical']:.3f}", 'percentage points (total variation)',
+        detail, f"{r['version_10_largest_of_three_runs']:.3f}",
+        f"Typical {r['chance_typical']:.3f} pp, {reference} {r['chance_largest_of_20']:.3f} pp", unit,
         'above chance' if r['above_chance'] else 'within chance', '', r['version_10_largest_of_three_runs'])
 
 TESTS = [
@@ -56,6 +64,26 @@ TESTS = [
     ('P5', 'Generator: receivers chosen before their address shows a country', f'busiest receiver {min(FR.TOP1_P5):.2f}% to {max(FR.TOP1_P5):.2f}% against 17.00%; country gaps grow by up to {FR.P5_WORSE:.3f} points', 'not adopted'),
     ('P5b', "Generator: P5 with each receiver's home country and blank-address rate", f'busiest receiver {min(FR.TOP1_P5B):.2f}% to {max(FR.TOP1_P5B):.2f}%; country gaps grow by up to {FR.P5B_WORSE:.3f} points', 'not adopted'),
     ('RH', "Generator: the receiver's country read from its earlier addresses (card committed with its results)", f'busiest receiver {min(FR.TOP1_RH):.2f}% to {max(FR.TOP1_RH):.2f}%; country gaps grow by up to {FR.RH_WORSE:.2f} points', 'not adopted'),
+]
+currency, receiver = FR.CURRENCY_SWITCH, FR.RECEIVER_RANKING
+covered, route_score = FR.COVERED_FOLLOWUP, FR.COVERED_AFTER
+pairs, receiver_links = FR.PAIR_FORECAST, FR.RECEIVER_LINK_FORECAST
+TESTS += [
+    ('Follow-up', 'Route composition improves the currency-switch estimate',
+     f"July log loss {currency['country and route composition']:.4f} versus {currency['country and bank count']:.4f} from country and bank count",
+     'conditional improvement'),
+    ('Follow-up', "Sender country improves the bank's most frequent receiver as a prediction",
+     f"July top pick: {receiver['context_top1'] / receiver['payments']:.2%} with country versus {receiver['bank_top1'] / receiver['payments']:.2%} without it",
+     'rejected overall'),
+    ('Follow-up', 'New Covered pairs ranked using their first observed route',
+     f"July AUC {route_score['auc_july']:.3f}; {route_score['top_group_precision']:.1%} Covered in the top {covered['july_covered']:,} pairs",
+     'conditional improvement'),
+    ('Follow-up', 'Earlier frequencies estimate the count of new bank pairs at a supplied volume',
+     f"July estimate {pairs['estimated_new_pairs']:,} against {pairs['actual_new_pairs']:,} in the file",
+     'aggregate estimate'),
+    ('Follow-up', 'Earlier frequencies estimate the count of new bank–receiver links',
+     f"July estimate {receiver_links['estimated_new_pairs']:,} against {receiver_links['actual_new_pairs']:,} in the file",
+     'aggregate estimate'),
 ]
 for k, (tid, what, result, outcome) in enumerate(TESTS, 1):
     add('4 Final-round tests', k, f'{tid}  {what}', '', result, '', '', outcome)
@@ -85,6 +113,9 @@ SOURCES = [
 ]
 for k, (name, claim, url) in enumerate(SOURCES, 1):
     add('5 Outside sources (opened 28 and 29 November 2026)', k, name, claim, '', '', '', 'the source states the claim', url)
+add('5 Outside sources (opened 28 and 29 November 2026)', len(SOURCES) + 1, 'Good & Toulmin (1956)',
+    'Estimates the number of unseen categories at a specified sample size. Applied here to earlier payment frequencies.',
+    outcome='statistical method', link='https://doi.org/10.1093/biomet/43.1-2.45')
 
 OUT.mkdir(parents=True, exist_ok=True)
 with open(OUT / 'audit.csv', 'w', newline='', encoding='utf-8') as f:

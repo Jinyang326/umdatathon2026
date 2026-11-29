@@ -1,0 +1,24 @@
+{
+  "June": {
+    "payments": 4047382,
+    "switched": 266404,
+    "share_in_cells_with_both_outcomes": 0.9989815638850003,
+    "log_loss": {
+      "overall": 0.24269336279545078,
+      "country": 0.23332208019822015,
+      "country and bank count": 0.23051204169191228,
+      "country and route composition": 0.2290086690363399
+    }
+  },
+  "July": {
+    "payments": 2897152,
+    "switched": 191165,
+    "share_in_cells_with_both_outcomes": 0.9983963561456216,
+    "log_loss": {
+      "overall": 0.24312435066428742,
+      "country": 0.23367547736208316,
+      "country and bank count": 0.23081916345335132,
+      "country and route composition": 0.2292847483535608
+    }
+  }
+}

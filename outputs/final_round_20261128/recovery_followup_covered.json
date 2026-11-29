@@ -1,0 +1,20 @@
+{
+  "june_pairs": 191551,
+  "july_pairs": 95890,
+  "july_covered": 1979,
+  "origin share": {
+    "auc_july": 0.7799293041201982,
+    "covered_in_top_group": 415,
+    "top_group_precision": 0.20970186963112683
+  },
+  "earlier endpoint information": {
+    "auc_july": 0.8307007926919766,
+    "covered_in_top_group": 447,
+    "top_group_precision": 0.22587165234967155
+  },
+  "earlier information and first route": {
+    "auc_july": 0.8430209009186872,
+    "covered_in_top_group": 485,
+    "top_group_precision": 0.2450732693279434
+  }
+}

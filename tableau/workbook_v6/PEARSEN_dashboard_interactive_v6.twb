@@ -424,7 +424,7 @@
     <column caption='Bar' datatype='string' name='[Calc_bar]' role='dimension' type='nominal'><calculation class='tableau' formula='IF [Series] = &#x27;Value&#x27; THEN [Category] ELSE [Category] + &#x27;  ·  &#x27; + [Series] END' /></column>
     <column caption='Confidence chosen' datatype='boolean' name='[Calc_conf]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_conf] = &#x27;All&#x27; OR CONTAINS([Confidence], [Parameters].[Parameter_conf])' /></column>
     <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
-    <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Feature group] + &quot; &quot; + [Rule: when] + &quot; &quot; + [Rule: then] + &quot; &quot; + [July test] + &quot; &quot; + [Baseline] + &quot; &quot; + [Confidence] + &quot; &quot; + [Economic interpretation] + &quot; &quot; + [Banking practice] + &quot; &quot; + [Limits] + &quot; &quot; + [Chart title] + &quot; &quot; + [How to read] + &quot; &quot; + [Category] + &quot; &quot; + [Series]), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
+    <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='TRIM([Parameters].[Parameter_search]) = &#x27;&#x27; OR CONTAINS(LOWER(IFNULL([Feature group], &quot;&quot;) + &quot; &quot; + IFNULL([Rule: when], &quot;&quot;) + &quot; &quot; + IFNULL([Rule: then], &quot;&quot;) + &quot; &quot; + IFNULL([July test], &quot;&quot;) + &quot; &quot; + IFNULL([Baseline], &quot;&quot;) + &quot; &quot; + IFNULL([Confidence], &quot;&quot;) + &quot; &quot; + IFNULL([Economic interpretation], &quot;&quot;) + &quot; &quot; + IFNULL([Banking practice], &quot;&quot;) + &quot; &quot; + IFNULL([Limits], &quot;&quot;) + &quot; &quot; + IFNULL([Chart title], &quot;&quot;) + &quot; &quot; + IFNULL([How to read], &quot;&quot;) + &quot; &quot; + IFNULL([Category], &quot;&quot;) + &quot; &quot; + IFNULL([Series], &quot;&quot;) + &quot; &quot; + IFNULL([Value shown], &quot;&quot;)), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
     <column caption='Chart 01 of this page' datatype='boolean' name='[Calc_c1]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;01&#x27;' /></column>
     <column caption='Chart 02 of this page' datatype='boolean' name='[Calc_c2]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;02&#x27;' /></column>
     <column caption='Chart 03 of this page' datatype='boolean' name='[Calc_c3]' role='dimension' type='nominal'><calculation class='tableau' formula='[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = &#x27;03&#x27;' /></column>
@@ -671,7 +671,7 @@
     <column datatype='string' name='[Outcome]' role='dimension' type='nominal' />
     <column datatype='string' name='[Link]' role='dimension' type='nominal' />
     <column datatype='real' name='[Number]' role='measure' type='quantitative' />
-    <column caption='In this section and the search' datatype='boolean' name='[Calc_section]' role='dimension' type='nominal'><calculation class='tableau' formula='[Section] = [Parameters].[Parameter_section] AND ([Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Section] + &quot; &quot; + [Item] + &quot; &quot; + [Detail] + &quot; &quot; + [Value] + &quot; &quot; + [Comparison] + &quot; &quot; + [Outcome]), LOWER(TRIM([Parameters].[Parameter_search]))))' /></column>
+    <column caption='In this section and the search' datatype='boolean' name='[Calc_section]' role='dimension' type='nominal'><calculation class='tableau' formula='[Section] = [Parameters].[Parameter_section] AND (TRIM([Parameters].[Parameter_search]) = &#x27;&#x27; OR CONTAINS(LOWER(IFNULL([Section], &quot;&quot;) + &quot; &quot; + IFNULL([Item], &quot;&quot;) + &quot; &quot; + IFNULL([Detail], &quot;&quot;) + &quot; &quot; + IFNULL([Value], &quot;&quot;) + &quot; &quot; + IFNULL([Comparison], &quot;&quot;) + &quot; &quot; + IFNULL([Unit], &quot;&quot;) + &quot; &quot; + IFNULL([Outcome], &quot;&quot;)), LOWER(TRIM([Parameters].[Parameter_search]))))' /></column>
     <column caption='A comparison against chance' datatype='boolean' name='[Calc_gaps]' role='dimension' type='nominal'><calculation class='tableau' formula='LEFT([Section], 1) = &#x27;3&#x27;' /></column>
     <column caption='Blank' datatype='string' name='[Calc_ablank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
     <column caption='Details' datatype='string' name='[Calc_adetail]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Detail], &#x27;&#x27;)' /></column>
@@ -834,7 +834,7 @@
         <rows>[federated.0pearsen0values].[none:Calc_bar:nk]</rows>
         <cols>[federated.0pearsen0values].[sum:Value:qk]</cols>
       </table>
-      <simple-id uuid='{696F83DF-E328-490F-B13E-BDEB4356C7E9}' />
+      <simple-id uuid='{7BEF03EB-097A-4E04-BC16-91ADADEE787A}' />
     </worksheet>
     <worksheet name='Chart 02'>
       <layout-options>
@@ -953,7 +953,7 @@
         <rows>[federated.0pearsen0values].[none:Calc_bar:nk]</rows>
         <cols>[federated.0pearsen0values].[sum:Value:qk]</cols>
       </table>
-      <simple-id uuid='{92FC9FE6-87B4-46AD-B353-82F9F5FF060C}' />
+      <simple-id uuid='{EB171B14-1C8F-49AE-98F6-6FC7022B1E45}' />
     </worksheet>
     <worksheet name='Chart 03'>
       <layout-options>
@@ -1072,7 +1072,7 @@
         <rows>[federated.0pearsen0values].[none:Calc_bar:nk]</rows>
         <cols>[federated.0pearsen0values].[sum:Value:qk]</cols>
       </table>
-      <simple-id uuid='{CDD639D9-1471-4503-920D-D0A38EACD5AA}' />
+      <simple-id uuid='{F5C0C3B7-A532-4770-8F7D-F7AE970D68D9}' />
     </worksheet>
     <worksheet name='Business rule'>
       <layout-options>
@@ -1198,7 +1198,7 @@
         <rows></rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{79483523-A926-44EF-BF22-5753D128799C}' />
+      <simple-id uuid='{93517FFD-2FF1-4DE0-8DB5-55267AB6ABA5}' />
     </worksheet>
     <worksheet name='Economic interpretation'>
       <layout-options>
@@ -1317,7 +1317,7 @@
         <rows></rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{033CF31C-E5AA-4DF4-A05F-13C49C2B9686}' />
+      <simple-id uuid='{47A7AF60-2BF4-4E07-98E9-4940FF37CC6B}' />
     </worksheet>
     <worksheet name='Banking practice'>
       <layout-options>
@@ -1436,7 +1436,7 @@
         <rows></rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{381CFFD6-45CA-445C-8F70-4717CB214EE3}' />
+      <simple-id uuid='{78B5F037-690B-4A7C-B286-ECC4A6168786}' />
     </worksheet>
     <worksheet name='Limits'>
       <layout-options>
@@ -1555,7 +1555,7 @@
         <rows></rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{066C48DB-4E1F-430F-890E-09A3A1D81027}' />
+      <simple-id uuid='{2092C859-54FC-4CAD-8715-5ED0139A6E3B}' />
     </worksheet>
     <worksheet name='Rule table'>
       <layout-options>
@@ -1661,7 +1661,7 @@
         <rows>[federated.0pearsen0values].[none:Page number:ok] / [federated.0pearsen0values].[none:Feature group:nk] / [federated.0pearsen0values].[none:Rule: when:nk] / [federated.0pearsen0values].[none:Rule: then:nk] / [federated.0pearsen0values].[none:July test:nk] / [federated.0pearsen0values].[none:Baseline:nk] / [federated.0pearsen0values].[none:Confidence:nk]</rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{094A6FC9-B0AA-4A3B-A184-B14D1A525C5A}' />
+      <simple-id uuid='{26EDC64D-452A-470F-A5A1-4495EC8FCA38}' />
     </worksheet>
     <worksheet name='Search results'>
       <layout-options>
@@ -1724,7 +1724,7 @@
             <column datatype='string' name='[Rule: then]' role='dimension' type='nominal' />
             <column datatype='string' name='[July test]' role='dimension' type='nominal' />
             <column datatype='string' name='[Confidence]' role='dimension' type='nominal' />
-            <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Feature group] + &quot; &quot; + [Rule: when] + &quot; &quot; + [Rule: then] + &quot; &quot; + [July test] + &quot; &quot; + [Baseline] + &quot; &quot; + [Confidence] + &quot; &quot; + [Economic interpretation] + &quot; &quot; + [Banking practice] + &quot; &quot; + [Limits] + &quot; &quot; + [Chart title] + &quot; &quot; + [How to read] + &quot; &quot; + [Category] + &quot; &quot; + [Series]), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
+            <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='TRIM([Parameters].[Parameter_search]) = &#x27;&#x27; OR CONTAINS(LOWER(IFNULL([Feature group], &quot;&quot;) + &quot; &quot; + IFNULL([Rule: when], &quot;&quot;) + &quot; &quot; + IFNULL([Rule: then], &quot;&quot;) + &quot; &quot; + IFNULL([July test], &quot;&quot;) + &quot; &quot; + IFNULL([Baseline], &quot;&quot;) + &quot; &quot; + IFNULL([Confidence], &quot;&quot;) + &quot; &quot; + IFNULL([Economic interpretation], &quot;&quot;) + &quot; &quot; + IFNULL([Banking practice], &quot;&quot;) + &quot; &quot; + IFNULL([Limits], &quot;&quot;) + &quot; &quot; + IFNULL([Chart title], &quot;&quot;) + &quot; &quot; + IFNULL([How to read], &quot;&quot;) + &quot; &quot; + IFNULL([Category], &quot;&quot;) + &quot; &quot; + IFNULL([Series], &quot;&quot;) + &quot; &quot; + IFNULL([Value shown], &quot;&quot;)), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
             <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
             <column-instance column='[Calc_match]' derivation='None' name='[none:Calc_match:nk]' pivot='key' type='nominal' />
             <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
@@ -1763,7 +1763,7 @@
         <rows>[federated.0pearsen0values].[none:Page number:ok] / [federated.0pearsen0values].[none:Feature group:nk] / [federated.0pearsen0values].[none:Rule: then:nk] / [federated.0pearsen0values].[none:July test:nk] / [federated.0pearsen0values].[none:Confidence:nk]</rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{4CF54641-D9D1-4357-B5A4-2064E9FAF7DD}' />
+      <simple-id uuid='{26E48772-1D0C-418C-B51D-5E46D3AEEC02}' />
     </worksheet>
     <worksheet name='Matching values'>
       <layout-options>
@@ -1826,7 +1826,7 @@
             <column datatype='string' name='[Category]' role='dimension' type='nominal' />
             <column datatype='string' name='[Series]' role='dimension' type='nominal' />
             <column datatype='string' name='[Value shown]' role='dimension' type='nominal' />
-            <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='[Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Feature group] + &quot; &quot; + [Rule: when] + &quot; &quot; + [Rule: then] + &quot; &quot; + [July test] + &quot; &quot; + [Baseline] + &quot; &quot; + [Confidence] + &quot; &quot; + [Economic interpretation] + &quot; &quot; + [Banking practice] + &quot; &quot; + [Limits] + &quot; &quot; + [Chart title] + &quot; &quot; + [How to read] + &quot; &quot; + [Category] + &quot; &quot; + [Series]), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
+            <column caption='Matches the search' datatype='boolean' name='[Calc_match]' role='dimension' type='nominal'><calculation class='tableau' formula='TRIM([Parameters].[Parameter_search]) = &#x27;&#x27; OR CONTAINS(LOWER(IFNULL([Feature group], &quot;&quot;) + &quot; &quot; + IFNULL([Rule: when], &quot;&quot;) + &quot; &quot; + IFNULL([Rule: then], &quot;&quot;) + &quot; &quot; + IFNULL([July test], &quot;&quot;) + &quot; &quot; + IFNULL([Baseline], &quot;&quot;) + &quot; &quot; + IFNULL([Confidence], &quot;&quot;) + &quot; &quot; + IFNULL([Economic interpretation], &quot;&quot;) + &quot; &quot; + IFNULL([Banking practice], &quot;&quot;) + &quot; &quot; + IFNULL([Limits], &quot;&quot;) + &quot; &quot; + IFNULL([Chart title], &quot;&quot;) + &quot; &quot; + IFNULL([How to read], &quot;&quot;) + &quot; &quot; + IFNULL([Category], &quot;&quot;) + &quot; &quot; + IFNULL([Series], &quot;&quot;) + &quot; &quot; + IFNULL([Value shown], &quot;&quot;)), LOWER(TRIM([Parameters].[Parameter_search])))' /></column>
             <column caption='Blank' datatype='string' name='[Calc_blank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
             <column-instance column='[Calc_match]' derivation='None' name='[none:Calc_match:nk]' pivot='key' type='nominal' />
             <column-instance column='[Calc_blank]' derivation='None' name='[none:Calc_blank:nk]' pivot='key' type='nominal' />
@@ -1865,7 +1865,7 @@
         <rows>[federated.0pearsen0values].[none:Feature group:nk] / [federated.0pearsen0values].[none:Chart title:nk] / [federated.0pearsen0values].[none:Category:nk] / [federated.0pearsen0values].[none:Series:nk] / [federated.0pearsen0values].[none:Value shown:nk]</rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{A8EA9E99-4808-4ED0-9891-69D4AAEF7208}' />
+      <simple-id uuid='{077DC1FC-94C4-44C5-9D1A-027E17A447F4}' />
     </worksheet>
     <worksheet name='Audit table'>
       <layout-options>
@@ -1928,10 +1928,11 @@
             <column datatype='string' name='[Detail]' role='dimension' type='nominal' />
             <column datatype='string' name='[Value]' role='dimension' type='nominal' />
             <column datatype='string' name='[Comparison]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Unit]' role='dimension' type='nominal' />
             <column datatype='string' name='[Outcome]' role='dimension' type='nominal' />
             <column datatype='string' name='[Link]' role='dimension' type='nominal' />
             <column datatype='string' name='[Section]' role='dimension' type='nominal' />
-            <column caption='In this section and the search' datatype='boolean' name='[Calc_section]' role='dimension' type='nominal'><calculation class='tableau' formula='[Section] = [Parameters].[Parameter_section] AND ([Parameters].[Parameter_search] = &#x27;&#x27; OR CONTAINS(LOWER([Section] + &quot; &quot; + [Item] + &quot; &quot; + [Detail] + &quot; &quot; + [Value] + &quot; &quot; + [Comparison] + &quot; &quot; + [Outcome]), LOWER(TRIM([Parameters].[Parameter_search]))))' /></column>
+            <column caption='In this section and the search' datatype='boolean' name='[Calc_section]' role='dimension' type='nominal'><calculation class='tableau' formula='[Section] = [Parameters].[Parameter_section] AND (TRIM([Parameters].[Parameter_search]) = &#x27;&#x27; OR CONTAINS(LOWER(IFNULL([Section], &quot;&quot;) + &quot; &quot; + IFNULL([Item], &quot;&quot;) + &quot; &quot; + IFNULL([Detail], &quot;&quot;) + &quot; &quot; + IFNULL([Value], &quot;&quot;) + &quot; &quot; + IFNULL([Comparison], &quot;&quot;) + &quot; &quot; + IFNULL([Unit], &quot;&quot;) + &quot; &quot; + IFNULL([Outcome], &quot;&quot;)), LOWER(TRIM([Parameters].[Parameter_search]))))' /></column>
             <column caption='Blank' datatype='string' name='[Calc_ablank]' role='dimension' type='nominal'><calculation class='tableau' formula='&#x27; &#x27;' /></column>
             <column caption='Details' datatype='string' name='[Calc_adetail]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Detail], &#x27;&#x27;)' /></column>
             <column caption='Result' datatype='string' name='[Calc_avalue]' role='dimension' type='nominal'><calculation class='tableau' formula='IFNULL([Value], &#x27;&#x27;)' /></column>
@@ -1978,14 +1979,14 @@
         <rows>[federated.0pearsen0audit].[none:Order:ok] / [federated.0pearsen0audit].[none:Item:nk] / [federated.0pearsen0audit].[none:Calc_adetail:nk] / [federated.0pearsen0audit].[none:Calc_avalue:nk] / [federated.0pearsen0audit].[none:Calc_acomp:nk] / [federated.0pearsen0audit].[none:Outcome:nk] / [federated.0pearsen0audit].[none:Calc_alink:nk]</rows>
         <cols></cols>
       </table>
-      <simple-id uuid='{A7A84FC8-4E51-4E1C-A33F-3CE8B1B1965D}' />
+      <simple-id uuid='{41D54358-82E2-4BBF-9199-02C81BD19956}' />
     </worksheet>
     <worksheet name='Gaps against chance'>
       <layout-options>
         <title>
           <formatted-text>
             <run bold='true' fontcolor='#0E2A47' fontsize='14'>Largest gap of three rebuilds in each of the 44 comparisons</run>
-            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;Percentage points (total variation). Hover a bar for the gap that chance alone gives.</run>
+            <run fontcolor='#5B6B7F' fontsize='10'>Æ&#10;Percentage points. Hover for the measure and the chance benchmark.</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -2087,7 +2088,7 @@
         <rows>[federated.0pearsen0audit].[none:Item:nk]</rows>
         <cols>[federated.0pearsen0audit].[sum:Number:qk]</cols>
       </table>
-      <simple-id uuid='{02113C79-A1F5-4C3F-A52B-A2347C67835A}' />
+      <simple-id uuid='{649A8141-B25B-462B-9613-78C12CE81CE3}' />
     </worksheet>
   </worksheets>
   <dashboards>
@@ -2101,7 +2102,7 @@
           <zone h='33333' w='94000' x='3000' y='9111' id='4' name='Search results' show-title='true' />
           <zone h='54444' w='94000' x='3000' y='43555' id='5' name='Matching values' show-title='true' />
       </zones>
-      <simple-id uuid='{60CF76DC-B921-4151-BCEC-0F28D93AB781}' />
+      <simple-id uuid='{5635AF38-7025-42B0-97B0-9FADD0928992}' />
     </dashboard>
     <dashboard name='Explorer'>
       <style />
@@ -2118,7 +2119,7 @@
           <zone h='15555' w='30875' x='34562' y='83111' id='9' name='Banking practice' show-title='true' />
           <zone h='15555' w='30875' x='66125' y='83111' id='10' name='Limits' show-title='true' />
       </zones>
-      <simple-id uuid='{FA9AFB28-DECE-406C-806F-57233D75B2EB}' />
+      <simple-id uuid='{170454EF-3288-4C00-8F86-E2A47FBFB6DF}' />
     </dashboard>
     <dashboard name='Rule lookup'>
       <style />
@@ -2129,7 +2130,7 @@
           <zone h='6222' w='23250' x='73750' y='1777' id='3' mode='compact' param='[Parameters].[Parameter_conf]' type-v2='paramctrl' />
           <zone h='88888' w='94000' x='3000' y='9111' id='4' name='Rule table' show-title='true' />
       </zones>
-      <simple-id uuid='{09539A8A-5B7B-4803-990B-FB10499F36EE}' />
+      <simple-id uuid='{F148858B-AAB1-41EB-842F-F04443AE13E4}' />
     </dashboard>
     <dashboard name='Audit'>
       <style />
@@ -2142,7 +2143,7 @@
           <zone h='88888' w='56250' x='3000' y='9111' id='5' name='Audit table' show-title='true' />
           <zone h='88888' w='37125' x='59875' y='9111' id='6' name='Gaps against chance' show-title='true' />
       </zones>
-      <simple-id uuid='{5C0CFF74-A6FB-4780-B950-780E70D551C6}' />
+      <simple-id uuid='{9E39A3B1-9331-45F0-8734-2FF46A311288}' />
     </dashboard>
   </dashboards>
   <windows source-height='30'>
@@ -2167,7 +2168,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{26899E31-89D3-41A0-B014-AAC6C75424FE}' />
+      <simple-id uuid='{08CF0103-244F-4D40-B594-ACB0582B62FC}' />
     </window>
     <window class='worksheet' name='Matching values'>
       <cards>
@@ -2190,7 +2191,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{4BC3A17B-D0E5-44E9-846F-926F98248DEF}' />
+      <simple-id uuid='{BAA3BDBA-7E4F-48BA-9459-60E3D48F0E9F}' />
     </window>
     <window class='worksheet' name='Business rule'>
       <cards>
@@ -2213,7 +2214,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{E5B4C11E-9BC9-43CC-9FCE-A4C3DABC2293}' />
+      <simple-id uuid='{50BA3804-9303-4FCE-AAED-087CF6358100}' />
     </window>
     <window class='worksheet' name='Chart 01'>
       <cards>
@@ -2236,7 +2237,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{713A04CF-B81A-47C9-8875-780379C06E30}' />
+      <simple-id uuid='{14B5170A-4F7B-46DA-B2A4-91CF11EA8243}' />
     </window>
     <window class='worksheet' name='Chart 02'>
       <cards>
@@ -2259,7 +2260,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{464E1F76-CFA8-4863-B4EE-912FC5BB7C8B}' />
+      <simple-id uuid='{96044F12-D93F-431B-BE0B-752DCD30771E}' />
     </window>
     <window class='worksheet' name='Chart 03'>
       <cards>
@@ -2282,7 +2283,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{E497C457-89E7-4030-826F-EC942712E9B0}' />
+      <simple-id uuid='{778A3322-D02E-4DDD-9F6C-456FB6DB6D8D}' />
     </window>
     <window class='worksheet' name='Economic interpretation'>
       <cards>
@@ -2305,7 +2306,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{713A949B-6A01-4167-BAD5-570E4BFF0846}' />
+      <simple-id uuid='{9BA3E784-ED7B-42D8-B7CE-169DAA98C9DB}' />
     </window>
     <window class='worksheet' name='Banking practice'>
       <cards>
@@ -2328,7 +2329,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{9BF69018-4507-4621-8A05-A86261A1DEDA}' />
+      <simple-id uuid='{75F327E6-897B-4CD4-98E7-58A62025F1AB}' />
     </window>
     <window class='worksheet' name='Limits'>
       <cards>
@@ -2351,7 +2352,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{68AAB2D6-6655-4137-A9FA-FB3E27D081E4}' />
+      <simple-id uuid='{15E08C49-3090-4091-B93D-C10FDFD01C1F}' />
     </window>
     <window class='worksheet' name='Rule table'>
       <cards>
@@ -2374,7 +2375,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{E38DEBE2-6766-4CB0-AF66-1BD3A130F08D}' />
+      <simple-id uuid='{31B74054-4B51-4AEA-8B86-51D7B6F5057A}' />
     </window>
     <window class='worksheet' name='Audit table'>
       <cards>
@@ -2397,7 +2398,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{A2BB2C87-52CF-4330-8C4A-51EA4D23DE66}' />
+      <simple-id uuid='{1260E969-41C2-41CB-A495-2B0364C37433}' />
     </window>
     <window class='worksheet' name='Gaps against chance'>
       <cards>
@@ -2420,7 +2421,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{D3A4FCD6-7148-4C93-8CFA-4339F493FE7F}' />
+      <simple-id uuid='{C84760FE-BDAE-47EF-AEC2-0916E21BDE89}' />
     </window>
     <window class='dashboard' maximized='true' name='Search'>
       <viewpoints>
@@ -2432,7 +2433,7 @@
         </viewpoint>
       </viewpoints>
       <active id='-1' />
-      <simple-id uuid='{2A60180E-572E-4BC8-94A5-D26BBE7422BF}' />
+      <simple-id uuid='{59C5B90F-C30C-4196-8CA6-508A53B9E878}' />
     </window>
     <window class='dashboard' name='Explorer'>
       <viewpoints>
@@ -2446,7 +2447,7 @@
           <zoom type='entire-view' />
         </viewpoint>
         <viewpoint name='Chart 03'>
-          <zoom type='entire-view' />
+          <zoom type='fit-width' />
         </viewpoint>
         <viewpoint name='Economic interpretation'>
           <zoom type='entire-view' />
@@ -2459,7 +2460,7 @@
         </viewpoint>
       </viewpoints>
       <active id='-1' />
-      <simple-id uuid='{D02B9C14-041F-4BE9-AD4F-9824AF7E3A99}' />
+      <simple-id uuid='{51343622-BE55-4B1F-8E08-9045C0D00B65}' />
     </window>
     <window class='dashboard' name='Rule lookup'>
       <viewpoints>
@@ -2468,7 +2469,7 @@
         </viewpoint>
       </viewpoints>
       <active id='-1' />
-      <simple-id uuid='{0DEFB41D-0CBF-46E0-BE9A-D0AB6268B1EB}' />
+      <simple-id uuid='{38661C34-D590-4078-B1A3-436218D44C3D}' />
     </window>
     <window class='dashboard' name='Audit'>
       <viewpoints>
@@ -2480,7 +2481,7 @@
         </viewpoint>
       </viewpoints>
       <active id='-1' />
-      <simple-id uuid='{5611D03D-8619-421D-B6E7-5F8C327C0CDC}' />
+      <simple-id uuid='{1F96FCA1-EC9F-45CE-9102-904FEBCB1B8F}' />
     </window>
   </windows>
 </workbook>

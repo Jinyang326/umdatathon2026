@@ -35,6 +35,8 @@ beneficiary text (`PEARSEN_CSV`) and keeps a working copy outside the repository
 | `p5b_report.py` | P5b | The second receiver repair against version 10, as `p5_report.py` |
 | `p5b_receiver_repair/` | P5b | The second repair, which did not pass: code and patch |
 | `receiver_history/` | RH | Receiver country from earlier addresses (run by Codex), which did not pass: code, patch and report script |
+| `recovery_followup.py` | Exploratory | Test `currency`, `receivers` or `covered` with observed routes or beneficiary banks supplied |
+| `recovery_pair_occupancy.py` | Exploratory | Match new-pair counts across the payment file and V10 seeds. Estimate new pairs and one-offs from earlier frequencies at a supplied volume |
 
 Run from this folder with the project's Python, for example `../../.venv/bin/python t6_currency_against_chance.py`.
 `generated_checks.py` takes an output name and one `label=folder` for each generated file.

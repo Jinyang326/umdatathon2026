@@ -1,0 +1,54 @@
+{
+  "June": {
+    "all": {
+      "payments": 4047382,
+      "receiver_absent_from_bank_history": 1103728,
+      "bank_top1": 684786,
+      "context_top1": 667464,
+      "bank_top10": 1676459,
+      "context_top10": 1611707
+    },
+    "new to sender": {
+      "payments": 3419368,
+      "receiver_absent_from_bank_history": 1099194,
+      "bank_top1": 475806,
+      "context_top1": 452992,
+      "bank_top10": 1279352,
+      "context_top10": 1158830
+    },
+    "repeat payee": {
+      "payments": 628014,
+      "receiver_absent_from_bank_history": 4534,
+      "bank_top1": 208980,
+      "context_top1": 214472,
+      "bank_top10": 397107,
+      "context_top10": 452877
+    }
+  },
+  "July": {
+    "all": {
+      "payments": 2897152,
+      "receiver_absent_from_bank_history": 659367,
+      "bank_top1": 492638,
+      "context_top1": 485387,
+      "bank_top10": 1208495,
+      "context_top10": 1193207
+    },
+    "new to sender": {
+      "payments": 2285182,
+      "receiver_absent_from_bank_history": 655252,
+      "bank_top1": 303025,
+      "context_top1": 291251,
+      "bank_top10": 836299,
+      "context_top10": 770265
+    },
+    "repeat payee": {
+      "payments": 611970,
+      "receiver_absent_from_bank_history": 4115,
+      "bank_top1": 189613,
+      "context_top1": 194136,
+      "bank_top10": 372196,
+      "context_top10": 422942
+    }
+  }
+}

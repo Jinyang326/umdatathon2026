@@ -11,14 +11,22 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / 'outputs' / 'final_round_20261128'
 READ = {}
 
 
 def load(name):
-    raw = (RESULTS / f'{name}.json').read_bytes()
-    READ[f'outputs/final_round_20261128/{name}.json'] = hashlib.sha256(raw).hexdigest()
+    path = f'outputs/final_round_20261128/{name}.json'
+    raw = read_source(path)
+    READ[path] = hashlib.sha256(raw).hexdigest()
     return json.loads(raw)
+
+
+if 'read_source' not in globals():
+    def read_source(path):
+        return (ROOT / path).read_bytes()
+
+    def has_source(path):
+        return (ROOT / path).is_file()
 
 
 def pct(x, digits=1):
@@ -125,7 +133,7 @@ CHANGES = [
      f"{pct(t4['receiver_accounts_with_two_or_more_payments']['same_text_every_time_pct_of_accounts'], 2)} of repeated receiver accounts.",
      'Confirmed', 'T4, T9'),
     ('R003', 'Routing', 'With three or more banks, the first and the last bank together decide whether a payment is Covered or Indirect.',
-     f"Adds: for a new bank pair, only the start bank's earlier Covered share tells anything (July: {pct(bands['below 2%']['covered_pct'], 2)} Covered below 2%, "
+     f"Adds: the start bank's earlier Covered share helps rank new bank pairs (July: {pct(bands['below 2%']['covered_pct'], 2)} Covered below 2%, "
      f"{pct(bands['15% or more']['covered_pct'], 2)} at 15% or more). A direct link between the two banks raises the chance "
      f"({pct(direct['covered_with_pct'], 2)} against {pct(direct['covered_without_pct'], 2)} in July). Inputs known before a pair's first payment rank new pairs "
      f"better (area under the curve {auc1:.2f} against {auc0:.2f}), with no exact rule (P2).",
@@ -145,6 +153,33 @@ CHANGES = [
      f"receiver in a rebuild, but four receiver-country comparisons get worse by up to {p5['pass_mark']['largest_rise_points']:.2f} points (P5, not adopted).",
      'Clearer limit', 'T1, T9, P5'),
 ]
+
+RECOVERY = []
+if has_source('outputs/final_round_20261128/recovery_pair_occupancy.json'):
+    occupancy = load('recovery_pair_occupancy')
+    pairs = occupancy['source_projections']['July']
+    receivers = occupancy['source_receiver_link_projections']['July']
+    covered = load('recovery_followup_covered')
+    currency = load('recovery_followup_currency')['July']['log_loss']
+    ranking = load('recovery_followup_receivers')['July']['all']
+    base, first_route = covered['earlier endpoint information'], covered['earlier information and first route']
+    RECOVERY = [
+        ('New bank pairs', f"Earlier frequencies estimate {pairs['estimated_new_pairs']:,} new July pairs, "
+         f"against {pairs['actual_new_pairs']:,} in the file on routes of at least three banks.",
+         'The Good–Toulmin estimate uses the observed July volume. The original endpoint choices remain open.'),
+        ('New bank–receiver links', f"Earlier frequencies estimate {receivers['estimated_new_pairs']:,} July links "
+         f"on unlabelled payments, against {receivers['actual_new_pairs']:,} in the file. "
+         f"Ranking by the sender's country reduced top-pick accuracy from {ranking['bank_top1'] / ranking['payments']:.2%} "
+         f"to {ranking['context_top1'] / ranking['payments']:.2%}.",
+         'The count uses the observed July volume. Individual receiver choice remains open.'),
+        ('Covered on new bank pairs', f"Adding the first observed route improves July AUC from {base['auc_july']:.3f} "
+         f"to {first_route['auc_july']:.3f}. {first_route['top_group_precision']:.1%} of the "
+         f"{covered['july_covered']:,} top-ranked new pairs were Covered.",
+         'This is a conditional ranking on a supplied route.'),
+        ('Switching payment currency', f"Adding route composition lowers July log loss from "
+         f"{currency['country and bank count']:.4f} to {currency['country and route composition']:.4f}.",
+         'Individual currency switches remain open.'),
+    ]
 
 lines = [
     '# Business-rule map: changes from the final-round tests',
@@ -173,6 +208,10 @@ lines = [
     f"A third (receiver history, run by Codex), which reads each receiver's country from its earlier addresses, reached {min(s3_rh):.2f}% to {max(s3_rh):.2f}% "
     f"with the same four comparisons worse by up to {rh_worse:.2f} points. Version 10 stays.",
     '',
+    *(['## Statistical recovery follow-up', '',
+       'These estimates use earlier payment frequencies and a published statistical method. Banking practice is discussed separately below.',
+       '', *[f'- **{title}.** {result} {limit}' for title, result, limit in RECOVERY],
+       '', '[Reproducible tests and limits](../reviews/recovery_followup_20261129.md).', ''] if RECOVERY else []),
     '## Where the file differs from reality',
     '',
     '- In the United States, clocks move one hour forward from the second Sunday of March to the first Sunday of November '
@@ -201,5 +240,6 @@ lines = [
     *[f'| `{p}` | `{h}` |' for p, h in sorted(READ.items())],
     '',
 ]
-(Path(__file__).resolve().parent / 'FINAL_ROUND_CHANGES.md').write_text('\n'.join(lines))
-print('\n'.join(lines[:16]))
+if __name__ == '__main__':
+    (Path(__file__).resolve().parent / 'FINAL_ROUND_CHANGES.md').write_text('\n'.join(lines), encoding='utf-8')
+    print('\n'.join(lines[:16]))

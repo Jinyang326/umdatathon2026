@@ -14,6 +14,8 @@ Needs pypdf, pdfplumber, pypdfium2, Pillow and reportlab (font widths for line w
 from pathlib import Path
 from io import BytesIO
 import argparse, hashlib, html, json, re, shutil, statistics, subprocess
+from runpy import run_path
+from types import SimpleNamespace
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +29,9 @@ SLIDES15_PDF = 'slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf'     # the 15-
 BACKUP_PDF = 'slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf'
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--commit', default=DEFAULT_COMMIT)
+revision = parser.add_mutually_exclusive_group()
+revision.add_argument('--commit', default=DEFAULT_COMMIT)
+revision.add_argument('--worktree', action='store_true', help='read and fingerprint local source files')
 parser.add_argument('--pdf', action='store_true', help='also write the PNG and the PDF of the picture (rsvg-convert)')
 args = parser.parse_args()
 COMMIT = subprocess.check_output(['git', 'rev-parse', args.commit], cwd=ROOT, text=True).strip()
@@ -35,11 +39,13 @@ SOURCES = {}
 
 
 def url(path):
-    return f'{BASE}/blob/{COMMIT}/{quote(path, safe="/")}'
+    quoted = quote(path, safe='/')
+    return quoted if args.worktree else f'{BASE}/blob/{COMMIT}/{quoted}'
 
 
 def read(path):
-    raw = subprocess.check_output(['git', 'show', f'{COMMIT}:{path}'], cwd=ROOT)
+    raw = ((ROOT / path).read_bytes() if args.worktree else
+           subprocess.check_output(['git', 'show', f'{COMMIT}:{path}'], cwd=ROOT))
     SOURCES[path] = dict(path=path, sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), url=url(path))
     return raw
 
@@ -52,6 +58,13 @@ def source(path):
     if path not in SOURCES:
         read(path)
     return SOURCES[path]
+
+
+def has_source(path):
+    if args.worktree:
+        return (ROOT / path).is_file()
+    return subprocess.run(['git', 'cat-file', '-e', f'{COMMIT}:{path}'], cwd=ROOT,
+                          stderr=subprocess.DEVNULL).returncode == 0
 
 
 # ------------------------------------------------------------------ evidence read at the pinned commit
@@ -312,10 +325,8 @@ rule('R022', 'Weekly totals near round targets', 'Fitted mechanism',
 assert sum(weekly['targets']) == weekly['targets_sum'] == 10_000_000 and len(weekly['targets']) == 13
 RULES.sort(key=lambda r: r['id'])
 R = {r['id']: r for r in RULES}
-import sys, contextlib, io
-sys.path.insert(0, str(OUT))
-with contextlib.redirect_stdout(io.StringIO()):
-    import final_round as FRT
+FRT = SimpleNamespace(**run_path(str(OUT / 'final_round.py'),
+                                init_globals={'read_source': read, 'has_source': has_source}))
 FINAL = {}
 for ids, group, before, after, change, test in FRT.CHANGES:
     key = ids.split(',')[0].strip()
@@ -323,6 +334,14 @@ for ids, group, before, after, change, test in FRT.CHANGES:
 for k, v in FINAL.items():
     if k in R:
         R[k]['final_round'] = f"{v['change']} ({v['test']}): {v['after']}"
+if FRT.RECOVERY:
+    recovery_source = source('reviews/recovery_followup_20261129.md')
+    in_submission(f'{FRT.pairs["estimated_new_pairs"]:,}', f'{FRT.receivers["estimated_new_pairs"]:,}',
+                  f'{FRT.first_route["auc_july"]:.3f}', f'{FRT.currency["country and route composition"]:.4f}')
+    for rule_id, entry in zip(('R003', 'R018'), FRT.RECOVERY[2:]):
+        _, evidence, limit = entry
+        R[rule_id]['final_round'] += f' Follow-up. {evidence} {limit}'
+        R[rule_id]['sources'].append(recovery_source)
 assert set(FINAL) == {'R013', 'R018', 'R014', 'R012', 'R003', 'R006', 'R015', 'Step 11'}, set(FINAL)
 assert len(RULES) == 21 and set(R) == {f'R{i:03d}' for i in range(1, 23)} - {'R021'}
 assert sorted({x for g in GROUPS for x in g['rules']}) == sorted(R), 'every rule belongs to a group'
@@ -639,7 +658,10 @@ lx = X0
 for label, color, text in legend:
     svg.append(f'<text x="{lx}" y="{ly}" font-family="{FONT}" font-size="14.5" fill="{GREY}"><tspan font-weight="700" fill="{color}">{label}</tspan> {html.escape(text)}</text>')
     lx += width(label + ' ' + text, 14.5) + 44
-svg.append(t(X0, ly + 28, 'Dashed box: not recovered. The generator draws the payee from fitted shares, which is where the rebuild differs most from the file.', 14.5))
+receiver_note = 'The dashed step draws the payee from fitted shares. Individual payees remain open.'
+if FRT.RECOVERY:
+    receiver_note += ' The follow-up estimates new bank and receiver links from their earlier frequencies.'
+svg.append(t(X0, ly + 28, receiver_note, 14.5))
 svg.append(t(X0, ly + 52, STEP_NOTE, 14.5))
 svg.append(t(X0, ly + 76, f'Source: GitHub {COMMIT[:7]}, generator code (synthetic_generator.py and its modules) and outputs/generation_v10. {DATE}.', 13, GREY))
 assert ly + 76 <= H - 12
@@ -667,25 +689,27 @@ MERMAID = '\n'.join(mermaid)
 (OUT / 'map.mmd').write_text(MERMAID, encoding='utf-8')
 
 # ------------------------------------------------------------------ registers
-payload = dict(title='Business-rule map', date=DATE, commit=COMMIT, commit_url=f'{BASE}/commit/{COMMIT}',
+source_mode = 'worktree' if args.worktree else 'commit'
+payload = dict(title='Business-rule map', date=DATE, commit=COMMIT, commit_url=f'{BASE}/commit/{COMMIT}', source_mode=source_mode,
                source_population=10_000_000, groups=GROUPS, rules=RULES, steps=STEPS, step_note=STEP_NOTE, links=LINKS,
                rebuild=REBUILD, open=OPEN, followups=FOLLOWUPS, notes=NOTES, pages=PAGES, slides=SLIDE_TITLES,
                dashboard_pdf=url(DASHBOARD_PDF), slides_pdf=url(SLIDES_PDF), slides15_pdf=url(SLIDES15_PDF), backup_pdf=url(BACKUP_PDF),
-               slides15=SHORT_TITLES, backup=BACKUP_TITLES, final_round=list(FINAL.values()),
-               scope='Built from committed notebooks, aggregate outputs, the final-round test outputs, the generator code, the dashboard PDF and the slide decks; no payment data is read. '
+               slides15=SHORT_TITLES, backup=BACKUP_TITLES, final_round=list(FINAL.values()), recovery=FRT.RECOVERY,
+               recovery_url=url('reviews/recovery_followup_20261129.md') if FRT.RECOVERY else None,
+               scope='Built from notebooks, aggregate outputs, the final-round test outputs, the generator code, the dashboard PDF and the slide decks. No payment data is read. '
                      'Arrows show the order in which the generator builds a payment, not a recovered copy of the original program.',
                sources=sorted(SOURCES.values(), key=lambda s: s['path']))
 (OUT / 'rules.json').write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 (OUT / 'relationships.json').write_text(json.dumps(dict(steps=[dict(n=s['n'], title=s['title'], uses=s['uses']) for s in STEPS], links=LINKS), indent=2) + '\n')
-(OUT / 'source_manifest.json').write_text(json.dumps(dict(commit=COMMIT, files=payload['sources']), indent=2) + '\n')
+(OUT / 'source_manifest.json').write_text(json.dumps(dict(commit=COMMIT, source_mode=source_mode, files=payload['sources']), indent=2) + '\n')
 
 # ------------------------------------------------------------------ BUSINESS_RULE_MAP.md
 gt = lambda ids: ', '.join(G[g]['title'] for g in ids)
 md = [f'# Business-rule map', '',
       'How version 10 of the generator builds a payment from the 21 recovered rules, what the final-round tests changed, and where each rule is shown in the '
       'final-round dashboards, the 20-slide deck and the 15-slide deck.', '',
-      f'Snapshot: [{COMMIT[:7]}]({BASE}/commit/{COMMIT}), {DATE}. Built from the rule notebooks, aggregate outputs, the final-round test outputs, the generator code, the dashboard PDF '
-      f'and the slide decks at that commit. The map as submitted on 19 November 2026 is at [cbaeda1]({BASE}/blob/cbaeda1b68e57d1a2221f0d27b0e51e3d15d72c1/BUSINESS_RULE_MAP.md); '
+      f'{"Working tree based on" if args.worktree else "Snapshot"} [{COMMIT[:7]}]({BASE}/commit/{COMMIT}), {DATE}. The source manifest records the fingerprints of the files used. '
+      f'The map as submitted on 19 November 2026 is at [cbaeda1]({BASE}/blob/cbaeda1b68e57d1a2221f0d27b0e51e3d15d72c1/BUSINESS_RULE_MAP.md). '
       '[FINAL_ROUND_CHANGES.md](business_rule_map/FINAL_ROUND_CHANGES.md) sets each changed statement beside the submitted one '
       f'(fingerprints in [`source_manifest.json`](business_rule_map/source_manifest.json)). No payment data is read.', '',
       '[Interactive map](business_rule_map/index.html) · [Picture (PNG)](business_rule_map/business_rule_map.png) · [SVG](business_rule_map/business_rule_map.svg) · '
@@ -721,6 +745,11 @@ md += ['', 'R021 is not a rule: it is the check of currency along the route and 
        '[results](reviews/final_round_results_20261128.md)). The generator stays at version 10: the two receiver repairs did not pass their cards.', '',
        '| Rule | Group | After the final-round tests | Change | Test |', '| --- | --- | --- | --- | --- |']
 md += [f'| {v["rule"]} | {v["group"]} | {v["after"]} | {v["change"]} | {v["test"]} |' for v in FINAL.values()]
+if FRT.RECOVERY:
+    md += ['', '## Statistical recovery follow-up', '',
+           'The count estimates apply Good–Toulmin to pre-July frequencies at the observed July volume. They are aggregate benchmarks for Steps 1 and 11.',
+           '', *[f'- **{title}.** {result} {limit}' for title, result, limit in FRT.RECOVERY],
+           '', '[Test methods and data provenance](reviews/recovery_followup_20261129.md).']
 md += ['',
        '## Feature groups', '',
        '| Group | Rules | July result | Baseline | Dashboard headline | Page | Slide (20-slide deck) | Slide (15-slide deck) |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
@@ -768,8 +797,8 @@ for r in RULES:
            *([f'- Final round: {r["final_round"]}'] if r.get('final_round') else []),
            '- Sources: ' + ', '.join(f'[{s["path"]}]({s["url"]})' for s in r['sources']), '']
 md += ['## Rebuilding', '',
-       f'`python business_rule_map/build.py --pdf` rebuilds every file of the map from the current commit (`--commit` to choose another). '
-       'It reads tracked files with `git show`, records their SHA-256 values and stops if a number it quotes is missing from the dashboard PDF or the 20-slide deck. '
+       '`python business_rule_map/build.py --pdf` rebuilds from the current commit. Use `--commit` to choose another snapshot or `--worktree` to read local files. '
+       'The build records SHA-256 values and checks the dashboard PDF and 20-slide deck against the quoted numbers. '
        'See [business_rule_map/README.md](business_rule_map/README.md).', '']
 (ROOT / 'BUSINESS_RULE_MAP.md').write_text('\n'.join(md), encoding='utf-8')
 
@@ -781,10 +810,14 @@ data = json.dumps(dict(payload, svg=SVG), ensure_ascii=False).replace('</', '<\\
 # ------------------------------------------------------------------ PNG and PDF of the picture
 if args.pdf:
     tool = shutil.which('rsvg-convert')
-    assert tool, 'rsvg-convert is needed for --pdf (librsvg)'
     (OUT / 'output/pdf').mkdir(parents=True, exist_ok=True)
-    subprocess.run([tool, '-f', 'png', '-z', '1.25', '-o', str(OUT / 'business_rule_map.png'), str(OUT / 'business_rule_map.svg')], check=True)
-    subprocess.run([tool, '-f', 'pdf', '-o', str(OUT / 'output/pdf/business_rule_map.pdf'), str(OUT / 'business_rule_map.svg')], check=True)
+    if tool:
+        subprocess.run([tool, '-f', 'png', '-z', '1.25', '-o', str(OUT / 'business_rule_map.png'), str(OUT / 'business_rule_map.svg')], check=True)
+        subprocess.run([tool, '-f', 'pdf', '-o', str(OUT / 'output/pdf/business_rule_map.pdf'), str(OUT / 'business_rule_map.svg')], check=True)
+    else:
+        import cairosvg
+        cairosvg.svg2png(bytestring=SVG.encode(), scale=1.25, write_to=str(OUT / 'business_rule_map.png'))
+        cairosvg.svg2pdf(bytestring=SVG.encode(), write_to=str(OUT / 'output/pdf/business_rule_map.pdf'))
 
 print('box heights', HEIGHTS)
 print(json.dumps(dict(commit=COMMIT[:7], rules=len(RULES), groups=len(GROUPS), steps=len(STEPS), links=len(LINKS),

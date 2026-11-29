@@ -7,8 +7,8 @@ The map as submitted on 19 November 2026 is at commit `cbaeda1`. The GitHub-read
 
 Open `index.html` in a browser. It has four parts: the picture of the 13 generator steps (select a step to see
 its rules, what it takes from earlier steps, the code and the dashboard page and slide), the 21 rules with
-their cards, the 11 dashboard pages and 20 slides, and the rebuild results, open questions and
-follow-up checks.
+their cards, the 11 dashboard pages and 20 slides, and the rebuild results, statistical recovery follow-up and
+open questions.
 
 | File | Content |
 |---|---|
@@ -22,13 +22,14 @@ follow-up checks.
 | `source_manifest.json` | Commit, path, size and SHA-256 of every file read |
 | `build.py`, `template.html` | The builder and the page template |
 
-Rebuild (needs pypdf, pdfplumber, pypdfium2, Pillow, reportlab, and `rsvg-convert` from librsvg for `--pdf`):
+Rebuild using pypdf, pdfplumber, pypdfium2, Pillow and reportlab. For `--pdf`, use `rsvg-convert` from librsvg or CairoSVG.
 
 ```bash
 python business_rule_map/build.py --pdf
 ```
 
-The builder reads tracked files at the current commit (`DEFAULT_COMMIT` is `HEAD`) with `git show` (use `--commit` to
-choose another), never the payment file, a fitted model or generated payments. It stops if a step box
+The builder uses `git show` to read the current commit. Use `--commit` to choose another commit or
+`--worktree` to include local revisions and rebuilt PDFs. The source manifest records the mode and each
+input's fingerprint. The inputs are aggregate outputs, code, notebooks and presentation files. It stops if a step box
 overflows, if a rule has no group or step, or if a number it quotes from the submission is missing from the
 dashboard PDF or the 20-slide deck. The rule wording is written in `build.py`; the final-round changes come from `final_round.py`.

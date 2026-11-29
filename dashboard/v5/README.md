@@ -28,3 +28,7 @@ python build_dashboards.py
 - Page 7: the card study (70% of manual credit card repayments below the full balance are round; Sakaguchi et al., 2020) replaces the red-flag sentence.
 - Page 8: the Saudi Eid al-Adha bank holiday (test H1) replaces the Fedwire note.
 - Page 10: account replacement victims drawn in proportion to their payments (test P4, Kolmogorov-Smirnov distance 0.057 against 0.061).
+
+The [recovery follow-up](../../reviews/recovery_followup_20261129.md) also updates pages 1, 3 and 5.
+Pages 1 and 3 give the Good–Toulmin count estimates at the observed July volume. Page 3 states the Covered
+ranking gain when the first route is supplied. Page 5 gives the conditional currency-switch comparison.

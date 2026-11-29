@@ -358,3 +358,27 @@ SHA-256 value begins `76d23791`.
   from its addresses before July gives 14.90% to 15.01% for the busiest receiver and matches both address measures,
   but the same four comparisons get worse by up to 2.04 points and payees repeat too often (26.3% against 21.3%).
   The card was committed with its results. Code: [scripts/final_round_20261128/receiver_history/](scripts/final_round_20261128/receiver_history/).
+
+### Statistical targets for a future generator
+
+The [recovery follow-up](reviews/recovery_followup_20261129.md) uses the **Good–Toulmin estimator** from
+published statistics. The input is how often each pair or link appears in this file before the test window.
+The estimate also takes the observed number of later payments as input. The count is evidence about this
+synthetic file and can calibrate a draw at a given volume.
+
+| July comparison | Estimated from earlier counts | In the file |
+| --- | ---: | ---: |
+| New endpoint pairs on routes with three or more banks | 95,956 | 95,890 |
+| Of those pairs, used once in July | 85,974 | 85,902 |
+| New bank–receiver links on unlabelled payments | 634,147 | 633,762 |
+
+V10 has 40,995–41,489 new July endpoint pairs at comparable route-length volumes. About 99% of the
+missing pairs are single-use pairs. The next candidate needs wider endpoint support, with distinct treatment of
+recurring pairs and pairs that appear once. A receiver candidate also needs to separate the creation of new
+bank–receiver links from the selection of returning payees. Check both against the saved V10 seeds and evaluate
+country shares, receiver concentration and returning payees together.
+
+Other follow-up results apply **given the observed route**. The first route raises Covered AUC on new pairs
+from 0.831 to 0.843. Route composition improves July currency-switch log loss from 0.2308 to 0.2293.
+Actual endpoint, payee and currency-switch choices remain open. V10 is the released benchmark. The count and
+ranking tests are recorded separately from its end-to-end generated results.

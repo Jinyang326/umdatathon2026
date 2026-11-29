@@ -1,7 +1,4 @@
-"""Version 4 slides: the story slide (the rules together) and four group slides (Routing, Currency, Amounts, Duration); slides_more.py builds the full deck.
-No speaker notes: everything a judge needs is on the slide. Two native evidence charts per group slide (methodology is 65% of the slide score);
-the business picture is one small strip inside "Our reading". Frame colours of the version 3 deck (archive/slides_v3_20261117/build.py); data colours as on the dashboards.
-pages.py is imported for the numbers (and rebuilds its dashboard pages)."""
+"""Feature slides and chart functions shared by the full deck and compact pitch."""
 import math
 from pptx.chart.data import XyChartData
 from pptx.enum.chart import XL_MARKER_STYLE
@@ -16,6 +13,31 @@ LIGHT_O = 'F3C08A'
 TOP, BOT, FOOT = 1.52, 6.5, 6.62          # content from TOP to BOT; footer rule at FOOT, footer text ends by 7.05
 
 LABEL = '{n:02d}'        # slide number in the corner; backup slides use 'B{n}'
+COMPACT = False
+
+PITCH_FEATURES = {
+    'Routing': (1, 'For routes of three or more banks, reuse the type previously seen for the first and last bank together.',
+                'We compared grouping by either bank alone with grouping by both, then tested known pairs in July.',
+                'A standing arrangement saves banks from choosing a settlement method for each payment. New pairs remain uncertain.'),
+    'Currency': (0, "Count one conversion whenever the route changes home currency. The first bank's home currency is the usual payment currency.",
+                 'We learned home currencies before July and compared zone changes with bank counts, borders and route endpoints.',
+                 f'Among July payments in another currency, {FR.CUR_SHARE:.1f}% match a country on the route, versus {FR.CUR_CHANCE:.1f}% on shuffled routes.'),
+    'Amounts': (0, f"Start with the sender country's typical amount and multiply by {P.bf:.1f} for each business party.",
+                "We measured how much July log-amount variation customer types, sender country and sender bank explain.",
+                'Business transfers tend to be larger. Wide variation around the typical size limits individual predictions.'),
+    'Time': (1, 'Use one weekly payment pattern and shift it by whole hours for each sender-bank country.',
+             'We fitted the shifts before July and compared the resulting hourly counts with one global clock, given July country totals.',
+             f'Work hours vary by country. The shifts match January time zones in {FR.TZ_JANUARY} of {FR.TZ_COUNTRIES} countries.'),
+    'Duration': (0, 'Add up the typical processing time of each bank on the route.',
+                 'We fitted bank times before July and compared their sum with a prediction based on bank count in July.',
+                 'A slow bank can dominate the wait. The file records only total time, so individual bank delays are inferred.'),
+    'Scams': (0, 'Flag July payments to recipients that received scam payments before July.',
+              'We built the list from earlier payments, then compared July flag precision with the overall scam rate.',
+              'Scammers can reuse recipients. A review queue still has a cost because most flagged payments are ordinary.'),
+    'Payment errors': (0, 'Flag repeated accounts, amount, currency, route and duration within two hours.',
+                       'We added details one by one and tested the match against July duplicate labels in completed groups.',
+                       'Matching more fields reduces false alarms. Checking only earlier records finds fewer duplicates.'),
+}
 
 def frame(kicker, title):
     s = prs.slides.add_slide(BLANK); n = len(prs.slides)
@@ -83,6 +105,22 @@ def evidence(s, x, y, w, title, note, draw, bottom):
     draw(s, x - 0.05, yy, w + 0.1, bottom - yy)
 
 def group_slide(kicker, title, question, steps, result, result_note, levels, reason, charts, strip, reading, departs, limits, foot):
+    if COMPACT:
+        index, rule, test, implication = PITCH_FEATURES[kicker.rsplit('·', 1)[-1].strip()]
+        s = frame(kicker, title)
+        x, w = LEFT, 4.75
+        y = TOP
+        for heading, body in (('THE RULE', rule), ('HOW WE FOUND AND TESTED IT', test), ('WHY IT MATTERS', implication)):
+            y = label(s, x, y, heading, w=w)
+            y = text(s, x, y, w, body, 15, INK, lead=1.15) + 0.27
+        if y > BOT: PROBLEMS.append(f'{kicker}: pitch text ends at {y:.2f}')
+        rx = LEFT + 5.2
+        line(s, rx - 0.22, TOP, rx - 0.22, BOT, RULE)
+        chart_title, chart_note, draw = charts[index]
+        evidence(s, rx, TOP, RIGHT - rx, chart_title, chart_note, draw, BOT - 0.15)
+        footer(s, foot)
+        return s
+
     s = frame(kicker, title)
     A, AW = LEFT, 3.95
     y = label(s, A, TOP, 'BUSINESS QUESTION')
@@ -234,8 +272,8 @@ def routing_slide():
                 f"{100 * (1 - G[0]['groups_with_both_types'] / G[0]['groups_with_two_payments_or_more']):.1f}% of its groups hold one type.",
                 'Cover is typically used when the two banks cannot settle directly (Basel Committee, 2009). '
                 f'In the file, new pairs with an earlier two-bank route between the same banks are Covered more often ({FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}%).',
-                f"New pairs: earlier information ranks them (area under the curve {FR.AUC_ALL:.2f}; start bank alone {FR.AUC_START:.2f}), with no exact rule. "
-                f"Copying the reverse direction: {P.NEW_PAIRS['reverse_right']} of {P.NEW_PAIRS['reverse_flagged']} right.",
+                f"On new pairs, the first observed route raises July AUC from {FR.COVERED_BEFORE['auc_july']:.3f} to {FR.COVERED_AFTER['auc_july']:.3f}. "
+                'The result ranks pairs by likelihood.',
                 f"Routing dashboard, page {DP['routing_v4']}. " f'Source: {FR.BASEL}')
 
 C = P.C
@@ -267,8 +305,9 @@ def currency_slide():
                 'Each bank holds its home currency, so money converts only when it enters another zone. The euro is legal tender in 21 of the 27 EU member states (ECB, n.d.), so a border inside the euro area needs no conversion. **Alternative ruled out:** a conversion at every border '
                 f"({dict(P.expl)['Each country border adds one conversion']}% correct).",
                 'A real bank can pass a foreign currency on unchanged (UMDAC & Swift, 2026). The file always converts at a zone change.',
-                f'Of the {100 - P.shares[0][1]:.1f}% of payments in another currency, {FR.CUR_SHARE:.1f}% pass a bank of that currency\'s country in July '
-                f'(chance: {FR.CUR_CHANCE:.1f}%); which payments get another currency remains unknown.',
+                f'In July, {FR.CUR_SHARE:.1f}% of payments in another currency match a country on their route (shuffled: {FR.CUR_CHANCE:.1f}%). '
+                f'Route composition improves switch log loss from {FR.CURRENCY_SWITCH["country and bank count"]:.4f} to '
+                f'{FR.CURRENCY_SWITCH["country and route composition"]:.4f}.',
                 f"Currency dashboard, page {DP['currency_v4']}. " 'Sources: European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; '
                 'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript].')
 

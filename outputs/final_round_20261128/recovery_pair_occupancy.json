@@ -1,0 +1,254 @@
+{
+  "source": {
+    "3": {
+      "payments": 673414,
+      "july_pairs": 244419,
+      "new_pairs": 63133,
+      "payments_on_new_pairs": 68270,
+      "new_pairs_with_one_payment": 58660
+    },
+    "4": {
+      "payments": 247840,
+      "july_pairs": 126000,
+      "new_pairs": 24333,
+      "payments_on_new_pairs": 25093,
+      "new_pairs_with_one_payment": 23626
+    },
+    "5+": {
+      "payments": 144445,
+      "july_pairs": 84814,
+      "new_pairs": 14314,
+      "payments_on_new_pairs": 14611,
+      "new_pairs_with_one_payment": 14044
+    },
+    "all": {
+      "payments": 1065699,
+      "july_pairs": 322174,
+      "new_pairs": 95890,
+      "payments_on_new_pairs": 107974,
+      "new_pairs_with_one_payment": 85902
+    }
+  },
+  "source_projections": {
+    "June 16\u201330": {
+      "history_payments": 1766972,
+      "test_payments_supplied": 844049,
+      "actual_new_pairs": 96236,
+      "actual_new_singletons": 85416,
+      "linear_singleton_baseline": 109269,
+      "estimated_new_pairs": 96055,
+      "estimated_new_singletons": 85163
+    },
+    "July": {
+      "history_payments": 2611021,
+      "test_payments_supplied": 1065699,
+      "actual_new_pairs": 95890,
+      "actual_new_singletons": 85902,
+      "linear_singleton_baseline": 107845,
+      "estimated_new_pairs": 95956,
+      "estimated_new_singletons": 85974
+    }
+  },
+  "source_receiver_link_projections": {
+    "June 16\u201330": {
+      "history_payments": 4801356,
+      "test_payments_supplied": 2294486,
+      "actual_new_pairs": 544556,
+      "actual_new_singletons": 523397,
+      "linear_singleton_baseline": 567791,
+      "estimated_new_pairs": 543069,
+      "estimated_new_singletons": 521790
+    },
+    "July": {
+      "history_payments": 7095842,
+      "test_payments_supplied": 2897152,
+      "actual_new_pairs": 633762,
+      "actual_new_singletons": 611313,
+      "linear_singleton_baseline": 659614,
+      "estimated_new_pairs": 634147,
+      "estimated_new_singletons": 611843
+    }
+  },
+  "rolling_7_day_projections": {
+    "2023-05-22": {
+      "history_payments": 645734,
+      "test_payments_supplied": 312015,
+      "actual_new_pairs": 64417,
+      "actual_new_singletons": 58004,
+      "linear_singleton_baseline": 71789,
+      "estimated_new_pairs": 64267,
+      "estimated_new_singletons": 57943
+    },
+    "2023-05-29": {
+      "history_payments": 957749,
+      "test_payments_supplied": 312206,
+      "actual_new_pairs": 53542,
+      "actual_new_singletons": 49385,
+      "linear_singleton_baseline": 57989,
+      "estimated_new_pairs": 53338,
+      "estimated_new_singletons": 49264
+    },
+    "2023-06-05": {
+      "history_payments": 1269955,
+      "test_payments_supplied": 275764,
+      "actual_new_pairs": 41218,
+      "actual_new_singletons": 38971,
+      "linear_singleton_baseline": 43588,
+      "estimated_new_pairs": 41055,
+      "estimated_new_singletons": 38750
+    },
+    "2023-06-12": {
+      "history_payments": 1545719,
+      "test_payments_supplied": 314537,
+      "actual_new_pairs": 41409,
+      "actual_new_singletons": 39094,
+      "linear_singleton_baseline": 44255,
+      "estimated_new_pairs": 41768,
+      "estimated_new_singletons": 39495
+    },
+    "2023-06-19": {
+      "history_payments": 1860256,
+      "test_payments_supplied": 440455,
+      "actual_new_pairs": 51818,
+      "actual_new_singletons": 48521,
+      "linear_singleton_baseline": 55178,
+      "estimated_new_pairs": 51520,
+      "estimated_new_singletons": 48226
+    },
+    "2023-06-26": {
+      "history_payments": 2300711,
+      "test_payments_supplied": 348339,
+      "actual_new_pairs": 36564,
+      "actual_new_singletons": 34966,
+      "linear_singleton_baseline": 38238,
+      "estimated_new_pairs": 36521,
+      "estimated_new_singletons": 34922
+    },
+    "2023-07-03": {
+      "history_payments": 2649050,
+      "test_payments_supplied": 184678,
+      "actual_new_pairs": 17995,
+      "actual_new_singletons": 17573,
+      "linear_singleton_baseline": 18511,
+      "estimated_new_pairs": 18106,
+      "estimated_new_singletons": 17714
+    },
+    "2023-07-10": {
+      "history_payments": 2833728,
+      "test_payments_supplied": 220509,
+      "actual_new_pairs": 20630,
+      "actual_new_singletons": 20126,
+      "linear_singleton_baseline": 21135,
+      "estimated_new_pairs": 20615,
+      "estimated_new_singletons": 20115
+    },
+    "2023-07-17": {
+      "history_payments": 3054237,
+      "test_payments_supplied": 275599,
+      "actual_new_pairs": 24454,
+      "actual_new_singletons": 23741,
+      "linear_singleton_baseline": 25141,
+      "estimated_new_pairs": 24422,
+      "estimated_new_singletons": 23734
+    },
+    "2023-07-24": {
+      "history_payments": 3329836,
+      "test_payments_supplied": 346020,
+      "actual_new_pairs": 28859,
+      "actual_new_singletons": 27939,
+      "linear_singleton_baseline": 29809,
+      "estimated_new_pairs": 28827,
+      "estimated_new_singletons": 27893
+    }
+  },
+  "2026": {
+    "3": {
+      "payments": 673120,
+      "july_pairs": 215989,
+      "new_pairs": 26515,
+      "payments_on_new_pairs": 33586,
+      "new_pairs_with_one_payment": 20705
+    },
+    "4": {
+      "payments": 248650,
+      "july_pairs": 109256,
+      "new_pairs": 10036,
+      "payments_on_new_pairs": 12396,
+      "new_pairs_with_one_payment": 8033
+    },
+    "5+": {
+      "payments": 143405,
+      "july_pairs": 72728,
+      "new_pairs": 5824,
+      "payments_on_new_pairs": 7110,
+      "new_pairs_with_one_payment": 4706
+    },
+    "all": {
+      "payments": 1065175,
+      "july_pairs": 286718,
+      "new_pairs": 41207,
+      "payments_on_new_pairs": 53092,
+      "new_pairs_with_one_payment": 31681
+    }
+  },
+  "7": {
+    "3": {
+      "payments": 673420,
+      "july_pairs": 215869,
+      "new_pairs": 26332,
+      "payments_on_new_pairs": 33264,
+      "new_pairs_with_one_payment": 20630
+    },
+    "4": {
+      "payments": 248459,
+      "july_pairs": 109183,
+      "new_pairs": 9988,
+      "payments_on_new_pairs": 12392,
+      "new_pairs_with_one_payment": 7950
+    },
+    "5+": {
+      "payments": 143338,
+      "july_pairs": 72554,
+      "new_pairs": 5867,
+      "payments_on_new_pairs": 7213,
+      "new_pairs_with_one_payment": 4723
+    },
+    "all": {
+      "payments": 1065217,
+      "july_pairs": 286426,
+      "new_pairs": 40995,
+      "payments_on_new_pairs": 52869,
+      "new_pairs_with_one_payment": 31494
+    }
+  },
+  "42": {
+    "3": {
+      "payments": 674954,
+      "july_pairs": 216468,
+      "new_pairs": 26784,
+      "payments_on_new_pairs": 34033,
+      "new_pairs_with_one_payment": 20789
+    },
+    "4": {
+      "payments": 247651,
+      "july_pairs": 109050,
+      "new_pairs": 9981,
+      "payments_on_new_pairs": 12315,
+      "new_pairs_with_one_payment": 8015
+    },
+    "5+": {
+      "payments": 143535,
+      "july_pairs": 72568,
+      "new_pairs": 6012,
+      "payments_on_new_pairs": 7372,
+      "new_pairs_with_one_payment": 4853
+    },
+    "all": {
+      "payments": 1066140,
+      "july_pairs": 287128,
+      "new_pairs": 41489,
+      "payments_on_new_pairs": 53720,
+      "new_pairs_with_one_payment": 31699
+    }
+  }
+}

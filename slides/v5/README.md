@@ -1,15 +1,14 @@
 # Slides, version 5 (final round, drafts of 28 and 29 November 2026)
 
-Three files from one set of slide functions, so that every slide carries the same text in each file:
+The full deck keeps the detailed evidence. The live pitch uses the same rule and chart data in a shorter layout.
 
 | File | Slides | Contents |
 |---|---|---|
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
-| `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | Without expectations, Parties, Party details, Institutions and the conclusion; slide 1 still lists all ten groups |
+| `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | One main chart per feature slide, with the rule, how it was tested and why it matters. Slides 11–13 give V10 validation, the recovery follow-up and the scam review workload. |
 | `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 6 | Those five slides, numbered B1 to B5, for questions, and their references (B6) |
  Version 4 in `slides/v4/` is the
-preliminary-round submission and stays unchanged. Version 5 starts from the same code and changes only the sentences
-that the final-round tests made out of date ([reviews/final_round_results_20261128.md](../../reviews/final_round_results_20261128.md)).
+preliminary-round submission. Version 5 adds the final-round tests and a compact pitch.
 The final-round format is not announced yet, so three decks are built: 20 slides, 15 slides and 6 backup slides.
 
 | Slide | Change |
@@ -35,11 +34,13 @@ for f in out/UMDAC_2026_PEARSEN_slides_v5 out/UMDAC_2026_PEARSEN_slides_v5_15 ou
 done
 ```
 
-The build stops if the 15-slide deck and the backup slides do not together hold every slide of the 20-slide deck, or
-if slide 1 names the wrong number for the rebuild or limits slide.
+The build checks topic coverage across the 15-slide deck and backup and checks the rebuild and limits slide numbers.
 
 The new numbers are read from `outputs/final_round_20261128/` by `dashboard/v5/final_round_numbers.py`, which checks each of
 them; a changed result stops the build.
+Slide 12 also reads the outputs of the [recovery follow-up](../../reviews/recovery_followup_20261129.md).
+Slide 16 in the full deck gives the same count estimates and their scope. Both decks cite Good & Toulmin
+(1956) as the source of the statistical method. Routing and Currency distinguish the conditional checks from the recovered rules.
 
 ## Changes on 29 November 2026 (Codex review and queue results)
 

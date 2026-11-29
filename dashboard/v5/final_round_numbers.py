@@ -137,3 +137,21 @@ _jul4 = [d for d in _h1['US']['test_days'] if d['local_day'] == '2023-07-04'][0]
 assert (H1_DATES, _jul4['ratio'], _jul4['control_ratio']) == (8, 0.561, 0.57)
 IMPACT_NOT_SCAM = IMPACT['flagged_july_payments'] - IMPACT['scam_payments_flagged']
 assert IMPACT_NOT_SCAM == 1907
+
+# Exploratory recovery follow-up. Volumes, routes and beneficiary banks are supplied inputs.
+_occupancy = _load('recovery_pair_occupancy')
+PAIR_FORECAST = _occupancy['source_projections']['July']
+RECEIVER_LINK_FORECAST = _occupancy['source_receiver_link_projections']['July']
+CURRENCY_SWITCH = _load('recovery_followup_currency')['July']['log_loss']
+COVERED_FOLLOWUP = _load('recovery_followup_covered')
+COVERED_AFTER = COVERED_FOLLOWUP['earlier information and first route']
+COVERED_BEFORE = COVERED_FOLLOWUP['earlier endpoint information']
+RECEIVER_RANKING = _load('recovery_followup_receivers')['July']['all']
+NEW_TO_BANK_PCT = 100 * RECEIVER_RANKING['receiver_absent_from_bank_history'] / RECEIVER_RANKING['payments']
+GOOD_TOULMIN = ('Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, '
+                'when a sample is increased. Biometrika, 43(1–2), 45–63. https://doi.org/10.1093/biomet/43.1-2.45')
+assert (PAIR_FORECAST['estimated_new_pairs'], PAIR_FORECAST['actual_new_pairs'],
+        RECEIVER_LINK_FORECAST['estimated_new_pairs'], RECEIVER_LINK_FORECAST['actual_new_pairs']) == (95956, 95890, 634147, 633762)
+assert (f"{COVERED_BEFORE['auc_july']:.3f}", f"{COVERED_AFTER['auc_july']:.3f}", f'{NEW_TO_BANK_PCT:.2f}',
+        f"{CURRENCY_SWITCH['country and bank count']:.4f}", f"{CURRENCY_SWITCH['country and route composition']:.4f}") == (
+            '0.831', '0.843', '22.76', '0.2308', '0.2293')

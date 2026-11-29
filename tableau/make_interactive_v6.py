@@ -86,18 +86,23 @@ def params(ind): return (param_list('Parameter_page', 'Page', PAGES, ind) + para
                          + param_any('Parameter_search', 'Search', ind) + param_list('Parameter_section', 'Audit section', SECTIONS, ind))
 
 SEARCH = "[Parameters].[Parameter_search]"
-TEXT = ' + " " + '.join(f'[{c}]' for c in ('Feature group', 'Rule: when', 'Rule: then', 'July test', 'Baseline', 'Confidence', 'Economic interpretation',
-                                           'Banking practice', 'Limits', 'Chart title', 'How to read', 'Category', 'Series'))
+def searchable_text(fields):
+    return ' + " " + '.join(f'IFNULL([{field}], "")' for field in fields)
+
+
+TEXT = searchable_text(('Feature group', 'Rule: when', 'Rule: then', 'July test', 'Baseline', 'Confidence',
+                        'Economic interpretation', 'Banking practice', 'Limits', 'Chart title', 'How to read',
+                        'Category', 'Series', 'Value shown'))
 VC = {'Calc_page': ('On this page', 'boolean', '[Feature group] = [Parameters].[Parameter_page]'),
       'Calc_bar': ('Bar', 'string', "IF [Series] = 'Value' THEN [Category] ELSE [Category] + '  ·  ' + [Series] END"),
       'Calc_conf': ('Confidence chosen', 'boolean', "[Parameters].[Parameter_conf] = 'All' OR CONTAINS([Confidence], [Parameters].[Parameter_conf])"),
       'Calc_blank': ('Blank', 'string', "' '"),
-      'Calc_match': ('Matches the search', 'boolean', f"{SEARCH} = '' OR CONTAINS(LOWER({TEXT}), LOWER(TRIM({SEARCH})))")}
+      'Calc_match': ('Matches the search', 'boolean', f"TRIM({SEARCH}) = '' OR CONTAINS(LOWER({TEXT}), LOWER(TRIM({SEARCH})))")}
 for k in (1, 2, 3):
     VC[f'Calc_c{k}'] = (f'Chart {k:02d} of this page', 'boolean', f"[Feature group] = [Parameters].[Parameter_page] AND RIGHT([Chart], 2) = '{k:02d}'")
-ATEXT = ' + " " + '.join(f'[{c}]' for c in ('Section', 'Item', 'Detail', 'Value', 'Comparison', 'Outcome'))
+ATEXT = searchable_text(('Section', 'Item', 'Detail', 'Value', 'Comparison', 'Unit', 'Outcome'))
 AC = {'Calc_section': ('In this section and the search', 'boolean',
-                       f"[Section] = [Parameters].[Parameter_section] AND ({SEARCH} = '' OR CONTAINS(LOWER({ATEXT}), LOWER(TRIM({SEARCH}))))"),
+                       f"[Section] = [Parameters].[Parameter_section] AND (TRIM({SEARCH}) = '' OR CONTAINS(LOWER({ATEXT}), LOWER(TRIM({SEARCH}))))"),
       'Calc_gaps': ('A comparison against chance', 'boolean', "LEFT([Section], 1) = '3'"),
       'Calc_ablank': ('Blank', 'string', "' '"),
       'Calc_adetail': ('Details', 'string', "IFNULL([Detail], '')"), 'Calc_avalue': ('Result', 'string', "IFNULL([Value], '')"),
@@ -173,7 +178,7 @@ sheets.append(ws('Matching values', title([(f" bold='true' fontcolor='{NAVY}' fo
 # Audit
 AR = A.ref
 at = ['Order', 'Item', 'Calc_adetail', 'Calc_avalue', 'Calc_acomp', 'Outcome', 'Calc_alink']
-at_fields = ['Order', 'Item', 'Detail', 'Value', 'Comparison', 'Outcome', 'Link']
+at_fields = ['Order', 'Item', 'Detail', 'Value', 'Comparison', 'Unit', 'Outcome', 'Link']
 rows_at = ' / '.join(AR(n, 'none', 'ok') if n == 'Order' else AR(n) for n in at)
 ablank = f"              <text column='{AR('Calc_ablank')}' />\n"
 sheets.append(ws('Audit table', title([(f" bold='true' fontcolor='{NAVY}' fontsize='14'", f"&lt;{AR('Section')}&gt;"),
@@ -184,7 +189,7 @@ sheets.append(ws('Audit table', title([(f" bold='true' fontcolor='{NAVY}' fontsi
 genc = (f"              <color column='{AR('Outcome')}' />\n              <text column='{AR('Value')}' />\n"
         f"              <lod column='{AR('Comparison')}' />\n              <lod column='{AR('Detail')}' />\n")
 sheets.append(ws('Gaps against chance', title([(f" bold='true' fontcolor='{NAVY}' fontsize='14'", 'Largest gap of three rebuilds in each of the 44 comparisons'),
-                                                 (f" fontcolor='{GREY_T}' fontsize='10'", 'Æ&#10;Percentage points (total variation). Hover a bar for the gap that chance alone gives.')]),
+                                                 (f" fontcolor='{GREY_T}' fontsize='10'", 'Æ&#10;Percentage points. Hover for the measure and the chance benchmark.')]),
                  A, ['Section', 'Item', 'Order', 'Number', 'Outcome', 'Value', 'Comparison', 'Detail'], ['Calc_gaps'],
                  ['Calc_gaps', 'Item', ('Order', 'sum', 'qk'), ('Number', 'sum', 'qk'), 'Outcome', 'Value', 'Comparison', 'Detail'], ['Calc_gaps'], 'Bar', genc,
                  AR('Item'), AR('Number', 'sum', 'qk'), f"          <computed-sort column='{AR('Item')}' direction='ASC' using='{AR('Order', 'sum', 'qk')}' />\n"))
@@ -215,7 +220,7 @@ VIEW = {'Search': ['Search results', 'Matching values'], 'Explorer': ['Business 
         'Rule lookup': ['Rule table'], 'Audit': ['Audit table', 'Gaps against chance']}
 names = [n for v in VIEW.values() for n in v]
 # tables stretch to the zone width; the rule band, the reading boxes and the charts fill their zones
-FIT = {n: 'fit-width' for n in ('Search results', 'Matching values', 'Rule table', 'Audit table')}
+FIT = {n: 'fit-width' for n in ('Search results', 'Matching values', 'Rule table', 'Audit table', 'Chart 03')}
 windows = ''.join(f"    <window class='worksheet' name='{e(n)}'>\n      <cards>\n        <edge name='left'>\n          <strip size='160'>\n            <card type='pages' />\n            <card type='filters' />\n            <card type='marks' />\n          </strip>\n        </edge>\n        <edge name='top'>\n          <strip size='2147483647'>\n            <card type='columns' />\n          </strip>\n          <strip size='2147483647'>\n            <card type='rows' />\n          </strip>\n          <strip size='31'>\n            <card type='title' />\n          </strip>\n        </edge>\n      </cards>\n      <simple-id uuid='{uid()}' />\n    </window>\n" for n in names)
 windows += ''.join(f"    <window class='dashboard'{' maximized=' + repr('true') if d == 'Search' else ''} name='{e(d)}'>\n      <viewpoints>\n" + ''.join(f"        <viewpoint name='{e(n)}'>\n          <zoom type='{FIT.get(n, 'entire-view')}' />\n        </viewpoint>\n" for n in vp) + f"      </viewpoints>\n      <active id='-1' />\n      <simple-id uuid='{uid()}' />\n    </window>\n"
                    for d, vp in VIEW.items())

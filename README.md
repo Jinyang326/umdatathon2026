@@ -86,6 +86,10 @@ and a Codex audit of `a0171ca` ten more points ([reviews/final_round_audit_20261
 all are applied.
 Generator version 10 stays the reference (table below).
 
+The [recovery follow-up](reviews/recovery_followup_20261129.md) estimates 95,956 new July bank pairs and
+634,147 new bank–receiver links from earlier frequencies at July's volume. The file has 95,890 and 633,762.
+The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf) gives the main tests and their limits.
+
 ## Remaining Gaps to Close
 
 What the submitted analysis does not yet explain. The table gives the final-round decision for each gap
@@ -181,10 +185,9 @@ version 10 stays the reference.
 9. **Recalls.** The 317 customer recall requests record no reason or outcome; the file cannot answer this.
 10. **Validation.** July was seen while the rules were found, so the July results show stability, not a blind
     test. A period not seen during discovery would be the stronger test.
-11. **Deliverables, for the final round.** Pages are text-heavy (about 500 to 600 words per dashboard page);
-    two lines end in a lone word (slides 14 and 15). The interactive Tableau workbook (page dropdown, rule band,
-    three charts, tooltips, rule lookup) opens, but its Explorer layout still needs fixing; it is kept locally and
-    is not shared.
+11. **Deliverables for the final round.** The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf)
+    uses one main chart per feature slide. The full deck and dashboard PDFs contain the detailed evidence.
+    [Tableau V6](tableau/workbook_v6/README.md) packages the lookup and audit with both aggregate CSVs.
 
 ## Current Status
 
@@ -316,9 +319,9 @@ umdatathon2026/
 └── data/raw/                      the official dataset ZIP; not in Git (see Dataset Setup)
 ```
 
-The submitted files are built from `dashboard/v4/` and `slides/v4/`; the slides import the dashboard
-numbers, so build the dashboards first. Interactive Tableau files and generated payment rows are kept
-locally and are not in the repository.
+The submitted files are built from `dashboard/v4/` and `slides/v4/`. The slides import the dashboard
+numbers, so build the dashboards first. The packaged Tableau workbook is in [`tableau/workbook_v6/`](tableau/workbook_v6/).
+The source payment file and generated payment rows are kept locally.
 
 ## Dataset Setup
 

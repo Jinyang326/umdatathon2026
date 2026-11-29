@@ -9,7 +9,6 @@ import final_round_numbers as FR
 _july_romance = json.loads((Path(__file__).resolve().parents[2] / 'outputs/generation_v10/final-2026.json').read_text())['metrics']['july']['source']
 _payee = json.loads((Path(__file__).resolve().parents[2] / 'outputs/generation_v10/payee_history.json').read_text())['july']
 PAYEE_RETURN = 100 * _payee['known_edge'] / _payee['known']
-PAYEE_TOP = 100 * _payee['top1'] / _payee['known']
 
 
 def pct(v): return '100%' if v == 100 else ('0%' if v == 0 else (f'{v:.2f}%' if v < 1 else f'{v:.1f}%'))
@@ -79,10 +78,11 @@ page(OUT, 'parties_v4', 'PARTIES',
      [('ECONOMIC INTERPRETATION', "A bank can reuse an account's customer record across payments. A generator that gives each account one fixed profile would do the same."),
       ('BANKING PRACTICE', 'An IBAN carries the bank identifier at a fixed place (ISO, 2007), so it cannot move bank, and in the file none does. '
                                               f'Yet {PA.changed:,} receiver numbers in other formats appear at more than one bank.'),
-      ('LIMITS', f"Earlier records give the type of {PA.cover(RCV, 'type'):.1f}% of July receiver records. Among known senders, {PAYEE_RETURN:.2f}% of July payments went to a pre-July payee. The sender's most frequent payee was right {PAYEE_TOP:.2f}% of the time.")],
-     '**Account** = an account number as written, counted apart as a sender and as a receiver. **IBAN** = the international format of an account number. '
-     '**Real-world source:** International Organization for Standardization. (2007). ISO 13616-2:2007 Financial services: International bank '
-     'account number (IBAN), Part 2 [Preview]. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf')
+      ('LIMITS', f"At July volume, earlier frequencies estimate {FR.RECEIVER_LINK_FORECAST['estimated_new_pairs']:,} new bank–receiver links on unlabelled payments. "
+                 f"The file has {FR.RECEIVER_LINK_FORECAST['actual_new_pairs']:,}. Among known senders, {PAYEE_RETURN:.2f}% went to a pre-July payee. Individual payee choice remains open.")],
+     '**Accounts** are counted separately for senders and receivers. **IBAN** = international bank account number. '
+     '**Format:** ISO 13616-2 (2007). https://webstore.ansi.org/preview-pages/ISO/preview_ISO+13616-2-2007.pdf '
+     '**Count method:** Good & Toulmin (1956). https://doi.org/10.1093/biomet/43.1-2.45')
 
 # ================================================================ PARTY DETAILS (R009, R010)
 PD = NM.party_details(SRC2)

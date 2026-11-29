@@ -32,7 +32,7 @@ ol.slides{columns:2;font-size:14.5px}@media(max-width:820px){ol.slides{columns:1
 <header><div class="eyebrow">UMDAC DATATHON 2026 · TEAM PEARSEN · BUSINESS-RULE MAP</div>
 <h1>How the generator builds a payment from the 21 rules</h1>
 <p class="subtitle">Generator version 10 builds every payment in 13 steps. Each step uses recovered rules, fitted on the payments before July, plus random draws; Faker writes placeholder names and addresses. Select a step to see its rules, what it uses from earlier steps and where it is shown in the submission.</p>
-<div class="meta"><span>Snapshot <a id="commit-link"></a></span><span id="date"></span><span>No payment data read</span></div>
+<div class="meta"><span><span id="snapshot-label"></span> <a id="commit-link"></a></span><span id="date"></span><span>No payment data read</span></div>
 <div class="stats" id="stats"></div>
 <div class="downloads"><a href="../BUSINESS_RULE_MAP.md">Map on GitHub</a><a href="business_rule_map.png">Picture (PNG)</a><a href="output/pdf/business_rule_map.pdf">Picture (PDF)</a><a href="business_rule_map.svg">SVG</a><a href="rules.json" download>Rule register (JSON)</a></div></header>
 <nav aria-label="Sections"><button data-page="map" aria-pressed="true">How a payment is built</button><button data-page="rules" aria-pressed="false">The 21 rules</button><button data-page="pages" aria-pressed="false">Dashboard pages and slides</button><button data-page="checks" aria-pressed="false">Rebuild, open questions and checks</button></nav>
@@ -41,13 +41,13 @@ ol.slides{columns:2;font-size:14.5px}@media(max-width:820px){ol.slides{columns:1
 
 <section class="sec" id="rules" hidden><div class="toolbar"><label class="small">FEATURE GROUP<br><select id="group-filter"><option value="all">All groups</option></select></label><span class="small" id="rule-count" aria-live="polite"></span></div>
 <div class="table-wrap"><table><thead><tr><th>RULE</th><th>IN PLAIN WORDS</th><th>GROUP</th><th>PAGE</th><th>SLIDE</th><th>STEP</th><th>HOW VERSION 10 USES IT</th></tr></thead><tbody id="rule-rows"></tbody></table></div>
-<h2 style="font-size:20px;margin:22px 0 4px">Rule cards</h2><p class="small">Claim, evidence and limits of each rule, with its sources at the pinned commit.</p><div id="rule-cards"></div></section>
+<h2 style="font-size:20px;margin:22px 0 4px">Rule cards</h2><p class="small">Claim, evidence, limits and sources for each rule.</p><div id="rule-cards"></div></section>
 
 <section class="sec" id="pages" hidden><div class="table-wrap"><table><thead><tr><th>GROUP</th><th>RULES</th><th>JULY RESULT</th><th>BASELINE</th><th>PAGE</th><th>SLIDE</th></tr></thead><tbody id="group-rows"></tbody></table></div>
 <h2 style="font-size:20px;margin:22px 0 8px">The 11 dashboard pages</h2><div class="grid" id="page-grid"></div>
 <h2 style="font-size:20px;margin:22px 0 4px">The 20 slides</h2><ol class="slides" id="slide-list"></ol></section>
 
-<section class="sec" id="checks" hidden><div class="panel" id="rebuild"></div><div class="panel"><h2>Not recovered</h2><div id="open"></div></div><div class="panel"><h2>Checks and follow-ups</h2><div id="followups"></div></div><div class="panel"><h2>Reading notes</h2><ul id="notes"></ul></div></section>
+<section class="sec" id="checks" hidden><div class="panel" id="rebuild"></div><div class="panel" id="recovery" hidden></div><div class="panel"><h2>Not recovered</h2><div id="open"></div></div><div class="panel"><h2>Checks and follow-ups</h2><div id="followups"></div></div><div class="panel"><h2>Reading notes</h2><ul id="notes"></ul></div></section>
 <footer id="footer"></footer>
 </div>
 <script>
@@ -56,14 +56,17 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=Object.fromEntries(DATA.groups.map(g=>[g.id,g])),R=Object.fromEntries(DATA.rules.map(r=>[r.id,r])),S=Object.fromEntries(DATA.steps.map(s=>[s.n,s]));
 const gt=ids=>ids.map(g=>G[g].title).join(', ');
+const localSources=DATA.source_mode==='worktree';
+const sourceUrl=url=>esc(localSources?'../'+url:url);
+$('snapshot-label').textContent=localSources?'Working tree based on':'Snapshot';
 $('commit-link').textContent=DATA.commit.slice(0,7);$('commit-link').href=DATA.commit_url;$('date').textContent=DATA.date;
 $('stats').innerHTML=[[DATA.rules.length,'rules'],[DATA.groups.length,'feature groups'],[DATA.steps.length,'generator steps'],[DATA.pages.length,'dashboard pages'],[DATA.slides.length,'slides']].map(([n,l])=>`<span><strong>${n}</strong>${l}</span>`).join('');
 $('footer').textContent=`Snapshot ${DATA.commit}. ${DATA.sources.length} committed files fingerprinted in source_manifest.json. ${DATA.scope}`;
 function show(id){document.querySelectorAll('.sec').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===id)));history.replaceState(null,'','#'+id)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
-const pageLinks=ns=>ns.map(n=>`<a href="${DATA.dashboard_pdf}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ');
-const slideLinks=ns=>ns.map(n=>`<a href="${DATA.slides_pdf}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ');
-const src=list=>list.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.path)}</a>`).join(' · ');
+const pageLinks=ns=>ns.map(n=>`<a href="${sourceUrl(DATA.dashboard_pdf)}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ');
+const slideLinks=ns=>ns.map(n=>`<a href="${sourceUrl(DATA.slides_pdf)}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ');
+const src=list=>list.map(s=>`<a href="${sourceUrl(s.url)}" target="_blank" rel="noopener">${esc(s.path)}</a>`).join(' · ');
 function card(r,open=false){return `<details class="card" id="card-${r.id}"${open?' open':''}><summary><span class="ids">${r.id}</span> ${esc(r.title)} <span class="small">· ${esc(gt(r.groups))}</span></summary><p>${esc(r.plain)}</p><p><strong>${esc(r.kind)}.</strong> ${esc(r.claim)}</p><p><strong>Evidence:</strong> ${esc(r.evidence)}</p><p><strong>Limits:</strong> ${esc(r.boundary)}</p>${r.final_round?`<p><strong>Final round:</strong> ${esc(r.final_round)}</p>`:''}<p><strong>Generator:</strong> step ${r.steps.join(', ')}. ${esc(r.use)}</p><p class="small"><strong>Inputs:</strong> ${r.inputs.map(esc).join(', ')}. <strong>Output:</strong> ${r.outputs.map(esc).join(', ')}. <strong>Scope:</strong> ${esc(r.scope)}</p><p class="small">${src(r.sources)}</p></details>`}
 $('picture').innerHTML=DATA.svg;
 function part(label,cls,text){return text?`<p><span class="tag ${cls}">${label}</span>${esc(text)}</p>`:''}
@@ -83,12 +86,16 @@ function rules(){const f=$('group-filter').value;const list=DATA.rules.filter(r=
  $('rule-cards').innerHTML=list.map(r=>card(r)).join('');$('rule-count').textContent=`${list.length} of ${DATA.rules.length} rules`}
 $('group-filter').addEventListener('change',rules);rules();
 $('group-rows').innerHTML=DATA.groups.map(g=>`<tr><td><strong>${esc(g.title)}</strong><br><span class="small">${esc(g.headline)}</span></td><td class="ids">${g.rules.join(', ')}</td><td>${esc(g.result)}</td><td>${esc(g.baseline)}</td><td>${pageLinks(g.pages)}</td><td>${slideLinks([g.slide])}</td></tr>`).join('');
-$('page-grid').innerHTML=DATA.pages.map(p=>`<article class="page"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.preview)}" alt="Dashboard page ${p.n}: ${esc(p.title)}"></a><h3>${p.n}. ${esc(p.title)}</h3><p>${esc(p.headline)}</p></article>`).join('');
-$('slide-list').innerHTML=DATA.slides.map((t,i)=>`<li><a href="${DATA.slides_pdf}#page=${i+1}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+$('page-grid').innerHTML=DATA.pages.map(p=>`<article class="page"><a href="${sourceUrl(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.preview)}" alt="Dashboard page ${p.n}: ${esc(p.title)}"></a><h3>${p.n}. ${esc(p.title)}</h3><p>${esc(p.headline)}</p></article>`).join('');
+$('slide-list').innerHTML=DATA.slides.map((t,i)=>`<li><a href="${sourceUrl(DATA.slides_pdf)}#page=${i+1}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
 const rb=DATA.rebuild;
 $('rebuild').innerHTML=`<h2>How close the rebuild is</h2><ul><li>Three files of ${rb.rows.toLocaleString('en')} payments (seeds ${rb.seeds.join(', ')}): all pass ${rb.structural_checks} of ${rb.structural_checks} structural checks.</li><li>${rb.below_one_point} of ${rb.comparisons} distribution comparisons stay below one point in every file; the median of the worst gaps is ${rb.median_worst_gap.toFixed(2)} points.</li><li>Largest gaps: July sender country against receiver country (${rb.largest[0].gap.toFixed(2)} points) and against receiver-bank country (${rb.largest[1].gap.toFixed(2)} points).</li><li>Romance scams in July: first payment median USD ${rb.romance_first_median[0]} to ${rb.romance_first_median[1]} against ${rb.romance_first_median_file} in the file; each payment ${rb.romance_growth[0].toFixed(2)} to ${rb.romance_growth[1].toFixed(2)} times the one before, against ${rb.romance_growth_file.toFixed(2)}.</li></ul>`;
-$('open').innerHTML=DATA.open.map(o=>`<p><strong>${esc(o.title)}.</strong> ${esc(o.text)} <a href="${esc(o.source.url)}" target="_blank" rel="noopener">Source</a></p>`).join('');
-$('followups').innerHTML=DATA.followups.map(f=>`<p><strong>${f.id}: ${esc(f.title)}.</strong> ${esc(f.result)} <span class="small">${esc(f.boundary)}</span> <a href="${esc(f.source.url)}" target="_blank" rel="noopener">Source</a></p>`).join('');
+if(DATA.recovery.length){
+ $('recovery').hidden=false;
+ $('recovery').innerHTML=`<h2>Statistical recovery follow-up</h2><p>The Good–Toulmin estimates use earlier payment frequencies and the observed July volume.</p><ul>${DATA.recovery.map(([title,result,limit])=>`<li><strong>${esc(title)}.</strong> ${esc(result)} ${esc(limit)}</li>`).join('')}</ul><p><a href="${sourceUrl(DATA.recovery_url)}">Test methods and data provenance</a></p>`;
+}
+$('open').innerHTML=DATA.open.map(o=>`<p><strong>${esc(o.title)}.</strong> ${esc(o.text)} <a href="${sourceUrl(o.source.url)}" target="_blank" rel="noopener">Source</a></p>`).join('');
+$('followups').innerHTML=DATA.followups.map(f=>`<p><strong>${f.id}: ${esc(f.title)}.</strong> ${esc(f.result)} <span class="small">${esc(f.boundary)}</span> <a href="${sourceUrl(f.source.url)}" target="_blank" rel="noopener">Source</a></p>`).join('');
 $('notes').innerHTML=DATA.notes.map(n=>`<li>${esc(n)}</li>`).join('');
 if(location.hash){const id=location.hash.slice(1);if(document.getElementById(id)?.classList.contains('sec'))show(id)}
 </script></body></html>

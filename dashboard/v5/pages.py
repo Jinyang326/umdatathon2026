@@ -131,11 +131,12 @@ page(OUT, 'routing_v4', 'ROUTING',
      [('ECONOMIC INTERPRETATION', 'A standing arrangement saves two banks choosing a method for each payment. Serial settlement is common in commercial payments (PMPG, 2026).'),
       ('BANKING PRACTICE', 'Cover payments are typically used when the two banks cannot settle with each other directly (Basel Committee, 2009). '
                            f"In the file, new pairs with an earlier two-bank route between the same banks are Covered **more** often: {FR.NEW_DIRECT}% against {FR.NEW_NO_DIRECT}% in July."),
-      ('LIMITS', f"The rule answers {cover:.1f}% of July payments with three or more banks, not new pairs. Copying the reverse direction flags "
-                 f"{NEW_PAIRS['reverse_flagged']} new July pairs as Covered; only {NEW_PAIRS['reverse_right']} are. Information known before a new pair's first payment ranks it "
-                 f"(area under the curve {FR.AUC_ALL:.2f}, start bank alone {FR.AUC_START:.2f}) without an exact rule.")],
-     '**Pair** = the first and the last bank of a route. **Hidden part** = the mark ... on a route; it is not counted as a bank. '
-     f'**Real-world sources:** {FR.BASEL} ; Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248')
+      ('LIMITS', f"For new pairs, supplying the first route improves Covered ranking (AUC {FR.COVERED_BEFORE['auc_july']:.3f} to "
+                 f"{FR.COVERED_AFTER['auc_july']:.3f}). At July volume, earlier counts estimate {FR.PAIR_FORECAST['estimated_new_pairs']:,} "
+                 f"new pairs on routes of three or more banks. The file has {FR.PAIR_FORECAST['actual_new_pairs']:,}. The estimate gives a count.")],
+     '**Pair** = first and last bank. **Hidden part** = ... on a route, excluded from bank count. '
+     '**Banking practice:** Basel Committee (2009). https://comptrollerofthecurrency.gov/news-issuances/bulletins/2009/bulletin-2009-36b.pdf '
+     'PMPG (2026). https://swift.com/swift_resource/252248 **Count method:** Good & Toulmin (1956). https://doi.org/10.1093/biomet/43.1-2.45')
 
 # ================================================================ CURRENCY
 def c_chart1(p, x0, y0, w, h):
@@ -187,9 +188,9 @@ page(OUT, 'currency_v4', 'CURRENCY',
      [('ECONOMIC INTERPRETATION', "The euro is legal tender in 21 of the 27 EU member states (ECB, n.d.), so a border inside the euro area needs no conversion. Counting currency-zone changes explains the file's conversions without requiring a conversion at every border."),
       ('BANKING PRACTICE', 'A real bank can pass a foreign currency on unchanged: in the workshop example, the US dollars stay in the United States (UMDAC & Swift, 2026). '
                                               f"The file always converts at a zone change: of {sum(C['country_pairs_always_never_sometimes']):,} country pairs, none converts only sometimes."),
-      ('LIMITS', f"Home currencies are worked out from the payments ({C['countries_and_home_currencies'][0]} countries, {C['countries_and_home_currencies'][1]} currencies). "
-                 f'The {100 - shares[0][1]:.1f}% in another currency are only **partly explained**: in July {FR.CUR_SHARE:.1f}% pass a bank of that currency\'s country (chance: {FR.CUR_CHANCE:.1f}%); '
-                 f'the share rises with the banks on the route ({FR.CUR_TWO_BANKS:.1f}% with two, {FR.CUR_FIVE_BANKS:.1f}% with five or more).')],
+      ('LIMITS', f"Of July payments in another currency, {FR.CUR_SHARE:.1f}% match a country on the route, against {FR.CUR_CHANCE:.1f}% with routes shuffled. "
+                 f"Route composition improves July switch probabilities (log loss {FR.CURRENCY_SWITCH['country and route composition']:.4f} versus "
+                 f"{FR.CURRENCY_SWITCH['country and bank count']:.4f} with first-bank country and bank count). Individual switches remain open.")],
      '**Currency zone** = the countries that share one home currency, such as the euro area. '
      '**Real-world sources:** European Central Bank. (n.d.). Our money. https://ecb.europa.eu/euro/intro/html/index.en.html ; '
      'UMDAC & Swift. (2026, November 17). Preliminary round workshop [Online workshop, recording transcript].')
