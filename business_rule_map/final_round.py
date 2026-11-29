@@ -31,6 +31,7 @@ t8, t9, noise = load('t8_duration_bunching'), load('t9_address_country'), load('
 v10, v11 = load('generated_checks_v10'), load('v11_report')
 h1, p1, p2, p4 = load('h1_bank_holidays'), load('p1_currency_choice'), load('p2_covered_prior_info'), load('p4_victim_choice')
 p5, p5b = load('p5_report'), load('p5b_report')
+p4_all, rh = load('p4_victim_choice_all_victims'), load('receiver_history_report')
 
 # ------------------------------------------------------------------ numbers, each checked against its file
 local = tz['quietest_local_days']
@@ -86,11 +87,20 @@ assert (auc0, auc1, p2['pass']) == (0.7799, 0.8303, False)
 ks = {k: v['draws']['A: in proportion to its payments']['ks_distance'] for k, v in p4.items()}
 crit = {k: v['critical_value_5pct'] for k, v in p4.items()}
 assert [p4[k]['pass'] for k in ('ACCOUNT_REPLACEMENT_SCAM / individual sender', 'ACCOUNT_REPLACEMENT_SCAM / business sender', 'CEO_SCAM / business sender')] == [True, True, False]
+b_all = p4_all['ACCOUNT_REPLACEMENT_SCAM / business sender']
+ks_b_all, crit_b_all, n_b_all = b_all['draws']['A: in proportion to its payments']['ks_distance'], b_all['critical_value_5pct'], b_all['scam_payments_matched']
+n_b, n_i = p4['ACCOUNT_REPLACEMENT_SCAM / business sender']['scam_payments_matched'], p4['ACCOUNT_REPLACEMENT_SCAM / individual sender']['scam_payments_matched']
+assert (ks_b_all, crit_b_all, n_b_all, b_all['pass'], n_b, n_i) == (0.0617, 0.0603, 508, False, 503, 136)
+h1_dates = len(h1['SA']['test_days']) + len(h1['US']['test_days'])
+assert h1_dates == 8
+s3_rh = [r['candidate']['july']['top_1_pct'] for r in rh['runs']]
+rh_worse = max(g['change_pp'] for r in rh['runs'] for g in r['distribution_gaps'])
+assert not rh['adopt'] and (f'{min(s3_rh):.2f}', f'{max(s3_rh):.2f}', f'{rh_worse:.2f}') == ('14.90', '15.01', '2.04')
 
 CHANGES = [
     ('R013', 'Time', 'Weekdays are busier than weekends, and each sender country has its own busy hours.',
      f"Each country's week is the United States week moved by a whole number of hours, the same in May, June and July ({t7['stable_countries']} of {t7['countries']} countries). "
-     f"The shifts equal January time zones (IANA time zone database, version 2026f) for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time, and no bank holidays: on the Saudi working days of the 2023 Eid al-Adha holiday, Saudi payments ran at "
+     f"The shifts equal January time zones (IANA time zone database, version 2026f) for {tz['15 January 2023']['shift_equals_a_zone_of_the_country']} of {t7['countries']} countries, so the file has no daylight saving time. On the eight holiday dates tested there is no holiday drop beyond other countries: on the Saudi working days of the 2023 Eid al-Adha holiday, Saudi payments ran at "
      f"{min(sa_eid):.2f} to {max(sa_eid):.2f} times nearby weeks, as every other country's did (H1). "
      f"On each country's own clock, Saturday and Sunday are the two quietest days ({local['saturday_and_sunday']} of {local['countries_with_one_whole_hour_january_offset']} countries with one whole-hour offset).",
      'Stronger', 'T7, H1'),
@@ -100,11 +110,13 @@ CHANGES = [
      f"{pct(banks['2']['pct'])} with two, {pct(banks['5 or more']['pct'])} with five or more (P1).",
      'Stronger', 'T6, P1'),
     ('R014', 'Scams', 'Romance scams are sent by individuals and CEO scams by businesses; typing mistakes have the largest amounts.',
-     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}); the victim is drawn in proportion to its ordinary payments "
-     f"(P4: Kolmogorov-Smirnov distance {ks['ACCOUNT_REPLACEMENT_SCAM / individual sender']} and {ks['ACCOUNT_REPLACEMENT_SCAM / business sender']}, below the 5% limits "
-     f"{crit['ACCOUNT_REPLACEMENT_SCAM / individual sender']} and {crit['ACCOUNT_REPLACEMENT_SCAM / business sender']}; how CEO victims are chosen stays unknown) "
-     f"(victims' median {ar_i['victims_median_earlier_payments']:g} and {ar_b['victims_median_earlier_payments']:g} earlier payments; the sender of a random payment "
-     f"{ar_i['reference_every_payment_equally_likely']:g} and {ar_b['reference_every_payment_equally_likely']:g}). "
+     f"Adds: account replacement scams go to an account the sender never paid (0 of {scams}). Among victims with an ordinary payment in the file ({n_i} and {n_b} payments), "
+     f"activity looks like a draw in proportion to ordinary payments (victims' median {ar_i['victims_median_earlier_payments']:g} and "
+     f"{ar_b['victims_median_earlier_payments']:g} earlier payments; the sender of a random payment {ar_i['reference_every_payment_equally_likely']:g} and "
+     f"{ar_b['reference_every_payment_equally_likely']:g}; P4: Kolmogorov-Smirnov distance {ks['ACCOUNT_REPLACEMENT_SCAM / individual sender']} and "
+     f"{ks['ACCOUNT_REPLACEMENT_SCAM / business sender']}, below the 5% limits {crit['ACCOUNT_REPLACEMENT_SCAM / individual sender']} and "
+     f"{crit['ACCOUNT_REPLACEMENT_SCAM / business sender']}). With all {n_b_all} business payments the distance is {ks_b_all} against {crit_b_all}, so the business result is "
+     f"sensitive to the victims left out. The draw weights use the ordinary payments of the whole file, so the test looks back over the file. How CEO victims are chosen stays unknown. "
      f"{romance['scam_payments_from_accounts_without_unlabelled_payments']:,} of {romance['scam_payments']:,} romance scam payments come from accounts with no ordinary payment.",
      'New finding', 'T4, P4'),
     ('R012', 'Parties', 'An account keeps its customer type and its country when it appears again in the same role.',
@@ -151,13 +163,15 @@ lines = [
     f"- **As submitted:** the largest gaps are July sender country against receiver country ({a['version_10_largest_of_three_runs']:.2f} points) and against receiver-bank country "
     f"({b['version_10_largest_of_three_runs']:.2f} points): who pays whom.",
     f"- **After the final-round tests:** two files drawn from the same rules differ by {a['chance_typical']:.2f} and {b['chance_typical']:.2f} points on these two comparisons, "
-    f"so about 0.4 points of each is a real difference. {noise['comparisons'] - noise['above_chance']} of the {noise['comparisons']} comparisons are within chance.",
-    f"- **The largest real miss** is how concentrated receivers are: a bank's busiest earlier receiver gets {pct(f1['S3'], 2)} of its July payments in the file and "
+    f"so each gap is about 0.4 points above the simulated average. The simulation draws payments independently, while real payments reuse accounts and routes, "
+    f"so the 0.4 points is not a measure of the model's error. {noise['comparisons'] - noise['above_chance']} of the {noise['comparisons']} comparisons are within the simulated range.",
+    f"- **The largest miss** is how concentrated receivers are: a bank's busiest earlier receiver gets {pct(f1['S3'], 2)} of its July payments in the file and "
     f"{min(s3_v10):.2f}% to {max(s3_v10):.2f}% in version 10. Version 11, which draws the receiver's country for the bank itself, reached {min(s3_v11):.2f}% to {max(s3_v11):.2f}% "
     'and was rejected. The receiver repair (P5) reached '
     f"{min(s3_p5):.2f}% to {max(s3_p5):.2f}% but made four receiver-country comparisons worse by up to {p5['pass_mark']['largest_rise_points']:.2f} points and is not adopted; "
     f"a second version (P5b) reached {min(s3_p5b):.2f}% to {max(s3_p5b):.2f}% with the same four comparisons worse by up to {p5b['pass_mark']['largest_rise_points']:.2f} points. "
-    'Version 10 stays.',
+    f"A third (receiver history, run by Codex), which reads each receiver's country from its earlier addresses, reached {min(s3_rh):.2f}% to {max(s3_rh):.2f}% "
+    f"with the same four comparisons worse by up to {rh_worse:.2f} points. Version 10 stays.",
     '',
     '## Where the file differs from reality',
     '',

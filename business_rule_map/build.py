@@ -444,12 +444,14 @@ OPEN = [
  dict(title='Who pays whom (step 11)', text=f'Of {pj["known"]:,} unlabelled July payments from senders seen before July, {share("known_edge"):.2f}% went to a payee '
       f'already in that sender\'s history. The most frequent earlier payee is correct {share("top1"):.2f}% of the time, the most recent {share("recent"):.2f}%, '
       f'the sending bank\'s most frequent payee {share("bank1"):.2f}%. The rebuild\'s two largest gaps are here. Final round: ' + FINAL['Step 11']['after'].replace('Still not recovered. ', '')
-      + f" A second repair (P5b) gave {min(FRT.s3_p5b):.2f}% to {max(FRT.s3_p5b):.2f}%, with the same four comparisons worse by up to {FRT.p5b['pass_mark']['largest_rise_points']:.2f} points.",
+      + f" A second repair (P5b) gave {min(FRT.s3_p5b):.2f}% to {max(FRT.s3_p5b):.2f}%, and reading each receiver's country from its earlier addresses (receiver-history test) "
+        f"{min(FRT.s3_rh):.2f}% to {max(FRT.s3_rh):.2f}%; the same four comparisons get worse by up to {FRT.p5b['pass_mark']['largest_rise_points']:.2f} and {FRT.rh_worse:.2f} points.",
       source=source('outputs/generation_v10/payee_history.json')),
  dict(title='Covered routes on new bank pairs (step 12)', text='Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged 182 and got 2 right; '
       'the generator uses the earlier Covered share for new pairs. Final round: ' + FINAL['R003']['after'].replace('Adds: ', ''), source=source('R003_covered_or_indirect.ipynb')),
  dict(title='Weekly order and scam victims (steps 5 and 10)', text='Weekly totals sit near round targets, but which target a week gets follows no order we found. '
-      'Account replacement victims are drawn in proportion to their ordinary payments (final round, P4); how CEO scam victims are chosen, and which payments become recall requests, '
+      'Account replacement victims with an ordinary payment look drawn in proportion to their ordinary payments, but with all victims the business result fails narrowly '
+      '(final round, P4); how CEO scam victims are chosen, and which payments become recall requests, '
       'is not known: the generator draws them at the fitted rates.', source=source('R022_weekly_volume.ipynb')),
  dict(title='Details the file never recorded', text='Only total duration is observed: there are no per-bank timestamps, recall reasons or recall outcomes. '
       'Faker supplies placeholder names and addresses; the original word lists are unknown.', source=source('ORGANISER_CLARIFICATIONS.md')),
@@ -743,11 +745,12 @@ md += ['', '## How close the rebuild is', '',
        f'- The largest gaps are July sender country against receiver country ({rb_["largest"][0]["gap"]:.2f} points) and against receiver-bank country ({rb_["largest"][1]["gap"]:.2f} points): who pays whom.',
        f'- Romance scams in July: first payment median USD {rb_["romance_first_median"][0]} to {rb_["romance_first_median"][1]} against {rb_["romance_first_median_file"]} in the file; '
        f'each payment {rb_["romance_growth"][0]:.2f} to {rb_["romance_growth"][1]:.2f} times the one before, against {rb_["romance_growth_file"]:.2f}.',
-       f'- Final round: two files drawn from the same rules differ by {FRT.a["chance_typical"]:.2f} and {FRT.b["chance_typical"]:.2f} points on the two largest comparisons, so about '
-       f'0.4 points of each is a real difference; {FRT.noise["comparisons"] - FRT.noise["above_chance"]} of the {FRT.noise["comparisons"]} comparisons are within chance.',
-       f'- The largest real miss: a bank\'s busiest earlier receiver gets 17.00% of its July payments in the file and {min(FRT.s3_v10):.2f}% to {max(FRT.s3_v10):.2f}% in version 10. '
-       f'Version 11 reached {min(FRT.s3_v11):.2f}% to {max(FRT.s3_v11):.2f}%, the receiver repair (P5) {min(FRT.s3_p5):.2f}% to {max(FRT.s3_p5):.2f}% and its second version (P5b) '
-       f'{min(FRT.s3_p5b):.2f}% to {max(FRT.s3_p5b):.2f}%; none passed its card, so version 10 stays.', '',
+       f'- Final round: two files drawn from the same rules differ by {FRT.a["chance_typical"]:.2f} and {FRT.b["chance_typical"]:.2f} points on the two largest comparisons, so each '
+       f'gap is about 0.4 points above the simulated average (the simulation draws payments independently; real payments reuse accounts and routes); '
+       f'{FRT.noise["comparisons"] - FRT.noise["above_chance"]} of the {FRT.noise["comparisons"]} comparisons are within the simulated range.',
+       f'- The largest miss: a bank\'s busiest earlier receiver gets 17.00% of its July payments in the file and {min(FRT.s3_v10):.2f}% to {max(FRT.s3_v10):.2f}% in version 10. '
+       f'Version 11 reached {min(FRT.s3_v11):.2f}% to {max(FRT.s3_v11):.2f}%, the receiver repair (P5) {min(FRT.s3_p5):.2f}% to {max(FRT.s3_p5):.2f}%, its second version (P5b) '
+       f'{min(FRT.s3_p5b):.2f}% to {max(FRT.s3_p5b):.2f}% and the receiver-history test {min(FRT.s3_rh):.2f}% to {max(FRT.s3_rh):.2f}%; none passed, so version 10 stays.', '',
        f'Sources: [`outputs/generation_v10/`]({BASE}/tree/{COMMIT}/outputs/generation_v10), [`outputs/final_round_20261128/`]({BASE}/tree/{COMMIT}/outputs/final_round_20261128), '
        f'slide 15 of the 20-slide deck, [GENERATION.md]({url("GENERATION.md")}).', '',
        '## Not recovered', '']
