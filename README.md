@@ -194,9 +194,10 @@ tracked under [Final Round](#final-round) and [Remaining Gaps to Close](#remaini
   records. No cleaning was needed and the original data was not modified.
 - **Rules.** 21 rules (R001 to R020 and R022) in ten feature groups, each studied in its own notebook
   (table below). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) lists every rule, its group, its dashboard
-  page and slide, and the step of the generator that uses it, as submitted. The final-round tests of
-  28 November change eight statements: [business_rule_map/FINAL_ROUND_CHANGES.md](business_rule_map/FINAL_ROUND_CHANGES.md);
-  each changed notebook ends with a dated "Final-round check" section.
+  page and slide, and the step of the generator that uses it, with the results of the final-round tests
+  of 28 November. Those tests change eight statements; [business_rule_map/FINAL_ROUND_CHANGES.md](business_rule_map/FINAL_ROUND_CHANGES.md)
+  sets each beside the one submitted on 19 November, and each changed notebook ends with a dated
+  "Final-round check" section.
 - **Reconstruction.** `final_rules_rebuild.ipynb` re-creates every feature group from its rules and scores
   it on July; `amounts_rebuild_test.ipynb` does the same for the amount rules. Both use
   `notebook_support.py`. See [RECONSTRUCTION.md](RECONSTRUCTION.md).

@@ -1,6 +1,6 @@
 # Business-rule map: changes from the final-round tests
 
-The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted on 19 November 2026 (snapshot `cbaeda1`). The tests of 28 November change the statements below. Full record: [`reviews/final_round_results_20261128.md`](../reviews/final_round_results_20261128.md); the cards, written before the tests: [`reviews/final_round_test_cards_20261128.md`](../reviews/final_round_test_cards_20261128.md).
+The tests of 28 November change the statements below. The [business-rule map](../BUSINESS_RULE_MAP.md) now carries them; the map as submitted on 19 November 2026 is at snapshot `cbaeda1`. Full record: [`reviews/final_round_results_20261128.md`](../reviews/final_round_results_20261128.md); the cards, written before the tests: [`reviews/final_round_test_cards_20261128.md`](../reviews/final_round_test_cards_20261128.md).
 
 | Rule | Group | As submitted | After the final-round tests | Change | Test |
 | --- | --- | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 """Write FINAL_ROUND_CHANGES.md: how the final-round tests of 28 November 2026 change the business-rule map.
 
-The map itself (build.py, BUSINESS_RULE_MAP.md) records the rules as submitted and stays pinned to that
-snapshot. This page reads the aggregate results in outputs/final_round_20261128/, checks every number it
+The map itself (build.py, BUSINESS_RULE_MAP.md) now carries these changes; this page sets each changed
+statement beside the one submitted on 19 November 2026. It reads the aggregate results in outputs/final_round_20261128/, checks every number it
 quotes against them and records the SHA-256 value of each file read. It reads no payment data.
 
     python business_rule_map/final_round.py
@@ -137,8 +137,8 @@ CHANGES = [
 lines = [
     '# Business-rule map: changes from the final-round tests',
     '',
-    'The [business-rule map](../BUSINESS_RULE_MAP.md) records the rules as submitted on 19 November 2026 (snapshot `cbaeda1`). '
-    'The tests of 28 November change the statements below. Full record: '
+    'The tests of 28 November change the statements below. The [business-rule map](../BUSINESS_RULE_MAP.md) now carries them; '
+    'the map as submitted on 19 November 2026 is at snapshot `cbaeda1`. Full record: '
     '[`reviews/final_round_results_20261128.md`](../reviews/final_round_results_20261128.md); the cards, written before the tests: '
     '[`reviews/final_round_test_cards_20261128.md`](../reviews/final_round_test_cards_20261128.md).',
     '',

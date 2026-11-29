@@ -44,8 +44,8 @@ ol.slides{columns:2;font-size:14.5px}@media(max-width:820px){ol.slides{columns:1
 <h2 style="font-size:20px;margin:22px 0 4px">Rule cards</h2><p class="small">Claim, evidence and limits of each rule, with its sources at the pinned commit.</p><div id="rule-cards"></div></section>
 
 <section class="sec" id="pages" hidden><div class="table-wrap"><table><thead><tr><th>GROUP</th><th>RULES</th><th>JULY RESULT</th><th>BASELINE</th><th>PAGE</th><th>SLIDE</th></tr></thead><tbody id="group-rows"></tbody></table></div>
-<h2 style="font-size:20px;margin:22px 0 8px">The 11 submitted dashboard pages</h2><div class="grid" id="page-grid"></div>
-<h2 style="font-size:20px;margin:22px 0 4px">The 19 submitted slides</h2><ol class="slides" id="slide-list"></ol></section>
+<h2 style="font-size:20px;margin:22px 0 8px">The 11 dashboard pages</h2><div class="grid" id="page-grid"></div>
+<h2 style="font-size:20px;margin:22px 0 4px">The 20 slides</h2><ol class="slides" id="slide-list"></ol></section>
 
 <section class="sec" id="checks" hidden><div class="panel" id="rebuild"></div><div class="panel"><h2>Not recovered</h2><div id="open"></div></div><div class="panel"><h2>Checks and follow-ups</h2><div id="followups"></div></div><div class="panel"><h2>Reading notes</h2><ul id="notes"></ul></div></section>
 <footer id="footer"></footer>
@@ -64,7 +64,7 @@ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',(
 const pageLinks=ns=>ns.map(n=>`<a href="${DATA.dashboard_pdf}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ');
 const slideLinks=ns=>ns.map(n=>`<a href="${DATA.slides_pdf}#page=${n}" target="_blank" rel="noopener">${n}</a>`).join(', ');
 const src=list=>list.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.path)}</a>`).join(' · ');
-function card(r,open=false){return `<details class="card" id="card-${r.id}"${open?' open':''}><summary><span class="ids">${r.id}</span> ${esc(r.title)} <span class="small">· ${esc(gt(r.groups))}</span></summary><p>${esc(r.plain)}</p><p><strong>${esc(r.kind)}.</strong> ${esc(r.claim)}</p><p><strong>Evidence:</strong> ${esc(r.evidence)}</p><p><strong>Limits:</strong> ${esc(r.boundary)}</p><p><strong>Generator:</strong> step ${r.steps.join(', ')}. ${esc(r.use)}</p><p class="small"><strong>Inputs:</strong> ${r.inputs.map(esc).join(', ')}. <strong>Output:</strong> ${r.outputs.map(esc).join(', ')}. <strong>Scope:</strong> ${esc(r.scope)}</p><p class="small">${src(r.sources)}</p></details>`}
+function card(r,open=false){return `<details class="card" id="card-${r.id}"${open?' open':''}><summary><span class="ids">${r.id}</span> ${esc(r.title)} <span class="small">· ${esc(gt(r.groups))}</span></summary><p>${esc(r.plain)}</p><p><strong>${esc(r.kind)}.</strong> ${esc(r.claim)}</p><p><strong>Evidence:</strong> ${esc(r.evidence)}</p><p><strong>Limits:</strong> ${esc(r.boundary)}</p>${r.final_round?`<p><strong>Final round:</strong> ${esc(r.final_round)}</p>`:''}<p><strong>Generator:</strong> step ${r.steps.join(', ')}. ${esc(r.use)}</p><p class="small"><strong>Inputs:</strong> ${r.inputs.map(esc).join(', ')}. <strong>Output:</strong> ${r.outputs.map(esc).join(', ')}. <strong>Scope:</strong> ${esc(r.scope)}</p><p class="small">${src(r.sources)}</p></details>`}
 $('picture').innerHTML=DATA.svg;
 function part(label,cls,text){return text?`<p><span class="tag ${cls}">${label}</span>${esc(text)}</p>`:''}
 function step(n){const s=S[n];document.querySelectorAll('.picture .step').forEach(g=>g.classList.toggle('on',g.dataset.step==String(n)));

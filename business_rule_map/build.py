@@ -1,10 +1,10 @@
-"""Build the business-rule map from a pinned Git revision.
+"""Build the business-rule map from a Git revision (the current commit by default).
 
 The map shows how version 10 of the generator builds a payment, step by step, from the 21 recovered rules,
-and where each rule appears in the submitted dashboards and slides. It reads only tracked files with
-`git show` at the pinned revision (rule notebooks, aggregate outputs, the generator code and the two
-submitted PDFs) and records their SHA-256 values. It never reads the payment file, a fitted model or
-generated payments.
+what the final-round tests changed, and where each rule appears in the final-round dashboards and the 20-slide
+and 15-slide decks. It reads only tracked files with `git show` at the revision (rule notebooks, aggregate
+outputs, the generator code and the PDFs) and records their SHA-256 values. It never reads the payment file,
+a fitted model or generated payments. The map as submitted on 19 November 2026 was built at cbaeda1.
 
     python business_rule_map/build.py            # Markdown, JSON, Mermaid, SVG, HTML, page previews
     python business_rule_map/build.py --pdf      # also PNG and PDF of the picture (needs rsvg-convert)
@@ -18,11 +18,13 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
-DEFAULT_COMMIT = 'cbaeda1b68e57d1a2221f0d27b0e51e3d15d72c1'
+DEFAULT_COMMIT = 'HEAD'   # the submitted map was built at cbaeda1 (20 November 2026)
 BASE = 'https://github.com/Jinyang326/umdatathon2026'
-DATE = '20 November 2026'
-DASHBOARD_PDF = 'dashboard/v4/out/UMDAC_2026_PEARSEN_dashboards.pdf'
-SLIDES_PDF = 'slides/v4/out/UMDAC_2026_PEARSEN_slides.pdf'
+DATE = '29 November 2026'
+DASHBOARD_PDF = 'dashboard/v5/out/UMDAC_2026_PEARSEN_dashboards_v5.pdf'
+SLIDES_PDF = 'slides/v5/out/UMDAC_2026_PEARSEN_slides_v5.pdf'          # the 20-slide deck
+SLIDES15_PDF = 'slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf'     # the 15-slide deck
+BACKUP_PDF = 'slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf'
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--commit', default=DEFAULT_COMMIT)
@@ -71,29 +73,29 @@ SUBMITTED = re.sub(r'\s+', ' ', SUBMITTED)
 
 
 def in_submission(*texts):
-    """Every number the map quotes from the submission must appear in one of the two submitted PDFs."""
+    """Every number the map quotes must appear in the dashboard PDF or the 20-slide deck."""
     for t in texts:
-        assert t in SUBMITTED, f'not found in the submitted PDFs: {t!r}'
+        assert t in SUBMITTED, f'not found in the dashboard PDF or the 20-slide deck: {t!r}'
 
 
 # ------------------------------------------------------------------ the ten feature groups
 GROUPS = [
- dict(id='parties', title='Parties', rules=['R012'], pages=[1], slide=5, result='100% correct', baseline='from the bank: 68.2%'),
- dict(id='party_details', title='Party details', rules=['R009', 'R010'], pages=[2], slide=6, result='100% correct', baseline="receiver's details: 0.98%"),
- dict(id='routing', title='Routing', rules=['R003', 'R011'], pages=[3], slide=7, result='100% correct', baseline='always Indirect: 87.7%'),
- dict(id='institutions', title='Institutions', rules=['R017'], pages=[4], slide=8, result='4.97% / 4.96%', baseline='before July: 4.96% / 4.97%'),
- dict(id='currency', title='Currency', rules=['R004', 'R018'], pages=[5], slide=9, result='99.9995% correct', baseline='number of banks alone: 77.8%'),
- dict(id='amounts', title='Amounts', rules=['R001', 'R005', 'R006', 'R007', 'R008'], pages=[6, 7], slide=10, result='38.3% explained', baseline='customer types alone: 21.8%'),
- dict(id='time', title='Time', rules=['R013', 'R022'], pages=[8], slide=11, result='99.9% explained', baseline='without the shift: 77.0%'),
- dict(id='duration', title='Duration', rules=['R002', 'R015'], pages=[9], slide=12, result='98.2% explained', baseline='number of banks alone: 2.2%'),
- dict(id='scams', title='Scams', rules=['R014', 'R016', 'R019'], pages=[10], slide=13, result='57.2% found', baseline='precision 27.3%, baseline 0.043%'),
- dict(id='payment_errors', title='Payment errors', rules=['R014', 'R016', 'R020'], pages=[11], slide=14, result='198 of 198 found', baseline='precision 98.0%, baseline 0.63%'),
+ dict(slide15='B2', id='parties', title='Parties', rules=['R012'], pages=[1], slide=5, result='100% correct', baseline='from the bank: 68.2%'),
+ dict(slide15='B3', id='party_details', title='Party details', rules=['R009', 'R010'], pages=[2], slide=6, result='100% correct', baseline="receiver's details: 0.98%"),
+ dict(slide15='4', id='routing', title='Routing', rules=['R003', 'R011'], pages=[3], slide=7, result='100% correct', baseline='always Indirect: 87.7%'),
+ dict(slide15='B4', id='institutions', title='Institutions', rules=['R017'], pages=[4], slide=8, result='4.97% and 4.96%', baseline='before July: 4.96% and 4.97%'),
+ dict(slide15='5', id='currency', title='Currency', rules=['R004', 'R018'], pages=[5], slide=9, result='99.9995% correct', baseline='number of banks alone: 77.8%'),
+ dict(slide15='6', id='amounts', title='Amounts', rules=['R001', 'R005', 'R006', 'R007', 'R008'], pages=[6, 7], slide=10, result='38.3% explained', baseline='customer types alone: 21.8%'),
+ dict(slide15='7', id='time', title='Time', rules=['R013', 'R022'], pages=[8], slide=11, result='99.9% explained', baseline='without the shift: 77.0%'),
+ dict(slide15='8', id='duration', title='Duration', rules=['R002', 'R015'], pages=[9], slide=12, result='98.2% explained', baseline='number of banks alone: 2.2%'),
+ dict(slide15='9', id='scams', title='Scams', rules=['R014', 'R016', 'R019'], pages=[10], slide=13, result='57.2% found', baseline='precision 27.3%, baseline 0.043%'),
+ dict(slide15='10', id='payment_errors', title='Payment errors', rules=['R014', 'R016', 'R020'], pages=[11], slide=14, result='198 of 198 found', baseline='precision 98.0%, baseline 0.63%'),
 ]
 G = {g['id']: g for g in GROUPS}
 for g in GROUPS:
     in_submission(g['result'], g['baseline'])
 
-# Page headlines (the 30 pt title of each dashboard page) and slide titles, read from the submitted PDFs.
+# Page headlines (the 30 pt title of each dashboard page) and slide titles, read from the PDFs.
 with pdfplumber.open(BytesIO(dash_raw)) as pdf:
     HEADLINES = []
     for page in pdf.pages:
@@ -104,8 +106,16 @@ with pdfplumber.open(BytesIO(dash_raw)) as pdf:
                 rows.setdefault(round(c['top']), []).append(c)
         HEADLINES.append(' '.join(''.join(ch['text'] for ch in sorted(v, key=lambda c: c['x0'])) for _, v in sorted(rows.items())))
 SLIDE_TITLES = [p.extract_text().split('\n')[1].strip() for p in PdfReader(BytesIO(slides_raw)).pages]
-assert len(HEADLINES) == 11 and len(SLIDE_TITLES) == 19
+short_raw, backup_raw = read(SLIDES15_PDF), read(BACKUP_PDF)
+SHORT_TITLES = [p.extract_text().split('\n')[1].strip() for p in PdfReader(BytesIO(short_raw)).pages]
+BACKUP_TITLES = [p.extract_text().split('\n')[1].strip() for p in PdfReader(BytesIO(backup_raw)).pages]
+assert len(SHORT_TITLES) == 15 and len(BACKUP_TITLES) == 6
+assert len(HEADLINES) == 11 and len(SLIDE_TITLES) == 20
 for g in GROUPS:
+    # the group's slide carries the same title in the 15-slide deck or among the backup slides
+    s15 = g['slide15']
+    assert (BACKUP_TITLES[int(s15[1:]) - 1] if s15.startswith('B') else SHORT_TITLES[int(s15) - 1]) == SLIDE_TITLES[g['slide'] - 1], g['id']
+    g['slide15_url'] = url(BACKUP_PDF if s15.startswith('B') else SLIDES15_PDF) + f"#page={s15.lstrip('B')}"
     g['headline'] = HEADLINES[g['pages'][0] - 1]
     g['page_urls'] = [url(DASHBOARD_PDF) + f'#page={n}' for n in g['pages']]
 
@@ -302,6 +312,18 @@ rule('R022', 'Weekly totals near round targets', 'Fitted mechanism',
 assert sum(weekly['targets']) == weekly['targets_sum'] == 10_000_000 and len(weekly['targets']) == 13
 RULES.sort(key=lambda r: r['id'])
 R = {r['id']: r for r in RULES}
+import sys, contextlib, io
+sys.path.insert(0, str(OUT))
+with contextlib.redirect_stdout(io.StringIO()):
+    import final_round as FRT
+FINAL = {}
+for ids, group, before, after, change, test in FRT.CHANGES:
+    key = ids.split(',')[0].strip()
+    FINAL[key] = dict(rule=ids, group=group, before=before, after=after, change=change, test=test)
+for k, v in FINAL.items():
+    if k in R:
+        R[k]['final_round'] = f"{v['change']} ({v['test']}): {v['after']}"
+assert set(FINAL) == {'R013', 'R018', 'R014', 'R012', 'R003', 'R006', 'R015', 'Step 11'}, set(FINAL)
 assert len(RULES) == 21 and set(R) == {f'R{i:03d}' for i in range(1, 23)} - {'R021'}
 assert sorted({x for g in GROUPS for x in g['rules']}) == sorted(R), 'every rule belongs to a group'
 
@@ -411,8 +433,8 @@ REBUILD = dict(
     romance_growth_file=round(july[2026]['source']['median_growth'], 2),
     training_rows=7_100_721)
 assert (len(worst), below) == (44, 39) and top[0][0] == ('July', 'sender_country x receiver_country')
-in_submission('26 of 26', '39 stay below one point', f'{REBUILD["median_worst_gap"]:.2f} percentage points', f'({REBUILD["largest"][0]["gap"]:.2f} points)',
-              f'({REBUILD["largest"][1]["gap"]:.2f} points)', f'USD {REBUILD["romance_first_median"][0]} to {REBUILD["romance_first_median"][1]}',
+in_submission('26 of 26', '39 stay below one percentage point', f'{REBUILD["median_worst_gap"]:.2f} percentage points', f'country, {REBUILD["largest"][0]["gap"]:.2f} percentage points',
+              f'bank country, {REBUILD["largest"][1]["gap"]:.2f})', f'USD {REBUILD["romance_first_median"][0]} to {REBUILD["romance_first_median"][1]}',
               f'{REBUILD["romance_growth"][0]:.2f} to {REBUILD["romance_growth"][1]:.2f}', f'{REBUILD["romance_first_median_file"]}')
 
 # ------------------------------------------------------------------ what is not recovered, checks and follow-ups
@@ -421,12 +443,14 @@ share = lambda k: 100 * pj[k] / pj['known']
 OPEN = [
  dict(title='Who pays whom (step 11)', text=f'Of {pj["known"]:,} unlabelled July payments from senders seen before July, {share("known_edge"):.2f}% went to a payee '
       f'already in that sender\'s history. The most frequent earlier payee is correct {share("top1"):.2f}% of the time, the most recent {share("recent"):.2f}%, '
-      f'the sending bank\'s most frequent payee {share("bank1"):.2f}%. The rebuild\'s two largest gaps are here.',
+      f'the sending bank\'s most frequent payee {share("bank1"):.2f}%. The rebuild\'s two largest gaps are here. Final round: ' + FINAL['Step 11']['after'].replace('Still not recovered. ', '')
+      + f" A second repair (P5b) gave {min(FRT.s3_p5b):.2f}% to {max(FRT.s3_p5b):.2f}%, with the same four comparisons worse by up to {FRT.p5b['pass_mark']['largest_rise_points']:.2f} points.",
       source=source('outputs/generation_v10/payee_history.json')),
  dict(title='Covered routes on new bank pairs (step 12)', text='Of 95,890 new July pairs, 1,979 were Covered. Copying the reverse route flagged 182 and got 2 right; '
-      'the generator uses the earlier Covered share for new pairs.', source=source('R003_covered_or_indirect.ipynb')),
+      'the generator uses the earlier Covered share for new pairs. Final round: ' + FINAL['R003']['after'].replace('Adds: ', ''), source=source('R003_covered_or_indirect.ipynb')),
  dict(title='Weekly order and scam victims (steps 5 and 10)', text='Weekly totals sit near round targets, but which target a week gets follows no order we found. '
-      'Which accounts become scam victims, and which payments become recall requests, is drawn at the fitted rates.', source=source('R022_weekly_volume.ipynb')),
+      'Account replacement victims are drawn in proportion to their ordinary payments (final round, P4); how CEO scam victims are chosen, and which payments become recall requests, '
+      'is not known: the generator draws them at the fitted rates.', source=source('R022_weekly_volume.ipynb')),
  dict(title='Details the file never recorded', text='Only total duration is observed: there are no per-bank timestamps, recall reasons or recall outcomes. '
       'Faker supplies placeholder names and addresses; the original word lists are unknown.', source=source('ORGANISER_CLARIFICATIONS.md')),
 ]
@@ -463,11 +487,11 @@ FOLLOWUPS = [
              f'{100*cur_j["foreign_match"]/cur_j["foreign_payments"]:.2f}% in July pass a bank of that currency\'s country. '
              f'Account bodies: {r021["accounts"]["ordering"]["wrong_country"] + r021["accounts"]["beneficiary"]["wrong_country"]} wrong countries in '
              f'{r021["accounts"]["ordering"]["shaped_accounts"] + r021["accounts"]["beneficiary"]["shaped_accounts"]:,} shaped accounts.',
-      boundary='A check used to fit generator versions 4 to 6, not a separate rule: no random-route comparison is reported.',
+      boundary='A check used to fit generator versions 4 to 6, not a separate rule. The final round compared it with routes swapped at random (see R018).',
       source=source('R021_route_currency_and_account_checks.ipynb')),
 ]
 NOTES = [
- 'The final ledger combines Scams and Payment errors in one Anomalies group (nine groups); the submitted dashboards and slides keep them apart (ten groups).',
+ 'The final ledger combines Scams and Payment errors in one Anomalies group (nine groups); the dashboards and slides keep them apart (ten groups).',
  'Routing: known bank pairs cover 89.9% of July payments with three banks or more, and 96.3% of all July payments when Direct routes are counted. The denominators differ.',
  'Currency: the zone map learned before July leaves 14 exceptions in July; a map learned on the whole file leaves none. Keep each figure with its map.',
  'Institutions: a customer bank is missing when it appears nowhere on the route.',
@@ -644,8 +668,9 @@ MERMAID = '\n'.join(mermaid)
 payload = dict(title='Business-rule map', date=DATE, commit=COMMIT, commit_url=f'{BASE}/commit/{COMMIT}',
                source_population=10_000_000, groups=GROUPS, rules=RULES, steps=STEPS, step_note=STEP_NOTE, links=LINKS,
                rebuild=REBUILD, open=OPEN, followups=FOLLOWUPS, notes=NOTES, pages=PAGES, slides=SLIDE_TITLES,
-               dashboard_pdf=url(DASHBOARD_PDF), slides_pdf=url(SLIDES_PDF),
-               scope='Built from committed notebooks, aggregate outputs, the generator code and the two submitted PDFs; no payment data is read. '
+               dashboard_pdf=url(DASHBOARD_PDF), slides_pdf=url(SLIDES_PDF), slides15_pdf=url(SLIDES15_PDF), backup_pdf=url(BACKUP_PDF),
+               slides15=SHORT_TITLES, backup=BACKUP_TITLES, final_round=list(FINAL.values()),
+               scope='Built from committed notebooks, aggregate outputs, the final-round test outputs, the generator code, the dashboard PDF and the slide decks; no payment data is read. '
                      'Arrows show the order in which the generator builds a payment, not a recovered copy of the original program.',
                sources=sorted(SOURCES.values(), key=lambda s: s['path']))
 (OUT / 'rules.json').write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -655,8 +680,11 @@ payload = dict(title='Business-rule map', date=DATE, commit=COMMIT, commit_url=f
 # ------------------------------------------------------------------ BUSINESS_RULE_MAP.md
 gt = lambda ids: ', '.join(G[g]['title'] for g in ids)
 md = [f'# Business-rule map', '',
-      'How version 10 of the generator builds a payment from the 21 recovered rules, and where each rule is shown in the submitted dashboards and slides.', '',
-      f'Snapshot: [{COMMIT[:7]}]({BASE}/commit/{COMMIT}), {DATE}. Built from the rule notebooks, aggregate outputs, the generator code and the two submitted PDFs at that commit '
+      'How version 10 of the generator builds a payment from the 21 recovered rules, what the final-round tests changed, and where each rule is shown in the '
+      'final-round dashboards, the 20-slide deck and the 15-slide deck.', '',
+      f'Snapshot: [{COMMIT[:7]}]({BASE}/commit/{COMMIT}), {DATE}. Built from the rule notebooks, aggregate outputs, the final-round test outputs, the generator code, the dashboard PDF '
+      f'and the slide decks at that commit. The map as submitted on 19 November 2026 is at [cbaeda1]({BASE}/blob/cbaeda1b68e57d1a2221f0d27b0e51e3d15d72c1/BUSINESS_RULE_MAP.md); '
+      '[FINAL_ROUND_CHANGES.md](business_rule_map/FINAL_ROUND_CHANGES.md) sets each changed statement beside the submitted one '
       f'(fingerprints in [`source_manifest.json`](business_rule_map/source_manifest.json)). No payment data is read.', '',
       '[Interactive map](business_rule_map/index.html) · [Picture (PNG)](business_rule_map/business_rule_map.png) · [SVG](business_rule_map/business_rule_map.svg) · '
       '[PDF](business_rule_map/output/pdf/business_rule_map.pdf) · [Rule register (JSON)](business_rule_map/rules.json)', '',
@@ -675,23 +703,29 @@ for s in STEPS:
     rules = ', '.join(f'[{r}](#rule-{r.lower()})' for r in s['rules']) or ('not recovered' if s.get('open') else '–')
     md.append(f'| {s["n"]}. {s["title"]} | {gt(s["groups"])} | {rules} | {fitted} | {rand} | {uses} |')
 md += ['', STEP_NOTE, '',
-       'Slide 15 of the deck lists the same rules from Parties to Anomalies: each account\'s type and country are fixed once for all its payments, '
+       'Slide 15 of the 20-slide deck (slide 11 of the 15-slide deck) lists the same rules from Parties to Anomalies: each account\'s type and country are fixed once for all its payments, '
        'so the deck starts with Parties, while the code draws the route first and the account afterwards.', '',
        'Faker: a seeded `Faker(\'en_US\')` (version 40.54.0) fills four lists of 4,096 names, companies, street addresses and cities. '
        'Account numbers come from the 626 masked formats fitted on the file (R009), not from Faker.', '',
        '## The 21 rules', '',
-       '| Rule | In plain words | Feature group | Dashboard page | Slide | Generator step | How version 10 uses it |', '| --- | --- | --- | --- | --- | --- | --- |']
+       '| Rule | In plain words | Feature group | Dashboard page | Slide (20-slide deck) | Generator step | How version 10 uses it |', '| --- | --- | --- | --- | --- | --- | --- |']
 for r in RULES:
     pages = ', '.join(f'[{n}]({url(DASHBOARD_PDF)}#page={n})' for n in r['pages'])
     slides = ', '.join(f'[{n}]({url(SLIDES_PDF)}#page={n})' for n in r['slides'])
     md.append(f'| [{r["id"]}](#rule-{r["id"].lower()}) | {r["plain"]} | {gt(r["groups"])} | {pages} | {slides} | {", ".join(map(str, r["steps"]))} | {r["use"]} |')
 md += ['', 'R021 is not a rule: it is the check of currency along the route and of account formats used to fit generator versions 4 to 6 (follow-up F08 below).', '',
+       '## What the final-round tests changed', '',
+       'Tests of 28 and 29 November 2026, each with a card written before it ran ([cards](reviews/final_round_test_cards_20261128.md), '
+       '[results](reviews/final_round_results_20261128.md)). The generator stays at version 10: the two receiver repairs did not pass their cards.', '',
+       '| Rule | Group | After the final-round tests | Change | Test |', '| --- | --- | --- | --- | --- |']
+md += [f'| {v["rule"]} | {v["group"]} | {v["after"]} | {v["change"]} | {v["test"]} |' for v in FINAL.values()]
+md += ['',
        '## Feature groups', '',
-       '| Group | Rules | July result | Baseline | Dashboard headline | Page | Slide |', '| --- | --- | --- | --- | --- | --- | --- |']
+       '| Group | Rules | July result | Baseline | Dashboard headline | Page | Slide (20-slide deck) | Slide (15-slide deck) |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
 for g in GROUPS:
     md.append(f'| {g["title"]} | {", ".join(g["rules"])} | {g["result"]} | {g["baseline"]} | {g["headline"]} | '
-              f'{", ".join(f"[{n}]({u})" for n, u in zip(g["pages"], g["page_urls"]))} | [{g["slide"]}]({url(SLIDES_PDF)}#page={g["slide"]}) |')
-md += ['', 'Results and baselines as in the table of slide 1. Two rules serve both Scams and Payment errors (R014 and R016), so the groups list 23 entries for 21 rules.', '',
+              f'{", ".join(f"[{n}]({u})" for n, u in zip(g["pages"], g["page_urls"]))} | [{g["slide"]}]({url(SLIDES_PDF)}#page={g["slide"]}) | [{g["slide15"]}]({g["slide15_url"]}) |')
+md += ['', 'Slides numbered B2 to B4 are backup slides of the 15-slide deck. Results and baselines as in the table of slide 1. Two rules serve both Scams and Payment errors (R014 and R016), so the groups list 23 entries for 21 rules.', '',
        '## Links between feature groups', '',
        'What one group\'s step passes to a later step of another group.', '',
        '| From | To | What passes | Steps |', '| --- | --- | --- | --- |']
@@ -708,8 +742,14 @@ md += ['', '## How close the rebuild is', '',
        f'- {rb_["below_one_point"]} of {rb_["comparisons"]} distribution comparisons stay below one percentage point in every file; the median of the worst-seed gaps is {rb_["median_worst_gap"]:.2f} points.',
        f'- The largest gaps are July sender country against receiver country ({rb_["largest"][0]["gap"]:.2f} points) and against receiver-bank country ({rb_["largest"][1]["gap"]:.2f} points): who pays whom.',
        f'- Romance scams in July: first payment median USD {rb_["romance_first_median"][0]} to {rb_["romance_first_median"][1]} against {rb_["romance_first_median_file"]} in the file; '
-       f'each payment {rb_["romance_growth"][0]:.2f} to {rb_["romance_growth"][1]:.2f} times the one before, against {rb_["romance_growth_file"]:.2f}.', '',
-       f'Sources: [`outputs/generation_v10/`]({BASE}/tree/{COMMIT}/outputs/generation_v10), slide 15, [GENERATION.md]({url("GENERATION.md")}).', '',
+       f'each payment {rb_["romance_growth"][0]:.2f} to {rb_["romance_growth"][1]:.2f} times the one before, against {rb_["romance_growth_file"]:.2f}.',
+       f'- Final round: two files drawn from the same rules differ by {FRT.a["chance_typical"]:.2f} and {FRT.b["chance_typical"]:.2f} points on the two largest comparisons, so about '
+       f'0.4 points of each is a real difference; {FRT.noise["comparisons"] - FRT.noise["above_chance"]} of the {FRT.noise["comparisons"]} comparisons are within chance.',
+       f'- The largest real miss: a bank\'s busiest earlier receiver gets 17.00% of its July payments in the file and {min(FRT.s3_v10):.2f}% to {max(FRT.s3_v10):.2f}% in version 10. '
+       f'Version 11 reached {min(FRT.s3_v11):.2f}% to {max(FRT.s3_v11):.2f}%, the receiver repair (P5) {min(FRT.s3_p5):.2f}% to {max(FRT.s3_p5):.2f}% and its second version (P5b) '
+       f'{min(FRT.s3_p5b):.2f}% to {max(FRT.s3_p5b):.2f}%; none passed its card, so version 10 stays.', '',
+       f'Sources: [`outputs/generation_v10/`]({BASE}/tree/{COMMIT}/outputs/generation_v10), [`outputs/final_round_20261128/`]({BASE}/tree/{COMMIT}/outputs/final_round_20261128), '
+       f'slide 15 of the 20-slide deck, [GENERATION.md]({url("GENERATION.md")}).', '',
        '## Not recovered', '']
 md += [f'- **{o["title"]}.** {o["text"]} [Source]({o["source"]["url"]}).' for o in OPEN]
 md += ['', '## Checks and follow-ups', '']
@@ -722,10 +762,11 @@ for r in RULES:
            f'- Feature group: {gt(r["groups"])}. Generator step: {", ".join(map(str, r["steps"]))}. {r["use"]}',
            f'- Inputs: {", ".join(r["inputs"])}.', f'- Output: {", ".join(r["outputs"])}.', f'- Scope: {r["scope"]}',
            f'- Evidence: {r["evidence"]}', f'- Limits: {r["boundary"]}',
+           *([f'- Final round: {r["final_round"]}'] if r.get('final_round') else []),
            '- Sources: ' + ', '.join(f'[{s["path"]}]({s["url"]})' for s in r['sources']), '']
 md += ['## Rebuilding', '',
-       f'`python business_rule_map/build.py --pdf` rebuilds every file of the map from the pinned commit (`--commit` to choose another). '
-       'It reads tracked files with `git show`, records their SHA-256 values and stops if a number it quotes is missing from the submitted PDFs. '
+       f'`python business_rule_map/build.py --pdf` rebuilds every file of the map from the current commit (`--commit` to choose another). '
+       'It reads tracked files with `git show`, records their SHA-256 values and stops if a number it quotes is missing from the dashboard PDF or the 20-slide deck. '
        'See [business_rule_map/README.md](business_rule_map/README.md).', '']
 (ROOT / 'BUSINESS_RULE_MAP.md').write_text('\n'.join(md), encoding='utf-8')
 
