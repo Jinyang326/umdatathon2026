@@ -1,0 +1,80 @@
+{
+  "ACCOUNT_REPLACEMENT_SCAM / individual sender": {
+    "scam_payments_matched": 141,
+    "critical_value_5pct": 0.1145,
+    "draws": {
+      "A: in proportion to its payments": {
+        "ks_distance": 0.064,
+        "median_earlier_payments": 23
+      },
+      "B: every account equally likely": {
+        "ks_distance": 0.5548,
+        "median_earlier_payments": 1
+      },
+      "C: in proportion to the square root of its payments": {
+        "ks_distance": 0.3518,
+        "median_earlier_payments": 3
+      },
+      "D: as A, only accounts with an earlier payment": {
+        "ks_distance": 0.1418,
+        "median_earlier_payments": 30
+      }
+    },
+    "victims_median_earlier_payments": 19,
+    "closest_draw": "A: in proportion to its payments",
+    "pass": true,
+    "scam_payments_labelled": 141
+  },
+  "ACCOUNT_REPLACEMENT_SCAM / business sender": {
+    "scam_payments_matched": 508,
+    "critical_value_5pct": 0.0603,
+    "draws": {
+      "A: in proportion to its payments": {
+        "ks_distance": 0.0617,
+        "median_earlier_payments": 180
+      },
+      "B: every account equally likely": {
+        "ks_distance": 0.6876,
+        "median_earlier_payments": 2
+      },
+      "C: in proportion to the square root of its payments": {
+        "ks_distance": 0.371,
+        "median_earlier_payments": 16
+      },
+      "D: as A, only accounts with an earlier payment": {
+        "ks_distance": 0.0715,
+        "median_earlier_payments": 189
+      }
+    },
+    "victims_median_earlier_payments": 132,
+    "closest_draw": "A: in proportion to its payments",
+    "pass": false,
+    "scam_payments_labelled": 508
+  },
+  "CEO_SCAM / business sender": {
+    "scam_payments_matched": 945,
+    "critical_value_5pct": 0.0442,
+    "draws": {
+      "A: in proportion to its payments": {
+        "ks_distance": 0.271,
+        "median_earlier_payments": 167
+      },
+      "B: every account equally likely": {
+        "ks_distance": 0.4775,
+        "median_earlier_payments": 2
+      },
+      "C: in proportion to the square root of its payments": {
+        "ks_distance": 0.1273,
+        "median_earlier_payments": 15
+      },
+      "D: as A, only accounts with an earlier payment": {
+        "ks_distance": 0.2907,
+        "median_earlier_payments": 180
+      }
+    },
+    "victims_median_earlier_payments": 31,
+    "closest_draw": "C: in proportion to the square root of its payments",
+    "pass": false,
+    "scam_payments_labelled": 945
+  }
+}
