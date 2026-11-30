@@ -49,21 +49,24 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+SUBMITTED = OUT / "submitted"
 OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
 ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
 BEFORE = load(ALIGNED / "step0-packaged-clock-corrected-2026.json")
-AFTER = {seed: load(ALIGNED / f"package-{seed}.json") for seed in SEEDS}
-FORMATS = load(ALIGNED / "format_checks.json")
-BUDGET = load(ALIGNED / "model_budget.json")
-VERIFY = load(ALIGNED / "verification.json")
+AFTER = {seed: load(SUBMITTED / f"package-{seed}.json") for seed in SEEDS}
+FORMATS = load(SUBMITTED / "format_checks.json")
+BUDGET = load(SUBMITTED / "model_budget.json")
+VERIFY = load(SUBMITTED / "verification.json")
+RULES = load(ROOT / "business_rule_map/package_rules.json")
 EVAL = {name: [load(OUT / f"{file}-{seed}.json") for seed in SEEDS]
-        for name, file in (("full", "v10"), ("compact", "compact-text"), ("earlier", "v12-exposure"), ("submitted", "aligned"))}
+        for name, file in (("full", "v10"), ("compact", "compact-text"), ("earlier", "v12-exposure"), ("submitted", "refined"))}
 CLOCK = load(OUT / "clock-corrected-2026.json")
 
-# The package on the slides is the one the verification record describes.
+# The package on the slides is the one the verification record and the rule register describe.
 assert BUDGET["package_bytes"] == VERIFY["uncompressed_bytes"]
-assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_digest_of_20_fields"].values())
+assert RULES["package"]["sha256"] == VERIFY["zip_sha256"]
 assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_join_on_20_fields"].values())
+assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_digest_of_20_fields"].values())
 assert all(doc["source_record_overlaps"] == 0 for doc in EVAL["submitted"])
 # The clock correction leaves the routing and receiver measures of the earlier package unchanged.
 for key in ("july_new_pairs", "july_new_singletons", "receiver_top_one", "sender_payee_repeat_share"):
@@ -175,30 +178,49 @@ def opening():
 
 
 def payment():
-    slide = frame("Generator design", "How the generator builds one payment")
-    stages = [
-        ("Choose a route", "Draw the first and last bank, the number of banks on the route and which banks they are."),
-        ("Assign the parties", "Draw customer types and accounts. A share of payments goes to a bank's regular receivers."),
-        ("Set value and time", "Draw the currency and amount, then add each bank's processing time."),
-        ("Apply events", "Scam series and payment errors change parties, amounts or times for a small share of payments."),
-        ("Write the fields", "Write all 20 columns, with bank codes, accounts and party text in the file's own formats."),
-    ]
-    step = (RIGHT - LEFT + .2) / len(stages)
-    for i, (name, detail) in enumerate(stages):
-        x = LEFT + i * step
-        text(slide, x, 2.16, step - .3, name, 16, INK, True)
-        line(slide, x, 2.79, x + step - .42, 2.79, ACCENT, 2)
-        if i < len(stages) - 1:
-            line(slide, x + step - .40, 2.79, x + step - .12, 2.79, ACCENT, 2, arrow=True)
-        text(slide, x, 3.08, step - .32, detail, 14, max_h=2.0)
-    text(slide, LEFT, 5.33, RIGHT - LEFT,
-         "One route draw sets three fields at once: the banks in BIC8_PATH, the number of currency conversions and the duration.",
-         17, ACCENT, True)
-    footer(slide, "Event rules can revise the route, the parties and the amount after the first draw.")
-    notes(slide, "0:45 to 1:35. Walk through one payment. The route comes first because several columns depend on it. "
-          "Parties, amount and time follow from the route and the countries of its banks. Labelled events are applied "
-          "before the record is written. The last step writes every column in the format the file uses, which the next "
-          "two slides explain.")
+    slide = frame("Generator design", "How the generator builds one payment, and the rules each step applies")
+    summary = RULES["summary"]
+    shown = lambda e: e["status"] != "off" and (e["kind"] != "table" or e["short"] in ("Routes seen before July", "Romance first payment")) \
+        and e["short"] != "Bank count and flag"
+    gap, rows_y, heights = .30, (TOP, TOP + 1.74), (1.60, 2.20)
+    width = (RIGHT - LEFT - 2 * gap) / 3
+    for i, block in enumerate(RULES["blocks"]):
+        r, c = divmod(i, 3)
+        x, y, h = LEFT + c * (width + gap), rows_y[r], heights[r]
+        box(slide, x, y, width, h, fill=LIGHT if (r + c) % 2 == 0 else PALE)
+        text(slide, x + .16, y + .10, width - .3, f"{i + 1}  {block['name']}", 15, INK, True)
+        if c < 2:
+            line(slide, x + width + .04, y + .26, x + width + gap - .04, y + .26, ACCENT, 2, arrow=True)
+        items = [e for step in block["steps"] for e in RULES["entries"] if e["step"] == step and shown(e)]
+        assert len(items) <= (6 if r == 0 else 8), block["name"]
+        for k, e in enumerate(items):
+            yy = y + .47 + k * .212
+            if e["status"] == "replaced":
+                box(slide, x + .18, yy + .045, .11, .11, fill="FFFFFF", line=MUTED, shape=MSO_SHAPE.OVAL)
+            elif e["kind"] == "final":
+                box(slide, x + .17, yy + .035, .13, .13, fill=ORANGE, shape=MSO_SHAPE.DIAMOND)
+            else:
+                box(slide, x + .18, yy + .045, .11, .11, fill=ACCENT, shape=MSO_SHAPE.OVAL)
+            _text(slide, x + .38, yy, width - .5, e["short"], 11.5, MUTED if e["status"] == "replaced" else INK)
+    y = rows_y[1] + heights[1] + .14
+    legend = [(ACCENT, MSO_SHAPE.OVAL, None, "From the first round"), (ORANGE, MSO_SHAPE.DIAMOND, None, "Added in the final round"),
+              ("FFFFFF", MSO_SHAPE.OVAL, MUTED, "Replaced: the file's daily volumes carry the weekly totals")]
+    x = LEFT
+    for color, shape, edge, label in legend:
+        box(slide, x, y + .05, .12, .12, fill=color, line=edge, shape=shape)
+        _text(slide, x + .2, y, 5.2, label, 11.5, MUTED)
+        x += .2 + font(11.5, False).getlength(label) / 7200 + .45
+    replaced = len(summary["numbered_rules_replaced"])
+    assert not summary["numbered_rules_off"] and replaced == 1
+    text(slide, LEFT, y + .32, RIGHT - LEFT,
+         f"Every first-round rule acts in the package except one, which the file's own daily volumes replace. "
+         f"{summary['first_round_tables_off']} first-round tables are not in the 5 MB model.", 15, ACCENT, True)
+    footer(slide, f"Marks read from the model inside the submitted ZIP and a traced run of {RULES['traced_rows']:,} rows.")
+    notes(slide, "0:45 to 1:35. Six steps in the order the code runs them. The route comes first because several columns "
+          "depend on it; parties, currency, time, amount and duration follow from the route and the countries of its "
+          "banks; events are applied before the fields are written. Teal dots are rules found in the first round, "
+          "orange diamonds are what the final round added. One first-round rule, weekly totals near round targets, is "
+          "replaced by the daily volumes of the file. The tables that did not fit in 5 MB come back on the size slide.")
 
 
 def codes():
@@ -415,20 +437,21 @@ def budget():
          "the model keeps 1,200 text layouts per party type, and Faker writes the names and places when the package runs.", 14)
     left = BUDGET["full_model_tables_left_out"]
     mb = {k: left[k] / 1e6 for k in ("three_bank_tables", "global_receiver", "receiver_activity", "two_bank_currency_tables")}
+    off = RULES["summary"]["first_round_tables_off"]
     text(slide, x, TOP + 2.50, 4.5,
-         f"Left out of the 761 MB first-round model: three-bank route tables ({mb['three_bank_tables']:.0f} MB), receiver "
-         f"tables ({mb['global_receiver']:.0f} MB and {mb['receiver_activity']:.0f} MB) and two-bank currency tables "
-         f"({mb['two_bank_currency_tables']:.0f} MB). Those rules are off in the package.", 14)
-    cut = {k: (measure("full", k, "jensen_shannon"), measure("submitted", k, "jensen_shannon")) for k in ("duration_band", "route_profile")}
+         f"Not in the model: {off} tables of the 761\u00a0MB first-round model, among them three-bank routes "
+         f"({mb['three_bank_tables']:.0f}\u00a0MB), receiver tables ({mb['global_receiver']:.0f}\u00a0MB and {mb['receiver_activity']:.0f}\u00a0MB) "
+         f"and currencies of two-bank payments ({mb['two_bank_currency_tables']:.0f}\u00a0MB).", 14)
+    cut = {k: (measure("full", k, "jensen_shannon"), measure("submitted", k, "jensen_shannon")) for k in ("corridor", "conversions")}
     text(slide, x, TOP + 3.75, 4.5,
-         f"Cutting tables cost most in two places: durations, from {cut['duration_band'][0]:.3f} to "
-         f"{cut['duration_band'][1]:.3f}, and route shapes, from {cut['route_profile'][0]:.3f} to {cut['route_profile'][1]:.3f} in distance.", 14, ACCENT, True)
-    footer(slide, "Groups pickled one by one, slightly less than the 4.61 MB model file. Orange: groups holding the final-round additions. Distances: medians of three seeds.")
+         f"The cut shows most in the routes: country corridors moved from {cut['corridor'][0]:.3f} to "
+         f"{cut['corridor'][1]:.3f} in distance, conversions from {cut['conversions'][0]:.3f} to {cut['conversions'][1]:.3f}.", 14, ACCENT, True)
+    footer(slide, f"Groups pickled one by one, slightly less than the {BUDGET['model_bytes'] / 1e6:.2f} MB model file. Orange: groups holding the final-round additions. Distances: medians of three seeds.")
     notes(slide, f"8:50 to 9:50. Code and reference data together come to {BUDGET['package_bytes'] / 1e6:.2f} MB. Most of the space holds the route "
-          "catalogue. The final-round additions are small because "
-          "the party text stores layouts and the image already has Faker, AnyAscii and Pycountry. To fit, the large route, receiver and "
-          "currency tables of the first-round model were left out, which switches those rules off; the cost shows in "
-          "the duration and route-shape distances, which we return to at the end.")
+          "catalogue. The final-round additions are small because the party text stores layouts and the image already "
+          f"has Faker, AnyAscii and Pycountry. To fit, {off} tables of the first-round model were left out: whole "
+          "three-bank routes, the rosters of senders and receivers, and the currency of two-bank payments. The rules "
+          "still act, on smaller tables; the cost shows in the routes, which we return to at the end.")
 
 
 def evaluation():
@@ -484,29 +507,28 @@ def verification():
 def remaining():
     slide = frame("What remains", "The largest gaps come from text lengths, busy banks and tables cut to fit 5 MB")
     js = AFTER[2026]["jensen_shannon_distance"]
-    picks = [("ORDERING_TOKENS, characters", "Faker names and places have other lengths than the file's"),
-             ("payments per bank pair", f"{AFTER[2026]['counts']['generated']['distinct_ob']:,} sending banks used, {AFTER[2026]['counts']['swift_sample']['distinct_ob']:,} in a Swift sample"),
-             ("TOTAL_DURATION, bins of a tenth of a power of ten", "Processing-time tables reduced to fit 5 MB"),
-             ("BENEFICIARY_ACCOUNT, characters", "IBAN bodies are random digits, not the bank's number"),
-             ("USD_AMOUNT, cents", "Not yet traced")]
-    names = {"ORDERING_TOKENS, characters": "Characters of ORDERING_TOKENS", "payments per bank pair": "Payments per bank pair",
-             "TOTAL_DURATION, bins of a tenth of a power of ten": "TOTAL_DURATION", "BENEFICIARY_ACCOUNT, characters": "Characters of BENEFICIARY_ACCOUNT",
-             "USD_AMOUNT, cents": "Cents of USD_AMOUNT"}
+    counts = AFTER[2026]["counts"]
+    picks = [("ORDERING_TOKENS, characters", "Characters of ORDERING_TOKENS", "Faker names and places have other lengths than the file's"),
+             ("payments per bank pair", "Payments per bank pair", f"{counts['generated']['distinct_ob']:,} sending banks used, {counts['swift_sample']['distinct_ob']:,} in a Swift sample"),
+             ("BENEFICIARY_ACCOUNT, characters", "Characters of BENEFICIARY_ACCOUNT", "IBAN bodies are random digits, not the bank's number"),
+             ("TOTAL_DURATION, bins of a tenth of a power of ten", "TOTAL_DURATION", "What is left sits in durations under 25 seconds"),
+             ("CURRENCY_CONVERSION_COUNT", "CURRENCY_CONVERSION_COUNT", "Route tables reduced to fit 5 MB")]
     rows = [("Feature", "Submitted", "Floor", "Cause")]
-    for key, cause in picks:
-        rows.append((names[key], f"{js[key]['generated']:.3f}", f"{js[key]['two_swift_samples']:.3f}", cause))
+    for key, name, cause in picks:
+        rows.append((name, f"{js[key]['generated']:.3f}", f"{js[key]['two_swift_samples']:.3f}", cause))
     end = table(slide, LEFT, TOP + .10, (3.55, 1.25, 1.0, 6.33), rows, size=12, height=.44,
                 align=(PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.LEFT))
     text(slide, LEFT, end + .30, RIGHT - LEFT, "Next steps", 16, INK, True)
     text(slide, LEFT, end + .70, RIGHT - LEFT, [
         "Write IBAN bodies as the file does: the bank's four digits, eight zeros and a serial number.",
         "Match the length of names and places to the file, piece by piece.",
-        f"Spend the remaining {(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f} MB on the duration and route-shape tables, the two cut hardest.",
+        f"Spend the remaining {(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f} MB on the route tables, where the 5 MB limit costs most.",
     ], 14, gap=6)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples.")
     notes(slide, "11:50 to 12:50. Name the gaps honestly. Text lengths come from Faker. The bank-pair gap comes from using "
-          "fewer sending banks than the file. Duration and route shape lost detail when the model was cut to 5 MB. "
-          "IBAN bodies are a known fix. Close with the three next steps, then take questions.")
+          "fewer sending banks than the file. IBAN bodies are a known fix. Durations are close after calibration; what "
+          "is left sits in the shortest ones. Conversions lost detail when the route tables were cut to 5 MB. "
+          "Close with the three next steps, then take questions.")
 
 
 def references():
@@ -523,4 +545,20 @@ def references():
     footer(slide, "")
 
 
-SLIDES = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, verification, remaining, references]
+def rule_map():
+    slide = frame("Backup · Rule map of the submitted package", "What each of the 13 steps applies, and what did not fit in 5 MB")
+    rows = [("Step", "In the package", "Not in the 5 MB model")]
+    for step in RULES["steps"]:
+        here = [e for e in RULES["entries"] if e["step"] == step["step"]]
+        on = "; ".join(e["short"] + (" (replaced)" if e["status"] == "replaced" else "") for e in here if e["status"] != "off")
+        off = "; ".join(e["short"] + (f" ({e['left_out_megabytes']:.0f} MB)" if (e.get("left_out_megabytes") or 0) >= 1 else "")
+                        for e in here if e["status"] == "off")
+        rows.append((f"{step['step']}  {step['name']}", on, off or " "))
+    table(slide, LEFT, TOP - .02, (1.95, 6.45, 3.73), rows, size=9.5, height=.30,
+          align=(PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT))
+    footer(slide, "Megabytes: size of the table in the 761 MB first-round model. Replaced: another table in the model takes its place.")
+    notes(slide, "Backup for questions. Every step in the order the code runs, with what acts in the package and which "
+          "first-round tables are not in the 5 MB model.")
+
+
+SLIDES = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, verification, remaining, references, rule_map]

@@ -169,3 +169,9 @@ route tables (119 MB pickled), receiver tables (119 MB and 69 MB), two-bank curr
 
 The ZIP is in the repository at [`submission/PEARSEN_generator.zip`](../submission/README.md).
 `tests/test_submission_package.py` checks it against the verification record and against the code in the repository.
+
+## Superseded the same evening
+
+The package above (`c89f9464`) skipped the duration calibration and the amount refinement of the first round. The
+package in `submission/` since then (`14008a8a`) runs them: all 70 features 0.1027, ordinary fields 0.0100,
+`TOTAL_DURATION` 0.0391. See [final_generator_refinement_block_results_20261130.md](final_generator_refinement_block_results_20261130.md).

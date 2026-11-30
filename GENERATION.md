@@ -17,8 +17,19 @@ python scripts/compact_final_model.py /path/to/pooled/model.pkl compact.pkl
 python scripts/fit_endpoint_novelty.py /path/to/source_profiles.duckdb compact.pkl routed.pkl
 python scripts/fit_final_reference.py /path/to/source_profiles.duckdb routed.pkl reference.pkl
 python scripts/fit_party_text.py /path/to/source.parquet reference.pkl aligned.pkl --rows 600000 --shapes 1200
-python scripts/build_final_zip.py aligned.pkl PEARSEN_generator_aligned.zip
+for seed in 11 12 13 14; do
+  python scripts/run_final_candidate.py aligned.pkl uncalibrated-$seed.csv --seed $seed --without v7_duration
+done
+python scripts/fit_duration_calibration.py quantiles uncalibrated.json uncalibrated-1?.csv
+python scripts/fit_duration_calibration.py fit /path/to/source_profiles.duckdb aligned.pkl uncalibrated.json final.pkl
+python scripts/build_final_zip.py final.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
 ```
+
+The four uncalibrated runs and the duration fit were added in the evening of 30 November 2026: the 5 MB model had
+been skipping the duration calibration and the amount refinement of the first round
+([results](reviews/final_generator_refinement_block_results_20261130.md)). The last command rebuilds
+[PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md), the list of what each generator step applies in the package.
 
 On 30 November 2026 the three modules named after versions were renamed for what they do:
 `v8_fidelity.py` is now `weekly_targets_and_scam_routes.py`, `v9_fidelity.py` is `scam_senders.py` and

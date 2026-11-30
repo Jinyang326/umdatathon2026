@@ -692,28 +692,34 @@ class PaymentGenerator:
                 revised=m['levels'][m['bank_country'][ob[ix]]]+m['amount']['sender_factor_log10']*sb[ix]+m['amount']['receiver_factor_log10']*rb[ix]+m['bank_mu'][ob[ix]]
                 updated=pd.DataFrame({'expected':revised,'rate':m['rates'][cur[ix]],'cur':np.asarray(m['currency_names'])[cur[ix]]})
                 _,amt[ix]=generate_amounts(updated,m['amount'],int(rng.integers(0,2**32)))
+        changed=np.zeros(0,dtype=np.int64)
         if 'two_bank_currency_tables' in m:
             from two_bank_currency import draw_two_bank_currency
             direct=np.flatnonzero((pc==2)&(label==''))
             revised_currency=draw_two_bank_currency(m,path[direct,0],path[direct,1],cur[direct],record_tags[direct],self.seed)
             changed=direct[revised_currency!=cur[direct]]
             cur[direct]=revised_currency
-            if 'v7_fit' in m:
-                from payment_fidelity import calibrate_duration, route_currency, reprice_ordinary
-                ordinary=np.flatnonzero(label=='')
+        # Each refinement of unlabelled payments runs when its own table is in the model. A model reduced to
+        # 5 MB has no two-bank currency tables, and must still calibrate durations and refine amounts.
+        if 'v7_fit' in m:
+            from payment_fidelity import calibrate_duration, route_currency, reprice_ordinary
+            ordinary=np.flatnonzero(label=='')
+            if 'v7_currency' in m:
                 cur[ordinary]=route_currency(m,path[ordinary],pc[ordinary],cur[ordinary],record_tags[ordinary],self.seed)
-                if 'additive_timing' in m:
-                    from additive_fidelity import duration
-                    dur[ordinary]=duration(m,path[ordinary],pc[ordinary],record_tags[ordinary],self.seed)
-                elif 'supported_routes' in m:
-                    from supported_fidelity import supported_duration
-                    dur[ordinary]=supported_duration(m,path[ordinary],pc[ordinary],dur[ordinary],record_tags[ordinary],self.seed)
-                else:
-                    dur[ordinary]=calibrate_duration(dur[ordinary],pc[ordinary],m['v7_duration'])
+            if 'additive_timing' in m:
+                from additive_fidelity import duration
+                dur[ordinary]=duration(m,path[ordinary],pc[ordinary],record_tags[ordinary],self.seed)
+            elif 'supported_routes' in m:
+                from supported_fidelity import supported_duration
+                dur[ordinary]=supported_duration(m,path[ordinary],pc[ordinary],dur[ordinary],record_tags[ordinary],self.seed)
+            elif 'v7_duration' in m:
+                rows=np.arange(n) if m.get('calibrate_labelled_durations') else ordinary
+                dur[rows]=calibrate_duration(dur[rows],pc[rows],m['v7_duration'])
+            if 'v7_amount_offset' in m:
                 amt[ordinary]=reprice_ordinary(self,frame,es,cur,sb,rb,ob,record_tags,ordinary,amount_seed)
-            elif len(changed):
-                _,repriced=generate_amounts(frame.assign(rate=m['rates'][cur],cur=np.asarray(m['currency_names'])[cur]),m['amount'],amount_seed)
-                amt[changed]=repriced[changed]
+        elif len(changed):
+            _,repriced=generate_amounts(frame.assign(rate=m['rates'][cur],cur=np.asarray(m['currency_names'])[cur]),m['amount'],amount_seed)
+            amt[changed]=repriced[changed]
         if 'v9_fit' in m:
             from scam_senders import LABELS, scam_senders
             for kind in LABELS:

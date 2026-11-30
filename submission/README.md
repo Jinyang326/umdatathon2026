@@ -4,16 +4,18 @@
 
 | | |
 |---|---|
-| SHA-256 | `c89f9464edd023b09a5bfc63213e3e6fb57c5c661bbd4b09200f616406585c67` |
-| Size | 4,830,719 bytes uncompressed, against a limit of 5 MB (1,832,721 bytes as a ZIP) |
+| SHA-256 | `14008a8ab6cabaf726ec15dcf44f4e98057884613ed6d034765f9d9632fca057` |
+| Size | 4,840,873 bytes uncompressed, against a limit of 5 MB (1,835,515 bytes as a ZIP) |
 | Files | 15, all in the root of the ZIP |
-| Built | 30 November 2026 from commit `994f6d7`, with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py) |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `c4f5f249` |
-| Run time | 43 to 44 seconds in the judging image, network off |
+| Built | 30 November 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `1c17330c` |
+| Run time | 44 to 46 seconds in the judging image, network off |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-Scores and checks: [results](../reviews/final_generator_alignment_results_20261130.md) and
-[verification record](../outputs/final_round_20261130/aligned/verification.json).
+Scores and checks: [alignment results](../reviews/final_generator_alignment_results_20261130.md),
+[refinement results](../reviews/final_generator_refinement_block_results_20261130.md) and the
+[verification record](../outputs/final_round_20261130/submitted/verification.json).
+What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository.
 
 ## Keep this repository private

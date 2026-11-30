@@ -708,6 +708,9 @@ gt = lambda ids: ', '.join(G[g]['title'] for g in ids)
 md = [f'# Business-rule map', '',
       'How version 10 of the generator builds a payment from the 21 recovered rules, what the final-round tests changed, and where each rule is shown in the '
       'final-round dashboards, the 20-slide deck and the 15-slide deck.', '',
+      'This is the 761 MB generator of the first round. The 5 MB package submitted in the final round is mapped in '
+      '[PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md): what each of the 13 steps applies there, what the final round added '
+      'and which tables did not fit.', '',
       f'{"Working tree based on" if args.worktree else "Snapshot"} [{COMMIT[:7]}]({BASE}/commit/{COMMIT}), {DATE}. The source manifest records the fingerprints of the files used. '
       f'The map as submitted on 19 November 2026 is at [cbaeda1]({BASE}/blob/cbaeda1b68e57d1a2221f0d27b0e51e3d15d72c1/BUSINESS_RULE_MAP.md). '
       '[FINAL_ROUND_CHANGES.md](business_rule_map/FINAL_ROUND_CHANGES.md) sets each changed statement beside the submitted one '

@@ -24,7 +24,7 @@ GROUPS = {
         "style_transfer", "residence_names", "receiver_popularity", "omissions"),
     "Processing time": (
         "pair_delay_values", "pair_delay_keys", "delay_values", "bank_time", "bank_mu", "v7_duration", "noise",
-        "delay_probability", "correction"),
+        "delay_probability", "correction", "duration_calibration_fit", "calibrate_labelled_durations"),
     "Currency and amounts": (
         "currency_v4", "currency", "v7_rates", "zones", "levels", "rates", "currency_home_v4", "currency_names",
         "amount", "v7_amount_offset", "v7_cent"),
@@ -81,7 +81,14 @@ if __name__ == "__main__":
     parser.add_argument("package", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--full", type=Path)
+    parser.add_argument("--left-out-from", type=Path,
+                        help="an earlier budget file: reuse its sizes of the first-round tables when the full model is not at hand")
     args = parser.parse_args()
     result = budget(args.model, args.package, args.full)
+    if args.left_out_from and not args.full:
+        with open(args.model, "rb") as stream:
+            present = set(pickle.load(stream))
+        earlier = json.loads(args.left_out_from.read_text())["full_model_tables_left_out"]
+        result["full_model_tables_left_out"] = {key: size for key, size in earlier.items() if key not in present}
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

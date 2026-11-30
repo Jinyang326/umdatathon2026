@@ -69,8 +69,12 @@ brackets). The handbook itself is not stored in this repository.
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (SHA-256 beginning `c89f9464`), and the 13-slide live pitch describes it. The model inside the ZIP holds the Swift
-  bank list, so this repository stays private.
+  (SHA-256 beginning `14008a8a`), and the live pitch describes it. The model inside the ZIP holds the Swift
+  bank list, so this repository stays private. That package also runs the duration calibration and the amount
+  refinement of the first round, which the 5 MB model had skipped
+  ([results](reviews/final_generator_refinement_block_results_20261130.md)): 0.1027 on three seeds.
+  [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) lists what each of the 13 generator steps applies in the package and
+  which first-round tables did not fit in 5 MB.
 - **Data.** Only the organisers' dataset may be used for the analysis; no external primary dataset (3.2).
   External reference statistics from credible sources, such as research papers, government reports and
   industry publications, may be used to calibrate, justify and scale the analysis (3.3). In this repository

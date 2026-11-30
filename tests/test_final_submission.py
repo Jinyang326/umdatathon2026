@@ -102,6 +102,27 @@ class FinalCsvTests(unittest.TestCase):
         again = PaymentGenerator(model, 8, rows).chunk(rows, 0)
         self.assertTrue((again["racc"] == skewed["racc"]).all())
 
+    def test_durations_are_calibrated_without_two_bank_currency_tables(self):
+        model = toy_model()
+        self.assertNotIn("two_bank_currency_tables", model)
+        rows = 4000
+        plain = PaymentGenerator(model, 5, rows).chunk(rows, 0)
+        line = np.array([1.0, 10_000_000.0])
+        model["v7_fit"] = {"cutoff": 0}
+        model["v7_duration"] = {length: (line, 2 * line) for length in range(2, 7)}  # every duration doubles
+        refined = PaymentGenerator(model, 5, rows).chunk(rows, 0)
+        labelled = (plain["label"] != "").to_numpy()
+        self.assertTrue(labelled.any() and (~labelled).any())
+        np.testing.assert_array_equal(refined["dur"][~labelled], 2 * plain["dur"][~labelled])
+        np.testing.assert_array_equal(refined["dur"][labelled], plain["dur"][labelled])
+        for column in ("es", "route", "amt", "label", "sacc", "racc"):
+            self.assertTrue((refined[column] == plain[column]).all(), column)
+        model["calibrate_labelled_durations"] = True
+        everyone = PaymentGenerator(model, 5, rows).chunk(rows, 0)
+        np.testing.assert_array_equal(everyone["dur"], 2 * plain["dur"])
+        groups = everyone[everyone["label"] == "DUPLICATE_PAYMENT"].groupby(["sacc", "racc", "amt"])["dur"].nunique()
+        self.assertTrue((groups == 1).all(), "payments of one duplicate group keep one duration")
+
     def test_theil_u_preserves_direction(self):
         u_x_given_y, u_y_given_x = theil([("A", "a", 5), ("A", "b", 5), ("B", "c", 10)])
         self.assertAlmostEqual(u_x_given_y, 1)
