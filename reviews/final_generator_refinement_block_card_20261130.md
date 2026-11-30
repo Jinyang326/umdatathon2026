@@ -62,3 +62,21 @@ generator's random stream. The run must confirm that every other column is the s
 - If neither part is kept, the package stays as submitted and the rule map states that these parts are off.
 
 The ZIP in `submission/` changes only after the team confirms.
+
+## Added after runs A to C, before run D
+
+Run C raised one column pair: Theil's U of `ANOMALY_TYPE` given the duration band went from 0.0113 to 0.0292, where
+the Swift sample has 0.0130. The calibration acts on unlabelled payments only, so labelled payments keep the
+uncalibrated durations and the duration band starts to give the label away.
+
+In the Swift file, labelled payments without a hidden route part follow the durations of their route like
+everyone else: with two banks, the median duration is 39 seconds for unlabelled payments, 40 for typing mistakes
+and 43 for recalls; the three scam types are slower (434 to 1,051 seconds), as their receiving banks are.
+
+| Run | Duration calibration | Amount refinement |
+|---|---|---|
+| D | on, for labelled payments too | on |
+
+D is kept over C if Theil's U of `ANOMALY_TYPE` given the duration band moves back towards the Swift value and the
+mean over all 70 features does not rise against C. Payments of one duplicate or romance group keep equal durations,
+because the calibration is the same function of the duration for a given route length.
