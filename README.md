@@ -77,7 +77,10 @@ brackets). The handbook itself is not stored in this repository.
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
   account format per bank, zero-padded account digits, the bank count by one probability, middle banks by how busy
-  they are, and the Covered share by first bank: 0.0943 on the 70 features (three seeds), Theil's U mean gap 0.0028. The model inside the ZIP holds the Swift
+  they are, and the Covered share by first bank: 0.0943 on the 70 features (three seeds), Theil's U mean gap 0.0028.
+  The [plan for the next update](reviews/final_generator_next_update_plan_20261201.md) ranks what is left; a
+  [check of the six digits that end an IBAN](reviews/account_six_digit_numbers_check_20261201.md) found that the
+  file does not spread them evenly. The model inside the ZIP holds the Swift
   bank list, so this repository stays private. That package also runs the duration calibration and the amount
   refinement of the first round, which the 5 MB model had skipped
   ([results](reviews/final_generator_refinement_block_results_20261130.md)): 0.1027 on three seeds.

@@ -110,5 +110,11 @@ package; slide 5 adds the bank count (two banks plus each further bank with prob
 how busy they are; slide 8 counts new pairs at every route length, where the file sends 22% of July payments to a
 new pair on short and long routes alike, and the package 13.5%; slides 9 to 11 carry the numbers of this package.
 
+Names on the slides since 1 December: the preliminary-round generator appears as "Preliminary generator, 761 MB" and,
+cut to fit the size limit before it wrote codes, accounts and text as the file does, as "Preliminary generator, 5 MB"
+(distance 0.45). The package of 30 November is not named: slide 5 says "before this rule" and slide 8 "New-pair step,
+three or more banks only". "Preliminary round" replaces "first round". The record files keep their own keys
+("Earlier package", "Previous package").
+
 Slide 2 lists the rules each of six generator steps applies and slide 13 (backup) the full 13-step map; both read
 `business_rule_map/package_rules.json`, which `business_rule_map/package_map.py` builds from the submitted ZIP.
