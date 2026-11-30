@@ -51,7 +51,13 @@ def narrow_alias(result):
     return result
 
 
-def compact_formats(model):
+def compact_formats(model, limit=24, cover=0.985):
+    """Account formats by role, customer type and the country of the account's bank.
+
+    The file's account numbers follow the bank (a receiver living abroad still has an account in its bank's
+    format), so the bank's country is the context. Each context keeps its most common formats until they cover
+    98.5% of its accounts, at most 24: keeping only eight left receivers with almost nothing but IBANs.
+    """
     original = model["account_formats"]
     alias = original.sampler
     countries = len(model["format_countries"])
@@ -60,7 +66,10 @@ def compact_formats(model):
     width = 2 * countries
     roles = keys // (bank_count * width)
     banks = (keys // width) % bank_count
-    context = roles * width + keys % width
+    business = (keys % width) // countries
+    bank_countries = len(model["countries"])
+    contexts = 4 * bank_countries
+    context = (roles * 2 + business) * bank_countries + model["bank_country"][banks]
 
     size = alias.offset[len(keys)]
     probability = alias.threshold + np.bincount(
@@ -73,18 +82,20 @@ def compact_formats(model):
     weights = probability[:size] * np.repeat((exposure + 1e-9) / counts, counts)
     catalogue = len(model["format_catalog"])
     positions = np.repeat(context, counts) * catalogue + alias.values[:size]
-    distribution = np.bincount(positions, weights, minlength=2 * width * catalogue)
-    distribution = distribution.reshape(2 * width, catalogue)
+    distribution = np.bincount(positions, weights, minlength=contexts * catalogue)
+    distribution = distribution.reshape(contexts, catalogue)
     fallback = distribution.sum(axis=0)
 
     def best(weights):
         supported = np.flatnonzero(weights > 0)
-        chosen = supported[np.argsort(-weights[supported], kind="stable")[:8]]
+        ordered = supported[np.argsort(-weights[supported], kind="stable")]
+        share = np.cumsum(weights[ordered]) / weights[ordered].sum()
+        chosen = ordered[:min(limit, int(np.searchsorted(share, cover)) + 1)]
         return chosen, weights[chosen]
 
     default = best(fallback)
     groups = {key: best(weights) for key, weights in enumerate(distribution) if weights.any()}
-    groups[2 * width - 1] = groups.get(2 * width - 1, default)
+    groups[contexts - 1] = groups.get(contexts - 1, default)
     return narrow_alias(RaggedAlias(groups, default))
 
 
@@ -121,6 +132,7 @@ def compact(model, endpoint_budget=128_000):
                  "iban_presentation_probabilities"):
         result[name] = model[name][:0]
     result["compact_fit"] = True
+    result["account_format_by_bank_country"] = True
     return result
 
 

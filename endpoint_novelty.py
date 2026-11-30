@@ -21,6 +21,16 @@ class EndpointNovelty:
             country: np.flatnonzero(self.country == country)
             for country in np.unique(self.country)
         }
+        # Final package: a new pair ends at a bank drawn by how much that bank receives, not at any bank of the
+        # country with equal chance, which spread payments over too many receiving banks.
+        self.country_weights = None
+        if params.get("by_popularity"):
+            received = np.bincount(model["endpoint_b"], np.asarray(model["endpoint_p"], dtype=np.float64),
+                                   minlength=len(self.country))
+            received += received[received > 0].min() * 0.05
+            self.country_weights = {
+                country: received[banks] / received[banks].sum() for country, banks in self.country_banks.items()
+            }
         self.known = defaultdict(set)
         for first, last, length in zip(model["endpoint_a"], model["endpoint_b"], model["endpoint_pc"]):
             if length >= 3:
@@ -43,7 +53,8 @@ class EndpointNovelty:
                 continue
             banks = self.country_banks[country]
             seen = self.novel_seen[origin]
-            for neighbour in self.rng.choice(banks, min(12, len(banks)), replace=False):
+            weights = None if self.country_weights is None else self.country_weights[country]
+            for neighbour in self.rng.choice(banks, min(12, len(banks)), replace=False, p=weights):
                 neighbour = int(neighbour)
                 if neighbour == origin or neighbour in self.known[origin] or neighbour in seen:
                     continue

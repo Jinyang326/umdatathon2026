@@ -22,6 +22,7 @@ TOKEN = re.compile(r"<([a-z_]+)(?::([^>]*))?>")
 PLAIN = {"business", "company_keyword", "first_name", "last_name", "street", "other_words", "other_word",
          "city", "post_code", "country_code", "country_name", "finance_word", "stop_word", "chr", "iban"}
 WORD_LISTS = ("finance_word", "stop_word")
+MASK = re.compile(r"[A9 ./,+()'&#:*-]*")   # A for a letter, 9 for a digit, the rest written as it stands
 
 
 def abstract(tokens, masks, words):
@@ -44,12 +45,16 @@ def abstract(tokens, masks, words):
             if kind == "line_break":
                 continue  # written again from the length of the text
             if kind == "chr":
+                if not MASK.fullmatch(param):
+                    return None  # a tag caught inside another tag; not a layout this package writes
                 masks[param] += 1
             if kind in WORD_LISTS and not param.isdigit():
                 words[kind][param] += 1
             if kind == "numerical":
                 layout.append((f"numerical:{min(int(param), 12)}" if param.isdigit() else "numerical:1",))
             elif kind == "separator":
+                if len(param) != 1 or not param.isascii() or param.islower() or param in "<>":
+                    return None
                 layout.append((f"separator:{param}",))
             elif kind in PLAIN:
                 layout.append((kind,))

@@ -256,6 +256,9 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     keys=((role*model['nb']+banks.astype(np.int64))*2+business.astype(int))*nc+country
     h=mix64(ids+np.uint64(seed+role*31337))
     format_key = (role * 2 + business.astype(int)) * nc + country if model.get('compact_fit') else keys
+    if model.get('account_format_by_bank_country'):
+        # Final package: the format follows the country of the account's bank, as in the Swift file.
+        format_key = (role * 2 + business.astype(int)) * len(model['countries']) + model['bank_country'][banks]
     selected=model['account_formats'].draw_uniform(format_key,(h%2**32)/2**32,(mix64(h)%2**32)/2**32)
     if role==0:context=banks.astype(np.int64)*2+business.astype(int)
     else:

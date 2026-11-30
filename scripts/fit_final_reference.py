@@ -29,6 +29,8 @@ def add_reference(connection, model):
         raise ValueError("Payments fall outside the generator calendar")
     model["day_counts"] = np.array([counts.get(day, 0) for day in range(first_day, last_day + 1)], dtype=np.uint32)
     model["swift_account_prefix"] = True
+    if "endpoint_novelty" in model:
+        model["endpoint_novelty"] = dict(model["endpoint_novelty"], by_popularity=True)
     return model
 
 
