@@ -1,63 +1,87 @@
 {
-  "package": "submission/PEARSEN_generator.zip",
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "7a9fa9664b9f09c378353954d57cd0c59378ed0c0f8a958663c27068aeef6cd6",
+ "uncompressed_bytes": 4840972,
+ "files": 15,
+ "limit_bytes": 5000000,
+ "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
+ "rows": 1000000,
+ "columns": 20,
+ "output_sha256": {
+  "2026": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871",
+  "7": "e19f62362b70076092b26f64924cd7d7cd8f64edfc7da011e205f5634c5a57e9",
+  "42": "4fca9819ed4bd1f82cece6058c5e58567c92433813dcab840d16b812f93802c8"
+ },
+ "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+ "added_with_pip": {
+  "AnyAscii": "0.3.3",
+  "Faker": "40.63.0",
+  "Geopandas": "1.2.0",
+  "Polars": "2.2.0",
+  "Pycountry": "26.2.16"
+ },
+ "image_libraries": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1"
+ },
+ "network": "none",
+ "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+ "seconds_in_image": {
+  "2026": 44.7,
+  "7": 44.1,
+  "42": 45.5
+ },
+ "limit_seconds": 3600,
+ "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5: same output bytes for seeds 2026, 7 and 42",
+ "records_equal_to_a_swift_record": {
+  "swift_records_compared": 10000000,
+  "by_join_on_20_fields": {
+   "2026": 0,
+   "7": 0,
+   "42": 0
+  },
+  "by_digest_of_20_fields": {
+   "2026": 0,
+   "7": 0
+  },
+  "note": "The digest run for seed 42 stopped when the external drive with the Swift CSV was disconnected; the join covers seed 42. The checks were run on the outputs of package 14008a8a; this package writes the same bytes on the three seeds."
+ },
+ "release_rule_failed_checks": [],
+ "previous_package": {
   "zip_sha256": "14008a8ab6cabaf726ec15dcf44f4e98057884613ed6d034765f9d9632fca057",
   "uncompressed_bytes": 4840873,
   "files": 15,
-  "limit_bytes": 5000000,
-  "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
-  "rows": 1000000,
-  "columns": 20,
-  "output_sha256": {
-    "2026": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871",
-    "7": "e19f62362b70076092b26f64924cd7d7cd8f64edfc7da011e205f5634c5a57e9",
-    "42": "4fca9819ed4bd1f82cece6058c5e58567c92433813dcab840d16b812f93802c8"
+  "change": "main.py gained one line, main = __main__, so that a caller looking for main() finds the entry point; the 13 generator modules and model.pkl are the same bytes, and so is every output"
+ },
+ "unit_tests": {
+  "passed": 90,
+  "python": "3.13.18",
+  "duckdb": "1.5.4"
+ },
+ "zip_bytes": 1996004,
+ "entry_points": {
+  "checked": "in the judging image, network off, seed 2026, 30 November 2026",
+  "python main.py, run from another folder": {
+   "exit": 0,
+   "output_sha256": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871"
   },
-  "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
-  "added_with_pip": {
-    "AnyAscii": "0.3.3",
-    "Faker": "40.63.0",
-    "Geopandas": "1.2.0",
-    "Polars": "2.2.0",
-    "Pycountry": "26.2.16"
+  "import main; main.__main__()": {
+   "exit": 0,
+   "output_sha256": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871"
   },
-  "image_libraries": {
-    "Python": "3.13.18",
-    "NumPy": "2.5.5",
-    "pandas": "3.1.1",
-    "SciPy": "1.18.1"
+  "import main; main.main()": {
+   "exit": 0,
+   "output_sha256": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871"
   },
-  "network": "none",
-  "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
-  "seconds_in_image": {
-    "2026": 44.7,
-    "7": 44.1,
-    "42": 45.5
-  },
-  "limit_seconds": 3600,
-  "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5: same output bytes for seeds 2026, 7 and 42",
-  "records_equal_to_a_swift_record": {
-    "swift_records_compared": 10000000,
-    "by_join_on_20_fields": {
-      "2026": 0,
-      "7": 0,
-      "42": 0
-    },
-    "by_digest_of_20_fields": {
-      "2026": 0,
-      "7": 0
-    },
-    "note": "The digest run for seed 42 stopped when the external drive with the Swift CSV was disconnected; the join covers seed 42."
-  },
-  "release_rule_failed_checks": [],
-  "previous_package": {
-    "zip_sha256": "c89f9464edd023b09a5bfc63213e3e6fb57c5c661bbd4b09200f616406585c67",
-    "uncompressed_bytes": 4830719,
-    "files": 15,
-    "change": "the refinement of unlabelled payments now runs without the two-bank currency tables (duration calibration, amount refinement); duration curves fitted again for the 5 MB model; only USD_AMOUNT and TOTAL_DURATION differ"
-  },
-  "unit_tests": {
-    "passed": 90,
-    "python": "3.13.18",
-    "duckdb": "1.5.4"
-  }
+  "seconds_for_the_three_runs_together": 143,
+  "why": "at the second workshop the organisers said the entry point is the usual pattern of calling a Python file"
+ },
+ "seconds_in_image_measured_on": "package 14008a8a, whose generator modules and model are the same bytes as this package",
+ "output_sha256_checked_for_this_zip": {
+  "2026": "judging image, three ways of calling",
+  "7": "Linux x86-64, same bytes as recorded",
+  "42": "Linux x86-64, same bytes as recorded"
+ }
 }

@@ -59,17 +59,22 @@ brackets). The handbook itself is not stored in this repository.
 
 - **Deliverables.** Swift’s final-round case study and the finalists’ briefing specify a Python generator ZIP
   (5 MB uncompressed including reference data) and a 15-minute pitch with no slide limit. The generator
-  must produce one million rows in 60 minutes or less. The leaderboard cutoff still needs confirmation.
+  must produce one million rows in 60 minutes or less. At the second workshop (30 November 2026) the organisers
+  named about 3 a.m. on Friday 4 December 2026, Malaysian time, as the latest upload time; it is not yet agreed
+  in writing.
   The [generator and pitch work plan](reviews/final_generator_and_pitch_plan_20261130.md) covers packaging,
   similarity tests, the proposed routing experiment and the live presentation.
   See the [release and verification notes](reviews/final_generator_release_20261130.md) and
-  the [live pitch](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf).
+  the [pitch for presenting](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) (12 slides and two backup slides,
+  with speaker notes in the PowerPoint file) and the [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf)
+  for handing over (no backup slides, no speaker notes).
   Scored on every column as written (70 features and 182 column pairs), the package of those notes is 0.4521
   from a Swift sample of the same size, where two Swift samples are 0.0294 apart: its bank codes, account
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (SHA-256 beginning `14008a8a`), and the live pitch describes it. The model inside the ZIP holds the Swift
+  (SHA-256 beginning `7a9fa966`), and the live pitch describes it. Its `main.py` answers to `python main.py`,
+  `main.__main__()` and `main.main()` with the same output. The model inside the ZIP holds the Swift
   bank list, so this repository stays private. That package also runs the duration calibration and the amount
   refinement of the first round, which the 5 MB model had skipped
   ([results](reviews/final_generator_refinement_block_results_20261130.md)): 0.1027 on three seeds.

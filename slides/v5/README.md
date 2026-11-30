@@ -85,21 +85,23 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 
 ## Final pitch of 30 November 2026 (submitted package)
 
-`finale.py` builds 13 slides and one backup slide on the package in [`submission/`](../../submission/README.md) (SHA-256 beginning `14008a8a`). Every number is read
+`finale.py` builds 12 slides and two backup slides on the package in [`submission/`](../../submission/README.md) (SHA-256 beginning `7a9fa966`). Every number is read
 from a result file and the build stops if the files disagree:
 
 | Slides | Numbers from |
 |---|---|
 | 3 Bank codes and accounts, 4 Party text | `outputs/final_round_20261130/submitted/format_checks.json` (`scripts/format_checks.py`, 300,000 records per file) |
 | 7 Receivers, 8 New bank pairs | `outputs/final_round_20261130/{v10,compact-text,v12-exposure,refined}-*.json` (`scripts/evaluate_final_generator.py`, three seeds) and `aligned/step0-*.json`, `submitted/package-2026.json` for account counts |
-| 9 Where the 5 MB goes | `submitted/model_budget.json` (`scripts/model_budget.py`) |
-| 10 Evaluation, 12 What remains | `aligned/step0-packaged-clock-corrected-2026.json` and `submitted/package-*.json` (`scripts/score_like_leaderboard.py`) |
-| 11 Package checks | `submitted/verification.json` |
-| 5 Routing, 6 Romance scams | as in the nine-slide pitch; version names and rule codes removed from the slides |
+| 9 Size limit | `submitted/model_budget.json` (`scripts/model_budget.py`) |
+| 1 Opening, 10 Scores, 11 What remains | `aligned/step0-packaged-clock-corrected-2026.json` and `submitted/package-*.json` (`scripts/score_like_leaderboard.py`); 11 also `submitted/account_formats.json` (`scripts/account_layout_check.py`) |
+| 14 Package checks (backup) | `submitted/verification.json` and `submitted/environments.json` |
+| 5 Routing | `outputs/final_round_20261128/recovery_pair_occupancy.json` and `outputs/final/results_ledger.json` (payments on known bank pairs, no error) |
+| 6 Romance scams | as in the nine-slide pitch; version names and rule codes removed from the slides |
 
 Sources added: Swift's BIC page and IBAN Registry (Release 103) for the code layouts, and Deutsche Bank's payments
 formatting guide (June 2022) for the MT103 customer fields. The clock-error slide is gone: the submitted package has
-the correction. Speaker notes allocate 12 minutes 50 seconds.
+the correction. Speaker notes allocate 12 minutes 5 seconds; the 15 minutes include the questions, so the talk still has to be cut.
+The scoring weights on slide 10 (65% feature distributions, 20% graph properties, 15% text) were given at the second workshop on 30 November 2026.
 
-Slide 2 lists the rules each of six generator steps applies and slide 14 (backup) the full 13-step map; both read
+Slide 2 lists the rules each of six generator steps applies and slide 13 (backup) the full 13-step map; both read
 `business_rule_map/package_rules.json`, which `business_rule_map/package_map.py` builds from the submitted ZIP.

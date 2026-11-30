@@ -1,7 +1,7 @@
 {
-  "package_bytes": 4840873,
+  "package_bytes": 4840972,
   "model_bytes": 4614893,
-  "code_bytes": 225980,
+  "code_bytes": 226079,
   "files": 15,
   "limit_bytes": 5000000,
   "groups_pickled_separately": {

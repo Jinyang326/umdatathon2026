@@ -1,0 +1,125 @@
+{
+ "how": "scripts/account_layout_check.py on the whole Swift file (10,000,000 payments) and the seed 2026 output of the package in the judging image",
+ "date": "2026-11-30",
+ "generated_output_sha256": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871",
+ "swift_file": {
+  "sender": {
+   "accounts_written": 10000000,
+   "iban": 5442631,
+   "iban_share": 0.5442631,
+   "iban_of_28_characters": 5442631,
+   "iban_with_bank_digits_eight_zeros_six_digits": 5442631,
+   "iban_with_the_bank_digits": 5442631,
+   "iban_with_the_bank_country": 5442631,
+   "other_formats": 4557369,
+   "other_formats_share_by_length": {
+    "12": 0.0037558951228219613,
+    "13": 0.037444192032727655,
+    "14": 0.05991395474011431,
+    "15": 0.09157542432925664,
+    "16": 0.08559631664673192,
+    "17": 0.06197369578807421,
+    "18": 0.10699418897175103,
+    "19": 0.04545363783358337,
+    "20": 0.06052900258899378,
+    "21": 0.06382432495591206,
+    "22": 0.09424099738248098,
+    "23": 0.08664999476671738,
+    "24": 0.07149388166725143,
+    "25": 0.06115370513118424,
+    "26": 0.06940078804239902
+   }
+  },
+  "beneficiary": {
+   "accounts_written": 10000000,
+   "iban": 5405035,
+   "iban_share": 0.5405035,
+   "iban_of_28_characters": 5405035,
+   "iban_with_bank_digits_eight_zeros_six_digits": 5405035,
+   "iban_with_the_bank_digits": 5405035,
+   "iban_with_the_bank_country": 5405035,
+   "other_formats": 4594965,
+   "other_formats_share_by_length": {
+    "12": 0.005533448024087235,
+    "13": 0.038719337361655635,
+    "14": 0.062677952933265,
+    "15": 0.08813973555837748,
+    "16": 0.0826844165298321,
+    "17": 0.05759826244595987,
+    "18": 0.11114165178624864,
+    "19": 0.04682407809417482,
+    "20": 0.0585408158712852,
+    "21": 0.06848757281067429,
+    "22": 0.08630816556818169,
+    "23": 0.0932947258575419,
+    "24": 0.07290088172597615,
+    "25": 0.05732122007458163,
+    "26": 0.06982773535815834
+   }
+  }
+ },
+ "generated": {
+  "sender": {
+   "accounts_written": 1000000,
+   "iban": 544326,
+   "iban_share": 0.544326,
+   "iban_of_28_characters": 544326,
+   "iban_with_bank_digits_eight_zeros_six_digits": 0,
+   "iban_with_the_bank_digits": 10,
+   "iban_with_the_bank_country": 544326,
+   "other_formats": 455674,
+   "other_formats_share_by_length": {
+    "13": 0.007134486496925434,
+    "14": 0.04071990063071406,
+    "15": 0.12497311674574367,
+    "16": 0.07193519928720972,
+    "17": 0.05771231187208399,
+    "18": 0.11051980143699223,
+    "19": 0.04394808569284181,
+    "20": 0.04928304006811887,
+    "21": 0.08231103815447008,
+    "22": 0.08324372248581223,
+    "23": 0.12247352273774673,
+    "24": 0.06855339562933149,
+    "25": 0.042615993012548446,
+    "26": 0.09457638574946124
+   }
+  },
+  "beneficiary": {
+   "accounts_written": 1000000,
+   "iban": 539786,
+   "iban_share": 0.539786,
+   "iban_of_28_characters": 539786,
+   "iban_with_bank_digits_eight_zeros_six_digits": 0,
+   "iban_with_the_bank_digits": 51,
+   "iban_with_the_bank_country": 539786,
+   "other_formats": 460214,
+   "other_formats_share_by_length": {
+    "13": 0.005964616461037691,
+    "14": 0.04661092448295793,
+    "15": 0.12299930032550074,
+    "16": 0.06337921054118302,
+    "17": 0.03525968353852773,
+    "18": 0.1300112556332489,
+    "19": 0.045683095255685396,
+    "20": 0.046052488624857134,
+    "21": 0.0776573507107563,
+    "22": 0.07889373204639581,
+    "23": 0.1363604757786595,
+    "24": 0.06360301946485765,
+    "25": 0.040985280760689594,
+    "26": 0.10653956637564263
+   }
+  }
+ },
+ "six_digits_in_the_swift_file": {
+  "banks_with_iban_accounts": 4294,
+  "distinct_iban_accounts_by_bank": 1380259,
+  "lowest_six_digits": 0,
+  "highest_six_digits": 999994,
+  "median_of_highest_six_digits_over_accounts_of_the_bank": 28215.026339285716,
+  "distinct_sender_ibans": 111194,
+  "distinct_beneficiary_ibans": 1355669,
+  "ibans_in_both_roles": 86604
+ }
+}

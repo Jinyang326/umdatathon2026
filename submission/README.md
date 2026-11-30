@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| SHA-256 | `14008a8ab6cabaf726ec15dcf44f4e98057884613ed6d034765f9d9632fca057` |
-| Size | 4,840,873 bytes uncompressed, against a limit of 5 MB (1,835,515 bytes as a ZIP) |
+| SHA-256 | `7a9fa9664b9f09c378353954d57cd0c59378ed0c0f8a958663c27068aeef6cd6` |
+| Size | 4,840,972 bytes uncompressed, against a limit of 5 MB (1,996,004 bytes as a ZIP) |
 | Files | 15, all in the root of the ZIP |
 | Built | 30 November 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
 | Output | 1,000,000 rows, 20 columns; SHA-256 beginning `1c17330c` |
@@ -28,7 +28,7 @@ history before the repository is opened to anyone outside the team.
 
 | File | Purpose |
 |---|---|
-| `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it |
+| `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it; `main` is the same function |
 | `model.pkl` | Every fitted table (4,614,893 bytes), including the Swift bank list and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
@@ -62,7 +62,7 @@ made with [`scripts/package_run_report.py`](../scripts/package_run_report.py).
 
 ## Code a run calls
 
-Of the 225,980 bytes of Python in the ZIP, 143,792 (64%) sit in functions that a run of
+Of the 226,079 bytes of Python in the ZIP, 143,792 (64%) sit in functions that a run of
 `__main__()` never calls. Most of that code fits the tables from the Swift file and checks output against it;
 the rest draws from first-round tables that are not in the 5 MB model.
 
@@ -71,7 +71,7 @@ the rest draws from first-round tables that are not in the 5 MB model.
 | `additive_fidelity.py` | 10,793 | 9,854 |
 | `endpoint_novelty.py` | 4,207 | 0 |
 | `generation_refinements.py` | 20,610 | 12,432 |
-| `main.py` | 2,954 | 0 |
+| `main.py` | 3,053 | 0 |
 | `notebook_support.py` | 25,579 | 23,732 |
 | `party_city_fidelity.py` | 6,918 | 6,438 |
 | `party_text.py` | 13,752 | 0 |
@@ -89,6 +89,10 @@ the rest draws from first-round tables that are not in the 5 MB model.
 unzip PEARSEN_generator.zip -d run && cd run
 python -c "import main; main.__main__()"   # writes output.csv in the same folder
 ```
+
+At the second workshop the organisers said the entry point is the usual pattern of calling a Python file. The
+package gives the same `output.csv` (SHA-256 beginning `1c17330c`) when it is run as `python main.py` from any
+folder, through `main.__main__()` and through `main.main()`; all three were run in the judging image.
 
 It needs the Jupyter SciPy image with AnyAscii, Faker and Pycountry.
 

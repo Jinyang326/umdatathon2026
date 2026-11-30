@@ -67,5 +67,9 @@ def __main__():
     write_csv(model, root / "output.csv")
 
 
+# The same entry point under the usual name, for a caller that looks for main().
+main = __main__
+
+
 if __name__ == "__main__":
     __main__()

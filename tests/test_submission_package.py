@@ -23,7 +23,10 @@ class SubmissionPackage(unittest.TestCase):
             self.assertEqual(len(names), RECORD["files"])
             self.assertTrue(all("/" not in name for name in names), "every file sits in the root of the ZIP")
             self.assertIn("model.pkl", names)
-            self.assertIn("def __main__(", archive.read("main.py").decode())
+            source = archive.read("main.py").decode()
+            self.assertIn("def __main__(", source)
+            self.assertIn("\nmain = __main__\n", source, "main() is the same entry point")
+            self.assertIn('if __name__ == "__main__":\n    __main__()', source, "python main.py runs it")
 
     def test_code_in_the_zip_is_the_code_in_the_repository(self):
         with ZipFile(PACKAGE) as archive:
