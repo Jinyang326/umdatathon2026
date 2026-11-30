@@ -1,0 +1,84 @@
+# Test card: account numbers, route rule and currency (30 November 2026, written before any run)
+
+Baseline: the submitted package (`submission/PEARSEN_generator.zip`, SHA-256 beginning `7a9fa966`), seeds 2026, 7
+and 42, run on the Mac outside a container (Faker 40.54.0; the judging image has 40.63.0, which changes party
+text in about 827 of one million payments). Every candidate runs on the same machine with the same seeds.
+
+Measures, on one million payments per seed:
+- `scripts/score_like_leaderboard.py`: 70 Jensen-Shannon features in five families, Theil's U on 182 column
+  pairs, against a Swift sample of the same size, with two Swift samples as the floor.
+- `scripts/score_targeted.py` (new): the checks the organisers named at the second workshop and the local
+  scorer lacked: kind and layout of account numbers, length of the other account formats, zeros in the account,
+  payments per account and payment share by account rank, the same for sending, receiving and middle banks, bank
+  count, token types and pairs of consecutive token types in party text, and Theil's U of the bank count given
+  the sending bank, of the middle bank given the first bank and given the currency, of the currency given the
+  sending bank and of the receiving bank given the sending bank. Reference: every tenth payment of the Swift
+  file (rows 3, 13, ...); floor: a second, disjoint tenth (rows 7, 17, ...).
+
+Rules for every card:
+- One change per run. A change is kept only if it passes its own rule on all three seeds and no family of
+  either scorer gets worse by more than 0.003 in mean distance, the Theil's U mean gap does not grow by more
+  than 0.0005, no record equals a Swift record, one million rows take under 10 minutes and the package stays
+  under 5,000,000 bytes.
+- The result is recorded whether the change is kept or not.
+
+## Card A1: IBAN body as in the file
+
+Finding (whole Swift file, `outputs/final_round_20261130/submitted/account_formats.json`): every IBAN account
+(5,442,631 sender and 5,405,035 beneficiary payments) is the country, two check digits, the first four characters
+of that party's bank code, eight zeros and six digits; within a bank the six digits are not a running number.
+The package writes the same share of IBANs, all of 28 characters, but none in this layout.
+
+Change: for IBAN accounts the national number becomes the bank's four digits, eight zeros and six digits taken
+from a hash of the account's identity, so a recurring account keeps its number; the check digits stay as drawn.
+The account written inside the party text is the same string, as before. Switched on by a model flag.
+
+Pass: on every seed, the distance of "account kind" falls below 0.01 for both roles, and "zeros in the account"
+falls for both roles; the IBAN share, payments per account and payment share by account rank move by less than
+0.002; the check digits still pass the MOD 97-10 test in about 1% of IBANs.
+
+## Card A2: lengths of the other account formats
+
+Finding: among accounts that are not IBANs the mix of lengths differs (beneficiary, Swift then package: 23
+characters 9.3% and 13.6%; 15: 8.8% and 12.3%; 26: 7.0% and 10.7%; 16: 8.3% and 6.3%).
+
+Change: written as an addendum to this card after finding which part of the format draw causes the mix (the
+weighting of formats by accounts or by payments, the country used, or the formats left out of the 5 MB model),
+before the run.
+
+Pass: the distance of "length of other account formats" falls on every seed for both roles.
+
+## Card B: route rule
+
+Findings (whole Swift file; `claude` project note of 30 November on the route rule): each bank count is 0.368 of
+the one before, from 2 to 10 banks; the bank count does not depend on the first bank; the middle bank does not
+depend on the first bank, the last bank, the currency or the countries beyond what the same measure gives on
+shuffled data; middle banks are in a third country in 89% of payments; a bank's middle traffic follows its
+traffic as first and last bank. The package uses 749 middle banks on three-bank routes against 4,424 in the file,
+sends 98.3% of that traffic through 50 banks against 40.0%, and ties the bank count to the first bank (Theil's U
+0.0601 against 0.0162).
+
+Checks on the file before the change: whether the bank count depends on the end pair or its two countries beyond
+the shuffled value; whether the same bank can stand twice in a row or a middle bank equals an end bank; whether
+middle banks at the second and third place of four-bank routes follow the same weights; routes with hidden parts.
+If the bank count depends on the end pair, the change keeps that part and reports it here before the run.
+
+Change: the end pair is drawn as now; the bank count is two plus further banks, each added with probability q;
+each middle bank is drawn on its own from one weight per bank. q and the weights are fitted on the whole file.
+The next-bank and middle-bank tables leave the model.
+
+Pass: on every seed, "payments per bank, middle" and "payment share by bank rank, middle" fall by at least half
+of their distance to the floor; distinct middle banks rise toward the file; the gap of Theil's U of the bank count
+given the sending bank falls; the bank count distribution does not get worse by more than 0.002; graph shape,
+CURRENCY_CONVERSION_COUNT, TRANSACTION_TYPE_CODE and TOTAL_DURATION do not get worse by more than 0.003; the
+model gets smaller.
+
+## Card C: currency given the sending bank
+
+Finding: Theil's U of CURRENCY_CODE given ORDERING_BIC8 is 0.8229 in the file and 0.8907 to 0.8913 in the
+package (gap 0.068; 0.0013 between two Swift samples), the largest of the 182 gaps on every seed.
+
+Change: written as an addendum after finding which table ties the currency to the bank, before the run.
+
+Pass: the gap falls by at least half on every seed and the currency distribution does not get worse by more
+than 0.002.
