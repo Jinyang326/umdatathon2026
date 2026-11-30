@@ -410,21 +410,25 @@ def budget():
     total, limit = BUDGET["package_bytes"] / 1e6, BUDGET["limit_bytes"] / 1e6
     text(slide, x, TOP + .02, 4.5, f"{total:.2f} MB of {limit:.0f} MB", 24, INK, True)
     text(slide, x, TOP + .62, 4.5, f"{BUDGET['files']} files: main.py, the generator code and the model.", 14)
-    text(slide, x, TOP + 1.40, 4.5,
-         f"Party text needs {groups['Party text'] / 1e6:.2f} MB. The model keeps 1,200 layouts per party type; Faker "
-         "writes the names and places when the package runs.", 14)
-    text(slide, x, TOP + 2.40, 4.5,
-         f"The bank list adds {groups['Swift bank list'] / 1e6:.2f} MB. The first-round model was 761 MB; the package "
-         "keeps a weighted part of its route catalogue.", 14)
+    text(slide, x, TOP + 1.30, 4.5,
+         f"Party text and the bank list need {groups['Party text'] / 1e6:.2f} and {groups['Swift bank list'] / 1e6:.2f} MB: "
+         "the model keeps 1,200 text layouts per party type, and Faker writes the names and places when the package runs.", 14)
+    left = BUDGET["full_model_tables_left_out"]
+    mb = {k: left[k] / 1e6 for k in ("three_bank_tables", "global_receiver", "receiver_activity", "two_bank_currency_tables")}
+    text(slide, x, TOP + 2.50, 4.5,
+         f"Left out of the 761 MB first-round model: three-bank route tables ({mb['three_bank_tables']:.0f} MB), receiver "
+         f"tables ({mb['global_receiver']:.0f} MB and {mb['receiver_activity']:.0f} MB) and two-bank currency tables "
+         f"({mb['two_bank_currency_tables']:.0f} MB). Those rules are off in the package.", 14)
     cut = {k: (measure("full", k, "jensen_shannon"), measure("submitted", k, "jensen_shannon")) for k in ("duration_band", "route_profile")}
-    text(slide, x, TOP + 3.50, 4.5,
+    text(slide, x, TOP + 3.75, 4.5,
          f"Cutting tables cost most in two places: durations, from {cut['duration_band'][0]:.3f} to "
          f"{cut['duration_band'][1]:.3f}, and route shapes, from {cut['route_profile'][0]:.3f} to {cut['route_profile'][1]:.3f} in distance.", 14, ACCENT, True)
     footer(slide, "Groups pickled one by one, slightly less than the 4.61 MB model file. Orange: groups holding the final-round additions. Distances: medians of three seeds.")
-    notes(slide, "8:50 to 9:50. Code and reference data together come to 4.87 MB. Most of the space holds the route "
+    notes(slide, f"8:50 to 9:50. Code and reference data together come to {BUDGET['package_bytes'] / 1e6:.2f} MB. Most of the space holds the route "
           "catalogue. The final-round additions are small because "
-          "the party text stores layouts and the image already has Faker, AnyAscii and Pycountry. The cost of the size "
-          "limit shows in the duration and route tables, which we return to at the end.")
+          "the party text stores layouts and the image already has Faker, AnyAscii and Pycountry. To fit, the large route, receiver and "
+          "currency tables of the first-round model were left out, which switches those rules off; the cost shows in "
+          "the duration and route-shape distances, which we return to at the end.")
 
 
 def evaluation():

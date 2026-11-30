@@ -148,3 +148,20 @@ tables lost detail when the model was reduced to 5 MB.
   remaining tables are still the fit on payments before July.
 - The model file now holds the list of Swift bank codes. It is built on the team's computer and is not in this
   repository.
+
+## Renamed package (30 November 2026, evening)
+
+The submission package is now `PEARSEN_generator.zip`, SHA-256
+`c89f9464edd023b09a5bfc63213e3e6fb57c5c661bbd4b09200f616406585c67`, 4,830,719 bytes in 15 files. Same model file and
+same code as the package above, with three changes: `v8_fidelity.py`, `v9_fidelity.py` and `v10_fidelity.py` renamed
+`weekly_targets_and_scam_routes.py`, `scam_senders.py` and `romance_first_payment.py`; version names and rule codes
+removed from the first lines of the packaged modules and from the message in `main.py`; and four modules the model
+never loads left out (`population_refinements.py`, `supported_fidelity.py`, `receiver_affiliations.py`,
+`scam_senders.py`). A trace of a run showed those four are not imported. In the judging image the output is the same,
+byte for byte, on seeds 2026, 7 and 42 (43.3, 44.1 and 43.2 seconds), so every score and check above holds for it.
+83 unit tests pass.
+
+The 5 MB model leaves out the large tables of the first-round model, which switches their rules off: three-bank
+route tables (119 MB pickled), receiver tables (119 MB and 69 MB), two-bank currency tables (84 MB), the sender roster
+(21 MB) that the scam-sender rule needs, and bank-and-next-bank timing (9 MB). Sizes in
+[`outputs/final_round_20261130/aligned/model_budget.json`](../outputs/final_round_20261130/aligned/model_budget.json).
