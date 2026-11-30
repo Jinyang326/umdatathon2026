@@ -151,3 +151,17 @@ file), fixed per pair as before. Run on top of B2b.
 
 Pass: TRANSACTION_TYPE_CODE within 0.003 of the base on every seed, the gap of Theil's U of TRANSACTION_TYPE_CODE
 given ORDERING_BIC8 does not grow, and the general rule.
+
+## Addendum A3 (written before the A3 run)
+
+Finding (whole Swift file, 2,801,821 distinct accounts): the digits of an account are one six-digit number,
+right-aligned and padded with zeros on the left. Among the other formats with seven or more digit places, every
+account has only zeros beyond its last six digits (1,107,458 accounts); 47% of their digits are zeros against 10% in
+the package. The IBAN check digits take 97 values (02 to 98); the package draws 100.
+
+Change: the digits of every non-IBAN account become the account's six-digit number (the same hash as the IBAN
+number), right-aligned with leading zeros; letters are drawn per account; the IBAN check digits are drawn from 02
+to 98. Run on top of B3 with A1 and A2.
+
+Pass: "zeros in the account" falls by at least half for both roles on every seed, the account text family does not
+get worse, and the general rule.
