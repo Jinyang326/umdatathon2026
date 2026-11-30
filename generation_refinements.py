@@ -226,6 +226,26 @@ def encode_pattern(pattern,indices):
     return result
 
 
+def serial_pattern(pattern,ids,role,seed):
+    """Fill a masked account the way the Swift file does: the digits are a six-digit number fixed per account,
+    right-aligned and padded with zeros on the left (with fewer than six digit places, its last digits); every
+    letter is drawn per account; other characters stay as they are in the mask."""
+    from synthetic_generator import mix64
+    serial=mix64(np.asarray(ids,dtype=np.uint64)+np.uint64(role*7919+104729))%np.uint64(10**6)
+    places=sum(c=='9' for c in pattern)
+    text=np.array([f'{int(v):06d}' for v in serial],dtype=object)
+    digits=np.array([('0'*max(places-6,0)+t)[-places:] if places else '' for t in text],dtype=object)
+    letters=np.array(list('ABCDEFGHIJKLMNOPQRSTUVWXYZ'),dtype=object)
+    result=np.full(len(serial),'',dtype=object);seen=0
+    for i,char in enumerate(pattern):
+        if char=='9':
+            result=result+np.array([d[seen] for d in digits],dtype=object);seen+=1
+        elif char in ('A','a'):
+            result=result+letters[mix64(np.asarray(ids,dtype=np.uint64)+np.uint64(seed+i*733))%26]
+        else:result=result+char
+    return result
+
+
 def encode_identity_pattern(pattern,local,contexts,ids,seed):
     """Keep a unique suffix while randomising longer identifier prefixes."""
     from synthetic_generator import mix64
@@ -260,6 +280,16 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
         # Final package: the format follows the country of the account's bank, as in the Swift file.
         format_key = (role * 2 + business.astype(int)) * len(model['countries']) + model['bank_country'][banks]
     selected=model['account_formats'].draw_uniform(format_key,(h%2**32)/2**32,(mix64(h)%2**32)/2**32)
+    if 'bank_format' in model:
+        # In the Swift file the format is a property of the bank: a bank writes every account as an IBAN or every
+        # account in one other format, the same for its senders and receivers. Receivers at a few banks use a second
+        # format; an account keeps its format.
+        own=model['bank_format'][banks].astype(np.int64)
+        if role==1:
+            second=model['bank_second_format'][banks].astype(np.int64)
+            switch=(second>=0)&(((mix64(h+np.uint64(4099))%2**32)/2**32)<model['bank_second_format_share'][banks])
+            own=np.where(switch,second,own)
+        selected=np.where(own>=0,own,selected.astype(np.int64))
     if role==0:context=banks.astype(np.int64)*2+business.astype(int)
     else:
         rci={c:i for i,c in enumerate(model['residence_names'])}
@@ -314,6 +344,17 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
             if 'iban_templates_v4' in model and model['iban_templates_v4'][template]:
                 bank_country=np.asarray(model['countries'],dtype=object)[model['bank_country'][banks[take]]]
                 body=bank_country+np.array([value[2:] for value in body],dtype=object)
+                if model.get('iban_bank_body') and len(mask)==22:
+                    # In the Swift file every IBAN body is the account bank's four digits (the first four characters
+                    # of its bank code), eight zeros and six digits that are not a running number. The two check
+                    # digits stay as drawn; the six digits are fixed per account.
+                    bank_digits=np.array([code[:4] for code in np.asarray(model['bank_codes'],dtype=object)[banks[take]]],dtype=object)
+                    six=mix64(ids[take]+np.uint64(role*7919+104729))%np.uint64(10**6)
+                    body=np.array([b[:4]+d+'00000000'+f'{int(s):06d}' for b,d,s in zip(body,bank_digits,six)],dtype=object)
+                    if model.get('account_serial_digits'):
+                        # The file's check digits run from 02 to 98, as real IBAN check digits do.
+                        check=2+mix64(ids[take]+np.uint64(role*7919+204731))%np.uint64(97)
+                        body=np.array([b[:2]+f'{int(k):02d}'+b[4:] for b,k in zip(body,check)],dtype=object)
                 if multibank is not None:
                     shared=multibank[take]
                     body[shared]='X'+body[shared]
@@ -321,6 +362,8 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
         else:
             pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in working)
             token=np.full(len(body),f'<chr:{pattern}>',dtype=object)
+            if model.get('account_serial_digits'):
+                body=serial_pattern(pattern,ids[take],role,seed)
         # Every account in the Swift file starts with _FAKE_; the research export keeps a unique six-character prefix.
         result[take]=('_FAKE_'+body) if model.get('swift_account_prefix') else prefix+body;tokens[take]='/'+token
     return result,tokens,structured

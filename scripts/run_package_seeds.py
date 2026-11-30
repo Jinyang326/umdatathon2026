@@ -1,6 +1,6 @@
 """Write one million payments per seed from a package ZIP, outside a container.
 
-    python scripts/run_package_seeds.py PACKAGE.zip FOLDER SEED [SEED ...]
+    python scripts/run_package_seeds.py PACKAGE.zip|PACKAGE_FOLDER FOLDER SEED [SEED ...] [--without TABLE ...]
 
 Unpacks the ZIP into FOLDER/package and writes FOLDER/output-SEED.csv for each seed, with the package's own
 write_csv and model, so that a candidate and the submitted package can be compared on the same machine.
@@ -12,17 +12,30 @@ import time
 import zipfile
 from pathlib import Path
 
-package, folder, *seeds = sys.argv[1:]
+arguments = sys.argv[1:]
+without = []
+if "--without" in arguments:
+    # Tables left out of the model for these runs, for example v7_duration for durations before calibration.
+    at = arguments.index("--without")
+    without = arguments[at + 1:]
+    arguments = arguments[:at]
+package, folder, *seeds = arguments
 root = Path(folder).resolve()
 code = root / "package"
-code.mkdir(parents=True, exist_ok=True)
-with zipfile.ZipFile(package) as archive:
-    archive.extractall(code)
+if Path(package).is_dir():
+    # A folder holding the package files, for a candidate that is not zipped yet.
+    code = Path(package).resolve()
+else:
+    code.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(package) as archive:
+        archive.extractall(code)
 sys.path.insert(0, str(code))
 import main  # noqa: E402
 
 with (code / "model.pkl").open("rb") as stream:
     model = pickle.load(stream)
+for table in without:
+    del model[table]
 for seed in seeds:
     started = time.time()
     output = root / f"output-{seed}.csv"

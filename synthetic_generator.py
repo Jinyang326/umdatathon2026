@@ -449,6 +449,10 @@ class PaymentGenerator:
             self.top_receiver_slots=model['top_receiver_transfer'][1]
             self.affiliations_requested=self.affiliations_placed=0
         self.endpoint_p = probabilities(model['endpoint_p']) if model.get('compact_fit') else model.get('endpoint_p')
+        if 'middle_weights' in model:
+            self.middle_cdf = np.cumsum(probabilities(np.asarray(model['middle_weights'], dtype=np.float64)))
+        if 'currency_rule' in model:
+            self.currency_list_cdf = np.cumsum(probabilities(np.asarray(model['currency_rule_list'], dtype=np.float64)))
         self.endpoint_novelty = None
         if 'endpoint_novelty' in model:
             from endpoint_novelty import EndpointNovelty
@@ -572,8 +576,16 @@ class PaymentGenerator:
             first=m['endpoint_a'][route_draw].astype(np.int32)
             target=m['endpoint_b'][route_draw].astype(np.int32)
             pc=m['endpoint_pc'][route_draw].astype(np.int32)
+            catalogue_length=pc
+            if 'route_rule' in m:
+                # In the Swift file the number of banks does not depend on the end banks: after each bank another
+                # one follows with the same probability, so the count is two plus a geometric number of banks.
+                rule=m['route_rule']
+                pc=np.minimum(1+rng.geometric(1-rule['further_bank_probability'],n),rule['most_banks']).astype(np.int32)
             if self.endpoint_novelty is not None:
-                target = self.endpoint_novelty.replace(first, target, pc)
+                # The new-pair step was fitted on catalogue entries of three or more banks and keeps that eligibility.
+                novelty_length = catalogue_length if m.get('route_rule', {}).get('novelty_by_catalogue_length') else pc
+                target = self.endpoint_novelty.replace(first, target, novelty_length)
         else:
             first=rng.choice(m['first_values'],n,p=m['first_p']).astype(np.int32)
             pc=m['lengths'].draw(first,rng).astype(np.int32);target=None
@@ -581,7 +593,12 @@ class PaymentGenerator:
         path=np.full((n,width),-1,dtype=np.int32);path[:,0]=first
         for j in range(1,width):
             live=j<pc
-            if 'middle_v4' in m:
+            if 'middle_weights' in m:
+                # Each middle bank is drawn on its own by how busy the bank is as a middle bank in the Swift file,
+                # whatever the banks before and after it.
+                middle=np.flatnonzero(live&(j<pc-1))
+                path[middle,j]=np.minimum(np.searchsorted(self.middle_cdf,rng.random(len(middle)),side='right'),m['nb']-1)
+            elif 'middle_v4' in m:
                 u,v=rng.random(live.sum()),rng.random(live.sum())
                 middle=j<pc[live]-1
                 previous=path[live,j-1]
@@ -614,6 +631,22 @@ class PaymentGenerator:
             cur=draw_route_currency(m,fc,path,cur,record_tags,self.seed)
         if m.get('three_bank_joint_currency') and len(triples):
             cur[triples]=joint_currency
+        if 'currency_rule' in m:
+            # In the Swift file the currency is the home currency of one bank on the route: mostly the first bank,
+            # sometimes the last or a middle bank, and otherwise a currency from one list for all countries. The
+            # shares depend on the number of middle banks. Hash draws leave every other column's draws unchanged.
+            shares=np.cumsum(np.asarray(m['currency_rule']['source_shares_by_middle_banks']),axis=1)
+            home=np.asarray(m['currency_rule_home'],dtype=np.int64)
+            rows_=np.arange(n);tags=np.asarray(record_tags,dtype=np.uint64)
+            u=(mix64(tags+np.uint64(self.seed+610007))%2**32)/2**32
+            source=(u[:,None]>=shares[np.minimum(pc-2,3)][:,:3]).sum(axis=1)
+            v=(mix64(tags+np.uint64(self.seed+620011))%2**32)/2**32
+            pick=1+np.minimum((v*np.maximum(pc-2,1)).astype(np.int64),np.maximum(pc-3,0))
+            w=(mix64(tags+np.uint64(self.seed+630019))%2**32)/2**32
+            listed=np.minimum(np.searchsorted(self.currency_list_cdf,w,side='right'),len(self.currency_list_cdf)-1)
+            chosen=np.select([source==0,source==1,source==2],
+                             [home[m['bank_country'][path[:,0]]],home[m['bank_country'][path[rows_,pc-1]]],home[m['bank_country'][path[rows_,pick]]]],listed)
+            cur=np.where(chosen>=0,chosen,cur).astype(np.int32)
         dy=rng.choice(self.days,n,p=self.day_p)
         hour=m['hour'].draw(m['bank_country'][ob],rng)
         if 'weekday_hours' in m:
@@ -769,7 +802,12 @@ class PaymentGenerator:
             route[live]=route[live]+np.where(hidden[live,j-1],';...;',';')+self.codes[path[live,j]]
             conv[live]+=(m['zones'][m['bank_country'][path[live,j-1]]]!=m['zones'][m['bank_country'][path[live,j]]])
         keys=path[:,0].astype(np.int64)*m['nb']+path[np.arange(n),pc-1]
-        fallback=(mix64(keys+self.seed)%1_000_000)<m['pcovered']*1_000_000
+        covered_share=m['pcovered']
+        if 'covered_pair_share' in m:
+            # In the Swift file each bank pair keeps one payment type, and how often a pair is Covered depends on
+            # the first bank. A pair without a stored type is Covered with its first bank's share of Covered pairs.
+            covered_share=m['covered_pair_share'][path[:,0]]
+        fallback=(mix64(keys+self.seed)%1_000_000)<covered_share*1_000_000
         covered=sparse_lookup(m['pair_type_keys'],m['pair_type_values'],keys,fallback)
         ttype=np.where(pc==2,'Direct',np.where(covered,'Covered','Indirect'))
         out=pd.DataFrame(dict(es=es,cur=np.asarray(m['currency_names'])[cur],amt=amt,
