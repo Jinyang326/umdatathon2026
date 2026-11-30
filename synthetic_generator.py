@@ -454,6 +454,10 @@ class PaymentGenerator:
             from endpoint_novelty import EndpointNovelty
             self.endpoint_novelty = EndpointNovelty(model, seed)
         self.scam_event_count=0
+        self.party_text = None
+        if 'party_text' in model:
+            from party_text import PartyText
+            self.party_text = PartyText(model['party_text'], seed)
         self.country=np.asarray(model['countries'],dtype=object)[model['bank_country']]
         def letters(i):
             out=''
@@ -759,6 +763,14 @@ class PaymentGenerator:
                 if 'city_layout_fit' in m:
                     from party_city_fidelity import decorate_cities
                     decorate_cities(self,text_fields,side,int(side=='r'),business,sc if side=='s' else rc,ids if side=='s' else record_tags)
+            if self.party_text is not None:
+                # Final round: DETAILS and TOKENS follow the layouts counted in the Swift file.
+                role = int(side == 'r')
+                accounts = np.asarray(text_fields[side+'acc'] if side+'acc' in text_fields else out[side+'acc'], dtype=object)
+                details, party_tokens = self.party_text.render(
+                    role, business, sc if side == 's' else rc, accounts, text_fields[side+'account_token'],
+                    mix64(ids + np.uint64(self.seed + 77003 + role)), mix64(np.asarray(record_tags, dtype=np.uint64) + np.uint64(self.seed + 91019 + role)))
+                text_fields[side+'details'] = details; text_fields[side+'tokens'] = party_tokens
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
         return out.assign(**text_fields)
 
@@ -784,10 +796,14 @@ class PaymentGenerator:
         rid[base]=np.uint64(bank)*np.uint64(2**32)+np.uint64(business)*np.uint64(2**31)+np.uint64(2**30+pool)
 
 
-def rendered_select(variable_layout=False):
+def rendered_select(variable_layout=False, direct_text=False):
     """Construct text and engineered TOKENS together; no source strings are copied."""
     parts=[]
     for s,role in [('s','ORDERING'),('r','BENEFICIARY')]:
+        if direct_text:
+            # party_text.py has already written both columns
+            parts.extend([f"{s}acc AS {role}_ACCOUNT", f"{s}details AS {role}_DETAILS", f"{s}tokens AS {role}_TOKENS"])
+            continue
         def wrapped(field,width,prefix):
             return f"'{prefix}'||substr({s}{field},1,{width})||CASE WHEN length({s}{field})>{width} THEN chr(10)||'{prefix}'||substr({s}{field},{width+1},{width}) ELSE '' END"
         structured=wrapped('name',33,'1/')+"||chr(10)||"+wrapped('addr',33,'2/')+f"||chr(10)||'3/'||{s}country||'/'||{s}city"

@@ -1,0 +1,245 @@
+"""Party text for the final package: DETAILS and TOKENS written the way the Swift file writes them.
+
+What the file shows, and this module follows:
+  * every letter is uppercase and transliterated to plain ASCII;
+  * the first line is "/" and the account number without its _FAKE_ prefix (some rows have "//", some no account line);
+  * the rest follows a layout: either numbered lines (1/ name, 2/ street, 3/ country and city) or one running text,
+    cut every 35 characters (33 after a numbered prefix), with <line_break:35> in TOKENS when it was cut;
+  * TOKENS names each piece and its length, country or mask; consumers carry first and last names, businesses a
+    business name and often a company keyword.
+The layouts, the masks of short codes and three word lists are counted from the file (scripts/fit_party_text.py).
+Names, streets, cities and postcodes come from Faker in the language of the party's country.
+"""
+from bisect import bisect_right
+
+import numpy as np
+import pycountry
+from anyascii import anyascii
+from faker import Faker
+from faker.config import AVAILABLE_LOCALES
+
+WRAP, NUMBERED_WRAP = 35, 33
+POOL = 1200
+MASK64 = (1 << 64) - 1
+DIGITS, LETTERS = "0123456789", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+# Countries without a Faker locale of their own; the rest fall back to British English.
+NEAREST = {"HK": "zh_CN", "MO": "zh_CN", "SG": "id_ID", "MY": "id_ID", "EC": "es_CO", "PE": "es_CO", "BO": "es_CO", "PY": "es_AR",
+           "UY": "es_AR", "ET": "sw", "TZ": "sw", "KE": "en_KE", "UG": "en_GB", "MW": "en_GB", "IM": "en_GB", "JE": "en_GB",
+           "GG": "en_GB", "ZA": "zu_ZA", "KW": "ar_SA", "QA": "ar_SA", "OM": "ar_SA", "IQ": "ar_AA", "LB": "ar_AA", "MA": "fr_DZ",
+           "TN": "fr_DZ", "KZ": "ru_RU", "BY": "ru_RU", "MD": "ro_RO", "RS": "sr_BA", "ME": "sr_BA", "MC": "fr_FR", "LI": "de_LI"}
+PREFERRED = {"IN": ("hi_IN",), "CH": ("de_CH", "fr_CH", "it_CH"), "BE": ("nl_BE", "fr_BE"), "CA": ("en_CA", "fr_CA"), "DK": ("da_DK",),
+             "LU": ("de_LU",), "IE": ("en_IE",), "NG": ("en_NG",), "PH": ("en_PH",), "TH": ("th_TH",), "BD": ("bn_BD",), "DZ": ("ar_DZ", "fr_DZ"),
+             "BA": ("bs_BA",)}
+# One odd multiplier per kind of piece: the high bits of account_hash * multiplier pick the piece, so an account keeps
+# its name and address, and the kinds do not move together.
+STABLE = {"first_name": 0x9E3779B97F4A7C15, "last_name": 0xC2B2AE3D27D4EB4F, "business": 0x165667B19E3779F9,
+          "business_core": 0x165667B19E3779F9, "company_keyword": 0x27D4EB2F165667C5, "street": 0x85EBCA77C2B2AE63,
+          "city": 0xFF51AFD7ED558CCD, "post_code": 0xC4CEB9FE1A85EC53, "name": 0x2545F4914F6CDD1D}
+OTHER_WORDS = 0xD6E8FEB86659FD93
+
+
+def plain_upper(text):
+    """Uppercase ASCII; Chinese characters keep a space after each syllable, as in the file (SUN  WEI )."""
+    out = []
+    for char in text:
+        if "㐀" <= char <= "鿿":
+            out.append(anyascii(char) + " ")
+        elif char in "\r\n\t":
+            out.append(" ")
+        else:
+            out.append(anyascii(char))
+    return "".join(out).upper()
+
+
+def locales_for(country):
+    if country in PREFERRED:
+        return PREFERRED[country]
+    own = tuple(sorted(name for name in AVAILABLE_LOCALES if name.endswith("_" + country)))
+    return own or (NEAREST.get(country, "en_GB"),)
+
+
+def build_pool(locale, seed):
+    fake = Faker(locale)
+    fake.seed_instance(seed)
+
+    def many(method, count=POOL):
+        values = []
+        for _ in range(count):
+            value = plain_upper(method())
+            value = value if value.endswith(" ") and len(value) > 1 else value.strip()
+            if value:
+                values.append(value)
+        return values or ["X"]
+
+    keywords = many(fake.company_suffix, 80)
+    companies = many(fake.company)
+    endings = sorted(set(keywords), key=len, reverse=True)
+    cores, whole = [], []
+    for company in companies:
+        for ending in endings:
+            if company.endswith(" " + ending) and len(company) > len(ending) + 1:
+                cores.append(company[:-len(ending) - 1])
+                break
+        else:
+            whole.append(company)
+    first, last = many(fake.first_name), many(fake.last_name)
+    return {"first_name": first, "last_name": last, "business": whole or cores or companies, "business_core": cores or whole or companies,
+            "company_keyword": keywords, "street": many(fake.street_name), "city": many(fake.city), "post_code": many(fake.postcode),
+            "name": [a + " " + b for a, b in zip(first, last)]}
+
+
+def compile_layout(blob, codes):
+    """Bytes -> (prefix, lines); a line is (numbered prefix, steps); a step is a literal or a (token, parameter) pair."""
+    prefix, lines, steps, literal = chr(blob[0]), [], [], ""
+    for byte in blob[1:]:
+        if byte >= 0x80:
+            if literal:
+                steps.append(literal); literal = ""
+            name, _, param = codes[byte - 0x80].partition(":")
+            steps.append((name, param, name))
+        elif byte == 10:
+            if literal:
+                steps.append(literal); literal = ""
+            lines.append(steps); steps = []
+        else:
+            literal += chr(byte)
+    if literal:
+        steps.append(literal)
+    if steps or len(blob) > 1:
+        lines.append(steps)
+    compiled = []
+    for steps in lines:
+        numbered = ""
+        if steps and isinstance(steps[0], str) and len(steps[0]) >= 2 and steps[0][0].isdigit() and steps[0][1] == "/":
+            numbered, rest = steps[0][:2], steps[0][2:]
+            steps = ([rest] if rest else []) + steps[1:]
+        tokens = [index for index, step in enumerate(steps) if not isinstance(step, str)]
+        for here, after in zip(tokens, tokens[1:]):
+            # "RAMIREZ PLC": the keyword is tagged apart, so the business name before it is the name without its ending
+            if steps[here][0] == "business" and steps[after][0] == "company_keyword":
+                steps[here] = ("business_core", "", "business")
+        compiled.append((numbered, steps))
+    return prefix, compiled
+
+
+class PartyText:
+    def __init__(self, table, seed):
+        self.seed = int(seed)
+        codes = table["codes"]
+        self.groups = {}
+        for key, group in table["groups"].items():
+            layouts = [compile_layout(blob, codes) for blob in group["layouts"].split(b"\x00")]
+            weights = np.asarray(group["weights"], dtype=np.float64)
+            self.groups[key] = (layouts, np.cumsum(weights / weights.sum()))
+        self.masks = list(table["masks"])
+        mask_weights = np.asarray(table["mask_weights"], dtype=np.float64)
+        self.mask_cdf = np.cumsum(mask_weights / mask_weights.sum()).tolist()
+        self.words = {kind: list(table[kind]) or ["X"] for kind in ("finance_word", "stop_word", "other_word")}
+        self.pools, self.country_locales, self.country_names = {}, {}, {}
+
+    def pool(self, country, key):
+        locales = self.country_locales.get(country)
+        if locales is None:
+            locales = self.country_locales[country] = locales_for(country)
+        locale = locales[key % len(locales)]
+        pool = self.pools.get(locale)
+        if pool is None:
+            pool = self.pools[locale] = build_pool(locale, self.seed * 1009 + sum(map(ord, locale)))
+        return pool
+
+    def country_name(self, country):
+        name = self.country_names.get(country)
+        if name is None:
+            found = pycountry.countries.get(alpha_2=country)
+            name = self.country_names[country] = plain_upper(found.name if found else country)
+        return name
+
+    def render(self, role, business, countries, accounts, account_tokens, account_hash, record_hash):
+        """Return DETAILS and TOKENS for one side of a batch.
+
+        account_hash fixes what belongs to the account (names, address); record_hash varies the receiver's layout
+        from one payment to the next, as in the file. A sender keeps one layout.
+        """
+        count = len(accounts)
+        layout_hash = account_hash if role == 0 else record_hash
+        uniform = (np.asarray(layout_hash, dtype=np.uint64) >> np.uint64(11)).astype(np.float64) / float(1 << 53)
+        choice = np.zeros(count, dtype=np.int64)
+        business = np.asarray(business, dtype=bool)
+        for flag in (False, True):
+            layouts, cdf = self.groups[(role, flag)]
+            rows = np.flatnonzero(business == flag)
+            choice[rows] = np.minimum(np.searchsorted(cdf, uniform[rows], side="right"), len(layouts) - 1)
+        stable, varying = np.asarray(account_hash, dtype=np.uint64).tolist(), np.asarray(layout_hash, dtype=np.uint64).tolist()
+        details, tokens = [None] * count, [None] * count
+        masks, mask_cdf, words = self.masks, self.mask_cdf, self.words
+        for row in range(count):
+            prefix, lines = self.groups[(role, bool(business[row]))][0][choice[row]]
+            country, key, state = countries[row], stable[row], varying[row] | 1
+            pool = self.pool(country, key >> 40)
+            text_lines, token_lines = [], []
+            if prefix != "N":
+                body, token = accounts[row][6:], account_tokens[row]
+                if prefix == "S":
+                    text_lines.append("//" + body); token_lines.append("/<separator:/>" + token[1:])
+                else:
+                    text_lines.append("/" + body); token_lines.append(token)
+            for numbered, steps in lines:
+                text, tags, first = "", "", True
+                for step in steps:
+                    if isinstance(step, str):
+                        text += step; tags += step
+                        continue
+                    kind, param, tag = step
+                    if kind in STABLE:
+                        if kind == "business" and not business[row]:
+                            kind = "name"
+                        values = pool[kind]
+                        piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
+                        tags += f"<{tag}:{country}:{len(piece)}>" if kind in ("city", "post_code") else f"<{tag}:{len(piece)}>"
+                    elif kind == "country_code":
+                        piece = country; tags += f"<country_code:{country}>"
+                    elif kind == "country_name":
+                        piece = self.country_name(country); tags += f"<country_name:{country}:en-gb>"
+                    elif kind == "other_words":
+                        values = pool["name" if not business[row] else "business"] if first else pool["street"]
+                        piece = values[(((key * OTHER_WORDS) & MASK64) >> 40) % len(values)]; tags += f"<other_words:{len(piece)}>"
+                    elif kind == "separator":
+                        piece = param; tags += f"<separator:{param}>"
+                    else:
+                        state = (state * 6364136223846793005 + 1442695040888963407) & MASK64
+                        draw = state >> 20
+                        if kind == "chr":
+                            mask = masks[min(bisect_right(mask_cdf, (draw % 1000003) / 1000003.0), len(masks) - 1)]
+                            piece = ""
+                            for char in mask:
+                                draw = (draw * 2862933555777941757 + 3037000493) & MASK64
+                                piece += DIGITS[(draw >> 30) % 10] if char == "9" else LETTERS[(draw >> 30) % 26] if char == "A" else char
+                            tags += f"<chr:{mask}>"
+                        elif kind == "numerical":
+                            piece = ""
+                            for _ in range(int(param or 0)):
+                                draw = (draw * 2862933555777941757 + 3037000493) & MASK64
+                                piece += DIGITS[(draw >> 30) % 10]
+                            tags += f"<numerical:{len(piece)}>"
+                        elif kind in ("finance_word", "stop_word"):
+                            word = words[kind][draw % len(words[kind])]
+                            piece = word.upper(); tags += f"<{kind}:{word}>"
+                        elif kind == "other_word":
+                            piece = words[kind][draw % len(words[kind])]; tags += f"<other_word:{len(piece)}>"
+                        else:  # an account written inside the text
+                            piece = country + "".join(DIGITS[(draw >> shift) % 10] for shift in range(0, 40, 2)); tags += f"<iban:{len(piece)}>"
+                    text += piece
+                    first = False
+                width = NUMBERED_WRAP if numbered else WRAP
+                if len(text) > width:
+                    cuts = (len(text) - 1) // width
+                    marks = "".join(f"<line_break:{width * (index + 1)}>" for index in range(cuts))
+                    token_lines.append(marks + numbered + tags)
+                    text_lines.extend(numbered + text[start:start + width] for start in range(0, len(text), width))
+                else:
+                    token_lines.append(numbered + tags)
+                    if text or numbered:
+                        text_lines.append(numbered + text)
+            details[row] = "\n".join(text_lines)
+            tokens[row] = "\n".join(token_lines)
+        return details, tokens

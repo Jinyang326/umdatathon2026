@@ -12,7 +12,7 @@ RUNTIME = (
     "three_bank_routes.py", "two_bank_currency.py", "payment_fidelity.py",
     "supported_fidelity.py", "additive_fidelity.py", "receiver_affiliations.py",
     "party_city_fidelity.py", "v8_fidelity.py", "v9_fidelity.py", "v10_fidelity.py",
-    "endpoint_novelty.py",
+    "endpoint_novelty.py", "party_text.py",
 )
 
 

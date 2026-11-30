@@ -15,9 +15,9 @@ FINAL_SEED = 2026
 CHUNK_ROWS = 100_000
 
 
-def final_select(variable_layout, real="REAL"):
+def final_select(variable_layout, real="REAL", direct_text=False):
     """The research export, with durations written with one decimal as in the Swift file (4.0)."""
-    select = rendered_select(variable_layout)
+    select = rendered_select(variable_layout, direct_text)
     if "dur AS TOTAL_DURATION" not in select:
         raise ValueError("The export no longer names the duration column as expected")
     return select.replace("dur AS TOTAL_DURATION", f"CAST(dur AS {real}) AS TOTAL_DURATION")
@@ -26,7 +26,7 @@ def final_select(variable_layout, real="REAL"):
 def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHUNK_ROWS):
     """Render bounded batches through the same SQL as the research export."""
     generator = PaymentGenerator(model, seed, rows)
-    select = final_select("v7_text" in model).replace("chr(10)", "char(10)")
+    select = final_select("v7_text" in model, direct_text="party_text" in model).replace("chr(10)", "char(10)")
     query = f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({select}) ORDER BY EPOCH_SECONDS"
     pending = None
     try:
