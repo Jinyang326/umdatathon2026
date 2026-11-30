@@ -116,3 +116,21 @@ Run B passed its own checks but failed the general rule: graph shape got worse b
   `Datathon-generation-20261116/calibration/source_profiles.duckdb`).
 
 Pass for B2b: the pass rule of card B, and the general rule.
+
+## Addendum C (written before the C run)
+
+Cause found (whole Swift file, unlabelled payments whose route is shown in full): the currency is the home
+currency of one bank on the route. Share of payments whose currency is the home currency of the first bank, else
+of the last bank, else of a middle bank, else of no bank on the route: two banks 94.74%, 3.84%, none, 1.43%; three
+banks 92.13%, 3.75%, 3.00%, 1.12%; four banks 90.22%, 3.70%, 5.21%, 0.87%; five or more 88.14%, 3.69%, 7.51%, 0.66%.
+The 5 MB model draws the currency from a table by the country of the first bank and moves foreign draws to
+currencies on the route, so two-bank payments get about 6% foreign currencies against 1.5% in the file.
+
+Change: each country's home currency is the currency most used when the route starts there. For each payment one
+source is drawn (first bank, last bank, a middle bank, or one list of currencies for all countries) with shares
+fitted for 0, 1, 2 and 3 or more middle banks by expectation-maximisation, since one currency can be the home
+currency of several banks on a route. The draw uses hashes of the payment, so every other column's draws stay as
+they were. Run on top of the best of A2 and B2b that pass.
+
+Pass: on every seed the gap of Theil's U of CURRENCY_CODE given ORDERING_BIC8 falls by at least half, the
+CURRENCY_CODE distribution does not get worse by more than 0.002, and the general rule holds.
