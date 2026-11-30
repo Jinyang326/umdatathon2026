@@ -53,6 +53,10 @@ The generator ZIP and versioned pitch are backed up under PEARSEN Final Round Wo
 
 ## Pitch
 
+Superseded on 30 November 2026: the [aligned package](final_generator_alignment_results_20261130.md) replaced this
+package, and the live pitch now has 13 slides on it (see [slides/v5/README.md](../slides/v5/README.md)). The two
+paragraphs below describe the nine-slide pitch of 29 November.
+
 The nine-slide [live pitch](../slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) traces one payment through the generator and illustrates the routing rule with a three-bank example. A paired dot plot compares romance-scam opening amounts across three seeds. A table distinguishes the historical new-pair estimate from generated counts. The bar chart compares one-off pairs at the one-million-payment submission scale.
 
 The [hourly audit](../outputs/final_round_20261130/clock_comparison.json) supplies the UTC chart on slide 7. In the seed-2026 sample, 18.7083% of Swift payments started from 19:00 through 23:59 UTC, compared with 0.0013% in packaged V12. A separate build that widens the integer used for hour arithmetic generated 18.7533%. Across all three seeds, the correction improved the hourly distribution and preserved the multiset of the other 19 fields. Slide 8 reports the measurements for the V12 ZIP in the working Submission folder. The PowerPoint speaker notes allocate 14 minutes, leaving one minute for transitions. The [V5 evidence deck](../slides/v5/out/UMDAC_2026_PEARSEN_slides_v5.pdf) supports questions.

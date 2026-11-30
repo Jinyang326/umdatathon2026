@@ -4,7 +4,7 @@ The full deck keeps the detailed evidence. The live pitch uses the same rule and
 
 | File | Slides | Contents |
 |---|---|---|
-| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 9 | Grand Finale live talk on the generator design, rule tests, selected ZIP and measured output |
+| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 13 | Grand Finale live talk on the submitted generator: how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, receivers, new bank pairs), where the 5 MB goes, the score on every column, the package checks and the gaps left |
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
 | `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | One main chart per feature slide, with the rule, how it was tested and why it matters. Slides 11–13 give V10 validation, the recovery follow-up and the scam review workload. |
 | `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 6 | Those five slides, numbered B1 to B5, for questions, and their references (B6) |
@@ -81,3 +81,21 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 - Implementation slide: the flags "cover" USD 211.5 million of July scam value; the workload cell adds the 1,907 flags that are not
   scams; rollout step 2 reviews flagged payments instead of holding them.
 - Dashboard page 1 names the file once: 10,000,000 fictitious payments, 30 April to 31 July 2023.
+
+## Final pitch of 30 November 2026 (submitted package)
+
+`finale.py` builds 13 slides on the package in `Submission` (SHA-256 beginning `ed89f1ae`). Every number is read
+from a result file and the build stops if the files disagree:
+
+| Slides | Numbers from |
+|---|---|
+| 3 Bank codes and accounts, 4 Party text | `outputs/final_round_20261130/aligned/format_checks.json` (`scripts/format_checks.py`, 300,000 records per file) |
+| 7 Receivers, 8 New bank pairs | `outputs/final_round_20261130/{v10,compact-text,v12-exposure,aligned}-*.json` (`scripts/evaluate_final_generator.py`, three seeds) and `aligned/step0-*.json`, `aligned/package-2026.json` for account counts |
+| 9 Where the 5 MB goes | `aligned/model_budget.json` (`scripts/model_budget.py`) |
+| 10 Evaluation, 12 What remains | `aligned/step0-packaged-clock-corrected-2026.json` and `aligned/package-*.json` (`scripts/score_like_leaderboard.py`) |
+| 11 Package checks | `aligned/verification.json` |
+| 5 Routing, 6 Romance scams | as in the nine-slide pitch; version names and rule codes removed from the slides |
+
+Sources added: Swift's BIC page and IBAN Registry (Release 103) for the code layouts, and Deutsche Bank's payments
+formatting guide (June 2022) for the MT103 customer fields. The clock-error slide is gone: the submitted package has
+the correction. Speaker notes allocate 12 minutes 50 seconds.

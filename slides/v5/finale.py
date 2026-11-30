@@ -1,322 +1,522 @@
-"""Live final-round pitch using the evidence deck's typography and chart helpers."""
+"""Live final-round pitch using the evidence deck's typography and chart helpers. Every number is read from a result file."""
 import json
+from statistics import median
 from pathlib import Path
-from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_MARKER_STYLE
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
 from slides import (
-    ACCENT, BLUE, BOT, INK, LEFT, LIGHT, ORANGE, PALE, RIGHT, TOP,
-    MUTED, RULE, bank, bars, box, footer, frame, line, text,
+    ACCENT, BLUE, BOT, GREY, INK, LEFT, LIGHT, ORANGE, PALE, RIGHT, TOP,
+    MUTED, RULE, bank, bars, box, chip, footer, frame, line, text, PROBLEMS,
 )
 
+import slide_kit
+from slide_kit import font, runs_of, SAFE
+
+_text = text
+
+
+def last_line_words(paragraph, size, width, bold=False):
+    """Words on the last line, wrapped at the full box width. Close to the printed PDF; check the rendered pages too."""
+    space = font(size, False).getlength(" ") / 7200
+    used, count = 0.0, 0
+    for part, heavy in runs_of(paragraph, bold):
+        for word in part.split():
+            w = font(size, heavy).getlength(word) / 7200
+            if used and used + space + w > width:
+                used, count = w, 1
+            else:
+                used, count = (w if not used else used + space + w), count + 1
+    return count
+
+
+def text(slide, x, y, w, paras, size, color=INK, bold=False, align=None, gap=4, lead=1.2, max_h=None):
+    for paragraph in [paras] if isinstance(paras, str) else paras:
+        if len(paragraph.split()) > 3 and "http" not in paragraph and last_line_words(paragraph, size, w, bold) == 1:
+            PROBLEMS.append(f"lone last word: {paragraph[:70]}")
+    return _text(slide, x, y, w, paras, size, color, bold, align, gap, lead, max_h)
+
+
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "outputs/final_round_20261130/summary.json"
-OCCUPANCY = json.loads((ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json").read_text())
-REPORT = json.loads(RESULTS.read_text()) if RESULTS.is_file() else None
+OUT = ROOT / "outputs/final_round_20261130"
+ALIGNED = OUT / "aligned"
+SEEDS = (2026, 7, 42)
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
+ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
+BEFORE = load(ALIGNED / "step0-packaged-clock-corrected-2026.json")
+AFTER = {seed: load(ALIGNED / f"package-{seed}.json") for seed in SEEDS}
+FORMATS = load(ALIGNED / "format_checks.json")
+BUDGET = load(ALIGNED / "model_budget.json")
+VERIFY = load(ALIGNED / "verification.json")
+EVAL = {name: [load(OUT / f"{file}-{seed}.json") for seed in SEEDS]
+        for name, file in (("full", "v10"), ("compact", "compact-text"), ("earlier", "v12-exposure"), ("submitted", "aligned"))}
+CLOCK = load(OUT / "clock-corrected-2026.json")
+
+# The package on the slides is the one the verification record describes.
+assert BUDGET["package_bytes"] == VERIFY["uncompressed_bytes"]
+assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_digest_of_20_fields"].values())
+assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_join_on_20_fields"].values())
+assert all(doc["source_record_overlaps"] == 0 for doc in EVAL["submitted"])
+# The clock correction leaves the routing and receiver measures of the earlier package unchanged.
+for key in ("july_new_pairs", "july_new_singletons", "receiver_top_one", "sender_payee_repeat_share"):
+    assert CLOCK["generated_fidelity"]["comparison"][key] == EVAL["earlier"][0]["generated_fidelity"]["comparison"][key]
+
+
+def family(doc, name, which="generated"):
+    return doc["mean_jensen_shannon_distance_by_family"][name][which]
+
+
+def theil_gap(doc):
+    gaps = [v["gap"] for v in doc["theil_u_gap"].values()]
+    return sum(gaps) / len(gaps)
+
+
+def theil_floor(doc):
+    gaps = [v["gap_two_swift_samples"] for v in doc["theil_u_gap"].values()]
+    return sum(gaps) / len(gaps)
+
+
+def measure(name, key, side="comparison"):
+    return median(doc["generated_fidelity"][side][key] for doc in EVAL[name])
+
+
+def pct(value, places=1):
+    return f"{value:.{places}f}%"
 
 
 def notes(slide, content):
     slide.notes_slide.notes_text_frame.text = content
 
 
-def columns(slide, items, y=TOP, h=2.55):
+def columns(slide, items, y=TOP, h=2.55, head=17, body=14):
     gap = .24
     width = (RIGHT - LEFT - gap * (len(items) - 1)) / len(items)
-    for i, (head, body) in enumerate(items):
+    for i, (title, content) in enumerate(items):
         x = LEFT + i * (width + gap)
         box(slide, x, y, width, h, fill=LIGHT if i % 2 == 0 else PALE)
-        text(slide, x + .20, y + .25, width - .4, head, 17, INK, True, max_h=.68)
-        text(slide, x + .20, y + 1.0, width - .4, body, 14, max_h=h-1.12)
+        text(slide, x + .20, y + .25, width - .4, title, head, INK, True, max_h=.68)
+        text(slide, x + .20, y + 1.0, width - .4, content, body, max_h=h - 1.12)
 
+
+def table(slide, x, y, widths, rows, size=13, height=.40, bold_rows=(0,), align=None):
+    shape = slide.shapes.add_table(len(rows), len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(height * len(rows)))
+    grid = shape.table
+    for column, width in zip(grid.columns, widths):
+        column.width = Inches(width)
+    for i, row in enumerate(rows):
+        grid.rows[i].height = Inches(height)
+        for j, value in enumerate(row):
+            cell = grid.cell(i, j)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = RGBColor.from_string(INK if i == 0 else (LIGHT if i % 2 else PALE))
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.margin_left = cell.margin_right = Inches(.10)
+            cell.margin_top = cell.margin_bottom = Inches(.03)
+            cell.text = value or " "
+            para = cell.text_frame.paragraphs[0]
+            para.alignment = (align[j] if align else (PP_ALIGN.LEFT if j == 0 else PP_ALIGN.RIGHT))
+            run = para.runs[0]
+            run.font.name, run.font.size, run.font.bold = "Arial", Pt(size), i in bold_rows
+            run.font.color.rgb = RGBColor.from_string("FFFFFF" if i == 0 else INK)
+    return y + height * len(rows)
+
+
+def mono(slide, x, y, w, lines, size=12):
+    shape = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(len(lines) * size * 1.25 / 72 + .1))
+    frame_ = shape.text_frame
+    frame_.word_wrap = True
+    frame_.margin_left = frame_.margin_right = frame_.margin_top = frame_.margin_bottom = 0
+    for i, content in enumerate(lines):
+        para = frame_.paragraphs[0] if i == 0 else frame_.add_paragraph()
+        para.line_spacing = Pt(size * 1.25)
+        run = para.add_run()
+        run.text = content
+        run.font.name, run.font.size = "Courier New", Pt(size)
+        run.font.color.rgb = RGBColor.from_string(INK)
+    return y + len(lines) * size * 1.25 / 72
+
+
+def segments(slide, x, y, parts, unit=.36, h=.46):
+    """Boxes side by side, one per part of a code: (characters, shown text, label below)."""
+    for i, (count, shown, label) in enumerate(parts):
+        w = max(count * unit, .62)
+        box(slide, x, y, w, h, fill=LIGHT if i % 2 == 0 else PALE, line=RULE)
+        text(slide, x, y + .11, w, shown, 13, INK, True, align="center")
+        text(slide, x - .05, y + h + .08, w + .10, label, 10, MUTED, align="center")
+        x += w
+    return x
+
+
+# ---------------------------------------------------------------- slides
 
 def opening():
     slide = frame("UMDAC Datathon 2026 · Swift final round", "Reconstructing a cross-border payment generator")
+    seconds = VERIFY["seconds_in_image"]["2026"]
     text(slide, LEFT, TOP + .2, 11.3,
-         "Swift gave us 10 million fictitious payments. We used the relationships in those records "
-         "to build a generator for one million fresh payments.", 24, INK, True)
+         "Swift gave us 10 million synthetic payments. We turned their rules into a generator that writes "
+         f"one million new payments in {seconds:.0f} seconds.", 24, INK, True)
     columns(slide, [
-        ("Business rules", "A bank pair’s payment type, the currency zones along its route and the parties’ attributes."),
-        ("Generator design", "Fit reference distributions from early payments and sample routes, parties and events."),
-        ("Output tests", "Compare payment distributions, feature relationships, graph structure and party text."),
+        ("Business rules", "How banks pair up, where currencies change, how amounts, times and scams behave, and the format of each column."),
+        ("Generator design", "Tables fitted on the file, drawn in the order a payment is built, in a package under 5 MB."),
+        ("Output tests", "Every column of one million generated payments against a Swift sample of the same size."),
     ], y=3.25, h=2.45)
     footer(slide, "Team PEARSEN · Wei Min, Jinyang and Wee Ming · Swift final-round case study, 28 November 2026")
-    notes(slide, "0:00–0:55. Introduce the task and the supplied synthetic data. The final round asks for a "
-          "Python generator and a 15-minute explanation of our design choices. Explain that the challenge is "
-          "to reproduce distributions and relationships while creating fresh records.")
+    notes(slide, "0:00 to 0:45. The problem: write new payments that look like the Swift file in every column and in "
+          "how the columns relate, without copying any of its records. Our approach in three parts: the rules, the "
+          "generator that applies them, and the tests on every column.")
 
 
 def payment():
     slide = frame("Generator design", "How the generator builds one payment")
     stages = [
-        ("Choose a route", "Sample the two endpoint banks, route length and intermediaries."),
-        ("Assign the parties", "Draw the currency, party types and accounts for this payment."),
-        ("Set value and timing", "Sample the amount from party and country profiles. Add the banks’ processing times."),
-        ("Write the record", "Apply scam and duplicate rules, then export the 20 payment fields."),
+        ("Choose a route", "Draw the first and last bank, the number of banks on the route and which banks they are."),
+        ("Assign the parties", "Draw customer types and accounts. A share of payments goes to a bank's regular receivers."),
+        ("Set value and time", "Draw the currency and amount, then add each bank's processing time."),
+        ("Apply events", "Scam series and payment errors change parties, amounts or times for a small share of payments."),
+        ("Write the fields", "Write all 20 columns, with bank codes, accounts and party text in the file's own formats."),
     ]
-    step = 3.12
+    step = (RIGHT - LEFT + .2) / len(stages)
     for i, (name, detail) in enumerate(stages):
         x = LEFT + i * step
-        text(slide, x, 2.16, 2.68, name, 17, INK, True)
-        line(slide, x, 2.79, x + 2.5, 2.79, ACCENT, 2)
+        text(slide, x, 2.16, step - .3, name, 16, INK, True)
+        line(slide, x, 2.79, x + step - .42, 2.79, ACCENT, 2)
         if i < len(stages) - 1:
-            line(slide, x + 2.53, 2.79, x + step - .12, 2.79, ACCENT, 2, arrow=True)
-        text(slide, x, 3.08, 2.76, detail, 15)
-    text(slide, LEFT, 5.33, RIGHT-LEFT,
-         "A single route determines several fields. Changing a bank can change both currency conversions and elapsed time.",
+            line(slide, x + step - .40, 2.79, x + step - .12, 2.79, ACCENT, 2, arrow=True)
+        text(slide, x, 3.08, step - .32, detail, 14, max_h=2.0)
+    text(slide, LEFT, 5.33, RIGHT - LEFT,
+         "One route draw sets three fields at once: the banks in BIC8_PATH, the number of currency conversions and the duration.",
          17, ACCENT, True)
-    footer(slide, "Stages are grouped for the walkthrough. Event generation can revise the route, parties and amount.")
-    notes(slide, "0:55–2:05. Walk through one illustrative payment. The main dependency is the route. "
-          "Several columns share the same route draw. The amount depends on the customer types, sender country and bank. "
-          "The simulator applies the labelled-event rules before rendering the final record.")
+    footer(slide, "Event rules can revise the route, the parties and the amount after the first draw.")
+    notes(slide, "0:45 to 1:35. Walk through one payment. The route comes first because several columns depend on it. "
+          "Parties, amount and time follow from the route and the countries of its banks. Labelled events are applied "
+          "before the record is written. The last step writes every column in the format the file uses, which the next "
+          "two slides explain.")
+
+
+def codes():
+    slide = frame("Business rule · Bank codes and accounts", "Bank codes and accounts follow the BIC and IBAN layouts")
+    swift, earlier, now = FORMATS["Swift sample"], FORMATS["Earlier package"], FORMATS["Submitted package"]
+    chip(slide, LEFT, TOP + .02, "exact")
+    text(slide, LEFT, TOP + .42, 6.4, "Bank code (BIC8)", 16, INK, True)
+    segments(slide, LEFT, TOP + .82, [(4, "1234", "Four digits"), (2, "CC", "Country"), (2, "XX", "Two characters")], unit=.48)
+    text(slide, LEFT, TOP + 1.82, 6.3,
+         f"Swift's BIC is a four-character prefix, the ISO country code and a two-character suffix. "
+         f"All {FORMATS['swift_banks']:,} banks of the file use four digits.", 13)
+    text(slide, LEFT, TOP + 2.66, 6.4, "Account (IBAN)", 16, INK, True)
+    segments(slide, LEFT, TOP + 3.06, [(5, "_FAKE_", "Prefix"), (2, "CC", "Country"), (3, "kk", "Check digits"),
+                                        (3, "1234", "Bank's digits"), (5, "00000000", "Eight zeros"), (4, "serial", "Six digits")], unit=.30)
+    text(slide, LEFT, TOP + 4.06, 6.3,
+         "An IBAN is the country, two check digits and a national number with the bank at a fixed place. "
+         "All 10.8 million IBANs in the file follow this layout.", 13)
+    x = LEFT + 6.85
+    text(slide, x, TOP + .02, 5.3, "Shares in 300,000 records of each file", 14, INK, True)
+    rows = [("", "Swift", "Earlier", "Submitted"),
+            ("Bank codes found in the file", "100%", pct(earlier["bank codes found in the Swift file"], 0), pct(now["bank codes found in the Swift file"], 0)),
+            ("Accounts starting _FAKE_", pct(swift["accounts starting with _FAKE_"], 0), pct(earlier["accounts starting with _FAKE_"], 0), pct(now["accounts starting with _FAKE_"], 0)),
+            ("IBANs in the file's layout", pct(swift["IBAN accounts with bank number, eight zeros and serial"], 0), "none", pct(now["IBAN accounts with bank number, eight zeros and serial"], 0)),
+            ("IBANs passing the check", pct(swift["IBAN accounts passing the MOD-97 check"]), "none", pct(now["IBAN accounts passing the MOD-97 check"]))]
+    end = table(slide, x, TOP + .45, (2.55, .85, .85, 1.05), rows, size=12, height=.42)
+    text(slide, x, end + .30, 5.3,
+         "Differs from reality: real check digits are computed so that every IBAN passes the MOD 97-10 test. "
+         f"In the file {pct(swift['IBAN accounts passing the MOD-97 check'])} pass, about the 1 in 97 that random digits give.", 13, ACCENT, True, max_h=1.0)
+    footer(slide, "BIC: Swift (2026). IBAN: Swift (2026), IBAN Registry, Release 103. 1234, CC, XX, kk and serial are placeholders.")
+    notes(slide, "1:35 to 2:50. Reading the raw columns, not only their distributions, showed fixed layouts. Bank codes have "
+          "the BIC layout with a numeric prefix; accounts start with _FAKE_ and IBANs carry the bank's four digits, eight "
+          "zeros and a six-digit serial. Our earlier package invented its own codes, so none existed in the file. The "
+          "submitted package uses the file's bank list. Still open: our IBAN bodies are random digits. The file's check "
+          "digits pass the test about as often as random digits would, which differs from real IBANs.")
+
+
+def party_text():
+    slide = frame("Business rule · Party text", "Names and addresses follow the layout of a Swift payment message")
+    swift, earlier, now = FORMATS["Swift sample"], FORMATS["Earlier package"], FORMATS["Submitted package"]
+    chip(slide, LEFT, TOP + .02, "exact")
+    unnumbered = ["/ACCOUNT WITHOUT THE _FAKE_ PREFIX", "NAME, STREET, POST CODE AND TOWN AS", "ONE UPPERCASE STRING, CUT EVERY 35", "CHARACTERS"]
+    numbered = ["/ACCOUNT WITHOUT THE _FAKE_ PREFIX", "1/NAME", "2/STREET AND NUMBER", "3/CC/TOWN"]
+    assert len(unnumbered[1]) == 35 and all(len(s) <= 35 for s in unnumbered + numbered)
+    text(slide, LEFT, TOP + .42, 6.3, f"Running text, {pct(100 - swift['party text: numbered lines 1/, 2/, 3/'], 0)} of records", 14, INK, True)
+    box(slide, LEFT, TOP + .80, 6.2, 1.28, fill=PALE, line=RULE)
+    mono(slide, LEFT + .15, TOP + .92, 5.9, unnumbered, 12)
+    text(slide, LEFT, TOP + 2.30, 6.3, f"Numbered lines, {pct(swift['party text: numbered lines 1/, 2/, 3/'], 0)} of records", 14, INK, True)
+    box(slide, LEFT, TOP + 2.68, 6.2, 1.28, fill=PALE, line=RULE)
+    mono(slide, LEFT + .15, TOP + 2.80, 5.9, numbered, 12)
+    text(slide, LEFT, TOP + 4.15, 6.3,
+         "The same layouts as the ordering and beneficiary customer fields of an MT103 message: an account line, then up "
+         "to four lines of 35 characters, or numbered lines 1/ to 3/ of 33 characters.", 13, max_h=.9)
+    x = LEFT + 6.75
+    cats = ["Letters in lowercase", "Longest line of 35 characters", "Numbered lines"]
+    keys = ["party text: letters in lowercase", "party text: longest line exactly 35 characters", "party text: numbered lines 1/, 2/, 3/"]
+    series = [("Swift sample", [swift[k] for k in keys], BLUE), ("Earlier package", [earlier[k] for k in keys], GREY),
+              ("Submitted package", [now[k] for k in keys], ORANGE)]
+    text(slide, x, TOP + .02, 5.4, "Share of party-text records, 300,000 per file", 14, INK, True)
+    bars(slide, x, TOP + .42, 5.35, 3.0, cats, series, [[pct(v, 0) for v in vals] for _, vals, _ in series], vmax=100, gap=60)
+    text(slide, x, TOP + 3.62, 5.38,
+         "The token column names each piece and marks every cut. The generator draws a layout of the file, then fills it "
+         "with Faker names and places of the party's country, written in uppercase.", 13, ACCENT, True, max_h=1.0)
+    footer(slide, "Message layout: Deutsche Bank (2022), MT103 fields 50a and 59a. Text on the left describes the layout; it is not a record of the file.")
+    notes(slide, "2:50 to 4:05. Free-text columns are scored through numeric metrics such as lengths and character counts, "
+          "so their layout matters. In the file every name and address is uppercase, written as one string cut every 35 "
+          "characters after an account line, or as numbered lines, exactly the MT103 customer fields. The token column is "
+          "the recipe for the text. Our earlier package wrote mixed case, one field per line. The submitted package "
+          "now cuts at 35 too often: 65% of records against 53%, the largest text gap left.")
 
 
 def routing():
     slide = frame("Business rule · Routing and currency", "On longer routes, a known bank pair predicts the payment type")
-    text(slide, LEFT, TOP+.15, 6.62, "One illustrative route", 17, INK, True)
+    text(slide, LEFT, TOP + .15, 6.62, "One illustrative route", 17, INK, True)
     positions = [1.52, 3.77, 6.02]
     for a, b in zip(positions, positions[1:]):
-        line(slide, a+.42, 2.84, b-.46, 2.84, MUTED, 1.75, arrow=True)
+        line(slide, a + .42, 2.84, b - .46, 2.84, MUTED, 1.75, arrow=True)
     for cx, role, zone in zip(positions, ("Sender", "Intermediary", "Receiver"), ("USD", "USD", "EUR")):
         bank(slide, cx, 2.84, .70)
-        text(slide, cx-.9, 3.40, 1.8, role, 15, INK, True, align="center")
-        text(slide, cx-.9, 3.80, 1.8, zone+" zone", 13, MUTED, align="center")
+        text(slide, cx - .9, 3.40, 1.8, role, 15, INK, True, align="center")
+        text(slide, cx - .9, 3.80, 1.8, zone + " zone", 13, MUTED, align="center")
     text(slide, LEFT, 4.62, 6.45,
          "The first leg stays in USD. The second crosses into EUR, giving one conversion.", 16)
-    x = LEFT+7.06
-    text(slide, x, TOP+.15, 4.91, "How we found and tested it", 17, INK, True)
+    x = LEFT + 7.06
+    text(slide, x, TOP + .15, 4.91, "How we found and tested it", 17, INK, True)
     text(slide, x, 2.30, 4.91,
          "We compared rules based on the sender, the receiver and the pair. The pair classified every eligible July payment whose endpoints we had seen together.", 16)
     text(slide, x, 4.19, 4.91,
-         "For a new pair, the generator samples a payment type and reuses it when the pair recurs.", 15)
-    text(slide, LEFT, 5.78, RIGHT-LEFT,
-         "A standing correspondent arrangement could reduce the cost of choosing how to settle each payment.", 16, ACCENT, True)
-    footer(slide, "Payment-type test covers routes with at least three banks. July was examined retrospectively. Rule tests R003 and R004.")
-    notes(slide, "2:05–4:45. Define Covered and Indirect as payment types in the provided file. Explain "
-          "why either bank alone is a weaker hypothesis and how the pair rule is applied in code. "
-          "The banking explanation is an interpretation of the pattern. Explain how counting home-currency-zone "
-          "changes along the drawn route reproduces conversions. The type of a new pair remains probabilistic.")
+         "For a new pair, the generator draws a payment type and reuses it when the pair recurs.", 15)
+    text(slide, LEFT, 5.78, RIGHT - LEFT,
+         "A standing correspondent arrangement could save banks from choosing how to settle each payment.", 16, ACCENT, True)
+    footer(slide, "Payment-type test on routes with at least three banks: rules fitted before July, checked on July.")
+    notes(slide, "4:05 to 5:35. Covered and Indirect are the payment types of the file. Either bank alone is a weaker "
+          "predictor than the pair. The generator stores the type of each known pair and draws one for a new pair. "
+          "Conversions come from counting changes of home-currency zone along the drawn route. The banking explanation "
+          "is our reading of the pattern.")
 
 
 def romance():
-    slide = frame("Generator experiment · Romance scams", "A separate opening amount corrected the start of scam series")
-    runs = json.loads((ROOT / "outputs/generation_v10/independent.json").read_text())["runs"]
-    source = runs["2026"]["july"]["source"]["median_usd"]
-    text(slide, LEFT, TOP+.1, 6.58, "Median first payment in July (USD)", 17, INK, True)
+    slide = frame("Business rule · Romance scams", "A separate opening amount corrected the start of scam series")
+    source = ROMANCE["2026"]["july"]["source"]["median_usd"]
+    text(slide, LEFT, TOP + .1, 6.58, "Median first payment in July, USD", 17, INK, True)
     x0, scale = 1.73, 5.11 / 375
-    for amt in (0, 100, 200, 300):
-        x = x0 + amt * scale
+    for amount in (0, 100, 200, 300):
+        x = x0 + amount * scale
         line(slide, x, 2.50, x, 4.95, RULE)
-        text(slide, x-.33, 5.08, .66, f"${amt}", 12, MUTED, align="center")
+        text(slide, x - .33, 5.08, .66, f"{amount}", 12, MUTED, align="center")
     ref_x = x0 + source * scale
     line(slide, ref_x, 2.50, ref_x, 4.95, INK, 1.3, dash=True)
     for i, seed in enumerate(("2026", "7", "42")):
-        y = 2.98 + i*.83
-        data = runs[seed]["july"]
-        text(slide, LEFT, y-.12, 1.05, "Seed "+seed, 12, MUTED)
+        y = 2.98 + i * .83
+        data = ROMANCE[seed]["july"]
+        text(slide, LEFT, y - .12, 1.05, "Seed " + seed, 12, MUTED)
         old = x0 + data["v9"]["median_usd"] * scale
         new = x0 + data["v10"]["median_usd"] * scale
         line(slide, new, y, old, y, MUTED, 1.6)
-        box(slide, old-.075, y-.075, .15, .15, fill=ORANGE, shape=MSO_SHAPE.DIAMOND)
-        box(slide, new-.08, y-.08, .16, .16, fill=BLUE, shape=MSO_SHAPE.OVAL)
-    text(slide, LEFT, 5.66, 6.62, f"Dashed line = Swift sample (${source:.2f})", 13, INK, True)
-    x = LEFT+7.05
-    text(slide, x, TOP+.1, 4.93, "How we found and tested it", 17, INK, True)
+        box(slide, old - .075, y - .075, .15, .15, fill=ORANGE, shape=MSO_SHAPE.DIAMOND)
+        box(slide, new - .08, y - .08, .16, .16, fill=BLUE, shape=MSO_SHAPE.OVAL)
+    text(slide, LEFT, 5.66, 6.62, f"Dashed line: Swift file, USD {source:.2f}", 13, INK, True)
+    x = LEFT + 7.05
+    text(slide, x, TOP + .1, 4.93, "How we found and tested it", 17, INK, True)
     text(slide, x, 2.25, 4.93,
          "We fitted the first payment on 341 earlier pairs. Each run reused the accounts, dates and growth draws.", 15)
-    for i, (version, glyph, color) in enumerate((("v9", "◆", "A04F07"), ("v10", "●", BLUE))):
-        values = [run["july"][version]["median_usd"] for run in runs.values()]
-        label = f"{version.upper()}  {glyph}    ${min(values):.0f}–${max(values):.0f}"
-        text(slide, x, 3.49 + .54*i, 4.93, label, 17, color, True)
+    for i, (version, label, glyph, color) in enumerate((("v9", "Ordinary amount, shifted", "◆", "A04F07"),
+                                                        ("v10", "Separate opening amount", "●", BLUE))):
+        values = [run["july"][version]["median_usd"] for run in ROMANCE.values()]
+        text(slide, x, 3.42 + .56 * i, 4.93, f"{glyph}  {label}: USD {min(values):.0f} to {max(values):.0f}", 15, color, True)
     text(slide, x, 4.92, 4.93,
-         "A small first transfer is consistent with building trust. Later payments typically grew about 1.5×.", 15)
-    footer(slide, "Each line connects the same seed across versions. July contained 159 source pairs and 131–150 generated pairs per seed.")
-    notes(slide, "4:45–7:30. The ordinary payment size was a poor starting point for romance-scam series. "
-          "A first attempt using an offset still started in the hundreds, so we fit the first payment separately. "
-          "The test paired seeds and reused the rest of the event. Show the median and speak to the "
-          "distribution result, which improved across all three seeds. The trust explanation is an economic interpretation.")
+         "A small first transfer is consistent with building trust. Later payments typically grew about 1.5 times.", 15)
+    footer(slide, "Three runs of ten million payments; each line joins the same seed. July: 159 pairs in the file, 131 to 150 per run.")
+    notes(slide, "5:35 to 6:45. Romance-scam series start small. The ordinary amount rule, even shifted down, started "
+          "them in the hundreds, so the first payment got its own fitted amount. The test kept everything else of each "
+          "event the same. The submitted package keeps this rule. The trust explanation is our reading.")
 
 
-def graph():
-    slide = frame("Largest routing gap · Single-use pairs", "Established routes alone leave too few new bank pairs")
-    reference = OCCUPANCY["source"]["all"]
-    projection = OCCUPANCY["source_projections"]["July"]
-    seeds = [OCCUPANCY[str(seed)]["all"] for seed in (2026, 7, 42)]
-    def run_range(key):
-        vals = [run[key] for run in seeds]
-        return f"{min(vals):,}–{max(vals):,}"
-    rows = [
-        ("July endpoint pairs", "All new pairs", "Used once"),
-        ("Swift file", f"{reference['new_pairs']:,}", f"{reference['new_pairs_with_one_payment']:,}"),
-        ("V10 generated", run_range("new_pairs"), run_range("new_pairs_with_one_payment")),
-        ("Statistical estimate", f"{projection['estimated_new_pairs']:,}", f"{projection['estimated_new_singletons']:,}"),
-    ]
-    table = slide.shapes.add_table(len(rows), 3, Inches(LEFT), Inches(2.10), Inches(6.98), Inches(2.74)).table
-    for col, width in zip(table.columns, (2.68, 2.15, 2.15)):
-        col.width = Inches(width)
-    for i, row in enumerate(rows):
-        for j, value in enumerate(row):
-            cell = table.cell(i, j)
-            cell.fill.solid()
-            cell.fill.fore_color.rgb = RGBColor.from_string(INK if i == 0 else (LIGHT if i == 1 else PALE))
-            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            cell.margin_left = cell.margin_right = Inches(.12)
-            cell.text = value
-            para = cell.text_frame.paragraphs[0]
-            para.alignment = PP_ALIGN.LEFT if j == 0 else PP_ALIGN.RIGHT
-            run = para.runs[0]
-            run.font.name, run.font.size, run.font.bold = "Arial", Pt(14), i == 0 or i == 1
-            run.font.color.rgb = RGBColor.from_string("FFFFFF" if i == 0 else INK)
-    text(slide, LEFT, 5.16, 6.93,
-         "The estimate uses earlier pair frequencies and the observed July volume. It estimates a count, without identifying the banks.", 14, MUTED)
+def receivers():
+    slide = frame("Business rule · Receivers", "Banks send a large share of their payments to a few regular receivers")
+    chart = [("Swift sample", measure("submitted", "receiver_top_one", "reference"), BLUE),
+             ("Full model, first round", measure("full", "receiver_top_one"), GREY),
+             ("Earlier package", measure("earlier", "receiver_top_one"), GREY),
+             ("Submitted package", measure("submitted", "receiver_top_one"), ORANGE)]
+    text(slide, LEFT, TOP + .02, 6.4, "Share of a bank's July payments going to its busiest receiver", 14, INK, True)
+    bars(slide, LEFT, TOP + .42, 6.4, 2.7, [c for c, _, _ in chart],
+         [("Busiest receiver", [v * 100 for _, v, _ in chart], ACCENT, {i: col for i, (_, _, col) in enumerate(chart)})],
+         [[pct(v * 100) for _, v, _ in chart]], vmax=24, legend=False, gap=70)
+    counts = {"Swift sample": BEFORE["counts"]["swift_sample"]["distinct_racct"],
+              "Earlier package": BEFORE["counts"]["generated"]["distinct_racct"],
+              "Submitted package": AFTER[2026]["counts"]["generated"]["distinct_racct"]}
+    assert AFTER[2026]["counts"]["swift_sample"]["distinct_racct"] == counts["Swift sample"]
+    text(slide, LEFT, TOP + 3.32, 6.4, "Receiver accounts in one million payments", 14, INK, True)
+    table(slide, LEFT, TOP + 3.70, (3.2, 1.6), [("File", "Accounts")] + [(k, f"{v:,}") for k, v in counts.items()], size=12, height=.33)
+    x = LEFT + 7.0
+    text(slide, x, TOP + .02, 5.1, "How the generator draws receivers", 16, INK, True)
+    text(slide, x, TOP + .45, 5.1,
+         "60% of a bank's payments go to a few regular receivers chosen by rank: for a typical bank the second regular "
+         "receives about half as often as the first. The other 40% spread over the bank's accounts.", 14)
+    chip(slide, x, TOP + 1.85, "reading")
+    text(slide, x, TOP + 2.25, 5.1,
+         "Payroll, suppliers and family support send money to the same accounts again and again.", 14, ACCENT, True)
+    text(slide, x, TOP + 3.10, 5.1, "Limits", 14, INK, True)
+    text(slide, x, TOP + 3.45, 5.1,
+         f"The six numbers of this receiver model were set by trial against our scores. Repeat payments to the same "
+         f"payee are still too rare: {pct(measure('submitted', 'sender_payee_repeat_share') * 100)} of payments against "
+         f"{pct(measure('submitted', 'sender_payee_repeat_share', 'reference') * 100)} in the file.", 13, max_h=1.3)
+    footer(slide, "Busiest receiver: unlabelled July payments, weighted by payments, median of three seeds. Account counts: seed 2026.")
+    notes(slide, "6:45 to 7:50. The earlier package gave almost every payment a new receiver account, so a bank's busiest "
+          "receiver got 8% of its payments against 18% in the file. Now about 60% of a bank's payments go to regular "
+          "receivers drawn by rank, which brings the share to 17% and the number of receiver accounts close to the file. "
+          "Repeat payments between the same two accounts are still too rare.")
+
+
+def new_pairs():
+    slide = frame("Business rule · New bank pairs", "Drawing unused bank pairs brings July's new pairs close to the file")
+    rows = [("July bank pairs, three or more banks", "New pairs", "Used once"),
+            ("Swift sample", f"{measure('submitted', 'july_new_pairs', 'reference'):,.0f}", f"{measure('submitted', 'july_new_singletons', 'reference'):,.0f}"),
+            ("Full model, first round", f"{measure('full', 'july_new_pairs'):,.0f}", f"{measure('full', 'july_new_singletons'):,.0f}"),
+            ("Compact model, no new-pair step", f"{measure('compact', 'july_new_pairs'):,.0f}", f"{measure('compact', 'july_new_singletons'):,.0f}"),
+            ("Submitted package", f"{measure('submitted', 'july_new_pairs'):,.0f}", f"{measure('submitted', 'july_new_singletons'):,.0f}")]
+    end = table(slide, LEFT, TOP + .20, (4.1, 1.35, 1.35), rows, size=13, height=.46, bold_rows=(0, 1, 4))
+    reference, submitted = measure("submitted", "july_new_pairs", "reference"), measure("submitted", "july_new_pairs")
+    text(slide, LEFT, end + .25, 6.8,
+         f"The submitted package makes {100 * (submitted - reference) / reference:.0f}% too many new pairs. Without the "
+         f"new-pair step the compact model made {100 * (reference - measure('compact', 'july_new_pairs')) / reference:.1f}% too few.", 14)
     x = LEFT + 7.43
-    text(slide, x, 2.10, 4.58, "What we changed", 17, INK, True)
-    text(slide, x, 2.79, 4.58,
-         "V10 kept drawing familiar bank pairs. The compact generator can also draw an unused bank pair in the same country corridor.", 16)
-    text(slide, x, 4.52, 4.58,
-         "It draws single-use pairs separately from pairs that recur.", 16, ACCENT, True)
-    footer(slide, "Routes with at least three banks. Historical V10 range across three runs of ten million payments each. Estimate from Good and Toulmin (1956).")
-    notes(slide, "7:30–9:10. Distinguish an estimate of the number of new pairs using the observed volume from "
-          "a generated result. Show that roughly 99% of the historical new-pair shortfall came from one-offs. "
-          "The newer experiment preserves a sampled route’s length and destination country before downstream draws.")
+    text(slide, x, TOP + .20, 4.58, "What we changed", 17, INK, True)
+    text(slide, x, TOP + .80, 4.58,
+         "For some payments the generator draws an unused bank pair in the same country corridor. Pairs used once "
+         "are drawn separately from pairs that recur.", 15)
+    projection = OCCUPANCY["source_projections"]["July"]
+    text(slide, x, TOP + 2.55, 4.58,
+         f"The number of new pairs is predictable: on the whole file, earlier pair counts give an estimate of "
+         f"{projection['estimated_new_pairs']:,} new July pairs, against {projection['actual_new_pairs']:,} in the file.", 15, ACCENT, True)
+    footer(slide, "Medians of three seeds, one million payments each. Whole-file estimate: Good and Toulmin (1956), on ten million payments.")
+    notes(slide, "7:50 to 8:50. Graph relationships are part of the score. A generator that only reuses familiar bank pairs "
+          "makes almost no new pairs in July. The submitted package draws unused pairs inside the same country corridor "
+          "and keeps one-off pairs apart from recurring ones. It now overshoots by about 17%. The Good and Toulmin "
+          "estimate shows the count of new pairs is predictable from earlier data.")
 
 
-def results():
-    slide = frame("Release decision", "The compact generator produces one million fresh payments")
-    if REPORT:
-        pkg = REPORT["package"]
-        selected = REPORT["selected"]
-        stats = REPORT["variants"][selected]
-        exact = pkg["overlap"]
-        items = [
-            ("Package size", f"{pkg['bytes'] / 1_000_000:.2f} MB uncompressed across code and fitted reference data."),
-            ("Docker run", f"{pkg['seconds']:.0f} seconds for one million rows and 20 fields. Fixed-seed output reproduced byte for byte."),
-            ("Original records", f"{exact:,} exact matches across the 20 submitted fields."),
-        ]
-        columns(slide, items, y=TOP, h=2.45)
-        text(slide, LEFT, 4.34, RIGHT-LEFT,
-             f"Across three seeds, the median Jensen–Shannon distance was {stats['js']:.4f}. "
-             f"The median gap in feature relationships was {stats['theil']:.5f} (directional Theil’s U).", 16, INK, True)
-        if pkg.get("image"):
-            text(slide, LEFT, 5.47, RIGHT-LEFT,
-                 "The full model’s parameters alone weighed 761 MB. A smaller bank-pair catalogue helped V12 fit within the 5 MB limit.",
-                 15, ACCENT, True)
-        footer(slide, "Fixed-seed test in Jupyter SciPy with networking disabled. Similarity figures are local estimates. Swift scores the ZIP independently.")
-    else:
-        columns(slide, [
-            ("Historical V10", "26 structural checks passed across three 10-million-row runs."),
-            ("Submission scale", "Compare one million rows with equal-sized samples from the Swift payment file."),
-            ("Evaluation scope", "Compare distributions, feature dependencies, graph relationships and text."),
-        ], y=TOP, h=2.82)
-        footer(slide, "Local historical results. Swift scores the submitted ZIP independently.")
-    notes(slide, "12:55–14:00. Return to the challenge. V12 trades a detailed 761 MB fit for a compact "
-          "route catalogue and fitted distributions. The ZIP produces fresh records reproducibly in the judge software "
-          "environment. Jensen–Shannon compares feature distributions. Theil's U measures directional dependence. "
-          "Routing improved, receiver concentration remains low and the separate clock fix targets the evening gap. "
-          "The similarity values are local, with organiser scoring still to be confirmed. Allow one minute for transitions.")
+def budget():
+    slide = frame("Technical implementation", "Where the 5 MB goes: routes take most, party text very little")
+    groups = BUDGET["groups_pickled_separately"]
+    names = [k for k in groups if k != "Settings and other small tables"] + ["Python code"]
+    values = [groups[k] / 1e6 for k in names[:-1]] + [BUDGET["code_bytes"] / 1e6]
+    text(slide, LEFT, TOP + .02, 7.0, "Megabytes in the package, by what the generator uses them for", 14, INK, True)
+    colors = {names.index("Party text"): ORANGE, names.index("Swift bank list"): ORANGE}
+    bars(slide, LEFT, TOP + .40, 7.0, 4.4, names, [("Megabytes", values, ACCENT, colors)],
+         [[f"{v:.2f}" for v in values]], vmax=max(values) * 1.18, legend=False, gap=45)
+    x = LEFT + 7.55
+    total, limit = BUDGET["package_bytes"] / 1e6, BUDGET["limit_bytes"] / 1e6
+    text(slide, x, TOP + .02, 4.5, f"{total:.2f} MB of {limit:.0f} MB", 24, INK, True)
+    text(slide, x, TOP + .62, 4.5, f"{BUDGET['files']} files: main.py, the generator code and the model.", 14)
+    text(slide, x, TOP + 1.40, 4.5,
+         f"Party text needs {groups['Party text'] / 1e6:.2f} MB. The model keeps 1,200 layouts per party type; Faker "
+         "writes the names and places when the package runs.", 14)
+    text(slide, x, TOP + 2.40, 4.5,
+         f"The bank list adds {groups['Swift bank list'] / 1e6:.2f} MB. The first-round model was 761 MB; the package "
+         "keeps a weighted part of its route catalogue.", 14)
+    cut = {k: (measure("full", k, "jensen_shannon"), measure("submitted", k, "jensen_shannon")) for k in ("duration_band", "route_profile")}
+    text(slide, x, TOP + 3.50, 4.5,
+         f"Cutting tables cost most in two places: durations, from {cut['duration_band'][0]:.3f} to "
+         f"{cut['duration_band'][1]:.3f}, and route shapes, from {cut['route_profile'][0]:.3f} to {cut['route_profile'][1]:.3f} in distance.", 14, ACCENT, True)
+    footer(slide, "Groups pickled one by one, slightly less than the 4.61 MB model file. Orange: groups holding the final-round additions. Distances: medians of three seeds.")
+    notes(slide, "8:50 to 9:50. Code and reference data together come to 4.87 MB. Most of the space holds the route "
+          "catalogue. The final-round additions are small because "
+          "the party text stores layouts and the image already has Faker, AnyAscii and Pycountry. The cost of the size "
+          "limit shows in the duration and route tables, which we return to at the end.")
 
 
-def candidate_results():
-    slide = frame("Routing experiment · One million payments", "New endpoint draws improve the count of one-off pairs")
-    variants = REPORT["variants"]
-    base, candidate = variants["compact"], variants["v12"]
-    values = [candidate["reference_singletons"], base["singletons"], candidate["singletons"]]
-    bars(slide, LEFT, TOP+.44, 6.65, 3.2, ["Swift sample", "Compact baseline", "Packaged V12"],
-         [("New pairs used once", values, ACCENT, {1: ORANGE, 2: BLUE})],
-         [[f"{value:,}" for value in values]], vmax=max(values) * 1.14, legend=False, gap=82, key=False)
-    text(slide, LEFT+7.05, TOP+.43, 4.85, "How we found and tested it", 17, INK, True)
-    text(slide, LEFT+7.05, TOP+.92, 4.85,
-         "Fit the novelty rates on an earlier sample at one-tenth scale. Compare builds at one million payments per seed.",
-         15)
-    decision = ("We selected V12. It still overcounts one-offs, but both pair-count errors fell and the route checks passed on all three seeds."
-                if REPORT["selected"] == "v12" else
-                "The count improved. At least one route check exceeded the variation seen in repeated samples.")
-    text(slide, LEFT+7.05, TOP+2.33, 4.85, decision, 15, ACCENT, True)
-    footer(slide, "Median of three local comparisons. New July pairs on routes of three or more banks, seen once in July.")
-    notes(slide, "9:10–11:00. Explain why the one-million-row comparison is separate from the earlier "
-          "ten-million-row graph diagnostic. Compare the routing candidate against the compact starting model "
-          "using the same seeds and same original reference samples. Report the basis for the release decision.")
+def evaluation():
+    slide = frame("Evaluation", "Scored on every column, the submitted package is four times closer to the file")
+    fams = ["ordinary fields", "bank codes", "account text", "party text", "graph shape", "all features"]
+    labels = ["Ordinary fields (14)", "Bank codes (8)", "Account text (10)", "Party text (28)", "Graph shape (10)", "All 70 features"]
+    floor = [family(BEFORE, f, "two_swift_samples") for f in fams]
+    before = [family(BEFORE, f) for f in fams]
+    after = [family(AFTER[2026], f) for f in fams]
+    assert abs(family(AFTER[2026], "all features", "two_swift_samples") - floor[-1]) < 1e-9
+    text(slide, LEFT, TOP + .02, 7.3, "Mean Jensen-Shannon distance to a Swift sample, lower is closer", 14, INK, True)
+    series = [("Two Swift samples", floor, BLUE), ("Earlier package", before, GREY), ("Submitted package", after, ORANGE)]
+    bars(slide, LEFT, TOP + .40, 7.3, 4.55, labels, series, [[f"{v:.3f}" for v in vals] for _, vals, _ in series], vmax=1.0, gap=45)
+    x = LEFT + 7.75
+    text(slide, x, TOP + .02, 4.3, "How we scored", 16, INK, True)
+    text(slide, x, TOP + .42, 4.3,
+         "Each column as written: values, lengths, digits and letters of the text, and the shape of the bank graph. "
+         "Two Swift samples set the floor: the distance chance alone gives.", 13, max_h=1.5)
+    seven, fortytwo = family(AFTER[7], "all features"), family(AFTER[42], "all features")
+    text(slide, x, TOP + 1.65, 4.3,
+         f"Mean over all 70 features on seeds 7 and 42: {seven:.4f} and {fortytwo:.4f}.", 13)
+    text(slide, x, TOP + 2.30, 4.3,
+         f"Theil's U over 182 column pairs: the mean gap fell from {theil_gap(BEFORE):.4f} to {theil_gap(AFTER[2026]):.4f}, "
+         f"against {theil_floor(AFTER[2026]):.4f} between two Swift samples.", 13)
+    text(slide, x, TOP + 3.20, 4.3,
+         "Swift has not published its features or weights. These scores are our reading of the case study.", 13, ACCENT, True)
+    footer(slide, "One million payments, seed 2026. Bank codes: two Swift samples share few whole routes, so their own distance is high.")
+    notes(slide, "9:50 to 11:05. The leaderboard uses Jensen-Shannon distance and Theil's U on distributions, relationships, "
+          "graph structure and free-text metrics. We built the widest panel we could: 70 features over all 20 columns. "
+          "The earlier package scored 0.45; the submitted one 0.10, against 0.03 between two samples of the file itself. "
+          "The largest gains came from bank codes, accounts and party text. Results hold on three seeds.")
 
 
-def hourly_check():
-    slide = frame("Generator validation", "An hourly check exposed a clock error in the packaged generator")
-    audit = json.loads((RESULTS.parent / "clock_comparison.json").read_text())
-    assert audit["release_zip_sha256"] == REPORT["package"]["zip_sha256"]
-    counts = audit["hourly_counts"]
-    volume = audit["rows_per_file"]
-    def evening_share(key):
-        return sum(counts[key][19:]) / volume
-    text(slide, LEFT, TOP+.04, 6.98, "Share of payments starting in each UTC hour", 17, INK, True)
-    data = CategoryChartData()
-    data.categories = [f"{h:02d}" if h % 4 == 0 or h == 23 else "" for h in range(24)]
-    series_spec = (("v12", "Packaged V12", ORANGE), ("source", "Swift sample", INK),
-                   ("clock_fix", "Clock fix (candidate)", BLUE))
-    for key, label, _ in series_spec:
-        data.add_series(label, [amount / volume for amount in counts[key]])
-    chart = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(LEFT), Inches(2.37),
-                                   Inches(6.95), Inches(3.35), data).chart
-    chart.has_legend = chart.has_title = False
-    chart.font.name, chart.font.size = "Arial", Pt(11)
-    for series, (key, _, color) in zip(chart.series, series_spec):
-        series.smooth = False
-        if key == "clock_fix":
-            series.format.line.fill.background()
-            series.marker.style, series.marker.size = XL_MARKER_STYLE.CIRCLE, 5
-            series.marker.format.fill.solid()
-            series.marker.format.fill.fore_color.rgb = RGBColor.from_string(color)
-            series.marker.format.line.fill.background()
-        else:
-            series.marker.style = XL_MARKER_STYLE.NONE
-            series.format.line.color.rgb = RGBColor.from_string(color)
-            series.format.line.width = Pt(2)
-    chart.category_axis.tick_label_spacing = 1
-    val = chart.value_axis
-    val.minimum_scale, val.maximum_scale, val.major_unit = 0, .08, .02
-    val.tick_labels.number_format = "0%"
-    val.tick_labels.number_format_is_linked = False
-    val.has_major_gridlines = True
-    val.major_gridlines.format.line.color.rgb = RGBColor.from_string(RULE)
-    for x, (key, label, color) in zip((LEFT, LEFT+2.07, LEFT+3.91), series_spec):
-        if key == "clock_fix":
-            box(slide, x, 5.98, .11, .11, fill=color, shape=MSO_SHAPE.OVAL)
-        else:
-            line(slide, x, 6.04, x+.23, 6.04, color, 2)
-        text(slide, x+.30, 5.92, 2.30, label, 11, INK)
-    x = LEFT + 7.36
-    stats = REPORT["variants"][REPORT["selected"]]
-    text(slide, x, TOP+.04, 4.7, "Payments from 19:00 to midnight UTC", 16, INK, True)
-    text(slide, x, 2.34, 4.68,
-         f"In the Swift sample, {evening_share('source'):.2%} of payments start in the evening. "
-         f"V12 puts only {evening_share('v12'):.4%} there because its hour calculation overflows.", 16)
-    text(slide, x, 3.67, 4.68,
-         f"Widening the integer restores the evening share to {evening_share('clock_fix'):.2%} in a separately tested build.", 16, ACCENT, True)
-    text(slide, x, 5.04, 4.68,
-         f"Receiver choice is still open. Banks’ top receivers get {stats['receiver_top_one']:.2%} of unlabelled July payments in V12, against {stats['reference_receiver_top_one']:.2%} in the sample.",
-         14)
-    footer(slide, "Chart uses one million payments per file, seed 2026. The timing correction improved the hourly distribution on all three seeds.")
-    notes(slide, "11:00–12:55. The candidate and the Swift line nearly coincide. Explain how the late hours "
-          "wrapped to earlier hours in the compact implementation and why the distribution exposed it. In three "
-          "matched runs, the other 19 fields had the same multiset before and after. The package on the next slide "
-          "is V12. The clock fix is a separate candidate. Receiver concentration is payment-weighted across banks "
-          "and is the median of the three comparisons. Turn to the package measurements and release trade-offs.")
+def verification():
+    slide = frame("Package checks", "The package runs in the judging image in under a minute")
+    seconds = VERIFY["seconds_in_image"]
+    shared = VERIFY["records_equal_to_a_swift_record"]
+    columns(slide, [
+        ("Size", f"{VERIFY['uncompressed_bytes'] / 1e6:.2f} MB uncompressed, against a limit of 5 MB."),
+        ("Run time", f"{seconds['2026']:.0f} to {max(seconds.values()):.0f} seconds for one million rows, against 60 minutes. Network off."),
+        ("Records repeated", f"None: 0 of {shared['swift_records_compared']:,} Swift records match a generated record on all 20 fields, on each of three seeds."),
+        ("Same output", "Same bytes in the judging image and on a second machine with other NumPy and pandas versions."),
+    ], y=TOP, h=2.9, head=17, body=14)
+    text(slide, LEFT, TOP + 3.25, RIGHT - LEFT,
+         f"Judging image: Jupyter SciPy with AnyAscii, Faker, Geopandas, Polars and Pycountry. {VERIFY['unit_tests']['passed']} unit tests pass.", 15)
+    text(slide, LEFT, TOP + 3.95, RIGHT - LEFT,
+         "main.py in the root has a callable __main__() and writes output.csv beside it, with the 20 columns of the file in its order.", 15, ACCENT, True)
+    footer(slide, "Run on a laptop with 4 processor cores and 5 GB given to the container. Seeds 2026, 7 and 42.")
+    notes(slide, "11:05 to 11:50. Size, run time, repeated records, output and entry point, each measured on the "
+          "package we submit, in the published image with its five added libraries and no network.")
+
+
+def remaining():
+    slide = frame("What remains", "The largest gaps come from text lengths, busy banks and tables cut to fit 5 MB")
+    js = AFTER[2026]["jensen_shannon_distance"]
+    picks = [("ORDERING_TOKENS, characters", "Faker names and places have other lengths than the file's"),
+             ("payments per bank pair", f"{AFTER[2026]['counts']['generated']['distinct_ob']:,} sending banks used, {AFTER[2026]['counts']['swift_sample']['distinct_ob']:,} in a Swift sample"),
+             ("TOTAL_DURATION, bins of a tenth of a power of ten", "Processing-time tables reduced to fit 5 MB"),
+             ("BENEFICIARY_ACCOUNT, characters", "IBAN bodies are random digits, not the bank's number"),
+             ("USD_AMOUNT, cents", "Not yet traced")]
+    names = {"ORDERING_TOKENS, characters": "Characters of ORDERING_TOKENS", "payments per bank pair": "Payments per bank pair",
+             "TOTAL_DURATION, bins of a tenth of a power of ten": "TOTAL_DURATION", "BENEFICIARY_ACCOUNT, characters": "Characters of BENEFICIARY_ACCOUNT",
+             "USD_AMOUNT, cents": "Cents of USD_AMOUNT"}
+    rows = [("Feature", "Submitted", "Floor", "Cause")]
+    for key, cause in picks:
+        rows.append((names[key], f"{js[key]['generated']:.3f}", f"{js[key]['two_swift_samples']:.3f}", cause))
+    end = table(slide, LEFT, TOP + .10, (3.55, 1.25, 1.0, 6.33), rows, size=12, height=.44,
+                align=(PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.LEFT))
+    text(slide, LEFT, end + .30, RIGHT - LEFT, "Next steps", 16, INK, True)
+    text(slide, LEFT, end + .70, RIGHT - LEFT, [
+        "Write IBAN bodies as the file does: the bank's four digits, eight zeros and a serial number.",
+        "Match the length of names and places to the file, piece by piece.",
+        f"Spend the remaining {(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f} MB on the duration and route-shape tables, the two cut hardest.",
+    ], 14, gap=6)
+    footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples.")
+    notes(slide, "11:50 to 12:50. Name the gaps honestly. Text lengths come from Faker. The bank-pair gap comes from using "
+          "fewer sending banks than the file. Duration and route shape lost detail when the model was cut to 5 MB. "
+          "IBAN bodies are a known fix. Close with the three next steps, then take questions.")
 
 
 def references():
-    slide = frame("References", "Data, methods and supporting evidence")
-    text(slide, LEFT, TOP, RIGHT-LEFT, [
-        "Swift. (2026, November 28). UMDAC Datathon 2026 – Final Round. Competition case study.",
-        "UMDAC. (2026). Finalists’ briefing statement. Grand Finale dataset generator development.",
-        "Swift. (2026). UMDAC Datathon 2026 fictitious payment dataset. 10 million payments, 30 April–31 July 2023.",
-        "Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. Biometrika, 43, 45–63. https://doi.org/10.1093/biomet/43.1-2.45",
-        "Team PEARSEN. Rule tests R003 and R004, V9/V10 romance comparison, final-round validation and hourly clock audit. See the full evidence deck and repository.",
-    ], 15, gap=14, max_h=BOT-TOP)
-    footer(slide, "Detailed feature charts and test definitions are available for questions.")
+    slide = frame("References", "Data, standards and methods")
+    text(slide, LEFT, TOP, RIGHT - LEFT, [
+        "Deutsche Bank. (2022, June). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf",
+        "Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. Biometrika, 43(1-2), 45–63. https://doi.org/10.1093/biomet/43.1-2.45",
+        "Swift. (2026). Business Identifier Code (BIC). Retrieved 30 November 2026, from https://www.swift.com/bic",
+        "Swift. (2026, September). IBAN registry (Release 103). https://www.swift.com/sites/default/files/files/iban-registry_4.pdf",
+        "Swift. (2026, November 28). UMDAC Datathon 2026: Final round [Case study].",
+        "Swift. (2026). UMDAC Datathon 2026 fictitious payment dataset [Data set]. 10 million payments, 30 April to 31 July 2023.",
+        "UMDAC. (2026). Finalists' briefing statement: Grand Finale dataset generator development.",
+    ], 14, gap=12, max_h=BOT - TOP)
+    footer(slide, "")
 
 
-SLIDES = [opening, payment, routing, romance, graph]
-if REPORT:
-    SLIDES.extend([candidate_results, hourly_check])
-SLIDES.extend([results, references])
+SLIDES = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, verification, remaining, references]

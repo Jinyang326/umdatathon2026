@@ -1,0 +1,27 @@
+{
+  "package": "PEARSEN_generator.zip",
+  "zip_sha256": "ed89f1aeca7a33156cc21d0d1aa88acc2f42d4273b395a18dea2b81d578be3d2",
+  "uncompressed_bytes": 4870367,
+  "files": 19,
+  "limit_bytes": 5000000,
+  "built_from_commit": "74b6ffd",
+  "rows": 1000000,
+  "columns": 20,
+  "output_sha256_seed_2026": "c4f5f24938288c447e5a4997d54a5e08e6b299ae7438de231f30b97b1fac24ad",
+  "output_sha256_seed_7": "3f9cbc097fd5db7a6ee3d40b802dabe3d112cfcfb4bde373bdd3ccdc84c1d598",
+  "output_sha256_seed_42": "1914e6f7ae9c093d69ce995ea7bd010ad413ee64ab3ce00ea9624ae3aa97e85c",
+  "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+  "added_with_pip": {"AnyAscii": "0.3.3", "Faker": "40.63.0", "Geopandas": "1.2.0", "Polars": "2.2.0", "Pycountry": "26.2.16"},
+  "image_libraries": {"Python": "3.13.18", "NumPy": "2.5.5", "pandas": "3.1.1", "SciPy": "1.18.1"},
+  "network": "none",
+  "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+  "seconds_in_image": {"2026": 43.0, "7": 43.8, "42": 43.8},
+  "limit_seconds": 3600,
+  "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5: same output bytes for seeds 2026 (two runs), 7 and 42",
+  "records_equal_to_a_swift_record": {
+    "swift_records_compared": 10000000,
+    "by_digest_of_20_fields": {"2026": 0, "7": 0, "42": 0},
+    "by_join_on_20_fields": {"2026": 0, "7": 0, "42": 0}
+  },
+  "unit_tests": {"passed": 83, "python": "3.13.18", "duckdb": "1.5.4"}
+}
