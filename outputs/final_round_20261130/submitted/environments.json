@@ -1,0 +1,157 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "14008a8ab6cabaf726ec15dcf44f4e98057884613ed6d034765f9d9632fca057",
+ "seed": 2026,
+ "date": "2026-11-30",
+ "how": "scripts/package_run_report.py run, called and compare, on the unpacked ZIP",
+ "libraries_the_package_imports_when_it_runs": [
+  "numpy",
+  "pandas",
+  "scipy",
+  "anyascii",
+  "faker",
+  "pycountry"
+ ],
+ "judging_image": {
+  "image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+  "network": "none",
+  "available": [
+   "numpy",
+   "pandas",
+   "scipy",
+   "anyascii",
+   "faker",
+   "pycountry",
+   "geopandas",
+   "polars",
+   "pyarrow"
+  ],
+  "not_available": [
+   "duckdb"
+  ],
+  "duckdb_in_the_package": "imported only inside fitting and checking functions (payment_fidelity.fit_day_rates; synthetic_generator.fit_model, prepare_source, generate_dataset, validate_dataset, extra_diagnostics), none of which the run calls",
+  "seconds": 43.9,
+  "output_sha256": "1c17330cb2dde05c62e216c6fc61adbdaf79c4501914296c24597f513b013871",
+  "rows": 1000000,
+  "columns": 20,
+  "identical_rows": 0,
+  "peak_memory_megabytes": 767,
+  "libraries_loaded": [
+   "Cython",
+   "anyascii",
+   "bottleneck",
+   "charset_normalizer",
+   "cloudpickle",
+   "dateutil",
+   "faker",
+   "numexpr",
+   "numpy",
+   "pandas",
+   "pyarrow",
+   "pycountry",
+   "scipy"
+  ],
+  "package_modules_loaded": 14
+ },
+ "mac": {
+  "machine": "Apple M4 laptop, macOS 27.3, run outside a container",
+  "libraries": {
+   "Python": "3.14.0rc2",
+   "NumPy": "2.3.3",
+   "pandas": "2.3.2",
+   "SciPy": "1.17.1",
+   "Faker": "40.54.0",
+   "AnyAscii": "0.3.3",
+   "Pycountry": "26.2.16"
+  },
+  "installed_for_this_run": [
+   "AnyAscii 0.3.3",
+   "Pycountry 26.2.16"
+  ],
+  "seconds": 34.8,
+  "output_sha256": "a99bf225ad67c10644ee057f1c2726fc55abf0b6509755972908d9fab3e6f449",
+  "rows": 1000000,
+  "columns": 20,
+  "identical_rows": 0,
+  "peak_memory_megabytes": 739,
+  "unit_tests_passed": 90
+ },
+ "older_faker_release": {
+  "compared": "the Mac output (Faker 40.54.0) against the judging image output (Faker 40.63.0), row by row",
+  "rows": 1000000,
+  "rows_that_differ": 827,
+  "rows_that_differ_by_column": {
+   "ORDERING_DETAILS": 251,
+   "ORDERING_TOKENS": 248,
+   "BENEFICIARY_DETAILS": 576,
+   "BENEFICIARY_TOKENS": 574
+  },
+  "rows_that_differ_in_other_columns": 0,
+  "cause_tested": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5: Faker 40.63.0 gives the judging image bytes; Faker 40.54.0 in its place gives the Mac bytes (a99bf225...)"
+ },
+ "code_called_when_the_package_runs": {
+  "run": "__main__(), one million rows, Linux x86-64",
+  "code_bytes": 225980,
+  "bytes_in_functions_never_called": 143792,
+  "share_never_called": 0.6363,
+  "what_it_is": "mostly the code that fits the tables from the Swift file and checks output against it (it needs DuckDB and the Swift file); the rest draws from first-round tables that are not in the 5 MB model",
+  "files": {
+   "additive_fidelity.py": {
+    "bytes": 10793,
+    "bytes_in_functions_never_called": 9854
+   },
+   "endpoint_novelty.py": {
+    "bytes": 4207,
+    "bytes_in_functions_never_called": 0
+   },
+   "generation_refinements.py": {
+    "bytes": 20610,
+    "bytes_in_functions_never_called": 12432
+   },
+   "main.py": {
+    "bytes": 2954,
+    "bytes_in_functions_never_called": 0
+   },
+   "notebook_support.py": {
+    "bytes": 25579,
+    "bytes_in_functions_never_called": 23732
+   },
+   "party_city_fidelity.py": {
+    "bytes": 6918,
+    "bytes_in_functions_never_called": 6438
+   },
+   "party_text.py": {
+    "bytes": 13752,
+    "bytes_in_functions_never_called": 0
+   },
+   "payment_fidelity.py": {
+    "bytes": 20036,
+    "bytes_in_functions_never_called": 14364
+   },
+   "romance_first_payment.py": {
+    "bytes": 1360,
+    "bytes_in_functions_never_called": 986
+   },
+   "route_refinements.py": {
+    "bytes": 9370,
+    "bytes_in_functions_never_called": 8007
+   },
+   "synthetic_generator.py": {
+    "bytes": 85683,
+    "bytes_in_functions_never_called": 49433
+   },
+   "three_bank_routes.py": {
+    "bytes": 5635,
+    "bytes_in_functions_never_called": 5360
+   },
+   "two_bank_currency.py": {
+    "bytes": 4207,
+    "bytes_in_functions_never_called": 3960
+   },
+   "weekly_targets_and_scam_routes.py": {
+    "bytes": 14876,
+    "bytes_in_functions_never_called": 9226
+   }
+  }
+ }
+}

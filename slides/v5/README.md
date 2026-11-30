@@ -4,7 +4,7 @@ The full deck keeps the detailed evidence. The live pitch uses the same rule and
 
 | File | Slides | Contents |
 |---|---|---|
-| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 14 | Grand Finale live talk on the submitted generator: how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, receivers, new bank pairs), where the 5 MB goes, the score on every column, the package checks and the gaps left |
+| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 14 | Grand Finale live talk on the submitted generator: how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, receivers, new bank pairs), what the cut from 761 MB to 5 MB kept and cost, the score on every column and the gaps left; references; two backup slides (rule map of the package, package checks) |
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
 | `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | One main chart per feature slide, with the rule, how it was tested and why it matters. Slides 11–13 give V10 validation, the recovery follow-up and the scam review workload. |
 | `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 6 | Those five slides, numbered B1 to B5, for questions, and their references (B6) |

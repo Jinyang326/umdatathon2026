@@ -57,6 +57,7 @@ AFTER = {seed: load(SUBMITTED / f"package-{seed}.json") for seed in SEEDS}
 FORMATS = load(SUBMITTED / "format_checks.json")
 BUDGET = load(SUBMITTED / "model_budget.json")
 VERIFY = load(SUBMITTED / "verification.json")
+ENVIRONMENTS = load(SUBMITTED / "environments.json")
 RULES = load(ROOT / "business_rule_map/package_rules.json")
 EVAL = {name: [load(OUT / f"{file}-{seed}.json") for seed in SEEDS]
         for name, file in (("full", "v10"), ("compact", "compact-text"), ("earlier", "v12-exposure"), ("submitted", "refined"))}
@@ -64,7 +65,9 @@ CLOCK = load(OUT / "clock-corrected-2026.json")
 
 # The package on the slides is the one the verification record and the rule register describe.
 assert BUDGET["package_bytes"] == VERIFY["uncompressed_bytes"]
-assert RULES["package"]["sha256"] == VERIFY["zip_sha256"]
+assert RULES["package"]["sha256"] == VERIFY["zip_sha256"] == ENVIRONMENTS["zip_sha256"]
+assert ENVIRONMENTS["judging_image"]["output_sha256"] == VERIFY["output_sha256"]["2026"]
+assert ENVIRONMENTS["older_faker_release"]["rows_that_differ_in_other_columns"] == 0
 assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_join_on_20_fields"].values())
 assert all(v == 0 for v in VERIFY["records_equal_to_a_swift_record"]["by_digest_of_20_fields"].values())
 assert all(doc["source_record_overlaps"] == 0 for doc in EVAL["submitted"])
@@ -162,10 +165,9 @@ def segments(slide, x, y, parts, unit=.36, h=.46):
 
 def opening():
     slide = frame("UMDAC Datathon 2026 · Swift final round", "Reconstructing a cross-border payment generator")
-    seconds = VERIFY["seconds_in_image"]["2026"]
     text(slide, LEFT, TOP + .2, 11.3,
          "Swift gave us 10 million synthetic payments. We turned their rules into a generator that writes "
-         f"one million new payments in {seconds:.0f} seconds.", 24, INK, True)
+         "one million new payments, none of them a copy of a Swift payment.", 24, INK, True)
     columns(slide, [
         ("Business rules", "How banks pair up, where currencies change, how amounts, times and scams behave, and the format of each column."),
         ("Generator design", "Tables fitted on the file, drawn in the order a payment is built, in a package under 5 MB."),
@@ -420,38 +422,46 @@ def new_pairs():
 
 
 def budget():
-    slide = frame("Technical implementation", "Where the 5 MB goes: routes take most, party text very little")
+    slide = frame("Technical implementation", "761 MB cut to 5 MB: routes kept first, yet the cut shows most in the routes")
     groups = BUDGET["groups_pickled_separately"]
     names = [k for k in groups if k != "Settings and other small tables"] + ["Python code"]
     values = [groups[k] / 1e6 for k in names[:-1]] + [BUDGET["code_bytes"] / 1e6]
-    text(slide, LEFT, TOP + .02, 7.0, "Megabytes in the package, by what the generator uses them for", 14, INK, True)
+    total = BUDGET["package_bytes"] / 1e6
+    text(slide, LEFT, TOP + .02, 7.0, f"Megabytes of the {total:.2f} MB package, by what the generator uses them for", 14, INK, True)
     colors = {names.index("Party text"): ORANGE, names.index("Swift bank list"): ORANGE}
     bars(slide, LEFT, TOP + .40, 7.0, 4.4, names, [("Megabytes", values, ACCENT, colors)],
          [[f"{v:.2f}" for v in values]], vmax=max(values) * 1.18, legend=False, gap=45)
     x = LEFT + 7.55
-    total, limit = BUDGET["package_bytes"] / 1e6, BUDGET["limit_bytes"] / 1e6
-    text(slide, x, TOP + .02, 4.5, f"{total:.2f} MB of {limit:.0f} MB", 24, INK, True)
-    text(slide, x, TOP + .62, 4.5, f"{BUDGET['files']} files: main.py, the generator code and the model.", 14)
-    text(slide, x, TOP + 1.30, 4.5,
-         f"Party text and the bank list need {groups['Party text'] / 1e6:.2f} and {groups['Swift bank list'] / 1e6:.2f} MB: "
-         "the model keeps 1,200 text layouts per party type, and Faker writes the names and places when the package runs.", 14)
+    # The route is the first step of the rule register and the steps named here read it.
+    assert RULES["steps"][0]["name"] == "Route" and names[0] == "Routes and bank pairs" and values[0] == max(values)
+    on = {e["short"] for e in RULES["entries"] if e["status"] == "on"}
+    assert {"Currency follows the first bank", "Payment type from the end-bank pair", "Duration from bank times"} <= on
+    text(slide, x, TOP + .02, 4.5, "Kept first: the routes", 16, INK, True)
+    text(slide, x, TOP + .42, 4.5,
+         "Every payment starts from its route: the first bank sets the currency, the two end banks set Covered "
+         "or Indirect, and each bank on the route adds its time to the duration.", 14)
+    text(slide, x, TOP + 1.50, 4.5,
+         f"Kept small: party text and the bank list, {groups['Party text'] / 1e6:.2f} and {groups['Swift bank list'] / 1e6:.2f} MB. "
+         "The model keeps 1,200 text layouts per party type; Faker writes the names and places when the package runs.", 14)
     left = BUDGET["full_model_tables_left_out"]
     mb = {k: left[k] / 1e6 for k in ("three_bank_tables", "global_receiver", "receiver_activity", "two_bank_currency_tables")}
     off = RULES["summary"]["first_round_tables_off"]
-    text(slide, x, TOP + 2.50, 4.5,
-         f"Not in the model: {off} tables of the 761\u00a0MB first-round model, among them three-bank routes "
+    text(slide, x, TOP + 2.62, 4.5,
+         f"Left out: {off} tables of the first-round model, among them three-bank routes "
          f"({mb['three_bank_tables']:.0f}\u00a0MB), receiver tables ({mb['global_receiver']:.0f}\u00a0MB and {mb['receiver_activity']:.0f}\u00a0MB) "
          f"and currencies of two-bank payments ({mb['two_bank_currency_tables']:.0f}\u00a0MB).", 14)
     cut = {k: (measure("full", k, "jensen_shannon"), measure("submitted", k, "jensen_shannon")) for k in ("corridor", "conversions")}
-    text(slide, x, TOP + 3.75, 4.5,
-         f"The cut shows most in the routes: country corridors moved from {cut['corridor'][0]:.3f} to "
+    text(slide, x, TOP + 3.80, 4.5,
+         f"The cost shows in the routes: country corridors moved from {cut['corridor'][0]:.3f} to "
          f"{cut['corridor'][1]:.3f} in distance, conversions from {cut['conversions'][0]:.3f} to {cut['conversions'][1]:.3f}.", 14, ACCENT, True)
     footer(slide, f"Groups pickled one by one, slightly less than the {BUDGET['model_bytes'] / 1e6:.2f} MB model file. Orange: groups holding the final-round additions. Distances: medians of three seeds.")
-    notes(slide, f"8:50 to 9:50. Code and reference data together come to {BUDGET['package_bytes'] / 1e6:.2f} MB. Most of the space holds the route "
-          "catalogue. The final-round additions are small because the party text stores layouts and the image already "
-          f"has Faker, AnyAscii and Pycountry. To fit, {off} tables of the first-round model were left out: whole "
-          "three-bank routes, the rosters of senders and receivers, and the currency of two-bank payments. The rules "
-          "still act, on smaller tables; the cost shows in the routes, which we return to at the end.")
+    notes(slide, "8:50 to 9:50. The design decision the size limit forced: what to keep from a first-round model of 761 MB. "
+          "We kept the routes first, because the later steps read the route: the first bank sets the currency, the "
+          "two end banks set Covered or Indirect, and each bank adds its time to the duration. We kept the text small "
+          "by storing layouts and letting Faker write names and places. "
+          f"{off} first-round tables did not fit: whole three-bank routes, the rosters of senders and receivers, and "
+          "the currency of two-bank payments. Their rules still act on smaller tables. The cost shows in the routes "
+          "themselves, which we return to at the end.")
 
 
 def evaluation():
@@ -482,26 +492,30 @@ def evaluation():
     notes(slide, "9:50 to 11:05. The leaderboard uses Jensen-Shannon distance and Theil's U on distributions, relationships, "
           "graph structure and free-text metrics. We built the widest panel we could: 70 features over all 20 columns. "
           "The earlier package scored 0.45; the submitted one 0.10, against 0.03 between two samples of the file itself. "
-          "The largest gains came from bank codes, accounts and party text. Results hold on three seeds.")
+          "The largest gains came from bank codes, accounts and party text. Results hold on three seeds, and no "
+          "generated payment equals a Swift payment on any of them.")
 
 
 def verification():
-    slide = frame("Package checks", "The package runs in the judging image in under a minute")
+    slide = frame("Backup · Package checks", "The package runs in the judging image in under a minute")
     seconds = VERIFY["seconds_in_image"]
     shared = VERIFY["records_equal_to_a_swift_record"]
     columns(slide, [
         ("Size", f"{VERIFY['uncompressed_bytes'] / 1e6:.2f} MB uncompressed, against a limit of 5 MB."),
         ("Run time", f"{seconds['2026']:.0f} to {max(seconds.values()):.0f} seconds for one million rows, against 60 minutes. Network off."),
         ("Records repeated", f"None: 0 of {shared['swift_records_compared']:,} Swift records match a generated record on all 20 fields, on each of three seeds."),
-        ("Same output", "Same bytes in the judging image and on a second machine with other NumPy and pandas versions."),
-    ], y=TOP, h=2.9, head=17, body=14)
-    text(slide, LEFT, TOP + 3.25, RIGHT - LEFT,
+        ("Same output", "Same bytes in the judging image and on a second machine with other NumPy and pandas versions. "
+                        f"An older Faker release changes names in {ENVIRONMENTS['older_faker_release']['rows_that_differ']:,} "
+                        "of one million payments, nothing else."),
+    ], y=TOP, h=3.2, head=17, body=14)
+    text(slide, LEFT, TOP + 3.50, RIGHT - LEFT,
          f"Judging image: Jupyter SciPy with AnyAscii, Faker, Geopandas, Polars and Pycountry. {VERIFY['unit_tests']['passed']} unit tests pass.", 15)
-    text(slide, LEFT, TOP + 3.95, RIGHT - LEFT,
+    text(slide, LEFT, TOP + 4.15, RIGHT - LEFT,
          "main.py in the root has a callable __main__() and writes output.csv beside it, with the 20 columns of the file in its order.", 15, ACCENT, True)
     footer(slide, "Run on a laptop with 4 processor cores and 5 GB given to the container. Seeds 2026, 7 and 42.")
-    notes(slide, "11:05 to 11:50. Size, run time, repeated records, output and entry point, each measured on the "
-          "package we submit, in the published image with its five added libraries and no network.")
+    notes(slide, "Backup for questions. Size, run time, repeated records, output and entry point, each measured on the "
+          "package we submit, in the published image with its five added libraries and no network. The package loads "
+          "NumPy, pandas, SciPy, AnyAscii, Faker and Pycountry, all in that image.")
 
 
 def remaining():
@@ -525,7 +539,7 @@ def remaining():
         f"Spend the remaining {(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f} MB on the route tables, where the 5 MB limit costs most.",
     ], 14, gap=6)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples.")
-    notes(slide, "11:50 to 12:50. Name the gaps honestly. Text lengths come from Faker. The bank-pair gap comes from using "
+    notes(slide, "11:05 to 12:05. Name the gaps honestly. Text lengths come from Faker. The bank-pair gap comes from using "
           "fewer sending banks than the file. IBAN bodies are a known fix. Durations are close after calibration; what "
           "is left sits in the shortest ones. Conversions lost detail when the route tables were cut to 5 MB. "
           "Close with the three next steps, then take questions.")
@@ -561,4 +575,4 @@ def rule_map():
           "first-round tables are not in the 5 MB model.")
 
 
-SLIDES = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, verification, remaining, references, rule_map]
+SLIDES = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, remaining, references, rule_map, verification]
