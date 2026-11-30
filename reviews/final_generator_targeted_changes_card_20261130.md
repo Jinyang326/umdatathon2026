@@ -165,3 +165,12 @@ to 98. Run on top of B3 with A1 and A2.
 
 Pass: "zeros in the account" falls by at least half for both roles on every seed, the account text family does not
 get worse, and the general rule.
+
+## Addendum A3b (written after run A3, before the package runs)
+
+A3 passed its card: "zeros in the account" fell from 0.346 to 0.083 (sender) and from 0.351 to 0.063 (beneficiary),
+the account text family did not move, the general rule held. Its reading of the check digits was wrong: in the file
+they take the values 00 to 96 (97, 98 and 99 never occur; each of the others in 1.00% to 1.07% of distinct
+accounts), not 02 to 98. A3b draws them from 00 to 96. The runs of the package candidate (A1, A2, A3b, B, B2a,
+B2b, B3; C left out) in the judging image on seeds 2026, 7 and 42 are A3b's test, against run A3 on the same
+rules: the account checks must stay within 0.002 of A3.
