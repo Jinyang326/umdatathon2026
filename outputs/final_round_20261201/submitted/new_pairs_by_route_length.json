@@ -35,6 +35,19 @@
    "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.21834126738213946
   }
  },
+ "Swift file": {
+  "all": {
+   "new_pairs": 129193,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 51382,
+   "new_pairs_on_two_bank_routes_only": 77811,
+   "july_payments": 2899279,
+   "july_payments_on_new_pairs": 148109,
+   "july_payments_three_or_more_banks": 1065699,
+   "july_payments_three_or_more_banks_on_new_pairs": 54370,
+   "share_of_july_payments_on_new_pairs": 0.05108476969618998,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.051018158035242595
+  }
+ },
  "5 MB model, no new-pair step": {
   "2026": {
    "new_pairs": 229,

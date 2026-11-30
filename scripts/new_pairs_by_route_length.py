@@ -3,10 +3,12 @@
     python scripts/new_pairs_by_route_length.py SWIFT.parquet OUTPUT.json NAME:SEED=FILE.csv [NAME:SEED=FILE.csv ...]
 
 A pair is the first and the last bank of the route. It is new when it carries a payment from 1 July on and none
-before, at any route length. For each generated file and for the Swift sample drawn with the same seed as the
-evaluator draws it (one million rows, reservoir, REPEATABLE seed): new pairs, those with a July payment on a
-route of three or more banks, those used on two-bank routes only, and the share of July payments, on all routes
-and on routes of three or more banks, that go to a new pair. Writes counts and shares only.
+before in the same file, at any route length. For each generated file and for the Swift sample drawn with the
+same seed as the evaluator draws it (one million rows, reservoir, REPEATABLE seed): new pairs, those with a July
+payment on a route of three or more banks, those used on two-bank routes only, and the share of July payments, on
+all routes and on routes of three or more banks, that go to a new pair. The same for the whole Swift file: a
+larger file has seen more pairs before July, so its share is lower than a sample's, and a generated file of one
+million payments is compared with a sample of one million. Writes counts and shares only.
 """
 import json
 import sys
@@ -39,6 +41,11 @@ if __name__ == "__main__":
     swift, output, *generated = sys.argv[1:]
     con = duckdb.connect()
     result = {"cut_epoch_seconds": CUT, "Swift sample": {}}
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE whole AS
+                    SELECT left(BIC8_PATH, 8) s, right(BIC8_PATH, 8) r, EPOCH_SECONDS t, PARTICIPANT_COUNT pc
+                    FROM read_parquet('{swift}')""")
+    result["Swift file"] = {"all": count(con, "whole")}
+    con.execute("DROP TABLE whole")
     for item in generated:
         label, path = item.split("=", 1)
         name, seed = label.rsplit(":", 1)

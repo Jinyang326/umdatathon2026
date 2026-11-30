@@ -28,9 +28,13 @@ target improves and no other check gets worse by more than the distance between 
 then passes the package checks: at most 5 MB, run time, no record equal to a Swift record, unit tests, same
 bytes in the judging image.
 
-1. **Longer bank-pair list.** The package uses 5,202 sending banks where a Swift sample has 6,894, because the
-   route list was cut to 128,000 entries. The ZIP has 0.74 MB free. Target: sending banks, ORDERING_BIC8, bank
-   pair by code, payments per bank pair. Low risk: the same mechanism with more entries.
+1. **Longer bank-pair list, and known pairs of every route length.** The package uses 5,202 sending banks where
+   a Swift sample has 6,894, because the route list was cut to 128,000 entries. The ZIP has 0.74 MB free. Target:
+   sending banks, ORDERING_BIC8, bank pair by code, payments per bank pair. Low risk: the same mechanism with more
+   entries. In the same item: the new-pair step treats as known only the listed pairs with three or more banks
+   ([`endpoint_novelty.py`](../endpoint_novelty.py)), so a pair it draws as new can already be a listed two-bank
+   pair. Test the known set built from every listed pair on its own, then together with the longer list, because
+   a longer list changes that set.
 2. **Sender accounts by rank.** The package has 182,864 sender accounts where a Swift sample has 150,891, so each
    sends too rarely. At the second workshop the organisers named the activity of accounts ranked from most to
    least active as a scored item. Target: payment share by sender account rank (0.159 now), payments per sender
@@ -41,10 +45,13 @@ bytes in the judging image.
 4. **Six-digit account numbers.** [Check of 1 December](account_six_digit_numbers_check_20261201.md): in the file
    the numbers of busy accounts come from particular ranges and recur across banks; ours are spread evenly. First
    find the rule, then a small table. Our 70 checks do not see it and its weight on the leaderboard is unknown.
-   It is also a finding for the accounts slide of the pitch.
+   It is also a finding for the accounts slide of the pitch. Kept apart from item 2, so that a change in the
+   printed number can be checked for accounts merged or split by accident.
 5. **Receivers bank by bank.** The busiest receiver's share is right on average (17% against 18%) and wrong bank
    by bank (0.199). Fit the six receiver numbers on the file by bank size.
-6. **Share of new bank pairs.** 13.5% of July payments go to a new pair, against 22.0% in the file.
+6. **Share of new bank pairs.** 13.5% of July payments go to a new pair, against 22.0% in a Swift sample of one
+   million payments. The whole file is at 5.1%, because ten million payments have seen more pairs before July;
+   a generated file of one million payments is compared with the sample.
 
 Not planned: the currency rule (its card failed), durations under 25 seconds (0.11 points; the duration
 curves were fitted twice already), the mix of account formats that are not IBANs (0.13 points).

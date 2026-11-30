@@ -107,8 +107,13 @@ The scoring weights on slide 10 (65% feature distributions, 20% graph properties
 
 Changes against the pitch of 30 November: slide 3 shows the IBAN layout and the bank's main account format in the
 package; slide 5 adds the bank count (two banks plus each further bank with probability 0.37) and middle banks by
-how busy they are; slide 8 counts new pairs at every route length, where the file sends 22% of July payments to a
-new pair on short and long routes alike, and the package 13.5%; slides 9 to 11 carry the numbers of this package.
+how busy they are; slide 8 counts new pairs at every route length, where a Swift sample of one million payments sends
+22% of July payments to a new pair on short and long routes alike, and the package 13.5% (the whole file: 5.1%, because
+ten million payments have seen more pairs before July); slides 9 to 11 carry the numbers of this package.
+
+Figures that grow or shrink with the size of a file (new pairs, repeat payees, Theil's U given a bank, counts of banks
+and accounts) are quoted from a Swift sample of one million payments and named as such on the slides. The home-currency
+share on slides 1 and 9 is the July check in `outputs/final/results_ledger.json` (93.4% of 2,897,152 payments).
 
 Names on the slides since 1 December: the preliminary-round generator appears as "Preliminary generator, 761 MB" and,
 cut to fit the size limit before it wrote codes, accounts and text as the file does, as "Preliminary generator, 5 MB"
