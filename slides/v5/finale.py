@@ -98,8 +98,12 @@ def pct(value, places=1):
     return f"{value:.{places}f}%"
 
 
+WITH_NOTES = True  # the copy without backup slides carries no speaker notes
+
+
 def notes(slide, content):
-    slide.notes_slide.notes_text_frame.text = content
+    if WITH_NOTES:
+        slide.notes_slide.notes_text_frame.text = content
 
 
 def columns(slide, items, y=TOP, h=2.55, head=17, body=14):
@@ -575,4 +579,6 @@ def rule_map():
           "first-round tables are not in the 5 MB model.")
 
 
-SLIDES = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, remaining, references, rule_map, verification]
+TALK = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, remaining, references]
+BACKUP = [rule_map, verification]
+SLIDES = TALK + BACKUP

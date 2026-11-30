@@ -17,10 +17,10 @@ import final_round_numbers as FR
 
 GEN = P.GEN
 MODE = sys.argv[1] if len(sys.argv) > 1 else '20'
-assert MODE in ('20', '15', 'backup', 'finale')
+assert MODE in ('20', '15', 'backup', 'finale', 'finale12')
 SL.COMPACT = MODE == '15'
 # slide numbers named in the text
-NUM = {'20': {'rebuild': 15, 'limits': 16}, '15': {'rebuild': 11, 'limits': 12}, 'backup': {'rebuild': 15, 'limits': 16}, 'finale': {}}[MODE]
+NUM = {'20': {'rebuild': 15, 'limits': 16}, '15': {'rebuild': 11, 'limits': 12}, 'backup': {'rebuild': 15, 'limits': 16}, 'finale': {}, 'finale12': {}}[MODE]
 def pct(v): return PM.pct(v)
 
 def chips_strip(items):
@@ -688,9 +688,11 @@ DECKS = {'20': [s01, s02, s03, s04, parties_slide, party_details_slide, SL.routi
          '15': [s01, s03, s04, SL.routing_slide, SL.currency_slide, SL.amounts_slide, time_slide, SL.duration_slide, scams_slide, payment_errors_slide,
                 s16, s17, s_impl, s19, s20],
          'backup': [s02, parties_slide, party_details_slide, institutions_slide, s18, s20]}
-if MODE == 'finale':
-    from finale import SLIDES
-    DECKS['finale'] = SLIDES
+if MODE in ('finale', 'finale12'):
+    import finale
+    # 'finale12' is the talk alone: no backup slides and no speaker notes.
+    finale.WITH_NOTES = MODE == 'finale'
+    DECKS[MODE] = finale.SLIDES if MODE == 'finale' else finale.TALK
 ORDER = DECKS[MODE]
 assert set(DECKS['20']) == set(DECKS['15']) | set(DECKS['backup']), 'the short deck and the backup slides must hold every slide of the long deck'
 for name, nums in (('20', NUM), ('15', NUM)):
@@ -703,5 +705,5 @@ cp = prs.core_properties; cp.title = 'UMDAC Datathon 2026, Swift payments: slide
 cp.subject = 'Reconstructed business rules of the provided payment file'; cp.keywords = ''; cp.comments = ''; cp.last_modified_by = 'Team PEARSEN'
 if PROBLEMS: print('PROBLEMS:', *PROBLEMS, sep='\n  ')
 OUT = Path(__file__).resolve().parent / 'out'; OUT.mkdir(exist_ok=True)
-dest = OUT / {'20': 'UMDAC_2026_PEARSEN_slides_v5.pptx', '15': 'UMDAC_2026_PEARSEN_slides_v5_15.pptx', 'backup': 'UMDAC_2026_PEARSEN_slides_v5_backup.pptx', 'finale': 'UMDAC_2026_PEARSEN_final_pitch.pptx'}[MODE]
+dest = OUT / {'20': 'UMDAC_2026_PEARSEN_slides_v5.pptx', '15': 'UMDAC_2026_PEARSEN_slides_v5_15.pptx', 'backup': 'UMDAC_2026_PEARSEN_slides_v5_backup.pptx', 'finale': 'UMDAC_2026_PEARSEN_final_pitch.pptx', 'finale12': 'UMDAC_2026_PEARSEN_final_pitch_12.pptx'}[MODE]
 prs.save(dest); print(dest, len(prs.slides), 'slides')
