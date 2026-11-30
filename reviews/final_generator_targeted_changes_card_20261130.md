@@ -99,3 +99,20 @@ per account. Banks without a fitted format keep the current draw. Run on top of 
 
 Pass: on every seed "length of other account formats" falls by at least half for both roles, "account kind"
 does not get worse, and the IBAN share stays within 0.01 of the file.
+
+## Addendum B2 (written after run B, before runs B2a and B2b)
+
+Run B passed its own checks but failed the general rule: graph shape got worse by 0.0028 to 0.0040 (limit
+0.003) and TOTAL_DURATION by about 0.03. Two causes, each with its own fix:
+- The new-pair step fires on payments with three or more banks. With the bank count drawn on its own, it now
+  fires on a different set of payments (37% of every pair, not the payments drawn from catalogue entries of
+  three or more banks), and receiving banks per sending bank got worse (0.0958 to 0.1167).
+  B2a: the new-pair step keeps its eligibility from the catalogue entry that was drawn; the bank count is redrawn
+  after it.
+- The duration curves were fitted on the durations the old route draw produced. With middle banks spread as in the
+  file, the durations before calibration change. B2b: B2a with the duration curves fitted again, the same way as
+  run E of the refinement card (four runs without the calibration, seeds 11 to 14, then
+  `scripts/fit_duration_calibration.py`, calibration database
+  `Datathon-generation-20261116/calibration/source_profiles.duckdb`).
+
+Pass for B2b: the pass rule of card B, and the general rule.
