@@ -99,5 +99,30 @@
    }
   }
  },
- "older_faker_release": "not measured for this package; for the package before (7a9fa966) Faker 40.54.0 changed party text in 827 of one million payments and nothing else"
+ "older_faker_release": {
+  "compared": "the Mac output (Faker 40.54.0) against the judging image output (Faker 40.63.0), row by row, seed 2026",
+  "rows": 1000000,
+  "rows_that_differ": 843,
+  "rows_that_differ_by_column": {
+   "ORDERING_DETAILS": 295,
+   "ORDERING_TOKENS": 294,
+   "BENEFICIARY_DETAILS": 548,
+   "BENEFICIARY_TOKENS": 548
+  },
+  "rows_that_differ_in_other_columns": 0,
+  "how": "scripts/package_run_report.py compare, 1 December 2026"
+ },
+ "mac": {
+  "machine": "Apple M4 laptop, run outside a container",
+  "libraries": {
+   "Python": "3.14.0rc2",
+   "NumPy": "2.3.3",
+   "pandas": "2.3.2",
+   "Faker": "40.54.0",
+   "AnyAscii": "0.3.3",
+   "Pycountry": "26.2.16"
+  },
+  "seconds_seed_2026": 40.4,
+  "output_sha256_seed_2026": "a6fc76542e2ff89a4607dc6a78b99661038f857dd4310cd1cb7460b3b9cfb526"
+ }
 }

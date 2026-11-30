@@ -73,7 +73,7 @@ brackets). The handbook itself is not stored in this repository.
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (SHA-256 beginning `215e7f8f` since 1 December 2026; the live pitch still describes `7a9fa966`). Its `main.py`
+  (SHA-256 beginning `215e7f8f` since 1 December 2026; the pitch describes this package). Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
   account format per bank, zero-padded account digits, the bank count by one probability, middle banks by how busy

@@ -1,0 +1,384 @@
+{
+  "reference_seed": 2026,
+  "source_variation": {
+    "jensen_shannon": {
+      "currency": 0.007550195704912141,
+      "amount_band": 0.0030382742324126136,
+      "duration_band": 0.0010908321873429143,
+      "sender_country": 0.008971921311348137,
+      "receiver_country": 0.008353560657778232,
+      "route_sender_country": 0.008961425613981699,
+      "route_receiver_country": 0.008456044194049522,
+      "payment_type": 0.002380260357105012,
+      "route_length": 0.0019441823042581558,
+      "conversions": 0.0017606385078138313,
+      "continuity": 0.00074806180021884,
+      "sender_type": 0.0007143833060173519,
+      "receiver_type": 4.032186396432563e-05,
+      "anomaly": 0.0007738361495918084,
+      "utc_hour": 0.0027152843341127896,
+      "calendar_day": 0.005431787793259144,
+      "ORDERING_DETAILS_characters": 0.008255728420636313,
+      "ORDERING_DETAILS_lines": 0.0017214323621394805,
+      "ORDERING_DETAILS_digits": 0.003624003076829653,
+      "ORDERING_DETAILS_empty": 0.0,
+      "ORDERING_TOKENS_characters": 0.01014219544849171,
+      "ORDERING_TOKENS_lines": 0.000788370903344834,
+      "ORDERING_TOKENS_digits": 0.0037634354421512764,
+      "ORDERING_TOKENS_empty": 0.0,
+      "BENEFICIARY_DETAILS_characters": 0.00736569995246035,
+      "BENEFICIARY_DETAILS_lines": 0.0012099290358786616,
+      "BENEFICIARY_DETAILS_digits": 0.003412020694244472,
+      "BENEFICIARY_DETAILS_empty": 0.0,
+      "BENEFICIARY_TOKENS_characters": 0.0097938397545462,
+      "BENEFICIARY_TOKENS_lines": 0.0006058146637508445,
+      "BENEFICIARY_TOKENS_digits": 0.004209205303826228,
+      "BENEFICIARY_TOKENS_empty": 0.0,
+      "endpoint_pair_frequency": 0.0021085219289845754,
+      "endpoint_sender_degree": 0.014806363468973256,
+      "corridor": 0.08321447913001982,
+      "route_profile": 0.01552094247697323
+    },
+    "theil_u": {
+      "sender_type|amount_band": {
+        "reference": 0.09420191600682301,
+        "comparison": 0.0951488107444296,
+        "absolute_gap": 0.0009468947376065906
+      },
+      "amount_band|sender_type": {
+        "reference": 0.0218064565618711,
+        "comparison": 0.02197087666589797,
+        "absolute_gap": 0.0001644201040268689
+      },
+      "receiver_type|amount_band": {
+        "reference": 0.10881773706820998,
+        "comparison": 0.10872036481793546,
+        "absolute_gap": 9.737225027452168e-05
+      },
+      "amount_band|receiver_type": {
+        "reference": 0.02922605143140454,
+        "comparison": 0.029176239761274092,
+        "absolute_gap": 4.981167013044796e-05
+      },
+      "sender_country|amount_band": {
+        "reference": 0.01940322115559259,
+        "comparison": 0.01928663129812581,
+        "absolute_gap": 0.00011658985746677841
+      },
+      "amount_band|sender_country": {
+        "reference": 0.032616888166013026,
+        "comparison": 0.03238566088270393,
+        "absolute_gap": 0.00023122728330909892
+      },
+      "sender_country|utc_hour": {
+        "reference": 0.03568219659613979,
+        "comparison": 0.03582121941474989,
+        "absolute_gap": 0.0001390228186100989
+      },
+      "utc_hour|sender_country": {
+        "reference": 0.042716713075887966,
+        "comparison": 0.04286725857020105,
+        "absolute_gap": 0.00015054549431308545
+      },
+      "route_sender_country|currency": {
+        "reference": 0.657352749423942,
+        "comparison": 0.6573658578304225,
+        "absolute_gap": 1.3108406480499823e-05
+      },
+      "currency|route_sender_country": {
+        "reference": 0.8878572824203858,
+        "comparison": 0.8876036428930555,
+        "absolute_gap": 0.00025363952733026274
+      },
+      "route_receiver_country|currency": {
+        "reference": 0.026956884589431938,
+        "comparison": 0.02702022515925956,
+        "absolute_gap": 6.334056982762112e-05
+      },
+      "currency|route_receiver_country": {
+        "reference": 0.034681246035630976,
+        "comparison": 0.03474424306944294,
+        "absolute_gap": 6.299703381196231e-05
+      },
+      "route_length|duration_band": {
+        "reference": 0.0412200257829024,
+        "comparison": 0.04173256734140547,
+        "absolute_gap": 0.0005125415585030685
+      },
+      "duration_band|route_length": {
+        "reference": 0.024437803434633965,
+        "comparison": 0.02475151224086294,
+        "absolute_gap": 0.0003137088062289753
+      },
+      "route_length|payment_type": {
+        "reference": 0.6326210000583787,
+        "comparison": 0.6324440023968745,
+        "absolute_gap": 0.00017699766150425233
+      },
+      "payment_type|route_length": {
+        "reference": 0.8362971147636862,
+        "comparison": 0.8338795773126556,
+        "absolute_gap": 0.0024175374510305714
+      },
+      "route_length|conversions": {
+        "reference": 0.6177750803177602,
+        "comparison": 0.6189502196274741,
+        "absolute_gap": 0.001175139309713913
+      },
+      "conversions|route_length": {
+        "reference": 0.5350897192158621,
+        "comparison": 0.5357208098438409,
+        "absolute_gap": 0.0006310906279787254
+      },
+      "payment_type|duration_band": {
+        "reference": 0.04306836717091502,
+        "comparison": 0.04345222047056689,
+        "absolute_gap": 0.00038385329965186926
+      },
+      "duration_band|payment_type": {
+        "reference": 0.019315027060619733,
+        "comparison": 0.019545975521173084,
+        "absolute_gap": 0.00023094846055335058
+      },
+      "sender_type|anomaly": {
+        "reference": 0.0008291502632402106,
+        "comparison": 0.0008525073105610679,
+        "absolute_gap": 2.3357047320857302e-05
+      },
+      "anomaly|sender_type": {
+        "reference": 0.06022465548173465,
+        "comparison": 0.0629602438770926,
+        "absolute_gap": 0.0027355883953579588
+      },
+      "receiver_type|anomaly": {
+        "reference": 1.1164262008140536e-05,
+        "comparison": 5.5520784348089e-06,
+        "absolute_gap": 5.612183573331636e-06
+      },
+      "anomaly|receiver_type": {
+        "reference": 0.0009408409048954373,
+        "comparison": 0.0004765388132877645,
+        "absolute_gap": 0.0004643020916076728
+      }
+    },
+    "reference": {
+      "prior_long_route_rows": 260798,
+      "july_long_route_rows": 106458,
+      "endpoint_pairs": 165213,
+      "july_new_pairs": 34727,
+      "july_new_singletons": 32332,
+      "rows": 1000000,
+      "min_epoch": 1682861811,
+      "max_epoch": 1690779397,
+      "invalid_rows": 0,
+      "receiver_top_one": 0.18103742876177523,
+      "receiver_top_ten": 0.47526553606009037,
+      "sender_payee_repeat_share": 0.08267258549449942
+    },
+    "comparison": {
+      "prior_long_route_rows": 261210,
+      "july_long_route_rows": 106340,
+      "endpoint_pairs": 165286,
+      "july_new_pairs": 34812,
+      "july_new_singletons": 32358,
+      "rows": 1000000,
+      "min_epoch": 1682857543,
+      "max_epoch": 1690788899,
+      "invalid_rows": 0,
+      "receiver_top_one": 0.18018625761947263,
+      "receiver_top_ten": 0.4745625505946821,
+      "sender_payee_repeat_share": 0.08304100850336606
+    }
+  },
+  "generated_fidelity": {
+    "jensen_shannon": {
+      "currency": 0.01321636553043812,
+      "amount_band": 0.0070136266364865685,
+      "duration_band": 0.02958104046284065,
+      "sender_country": 0.01650937247795654,
+      "receiver_country": 0.01825955352022121,
+      "route_sender_country": 0.016213735281938993,
+      "route_receiver_country": 0.0179249803279674,
+      "payment_type": 0.003959273486634691,
+      "route_length": 0.002529976656596921,
+      "conversions": 0.001496021201436555,
+      "continuity": 0.0009014418754111178,
+      "sender_type": 7.160790489926956e-05,
+      "receiver_type": 0.000899697854663605,
+      "anomaly": 0.0009901627281410457,
+      "utc_hour": 0.004016437843750036,
+      "calendar_day": 0.005562694435120433,
+      "ORDERING_DETAILS_characters": 0.20020058678298974,
+      "ORDERING_DETAILS_lines": 0.04658528143263912,
+      "ORDERING_DETAILS_digits": 0.1342512224777167,
+      "ORDERING_DETAILS_empty": 0.0,
+      "ORDERING_TOKENS_characters": 0.20944175188010858,
+      "ORDERING_TOKENS_lines": 0.052360103731548806,
+      "ORDERING_TOKENS_digits": 0.15736847961454,
+      "ORDERING_TOKENS_empty": 0.0,
+      "BENEFICIARY_DETAILS_characters": 0.1553125923100109,
+      "BENEFICIARY_DETAILS_lines": 0.06882284463927646,
+      "BENEFICIARY_DETAILS_digits": 0.10820936764508268,
+      "BENEFICIARY_DETAILS_empty": 0.0,
+      "BENEFICIARY_TOKENS_characters": 0.19441061617520938,
+      "BENEFICIARY_TOKENS_lines": 0.068782737262223,
+      "BENEFICIARY_TOKENS_digits": 0.1536185574095311,
+      "BENEFICIARY_TOKENS_empty": 0.0,
+      "endpoint_pair_frequency": 0.1828925628908597,
+      "endpoint_sender_degree": 0.0922378717296038,
+      "corridor": 0.14690904500917737,
+      "route_profile": 0.038914313945901384
+    },
+    "theil_u": {
+      "sender_type|amount_band": {
+        "reference": 0.09420191600682301,
+        "comparison": 0.09240888141918657,
+        "absolute_gap": 0.0017930345876364384
+      },
+      "amount_band|sender_type": {
+        "reference": 0.0218064565618711,
+        "comparison": 0.02133655973321413,
+        "absolute_gap": 0.00046989682865697033
+      },
+      "receiver_type|amount_band": {
+        "reference": 0.10881773706820998,
+        "comparison": 0.11009166771927673,
+        "absolute_gap": 0.0012739306510667486
+      },
+      "amount_band|receiver_type": {
+        "reference": 0.02922605143140454,
+        "comparison": 0.029454824853224395,
+        "absolute_gap": 0.0002287734218198549
+      },
+      "sender_country|amount_band": {
+        "reference": 0.01940322115559259,
+        "comparison": 0.019285855425156713,
+        "absolute_gap": 0.0001173657304358762
+      },
+      "amount_band|sender_country": {
+        "reference": 0.032616888166013026,
+        "comparison": 0.03231928598194452,
+        "absolute_gap": 0.00029760218406850447
+      },
+      "sender_country|utc_hour": {
+        "reference": 0.03568219659613979,
+        "comparison": 0.03566074275230771,
+        "absolute_gap": 2.1453843832078268e-05
+      },
+      "utc_hour|sender_country": {
+        "reference": 0.042716713075887966,
+        "comparison": 0.04267492031280439,
+        "absolute_gap": 4.1792763083574325e-05
+      },
+      "route_sender_country|currency": {
+        "reference": 0.657352749423942,
+        "comparison": 0.6564283667134964,
+        "absolute_gap": 0.0009243827104455926
+      },
+      "currency|route_sender_country": {
+        "reference": 0.8878572824203858,
+        "comparison": 0.8839546087545259,
+        "absolute_gap": 0.003902673665859835
+      },
+      "route_receiver_country|currency": {
+        "reference": 0.026956884589431938,
+        "comparison": 0.03258803459930011,
+        "absolute_gap": 0.005631150009868174
+      },
+      "currency|route_receiver_country": {
+        "reference": 0.034681246035630976,
+        "comparison": 0.04174238573051061,
+        "absolute_gap": 0.007061139694879634
+      },
+      "route_length|duration_band": {
+        "reference": 0.0412200257829024,
+        "comparison": 0.04349334093885272,
+        "absolute_gap": 0.00227331515595032
+      },
+      "duration_band|route_length": {
+        "reference": 0.024437803434633965,
+        "comparison": 0.025928056758321397,
+        "absolute_gap": 0.0014902533236874314
+      },
+      "route_length|payment_type": {
+        "reference": 0.6326210000583787,
+        "comparison": 0.6329257709111802,
+        "absolute_gap": 0.00030477085280145033
+      },
+      "payment_type|route_length": {
+        "reference": 0.8362971147636862,
+        "comparison": 0.8403248367227137,
+        "absolute_gap": 0.004027721959027564
+      },
+      "route_length|conversions": {
+        "reference": 0.6177750803177602,
+        "comparison": 0.6174733703248875,
+        "absolute_gap": 0.00030170999287271183
+      },
+      "conversions|route_length": {
+        "reference": 0.5350897192158621,
+        "comparison": 0.5345336387082902,
+        "absolute_gap": 0.0005560805075719433
+      },
+      "payment_type|duration_band": {
+        "reference": 0.04306836717091502,
+        "comparison": 0.04533635358037024,
+        "absolute_gap": 0.0022679864094552193
+      },
+      "duration_band|payment_type": {
+        "reference": 0.019315027060619733,
+        "comparison": 0.020356324515401633,
+        "absolute_gap": 0.0010412974547818997
+      },
+      "sender_type|anomaly": {
+        "reference": 0.0008291502632402106,
+        "comparison": 0.0007667611190920214,
+        "absolute_gap": 6.23891441481892e-05
+      },
+      "anomaly|sender_type": {
+        "reference": 0.06022465548173465,
+        "comparison": 0.05709451287607434,
+        "absolute_gap": 0.003130142605660309
+      },
+      "receiver_type|anomaly": {
+        "reference": 1.1164262008140536e-05,
+        "comparison": 1.4490219838503413e-05,
+        "absolute_gap": 3.325957830362877e-06
+      },
+      "anomaly|receiver_type": {
+        "reference": 0.0009408409048954373,
+        "comparison": 0.001250260685993335,
+        "absolute_gap": 0.00030941978109789775
+      }
+    },
+    "reference": {
+      "prior_long_route_rows": 260798,
+      "july_long_route_rows": 106458,
+      "endpoint_pairs": 165213,
+      "july_new_pairs": 34727,
+      "july_new_singletons": 32332,
+      "rows": 1000000,
+      "min_epoch": 1682861811,
+      "max_epoch": 1690779397,
+      "invalid_rows": 0,
+      "receiver_top_one": 0.18103742876177523,
+      "receiver_top_ten": 0.47526553606009037,
+      "sender_payee_repeat_share": 0.08267258549449942
+    },
+    "comparison": {
+      "prior_long_route_rows": 260247,
+      "july_long_route_rows": 106644,
+      "endpoint_pairs": 125652,
+      "july_new_pairs": 20138,
+      "july_new_singletons": 18172,
+      "rows": 1000000,
+      "min_epoch": 1682853746,
+      "max_epoch": 1690847862,
+      "invalid_rows": 0,
+      "receiver_top_one": 0.1713781772494443,
+      "receiver_top_ten": 0.4861277941156167,
+      "sender_payee_repeat_share": 0.03700175344130113
+    }
+  },
+  "source_record_overlaps": 0
+}
