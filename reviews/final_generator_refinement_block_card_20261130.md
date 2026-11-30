@@ -80,3 +80,23 @@ and 43 for recalls; the three scam types are slower (434 to 1,051 seconds), as t
 D is kept over C if Theil's U of `ANOMALY_TYPE` given the duration band moves back towards the Swift value and the
 mean over all 70 features does not rise against C. Payments of one duplicate or romance group keep equal durations,
 because the calibration is the same function of the duration for a given route length.
+
+## Added after run D, before run E
+
+Runs A to D leave `TOTAL_DURATION` at 0.0791 (floor 0.0034). The calibration curves in the model were fitted in
+the first round against the durations of that round's parent model. The size reduction then kept the fixed delays
+only for the bank pairs left in the route catalogue, so the 5 MB model starts from other durations than the curves
+expect.
+
+| Run | Duration calibration | Amount refinement |
+|---|---|---|
+| E | on for every payment, with curves fitted again for the 5 MB model | on |
+
+The new curves are fitted exactly as in the first round (`payment_fidelity.duration_quantiles` and `fit_curves`):
+1,001 quantiles of the duration by number of banks, unlabelled payments before July, Swift file against the
+model's own uncalibrated output. The uncalibrated output is 4,000,000 rows from seeds 11 to 14, which are not the
+seeds used for scoring. The table replaces the old one; the size of the package must stay within 5 MB.
+
+E is kept over D if the distance of `TOTAL_DURATION` falls, the mean over all 70 features does not rise and the mean
+gap of Theil's U does not rise. July is not used for the fit, so the score against the whole file also checks the
+curves on a month they did not see.
