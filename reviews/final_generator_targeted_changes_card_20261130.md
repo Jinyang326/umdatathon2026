@@ -134,3 +134,20 @@ they were. Run on top of the best of A2 and B2b that pass.
 
 Pass: on every seed the gap of Theil's U of CURRENCY_CODE given ORDERING_BIC8 falls by at least half, the
 CURRENCY_CODE distribution does not get worse by more than 0.002, and the general rule holds.
+
+## Addendum B3 (written after runs B2a and B2b, before run B3)
+
+B2b passes every check of card B and the general rule except one: TRANSACTION_TYPE_CODE got worse by 0.0032 to
+0.0039 (limit 0.003; base 0.0029 to 0.0032, B2b 0.0064 to 0.0068). With the bank count drawn on its own, more end
+pairs have three or more banks but no stored payment type, and they take one share of Covered for all banks.
+
+Finding (whole Swift file, payments with three or more banks): every bank pair keeps one payment type (all 322,631
+pairs seen twice or more); the first bank removes 37.6% of the type's uncertainty (0.3% on shuffled data) and the
+bank count none; 30% of sending banks have no Covered pair. Share of Covered pairs by the first bank's share of
+Covered payments: none 0.0%, under 5% 1.5%, 5 to 20% 3.3%, 20 to 50% 16.4%, 50% or more 26.7%.
+
+Change: a pair without a stored type is Covered with its first bank's share of Covered pairs (fitted on the whole
+file), fixed per pair as before. Run on top of B2b.
+
+Pass: TRANSACTION_TYPE_CODE within 0.003 of the base on every seed, the gap of Theil's U of TRANSACTION_TYPE_CODE
+given ORDERING_BIC8 does not grow, and the general rule.
