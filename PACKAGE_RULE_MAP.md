@@ -1,13 +1,13 @@
 # Business-rule map of the submitted package
 
-What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `7a9fa966`, 4,840,972 bytes, 15 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 20,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
+What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `215e7f8f`, 4,257,210 bytes, 15 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 20,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
 
 ## Summary
 
 - **20 of the 21 numbered rules act in the package.** Replaced: R022.
-- **8 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
-- **13 first-round tables are off**: they did not fit in 5 MB. In the package: 7. Replaced: 1.
-- **5 entries run on smaller tables** than in the first round.
+- **14 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
+- **13 first-round tables are off**: they did not fit in 5 MB. In the package: 6. Replaced: 2.
+- **3 entries run on smaller tables** than in the first round.
 
 ## How a payment is built
 
@@ -15,7 +15,7 @@ What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes
 flowchart TB
   subgraph G0["Route and customers"]
     direction LR
-    S1["1 · Route<br/>3 in the package, 1 off"]
+    S1["1 · Route<br/>4 in the package, 1 off"]
     S2["2 · Customer banks<br/>2 in the package, 1 off"]
     S3["3 · Customer types<br/>1 in the package"]
     S1 --> S2 --> S3
@@ -34,8 +34,8 @@ flowchart TB
     S9["9 · Hidden route parts<br/>1 in the package"]
     S10["10 · Anomalies<br/>5 in the package, 2 off"]
     S11["11 · Receiver's country<br/>1 in the package, 2 off"]
-    S12["12 · Route fields<br/>3 in the package"]
-    S13["13 · Party details<br/>5 in the package, 1 off"]
+    S12["12 · Route fields<br/>4 in the package"]
+    S13["13 · Party details<br/>8 in the package, 1 off"]
     S9 --> S10 --> S11 --> S12 --> S13
   end
   G0 --> G1
@@ -48,8 +48,10 @@ Sets: the first and last bank, the number of banks and the banks in between.
 
 | Rule | In plain words | Kind | Numbers from | In the package | Tables and code |
 |---|---|---|---|---|---|
-|  | Routes seen before July: first bank, last bank and number of banks | First-round table | before July | In the package; 128,000 weighted draws of the route catalogue stand for the whole catalogue | `endpoint_p`, `endpoint_a`, `endpoint_b`, `endpoint_pc` |
-|  | Banks in between, drawn bank by bank from the next-bank steps | First-round table | before July | In the package; at most 9 next banks kept for each bank | `middle_v4` |
+|  | Routes seen before July: the first and the last bank | First-round table | before July | In the package; 128,000 weighted draws of the route catalogue stand for the whole catalogue | `endpoint_p`, `endpoint_a`, `endpoint_b`, `endpoint_pc` |
+|  | Banks in between, drawn bank by bank from the next-bank steps | First-round table | before July | Replaced: each middle bank is drawn by how busy it is as a middle bank | `middle_v4` |
+|  | The number of banks is two plus further banks, each added with probability 0.368, whatever the end banks | Final round | whole file | In the package | `route_rule` |
+|  | Each middle bank is drawn on its own by how busy the bank is as a middle bank | Final round | whole file | In the package | `middle_weights` |
 |  | New bank pairs: part of the payments draw an unused pair in the same country corridor, ending at banks by how much they receive; pairs used once are drawn apart from pairs that recur | Final round | before July | In the package | `endpoint_novelty`, `endpoint_novelty.by_popularity`; calls `replace` |
 |  | Three-bank routes drawn as whole routes | First-round table | before July | Off: table left out of the 5 MB model (119.4 MB in the first-round model) | `three_bank_tables` |
 
@@ -167,7 +169,8 @@ Sets: payment type, number of conversions, flag and bank count.
 
 | Rule | In plain words | Kind | Numbers from | In the package | Tables and code |
 |---|---|---|---|---|---|
-| R003 | With three or more banks, the first and the last bank together decide Covered or Indirect | First-round rule | before July | In the package; pair types kept for the bank pairs left in the route catalogue; other pairs draw from the Covered share | `pair_type_keys`, `pair_type_values`, `pcovered` |
+| R003 | With three or more banks, the first and the last bank together decide Covered or Indirect | First-round rule | before July | In the package; pair types kept for the bank pairs left in the route catalogue; other pairs draw from their first bank's Covered share | `pair_type_keys`, `pair_type_values`, `pcovered` |
+|  | A bank pair without a stored type is Covered with its first bank's share of Covered pairs | Final round | whole file | In the package | `covered_pair_share` |
 | R004 | The number of conversions is the number of currency-zone changes along the route | First-round rule | exact | In the package | `zones` |
 | R011 | The bank count and the flag follow from the hidden parts | First-round rule | exact | In the package | `gap_prob` |
 
@@ -178,7 +181,10 @@ Sets: bank codes, accounts, names and addresses as the file writes them.
 | Rule | In plain words | Kind | Numbers from | In the package | Tables and code |
 |---|---|---|---|---|---|
 |  | Bank codes of the Swift file: four digits, the country and two characters | Final round | before July | In the package | `bank_codes` |
-| R009 | Accounts follow the masked account formats of the file | First-round rule | before July | In the package; formats kept up to 98.5% of accounts, by role, customer type and the bank's country | `account_formats`, `format_catalog`; calls `account_representations` |
+| R009 | Accounts follow the masked account formats of the file | First-round rule | before July | In the package | `account_formats`, `format_catalog`; calls `account_representations` |
+|  | Every bank writes all its accounts in one format: IBAN, or one masked format, the same for senders and receivers | Final round | whole file | In the package | `bank_format`, `bank_second_format`, `bank_second_format_share`; calls `account_representations` |
+|  | An IBAN is the country, two check digits, the bank's four digits, eight zeros and six digits | Final round | whole file | In the package | `iban_bank_body` |
+|  | The digits of an account are one six-digit number, padded with zeros on the left; IBAN check digits run from 00 to 96 | Final round | whole file | In the package | `account_serial_digits` |
 |  | Every account starts with _FAKE_ | Final round | whole file | In the package | `swift_account_prefix` |
 | R010 | Numbered name and address lines break after 33 characters; running text is cut every 35 | First-round rule | whole file | In the package | `party_text`; calls `render` |
 |  | Party text in the layouts of the file: uppercase, 1,200 layouts per party type, Faker names and places of the party's country | Final round | whole file | In the package | `party_text`; calls `render`, `build_pool` |

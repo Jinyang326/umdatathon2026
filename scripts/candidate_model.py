@@ -41,7 +41,9 @@ def route_rule(model, source):
             weights[index[code]] = count
         else:
             outside += count
-    model["route_rule"] = {"further_bank_probability": float(probability), "most_banks": int(most),
+    # The new-pair step keeps its eligibility from the catalogue entry drawn (card addendum B2: without this,
+    # graph shape got worse).
+    model["route_rule"] = {"further_bank_probability": float(probability), "most_banks": int(most), "novelty_by_catalogue_length": True,
                            "fit": {"payments": int(rows), "mean_banks": float(mean_banks), "two_bank_share": float(two_bank_share),
                                    "middle_positions": int(sum(middle.values())), "middle_positions_at_banks_outside_the_model": int(outside),
                                    "banks_with_a_middle_weight": int((weights > 0).sum())}}

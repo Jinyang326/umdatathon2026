@@ -352,8 +352,8 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
                     six=mix64(ids[take]+np.uint64(role*7919+104729))%np.uint64(10**6)
                     body=np.array([b[:4]+d+'00000000'+f'{int(s):06d}' for b,d,s in zip(body,bank_digits,six)],dtype=object)
                     if model.get('account_serial_digits'):
-                        # The file's check digits run from 02 to 98, as real IBAN check digits do.
-                        check=2+mix64(ids[take]+np.uint64(role*7919+204731))%np.uint64(97)
+                        # The file's check digits take the 97 values from 00 to 96, about equally often.
+                        check=mix64(ids[take]+np.uint64(role*7919+204731))%np.uint64(97)
                         body=np.array([b[:2]+f'{int(k):02d}'+b[4:] for b,k in zip(body,check)],dtype=object)
                 if multibank is not None:
                     shared=multibank[take]

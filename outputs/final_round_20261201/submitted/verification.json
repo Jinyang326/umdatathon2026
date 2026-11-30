@@ -1,0 +1,89 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "215e7f8fa6b0aa0f3ef98a9980fffbe84b456be1a1ece14372f24d2039fae263",
+ "uncompressed_bytes": 4257210,
+ "zip_bytes": 1800919,
+ "files": 15,
+ "limit_bytes": 5000000,
+ "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
+ "rules_added": [
+  "IBAN body: bank's four digits, eight zeros, six digits (A1)",
+  "one account format per bank (A2)",
+  "account digits one zero-padded six-digit number; IBAN check digits 00 to 96 (A3, A3b)",
+  "bank count two plus further banks with probability 0.3677 (B)",
+  "middle banks drawn by how busy they are (B)",
+  "new-pair step keeps its catalogue eligibility (B2a)",
+  "duration curves fitted again (B2b)",
+  "pairs without a stored type use their first bank's Covered share (B3)"
+ ],
+ "card": "reviews/final_generator_targeted_changes_card_20261130.md",
+ "results": "reviews/final_generator_targeted_changes_results_20261201.md",
+ "rows": 1000000,
+ "columns": 20,
+ "output_sha256": {
+  "2026": "57cd6ce719c299b07891c9c9fa69a8a4a1e3fe871c4d3550cee2b0c8ba17a414",
+  "7": "908e69c19a646b2edd62438767f8944eec4339c5d5b63d5cd81254684a5ab472",
+  "42": "1c4e3aa3597b1fb5ec6efb16261648275b42a0004b2a32fdf46854c98583ced0"
+ },
+ "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+ "added_with_pip": {
+  "AnyAscii": "0.3.3",
+  "Faker": "40.63.0",
+  "Geopandas": "1.2.0",
+  "Polars": "2.2.0",
+  "Pycountry": "26.2.16"
+ },
+ "image_libraries": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1"
+ },
+ "network": "none",
+ "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+ "seconds_in_image": {
+  "2026": 45.7,
+  "five runs together (seeds 2026, 7, 42 and two more ways of calling seed 2026)": 228
+ },
+ "limit_seconds": 3600,
+ "entry_points": {
+  "checked": "in the judging image, network off, seed 2026, 1 December 2026",
+  "python main.py, run from another folder": {
+   "exit": 0,
+   "output_sha256": "57cd6ce719c299b07891c9c9fa69a8a4a1e3fe871c4d3550cee2b0c8ba17a414"
+  },
+  "import main; main.__main__()": {
+   "exit": 0,
+   "output_sha256": "57cd6ce719c299b07891c9c9fa69a8a4a1e3fe871c4d3550cee2b0c8ba17a414"
+  },
+  "import main; main.main()": {
+   "exit": 0,
+   "output_sha256": "57cd6ce719c299b07891c9c9fa69a8a4a1e3fe871c4d3550cee2b0c8ba17a414"
+  }
+ },
+ "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5 (Faker 40.63.0): same output bytes for seeds 2026, 7 and 42",
+ "records_equal_to_a_swift_record": {
+  "swift_records_compared": 10000000,
+  "by_digest_of_20_fields": {
+   "2026": 0,
+   "7": 0,
+   "42": 0
+  },
+  "distinct_records_in_each_output": {
+   "2026": 1000000,
+   "7": 1000000,
+   "42": 1000000
+  },
+  "how": "scripts/record_digests.py on the judging-image outputs and the Swift CSV"
+ },
+ "unit_tests": {
+  "passed": 95,
+  "python": "3.13.18",
+  "duckdb": "1.5.4"
+ },
+ "previous_package": {
+  "zip_sha256": "7a9fa9664b9f09c378353954d57cd0c59378ed0c0f8a958663c27068aeef6cd6",
+  "uncompressed_bytes": 4840972,
+  "files": 15
+ }
+}

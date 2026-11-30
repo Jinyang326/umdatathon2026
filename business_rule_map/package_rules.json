@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "7a9fa9664b9f09c378353954d57cd0c59378ed0c0f8a958663c27068aeef6cd6",
-    "uncompressed_bytes": 4840972,
+    "sha256": "215e7f8fa6b0aa0f3ef98a9980fffbe84b456be1a1ece14372f24d2039fae263",
+    "uncompressed_bytes": 4257210,
     "files": 15
   },
   "traced_rows": 20000,
@@ -12,12 +12,12 @@
       "R022"
     ],
     "numbered_rules_off": [],
-    "first_round_tables_on": 7,
+    "first_round_tables_on": 6,
     "first_round_tables_off": 13,
-    "first_round_tables_replaced": 1,
-    "final_round_additions_on": 8,
-    "final_round_additions": 8,
-    "reduced": 5,
+    "first_round_tables_replaced": 2,
+    "final_round_additions_on": 14,
+    "final_round_additions": 14,
+    "reduced": 3,
     "unreached": 0
   },
   "steps": [
@@ -136,7 +136,7 @@
     {
       "step": 1,
       "kind": "table",
-      "name": "Routes seen before July: first bank, last bank and number of banks",
+      "name": "Routes seen before July: the first and the last bank",
       "short": "Routes seen before July",
       "tables": [
         "endpoint_p",
@@ -161,6 +161,42 @@
       ],
       "fit": "before July",
       "reduced": "at most 9 next banks kept for each bank",
+      "replaced_by": [
+        "middle_weights"
+      ],
+      "replaced_note": "each middle bank is drawn by how busy it is as a middle bank",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "middle_weights"
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "The number of banks is two plus further banks, each added with probability 0.368, whatever the end banks",
+      "short": "Bank count by one probability",
+      "tables": [
+        "route_rule"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "Each middle bank is drawn on its own by how busy the bank is as a middle bank",
+      "short": "Middle banks by how busy they are",
+      "tables": [
+        "middle_weights"
+      ],
+      "fit": "whole file",
       "rule": "",
       "calls": [],
       "status": "on",
@@ -880,7 +916,21 @@
         "pcovered"
       ],
       "fit": "before July",
-      "reduced": "pair types kept for the bank pairs left in the route catalogue; other pairs draw from the Covered share",
+      "reduced": "pair types kept for the bank pairs left in the route catalogue; other pairs draw from their first bank's Covered share",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 12,
+      "kind": "final",
+      "name": "A bank pair without a stored type is Covered with its first bank's share of Covered pairs",
+      "short": "Covered share of the first bank",
+      "tables": [
+        "covered_pair_share"
+      ],
+      "fit": "whole file",
+      "rule": "",
       "calls": [],
       "status": "on",
       "evidence": {}
@@ -941,7 +991,52 @@
         "generation_refinements.py:account_representations"
       ],
       "fit": "before July",
-      "reduced": "formats kept up to 98.5% of accounts, by role, customer type and the bank's country",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Every bank writes all its accounts in one format: IBAN, or one masked format, the same for senders and receivers",
+      "short": "One account format per bank",
+      "tables": [
+        "bank_format",
+        "bank_second_format",
+        "bank_second_format_share"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "An IBAN is the country, two check digits, the bank's four digits, eight zeros and six digits",
+      "short": "IBAN body with the bank's digits",
+      "tables": [
+        "iban_bank_body"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The digits of an account are one six-digit number, padded with zeros on the left; IBAN check digits run from 00 to 96",
+      "short": "Account digits zero-padded",
+      "tables": [
+        "account_serial_digits"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
       "status": "on",
       "evidence": {}
     },

@@ -26,6 +26,25 @@ python scripts/build_final_zip.py final.pkl submission/PEARSEN_generator.zip
 python business_rule_map/package_map.py
 ```
 
+On 1 December 2026 the rules of the [targeted-changes card](reviews/final_generator_targeted_changes_card_20261130.md)
+were added to that model ([results](reviews/final_generator_targeted_changes_results_20261201.md)):
+
+```bash
+python scripts/candidate_model.py final.pkl rule.pkl --route-rule /path/to/source.parquet
+for seed in 11 12 13 14; do
+  python scripts/run_final_candidate.py rule.pkl uncalibrated-rule-$seed.csv --seed $seed --without v7_duration
+done
+python scripts/fit_duration_calibration.py quantiles uncalibrated-rule.json uncalibrated-rule-1?.csv
+python scripts/fit_duration_calibration.py fit /path/to/source_profiles.duckdb rule.pkl uncalibrated-rule.json timed.pkl
+python scripts/candidate_model.py timed.pkl final-1201.pkl --type-fallback /path/to/source.parquet \
+  --iban-bank-body --bank-formats /path/to/source.parquet --account-serial-digits
+python scripts/build_final_zip.py final-1201.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
+```
+
+`scripts/score_targeted.py` scores the checks named at the second workshop; `scripts/run_package_seeds.py` writes
+one million rows per seed from a ZIP or a package folder.
+
 The four uncalibrated runs and the duration fit were added in the evening of 30 November 2026: the 5 MB model had
 been skipping the duration calibration and the amount refinement of the first round
 ([results](reviews/final_generator_refinement_block_results_20261130.md)). The last command rebuilds

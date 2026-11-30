@@ -16,12 +16,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 GROUPS = {
     "Routes and bank pairs": (
         "transitions", "middle_v4", "endpoint_p", "endpoint_a", "endpoint_b", "endpoint_pc", "pair_type_keys",
-        "pair_type_values", "first_p", "first_values", "endpoint_novelty", "pcovered", "nb"),
+        "pair_type_values", "first_p", "first_values", "endpoint_novelty", "pcovered", "nb",
+        "route_rule", "middle_weights", "covered_pair_share", "covered_pair_share_fit"),
     "Customers, accounts and receivers": (
         "slots", "residence", "role_probability_by_bank", "account_formats", "format_catalog", "format_countries",
         "roles", "iban_templates_v4", "iban_presentation_keys", "iban_presentation_probabilities",
         "iban_presentation_fallback", "structured_keys", "structured_probabilities", "structured_probability",
-        "style_transfer", "residence_names", "receiver_popularity", "omissions"),
+        "style_transfer", "residence_names", "receiver_popularity", "omissions",
+        "bank_format", "bank_second_format", "bank_second_format_share", "bank_format_fit", "iban_bank_body",
+        "account_serial_digits"),
     "Processing time": (
         "pair_delay_values", "pair_delay_keys", "delay_values", "bank_time", "bank_mu", "v7_duration", "noise",
         "delay_probability", "correction", "duration_calibration_fit", "calibrate_labelled_durations"),

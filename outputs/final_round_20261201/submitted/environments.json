@@ -1,0 +1,103 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "215e7f8fa6b0aa0f3ef98a9980fffbe84b456be1a1ece14372f24d2039fae263",
+ "date": "2026-12-01",
+ "how": "scripts/package_run_report.py run and called on the unpacked ZIP, Linux x86-64; library check in the judging image",
+ "libraries_the_package_imports_when_it_runs": [
+  "numpy",
+  "pandas",
+  "scipy",
+  "anyascii",
+  "faker",
+  "pycountry"
+ ],
+ "judging_image": {
+  "image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+  "network": "none",
+  "faker_anyascii_pycountry_available": true,
+  "duckdb_available": false,
+  "seconds_seed_2026": 45.7,
+  "output_sha256_seed_2026": "57cd6ce719c299b07891c9c9fa69a8a4a1e3fe871c4d3550cee2b0c8ba17a414"
+ },
+ "linux_x86_64": {
+  "libraries": {
+   "NumPy": "2.5.3",
+   "pandas": "3.0.5",
+   "Faker": "40.63.0"
+  },
+  "seconds": {
+   "7": 72.9,
+   "42": 72.3
+  },
+  "same_bytes_as_the_judging_image": [
+   "2026",
+   "7",
+   "42"
+  ]
+ },
+ "code_called_when_the_package_runs": {
+  "run": "__main__(), one million rows, Linux x86-64",
+  "code_bytes": 230707,
+  "bytes_in_functions_never_called": 143792,
+  "share_never_called": 0.6233,
+  "files": {
+   "additive_fidelity.py": {
+    "bytes": 10793,
+    "bytes_in_functions_never_called": 9854
+   },
+   "endpoint_novelty.py": {
+    "bytes": 4207,
+    "bytes_in_functions_never_called": 0
+   },
+   "generation_refinements.py": {
+    "bytes": 23636,
+    "bytes_in_functions_never_called": 12432
+   },
+   "main.py": {
+    "bytes": 3053,
+    "bytes_in_functions_never_called": 0
+   },
+   "notebook_support.py": {
+    "bytes": 25579,
+    "bytes_in_functions_never_called": 23732
+   },
+   "party_city_fidelity.py": {
+    "bytes": 6918,
+    "bytes_in_functions_never_called": 6438
+   },
+   "party_text.py": {
+    "bytes": 13752,
+    "bytes_in_functions_never_called": 0
+   },
+   "payment_fidelity.py": {
+    "bytes": 20036,
+    "bytes_in_functions_never_called": 14364
+   },
+   "romance_first_payment.py": {
+    "bytes": 1360,
+    "bytes_in_functions_never_called": 986
+   },
+   "route_refinements.py": {
+    "bytes": 9370,
+    "bytes_in_functions_never_called": 8007
+   },
+   "synthetic_generator.py": {
+    "bytes": 87285,
+    "bytes_in_functions_never_called": 49433
+   },
+   "three_bank_routes.py": {
+    "bytes": 5635,
+    "bytes_in_functions_never_called": 5360
+   },
+   "two_bank_currency.py": {
+    "bytes": 4207,
+    "bytes_in_functions_never_called": 3960
+   },
+   "weekly_targets_and_scam_routes.py": {
+    "bytes": 14876,
+    "bytes_in_functions_never_called": 9226
+   }
+  }
+ },
+ "older_faker_release": "not measured for this package; for the package before (7a9fa966) Faker 40.54.0 changed party text in 827 of one million payments and nothing else"
+}

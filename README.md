@@ -73,8 +73,11 @@ brackets). The handbook itself is not stored in this repository.
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (SHA-256 beginning `7a9fa966`), and the live pitch describes it. Its `main.py` answers to `python main.py`,
-  `main.__main__()` and `main.main()` with the same output. The model inside the ZIP holds the Swift
+  (SHA-256 beginning `215e7f8f` since 1 December 2026; the live pitch still describes `7a9fa966`). Its `main.py`
+  answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
+  [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
+  account format per bank, zero-padded account digits, the bank count by one probability, middle banks by how busy
+  they are, and the Covered share by first bank: 0.0943 on the 70 features (three seeds), Theil's U mean gap 0.0028. The model inside the ZIP holds the Swift
   bank list, so this repository stays private. That package also runs the duration calibration and the amount
   refinement of the first round, which the 5 MB model had skipped
   ([results](reviews/final_generator_refinement_block_results_20261130.md)): 0.1027 on three seeds.
