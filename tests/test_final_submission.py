@@ -85,6 +85,23 @@ class FinalCsvTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             PaymentGenerator(model, 3, 10)
 
+    def test_receivers_are_a_few_regulars_and_many_one_off_accounts(self):
+        model = toy_model()
+        model["label_rates"] = {}
+        rows = 4000
+        plain = PaymentGenerator(model, 8, rows).chunk(rows, 0)
+        model["receiver_popularity"] = {"q": 0.6, "s": 0.9, "kappa": 0.5, "g": 0.5, "d": 0.8, "sigma": 2.0}
+        skewed = PaymentGenerator(model, 8, rows).chunk(rows, 0)
+
+        def busiest_share(frame):
+            counts = frame.groupby(["bb", "racc"]).size()
+            return float((counts.groupby(level=0).max().sum()) / len(frame))
+
+        self.assertGreater(busiest_share(skewed), busiest_share(plain))
+        self.assertEqual(len(skewed), rows)
+        again = PaymentGenerator(model, 8, rows).chunk(rows, 0)
+        self.assertTrue((again["racc"] == skewed["racc"]).all())
+
     def test_theil_u_preserves_direction(self):
         u_x_given_y, u_y_given_x = theil([("A", "a", 5), ("A", "b", 5), ("B", "c", 10)])
         self.assertAlmostEqual(u_x_given_y, 1)
@@ -112,8 +129,10 @@ class EndpointNoveltyTests(unittest.TestCase):
     def test_new_endpoints_by_popularity_prefer_banks_that_receive_more(self):
         model = toy_model()
         model["bank_country"] = np.array([0, 0, 1, 1, 1, 1, 1])
+        model["nb"] = 7
         model["endpoint_a"] = np.array([0, 0, 0]); model["endpoint_b"] = np.array([2, 3, 4])
         model["endpoint_pc"] = np.array([2, 2, 2]); model["endpoint_p"] = np.array([1.0, 1.0, 998.0])
+        model["slots"] = {("receiver", 4, False): 500, ("receiver", 2, True): 1, ("sender", 0, True): 3}
         model["endpoint_novelty"] = dict(singleton_payment_share=1, recurring_payment_share=0,
                                         reuse_probability=0, by_popularity=True)
         picks = []

@@ -4,6 +4,26 @@ from collections import defaultdict
 import numpy as np
 
 
+def bank_mass(model, side):
+    """How busy each bank is as a sender or a receiver, from the route catalogue and the kept marginals.
+
+    The compact route catalogue leaves out the rarest pairs, so small banks are missing from it. The first-bank
+    probabilities (senders) and the number of receiver accounts at each bank (receivers) cover every bank.
+    """
+    banks = model["nb"]
+    name = "endpoint_a" if side == "sender" else "endpoint_b"
+    routes = np.bincount(model[name], np.asarray(model["endpoint_p"], dtype=np.float64), minlength=banks)
+    if side == "sender":
+        full = np.bincount(model["first_values"], np.asarray(model["first_p"], dtype=np.float64), minlength=banks)
+    else:
+        full = np.zeros(banks)
+        for (role, bank, _), count in model["slots"].items():
+            if role == "receiver":
+                full[bank] += count
+    mass = routes / routes.sum() + full / max(full.sum(), 1e-300)
+    return mass + mass[mass > 0].min() * 0.05
+
+
 class EndpointNovelty:
     def __init__(self, model, seed):
         params = model["endpoint_novelty"]
@@ -25,9 +45,7 @@ class EndpointNovelty:
         # country with equal chance, which spread payments over too many receiving banks.
         self.country_weights = None
         if params.get("by_popularity"):
-            received = np.bincount(model["endpoint_b"], np.asarray(model["endpoint_p"], dtype=np.float64),
-                                   minlength=len(self.country))
-            received += received[received > 0].min() * 0.05
+            received = bank_mass(model, "receiver")
             self.country_weights = {
                 country: received[banks] / received[banks].sum() for country, banks in self.country_banks.items()
             }

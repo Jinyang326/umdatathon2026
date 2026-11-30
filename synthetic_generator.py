@@ -470,6 +470,17 @@ class PaymentGenerator:
             if len(model['bank_codes']) != model['nb']: raise ValueError('bank_codes must name every bank')
             self.codes = np.asarray(model['bank_codes'], dtype=object)
         self.by_country=RaggedAlias({i:(np.flatnonzero(model['bank_country']==i),np.ones(np.sum(model['bank_country']==i))) for i in range(len(model['countries']))},([0],[1]))
+        self.by_country_side = None
+        if model.get('bank_popularity') and 'endpoint_p' in model:
+            # Final package: when the named bank differs from the bank on the route, it is drawn by how busy each
+            # bank of that country is on that side, not with equal chance (which named too many small banks).
+            from endpoint_novelty import bank_mass
+            self.by_country_side = {}
+            for side in ('sender', 'receiver'):
+                mass = bank_mass(model, side)
+                self.by_country_side[side] = RaggedAlias(
+                    {i: (np.flatnonzero(model['bank_country'] == i), mass[model['bank_country'] == i])
+                     for i in range(len(model['countries'])) if (model['bank_country'] == i).any()}, ([0], [1]))
         self.slots=np.ones((2,model['nb'],2),dtype=np.int64)
         for (role,b,business),count in model['slots'].items():self.slots[int(role=='receiver'),b,int(business)]=max(count,1)
         fake=Faker('en_US');fake.seed_instance(seed)
@@ -510,8 +521,31 @@ class PaymentGenerator:
                 slots=self.m['sender_activity'].draw(key,self.rng)
                 slots=np.where(slots<0,NEW_SLOT+offset+np.arange(n),slots).astype(np.uint64)
             else:slots=np.uint64(NEW_SLOT)+offset+np.arange(n,dtype=np.uint64)
+        elif role==1 and 'receiver_popularity' in self.m:
+            slots=self.popular_slots(banks,business,capacity,self.m['receiver_popularity'])
         else:slots=(self.rng.random(n)*capacity).astype(np.uint64)
         return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
+
+    def popular_slots(self,banks,business,capacity,p):
+        """Final package: a bank's receivers are a few regulars, drawn by rank, and many one-off accounts.
+
+        A share q of payments goes to the bank's regulars. Their number grows with the bank's accounts
+        (kappa * accounts ** g, varied from bank to bank), and rank r is drawn in proportion to r ** -s, with s
+        also varied from bank to bank. The rest are spread evenly over the bank's accounts. In the Swift file 81%
+        of receiver accounts in a million payments are paid once, while a bank's busiest receiver takes 18%.
+        """
+        n=len(banks);c=capacity.astype(np.float64)
+        key=banks.astype(np.uint64)*np.uint64(2)+business.astype(np.uint64)
+        h1=(mix64(key+np.uint64(self.seed+50021))%np.uint64(2**32)).astype(np.float64)/2**32
+        h2=(mix64(key+np.uint64(self.seed+50033))%np.uint64(2**32)).astype(np.float64)/2**32
+        h3=(mix64(key+np.uint64(self.seed+50047))%np.uint64(2**32)).astype(np.float64)/2**32
+        normal=np.sqrt(-2*np.log(np.maximum(h2,1e-12)))*np.cos(2*np.pi*h3)
+        s=np.clip(p['s']+p['d']*(2*h1-1),0.05,None)
+        s=np.where(np.abs(s-1)<1e-6,1.000001,s)
+        k=np.clip(np.ceil(p['kappa']*np.exp(p['sigma']*normal)*c**p['g']),1,c)
+        u,v,w=self.rng.random(n),self.rng.random(n),self.rng.random(n)
+        rank=np.clip(np.floor((((k+1)**(1-s)-1)*v+1)**(1/(1-s))),1,k)-1
+        return np.where(u<p['q'],rank,k+np.floor(c*w)).astype(np.uint64)
 
     def duration(self,path,pc):
         m=self.m;n=len(pc)
@@ -567,6 +601,7 @@ class PaymentGenerator:
         for side,own,p in [('sender',ob,m['omissions'][0]),('receiver',bb,m['omissions'][1])]:
             omit=rng.random(n)<p
             if 'omission_'+side in m:own[omit]=m['omission_'+side].draw(own[omit],rng)
+            elif self.by_country_side is not None:own[omit]=self.by_country_side[side].draw(m['bank_country'][own[omit]],rng)
             else:own[omit]=self.by_country.draw(m['bank_country'][own[omit]],rng)
         fc=m['bank_country'][first]
         roles=m['roles'].draw(fc,rng).astype(int);sb=roles//2==1;rb=roles%2==1
