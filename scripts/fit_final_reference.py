@@ -6,10 +6,13 @@ The output model stays on the team's computer and goes into the ZIP; it is not c
 """
 import argparse
 import pickle
+import sys
 from pathlib import Path
 
 import duckdb
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # the model file names classes of the generator
 
 
 def add_reference(connection, model):
