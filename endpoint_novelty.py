@@ -53,8 +53,8 @@ class EndpointNovelty:
                 continue
             banks = self.country_banks[country]
             seen = self.novel_seen[origin]
-            weights = None if self.country_weights is None else self.country_weights[country]
-            for neighbour in self.rng.choice(banks, min(12, len(banks)), replace=False, p=weights):
+            popularity = None if self.country_weights is None else self.country_weights[country]
+            for neighbour in self.rng.choice(banks, min(12, len(banks)), replace=False, p=popularity):
                 neighbour = int(neighbour)
                 if neighbour == origin or neighbour in self.known[origin] or neighbour in seen:
                     continue

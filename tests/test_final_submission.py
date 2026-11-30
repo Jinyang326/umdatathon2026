@@ -108,3 +108,17 @@ class EndpointNoveltyTests(unittest.TestCase):
         self.assertEqual(len(replacements), 4)
         self.assertEqual(len(set(replacements)), 4)
         np.testing.assert_array_equal(candidate.replace(first, target.copy(), length), target)
+
+    def test_new_endpoints_by_popularity_prefer_banks_that_receive_more(self):
+        model = toy_model()
+        model["bank_country"] = np.array([0, 0, 1, 1, 1, 1, 1])
+        model["endpoint_a"] = np.array([0, 0, 0]); model["endpoint_b"] = np.array([2, 3, 4])
+        model["endpoint_pc"] = np.array([2, 2, 2]); model["endpoint_p"] = np.array([1.0, 1.0, 998.0])
+        model["endpoint_novelty"] = dict(singleton_payment_share=1, recurring_payment_share=0,
+                                        reuse_probability=0, by_popularity=True)
+        picks = []
+        for seed in range(300):
+            changed = EndpointNovelty(model, seed).replace(np.array([1]), np.array([2]), np.array([3]))
+            picks.append(int(changed[0]))
+        self.assertGreater(picks.count(4), 250)
+        self.assertTrue(set(picks) <= {2, 3, 4, 5, 6})
