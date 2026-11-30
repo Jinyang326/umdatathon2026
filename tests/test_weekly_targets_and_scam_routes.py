@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from v8_fidelity import MONDAY, WEEK, fit_scam_routes, stratified_sender_draws, week_day_weights
+from weekly_targets_and_scam_routes import MONDAY, WEEK, fit_scam_routes, stratified_sender_draws, week_day_weights
 
 
 def toy_model():

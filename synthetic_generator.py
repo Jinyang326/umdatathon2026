@@ -433,7 +433,7 @@ class PaymentGenerator:
         self.v8_calendar=None
         if 'v8_weeks' in model:
             # V8 (R022): observed earlier days, then weekly round targets.
-            from v8_fidelity import week_day_weights
+            from weekly_targets_and_scam_routes import week_day_weights
             self.day_p,self.v8_calendar=week_day_weights(model,self.days,model['v7_history'],model['v7_fit']['cutoff']//86400,seed,window_total,rows)
         elif 'v7_history' in model:
             from payment_fidelity import calendar_weights
@@ -665,7 +665,7 @@ class PaymentGenerator:
                     growth = 1.5 ** np.arange(k)
                     noise = np.exp(rng.normal(0, .25, k))
                     if 'v10_fit' in m:
-                        from v10_fidelity import first_amount
+                        from romance_first_payment import first_amount
                         opening = first_amount(m['v10_fit'], record_tags[base], self.seed)
                         amounts = opening * growth * (noise / noise[0])
                     else:
@@ -715,7 +715,7 @@ class PaymentGenerator:
                 _,repriced=generate_amounts(frame.assign(rate=m['rates'][cur],cur=np.asarray(m['currency_names'])[cur]),m['amount'],amount_seed)
                 amt[changed]=repriced[changed]
         if 'v9_fit' in m:
-            from v9_fidelity import LABELS, scam_senders
+            from scam_senders import LABELS, scam_senders
             for kind in LABELS:
                 indices=np.flatnonzero(label==kind)
                 # Romance rows share their event tag, sender bank and type after copy_core.
@@ -911,9 +911,9 @@ def generate_dataset(model_dir,output,rows=10_000_000,seed=2026,chunk_size=200_0
         'three_bank_code_sha256':hashlib.sha256(Path(__file__).with_name('three_bank_routes.py').read_bytes()).hexdigest() if model['version']>=5 else None,
         'two_bank_currency_code_sha256':hashlib.sha256(Path(__file__).with_name('two_bank_currency.py').read_bytes()).hexdigest() if model['version']>=6 else None,
         **({'window_total_supplied':window_total,'fidelity_code_sha256':hashlib.sha256(Path(__file__).with_name('payment_fidelity.py').read_bytes()).hexdigest()} if model['version'] in (7,8,9,10) else {}),
-        **({'v10_code_sha256':hashlib.sha256(Path(__file__).with_name('v10_fidelity.py').read_bytes()).hexdigest()} if 'v10_fit' in model else {}),
-        **({'v9_code_sha256':hashlib.sha256(Path(__file__).with_name('v9_fidelity.py').read_bytes()).hexdigest()} if 'v9_fit' in model else {}),
-        **({'v8_code_sha256':hashlib.sha256(Path(__file__).with_name('v8_fidelity.py').read_bytes()).hexdigest(),'v8_calendar':generator.v8_calendar} if 'v8_fit' in model else {}),
+        **({'v10_code_sha256':hashlib.sha256(Path(__file__).with_name('romance_first_payment.py').read_bytes()).hexdigest()} if 'v10_fit' in model else {}),
+        **({'v9_code_sha256':hashlib.sha256(Path(__file__).with_name('scam_senders.py').read_bytes()).hexdigest()} if 'v9_fit' in model else {}),
+        **({'v8_code_sha256':hashlib.sha256(Path(__file__).with_name('weekly_targets_and_scam_routes.py').read_bytes()).hexdigest(),'v8_calendar':generator.v8_calendar} if 'v8_fit' in model else {}),
         **({'supported_code_sha256':hashlib.sha256(Path(__file__).with_name('supported_fidelity.py').read_bytes()).hexdigest()} if 'supported_fit' in model else {}),
         **({'additive_code_sha256':hashlib.sha256(Path(__file__).with_name('additive_fidelity.py').read_bytes()).hexdigest()} if 'additive_fit' in model else {}),
         **({'affiliation_code_sha256':hashlib.sha256(Path(__file__).with_name('receiver_affiliations.py').read_bytes()).hexdigest(), 'affiliations_requested':generator.affiliations_requested,'affiliations_placed':generator.affiliations_placed} if 'affiliation_fit' in model else {}),

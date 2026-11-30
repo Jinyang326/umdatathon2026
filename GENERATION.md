@@ -20,6 +20,13 @@ python scripts/fit_party_text.py /path/to/source.parquet reference.pkl aligned.p
 python scripts/build_final_zip.py aligned.pkl PEARSEN_generator_aligned.zip
 ```
 
+On 30 November 2026 the three modules named after versions were renamed for what they do:
+`v8_fidelity.py` is now `weekly_targets_and_scam_routes.py`, `v9_fidelity.py` is `scam_senders.py` and
+`v10_fidelity.py` is `romance_first_payment.py` (tests renamed alike). Reviews written before that date keep the old
+names. The ZIP leaves out the four modules the 5 MB model never loads (`population_refinements.py`,
+`supported_fidelity.py`, `receiver_affiliations.py`, `scam_senders.py`); `scripts/build_final_zip.py` stops if a
+model carries a table that needs one of them. The output is byte for byte the same as before the rename.
+
 Score a generated file on every column, and check that no record repeats a Swift record:
 
 ```bash

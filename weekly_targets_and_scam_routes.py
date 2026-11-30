@@ -1,4 +1,4 @@
-"""V8 refinements of the frozen V7 model.
+"""Weekly round-number targets and scam routes, fitted on payments before July.
 
 Four components, each fitted only on payments before 1 July 2023 and tested alone. The
 release uses ``weeks`` and ``scam_routes``; ``top_receivers`` and ``layouts`` were tested

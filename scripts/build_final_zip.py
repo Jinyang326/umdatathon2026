@@ -1,22 +1,37 @@
 """Build the judge ZIP with an explicit runtime file list and byte budget."""
 import argparse
 import hashlib
+import pickle
+import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 LIMIT = 5_000_000
 RUNTIME = (
     "main.py", "synthetic_generator.py", "notebook_support.py",
-    "generation_refinements.py", "population_refinements.py", "route_refinements.py",
+    "generation_refinements.py", "route_refinements.py",
     "three_bank_routes.py", "two_bank_currency.py", "payment_fidelity.py",
-    "supported_fidelity.py", "additive_fidelity.py", "receiver_affiliations.py",
-    "party_city_fidelity.py", "v8_fidelity.py", "v9_fidelity.py", "v10_fidelity.py",
-    "endpoint_novelty.py", "party_text.py",
+    "additive_fidelity.py", "party_city_fidelity.py", "weekly_targets_and_scam_routes.py",
+    "romance_first_payment.py", "endpoint_novelty.py", "party_text.py",
 )
+# Modules the generator imports only when the model carries these tables. The 5 MB model leaves the tables out,
+# so the modules stay out of the ZIP; a model that carries any of them cannot be packaged without its module.
+LEFT_OUT = {
+    "population_refinements.py": ("calendar_v3", "global_sender", "global_receiver"),
+    "supported_fidelity.py": ("supported_routes",),
+    "receiver_affiliations.py": ("affiliation_fit",),
+    "scam_senders.py": ("v9_fit",),
+}
 
 
 def build(model, output):
+    with open(model, "rb") as stream:
+        tables = set(pickle.load(stream))
+    needed = {module: sorted(tables & set(keys)) for module, keys in LEFT_OUT.items() if tables & set(keys)}
+    if needed:
+        raise ValueError(f"The model needs modules that are left out of the ZIP: {needed}")
     files = {name: ROOT / name for name in RUNTIME}
     files["model.pkl"] = model
     sizes = {name: file.stat().st_size for name, file in files.items()}

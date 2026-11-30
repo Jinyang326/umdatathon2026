@@ -1,4 +1,4 @@
-"""Evidence and calibration for the isolated V4 route and currency experiment."""
+"""Evidence and calibration for routes and currencies."""
 from __future__ import annotations
 
 import hashlib

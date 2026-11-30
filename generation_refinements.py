@@ -281,7 +281,7 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     v8_draws=None
     if role==0 and 'v8_sender_rank' in model:
         # V8: low-discrepancy draws over the sender's activity rank; new accounts keep the hash.
-        from v8_fidelity import stratified_sender_draws
+        from weekly_targets_and_scam_routes import stratified_sender_draws
         v8_draws=stratified_sender_draws(model,ids,seed)
         structured=np.where(np.isnan(v8_draws[0]),structured,v8_draws[0]<probability)
     if 'style_transfer' in model:

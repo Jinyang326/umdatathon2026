@@ -1,4 +1,4 @@
-"""Pre-period distribution calibration for the opt-in V7 generator."""
+"""Pre-period distribution calibration of the generator."""
 from __future__ import annotations
 
 import hashlib

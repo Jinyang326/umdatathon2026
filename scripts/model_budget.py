@@ -1,7 +1,8 @@
-"""Where the bytes of the package go: python scripts/model_budget.py MODEL.pkl PACKAGE.zip OUTPUT.json
+"""Where the bytes of the package go: python scripts/model_budget.py MODEL.pkl PACKAGE.zip OUTPUT.json [--full FULL.pkl]
 
 Groups the tables of the fitted model by the generator step that reads them and records the size of each group
-(pickled on its own, shared tables counted once) and the size of the code. Writes sizes only, no table contents.
+(pickled on its own, shared tables counted once) and the size of the code. With --full, also the size of each
+table of the full first-round model that the package leaves out. Writes sizes only, no table contents.
 """
 import argparse
 import json
@@ -36,7 +37,7 @@ GROUPS = {
 }
 
 
-def budget(model_path, package_path):
+def budget(model_path, package_path, full_path=None):
     with open(model_path, "rb") as stream:
         model = pickle.load(stream)
     assigned = [key for keys in GROUPS.values() for key in keys]
@@ -55,6 +56,12 @@ def budget(model_path, package_path):
         len(pickle.dumps(model[key], protocol=pickle.HIGHEST_PROTOCOL)) for key in other if id(model[key]) not in seen)
     with zipfile.ZipFile(package_path) as archive:
         files = {item.filename: item.file_size for item in archive.infolist() if not item.is_dir()}
+    left_out = {}
+    if full_path is not None:
+        with open(full_path, "rb") as stream:
+            full = pickle.load(stream)
+        left_out = dict(sorted(((key, len(pickle.dumps(full[key], protocol=pickle.HIGHEST_PROTOCOL)))
+                                for key in set(full) - set(model)), key=lambda item: -item[1]))
     return {
         "package_bytes": sum(files.values()),
         "model_bytes": files["model.pkl"],
@@ -64,6 +71,7 @@ def budget(model_path, package_path):
         "groups_pickled_separately": groups,
         "note": "Each group is pickled on its own, so the groups add up to slightly less than the model file.",
         "other_tables": other,
+        "full_model_tables_left_out": left_out,
     }
 
 
@@ -72,7 +80,8 @@ if __name__ == "__main__":
     parser.add_argument("model", type=Path)
     parser.add_argument("package", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--full", type=Path)
     args = parser.parse_args()
-    result = budget(args.model, args.package)
+    result = budget(args.model, args.package, args.full)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

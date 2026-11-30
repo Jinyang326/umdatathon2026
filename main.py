@@ -63,7 +63,7 @@ def __main__():
     with (root / "model.pkl").open("rb") as stream:
         model = pickle.load(stream)
     if model["version"] != 10:
-        raise ValueError("The final package requires a V10 compatibility model.")
+        raise ValueError("model.pkl does not match this package.")
     write_csv(model, root / "output.csv")
 
 

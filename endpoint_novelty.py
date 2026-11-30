@@ -1,4 +1,4 @@
-"""Opt-in experiment for endpoint pairs outside the fitted routing catalogue."""
+"""New endpoint pairs outside the fitted routing catalogue."""
 from collections import defaultdict
 
 import numpy as np

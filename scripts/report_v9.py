@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.report_payment_fidelity import projection
 from scripts.report_route_candidate import validation_gaps
 from synthetic_generator import COLUMNS, CUT, generated_files, sql_literal
-from v9_fidelity import LABELS
+from scam_senders import LABELS
 
 
 def sender_history(con, table):

@@ -4,7 +4,7 @@ import duckdb
 import numpy as np
 
 from synthetic_generator import CUT
-from v10_fidelity import first_amount, fit_v10
+from romance_first_payment import first_amount, fit_v10
 
 
 class RomanceOpenings(unittest.TestCase):

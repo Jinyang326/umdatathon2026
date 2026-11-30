@@ -76,13 +76,13 @@ def main():
             if args.output.exists():raise FileExistsError(f'Choose a new model directory: {args.output}')
             parent_hash=hashlib.sha256(base_model).hexdigest()
             if args.route_candidate=='v10-fidelity':
-                from v10_fidelity import fit_v10
+                from romance_first_payment import fit_v10
                 model=fit_v10(con,model,parent_hash)
             elif args.route_candidate=='v9-fidelity':
-                from v9_fidelity import fit_v9
+                from scam_senders import fit_v9
                 model=fit_v9(con,model,parent_hash,args.baseline_run)
             elif args.route_candidate=='v8-fidelity':
-                from v8_fidelity import fit_v8
+                from weekly_targets_and_scam_routes import fit_v8
                 model=fit_v8(con,model,args.baseline_run,parent_hash,[c.strip() for c in args.v8_components.split(',') if c.strip()])
             elif args.route_candidate=='party-layout':
                 from party_city_fidelity import fit_party_layout

@@ -1,4 +1,4 @@
-"""Learn bank and adjacent-bank timing from all earlier route lengths (R015)."""
+"""Learn bank and adjacent-bank timing from all earlier route lengths."""
 import hashlib
 from pathlib import Path
 
