@@ -32,6 +32,7 @@ PREFERRED = {"IN": ("hi_IN",), "CH": ("de_CH", "fr_CH", "it_CH"), "BE": ("nl_BE"
              "BA": ("bs_BA",)}
 # One odd multiplier per kind of piece: the high bits of account_hash * multiplier pick the piece, so an account keeps
 # its name and address, and the kinds do not move together.
+UNORDERED_CITIES = {"it_IT"}
 STABLE = {"first_name": 0x9E3779B97F4A7C15, "last_name": 0xC2B2AE3D27D4EB4F, "business": 0x165667B19E3779F9,
           "business_core": 0x165667B19E3779F9, "company_keyword": 0x27D4EB2F165667C5, "street": 0x85EBCA77C2B2AE63,
           "city": 0xFF51AFD7ED558CCD, "post_code": 0xC4CEB9FE1A85EC53, "name": 0x2545F4914F6CDD1D}
@@ -73,7 +74,7 @@ def build_pool(locale, seed):
 
     keywords = many(fake.company_suffix, 80)
     companies = many(fake.company)
-    endings = sorted(set(keywords), key=len, reverse=True)
+    endings = sorted(set(keywords), key=lambda ending: (-len(ending), ending))  # fixed order: sets vary from run to run
     cores, whole = [], []
     for company in companies:
         for ending in endings:
@@ -83,8 +84,14 @@ def build_pool(locale, seed):
         else:
             whole.append(company)
     first, last = many(fake.first_name), many(fake.last_name)
+    city = fake.city
+    if locale in UNORDERED_CITIES:
+        # Faker keeps these city names in a set, whose order changes from one Python process to the next.
+        names = sorted({name for provider in fake.providers for name in getattr(provider, "cities", ()) if isinstance(name, str)})
+        picks = iter(np.random.default_rng(seed).integers(0, len(names), POOL).tolist())
+        city = lambda: names[next(picks)]
     return {"first_name": first, "last_name": last, "business": whole or cores or companies, "business_core": cores or whole or companies,
-            "company_keyword": keywords, "street": many(fake.street_name), "city": many(fake.city), "post_code": many(fake.postcode),
+            "company_keyword": keywords, "street": many(fake.street_name), "city": many(city), "post_code": many(fake.postcode),
             "name": [a + " " + b for a, b in zip(first, last)]}
 
 

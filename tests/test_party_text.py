@@ -110,6 +110,19 @@ class PartyTextTests(unittest.TestCase):
         self.assertEqual(locales_for("CH"), ("de_CH", "fr_CH", "it_CH"))
         self.assertEqual(locales_for("ZZ"), ("en_GB",))
 
+    def test_text_pools_do_not_change_from_one_python_process_to_the_next(self):
+        import os
+        import subprocess
+        root = Path(__file__).resolve().parents[1]
+        code = ("import hashlib, party_text; pool = party_text.build_pool('it_IT', 7); "
+                "print(hashlib.sha256('|'.join(pool['city'] + pool['business']).encode()).hexdigest())")
+        digests = set()
+        for hash_seed in ("1", "2"):
+            result = subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, check=True,
+                                    env={**os.environ, "PYTHONHASHSEED": hash_seed})
+            digests.add(result.stdout.strip())
+        self.assertEqual(len(digests), 1)
+
     def test_package_output_uses_the_new_text(self):
         model = toy_model()
         model["label_rates"] = {}
