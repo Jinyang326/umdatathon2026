@@ -252,3 +252,6 @@ __marimo__/
 !/outputs/generation_v2/*.csv
 !/outputs/generation_v2_matched/*.csv
 !/outputs/generation_v3/*.csv
+
+# Final-round submission package. Its model holds the bank codes of the Swift file: keep the repository private.
+!/submission/PEARSEN_generator.zip

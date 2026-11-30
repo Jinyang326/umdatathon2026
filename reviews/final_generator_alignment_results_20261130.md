@@ -146,8 +146,9 @@ tables lost detail when the model was reduced to 5 MB.
   there.
 - The party-text layouts, the bank list and the daily volumes are counted from the whole file, July included. The
   remaining tables are still the fit on payments before July.
-- The model file now holds the list of Swift bank codes. It is built on the team's computer and is not in this
-  repository.
+- The model file now holds the list of Swift bank codes. It is built on the team's computer. Until the evening of
+  30 November 2026 it was kept out of this repository; the submission ZIP that contains it was then added at
+  [`submission/`](../submission/README.md) by the team's decision, and the repository stays private.
 
 ## Renamed package (30 November 2026, evening)
 
@@ -165,3 +166,6 @@ The 5 MB model leaves out the large tables of the first-round model, which switc
 route tables (119 MB pickled), receiver tables (119 MB and 69 MB), two-bank currency tables (84 MB), the sender roster
 (21 MB) that the scam-sender rule needs, and bank-and-next-bank timing (9 MB). Sizes in
 [`outputs/final_round_20261130/aligned/model_budget.json`](../outputs/final_round_20261130/aligned/model_budget.json).
+
+The ZIP is in the repository at [`submission/PEARSEN_generator.zip`](../submission/README.md).
+`tests/test_submission_package.py` checks it against the verification record and against the code in the repository.

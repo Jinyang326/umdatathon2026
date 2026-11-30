@@ -8,7 +8,7 @@ The original 23-notebook audit and its metrics remain a separate result. The new
 
 ## Grand Finale package
 
-The [final-round release](reviews/final_generator_release_20261130.md) documents the smaller submission model, the routing comparison and the rules for reproducing the one-million-row CSV. The records and fitted parameters are stored locally.
+The [final-round release](reviews/final_generator_release_20261130.md) documents the smaller submission model, the routing comparison and the rules for reproducing the one-million-row CSV. The records and fitted parameters are stored locally. The package the team submits is [`submission/PEARSEN_generator.zip`](submission/README.md).
 
 The [aligned package](reviews/final_generator_alignment_results_20261130.md) keeps that model and writes the columns as the Swift file writes them: the file's own bank codes, accounts that start with `_FAKE_`, durations with one decimal, uppercase party text cut every 35 characters, and receiver accounts that repeat. Build it on the team's computer:
 

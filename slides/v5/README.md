@@ -84,7 +84,7 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 
 ## Final pitch of 30 November 2026 (submitted package)
 
-`finale.py` builds 13 slides on the package in `Submission` (SHA-256 beginning `ed89f1ae`). Every number is read
+`finale.py` builds 13 slides on the package in [`submission/`](../../submission/README.md) (SHA-256 beginning `c89f9464`). Every number is read
 from a result file and the build stops if the files disagree:
 
 | Slides | Numbers from |
