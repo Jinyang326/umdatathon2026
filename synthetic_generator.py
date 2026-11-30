@@ -572,7 +572,8 @@ class PaymentGenerator:
         if 'weekday_hours' in m:
             from additive_fidelity import clock_hours
             hour=clock_hours(m,dy,m['bank_country'][ob],hour,record_tags,self.seed)
-        es=dy*86400+hour*3600+rng.integers(0,3600,n)
+        # A compact hour table stores uint16, but 19:00 already exceeds 65,535 seconds.
+        es = dy * 86400 + hour.astype(np.int64) * 3600 + rng.integers(0, 3600, n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
         sid=self.account_ids(ob,sb,0,offset);rid=self.account_ids(bb,rb,1,offset)
         self.current_pool_index=np.full(n,-1,dtype=np.int64)

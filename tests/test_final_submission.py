@@ -16,6 +16,17 @@ from test_synthetic_generator import toy_model
 
 
 class FinalCsvTests(unittest.TestCase):
+    def test_packed_hours_produce_same_timestamps_as_research_hours(self):
+        model = toy_model()
+        model["label_rates"] = {}
+        model["hour"].values = np.full_like(model["hour"].values, 23, dtype=np.int32)
+        rows = 1200
+        expected = PaymentGenerator(model, 42, rows).chunk(rows, 0)["es"]
+        model["hour"].values = model["hour"].values.astype(np.uint16)
+        actual = PaymentGenerator(model, 42, rows).chunk(rows, 0)["es"]
+        np.testing.assert_array_equal(actual, expected)
+        self.assertTrue(((actual // 3600) % 24 == 23).all())
+
     def test_csv_renderer_matches_research_for_both_party_layouts(self):
         for variable in (False, True):
             with self.subTest(variable_layout=variable), tempfile.TemporaryDirectory() as tmp:
