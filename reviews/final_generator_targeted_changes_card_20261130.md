@@ -82,3 +82,20 @@ Change: written as an addendum after finding which table ties the currency to th
 
 Pass: the gap falls by at least half on every seed and the currency distribution does not get worse by more
 than 0.002.
+
+## Addendum A2 (written before the A2 run)
+
+Cause found (whole Swift file): the account format is a property of the bank. Every bank writes all its accounts
+either as IBANs (4,294 banks) or in another format (4,392 banks); no bank has both. A non-IBAN bank uses one
+masked format, the same for its senders and its receivers (99.95% of banks); senders are on the bank's main
+format in 99.996% of payments, receivers in 98.3% (465 banks have a second receiver format, 0.84% of those
+payments). An account keeps its format. The file uses 550 masked formats, exactly the 550 the model's catalogue
+holds. The 5 MB model draws the format by role, customer type and the country of the bank, so within a country
+the lengths spread wrongly (United States: length distance 0.38).
+
+Change: one catalogue position per bank (the IBAN template of the bank's country, or the bank's main masked
+format), and for receivers at banks with a second format that format with the bank's share of accounts, fixed
+per account. Banks without a fitted format keep the current draw. Run on top of A1.
+
+Pass: on every seed "length of other account formats" falls by at least half for both roles, "account kind"
+does not get worse, and the IBAN share stays within 0.01 of the file.
