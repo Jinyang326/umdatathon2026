@@ -9,7 +9,7 @@ import duckdb
 import numpy as np
 
 from endpoint_novelty import EndpointNovelty
-from main import OUTPUT_COLUMNS, write_csv
+from main import OUTPUT_COLUMNS, final_select, write_csv
 from scripts.evaluate_final_generator import evaluate, theil
 from synthetic_generator import PaymentGenerator, rendered_select
 from test_synthetic_generator import toy_model
@@ -56,12 +56,34 @@ class FinalCsvTests(unittest.TestCase):
                 with duckdb.connect() as connection:
                     connection.register("chunk_frame", frame)
                     expected = connection.execute(
-                        f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({rendered_select(variable)})"
+                        f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({final_select(variable, 'DOUBLE')})"
                     ).fetchall()
                 self.assertEqual(actual, sorted([str(value) for value in row] for row in expected))
                 result = evaluate(path, path, 7, exact_overlap=True)
                 self.assertEqual(result["source_record_overlaps"], 1500)
                 self.assertLess(max(result["generated_fidelity"]["jensen_shannon"].values()), 1e-7)
+
+    def test_swift_bank_codes_daily_volumes_and_duration_format(self):
+        model = toy_model()
+        model["label_rates"] = {}
+        countries = np.asarray(model["countries"], dtype=object)[model["bank_country"]]
+        model["bank_codes"] = [f"{index:04d}{country}X0" for index, country in enumerate(countries)]
+        days = (1690848000 - 1) // 86400 - model["source_start"] // 86400 + 1
+        model["day_counts"] = np.zeros(days, dtype=np.uint32)
+        model["day_counts"][10] = 5
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "output.csv"
+            write_csv(model, path, rows=1200, chunk_size=1200, seed=3)
+            with path.open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+        codes = set(model["bank_codes"])
+        self.assertTrue(all(row["ORDERING_BIC8"] in codes and row["BENEFICIARY_BIC8"] in codes for row in rows))
+        self.assertTrue(all(set(row["BIC8_PATH"].split(";")) <= codes | {"..."} for row in rows))
+        self.assertEqual({int(row["EPOCH_SECONDS"]) // 86400 for row in rows}, {model["source_start"] // 86400 + 10})
+        self.assertTrue(all(row["TOTAL_DURATION"].endswith(".0") for row in rows))
+        model["day_counts"] = model["day_counts"][:-1]
+        with self.assertRaises(ValueError):
+            PaymentGenerator(model, 3, 10)
 
     def test_theil_u_preserves_direction(self):
         u_x_given_y, u_y_given_x = theil([("A", "a", 5), ("A", "b", 5), ("B", "c", 10)])

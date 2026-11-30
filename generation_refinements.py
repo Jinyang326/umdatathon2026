@@ -318,5 +318,6 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
         else:
             pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in working)
             token=np.full(len(body),f'<chr:{pattern}>',dtype=object)
-        result[take]=prefix+body;tokens[take]='/'+token
+        # Every account in the Swift file starts with _FAKE_; the research export keeps a unique six-character prefix.
+        result[take]=('_FAKE_'+body) if model.get('swift_account_prefix') else prefix+body;tokens[take]='/'+token
     return result,tokens,structured

@@ -440,6 +440,10 @@ class PaymentGenerator:
             self.day_p=calendar_weights(model['v7_history'],self.days,model['v7_fit']['cutoff']//86400,self.day_p,window_total)
         elif window_total is not None:
             raise ValueError('Supplied-window calendar requires a V7 model')
+        if 'day_counts' in model:
+            # Final round: the file's own daily volumes for all 93 days replace the calendar fitted before July.
+            if len(model['day_counts']) != len(self.days): raise ValueError('day_counts must cover every calendar day')
+            self.day_p = probabilities(np.asarray(model['day_counts'], dtype=np.float64)); self.v8_calendar = None
         if 'affiliation_fit' in model:
             self.seen_secondary=set()
             self.top_receiver_slots=model['top_receiver_transfer'][1]
@@ -457,6 +461,10 @@ class PaymentGenerator:
             return out
         # A bijection gives fresh, unique eight-character codes, retaining country.
         self.codes=np.array([letters((i+seed*997)%(26**4))+c+'S0' for i,c in enumerate(self.country)],dtype=object)
+        if 'bank_codes' in model:
+            # Final round: the leaderboard compares bank codes with the Swift file, so the package carries its bank list.
+            if len(model['bank_codes']) != model['nb']: raise ValueError('bank_codes must name every bank')
+            self.codes = np.asarray(model['bank_codes'], dtype=object)
         self.by_country=RaggedAlias({i:(np.flatnonzero(model['bank_country']==i),np.ones(np.sum(model['bank_country']==i))) for i in range(len(model['countries']))},([0],[1]))
         self.slots=np.ones((2,model['nb'],2),dtype=np.int64)
         for (role,b,business),count in model['slots'].items():self.slots[int(role=='receiver'),b,int(business)]=max(count,1)
