@@ -64,6 +64,11 @@ brackets). The handbook itself is not stored in this repository.
   similarity tests, the proposed routing experiment and the live presentation.
   See the [release and verification notes](reviews/final_generator_release_20261130.md) and
   the [live pitch](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf).
+  Scored on every column as written (70 features and 182 column pairs), the package of those notes is 0.4521
+  from a Swift sample of the same size, where two Swift samples are 0.0294 apart: its bank codes, account
+  prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
+  is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. It is a
+  candidate; the notes above and the pitch still describe the earlier package.
 - **Data.** Only the organisers' dataset may be used for the analysis; no external primary dataset (3.2).
   External reference statistics from credible sources, such as research papers, government reports and
   industry publications, may be used to calibrate, justify and scale the analysis (3.3). In this repository

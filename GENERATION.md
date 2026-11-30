@@ -10,6 +10,25 @@ The original 23-notebook audit and its metrics remain a separate result. The new
 
 The [final-round release](reviews/final_generator_release_20261130.md) documents the smaller submission model, the routing comparison and the rules for reproducing the one-million-row CSV. The records and fitted parameters are stored locally.
 
+The [aligned package](reviews/final_generator_alignment_results_20261130.md) keeps that model and writes the columns as the Swift file writes them: the file's own bank codes, accounts that start with `_FAKE_`, durations with one decimal, uppercase party text cut every 35 characters, and receiver accounts that repeat. Build it on the team's computer:
+
+```bash
+python scripts/compact_final_model.py /path/to/pooled/model.pkl compact.pkl
+python scripts/fit_endpoint_novelty.py /path/to/source_profiles.duckdb compact.pkl routed.pkl
+python scripts/fit_final_reference.py /path/to/source_profiles.duckdb routed.pkl reference.pkl
+python scripts/fit_party_text.py /path/to/source.parquet reference.pkl aligned.pkl --rows 600000 --shapes 1200
+python scripts/build_final_zip.py aligned.pkl PEARSEN_generator_aligned.zip
+```
+
+Score a generated file on every column, and check that no record repeats a Swift record:
+
+```bash
+python scripts/score_like_leaderboard.py reference /path/to/source.parquet cache/
+python scripts/score_like_leaderboard.py score cache/ output.csv report.json
+python scripts/record_digests.py digest output.csv digests.npy
+python scripts/record_digests.py overlap /path/to/swift_file.csv digests.npy
+```
+
 ## Feature groups and labels
 
 The generator composes customer/account attributes, payment-network routes, currency/conversions, amounts, duration, calendar timing, party text and anomaly events. Dependencies connect the groups: customer types affect amounts; routes determine participant and conversion counts; duplicate events share their core payment fields; romance sequences use individual senders and increasing amounts. This is multi-feature construction, with both supported rules and fitted approximations.
