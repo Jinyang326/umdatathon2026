@@ -64,5 +64,5 @@ samples 91.54), graph 95.87 (99.36), text 93.63 (99.65). One check per rule insi
 ## Still open
 
 Receivers fitted with the number of accounts as a target; business names by country; texts of five lines; the
-route string; currency given the sending bank. The pitch slides still describe the package of the morning of
-1 December (`215e7f8f`).
+route string; currency given the sending bank. The pitch slides were rebuilt on this package on
+1 December 2026 (`slides/v5/finale.py`, records in `outputs/final_round_20261201/package_3/`).

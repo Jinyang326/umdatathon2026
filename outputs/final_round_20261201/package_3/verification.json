@@ -76,7 +76,7 @@
    "output_sha256": "54550e7c699750f4ecea89c71e1e267ba4a4f1e01a8563b439de3e85b8290203"
   }
  },
- "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5 (Faker 40.63.0): same output bytes for seed 2026, 88.4 seconds",
+ "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5 (Faker 40.63.0): same output bytes for seeds 2026, 7 and 42 (seed 2026: 88.4 seconds)",
  "mac_outside_a_container": {
   "libraries": "Python 3.14.0rc2, NumPy 2.3.3, pandas 2.3.2, Faker 40.54.0",
   "seconds_seed_2026": 35.9,
@@ -115,7 +115,12 @@
   "two_swift_samples": 0.0294
  },
  "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 46 entries on, 5 replaced, 13 off",
- "unit_tests": "see the release note",
+ "unit_tests": {
+  "passed": 104,
+  "python": "3.14.0rc2",
+  "duckdb": "1.5.4",
+  "where": "the Mac, python -m unittest discover -s tests"
+ },
  "left_out": "the currency table of the same teammate package: it adds nothing to the total and lowers the home-currency share from 93.4% to 89.5%",
  "accounts_seed_2026": {
   "sender_accounts": 153733,

@@ -57,7 +57,7 @@ brackets). The handbook itself is not stored in this repository.
 |---|---|---|
 | Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 3, SHA-256 beginning `707027cd`, 4,520,590 of 5,000,000 bytes. Verified in the judging image: [release note](reviews/final_generator_package_3_20261201.md), [record](outputs/final_round_20261201/package_3/verification.json). Not uploaded to the leaderboard yet (0 of 3 uploads used). |
 | What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 3: 46 entries on, 5 replaced, 13 off. |
-| Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Describes the first package of 1 December (`215e7f8f`); the rebuild on package 3 is in progress. |
+| Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Rebuilt on package 3 on 1 December 2026; every number is read from the records of that package ([sources by slide](slides/v5/README.md)). |
 | Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
 | How to rebuild | [GENERATION.md](GENERATION.md) | Fit scripts and the build chain up to package 3. |
 
@@ -85,7 +85,7 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (package 3, SHA-256 beginning `707027cd`, since 1 December 2026; the pitch still describes package `215e7f8f`).
+  (package 3, SHA-256 beginning `707027cd`, since 1 December 2026; the pitch describes this package).
   Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
@@ -147,10 +147,10 @@ leaderboard's own list of checks is not published, so its scores will differ fro
 
 | Area | Points still open | What is behind it |
 |---|---:|---|
-| Party text | 0.78 | Spread over 28 checks, mostly the sender's name and address. The mix of business name forms differs by country, and texts of five lines are too few (2.7% of sender texts against 4.7% in the file, measured on package 2) |
+| Party text | 0.78 | Spread over 28 checks, mostly the sender's name and address. Name lengths are fitted for all countries together, and texts of five lines are too few (2.9% of sender texts against 4.7% in the file) |
 | Accounts (graph) | 0.70 | Share of a bank's payments to its busiest receiver, senders per receiver account, payments and receivers per sender account, receiver accounts per bank. Receiver accounts are too few: 315,721 against 414,240 in a Swift sample |
 | Bank codes | 0.31 | The full route (BIC8_PATH) and the single steps on it, which depend on the middle banks. The first and last bank match |
-| Account text | 0.12 | Number of digits and of characters in the two account columns |
+| Account text | 0.12 | Number of digits and of characters in the two account columns: formats other than IBAN come in another mix of lengths |
 | Ordinary fields | 0.08 | 14 checks (time, currency, amount, duration, flags); 0.0055 against 0.0036 between two Swift samples |
 | Total | 1.99 | Seed 2026: 94.32 minus 92.33 |
 

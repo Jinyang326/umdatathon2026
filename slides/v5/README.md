@@ -4,7 +4,7 @@ The full deck keeps the detailed evidence. The live pitch uses the same rule and
 
 | File | Slides | Contents |
 |---|---|---|
-| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 14 | Grand Finale live talk on the submitted generator: how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, receivers, new bank pairs), what the cut from 761 MB to 5 MB kept and cost, the score on every column and the gaps left; references; two backup slides (rule map of the package, package checks) |
+| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 14 | Grand Finale live talk on the submitted generator: how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, senders and receivers, new bank pairs), what the cut from 761 MB to 5 MB kept and how the bank pairs are packed, the score on every column and the gaps left; references; two backup slides (rule map of the package, package checks) |
 | `out/UMDAC_2026_PEARSEN_final_pitch_12.pdf` (and `.pptx`) | 12 | The same talk without the two backup slides and without speaker notes |
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
 | `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | One main chart per feature slide, with the rule, how it was tested and why it matters. Slides 11–13 give V10 validation, the recovery follow-up and the scam review workload. |
@@ -85,19 +85,21 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 
 ## Final pitch of 1 December 2026 (submitted package)
 
-`finale.py` builds 12 slides and two backup slides on the package in [`submission/`](../../submission/README.md) (SHA-256 beginning `215e7f8f`). Every number is read
-from a result file and the build stops if the files disagree. Records of this package are in
-`outputs/final_round_20261201/submitted/`; earlier models and packages keep theirs in `outputs/final_round_20261130/`.
+`finale.py` builds 12 slides and two backup slides on the package in [`submission/`](../../submission/README.md)
+(package 3, SHA-256 beginning `707027cd`). Every number is read from a result file and the build stops if the files
+disagree. Records of this package are in `outputs/final_round_20261201/package_3/`; the first package of 1 December
+(`215e7f8f`) keeps its records in `outputs/final_round_20261201/submitted/`, and earlier models and packages theirs in
+`outputs/final_round_20261130/`.
 
 | Slides | Numbers from |
 |---|---|
-| 3 Bank codes and accounts, 4 Party text | `submitted/format_checks.json` (`scripts/format_checks.py`, 300,000 records per file), `submitted/account_formats.json` (`scripts/account_layout_check.py`) and `submitted/route_and_formats.json` (`scripts/route_and_format_check.py`, the bank's main account format) |
-| 5 Routing | `submitted/route_and_formats.json` (bank count, whole Swift file), `submitted/targeted.json` and `previous/targeted.json` (`scripts/score_targeted.py`: Theil's U of the bank count, middle places), `outputs/final_round_20261128/recovery_pair_occupancy.json` and `outputs/final/results_ledger.json` (payments on known bank pairs, no error) |
-| 7 Receivers | `outputs/final_round_20261130/{v10,v12-exposure}-*.json` and `submitted/evaluator-*.json` (`scripts/evaluate_final_generator.py`, three seeds), `submitted/package-2026.json` for account counts |
-| 8 New bank pairs | `submitted/new_pairs_by_route_length.json` (`scripts/new_pairs_by_route_length.py`, three seeds; new pair: first and last bank with no payment before July, at any route length) |
-| 9 Size limit | `submitted/model_budget.json` (`scripts/model_budget.py`) and `submitted/evaluator-*.json` |
-| 1 Opening, 10 Scores, 11 What remains | `outputs/final_round_20261130/aligned/step0-packaged-clock-corrected-2026.json` and `submitted/package-*.json` (`scripts/score_like_leaderboard.py`); 11 also `submitted/targeted.json` |
-| 14 Package checks (backup) | `submitted/verification.json` and `submitted/environments.json` |
+| 3 Bank codes and accounts, 4 Party text | `package_3/format_checks.json` (`scripts/format_checks.py`, 300,000 records per file), `package_3/account_formats.json` (`scripts/account_layout_check.py`) and `package_3/route_and_formats.json` (`scripts/route_and_format_check.py`, the bank's main account format); slide 4 also `bank_network/party_text_rules_fit.json` (texts of one short code) and `package_3/text_lines.json` (lines per text, in the notes) |
+| 5 Routing | `package_3/route_and_formats.json` (bank count, whole Swift file), `package_3/targeted.json` and `previous/targeted.json` (`scripts/score_targeted.py`: Theil's U of the bank count, middle places), `outputs/final_round_20261128/recovery_pair_occupancy.json` and `outputs/final/results_ledger.json` (payments on known bank pairs, no error), `package_3/bank_network_fit.json` (pairs with a payment on three or more banks, none with both types) |
+| 7 Senders and receivers | `outputs/final_round_20261130/{v10,v12-exposure}-*.json` and `package_3/evaluator-*.json` (`scripts/evaluate_final_generator.py`, three seeds), `package_3/main-2026.json` for account counts, `package_3/bank_network_fit.json` for the shares of regular receivers and senders |
+| 8 New bank pairs | `package_3/new_pairs_by_route_length.json` (`scripts/new_pairs_by_route_length.py`, three seeds; new pair: first and last bank with no payment before July, at any route length), `package_3/new_pairs_expected.json` (whole file: share observed, share expected if the day is independent of the pair) and `package_3/bank_network_fit.json` (stored pairs and pairs drawn by rule) |
+| 9 Size limit | `package_3/model_budget.json` (`scripts/model_budget.py`), `package_3/bank_network_fit.json` (bytes of the packed pairs and of the tables they replace) and `package_3/evaluator-*.json`; sizes of the tables left out from `submitted/model_budget.json` |
+| 1 Opening, 10 Scores, 11 What remains | `outputs/final_round_20261130/aligned/step0-packaged-clock-corrected-2026.json` and `package_3/main-*.json` (`scripts/score_like_leaderboard.py`); 10 also `package_3/verification.json` (the weighted score); 11 also `package_3/targeted.json` and `package_3/text_lines.json` |
+| 14 Package checks (backup) | `package_3/verification.json` and `package_3/environments.json` |
 | 6 Romance scams | as in the nine-slide pitch; version names and rule codes removed from the slides |
 
 Sources: Swift's BIC page and IBAN Registry (Release 103) for the code layouts, and Deutsche Bank's payments
@@ -111,14 +113,25 @@ how busy they are; slide 8 counts new pairs at every route length, where a Swift
 22% of July payments to a new pair on short and long routes alike, and the package 13.5% (the whole file: 5.1%, because
 ten million payments have seen more pairs before July); slides 9 to 11 carry the numbers of this package.
 
+Changes for package 3 (1 December 2026): the opening and slide 10 give the distance 0.07 (0.45 for the preliminary
+generator cut to 5 MB) and slide 10 adds the weighted score, 92.3 against 94.3 for two Swift samples. Slide 2 draws
+the rules of package 3 from the rule register. Slide 4 adds that a text of one short code is always the party's own
+bank code. Slide 5 adds that no pair has both payment types in the whole file. Slide 7 covers senders as well: 75% of
+a bank's payments go to regular receivers and 59% come from regular senders; it names the cost, 315,721 receiver
+accounts against 414,240. Slide 8 is rewritten: the package stores the 571,656 pairs with two or more payments and
+draws the others by rule, with no separate new-pair step, and reaches 21% of July payments on a new pair (Swift sample
+22%); in the whole file 5.11% of July payments fall on a new pair and 5.08% are expected if the day does not depend on
+the pair. Slide 9 explains the packed pair list (about 2.7 bytes a pair) and reports that the package uses 6,886
+sending banks against 6,894. Slide 11 names the gaps of package 3: party text, receiver accounts and whole routes.
+
 Figures that grow or shrink with the size of a file (new pairs, repeat payees, Theil's U given a bank, counts of banks
 and accounts) are quoted from a Swift sample of one million payments and named as such on the slides. The home-currency
 share on slides 1 and 9 is the July check in `outputs/final/results_ledger.json` (93.4% of 2,897,152 payments).
 
 Names on the slides since 1 December: the preliminary-round generator appears as "Preliminary generator, 761 MB" and,
 cut to fit the size limit before it wrote codes, accounts and text as the file does, as "Preliminary generator, 5 MB"
-(distance 0.45). The package of 30 November is not named: slide 5 says "before this rule" and slide 8 "New-pair step,
-three or more banks only". "Preliminary round" replaces "first round". The record files keep their own keys
+(distance 0.45). Earlier packages are not named: slide 5 says "before this rule", and slide 8 "Familiar pairs only" and
+"With a separate new-pair step" (the first package of 1 December). "Preliminary round" replaces "first round". The record files keep their own keys
 ("Earlier package", "Previous package").
 
 Slide 2 lists the rules each of six generator steps applies and slide 13 (backup) the full 13-step map; both read
