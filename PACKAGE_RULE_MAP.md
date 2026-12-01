@@ -1,11 +1,11 @@
 # Business-rule map of the submitted package
 
-What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `707027cd`, 4,520,590 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 20,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
+What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `70574dd6`, 4,777,994 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
 
 ## Summary
 
 - **20 of the 21 numbered rules act in the package.** Replaced: R022.
-- **19 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
+- **21 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
 - **13 first-round tables are off**: they did not fit in 5 MB. In the package: 5. Replaced: 3.
 - **2 entries run on smaller tables** than in the first round.
 
@@ -31,11 +31,11 @@ flowchart TB
   end
   subgraph G2["Events, receivers and fields"]
     direction LR
-    S9["9 · Hidden route parts<br/>1 in the package"]
+    S9["9 · Hidden route parts<br/>2 in the package"]
     S10["10 · Anomalies<br/>5 in the package, 2 off"]
     S11["11 · Receiver's country<br/>1 in the package, 2 off"]
     S12["12 · Route fields<br/>4 in the package"]
-    S13["13 · Party details<br/>10 in the package, 1 off"]
+    S13["13 · Party details<br/>11 in the package, 1 off"]
     S9 --> S10 --> S11 --> S12 --> S13
   end
   G0 --> G1
@@ -64,7 +64,8 @@ Sets: the bank named for each customer, which is sometimes not on the route.
 | Rule | In plain words | Kind | Numbers from | In the package | Tables and code |
 |---|---|---|---|---|---|
 | R017 | The customer's own bank is missing from the route about 1 time in 20, at each end | First-round rule | before July | In the package | `omissions` |
-|  | The bank named instead is drawn by how busy each bank of that country is on that side | Final round | before July | In the package | `bank_popularity` |
+|  | The bank named instead is drawn by how busy each bank of that country is on that side | Final round | before July | Replaced: the missing customer's bank is drawn on its own, by how often each bank is named so in the file | `bank_popularity` |
+|  | A customer's bank that is missing from the route is drawn on its own, by how often each bank is named so in the file; 1 in 20 shares the first bank's country. The currency and the hour stay with the first bank, the amount and the account go with the customer's bank | Final round | whole file | In the package | `missing_customer_bank_weights` |
 |  | The bank named instead, from the fitted table of replacements | First-round table | before July | Off: table left out of the 5 MB model (10.6 MB in the first-round model) | `omission_sender`, `omission_receiver` |
 
 ### Step 3: Customer types
@@ -103,8 +104,8 @@ Sets: which sender and which receiver account.
 | Rule | In plain words | Kind | Numbers from | In the package | Tables and code |
 |---|---|---|---|---|---|
 | R012 | An account keeps its customer type and its country | First-round rule | exact | In the package | `slots` |
-|  | Regular receivers: 75% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts | Final round | six numbers fitted to the account checks by a teammate; the fit script is not in the repository | In the package | `receiver_popularity`; calls `popular_slots` |
-|  | Regular senders: 59% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts | Final round | six numbers fitted to the account checks by a teammate; the fit script is not in the repository | In the package | `sender_popularity`; calls `popular_slots` |
+|  | Regular receivers: 68% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts | Final round | six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package) | In the package | `receiver_popularity`; calls `popular_slots` |
+|  | Regular senders: 92% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts | Final round | six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package) | In the package | `sender_popularity`; calls `popular_slots` |
 |  | Senders from the fitted roster of sender accounts and their activity | First-round table | before July | Off: table left out of the 5 MB model (29.8 MB in the first-round model) | `global_sender`, `sender_activity` |
 |  | Receivers from the fitted roster, with the payees a sender returns to | First-round table | before July | Off: table left out of the 5 MB model (187.3 MB in the first-round model) | `global_receiver`, `receiver_activity` |
 
@@ -142,6 +143,7 @@ Sets: places on the route that the file does not show.
 | Rule | In plain words | Kind | Numbers from | In the package | Tables and code |
 |---|---|---|---|---|---|
 | R011 | A hidden part appears at each place with a 5% chance; the flag is N exactly when a route has one | First-round rule | before July | In the package | `gap_prob` |
+|  | A hidden place hides a further bank again with the same 5% chance, written as ;...;...; | Final round | whole file | In the package | `hidden_repeat_share` |
 
 ### Step 10: Anomalies
 
@@ -190,10 +192,12 @@ Sets: bank codes, accounts, names and addresses as the file writes them.
 |  | An IBAN is the country, two check digits, the bank's four digits, eight zeros and six digits | Final round | whole file | In the package | `iban_bank_body` |
 |  | The digits of an account are one six-digit number, padded with zeros on the left; IBAN check digits run from 00 to 96 | Final round | whole file | In the package | `account_serial_digits` |
 |  | Every account starts with _FAKE_ | Final round | whole file | In the package | `swift_account_prefix` |
+|  | A short account format is written as it stands, so accounts in that format can share their text, as in the file | Final round | whole file | In the package | `account_mask_as_written` |
 | R010 | Numbered name and address lines break after 33 characters; running text is cut every 35; the spaces at the cut are dropped and TOKENS marks a cut only inside a piece | First-round rule | whole file | In the package | `party_text`, `party_text.cut_between_pieces`; calls `render` |
-|  | A sender's business name is drawn to one of 128 lengths of business names in the file; the first name is kept when the new one would change the lines or the cuts | Final round | table in the code, by a teammate; scripts/business_name_lengths.py rebuilds 109 of its 128 values | In the package | `party_text`; calls `render` |
+|  | A sender's business name is drawn to one of 128 lengths of business names in the file; the first name is kept when the new one would change the lines or the cuts | Final round | table in the code, by a teammate; scripts/business_name_lengths.py rebuilds 109 of its 128 values | Replaced: business names on both sides take the file's lengths for their side and customer type | `party_text`; calls `render` |
+|  | Business names, company keywords and free words take the file's lengths for their side and customer type (128 lengths each) | Final round | whole file | In the package | `party_text.piece_lengths`; calls `render` |
 |  | A text that is one short code is the bank code of the party's own bank | Final round | whole file | In the package | `party_text.bank_code_share`; calls `render` |
-|  | Party text in the layouts of the file: uppercase, 1,200 layouts per party type, Faker names and places of the party's country | Final round | whole file | In the package | `party_text`; calls `render`, `build_pool` |
+|  | Party text in the layouts of the file: uppercase, 4,000 layouts per party type, Faker names and places of the party's country | Final round | whole file | In the package | `party_text`; calls `render`, `build_pool` |
 |  | Text layouts of the first round | First-round table | before July | Replaced: the layouts counted in the file replace them | `v7_text` |
 |  | Long city layouts | First-round table | before July | Off: table left out of the 5 MB model (0.4 MB in the first-round model) | `city_layout_fit`, `long_city_counts` |
 

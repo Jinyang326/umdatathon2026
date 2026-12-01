@@ -1,0 +1,126 @@
+{
+ "Swift file": {
+  "bank_count": {
+   "payments": 10000000,
+   "share_by_bank_count": {
+    "2": 0.632328,
+    "3": 0.2324319,
+    "4": 0.0855386,
+    "5": 0.0314014,
+    "6": 0.0115701,
+    "7": 0.0042622,
+    "8": 0.0015481,
+    "9": 0.0005758,
+    "10": 0.0002205,
+    "11": 7.69e-05,
+    "12": 3.1e-05,
+    "13": 9.1e-06,
+    "14": 4.3e-06,
+    "15": 1.2e-06,
+    "16": 4e-07,
+    "17": 2e-07,
+    "19": 1e-07,
+    "21": 1e-07,
+    "22": 1e-07
+   },
+   "mean_bank_count": 2.5815715
+  },
+  "account_formats": {
+   "banks": 8686,
+   "banks_with_one_format": 8221,
+   "share_of_banks_with_one_format": 0.9464655767902371,
+   "account_places": 20000000,
+   "share_of_account_places_in_the_bank_main_format": 0.99615805,
+   "banks_whose_main_format_is_iban": 4294,
+   "banks_whose_main_format_is_masked": 4392
+  }
+ },
+ "Earlier package": {
+  "bank_count": {
+   "payments": 1000000,
+   "share_by_bank_count": {
+    "2": 0.631533,
+    "3": 0.232752,
+    "4": 0.086073,
+    "5": 0.031721,
+    "6": 0.011265,
+    "7": 0.004285,
+    "8": 0.001342,
+    "9": 0.000663,
+    "10": 0.000201,
+    "11": 8.3e-05,
+    "12": 3.2e-05,
+    "13": 2.2e-05,
+    "14": 2.8e-05
+   },
+   "mean_bank_count": 2.582492
+  },
+  "account_formats": {
+   "banks": 8564,
+   "banks_with_one_format": 3539,
+   "share_of_banks_with_one_format": 0.4132414759458197,
+   "account_places": 2000000,
+   "share_of_account_places_in_the_bank_main_format": 0.7726515,
+   "banks_whose_main_format_is_iban": 0,
+   "banks_whose_main_format_is_masked": 8564
+  }
+ },
+ "Submitted package": {
+  "bank_count": {
+   "payments": 1000000,
+   "share_by_bank_count": {
+    "2": 0.632157,
+    "3": 0.233266,
+    "4": 0.085115,
+    "5": 0.031247,
+    "6": 0.011452,
+    "7": 0.004309,
+    "8": 0.00152,
+    "9": 0.000607,
+    "10": 0.000212,
+    "11": 7.6e-05,
+    "12": 2.5e-05,
+    "13": 9e-06,
+    "14": 3e-06,
+    "15": 1e-06,
+    "17": 1e-06
+   },
+   "mean_bank_count": 2.580752
+  },
+  "account_formats": {
+   "banks": 7412,
+   "banks_with_one_format": 7095,
+   "share_of_banks_with_one_format": 0.9572315164597949,
+   "account_places": 2000000,
+   "share_of_account_places_in_the_bank_main_format": 0.9902555,
+   "banks_whose_main_format_is_iban": 3703,
+   "banks_whose_main_format_is_masked": 3709
+  }
+ },
+ "one_probability_rule": {
+  "probability_of_a_further_bank": 0.3677174885865103,
+  "share_by_bank_count": {
+   "2": 0.6322825114134897,
+   "3": 0.23250133717413998,
+   "4": 0.0854948077986802,
+   "5": 0.031437936010917086,
+   "6": 0.011560278876277842,
+   "7": 0.004250916715744574,
+   "8": 0.0015631364189040114,
+   "9": 0.0005747925982774945,
+   "10": 0.00021136129069671518,
+   "11": 7.772124299939945e-05,
+   "12": 2.8579460285561065e-05,
+   "13": 1.0509167361364426e-05,
+   "14": 3.86440462925625e-06,
+   "15": 1.4210091651521927e-06,
+   "16": 5.22529921468178e-07,
+   "17": 1.9214339043358488e-07,
+   "18": 7.065448497873515e-08,
+   "19": 2.5980889773753805e-08,
+   "20": 9.553627538847698e-09,
+   "21": 3.513035925475999e-09,
+   "22": 1.2918047478302212e-09
+  }
+ }
+}

@@ -39,3 +39,17 @@ score 94.32. Three changes are tested, each behind one switch in the model, so a
 - No generated record equal to a Swift record on all 20 fields (seeds 2026, 7 and 42).
 - Total on our scale above package 3 on all three seeds. A change that fails its own pass line is left out.
 - Scores in this card's results are on our scale, not the leaderboard's.
+
+## Addendum: three changes added during the work
+
+Written after their first run on seed 7; the pass lines below were checked on seeds 2026 and 42 afterwards.
+
+- G4. Piece lengths from the file (`party_text["piece_lengths"]`): business names, company keywords and free words
+  take the file's lengths per side and customer type. Pass: the party-text family falls on all three seeds.
+- G5. Hidden parts repeat (`hidden_repeat_share`): a hidden place hides a further bank again with the file's share
+  (0.0502). Pass: BIC8_PATH characters falls on all three seeds; CONTINUITY_QFLAG and PARTICIPANT_COUNT unchanged.
+- G6. The missing customer bank drawn on its own (`missing_customer_bank_weights`), the hour with the first bank.
+  Pass: the share of the home currency of the first bank's country stays at the file's 93.4%, the share by the
+  country of ORDERING_BIC8 moves to the file's 89.5%, and Theil's U of the currency given ORDERING_BIC8 falls.
+
+Results: [package 4](final_generator_package_4_20261201.md).

@@ -329,6 +329,7 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     for start,end in zip(cuts[:-1],cuts[1:]):
         take=order[start:end];template=selected[take[0]];mask,cc=model['format_catalog'][int(template)];country_prefix=bool(cc)
         working=mask[2:] if country_prefix else mask
+        written=working
         capacity=pattern_capacity(working)
         if capacity<minimum_capacity:working='9'*max(len(working),9);capacity=10**len(working)
         if capacity<2**29:
@@ -360,7 +361,10 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
                     body[shared]='X'+body[shared]
                     token[shared]='<chr:A'+mask_token[5:]
         else:
-            pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in working)
+            # Final round: a short mask is written as it stands, as in the Swift file, where accounts in a short
+            # format share their text; earlier packages widened it to nine digits to keep every account distinct.
+            shown=written if model.get('account_mask_as_written') else working
+            pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in shown)
             token=np.full(len(body),f'<chr:{pattern}>',dtype=object)
             if model.get('account_serial_digits'):
                 body=serial_pattern(pattern,ids[take],role,seed)

@@ -488,6 +488,12 @@ class PaymentGenerator:
                 self.by_country_side[side] = RaggedAlias(
                     {i: (np.flatnonzero(model['bank_country'] == i), mass[model['bank_country'] == i])
                      for i in range(len(model['countries'])) if (model['bank_country'] == i).any()}, ([0], [1]))
+        self.missing_bank_cdf=None
+        if 'missing_customer_bank_weights' in model:
+            # Final round: in the Swift file a customer's bank that is missing from the route is drawn on its own, by
+            # how often each bank is named so; only 4.8% of them share the first bank's country. The currency and the
+            # hour still follow the first bank on the route, the amount and the account follow the customer's bank.
+            self.missing_bank_cdf={side:np.cumsum(np.asarray(w,dtype=np.float64)/np.sum(w)) for side,w in model['missing_customer_bank_weights'].items()}
         self.slots=np.ones((2,model['nb'],2),dtype=np.int64)
         for (role,b,business),count in model['slots'].items():self.slots[int(role=='receiver'),b,int(business)]=max(count,1)
         fake=Faker('en_US');fake.seed_instance(seed)
@@ -625,6 +631,8 @@ class PaymentGenerator:
         for side,own,p in [('sender',ob,m['omissions'][0]),('receiver',bb,m['omissions'][1])]:
             omit=rng.random(n)<p
             if 'omission_'+side in m:own[omit]=m['omission_'+side].draw(own[omit],rng)
+            elif self.missing_bank_cdf is not None:
+                own[omit]=np.minimum(np.searchsorted(self.missing_bank_cdf[side],rng.random(int(omit.sum())),side='right'),m['nb']-1)
             elif self.by_country_side is not None:own[omit]=self.by_country_side[side].draw(m['bank_country'][own[omit]],rng)
             else:own[omit]=self.by_country.draw(m['bank_country'][own[omit]],rng)
         fc=m['bank_country'][first]
@@ -639,10 +647,11 @@ class PaymentGenerator:
         if m.get('three_bank_joint_currency') and len(triples):
             cur[triples]=joint_currency
         dy=rng.choice(self.days,n,p=self.day_p)
-        hour=m['hour'].draw(m['bank_country'][ob],rng)
+        hour_country=m['bank_country'][first] if self.missing_bank_cdf is not None else m['bank_country'][ob]
+        hour=m['hour'].draw(hour_country,rng)
         if 'weekday_hours' in m:
             from additive_fidelity import clock_hours
-            hour=clock_hours(m,dy,m['bank_country'][ob],hour,record_tags,self.seed)
+            hour=clock_hours(m,dy,hour_country,hour,record_tags,self.seed)
         # A compact hour table stores uint16, but 19:00 already exceeds 65,535 seconds.
         es = dy * 86400 + hour.astype(np.int64) * 3600 + rng.integers(0, 3600, n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
@@ -788,9 +797,17 @@ class PaymentGenerator:
         racc=np.array([f'{c}SYNR{int(i):014d}' for c,i in zip(rc,rid)],dtype=object)
         route=self.codes[path[:,0]].copy()
         conv=np.zeros(n,dtype=np.int32)
+        repeat=m.get('hidden_repeat_share')
+        steps=np.array([';']+[';...'*k+';' for k in range(1,6)],dtype=object)
         for j in range(1,width):
             live=j<pc
-            route[live]=route[live]+np.where(hidden[live,j-1],';...;',';')+self.codes[path[live,j]]
+            if repeat:
+                # In the Swift file a step between two named banks hides a further bank again with the same
+                # probability: of 789,558 hidden steps, 39,632 hide two banks or more, and 1,958 of those three or more.
+                u=(mix64(record_tags[live]*np.uint64(64)+np.uint64(j)+np.uint64(self.seed+90001))%np.uint64(2**32)).astype(np.float64)/2**32
+                more=np.minimum(np.floor(np.log(np.maximum(u,1e-12))/np.log(repeat)),4).astype(np.int64)
+                route[live]=route[live]+steps[np.where(hidden[live,j-1],1+more,0)]+self.codes[path[live,j]]
+            else:route[live]=route[live]+np.where(hidden[live,j-1],';...;',';')+self.codes[path[live,j]]
             conv[live]+=(m['zones'][m['bank_country'][path[live,j-1]]]!=m['zones'][m['bank_country'][path[live,j]]])
         keys=path[:,0].astype(np.int64)*m['nb']+path[np.arange(n),pc-1]
         covered_share=m['pcovered']

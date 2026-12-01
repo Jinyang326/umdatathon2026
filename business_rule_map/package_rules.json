@@ -1,10 +1,10 @@
 {
   "package": {
-    "sha256": "707027cdca867c731b1003d1fe3a84c2c5f4fd90c238a4f012a33c77b8cc5e16",
-    "uncompressed_bytes": 4520590,
+    "sha256": "70574dd6f92ab0d032423a6ff64743e875929df2539b95a2dedafa398bde59ef",
+    "uncompressed_bytes": 4777994,
     "files": 16
   },
-  "traced_rows": 20000,
+  "traced_rows": 50000,
   "summary": {
     "numbered_rules": 21,
     "numbered_rules_on": 20,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 5,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 3,
-    "final_round_additions_on": 19,
-    "final_round_additions": 20,
+    "final_round_additions_on": 21,
+    "final_round_additions": 24,
     "reduced": 2,
     "unreached": 0
   },
@@ -310,6 +310,28 @@
         "bank_popularity"
       ],
       "fit": "before July",
+      "replaced_by": [
+        "missing_customer_bank_weights"
+      ],
+      "replaced_note": "the missing customer's bank is drawn on its own, by how often each bank is named so in the file",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "missing_customer_bank_weights"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "kind": "final",
+      "name": "A customer's bank that is missing from the route is drawn on its own, by how often each bank is named so in the file; 1 in 20 shares the first bank's country. The currency and the hour stay with the first bank, the amount and the account go with the customer's bank",
+      "short": "Missing customer bank drawn on its own",
+      "tables": [
+        "missing_customer_bank_weights"
+      ],
+      "fit": "whole file",
       "rule": "",
       "calls": [],
       "status": "on",
@@ -497,7 +519,7 @@
     {
       "step": 6,
       "kind": "final",
-      "name": "Regular receivers: 75% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts",
+      "name": "Regular receivers: 68% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts",
       "short": "Regular receivers",
       "tables": [
         "receiver_popularity"
@@ -505,7 +527,7 @@
       "calls": [
         "synthetic_generator.py:popular_slots"
       ],
-      "fit": "six numbers fitted to the account checks by a teammate; the fit script is not in the repository",
+      "fit": "six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -513,7 +535,7 @@
     {
       "step": 6,
       "kind": "final",
-      "name": "Regular senders: 59% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts",
+      "name": "Regular senders: 92% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts",
       "short": "Regular senders",
       "tables": [
         "sender_popularity"
@@ -521,7 +543,7 @@
       "calls": [
         "synthetic_generator.py:popular_slots"
       ],
-      "fit": "six numbers fitted to the account checks by a teammate; the fit script is not in the repository",
+      "fit": "six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -802,6 +824,20 @@
         "gap_prob"
       ],
       "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 9,
+      "kind": "final",
+      "name": "A hidden place hides a further bank again with the same 5% chance, written as ;...;...;",
+      "short": "Hidden parts repeat",
+      "tables": [
+        "hidden_repeat_share"
+      ],
+      "fit": "whole file",
+      "rule": "",
       "calls": [],
       "status": "on",
       "evidence": {}
@@ -1137,6 +1173,20 @@
     },
     {
       "step": 13,
+      "kind": "final",
+      "name": "A short account format is written as it stands, so accounts in that format can share their text, as in the file",
+      "short": "Short account formats as written",
+      "tables": [
+        "account_mask_as_written"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
       "kind": "rule",
       "rule": "R010",
       "name": "Numbered name and address lines break after 33 characters; running text is cut every 35; the spaces at the cut are dropped and TOKENS marks a cut only inside a piece",
@@ -1164,6 +1214,30 @@
         "party_text.py:render"
       ],
       "fit": "table in the code, by a teammate; scripts/business_name_lengths.py rebuilds 109 of its 128 values",
+      "replaced_by": [
+        "party_text.piece_lengths"
+      ],
+      "replaced_note": "business names on both sides take the file's lengths for their side and customer type",
+      "rule": "",
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "party_text.piece_lengths"
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Business names, company keywords and free words take the file's lengths for their side and customer type (128 lengths each)",
+      "short": "Piece lengths from the file",
+      "tables": [
+        "party_text.piece_lengths"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "whole file",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -1187,7 +1261,7 @@
     {
       "step": 13,
       "kind": "final",
-      "name": "Party text in the layouts of the file: uppercase, 1,200 layouts per party type, Faker names and places of the party's country",
+      "name": "Party text in the layouts of the file: uppercase, 4,000 layouts per party type, Faker names and places of the party's country",
       "short": "Party text in the Swift layout",
       "tables": [
         "party_text"

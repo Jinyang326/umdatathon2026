@@ -1,0 +1,49 @@
+{
+ "how": "currency equal to the majority currency of a country in the whole Swift file; country of the first bank on the route, or of ORDERING_BIC8; generated outputs of seed 7",
+ "Swift file": {
+  "home currency of the first bank's country": 0.9342,
+  "home currency of the ordering bank's country": 0.8945,
+  "ordering bank not the first bank": 0.0498,
+  "of those, same country": 0.0483
+ },
+ "package 3": {
+  "home currency of the first bank's country": 0.9341,
+  "home currency of the ordering bank's country": 0.9341,
+  "ordering bank not the first bank": 0.0431,
+  "of those, same country": 1.0,
+  "median currencies per first-bank country": 7.0
+ },
+ "teammate's currency package (SHA-256 e547927f)": {
+  "home currency of the first bank's country": 0.8937,
+  "home currency of the ordering bank's country": 0.8937,
+  "ordering bank not the first bank": 0.0431,
+  "of those, same country": 1.0,
+  "median currencies per first-bank country": 15.0
+ },
+ "package 4": {
+  "home currency of the first bank's country": 0.9342,
+  "home currency of the ordering bank's country": 0.8946,
+  "ordering bank not the first bank": 0.0496,
+  "of those, same country": 0.0496
+ },
+ "package 4, three seeds": {
+  "2026": {
+   "home currency of the first bank's country": 0.9343,
+   "home currency of the ordering bank's country": 0.8951,
+   "ordering bank not the first bank": 0.0492,
+   "of those, same country": 0.049
+  },
+  "7": {
+   "home currency of the first bank's country": 0.9342,
+   "home currency of the ordering bank's country": 0.8946,
+   "ordering bank not the first bank": 0.0496,
+   "of those, same country": 0.0496
+  },
+  "42": {
+   "home currency of the first bank's country": 0.9343,
+   "home currency of the ordering bank's country": 0.8951,
+   "ordering bank not the first bank": 0.0491,
+   "of those, same country": 0.0469
+  }
+ }
+}

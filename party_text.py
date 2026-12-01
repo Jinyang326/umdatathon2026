@@ -157,6 +157,29 @@ class PartyText:
         # Final round: how the file cuts a long line, and the share of one-code texts that are the party's bank code.
         self.cut_as_file = bool(table.get("cut_between_pieces"))
         self.bank_code_share = table.get("bank_code_share")
+        # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
+        # kind (128 quantiles), and the piece is the pool value of the nearest length.
+        self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
+
+    def by_length(self, pool, name, values):
+        """Pool values indexed by length: entry n holds the values whose length is nearest to n."""
+        cache = pool.setdefault("_by_length", {})
+        found = cache.get(name)
+        if found is None:
+            groups = {}
+            for value in sorted(set(values)):
+                groups.setdefault(len(value), []).append(value)
+            lengths = sorted(groups)
+            found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
+        return found
+
+    def sized(self, role, business, tag, pool, name, values, bits):
+        """A value of the length drawn for this piece, or None when the table has no lengths for it."""
+        lengths = self.piece_lengths.get((role, business, tag))
+        if lengths is None:
+            return None
+        options = self.by_length(pool, name, values)[int(lengths[bits & 127])]
+        return options[(bits >> 7) % len(options)]
 
     def pool(self, country, key):
         locales = self.country_locales.get(country)
@@ -220,7 +243,11 @@ class PartyText:
                             kind = "name"
                         values = pool[kind]
                         piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
-                        if role == 0 and kind in ("business", "business_core"):
+                        sized = self.sized(role, bool(business[row]), tag, pool, kind, values,
+                                           ((key * STABLE[kind]) & MASK64) >> 17) if self.piece_lengths else None
+                        if sized is not None:
+                            piece = sized
+                        elif role == 0 and kind in ("business", "business_core"):
                             target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
                             options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
                             replacement = options[(key >> 16) % len(options)]
@@ -234,8 +261,16 @@ class PartyText:
                     elif kind == "country_name":
                         piece = self.country_name(country); tags += f"<country_name:{country}:en-gb>"
                     elif kind == "other_words":
-                        values = pool["name" if not business[row] else "business"] if first else pool["street"]
-                        piece = values[(((key * OTHER_WORDS) & MASK64) >> 40) % len(values)]; tags += f"<other_words:{len(piece)}>"
+                        source = ("name" if not business[row] else "business") if first else "street"
+                        values = pool[source]
+                        piece = values[(((key * OTHER_WORDS) & MASK64) >> 40) % len(values)]
+                        if self.piece_lengths:
+                            cached = "other_words:" + source in pool.get("_by_length", {})
+                            words_too = values if cached else values + [word for value in values for word in value.split()]
+                            sized = self.sized(role, bool(business[row]), "other_words", pool, "other_words:" + source, words_too,
+                                               ((key * OTHER_WORDS) & MASK64) >> 17)
+                            piece = sized if sized is not None else piece
+                        tags += f"<other_words:{len(piece)}>"
                     elif kind == "separator":
                         piece = param; tags += f"<separator:{param}>"
                     else:
@@ -262,7 +297,11 @@ class PartyText:
                             word = words[kind][draw % len(words[kind])]
                             piece = word.upper(); tags += f"<{kind}:{word}>"
                         elif kind == "other_word":
-                            piece = words[kind][draw % len(words[kind])]; tags += f"<other_word:{len(piece)}>"
+                            piece = words[kind][draw % len(words[kind])]
+                            if self.piece_lengths:
+                                sized = self.sized(role, bool(business[row]), "other_word", pool, "other_word", words[kind], draw >> 3)
+                                piece = sized if sized is not None else piece
+                            tags += f"<other_word:{len(piece)}>"
                         else:  # an account written inside the text
                             piece = country + "".join(DIGITS[(draw >> shift) % 10] for shift in range(0, 40, 2)); tags += f"<iban:{len(piece)}>"
                     text += piece

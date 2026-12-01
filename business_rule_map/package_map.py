@@ -2,7 +2,7 @@
 
     python business_rule_map/package_map.py [submission/PEARSEN_generator.zip]
 
-Reads the model inside the ZIP, runs 20,000 rows from the unpacked package with a call trace, and marks every entry
+Reads the model inside the ZIP, runs 50,000 rows from the unpacked package with a call trace, and marks every entry
 of the register below:
 
     on        every table the entry needs is in the model and every function it names was called
@@ -81,7 +81,11 @@ REGISTER = [
     E(step=2, kind="rule", rule="R017", name="The customer's own bank is missing from the route about 1 time in 20, at each end",
       short="Customer's bank missing from the route", tables=["omissions"], fit="before July"),
     E(step=2, kind="final", name="The bank named instead is drawn by how busy each bank of that country is on that side",
-      short="Named bank drawn by how busy it is", tables=["bank_popularity"], fit="before July"),
+      short="Named bank drawn by how busy it is", tables=["bank_popularity"], fit="before July",
+      replaced_by=["missing_customer_bank_weights"],
+      replaced_note="the missing customer's bank is drawn on its own, by how often each bank is named so in the file"),
+    E(step=2, kind="final", name="A customer's bank that is missing from the route is drawn on its own, by how often each bank is named so in the file; 1 in 20 shares the first bank's country. The currency and the hour stay with the first bank, the amount and the account go with the customer's bank",
+      short="Missing customer bank drawn on its own", tables=["missing_customer_bank_weights"], fit="whole file"),
     E(step=2, kind="table", name="The bank named instead, from the fitted table of replacements",
       short="Fitted table of replacement banks", tables=["omission_sender", "omission_receiver"], fit="before July"),
 
@@ -108,12 +112,12 @@ REGISTER = [
 
     E(step=6, kind="rule", rule="R012", name="An account keeps its customer type and its country",
       short="Accounts keep type and country", tables=["slots"], fit="exact"),
-    E(step=6, kind="final", name="Regular receivers: 75% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts",
+    E(step=6, kind="final", name="Regular receivers: 68% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts",
       short="Regular receivers", tables=["receiver_popularity"], calls=["synthetic_generator.py:popular_slots"],
-      fit="six numbers fitted to the account checks by a teammate; the fit script is not in the repository"),
-    E(step=6, kind="final", name="Regular senders: 59% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts",
+      fit="six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)"),
+    E(step=6, kind="final", name="Regular senders: 92% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts",
       short="Regular senders", tables=["sender_popularity"], calls=["synthetic_generator.py:popular_slots"],
-      fit="six numbers fitted to the account checks by a teammate; the fit script is not in the repository"),
+      fit="six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)"),
     E(step=6, kind="table", name="Senders from the fitted roster of sender accounts and their activity",
       short="Fitted roster of senders", tables=["global_sender", "sender_activity"], fit="before July"),
     E(step=6, kind="table", name="Receivers from the fitted roster, with the payees a sender returns to",
@@ -158,6 +162,8 @@ REGISTER = [
 
     E(step=9, kind="rule", rule="R011", name="A hidden part appears at each place with a 5% chance; the flag is N exactly when a route has one",
       short="Hidden route parts and the flag", tables=["gap_prob"], fit="before July"),
+    E(step=9, kind="final", name="A hidden place hides a further bank again with the same 5% chance, written as ;...;...;",
+      short="Hidden parts repeat", tables=["hidden_repeat_share"], fit="whole file"),
 
     E(step=10, kind="rule", rule="R016", name="Duplicates and romance scams come in groups, with fitted group sizes and time gaps",
       short="Duplicate groups and romance series", tables=["duplicate_sizes", "romance_sizes", "label_rates", "v7_event_gaps"],
@@ -207,14 +213,20 @@ REGISTER = [
       short="Account digits zero-padded", tables=["account_serial_digits"], fit="whole file"),
     E(step=13, kind="final", name="Every account starts with _FAKE_", short="_FAKE_ account prefix",
       tables=["swift_account_prefix"], fit="whole file"),
+    E(step=13, kind="final", name="A short account format is written as it stands, so accounts in that format can share their text, as in the file",
+      short="Short account formats as written", tables=["account_mask_as_written"], fit="whole file"),
     E(step=13, kind="rule", rule="R010", name="Numbered name and address lines break after 33 characters; running text is cut every 35; the spaces at the cut are dropped and TOKENS marks a cut only inside a piece",
       short="Lines of 33 and 35 characters", tables=["party_text", "party_text.cut_between_pieces"], calls=["party_text.py:render"], fit="whole file"),
     E(step=13, kind="final", name="A sender's business name is drawn to one of 128 lengths of business names in the file; the first name is kept when the new one would change the lines or the cuts",
       short="Sender business name lengths", tables=["party_text"], calls=["party_text.py:render"],
-      fit="table in the code, by a teammate; scripts/business_name_lengths.py rebuilds 109 of its 128 values"),
+      fit="table in the code, by a teammate; scripts/business_name_lengths.py rebuilds 109 of its 128 values",
+      replaced_by=["party_text.piece_lengths"],
+      replaced_note="business names on both sides take the file's lengths for their side and customer type"),
+    E(step=13, kind="final", name="Business names, company keywords and free words take the file's lengths for their side and customer type (128 lengths each)",
+      short="Piece lengths from the file", tables=["party_text.piece_lengths"], calls=["party_text.py:render"], fit="whole file"),
     E(step=13, kind="final", name="A text that is one short code is the bank code of the party's own bank",
       short="Party written as its bank code", tables=["party_text.bank_code_share"], calls=["party_text.py:render"], fit="whole file"),
-    E(step=13, kind="final", name="Party text in the layouts of the file: uppercase, 1,200 layouts per party type, Faker names and places of the party's country",
+    E(step=13, kind="final", name="Party text in the layouts of the file: uppercase, 4,000 layouts per party type, Faker names and places of the party's country",
       short="Party text in the Swift layout", tables=["party_text"], calls=["party_text.py:render", "party_text.py:build_pool"],
       fit="whole file"),
     E(step=13, kind="table", name="Text layouts of the first round", short="First-round text layouts",
@@ -235,7 +247,7 @@ def profile(frame, event, arg):
 import main
 model = pickle.load(open("model.pkl", "rb"))
 sys.setprofile(profile)
-main.write_csv(model, Path(here) / "trace.csv", rows=20000, seed=2026)
+main.write_csv(model, Path(here) / "trace.csv", rows=50000, seed=2026)
 sys.setprofile(None)
 tables = sorted(model)
 nested = sorted(f"{k}.{inner}" for k, v in model.items() if isinstance(v, dict) for inner in v if isinstance(inner, str))
@@ -299,7 +311,7 @@ def build(package):
         "reduced": sum(bool(e.get("reduced")) and e["status"] == "on" for e in entries),
         "unreached": sum(e["status"] == "off" and not e["evidence"]["tables_not_in_the_model"] for e in entries),
     }
-    return {"package": facts, "traced_rows": 20000, "summary": summary,
+    return {"package": facts, "traced_rows": 50000, "summary": summary,
             "steps": [{"step": n, "name": name, "sets": sets} for n, name, sets in STEPS],
             "blocks": [{"name": name, "steps": list(steps)} for name, steps in BLOCKS], "entries": entries}
 

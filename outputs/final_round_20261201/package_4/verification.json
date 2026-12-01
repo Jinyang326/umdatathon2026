@@ -1,0 +1,122 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "70574dd6f92ab0d032423a6ff64743e875929df2539b95a2dedafa398bde59ef",
+ "uncompressed_bytes": 4777994,
+ "zip_bytes": 2201788,
+ "files": 16,
+ "limit_bytes": 5000000,
+ "built": "1 December 2026; not uploaded to the leaderboard at the time of this record",
+ "package_before": {
+  "zip_sha256": "707027cdca867c731b1003d1fe3a84c2c5f4fd90c238a4f012a33c77b8cc5e16",
+  "record": "outputs/final_round_20261201/package_3/verification.json"
+ },
+ "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
+ "rules_added": [
+  "short account formats written as they stand (account_mask_as_written)",
+  "a hidden place on a route hides a further bank again with the file's share (hidden_repeat_share, 0.0502)",
+  "a customer's bank missing from the route is drawn on its own by how often each bank is named so in the file; the hour follows the first bank (missing_customer_bank_weights)",
+  "4,000 party text layouts per side and customer type, counted on 3,000,000 payments (1,200 on 600,000 before)",
+  "lengths of business names, company keywords and free words from the file, 128 per side and customer type (party_text piece_lengths)",
+  "sender and receiver reuse numbers fitted on the seven account checks (scripts/fit_account_reuse.py, seed 7)"
+ ],
+ "cards": [
+  "reviews/final_generator_gap_closing_card_20261201.md"
+ ],
+ "results": [
+  "reviews/final_generator_package_4_20261201.md"
+ ],
+ "rows": 1000000,
+ "columns": 20,
+ "output_sha256": {
+  "2026": "708adc01c6c5af5409eff8fe399890181d2ce062e9c3a173983337aa8a82303b",
+  "7": "acb0b95a1029effaace66491778944ea2c785a84aea4af841d3cad91ebc8885f",
+  "42": "a2d426386b002a6a235f7932dc412e56a236bbe540a64f3008d7cd1027fed425"
+ },
+ "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+ "local_image": "pearsen-scipy:verification, image id sha256:2bb415e9325aa8446b2019683acb626b408b63325fb3c1caa86bc5f35ad17326 (the judging image with the five libraries added)",
+ "added_with_pip": {
+  "AnyAscii": "0.3.3",
+  "Faker": "40.63.0",
+  "Geopandas": "1.2.0",
+  "Polars": "2.2.0",
+  "Pycountry": "26.2.16"
+ },
+ "image_libraries": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1"
+ },
+ "network": "none",
+ "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+ "seconds_in_image": {
+  "2026": 47.2,
+  "7": 46.3,
+  "42": 46.8
+ },
+ "limit_seconds": 3600,
+ "entry_points": {
+  "checked": "in the judging image, network off, seed 2026, 1 December 2026",
+  "python main.py, run from another folder": {
+   "exit": 0,
+   "output_sha256": "708adc01c6c5af5409eff8fe399890181d2ce062e9c3a173983337aa8a82303b"
+  },
+  "import main; main.__main__()": {
+   "exit": 0,
+   "output_sha256": "708adc01c6c5af5409eff8fe399890181d2ce062e9c3a173983337aa8a82303b"
+  },
+  "import main; main.main()": {
+   "exit": 0,
+   "output_sha256": "708adc01c6c5af5409eff8fe399890181d2ce062e9c3a173983337aa8a82303b"
+  }
+ },
+ "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5 (Faker 40.63.0): same output bytes for seeds 2026, 7 and 42",
+ "mac_outside_a_container": {
+  "libraries": "Python 3.14.0rc2, NumPy 2.3.3, pandas 2.3.2, Faker 40.54.0",
+  "seconds_seed_2026": 37.9,
+  "output_sha256_seed_2026": "84c13923d7e1049d4b8eab0e9dd4df08377aa2e732c9e668f90953e60fb78d75",
+  "note": "an older Faker release changes party text only"
+ },
+ "records_equal_to_a_swift_record": {
+  "swift_records_compared": 10000000,
+  "by_digest_of_20_fields": {
+   "2026": 0,
+   "7": 0,
+   "42": 0
+  },
+  "outputs": "the three outputs written in the judging image"
+ },
+ "scores_on_our_scale": {
+  "note": "100 x (1 - mean Jensen-Shannon distance) per group, weights 0.65, 0.20, 0.15; not the leaderboard's scale",
+  "package_4": {
+   "2026": 92.95,
+   "7": 92.97,
+   "42": 92.9
+  },
+  "package_before": {
+   "2026": 92.33,
+   "7": 92.3,
+   "42": 92.26
+  },
+  "two_swift_samples": 94.32
+ },
+ "mean_distance_of_the_70_checks": {
+  "package_4": {
+   "2026": 0.0573,
+   "7": 0.0567,
+   "42": 0.0584
+  },
+  "two_swift_samples": 0.0294
+ },
+ "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 48 entries on, 7 replaced, 13 off",
+ "unit_tests": {
+  "passed": null,
+  "where": "the Mac, python -m unittest discover -s tests"
+ },
+ "accounts_seed_2026": {
+  "sender_accounts": 145108,
+  "receiver_accounts": 347204,
+  "swift_sample_sender_accounts": 150891,
+  "swift_sample_receiver_accounts": 414240
+ }
+}

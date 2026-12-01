@@ -1,0 +1,17 @@
+{
+ "source": "whole Swift file",
+ "payments": 10000000,
+ "payments_whose_path_does_not_start_and_end_with_a_bank_or_has_another_count": 0,
+ "steps_between_two_named_banks": 15815715,
+ "steps_by_hidden_parts": {
+  "0": 15026157,
+  "1": 749926,
+  "2": 37674,
+  "3": 1863,
+  "4": 87,
+  "5": 8
+ },
+ "share_of_steps_with_a_hidden_part": 0.04992237151466121,
+ "share_of_hidden_steps_with_two_or_more_hidden_parts": 0.05019517248891152,
+ "share_of_steps_with_two_hidden_parts_that_have_a_third": 0.04940452159870812
+}

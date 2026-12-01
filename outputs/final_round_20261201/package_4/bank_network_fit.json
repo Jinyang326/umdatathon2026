@@ -1,0 +1,56 @@
+{
+ "read_from": "model.pkl in submission/PEARSEN_generator.zip (SHA-256 70574dd6...)",
+ "bank_network_version": 3,
+ "fit": {
+  "fitted_on": "whole Swift file",
+  "payments": 10000000,
+  "pairs": 964733,
+  "payments_with_an_end_bank_outside_the_bank_list": 142,
+  "minimum_payments_of_a_stored_pair": 2,
+  "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+  "pairs_with_a_payment_on_three_or_more_banks": 618954,
+  "pairs_from_a_bank_to_itself": 2,
+  "payments_from_a_bank_to_itself": 6,
+  "stored_pairs": 571656,
+  "payments_on_stored_pairs": 9606920,
+  "stored_pairs_with_a_known_payment_type": 474709,
+  "stored_pairs_that_are_covered": 19036,
+  "first_banks_of_stored_pairs": 7218,
+  "last_banks_of_stored_pairs": 6555,
+  "pairs_not_stored": 392938,
+  "payments_on_pairs_not_stored": 392938,
+  "first_banks_of_pairs_not_stored": 7317,
+  "last_banks_of_pairs_not_stored": 8125,
+  "first_banks_with_no_stored_pair": 1106,
+  "pairs_not_stored_from_a_bank_to_itself": 1,
+  "country_pairs_of_pairs_not_stored": 20172,
+  "rule_weights_balanced": true,
+  "largest_relative_error_of_expected_payments_before_and_after": [
+   0.8070643428330576,
+   1.1639774966099026e-07
+  ],
+  "bytes_of_the_network_tables": 1553026,
+  "bytes_of_the_tables_it_replaces": 1311237
+ },
+ "receiver_popularity": {
+  "q": 0.6832041368385304,
+  "s": 0.5501081564734543,
+  "kappa": 0.10822547944643982,
+  "g": 0.6356681827743914,
+  "d": 0.09318982614199756,
+  "sigma": 1.572516346669525
+ },
+ "sender_popularity": {
+  "q": 0.9183820270662738,
+  "s": 1.0314635592400625,
+  "kappa": 1.4319169581084488,
+  "g": 0.9625730578470015,
+  "d": 0.17609302128039517,
+  "sigma": 2.7717617663184013
+ },
+ "pairs_in_the_tables_it_replaces": {
+  "entries": 104068,
+  "pairs": 82914,
+  "read_from": "endpoint_a and endpoint_b in model.pkl of the package with SHA-256 215e7f8f... (commit 903d45c); an entry is a pair with a number of banks"
+ }
+}

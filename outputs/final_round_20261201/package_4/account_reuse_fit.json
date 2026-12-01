@@ -1,0 +1,34 @@
+{
+ "how": "differential evolution on the seven account checks, redraws of one run of package 3 (seed 7); receivers, then senders, then receivers again",
+ "mean_of_the_seven_checks": {
+  "package 3 numbers": 0.0538,
+  "fitted": 0.035090009316670105
+ },
+ "distances_after": {
+  "payments per sender account": 0.01097835282834768,
+  "payments per receiver account": 0.03231489800375897,
+  "receivers per sender account": 0.010106997786580621,
+  "senders per receiver account": 0.03803804484950828,
+  "payments per sender and receiver pair": 0.01731496724117875,
+  "receiver accounts per receiving bank": 0.041179786088180535,
+  "share of a bank's payments to its busiest receiver": 0.0956970184191359
+ },
+ "numbers": {
+  "sender": {
+   "q": 0.9183820270662738,
+   "s": 1.0314635592400625,
+   "kappa": 1.4319169581084488,
+   "g": 0.9625730578470015,
+   "d": 0.17609302128039517,
+   "sigma": 2.7717617663184013
+  },
+  "receiver": {
+   "q": 0.6832041368385304,
+   "s": 0.5501081564734543,
+   "kappa": 0.10822547944643982,
+   "g": 0.6356681827743914,
+   "d": 0.09318982614199756,
+   "sigma": 1.572516346669525
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "cut_epoch_seconds": 1688169600,
+ "Swift sample": {
+  "2026": {
+   "new_pairs": 57451,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 22422,
+   "new_pairs_on_two_bank_routes_only": 35029,
+   "july_payments": 289891,
+   "july_payments_on_new_pairs": 63326,
+   "july_payments_three_or_more_banks": 106458,
+   "july_payments_three_or_more_banks_on_new_pairs": 23252,
+   "share_of_july_payments_on_new_pairs": 0.21844762341707746,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.2184147739014447
+  },
+  "7": {
+   "new_pairs": 57484,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 22262,
+   "new_pairs_on_two_bank_routes_only": 35222,
+   "july_payments": 289247,
+   "july_payments_on_new_pairs": 63498,
+   "july_payments_three_or_more_banks": 105993,
+   "july_payments_three_or_more_banks_on_new_pairs": 23142,
+   "share_of_july_payments_on_new_pairs": 0.21952863815355042,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.2183351730774674
+  },
+  "42": {
+   "new_pairs": 57652,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 22352,
+   "new_pairs_on_two_bank_routes_only": 35300,
+   "july_payments": 289473,
+   "july_payments_on_new_pairs": 63548,
+   "july_payments_three_or_more_banks": 106503,
+   "july_payments_three_or_more_banks_on_new_pairs": 23254,
+   "share_of_july_payments_on_new_pairs": 0.21952997343448266,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.21834126738213946
+  }
+ },
+ "Swift file": {
+  "all": {
+   "new_pairs": 129193,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 51382,
+   "new_pairs_on_two_bank_routes_only": 77811,
+   "july_payments": 2899279,
+   "july_payments_on_new_pairs": 148109,
+   "july_payments_three_or_more_banks": 1065699,
+   "july_payments_three_or_more_banks_on_new_pairs": 54370,
+   "share_of_july_payments_on_new_pairs": 0.05108476969618998,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.051018158035242595
+  }
+ },
+ "5 MB model, no new-pair step": {
+  "2026": {
+   "new_pairs": 229,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 76,
+   "new_pairs_on_two_bank_routes_only": 153,
+   "july_payments": 275550,
+   "july_payments_on_new_pairs": 557,
+   "july_payments_three_or_more_banks": 101240,
+   "july_payments_three_or_more_banks_on_new_pairs": 171,
+   "share_of_july_payments_on_new_pairs": 0.0020214117220105246,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.0016890557092058475
+  },
+  "7": {
+   "new_pairs": 277,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 86,
+   "new_pairs_on_two_bank_routes_only": 191,
+   "july_payments": 275755,
+   "july_payments_on_new_pairs": 630,
+   "july_payments_three_or_more_banks": 101688,
+   "july_payments_three_or_more_banks_on_new_pairs": 203,
+   "share_of_july_payments_on_new_pairs": 0.0022846367246287464,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.0019963024152309023
+  },
+  "42": {
+   "new_pairs": 375,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 114,
+   "new_pairs_on_two_bank_routes_only": 261,
+   "july_payments": 313983,
+   "july_payments_on_new_pairs": 977,
+   "july_payments_three_or_more_banks": 115638,
+   "july_payments_three_or_more_banks_on_new_pairs": 304,
+   "share_of_july_payments_on_new_pairs": 0.003111633432383282,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.0026288936162853042
+  }
+ },
+ "Package with the new-pair step (SHA-256 215e7f8f)": {
+  "2026": {
+   "new_pairs": 38279,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 14183,
+   "new_pairs_on_two_bank_routes_only": 24096,
+   "july_payments": 289899,
+   "july_payments_on_new_pairs": 39256,
+   "july_payments_three_or_more_banks": 106644,
+   "july_payments_three_or_more_banks_on_new_pairs": 14351,
+   "share_of_july_payments_on_new_pairs": 0.1354126782086175,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.1345692209594539
+  },
+  "7": {
+   "new_pairs": 38204,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 14181,
+   "new_pairs_on_two_bank_routes_only": 24023,
+   "july_payments": 289811,
+   "july_payments_on_new_pairs": 39087,
+   "july_payments_three_or_more_banks": 106913,
+   "july_payments_three_or_more_banks_on_new_pairs": 14352,
+   "share_of_july_payments_on_new_pairs": 0.13487065708340953,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.13423998952419255
+  },
+  "42": {
+   "new_pairs": 37952,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 14150,
+   "new_pairs_on_two_bank_routes_only": 23802,
+   "july_payments": 289292,
+   "july_payments_on_new_pairs": 38861,
+   "july_payments_three_or_more_banks": 106130,
+   "july_payments_three_or_more_banks_on_new_pairs": 14309,
+   "share_of_july_payments_on_new_pairs": 0.13433140218187853,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.13482521435974748
+  }
+ },
+ "Submitted package": {
+  "2026": {
+   "new_pairs": 54923,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 21599,
+   "new_pairs_on_two_bank_routes_only": 33324,
+   "july_payments": 290268,
+   "july_payments_on_new_pairs": 61027,
+   "july_payments_three_or_more_banks": 107006,
+   "july_payments_three_or_more_banks_on_new_pairs": 22462,
+   "share_of_july_payments_on_new_pairs": 0.2102436369148511,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.2099134627964787
+  },
+  "7": {
+   "new_pairs": 54900,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 21771,
+   "new_pairs_on_two_bank_routes_only": 33129,
+   "july_payments": 290296,
+   "july_payments_on_new_pairs": 60773,
+   "july_payments_three_or_more_banks": 107470,
+   "july_payments_three_or_more_banks_on_new_pairs": 22641,
+   "share_of_july_payments_on_new_pairs": 0.20934838923030286,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.21067274588257187
+  },
+  "42": {
+   "new_pairs": 54837,
+   "new_pairs_with_a_july_payment_on_three_or_more_banks": 21429,
+   "new_pairs_on_two_bank_routes_only": 33408,
+   "july_payments": 289183,
+   "july_payments_on_new_pairs": 60867,
+   "july_payments_three_or_more_banks": 106193,
+   "july_payments_three_or_more_banks_on_new_pairs": 22290,
+   "share_of_july_payments_on_new_pairs": 0.21047917754501475,
+   "share_of_july_payments_three_or_more_banks_on_new_pairs": 0.209900840921718
+  }
+ }
+}

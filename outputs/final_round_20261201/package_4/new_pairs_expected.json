@@ -1,0 +1,18 @@
+{
+ "source": "whole Swift file",
+ "payments": 10000000,
+ "pairs_of_first_and_last_bank": 964733,
+ "july_starts_at_epoch_seconds": 1688169600,
+ "july_payments": 2899279,
+ "share_of_payments_in_july": 0.2899279,
+ "july_payments_on_a_pair_with_no_earlier_payment": 148109,
+ "pairs_first_seen_in_july": 129193,
+ "share_of_july_payments_on_a_pair_with_no_earlier_payment": 0.05108476969618998,
+ "the_same_share_if_days_were_drawn_independently_of_the_pair": 0.05076183752824466,
+ "how": "each pair of n payments has all of them in July with probability p to the power n, p the share of payments in July; expected July payments on such pairs divided by July payments",
+ "share_of_payments_in_july_by_size_of_pair": {
+  "10 or more": 0.28995934395170925,
+  "2 to 9": 0.289887057990243,
+  "one payment": 0.2894460344717929
+ }
+}

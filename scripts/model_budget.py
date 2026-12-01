@@ -18,14 +18,15 @@ GROUPS = {
         "transitions", "middle_v4", "endpoint_p", "endpoint_a", "endpoint_b", "endpoint_pc", "pair_type_keys",
         "pair_type_values", "first_p", "first_values", "endpoint_novelty", "pcovered", "nb",
         "bank_network", "bank_network_version", "bank_network_fit",
-        "route_rule", "middle_weights", "covered_pair_share", "covered_pair_share_fit"),
+        "route_rule", "middle_weights", "covered_pair_share", "covered_pair_share_fit", "hidden_repeat_share"),
     "Customers, accounts and receivers": (
         "sender_popularity", "slots", "residence", "role_probability_by_bank", "account_formats", "format_catalog", "format_countries",
         "roles", "iban_templates_v4", "iban_presentation_keys", "iban_presentation_probabilities",
         "iban_presentation_fallback", "structured_keys", "structured_probabilities", "structured_probability",
         "style_transfer", "residence_names", "receiver_popularity", "omissions",
         "bank_format", "bank_second_format", "bank_second_format_share", "bank_format_fit", "iban_bank_body",
-        "account_serial_digits"),
+        "account_serial_digits", "account_mask_as_written", "account_reuse_fit", "missing_customer_bank_weights",
+        "missing_customer_bank_fit"),
     "Processing time": (
         "short_duration_curves", "short_duration_fit", "pair_delay_values", "pair_delay_keys", "delay_values", "bank_time", "bank_mu", "v7_duration", "noise",
         "delay_probability", "correction", "duration_calibration_fit", "calibrate_labelled_durations"),
@@ -34,7 +35,7 @@ GROUPS = {
         "amount", "v7_amount_offset", "v7_cent"),
     "Calendar and clock": ("weekday_hours", "hour", "day_counts", "weekday", "v8_weeks", "v8_fit"),
     "Swift bank list": ("bank_codes", "bank_country", "countries"),
-    "Party text": ("party_text", "v7_text", "party_text_rules_fit"),
+    "Party text": ("party_text", "v7_text", "party_text_rules_fit", "party_text_layouts_fit"),
     "Scams and payment errors": (
         "scam_activity", "scam_metadata", "v7_event_gaps", "v7_history", "v7_fit", "v10_fit", "romance_sizes",
         "romance_size_p", "duplicate_sizes", "duplicate_size_p", "typo_p", "typo_k", "label_rates", "gap_prob"),
