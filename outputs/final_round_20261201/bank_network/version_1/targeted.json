@@ -1,0 +1,537 @@
+{
+ "reference": "rows 3, 13, 23, ... of the Swift file",
+ "floor": "rows 7, 17, 27, ... of the Swift file",
+ "files": {
+  "output-2026.csv": {
+   "jensen_shannon_distance": {
+    "account kind, sender": {
+     "generated": 6.820964245896767e-06,
+     "two_swift_samples": 0.00042121333176207184
+    },
+    "length of other account formats, sender": {
+     "generated": 0.09469035927778073,
+     "two_swift_samples": 0.003133784265096007
+    },
+    "zeros in the account, sender": {
+     "generated": 0.08183655094358816,
+     "two_swift_samples": 0.002416727709585864
+    },
+    "payments per account, sender": {
+     "generated": 0.08813611666932919,
+     "two_swift_samples": 0.003908657827691705
+    },
+    "payment share by account rank, sender": {
+     "generated": 0.15941535522136382,
+     "two_swift_samples": 0.002507233128365259
+    },
+    "payments per bank, sender": {
+     "generated": 0.26606781966704596,
+     "two_swift_samples": 0.016475689287396893
+    },
+    "payment share by bank rank, sender": {
+     "generated": 0.017686995466549376,
+     "two_swift_samples": 0.0018864601672824127
+    },
+    "token types, sender": {
+     "generated": 0.0735583303045988,
+     "two_swift_samples": 0.0009401687768102434
+    },
+    "pairs of consecutive token types, sender": {
+     "generated": 0.11770963531274674,
+     "two_swift_samples": 0.0022942105502426553
+    },
+    "tokens per field, sender": {
+     "generated": 0.09700804235599866,
+     "two_swift_samples": 0.002666687475018236
+    },
+    "account kind, beneficiary": {
+     "generated": 0.00041071121421656486,
+     "two_swift_samples": 0.0005359632305224136
+    },
+    "length of other account formats, beneficiary": {
+     "generated": 0.10269363267357208,
+     "two_swift_samples": 0.002731768053089848
+    },
+    "zeros in the account, beneficiary": {
+     "generated": 0.06326184090841501,
+     "two_swift_samples": 0.0024954091180072265
+    },
+    "payments per account, beneficiary": {
+     "generated": 0.053869546133188666,
+     "two_swift_samples": 0.0022507376394589407
+    },
+    "payment share by account rank, beneficiary": {
+     "generated": 0.049419096296233166,
+     "two_swift_samples": 0.002389223169909478
+    },
+    "payments per bank, beneficiary": {
+     "generated": 0.09647730115085762,
+     "two_swift_samples": 0.014942337045645406
+    },
+    "payment share by bank rank, beneficiary": {
+     "generated": 0.04490839899390127,
+     "two_swift_samples": 0.002274178050317763
+    },
+    "token types, beneficiary": {
+     "generated": 0.07340875018914986,
+     "two_swift_samples": 0.0006752970821150903
+    },
+    "pairs of consecutive token types, beneficiary": {
+     "generated": 0.11518994454609005,
+     "two_swift_samples": 0.0022108453994127484
+    },
+    "tokens per field, beneficiary": {
+     "generated": 0.10673784711320738,
+     "two_swift_samples": 0.0031471938835643393
+    },
+    "payments per bank, middle": {
+     "generated": 0.011855802702998313,
+     "two_swift_samples": 0.009124886969323037
+    },
+    "payment share by bank rank, middle": {
+     "generated": 0.002944199548416239,
+     "two_swift_samples": 0.0027659512722867465
+    },
+    "bank count": {
+     "generated": 0.0014438542395069911,
+     "two_swift_samples": 0.0013943458605479911
+    }
+   },
+   "mean_by_group": {
+    "accounts": {
+     "checks": 10,
+     "generated": 0.06937400303019334,
+     "two_swift_samples": 0.0022790717473488813
+    },
+    "banks and routes": {
+     "checks": 7,
+     "generated": 0.06305491025275368,
+     "two_swift_samples": 0.006980549807542894
+    },
+    "party text": {
+     "checks": 6,
+     "generated": 0.09726875830363191,
+     "two_swift_samples": 0.0019890671945272187
+    }
+   },
+   "theil_u": {
+    "bank count given the sending bank of the route": {
+     "swift": 0.01603609034794361,
+     "two_swift_samples": 0.016300814499216727,
+     "generated": 0.013824762481940171
+    },
+    "middle bank given the first bank, three-bank routes": {
+     "swift": 0.2831528239882135,
+     "two_swift_samples": 0.2827108209971287,
+     "generated": 0.28163900372115463
+    },
+    "middle bank given the currency, three-bank routes": {
+     "swift": 0.04068151875556419,
+     "two_swift_samples": 0.041118139636932505,
+     "generated": 0.041293761567582105
+    },
+    "CURRENCY_CODE given ORDERING_BIC8": {
+     "swift": 0.8220389789512316,
+     "two_swift_samples": 0.8218517769672993,
+     "generated": 0.8911530992354703
+    },
+    "BENEFICIARY_BIC8 given ORDERING_BIC8": {
+     "swift": 0.32900469723995995,
+     "two_swift_samples": 0.32815526458838734,
+     "generated": 0.37128904414472397
+    }
+   },
+   "counts": {
+    "distinct sender accounts": {
+     "swift": 150839,
+     "two_swift_samples": 150199,
+     "generated": 182864
+    },
+    "distinct sender banks": {
+     "swift": 6958,
+     "two_swift_samples": 6997,
+     "generated": 5202
+    },
+    "distinct beneficiary accounts": {
+     "swift": 414049,
+     "two_swift_samples": 414462,
+     "generated": 443387
+    },
+    "distinct beneficiary banks": {
+     "swift": 6753,
+     "two_swift_samples": 6781,
+     "generated": 6410
+    },
+    "distinct middle banks": {
+     "swift": 5362,
+     "two_swift_samples": 5320,
+     "generated": 5297
+    },
+    "share of middle-bank traffic at the 50 busiest middle banks": {
+     "swift": 0.40068051937561844,
+     "two_swift_samples": 0.40122498814364854,
+     "generated": 0.4014235752630058
+    },
+    "rows": {
+     "swift": 1000000,
+     "two_swift_samples": 1000000,
+     "generated": 1000000
+    }
+   }
+  },
+  "output-7.csv": {
+   "jensen_shannon_distance": {
+    "account kind, sender": {
+     "generated": 0.0007938561475397985,
+     "two_swift_samples": 0.00042121333176207184
+    },
+    "length of other account formats, sender": {
+     "generated": 0.09612274481350805,
+     "two_swift_samples": 0.003133784265096007
+    },
+    "zeros in the account, sender": {
+     "generated": 0.08189724356736021,
+     "two_swift_samples": 0.002416727709585864
+    },
+    "payments per account, sender": {
+     "generated": 0.08790489734209295,
+     "two_swift_samples": 0.003908657827691705
+    },
+    "payment share by account rank, sender": {
+     "generated": 0.15979066192570182,
+     "two_swift_samples": 0.002507233128365259
+    },
+    "payments per bank, sender": {
+     "generated": 0.26882171907629304,
+     "two_swift_samples": 0.016475689287396893
+    },
+    "payment share by bank rank, sender": {
+     "generated": 0.017714518208561843,
+     "two_swift_samples": 0.0018864601672824127
+    },
+    "token types, sender": {
+     "generated": 0.07658230605037979,
+     "two_swift_samples": 0.0009401687768102434
+    },
+    "pairs of consecutive token types, sender": {
+     "generated": 0.11997364660296049,
+     "two_swift_samples": 0.0022942105502426553
+    },
+    "tokens per field, sender": {
+     "generated": 0.09066501792476159,
+     "two_swift_samples": 0.002666687475018236
+    },
+    "account kind, beneficiary": {
+     "generated": 0.0009449288015691428,
+     "two_swift_samples": 0.0005359632305224136
+    },
+    "length of other account formats, beneficiary": {
+     "generated": 0.10394915601776937,
+     "two_swift_samples": 0.002731768053089848
+    },
+    "zeros in the account, beneficiary": {
+     "generated": 0.060505236296776586,
+     "two_swift_samples": 0.0024954091180072265
+    },
+    "payments per account, beneficiary": {
+     "generated": 0.051442130733607774,
+     "two_swift_samples": 0.0022507376394589407
+    },
+    "payment share by account rank, beneficiary": {
+     "generated": 0.049274179964172986,
+     "two_swift_samples": 0.002389223169909478
+    },
+    "payments per bank, beneficiary": {
+     "generated": 0.10455457957424961,
+     "two_swift_samples": 0.014942337045645406
+    },
+    "payment share by bank rank, beneficiary": {
+     "generated": 0.044820595061198495,
+     "two_swift_samples": 0.002274178050317763
+    },
+    "token types, beneficiary": {
+     "generated": 0.07326781096669212,
+     "two_swift_samples": 0.0006752970821150903
+    },
+    "pairs of consecutive token types, beneficiary": {
+     "generated": 0.11471453357237331,
+     "two_swift_samples": 0.0022108453994127484
+    },
+    "tokens per field, beneficiary": {
+     "generated": 0.10584409838946188,
+     "two_swift_samples": 0.0031471938835643393
+    },
+    "payments per bank, middle": {
+     "generated": 0.0158064536303041,
+     "two_swift_samples": 0.009124886969323037
+    },
+    "payment share by bank rank, middle": {
+     "generated": 0.0025007565568347227,
+     "two_swift_samples": 0.0027659512722867465
+    },
+    "bank count": {
+     "generated": 0.0016464426502686778,
+     "two_swift_samples": 0.0013943458605479911
+    }
+   },
+   "mean_by_group": {
+    "accounts": {
+     "checks": 10,
+     "generated": 0.06926250356100987,
+     "two_swift_samples": 0.0022790717473488813
+    },
+    "banks and routes": {
+     "checks": 7,
+     "generated": 0.06512358067967293,
+     "two_swift_samples": 0.006980549807542894
+    },
+    "party text": {
+     "checks": 6,
+     "generated": 0.09684123558443819,
+     "two_swift_samples": 0.0019890671945272187
+    }
+   },
+   "theil_u": {
+    "bank count given the sending bank of the route": {
+     "swift": 0.01603609034794361,
+     "two_swift_samples": 0.016300814499216727,
+     "generated": 0.013900217835465528
+    },
+    "middle bank given the first bank, three-bank routes": {
+     "swift": 0.2831528239882135,
+     "two_swift_samples": 0.2827108209971287,
+     "generated": 0.28114053890581653
+    },
+    "middle bank given the currency, three-bank routes": {
+     "swift": 0.04068151875556419,
+     "two_swift_samples": 0.041118139636932505,
+     "generated": 0.040874385944889735
+    },
+    "CURRENCY_CODE given ORDERING_BIC8": {
+     "swift": 0.8220389789512316,
+     "two_swift_samples": 0.8218517769672993,
+     "generated": 0.8912839127469566
+    },
+    "BENEFICIARY_BIC8 given ORDERING_BIC8": {
+     "swift": 0.32900469723995995,
+     "two_swift_samples": 0.32815526458838734,
+     "generated": 0.37156737984721405
+    }
+   },
+   "counts": {
+    "distinct sender accounts": {
+     "swift": 150839,
+     "two_swift_samples": 150199,
+     "generated": 182917
+    },
+    "distinct sender banks": {
+     "swift": 6958,
+     "two_swift_samples": 6997,
+     "generated": 5193
+    },
+    "distinct beneficiary accounts": {
+     "swift": 414049,
+     "two_swift_samples": 414462,
+     "generated": 441748
+    },
+    "distinct beneficiary banks": {
+     "swift": 6753,
+     "two_swift_samples": 6781,
+     "generated": 6362
+    },
+    "distinct middle banks": {
+     "swift": 5362,
+     "two_swift_samples": 5320,
+     "generated": 5310
+    },
+    "share of middle-bank traffic at the 50 busiest middle banks": {
+     "swift": 0.40068051937561844,
+     "two_swift_samples": 0.40122498814364854,
+     "generated": 0.40008227664311297
+    },
+    "rows": {
+     "swift": 1000000,
+     "two_swift_samples": 1000000,
+     "generated": 1000000
+    }
+   }
+  },
+  "output-42.csv": {
+   "jensen_shannon_distance": {
+    "account kind, sender": {
+     "generated": 0.00014409513101313777,
+     "two_swift_samples": 0.00042121333176207184
+    },
+    "length of other account formats, sender": {
+     "generated": 0.09560487411236566,
+     "two_swift_samples": 0.003133784265096007
+    },
+    "zeros in the account, sender": {
+     "generated": 0.082029824562178,
+     "two_swift_samples": 0.002416727709585864
+    },
+    "payments per account, sender": {
+     "generated": 0.08875915023144162,
+     "two_swift_samples": 0.003908657827691705
+    },
+    "payment share by account rank, sender": {
+     "generated": 0.15944916553525024,
+     "two_swift_samples": 0.002507233128365259
+    },
+    "payments per bank, sender": {
+     "generated": 0.262931613423259,
+     "two_swift_samples": 0.016475689287396893
+    },
+    "payment share by bank rank, sender": {
+     "generated": 0.018760207329151204,
+     "two_swift_samples": 0.0018864601672824127
+    },
+    "token types, sender": {
+     "generated": 0.07520349707627161,
+     "two_swift_samples": 0.0009401687768102434
+    },
+    "pairs of consecutive token types, sender": {
+     "generated": 0.11719205490350285,
+     "two_swift_samples": 0.0022942105502426553
+    },
+    "tokens per field, sender": {
+     "generated": 0.09056629879456213,
+     "two_swift_samples": 0.002666687475018236
+    },
+    "account kind, beneficiary": {
+     "generated": 0.0012269263956568625,
+     "two_swift_samples": 0.0005359632305224136
+    },
+    "length of other account formats, beneficiary": {
+     "generated": 0.10200538951901619,
+     "two_swift_samples": 0.002731768053089848
+    },
+    "zeros in the account, beneficiary": {
+     "generated": 0.06097319619528275,
+     "two_swift_samples": 0.0024954091180072265
+    },
+    "payments per account, beneficiary": {
+     "generated": 0.058197408368521525,
+     "two_swift_samples": 0.0022507376394589407
+    },
+    "payment share by account rank, beneficiary": {
+     "generated": 0.05601061173698409,
+     "two_swift_samples": 0.002389223169909478
+    },
+    "payments per bank, beneficiary": {
+     "generated": 0.10673029353922614,
+     "two_swift_samples": 0.014942337045645406
+    },
+    "payment share by bank rank, beneficiary": {
+     "generated": 0.04470950719810856,
+     "two_swift_samples": 0.002274178050317763
+    },
+    "token types, beneficiary": {
+     "generated": 0.07363335673318229,
+     "two_swift_samples": 0.0006752970821150903
+    },
+    "pairs of consecutive token types, beneficiary": {
+     "generated": 0.11550453159909345,
+     "two_swift_samples": 0.0022108453994127484
+    },
+    "tokens per field, beneficiary": {
+     "generated": 0.10636839513091723,
+     "two_swift_samples": 0.0031471938835643393
+    },
+    "payments per bank, middle": {
+     "generated": 0.02680104420531493,
+     "two_swift_samples": 0.009124886969323037
+    },
+    "payment share by bank rank, middle": {
+     "generated": 0.0023021030400773145,
+     "two_swift_samples": 0.0027659512722867465
+    },
+    "bank count": {
+     "generated": 0.0018247411080449228,
+     "two_swift_samples": 0.0013943458605479911
+    }
+   },
+   "mean_by_group": {
+    "accounts": {
+     "checks": 10,
+     "generated": 0.070440064178771,
+     "two_swift_samples": 0.0022790717473488813
+    },
+    "banks and routes": {
+     "checks": 7,
+     "generated": 0.06629421569188315,
+     "two_swift_samples": 0.006980549807542894
+    },
+    "party text": {
+     "checks": 6,
+     "generated": 0.09641135570625492,
+     "two_swift_samples": 0.0019890671945272187
+    }
+   },
+   "theil_u": {
+    "bank count given the sending bank of the route": {
+     "swift": 0.01603609034794361,
+     "two_swift_samples": 0.016300814499216727,
+     "generated": 0.013862273814924667
+    },
+    "middle bank given the first bank, three-bank routes": {
+     "swift": 0.2831528239882135,
+     "two_swift_samples": 0.2827108209971287,
+     "generated": 0.2813612664459952
+    },
+    "middle bank given the currency, three-bank routes": {
+     "swift": 0.04068151875556419,
+     "two_swift_samples": 0.041118139636932505,
+     "generated": 0.0411761526661677
+    },
+    "CURRENCY_CODE given ORDERING_BIC8": {
+     "swift": 0.8220389789512316,
+     "two_swift_samples": 0.8218517769672993,
+     "generated": 0.8912268766924841
+    },
+    "BENEFICIARY_BIC8 given ORDERING_BIC8": {
+     "swift": 0.32900469723995995,
+     "two_swift_samples": 0.32815526458838734,
+     "generated": 0.371190957127731
+    }
+   },
+   "counts": {
+    "distinct sender accounts": {
+     "swift": 150839,
+     "two_swift_samples": 150199,
+     "generated": 183143
+    },
+    "distinct sender banks": {
+     "swift": 6958,
+     "two_swift_samples": 6997,
+     "generated": 5190
+    },
+    "distinct beneficiary accounts": {
+     "swift": 414049,
+     "two_swift_samples": 414462,
+     "generated": 443641
+    },
+    "distinct beneficiary banks": {
+     "swift": 6753,
+     "two_swift_samples": 6781,
+     "generated": 6334
+    },
+    "distinct middle banks": {
+     "swift": 5362,
+     "two_swift_samples": 5320,
+     "generated": 5243
+    },
+    "share of middle-bank traffic at the 50 busiest middle banks": {
+     "swift": 0.40068051937561844,
+     "two_swift_samples": 0.40122498814364854,
+     "generated": 0.401324965836309
+    },
+    "rows": {
+     "swift": 1000000,
+     "two_swift_samples": 1000000,
+     "generated": 1000000
+    }
+   }
+  }
+ }
+}

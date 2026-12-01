@@ -1,0 +1,2288 @@
+{
+ "Swift sample": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 7449,
+   "sending_banks": 6886,
+   "receiving_banks": 6754,
+   "directed_pairs_of_different_banks": 310531,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5838483114407257,
+     "share_of_payments": 0.181303
+    },
+    "2": {
+     "share_of_pairs": 0.16717493583571366,
+     "share_of_payments": 0.103826
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12051292785583403,
+     "share_of_payments": 0.125846
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.07728696973893105,
+     "share_of_payments": 0.152996
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.049434678019263774,
+     "share_of_payments": 0.333517
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017421771095317375,
+     "share_of_payments": 0.102512
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2355255996985808,
+   "share_of_pairs_inside_one_country": 0.06312735282467773,
+   "share_of_payments_inside_one_country": 0.072356,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.828836085380588,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24609816960179595,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2735,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2617,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2692307692307692
+    },
+    "100 to 999": {
+     "banks": 1321,
+     "median_receiving_partners": 35.0,
+     "median_share_of_the_busiest_partner": 0.18775510204081633
+    },
+    "1,000 or more": {
+     "banks": 213,
+     "median_receiving_partners": 652.0,
+     "median_share_of_the_busiest_partner": 0.027010435850214856
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2831,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2531,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14285714285714285
+    },
+    "100 to 999": {
+     "banks": 1153,
+     "median_sending_partners": 98.0,
+     "median_share_of_the_busiest_partner": 0.11790393013100436
+    },
+    "1,000 or more": {
+     "banks": 239,
+     "median_sending_partners": 399.0,
+     "median_share_of_the_busiest_partner": 0.05705832628909552
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 7450,
+   "sending_banks": 6954,
+   "receiving_banks": 6753,
+   "directed_pairs_of_different_banks": 310676,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5844494442781409,
+     "share_of_payments": 0.181575
+    },
+    "2": {
+     "share_of_pairs": 0.1662433974835601,
+     "share_of_payments": 0.103296
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12142514573013129,
+     "share_of_payments": 0.126847
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.07697705333835463,
+     "share_of_payments": 0.152763
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.04920222610621321,
+     "share_of_payments": 0.33368
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017027330635998158,
+     "share_of_payments": 0.101839
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.23472685369967425,
+   "share_of_pairs_inside_one_country": 0.06269533953269794,
+   "share_of_payments_inside_one_country": 0.07276,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8367785234899329,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24538222953588418,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2803,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5555555555555556
+    },
+    "10 to 99": {
+     "banks": 2607,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2727272727272727
+    },
+    "100 to 999": {
+     "banks": 1330,
+     "median_receiving_partners": 35.0,
+     "median_share_of_the_busiest_partner": 0.1927701914433798
+    },
+    "1,000 or more": {
+     "banks": 214,
+     "median_receiving_partners": 641.0,
+     "median_share_of_the_busiest_partner": 0.027084908414489
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2823,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2542,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14285714285714285
+    },
+    "100 to 999": {
+     "banks": 1150,
+     "median_sending_partners": 99.0,
+     "median_share_of_the_busiest_partner": 0.11521244088051538
+    },
+    "1,000 or more": {
+     "banks": 238,
+     "median_sending_partners": 400.0,
+     "median_share_of_the_busiest_partner": 0.05595501408076193
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 7443,
+   "sending_banks": 6907,
+   "receiving_banks": 6784,
+   "directed_pairs_of_different_banks": 310918,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5847342877083742,
+     "share_of_payments": 0.181805
+    },
+    "2": {
+     "share_of_pairs": 0.1651941502449191,
+     "share_of_payments": 0.102724
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12124379661583885,
+     "share_of_payments": 0.126565
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.07803961803556553,
+     "share_of_payments": 0.155091
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.04903206301319636,
+     "share_of_payments": 0.330416
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017560843821059504,
+     "share_of_payments": 0.103399
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.235644124817476,
+   "share_of_pairs_inside_one_country": 0.06377866904241941,
+   "share_of_payments_inside_one_country": 0.072748,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8356845358054548,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2456844802232278,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2746,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2615,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.275
+    },
+    "100 to 999": {
+     "banks": 1331,
+     "median_receiving_partners": 35.0,
+     "median_share_of_the_busiest_partner": 0.18798955613577023
+    },
+    "1,000 or more": {
+     "banks": 215,
+     "median_receiving_partners": 658.0,
+     "median_share_of_the_busiest_partner": 0.028045574057843997
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2858,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2538,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14285714285714285
+    },
+    "100 to 999": {
+     "banks": 1144,
+     "median_sending_partners": 98.0,
+     "median_share_of_the_busiest_partner": 0.1180971202710333
+    },
+    "1,000 or more": {
+     "banks": 244,
+     "median_sending_partners": 396.0,
+     "median_share_of_the_busiest_partner": 0.0558033958945018
+    }
+   }
+  }
+ },
+ "Submitted": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 6675,
+   "sending_banks": 5023,
+   "receiving_banks": 6326,
+   "directed_pairs_of_different_banks": 214394,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.603039264158512,
+     "share_of_payments": 0.129288
+    },
+    "2": {
+     "share_of_pairs": 0.023941901359179826,
+     "share_of_payments": 0.010266
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.056009030103454385,
+     "share_of_payments": 0.042655
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.18667033592357996,
+     "share_of_payments": 0.277529
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.12839445133725758,
+     "share_of_payments": 0.46266
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0019450171180163624,
+     "share_of_payments": 0.077602
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.19481888485685234,
+   "share_of_pairs_inside_one_country": 0.07017920277619709,
+   "share_of_payments_inside_one_country": 0.072735,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.6969288389513109,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.19876143121174739,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 839,
+     "median_receiving_partners": 1.0,
+     "median_share_of_the_busiest_partner": 1.0
+    },
+    "10 to 99": {
+     "banks": 2616,
+     "median_receiving_partners": 7.0,
+     "median_share_of_the_busiest_partner": 0.4375
+    },
+    "100 to 999": {
+     "banks": 1348,
+     "median_receiving_partners": 46.0,
+     "median_share_of_the_busiest_partner": 0.16666666666666666
+    },
+    "1,000 or more": {
+     "banks": 220,
+     "median_receiving_partners": 360.5,
+     "median_share_of_the_busiest_partner": 0.02423713788754519
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2094,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.7777777777777778
+    },
+    "10 to 99": {
+     "banks": 2736,
+     "median_sending_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.3448275862068966
+    },
+    "100 to 999": {
+     "banks": 1248,
+     "median_sending_partners": 59.0,
+     "median_share_of_the_busiest_partner": 0.11239279303237817
+    },
+    "1,000 or more": {
+     "banks": 248,
+     "median_sending_partners": 276.5,
+     "median_share_of_the_busiest_partner": 0.054287814234650386
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 6639,
+   "sending_banks": 5022,
+   "receiving_banks": 6259,
+   "directed_pairs_of_different_banks": 213966,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6023013002065749,
+     "share_of_payments": 0.128872
+    },
+    "2": {
+     "share_of_pairs": 0.024176738360300234,
+     "share_of_payments": 0.010346
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.05597150949216231,
+     "share_of_payments": 0.042643
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.18633801632034996,
+     "share_of_payments": 0.276414
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.12920744417337335,
+     "share_of_payments": 0.462527
+    },
+    "100 or more": {
+     "share_of_pairs": 0.002004991447239281,
+     "share_of_payments": 0.079198
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.1936382415897853,
+   "share_of_pairs_inside_one_country": 0.07078227381920492,
+   "share_of_payments_inside_one_country": 0.072083,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.6952854345533966,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.19833671246988493,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 827,
+     "median_receiving_partners": 1.0,
+     "median_share_of_the_busiest_partner": 1.0
+    },
+    "10 to 99": {
+     "banks": 2632,
+     "median_receiving_partners": 7.0,
+     "median_share_of_the_busiest_partner": 0.4375
+    },
+    "100 to 999": {
+     "banks": 1343,
+     "median_receiving_partners": 46.0,
+     "median_share_of_the_busiest_partner": 0.16666666666666666
+    },
+    "1,000 or more": {
+     "banks": 220,
+     "median_receiving_partners": 358.0,
+     "median_share_of_the_busiest_partner": 0.024729269093865948
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2004,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.7777777777777778
+    },
+    "10 to 99": {
+     "banks": 2740,
+     "median_sending_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.3469387755102041
+    },
+    "100 to 999": {
+     "banks": 1268,
+     "median_sending_partners": 58.0,
+     "median_share_of_the_busiest_partner": 0.11197014925373135
+    },
+    "1,000 or more": {
+     "banks": 247,
+     "median_sending_partners": 282.0,
+     "median_share_of_the_busiest_partner": 0.052054794520547946
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 6589,
+   "sending_banks": 5023,
+   "receiving_banks": 6199,
+   "directed_pairs_of_different_banks": 213989,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6021075751203327,
+     "share_of_payments": 0.128845
+    },
+    "2": {
+     "share_of_pairs": 0.023987102201037433,
+     "share_of_payments": 0.010266
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.05641385111453806,
+     "share_of_payments": 0.042978
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.18682181410346277,
+     "share_of_payments": 0.277618
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.12868358334501612,
+     "share_of_payments": 0.461557
+    },
+    "100 or more": {
+     "share_of_pairs": 0.001986074115612879,
+     "share_of_payments": 0.078736
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.19549603016977507,
+   "share_of_pairs_inside_one_country": 0.07014346464788074,
+   "share_of_payments_inside_one_country": 0.07232,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.6998027014721505,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.19811395288146733,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 862,
+     "median_receiving_partners": 1.0,
+     "median_share_of_the_busiest_partner": 1.0
+    },
+    "10 to 99": {
+     "banks": 2599,
+     "median_receiving_partners": 7.0,
+     "median_share_of_the_busiest_partner": 0.43478260869565216
+    },
+    "100 to 999": {
+     "banks": 1342,
+     "median_receiving_partners": 47.0,
+     "median_share_of_the_busiest_partner": 0.16725263096007997
+    },
+    "1,000 or more": {
+     "banks": 220,
+     "median_receiving_partners": 366.0,
+     "median_share_of_the_busiest_partner": 0.023901609500087597
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 1947,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.7777777777777778
+    },
+    "10 to 99": {
+     "banks": 2753,
+     "median_sending_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.3392857142857143
+    },
+    "100 to 999": {
+     "banks": 1250,
+     "median_sending_partners": 58.0,
+     "median_share_of_the_busiest_partner": 0.11203448275862068
+    },
+    "1,000 or more": {
+     "banks": 249,
+     "median_sending_partners": 281.0,
+     "median_share_of_the_busiest_partner": 0.05227882037533512
+    }
+   }
+  }
+ },
+ "text_rules_on_version_3": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 7398,
+   "sending_banks": 6866,
+   "receiving_banks": 6724,
+   "directed_pairs_of_different_banks": 303605,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5679583669570659,
+     "share_of_payments": 0.172435
+    },
+    "2": {
+     "share_of_pairs": 0.1713937517498065,
+     "share_of_payments": 0.104072
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12660529306170848,
+     "share_of_payments": 0.129077
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08155333410187579,
+     "share_of_payments": 0.157689
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05074027107590455,
+     "share_of_payments": 0.335141
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017489830536387742,
+     "share_of_payments": 0.101586
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2363268062120189,
+   "share_of_pairs_inside_one_country": 0.06291398363004562,
+   "share_of_payments_inside_one_country": 0.072897,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8336036766693701,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24762110470880672,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2726,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2605,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28
+    },
+    "100 to 999": {
+     "banks": 1321,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19943019943019943
+    },
+    "1,000 or more": {
+     "banks": 214,
+     "median_receiving_partners": 635.0,
+     "median_share_of_the_busiest_partner": 0.027225160741384
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2776,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2552,
+     "median_sending_partners": 18.0,
+     "median_share_of_the_busiest_partner": 0.15
+    },
+    "100 to 999": {
+     "banks": 1158,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.11664658776840763
+    },
+    "1,000 or more": {
+     "banks": 238,
+     "median_sending_partners": 397.0,
+     "median_share_of_the_busiest_partner": 0.05846793028001082
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 7392,
+   "sending_banks": 6878,
+   "receiving_banks": 6688,
+   "directed_pairs_of_different_banks": 303201,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.567558921115296,
+     "share_of_payments": 0.172085
+    },
+    "2": {
+     "share_of_pairs": 0.17166113679988917,
+     "share_of_payments": 0.104096
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12685602337715451,
+     "share_of_payments": 0.129343
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08119339582192729,
+     "share_of_payments": 0.157042
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.050949531995171535,
+     "share_of_payments": 0.334987
+    },
+    "100 or more": {
+     "share_of_pairs": 0.001780990890561408,
+     "share_of_payments": 0.102447
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2371232284853942,
+   "share_of_pairs_inside_one_country": 0.06265459990369457,
+   "share_of_payments_inside_one_country": 0.07263,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8310335497835498,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2476424945477462,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2729,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2607,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28
+    },
+    "100 to 999": {
+     "banks": 1325,
+     "median_receiving_partners": 33.0,
+     "median_share_of_the_busiest_partner": 0.19633507853403143
+    },
+    "1,000 or more": {
+     "banks": 217,
+     "median_receiving_partners": 630.0,
+     "median_share_of_the_busiest_partner": 0.02746566791510612
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2752,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2536,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.15384615384615385
+    },
+    "100 to 999": {
+     "banks": 1161,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.11764705882352941
+    },
+    "1,000 or more": {
+     "banks": 239,
+     "median_sending_partners": 392.0,
+     "median_share_of_the_busiest_partner": 0.05752961082910321
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 7411,
+   "sending_banks": 6921,
+   "receiving_banks": 6681,
+   "directed_pairs_of_different_banks": 303739,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5680666624964196,
+     "share_of_payments": 0.172544
+    },
+    "2": {
+     "share_of_pairs": 0.17247373567437832,
+     "share_of_payments": 0.104774
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12617740889382004,
+     "share_of_payments": 0.1289
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08059551127777467,
+     "share_of_payments": 0.15639
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05088908569528444,
+     "share_of_payments": 0.334361
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017975959623229155,
+     "share_of_payments": 0.103031
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2371048828105709,
+   "share_of_pairs_inside_one_country": 0.06284672037505885,
+   "share_of_payments_inside_one_country": 0.072662,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8314667386317636,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2483312536981697,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2759,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2617,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2753623188405797
+    },
+    "100 to 999": {
+     "banks": 1329,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19607843137254902
+    },
+    "1,000 or more": {
+     "banks": 216,
+     "median_receiving_partners": 636.0,
+     "median_share_of_the_busiest_partner": 0.02691868058612438
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2720,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2571,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14814814814814814
+    },
+    "100 to 999": {
+     "banks": 1148,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.1151838269644025
+    },
+    "1,000 or more": {
+     "banks": 242,
+     "median_sending_partners": 391.5,
+     "median_share_of_the_busiest_partner": 0.057721518803257835
+    }
+   }
+  }
+ },
+ "version_1": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 6686,
+   "sending_banks": 5023,
+   "receiving_banks": 6348,
+   "directed_pairs_of_different_banks": 223267,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.617126579387012,
+     "share_of_payments": 0.137784
+    },
+    "2": {
+     "share_of_pairs": 0.024777508543582346,
+     "share_of_payments": 0.011064
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.05614802008357706,
+     "share_of_payments": 0.044609
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.18231982335051755,
+     "share_of_payments": 0.281208
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.11774691288905212,
+     "share_of_payments": 0.447464
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0018811557462589635,
+     "share_of_payments": 0.077871
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.19966228775412398,
+   "share_of_pairs_inside_one_country": 0.06986702020450851,
+   "share_of_payments_inside_one_country": 0.072735,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.6975770266227939,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.1975694900393243,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 839,
+     "median_receiving_partners": 1.0,
+     "median_share_of_the_busiest_partner": 1.0
+    },
+    "10 to 99": {
+     "banks": 2616,
+     "median_receiving_partners": 7.0,
+     "median_share_of_the_busiest_partner": 0.44047619047619047
+    },
+    "100 to 999": {
+     "banks": 1348,
+     "median_receiving_partners": 46.0,
+     "median_share_of_the_busiest_partner": 0.1712998712998713
+    },
+    "1,000 or more": {
+     "banks": 220,
+     "median_receiving_partners": 389.0,
+     "median_share_of_the_busiest_partner": 0.024359551481420855
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2080,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.75
+    },
+    "10 to 99": {
+     "banks": 2748,
+     "median_sending_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.3333333333333333
+    },
+    "100 to 999": {
+     "banks": 1276,
+     "median_sending_partners": 61.0,
+     "median_share_of_the_busiest_partner": 0.11054924125525742
+    },
+    "1,000 or more": {
+     "banks": 244,
+     "median_sending_partners": 292.5,
+     "median_share_of_the_busiest_partner": 0.055240397528874566
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 6691,
+   "sending_banks": 5022,
+   "receiving_banks": 6342,
+   "directed_pairs_of_different_banks": 223094,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6169820793028947,
+     "share_of_payments": 0.137645
+    },
+    "2": {
+     "share_of_pairs": 0.024698109317148824,
+     "share_of_payments": 0.01102
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.056249831909419346,
+     "share_of_payments": 0.044646
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.1814212843016845,
+     "share_of_payments": 0.279222
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.11872125651070849,
+     "share_of_payments": 0.448074
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0019274386581441007,
+     "share_of_payments": 0.079393
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.19862479492949162,
+   "share_of_pairs_inside_one_country": 0.07084905914098989,
+   "share_of_payments_inside_one_country": 0.072083,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.6949633836496787,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.19875134724842378,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 827,
+     "median_receiving_partners": 1.0,
+     "median_share_of_the_busiest_partner": 1.0
+    },
+    "10 to 99": {
+     "banks": 2632,
+     "median_receiving_partners": 7.0,
+     "median_share_of_the_busiest_partner": 0.4375
+    },
+    "100 to 999": {
+     "banks": 1343,
+     "median_receiving_partners": 46.0,
+     "median_share_of_the_busiest_partner": 0.16666666666666666
+    },
+    "1,000 or more": {
+     "banks": 220,
+     "median_receiving_partners": 382.0,
+     "median_share_of_the_busiest_partner": 0.02461803418298945
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2042,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.7777777777777778
+    },
+    "10 to 99": {
+     "banks": 2771,
+     "median_sending_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.3333333333333333
+    },
+    "100 to 999": {
+     "banks": 1285,
+     "median_sending_partners": 61.0,
+     "median_share_of_the_busiest_partner": 0.11
+    },
+    "1,000 or more": {
+     "banks": 244,
+     "median_sending_partners": 291.5,
+     "median_share_of_the_busiest_partner": 0.052716759882197185
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 6638,
+   "sending_banks": 5023,
+   "receiving_banks": 6272,
+   "directed_pairs_of_different_banks": 223271,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6172471245834676,
+     "share_of_payments": 0.137814
+    },
+    "2": {
+     "share_of_pairs": 0.02443208284066072,
+     "share_of_payments": 0.01091
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.056433408577878104,
+     "share_of_payments": 0.044855
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.1822664731806944,
+     "share_of_payments": 0.281234
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.11770396646243148,
+     "share_of_payments": 0.446255
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0019169443548676054,
+     "share_of_payments": 0.078932
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.20032158229237115,
+   "share_of_pairs_inside_one_country": 0.0699684689526676,
+   "share_of_payments_inside_one_country": 0.07232,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.6981018379029829,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.1989600691491169,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 862,
+     "median_receiving_partners": 1.0,
+     "median_share_of_the_busiest_partner": 1.0
+    },
+    "10 to 99": {
+     "banks": 2599,
+     "median_receiving_partners": 7.0,
+     "median_share_of_the_busiest_partner": 0.4375
+    },
+    "100 to 999": {
+     "banks": 1342,
+     "median_receiving_partners": 47.0,
+     "median_share_of_the_busiest_partner": 0.16702898550724637
+    },
+    "1,000 or more": {
+     "banks": 220,
+     "median_receiving_partners": 392.0,
+     "median_share_of_the_busiest_partner": 0.024108823540246144
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 1999,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.75
+    },
+    "10 to 99": {
+     "banks": 2766,
+     "median_sending_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.3357843137254902
+    },
+    "100 to 999": {
+     "banks": 1265,
+     "median_sending_partners": 63.0,
+     "median_share_of_the_busiest_partner": 0.11009174311926606
+    },
+    "1,000 or more": {
+     "banks": 242,
+     "median_sending_partners": 293.5,
+     "median_share_of_the_busiest_partner": 0.05184646993697837
+    }
+   }
+  }
+ },
+ "version_2": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 6621,
+   "sending_banks": 6247,
+   "receiving_banks": 5591,
+   "directed_pairs_of_different_banks": 269980,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.49959256241203054,
+     "share_of_payments": 0.13488
+    },
+    "2": {
+     "share_of_pairs": 0.19622564634417364,
+     "share_of_payments": 0.105954
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.1471664567745759,
+     "share_of_payments": 0.133527
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.09508852507593155,
+     "share_of_payments": 0.163811
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05981924587006445,
+     "share_of_payments": 0.352168
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0021075635232239427,
+     "share_of_payments": 0.10966
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.26148603600266684,
+   "share_of_pairs_inside_one_country": 0.06502333506185644,
+   "share_of_payments_inside_one_country": 0.073923,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.7814529527261743,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.27154518485275636,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2287,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.6666666666666666
+    },
+    "10 to 99": {
+     "banks": 2420,
+     "median_receiving_partners": 9.0,
+     "median_share_of_the_busiest_partner": 0.3076923076923077
+    },
+    "100 to 999": {
+     "banks": 1325,
+     "median_receiving_partners": 31.0,
+     "median_share_of_the_busiest_partner": 0.21201413427561838
+    },
+    "1,000 or more": {
+     "banks": 215,
+     "median_receiving_partners": 576.0,
+     "median_share_of_the_busiest_partner": 0.02859087814840027
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2184,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.6666666666666666
+    },
+    "10 to 99": {
+     "banks": 2067,
+     "median_sending_partners": 16.0,
+     "median_share_of_the_busiest_partner": 0.1935483870967742
+    },
+    "100 to 999": {
+     "banks": 1092,
+     "median_sending_partners": 91.5,
+     "median_share_of_the_busiest_partner": 0.12269989963198394
+    },
+    "1,000 or more": {
+     "banks": 248,
+     "median_sending_partners": 382.5,
+     "median_share_of_the_busiest_partner": 0.05871497865055489
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 6642,
+   "sending_banks": 6281,
+   "receiving_banks": 5554,
+   "directed_pairs_of_different_banks": 269847,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.500185289496309,
+     "share_of_payments": 0.134974
+    },
+    "2": {
+     "share_of_pairs": 0.19609928552370223,
+     "share_of_payments": 0.105834
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.1467381637069758,
+     "share_of_payments": 0.133289
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.09466810945421127,
+     "share_of_payments": 0.163028
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.0602190863004358,
+     "share_of_payments": 0.353758
+    },
+    "100 or more": {
+     "share_of_pairs": 0.002090065518365895,
+     "share_of_payments": 0.109117
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2629860624724381,
+   "share_of_pairs_inside_one_country": 0.06482908896860455,
+   "share_of_payments_inside_one_country": 0.073712,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.7771755495332731,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2716835386445349,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2298,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.6666666666666666
+    },
+    "10 to 99": {
+     "banks": 2446,
+     "median_receiving_partners": 9.0,
+     "median_share_of_the_busiest_partner": 0.3076923076923077
+    },
+    "100 to 999": {
+     "banks": 1323,
+     "median_receiving_partners": 31.0,
+     "median_share_of_the_busiest_partner": 0.20888157894736842
+    },
+    "1,000 or more": {
+     "banks": 214,
+     "median_receiving_partners": 576.5,
+     "median_share_of_the_busiest_partner": 0.028416602280804774
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2140,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.6666666666666666
+    },
+    "10 to 99": {
+     "banks": 2061,
+     "median_sending_partners": 16.0,
+     "median_share_of_the_busiest_partner": 0.2
+    },
+    "100 to 999": {
+     "banks": 1102,
+     "median_sending_partners": 91.0,
+     "median_share_of_the_busiest_partner": 0.12337223067816674
+    },
+    "1,000 or more": {
+     "banks": 251,
+     "median_sending_partners": 377.0,
+     "median_share_of_the_busiest_partner": 0.05942995755003032
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 6643,
+   "sending_banks": 6284,
+   "receiving_banks": 5537,
+   "directed_pairs_of_different_banks": 270041,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5000240704189364,
+     "share_of_payments": 0.135027
+    },
+    "2": {
+     "share_of_pairs": 0.19695157402024138,
+     "share_of_payments": 0.10637
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.14655181990882865,
+     "share_of_payments": 0.133119
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.09418940086875696,
+     "share_of_payments": 0.16258
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.06012420336171174,
+     "share_of_payments": 0.351933
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0021589314215248795,
+     "share_of_payments": 0.110971
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2629600690265552,
+   "share_of_pairs_inside_one_country": 0.06506419395573265,
+   "share_of_payments_inside_one_country": 0.07371,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.7749510763209393,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2725396672727996,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2296,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.6666666666666666
+    },
+    "10 to 99": {
+     "banks": 2448,
+     "median_receiving_partners": 9.0,
+     "median_share_of_the_busiest_partner": 0.3076923076923077
+    },
+    "100 to 999": {
+     "banks": 1328,
+     "median_receiving_partners": 30.0,
+     "median_share_of_the_busiest_partner": 0.2046084142394822
+    },
+    "1,000 or more": {
+     "banks": 212,
+     "median_receiving_partners": 580.0,
+     "median_share_of_the_busiest_partner": 0.02808490008114539
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2119,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.6666666666666666
+    },
+    "10 to 99": {
+     "banks": 2076,
+     "median_sending_partners": 15.0,
+     "median_share_of_the_busiest_partner": 0.2
+    },
+    "100 to 999": {
+     "banks": 1095,
+     "median_sending_partners": 91.0,
+     "median_share_of_the_busiest_partner": 0.12287581699346405
+    },
+    "1,000 or more": {
+     "banks": 247,
+     "median_sending_partners": 380.0,
+     "median_share_of_the_busiest_partner": 0.059214903526280775
+    }
+   }
+  }
+ },
+ "version_3_plain_weights": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 7489,
+   "sending_banks": 6890,
+   "receiving_banks": 6936,
+   "directed_pairs_of_different_banks": 303736,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5682665209260673,
+     "share_of_payments": 0.172603
+    },
+    "2": {
+     "share_of_pairs": 0.17126056838833725,
+     "share_of_payments": 0.104036
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12670542839834592,
+     "share_of_payments": 0.129366
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08116588089656807,
+     "share_of_payments": 0.157009
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.050833618668844,
+     "share_of_payments": 0.3348
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017679827218373852,
+     "share_of_payments": 0.102186
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.23289303869149525,
+   "share_of_pairs_inside_one_country": 0.06264321647746728,
+   "share_of_payments_inside_one_country": 0.072796,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.84056616370677,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24471909011237583,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2744,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2601,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2857142857142857
+    },
+    "100 to 999": {
+     "banks": 1333,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19899244332493704
+    },
+    "1,000 or more": {
+     "banks": 212,
+     "median_receiving_partners": 639.5,
+     "median_share_of_the_busiest_partner": 0.02700047091212055
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2797,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2745,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.13636363636363635
+    },
+    "100 to 999": {
+     "banks": 1158,
+     "median_sending_partners": 94.0,
+     "median_share_of_the_busiest_partner": 0.11952160691012241
+    },
+    "1,000 or more": {
+     "banks": 236,
+     "median_sending_partners": 388.5,
+     "median_share_of_the_busiest_partner": 0.05873014918190568
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 7494,
+   "sending_banks": 6940,
+   "receiving_banks": 6873,
+   "directed_pairs_of_different_banks": 303293,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5680659689937816,
+     "share_of_payments": 0.172291
+    },
+    "2": {
+     "share_of_pairs": 0.17159258013676498,
+     "share_of_payments": 0.104086
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12660322986936767,
+     "share_of_payments": 0.129277
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08094456204211095,
+     "share_of_payments": 0.156659
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05102969396031573,
+     "share_of_payments": 0.335697
+    },
+    "100 or more": {
+     "share_of_pairs": 0.001763964997659037,
+     "share_of_payments": 0.10199
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.23282436455836436,
+   "share_of_pairs_inside_one_country": 0.06225972159027215,
+   "share_of_payments_inside_one_country": 0.072598,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8392046970910061,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24444849248123074,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2794,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5555555555555556
+    },
+    "10 to 99": {
+     "banks": 2599,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28125
+    },
+    "100 to 999": {
+     "banks": 1329,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.1945945945945946
+    },
+    "1,000 or more": {
+     "banks": 218,
+     "median_receiving_partners": 626.0,
+     "median_share_of_the_busiest_partner": 0.027423303594639608
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2757,
+     "median_sending_partners": 3.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2719,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14102564102564102
+    },
+    "100 to 999": {
+     "banks": 1158,
+     "median_sending_partners": 92.0,
+     "median_share_of_the_busiest_partner": 0.12040268456375838
+    },
+    "1,000 or more": {
+     "banks": 239,
+     "median_sending_partners": 384.0,
+     "median_share_of_the_busiest_partner": 0.05807407407407408
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 7484,
+   "sending_banks": 6900,
+   "receiving_banks": 6893,
+   "directed_pairs_of_different_banks": 303843,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5688760313714649,
+     "share_of_payments": 0.172849
+    },
+    "2": {
+     "share_of_pairs": 0.17166102230428215,
+     "share_of_payments": 0.104316
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12634156455801188,
+     "share_of_payments": 0.129089
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08042969559937205,
+     "share_of_payments": 0.156146
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05088154079573991,
+     "share_of_payments": 0.334176
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0018101453711291686,
+     "share_of_payments": 0.103424
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.23352191756927096,
+   "share_of_pairs_inside_one_country": 0.06254545933261586,
+   "share_of_payments_inside_one_country": 0.072535,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8387226082308926,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2452589217565829,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2742,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2613,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2777777777777778
+    },
+    "100 to 999": {
+     "banks": 1330,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19466056898497358
+    },
+    "1,000 or more": {
+     "banks": 215,
+     "median_receiving_partners": 638.0,
+     "median_share_of_the_busiest_partner": 0.027051397655545536
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2773,
+     "median_sending_partners": 3.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2734,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.13793103448275862
+    },
+    "100 to 999": {
+     "banks": 1149,
+     "median_sending_partners": 94.0,
+     "median_share_of_the_busiest_partner": 0.11851851851851852
+    },
+    "1,000 or more": {
+     "banks": 237,
+     "median_sending_partners": 385.0,
+     "median_share_of_the_busiest_partner": 0.057272727272727274
+    }
+   }
+  }
+ },
+ "version_3_stored_from_ten_payments": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 7512,
+   "sending_banks": 6946,
+   "receiving_banks": 6911,
+   "directed_pairs_of_different_banks": 323218,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6423528392601897,
+     "share_of_payments": 0.20762
+    },
+    "2": {
+     "share_of_pairs": 0.12520961085088084,
+     "share_of_payments": 0.08094
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.10737335173164861,
+     "share_of_payments": 0.117361
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.07575073170429865,
+     "share_of_payments": 0.156534
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.04764276742013131,
+     "share_of_payments": 0.33517
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0016706990328508931,
+     "share_of_payments": 0.102375
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2120612094623443,
+   "share_of_pairs_inside_one_country": 0.06087532253772995,
+   "share_of_payments_inside_one_country": 0.07204,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8423855165069223,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.23181509867051667,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2783,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2617,
+     "median_receiving_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.27906976744186046
+    },
+    "100 to 999": {
+     "banks": 1332,
+     "median_receiving_partners": 35.0,
+     "median_share_of_the_busiest_partner": 0.19561788506377725
+    },
+    "1,000 or more": {
+     "banks": 214,
+     "median_receiving_partners": 675.0,
+     "median_share_of_the_busiest_partner": 0.027098014280380812
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2744,
+     "median_sending_partners": 3.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2662,
+     "median_sending_partners": 21.0,
+     "median_share_of_the_busiest_partner": 0.10714285714285714
+    },
+    "100 to 999": {
+     "banks": 1277,
+     "median_sending_partners": 106.0,
+     "median_share_of_the_busiest_partner": 0.11023622047244094
+    },
+    "1,000 or more": {
+     "banks": 228,
+     "median_sending_partners": 358.0,
+     "median_share_of_the_busiest_partner": 0.0570171102661597
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 7482,
+   "sending_banks": 6869,
+   "receiving_banks": 6946,
+   "directed_pairs_of_different_banks": 322980,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6414638677317481,
+     "share_of_payments": 0.20718
+    },
+    "2": {
+     "share_of_pairs": 0.12513158709517616,
+     "share_of_payments": 0.08083
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.1081924577373212,
+     "share_of_payments": 0.118093
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.07577249365285776,
+     "share_of_payments": 0.156428
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.047758375131587094,
+     "share_of_payments": 0.334903
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0016812186513096787,
+     "share_of_payments": 0.102566
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2128738621586476,
+   "share_of_pairs_inside_one_country": 0.06101306582450926,
+   "share_of_payments_inside_one_country": 0.07242,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.843090082865544,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2320302489554266,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2740,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2570,
+     "median_receiving_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.2727272727272727
+    },
+    "100 to 999": {
+     "banks": 1344,
+     "median_receiving_partners": 36.0,
+     "median_share_of_the_busiest_partner": 0.19300346514472075
+    },
+    "1,000 or more": {
+     "banks": 215,
+     "median_receiving_partners": 664.0,
+     "median_share_of_the_busiest_partner": 0.026956521739130435
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2755,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2700,
+     "median_sending_partners": 21.0,
+     "median_share_of_the_busiest_partner": 0.1094820205479452
+    },
+    "100 to 999": {
+     "banks": 1264,
+     "median_sending_partners": 107.0,
+     "median_share_of_the_busiest_partner": 0.11205989284347494
+    },
+    "1,000 or more": {
+     "banks": 227,
+     "median_sending_partners": 358.0,
+     "median_share_of_the_busiest_partner": 0.05711043872919819
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 7452,
+   "sending_banks": 6887,
+   "receiving_banks": 6902,
+   "directed_pairs_of_different_banks": 323618,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.6417411886854254,
+     "share_of_payments": 0.207679
+    },
+    "2": {
+     "share_of_pairs": 0.12550290774925993,
+     "share_of_payments": 0.08123
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.10797607055231785,
+     "share_of_payments": 0.118163
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.07537281609799208,
+     "share_of_payments": 0.155744
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.047772373600973986,
+     "share_of_payments": 0.336021
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0016346433140307399,
+     "share_of_payments": 0.101163
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.21179909646558598,
+   "share_of_pairs_inside_one_country": 0.06050034299699028,
+   "share_of_payments_inside_one_country": 0.071752,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8479602791196994,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.23123955014541467,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2705,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2638,
+     "median_receiving_partners": 11.0,
+     "median_share_of_the_busiest_partner": 0.2727272727272727
+    },
+    "100 to 999": {
+     "banks": 1327,
+     "median_receiving_partners": 35.0,
+     "median_share_of_the_busiest_partner": 0.19078947368421054
+    },
+    "1,000 or more": {
+     "banks": 217,
+     "median_receiving_partners": 674.0,
+     "median_share_of_the_busiest_partner": 0.026568265682656828
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2717,
+     "median_sending_partners": 3.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2694,
+     "median_sending_partners": 21.0,
+     "median_share_of_the_busiest_partner": 0.10526315789473684
+    },
+    "100 to 999": {
+     "banks": 1268,
+     "median_sending_partners": 107.0,
+     "median_share_of_the_busiest_partner": 0.1097369829497668
+    },
+    "1,000 or more": {
+     "banks": 223,
+     "median_sending_partners": 357.0,
+     "median_share_of_the_busiest_partner": 0.061850311850311854
+    }
+   }
+  }
+ },
+ "version_3": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 7398,
+   "sending_banks": 6866,
+   "receiving_banks": 6724,
+   "directed_pairs_of_different_banks": 303605,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5679583669570659,
+     "share_of_payments": 0.172435
+    },
+    "2": {
+     "share_of_pairs": 0.1713937517498065,
+     "share_of_payments": 0.104072
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12660529306170848,
+     "share_of_payments": 0.129077
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08155333410187579,
+     "share_of_payments": 0.157689
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05074027107590455,
+     "share_of_payments": 0.335141
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017489830536387742,
+     "share_of_payments": 0.101586
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2363268062120189,
+   "share_of_pairs_inside_one_country": 0.06291398363004562,
+   "share_of_payments_inside_one_country": 0.072897,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8336036766693701,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24762110470880672,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2726,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2605,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28
+    },
+    "100 to 999": {
+     "banks": 1321,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19943019943019943
+    },
+    "1,000 or more": {
+     "banks": 214,
+     "median_receiving_partners": 635.0,
+     "median_share_of_the_busiest_partner": 0.027225160741384
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2776,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2552,
+     "median_sending_partners": 18.0,
+     "median_share_of_the_busiest_partner": 0.15
+    },
+    "100 to 999": {
+     "banks": 1158,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.11664658776840763
+    },
+    "1,000 or more": {
+     "banks": 238,
+     "median_sending_partners": 397.0,
+     "median_share_of_the_busiest_partner": 0.05846793028001082
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 7392,
+   "sending_banks": 6878,
+   "receiving_banks": 6688,
+   "directed_pairs_of_different_banks": 303201,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.567558921115296,
+     "share_of_payments": 0.172085
+    },
+    "2": {
+     "share_of_pairs": 0.17166113679988917,
+     "share_of_payments": 0.104096
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12685602337715451,
+     "share_of_payments": 0.129343
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08119339582192729,
+     "share_of_payments": 0.157042
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.050949531995171535,
+     "share_of_payments": 0.334987
+    },
+    "100 or more": {
+     "share_of_pairs": 0.001780990890561408,
+     "share_of_payments": 0.102447
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2371232284853942,
+   "share_of_pairs_inside_one_country": 0.06265459990369457,
+   "share_of_payments_inside_one_country": 0.07263,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8310335497835498,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2476424945477462,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2729,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2607,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28
+    },
+    "100 to 999": {
+     "banks": 1325,
+     "median_receiving_partners": 33.0,
+     "median_share_of_the_busiest_partner": 0.19633507853403143
+    },
+    "1,000 or more": {
+     "banks": 217,
+     "median_receiving_partners": 630.0,
+     "median_share_of_the_busiest_partner": 0.02746566791510612
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2752,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2536,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.15384615384615385
+    },
+    "100 to 999": {
+     "banks": 1161,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.11764705882352941
+    },
+    "1,000 or more": {
+     "banks": 239,
+     "median_sending_partners": 392.0,
+     "median_share_of_the_busiest_partner": 0.05752961082910321
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 7411,
+   "sending_banks": 6921,
+   "receiving_banks": 6681,
+   "directed_pairs_of_different_banks": 303739,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5680666624964196,
+     "share_of_payments": 0.172544
+    },
+    "2": {
+     "share_of_pairs": 0.17247373567437832,
+     "share_of_payments": 0.104774
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12617740889382004,
+     "share_of_payments": 0.1289
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08059551127777467,
+     "share_of_payments": 0.15639
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05088908569528444,
+     "share_of_payments": 0.334361
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017975959623229155,
+     "share_of_payments": 0.103031
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2371048828105709,
+   "share_of_pairs_inside_one_country": 0.06284672037505885,
+   "share_of_payments_inside_one_country": 0.072662,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8314667386317636,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2483312536981697,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2759,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2617,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2753623188405797
+    },
+    "100 to 999": {
+     "banks": 1329,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19607843137254902
+    },
+    "1,000 or more": {
+     "banks": 216,
+     "median_receiving_partners": 636.0,
+     "median_share_of_the_busiest_partner": 0.02691868058612438
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2720,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2571,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14814814814814814
+    },
+    "100 to 999": {
+     "banks": 1148,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.1151838269644025
+    },
+    "1,000 or more": {
+     "banks": 242,
+     "median_sending_partners": 391.5,
+     "median_share_of_the_busiest_partner": 0.057721518803257835
+    }
+   }
+  }
+ },
+ "version_3_duration_fitted_again": {
+  "2026": {
+   "payments": 1000000,
+   "banks_at_either_end": 7398,
+   "sending_banks": 6866,
+   "receiving_banks": 6724,
+   "directed_pairs_of_different_banks": 303605,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5679583669570659,
+     "share_of_payments": 0.172435
+    },
+    "2": {
+     "share_of_pairs": 0.1713937517498065,
+     "share_of_payments": 0.104072
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12660529306170848,
+     "share_of_payments": 0.129077
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08155333410187579,
+     "share_of_payments": 0.157689
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05074027107590455,
+     "share_of_payments": 0.335141
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017489830536387742,
+     "share_of_payments": 0.101586
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2363268062120189,
+   "share_of_pairs_inside_one_country": 0.06291398363004562,
+   "share_of_payments_inside_one_country": 0.072897,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8336036766693701,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.24762110470880672,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2726,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2605,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28
+    },
+    "100 to 999": {
+     "banks": 1321,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19943019943019943
+    },
+    "1,000 or more": {
+     "banks": 214,
+     "median_receiving_partners": 635.0,
+     "median_share_of_the_busiest_partner": 0.027225160741384
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2776,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2552,
+     "median_sending_partners": 18.0,
+     "median_share_of_the_busiest_partner": 0.15
+    },
+    "100 to 999": {
+     "banks": 1158,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.11664658776840763
+    },
+    "1,000 or more": {
+     "banks": 238,
+     "median_sending_partners": 397.0,
+     "median_share_of_the_busiest_partner": 0.05846793028001082
+    }
+   }
+  },
+  "7": {
+   "payments": 1000000,
+   "banks_at_either_end": 7392,
+   "sending_banks": 6878,
+   "receiving_banks": 6688,
+   "directed_pairs_of_different_banks": 303201,
+   "pairs_from_a_bank_to_itself": 1,
+   "payments_from_a_bank_to_itself": 1,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.567558921115296,
+     "share_of_payments": 0.172085
+    },
+    "2": {
+     "share_of_pairs": 0.17166113679988917,
+     "share_of_payments": 0.104096
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12685602337715451,
+     "share_of_payments": 0.129343
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08119339582192729,
+     "share_of_payments": 0.157042
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.050949531995171535,
+     "share_of_payments": 0.334987
+    },
+    "100 or more": {
+     "share_of_pairs": 0.001780990890561408,
+     "share_of_payments": 0.102447
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2371232284853942,
+   "share_of_pairs_inside_one_country": 0.06265459990369457,
+   "share_of_payments_inside_one_country": 0.07263,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8310335497835498,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2476424945477462,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2729,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2607,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.28
+    },
+    "100 to 999": {
+     "banks": 1325,
+     "median_receiving_partners": 33.0,
+     "median_share_of_the_busiest_partner": 0.19633507853403143
+    },
+    "1,000 or more": {
+     "banks": 217,
+     "median_receiving_partners": 630.0,
+     "median_share_of_the_busiest_partner": 0.02746566791510612
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2752,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2536,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.15384615384615385
+    },
+    "100 to 999": {
+     "banks": 1161,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.11764705882352941
+    },
+    "1,000 or more": {
+     "banks": 239,
+     "median_sending_partners": 392.0,
+     "median_share_of_the_busiest_partner": 0.05752961082910321
+    }
+   }
+  },
+  "42": {
+   "payments": 1000000,
+   "banks_at_either_end": 7411,
+   "sending_banks": 6921,
+   "receiving_banks": 6681,
+   "directed_pairs_of_different_banks": 303739,
+   "pairs_from_a_bank_to_itself": 0,
+   "payments_from_a_bank_to_itself": 0,
+   "pairs_by_payments_carried": {
+    "1": {
+     "share_of_pairs": 0.5680666624964196,
+     "share_of_payments": 0.172544
+    },
+    "2": {
+     "share_of_pairs": 0.17247373567437832,
+     "share_of_payments": 0.104774
+    },
+    "3 to 4": {
+     "share_of_pairs": 0.12617740889382004,
+     "share_of_payments": 0.1289
+    },
+    "5 to 9": {
+     "share_of_pairs": 0.08059551127777467,
+     "share_of_payments": 0.15639
+    },
+    "10 to 99": {
+     "share_of_pairs": 0.05088908569528444,
+     "share_of_payments": 0.334361
+    },
+    "100 or more": {
+     "share_of_pairs": 0.0017975959623229155,
+     "share_of_payments": 0.103031
+    }
+   },
+   "share_of_pairs_with_a_payment_in_the_other_direction": 0.2371048828105709,
+   "share_of_pairs_inside_one_country": 0.06284672037505885,
+   "share_of_payments_inside_one_country": 0.072662,
+   "share_of_banks_in_the_largest_group_where_every_bank_reaches_every_other": 0.8314667386317636,
+   "share_of_linked_triples_of_banks_that_are_closed": 0.2483312536981697,
+   "sending_banks_by_payments_sent": {
+    "1 to 9": {
+     "banks": 2759,
+     "median_receiving_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2617,
+     "median_receiving_partners": 10.0,
+     "median_share_of_the_busiest_partner": 0.2753623188405797
+    },
+    "100 to 999": {
+     "banks": 1329,
+     "median_receiving_partners": 34.0,
+     "median_share_of_the_busiest_partner": 0.19607843137254902
+    },
+    "1,000 or more": {
+     "banks": 216,
+     "median_receiving_partners": 636.0,
+     "median_share_of_the_busiest_partner": 0.02691868058612438
+    }
+   },
+   "receiving_banks_by_payments_received": {
+    "1 to 9": {
+     "banks": 2720,
+     "median_sending_partners": 2.0,
+     "median_share_of_the_busiest_partner": 0.5
+    },
+    "10 to 99": {
+     "banks": 2571,
+     "median_sending_partners": 19.0,
+     "median_share_of_the_busiest_partner": 0.14814814814814814
+    },
+    "100 to 999": {
+     "banks": 1148,
+     "median_sending_partners": 96.0,
+     "median_share_of_the_busiest_partner": 0.1151838269644025
+    },
+    "1,000 or more": {
+     "banks": 242,
+     "median_sending_partners": 391.5,
+     "median_share_of_the_busiest_partner": 0.057721518803257835
+    }
+   }
+  }
+ }
+}

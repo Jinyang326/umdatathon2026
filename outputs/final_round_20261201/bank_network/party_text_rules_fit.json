@@ -1,0 +1,37 @@
+{
+ "party_text_rules_fit": {
+  "ordering": {
+   "texts_of_one_code_with_an_account_line": 247440,
+   "of_which_the_party_bank_code": 247440,
+   "texts_of_one_code_without_an_account_line": 187891,
+   "of_which_the_party_bank_code_": 187891
+  },
+  "beneficiary": {
+   "texts_of_one_code_with_an_account_line": 232674,
+   "of_which_the_party_bank_code": 232674,
+   "texts_of_one_code_without_an_account_line": 199976,
+   "of_which_the_party_bank_code_": 199976
+  },
+  "mask 9999AAA9": {
+   "uses_in_the_file": 613842,
+   "uses_as_a_bank_code_text": 619735,
+   "share_of_its_weight_kept": 0.0
+  },
+  "mask 9999AA99": {
+   "uses_in_the_file": 311399,
+   "uses_as_a_bank_code_text": 315939,
+   "share_of_its_weight_kept": 0.0
+  }
+ },
+ "bank_code_share": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ]
+ ],
+ "model_bytes": 4269340
+}

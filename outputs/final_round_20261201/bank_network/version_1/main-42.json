@@ -1,0 +1,1510 @@
+{
+ "rows": 1000000,
+ "reference_rows": 1000000,
+ "mean_jensen_shannon_distance_by_family": {
+  "ordinary fields": {
+   "features": 14,
+   "two_swift_samples": 0.0035607376382547377,
+   "generated": 0.008783038376020664
+  },
+  "bank codes": {
+   "features": 8,
+   "two_swift_samples": 0.22653221526234885,
+   "generated": 0.28352815521324504
+  },
+  "account text": {
+   "features": 10,
+   "two_swift_samples": 0.0015615891390880145,
+   "generated": 0.03421901371715635
+  },
+  "party text": {
+   "features": 28,
+   "two_swift_samples": 0.0041534125873786696,
+   "generated": 0.1034660735400034
+  },
+  "graph shape": {
+   "features": 10,
+   "two_swift_samples": 0.006354567174895284,
+   "generated": 0.09519201688439319
+  },
+  "all features": {
+   "features": 70,
+   "two_swift_samples": 0.029393788066011325,
+   "generated": 0.09403354491579773
+  }
+ },
+ "theil_u": {
+  "pairs": 182,
+  "mean_gap_two_swift_samples": 0.00040947378150163965,
+  "mean_gap_generated": 0.0027993662205832346,
+  "largest_gap_generated": 0.06835394724006194
+ },
+ "jensen_shannon_distance": {
+  "EPOCH_SECONDS, 100 equal bins": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.006327812469779099,
+   "generated": 0.00823669330114881
+  },
+  "EPOCH_SECONDS, day": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.005431787793259144,
+   "generated": 0.005526097359108618
+  },
+  "EPOCH_SECONDS, hour of the week": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.0069221724780725346,
+   "generated": 0.015656982702254695
+  },
+  "CURRENCY_CODE": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.007550195704912143,
+   "generated": 0.013053930673644572
+  },
+  "USD_AMOUNT, bins of a tenth of a power of ten": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.005852749006014092,
+   "generated": 0.010190432167209286
+  },
+  "USD_AMOUNT, cents": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.005991923466107637,
+   "generated": 0.016520489529327668
+  },
+  "TOTAL_DURATION, bins of a tenth of a power of ten": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.0034120017284523484,
+   "generated": 0.04164343723823179
+  },
+  "CONTINUITY_QFLAG": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.00074806180021884,
+   "generated": 0.0001337605612542497
+  },
+  "CURRENCY_CONVERSION_COUNT": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.0017606385078138297,
+   "generated": 0.0022988857672211764
+  },
+  "PARTICIPANT_COUNT": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.0019441823042581562,
+   "generated": 0.003061918520648273
+  },
+  "TRANSACTION_TYPE_CODE": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.002380260357105012,
+   "generated": 0.004219004859276272
+  },
+  "ORDERING_TYPE": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.0007143833060173519,
+   "generated": 0.0005990694969048479
+  },
+  "BENEFICIARY_TYPE": {
+   "family": "ordinary fields",
+   "two_swift_samples": 4.032186396432563e-05,
+   "generated": 9.376927316414006e-06
+  },
+  "ANOMALY_TYPE": {
+   "family": "ordinary fields",
+   "two_swift_samples": 0.0007738361495918081,
+   "generated": 0.0018124581607426424
+  },
+  "ORDERING_BIC8": {
+   "family": "bank codes",
+   "two_swift_samples": 0.0525100539153324,
+   "generated": 0.0964541024985238
+  },
+  "BENEFICIARY_BIC8": {
+   "family": "bank codes",
+   "two_swift_samples": 0.0517965814648953,
+   "generated": 0.11255493100400946
+  },
+  "BIC8_PATH": {
+   "family": "bank codes",
+   "two_swift_samples": 0.703338959616278,
+   "generated": 0.7895786597964239
+  },
+  "BIC8_PATH, characters": {
+   "family": "bank codes",
+   "two_swift_samples": 0.004588296238561424,
+   "generated": 0.03508018581262977
+  },
+  "BIC8_PATH, digits": {
+   "family": "bank codes",
+   "two_swift_samples": 0.0048195480803322815,
+   "generated": 0.0052339034797258075
+  },
+  "ORDERING_ACCOUNT, characters": {
+   "family": "account text",
+   "two_swift_samples": 0.001982938819374646,
+   "generated": 0.0651264755372184
+  },
+  "ORDERING_ACCOUNT, digits": {
+   "family": "account text",
+   "two_swift_samples": 0.002545521776934748,
+   "generated": 0.0747655100321102
+  },
+  "ORDERING_ACCOUNT, uppercase letters": {
+   "family": "account text",
+   "two_swift_samples": 0.0014278504820577546,
+   "generated": 0.013987512315863829
+  },
+  "ORDERING_ACCOUNT, lowercase letters": {
+   "family": "account text",
+   "two_swift_samples": 0.0,
+   "generated": 0.0
+  },
+  "ORDERING_ACCOUNT, other characters": {
+   "family": "account text",
+   "two_swift_samples": 0.0010498894636871165,
+   "generated": 0.02185991615554596
+  },
+  "BENEFICIARY_ACCOUNT, characters": {
+   "family": "account text",
+   "two_swift_samples": 0.0025581775950915073,
+   "generated": 0.06794713280145838
+  },
+  "BENEFICIARY_ACCOUNT, digits": {
+   "family": "account text",
+   "two_swift_samples": 0.0030154842443185104,
+   "generated": 0.07167178576307265
+  },
+  "BENEFICIARY_ACCOUNT, uppercase letters": {
+   "family": "account text",
+   "two_swift_samples": 0.0017215543935130753,
+   "generated": 0.008000867773254022
+  },
+  "BENEFICIARY_ACCOUNT, lowercase letters": {
+   "family": "account text",
+   "two_swift_samples": 0.0,
+   "generated": 0.0
+  },
+  "BENEFICIARY_ACCOUNT, other characters": {
+   "family": "account text",
+   "two_swift_samples": 0.0013144746159027873,
+   "generated": 0.018830936793040102
+  },
+  "ORDERING_DETAILS, characters": {
+   "family": "party text",
+   "two_swift_samples": 0.008255728420636321,
+   "generated": 0.19029915494890126
+  },
+  "ORDERING_DETAILS, words": {
+   "family": "party text",
+   "two_swift_samples": 0.0032452926848126895,
+   "generated": 0.07267266372247193
+  },
+  "ORDERING_DETAILS, lines": {
+   "family": "party text",
+   "two_swift_samples": 0.0017214323621394805,
+   "generated": 0.05675905806002227
+  },
+  "ORDERING_DETAILS, digits": {
+   "family": "party text",
+   "two_swift_samples": 0.0036240030768296475,
+   "generated": 0.12949624664064618
+  },
+  "ORDERING_DETAILS, uppercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.006167254005888883,
+   "generated": 0.19416272649491137
+  },
+  "ORDERING_DETAILS, lowercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.0,
+   "generated": 0.0
+  },
+  "ORDERING_DETAILS, other characters": {
+   "family": "party text",
+   "two_swift_samples": 0.002830606534486272,
+   "generated": 0.05125667485859931
+  },
+  "ORDERING_TOKENS, characters": {
+   "family": "party text",
+   "two_swift_samples": 0.010142195448491723,
+   "generated": 0.20258126302357327
+  },
+  "ORDERING_TOKENS, words": {
+   "family": "party text",
+   "two_swift_samples": 0.002432311556402645,
+   "generated": 0.07822136790357406
+  },
+  "ORDERING_TOKENS, lines": {
+   "family": "party text",
+   "two_swift_samples": 0.000788370903344834,
+   "generated": 0.05068757271944211
+  },
+  "ORDERING_TOKENS, digits": {
+   "family": "party text",
+   "two_swift_samples": 0.0037634354421512643,
+   "generated": 0.15703737888976518
+  },
+  "ORDERING_TOKENS, uppercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.0023284006209574374,
+   "generated": 0.11946688258387929
+  },
+  "ORDERING_TOKENS, lowercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.008495928286794777,
+   "generated": 0.12669476539820557
+  },
+  "ORDERING_TOKENS, other characters": {
+   "family": "party text",
+   "two_swift_samples": 0.004755577722126148,
+   "generated": 0.093833479712661
+  },
+  "BENEFICIARY_DETAILS, characters": {
+   "family": "party text",
+   "two_swift_samples": 0.007365699952460332,
+   "generated": 0.15562010166438425
+  },
+  "BENEFICIARY_DETAILS, words": {
+   "family": "party text",
+   "two_swift_samples": 0.0033225835311516,
+   "generated": 0.03409515956071826
+  },
+  "BENEFICIARY_DETAILS, lines": {
+   "family": "party text",
+   "two_swift_samples": 0.0012099290358786616,
+   "generated": 0.06773220826052216
+  },
+  "BENEFICIARY_DETAILS, digits": {
+   "family": "party text",
+   "two_swift_samples": 0.003412020694244471,
+   "generated": 0.10888743929625276
+  },
+  "BENEFICIARY_DETAILS, uppercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.0059390583998479305,
+   "generated": 0.14592741648255494
+  },
+  "BENEFICIARY_DETAILS, lowercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.0,
+   "generated": 0.0
+  },
+  "BENEFICIARY_DETAILS, other characters": {
+   "family": "party text",
+   "two_swift_samples": 0.0027025662442997805,
+   "generated": 0.03545252476777823
+  },
+  "BENEFICIARY_TOKENS, characters": {
+   "family": "party text",
+   "two_swift_samples": 0.00979383975454621,
+   "generated": 0.19458672949207004
+  },
+  "BENEFICIARY_TOKENS, words": {
+   "family": "party text",
+   "two_swift_samples": 0.0034024825891538915,
+   "generated": 0.09745458355898853
+  },
+  "BENEFICIARY_TOKENS, lines": {
+   "family": "party text",
+   "two_swift_samples": 0.0006058146637508445,
+   "generated": 0.06923688007715899
+  },
+  "BENEFICIARY_TOKENS, digits": {
+   "family": "party text",
+   "two_swift_samples": 0.004209205303826206,
+   "generated": 0.15401719395120567
+  },
+  "BENEFICIARY_TOKENS, uppercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.002815027896135607,
+   "generated": 0.08791805073394932
+  },
+  "BENEFICIARY_TOKENS, lowercase letters": {
+   "family": "party text",
+   "two_swift_samples": 0.008024241039628961,
+   "generated": 0.11871461265863219
+  },
+  "BENEFICIARY_TOKENS, other characters": {
+   "family": "party text",
+   "two_swift_samples": 0.004942546276616139,
+   "generated": 0.1042379236592272
+  },
+  "payments per bank pair": {
+   "family": "graph shape",
+   "two_swift_samples": 0.0017581228546405371,
+   "generated": 0.19092076521332893
+  },
+  "receiving banks per sending bank": {
+   "family": "graph shape",
+   "two_swift_samples": 0.0067781403103656015,
+   "generated": 0.09519202985765664
+  },
+  "sending banks per receiving bank": {
+   "family": "graph shape",
+   "two_swift_samples": 0.00803849080939115,
+   "generated": 0.053903710116526976
+  },
+  "payments per sender account": {
+   "family": "graph shape",
+   "two_swift_samples": 0.0028940064806768665,
+   "generated": 0.08658586957535895
+  },
+  "payments per receiver account": {
+   "family": "graph shape",
+   "two_swift_samples": 0.001469026694281763,
+   "generated": 0.04587882251710291
+  },
+  "receivers per sender account": {
+   "family": "graph shape",
+   "two_swift_samples": 0.0028874561650709704,
+   "generated": 0.08525376016882547
+  },
+  "senders per receiver account": {
+   "family": "graph shape",
+   "two_swift_samples": 0.0010135807148473864,
+   "generated": 0.05583195780828362
+  },
+  "payments per sender and receiver pair": {
+   "family": "graph shape",
+   "two_swift_samples": 0.000624064043799022,
+   "generated": 0.04569145000589289
+  },
+  "receiver accounts per receiving bank": {
+   "family": "graph shape",
+   "two_swift_samples": 0.008512656697816617,
+   "generated": 0.08646137716511
+  },
+  "share of a bank's payments to its busiest receiver": {
+   "family": "graph shape",
+   "two_swift_samples": 0.029570126978062924,
+   "generated": 0.20620042641584546
+  },
+  "bank pair, by code": {
+   "family": "bank codes",
+   "two_swift_samples": 0.4803027862093419,
+   "generated": 0.6198952711776686
+  },
+  "route step, by code": {
+   "family": "bank codes",
+   "two_swift_samples": 0.4821672003122993,
+   "generated": 0.5440955644944137
+  },
+  "bank anywhere on the route, by code": {
+   "family": "bank codes",
+   "two_swift_samples": 0.03273429626175024,
+   "generated": 0.06533262344256544
+  }
+ },
+ "theil_u_gap": {
+  "CURRENCY_CODE given USD_AMOUNT band": {
+   "swift": 0.017496546970186776,
+   "generated": 0.018968323038876675,
+   "gap": 0.0014717760686898985,
+   "gap_two_swift_samples": 7.841891229996498e-05
+  },
+  "USD_AMOUNT band given CURRENCY_CODE": {
+   "swift": 0.02177225642689345,
+   "generated": 0.02359576084814146,
+   "gap": 0.0018235044212480088,
+   "gap_two_swift_samples": 0.00010803009023742025
+  },
+  "CURRENCY_CODE given ORDERING_BIC8": {
+   "swift": 0.8228729294522943,
+   "generated": 0.8912268766923562,
+   "gap": 0.06835394724006194,
+   "gap_two_swift_samples": 0.0012890549144892738
+  },
+  "ORDERING_BIC8 given CURRENCY_CODE": {
+   "swift": 0.3195222973766892,
+   "generated": 0.3475978483735602,
+   "gap": 0.028075550996871035,
+   "gap_two_swift_samples": 0.0004244152306873694
+  },
+  "CURRENCY_CODE given BENEFICIARY_BIC8": {
+   "swift": 0.14768355646129114,
+   "generated": 0.16992039032152154,
+   "gap": 0.0222368338602304,
+   "gap_two_swift_samples": 0.0007787995873298204
+  },
+  "BENEFICIARY_BIC8 given CURRENCY_CODE": {
+   "swift": 0.0592457488471223,
+   "generated": 0.0667298094276369,
+   "gap": 0.007484060580514602,
+   "gap_two_swift_samples": 0.0003013479414985948
+  },
+  "CURRENCY_CODE given TOTAL_DURATION band": {
+   "swift": 0.012016314955398032,
+   "generated": 0.01030438637758645,
+   "gap": 0.0017119285778115813,
+   "gap_two_swift_samples": 1.4705496278523758e-05
+  },
+  "TOTAL_DURATION band given CURRENCY_CODE": {
+   "swift": 0.019069121299962754,
+   "generated": 0.0164807915731996,
+   "gap": 0.0025883297267631535,
+   "gap_two_swift_samples": 2.6100971670443146e-05
+  },
+  "CURRENCY_CODE given CONTINUITY_QFLAG": {
+   "swift": 3.696239289610916e-05,
+   "generated": 3.085322985721508e-05,
+   "gap": 6.109163038894077e-06,
+   "gap_two_swift_samples": 1.2433270642869106e-05
+  },
+  "CONTINUITY_QFLAG given CURRENCY_CODE": {
+   "swift": 0.00037885355223537203,
+   "generated": 0.0003166687340703653,
+   "gap": 6.218481816500673e-05,
+   "gap_two_swift_samples": 0.00012628567370914545
+  },
+  "CURRENCY_CODE given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.015205790486020892,
+   "generated": 0.015076559824008412,
+   "gap": 0.00012923066201248057,
+   "gap_two_swift_samples": 8.398103314268685e-05
+  },
+  "CURRENCY_CONVERSION_COUNT given CURRENCY_CODE": {
+   "swift": 0.03525418616238238,
+   "generated": 0.03499884471479189,
+   "gap": 0.00025534144759049165,
+   "gap_two_swift_samples": 0.00016017472354587503
+  },
+  "CURRENCY_CODE given PARTICIPANT_COUNT": {
+   "swift": 0.00029681002653101306,
+   "generated": 0.00022136119169471034,
+   "gap": 7.544883483630272e-05,
+   "gap_two_swift_samples": 1.746818270194258e-05
+  },
+  "PARTICIPANT_COUNT given CURRENCY_CODE": {
+   "swift": 0.0007944819557683683,
+   "generated": 0.0005932041175734901,
+   "gap": 0.00020127783819487823,
+   "gap_two_swift_samples": 4.6946815113094935e-05
+  },
+  "CURRENCY_CODE given TRANSACTION_TYPE_CODE": {
+   "swift": 0.0015094415592093666,
+   "generated": 0.001347232362584199,
+   "gap": 0.0001622091966251675,
+   "gap_two_swift_samples": 9.836716896161838e-05
+  },
+  "TRANSACTION_TYPE_CODE given CURRENCY_CODE": {
+   "swift": 0.005341199104522169,
+   "generated": 0.004798599186119098,
+   "gap": 0.000542599918403071,
+   "gap_two_swift_samples": 0.0003317809778691644
+  },
+  "CURRENCY_CODE given ORDERING_TYPE": {
+   "swift": 0.002294686524791671,
+   "generated": 0.0025271691059381937,
+   "gap": 0.00023248258114652283,
+   "gap_two_swift_samples": 8.13762366543738e-05
+  },
+  "ORDERING_TYPE given CURRENCY_CODE": {
+   "swift": 0.01233528234152721,
+   "generated": 0.013633956438479047,
+   "gap": 0.0012986740969518368,
+   "gap_two_swift_samples": 0.000413533005859763
+  },
+  "CURRENCY_CODE given BENEFICIARY_TYPE": {
+   "swift": 0.0002804396091783364,
+   "generated": 9.752940423185145e-05,
+   "gap": 0.00018291020494648496,
+   "gap_two_swift_samples": 1.5211213372212369e-06
+  },
+  "BENEFICIARY_TYPE given CURRENCY_CODE": {
+   "swift": 0.001299331576665544,
+   "generated": 0.000452831411322876,
+   "gap": 0.000846500165342668,
+   "gap_two_swift_samples": 6.6231227260691965e-06
+  },
+  "CURRENCY_CODE given ANOMALY_TYPE": {
+   "swift": 0.00025091910947898436,
+   "generated": 0.00011363600138121469,
+   "gap": 0.00013728310809776967,
+   "gap_two_swift_samples": 2.0677532992036877e-05
+  },
+  "ANOMALY_TYPE given CURRENCY_CODE": {
+   "swift": 0.09797167835504135,
+   "generated": 0.04974199903371162,
+   "gap": 0.04822967932132973,
+   "gap_two_swift_samples": 0.01006976314069992
+  },
+  "CURRENCY_CODE given hour": {
+   "swift": 0.044196429832177586,
+   "generated": 0.03921332005032943,
+   "gap": 0.004983109781848155,
+   "gap_two_swift_samples": 5.312701661963626e-05
+  },
+  "hour given CURRENCY_CODE": {
+   "swift": 0.03916659682510664,
+   "generated": 0.03483769584454195,
+   "gap": 0.004328900980564689,
+   "gap_two_swift_samples": 3.7890621251958356e-05
+  },
+  "CURRENCY_CODE given weekday": {
+   "swift": 0.0010824896822602752,
+   "generated": 0.00016070866193577897,
+   "gap": 0.0009217810203244963,
+   "gap_two_swift_samples": 1.2180317187136672e-05
+  },
+  "weekday given CURRENCY_CODE": {
+   "swift": 0.001624451148695795,
+   "generated": 0.00024169450801529862,
+   "gap": 0.0013827566406804965,
+   "gap_two_swift_samples": 1.8496073941212318e-05
+  },
+  "USD_AMOUNT band given ORDERING_BIC8": {
+   "swift": 0.06135019869229235,
+   "generated": 0.05847253448792874,
+   "gap": 0.0028776642043636114,
+   "gap_two_swift_samples": 0.00024096635250695636
+  },
+  "ORDERING_BIC8 given USD_AMOUNT band": {
+   "swift": 0.01914402596948564,
+   "generated": 0.018333090177342873,
+   "gap": 0.0008109357921427668,
+   "gap_two_swift_samples": 8.904920827442278e-05
+  },
+  "USD_AMOUNT band given BENEFICIARY_BIC8": {
+   "swift": 0.021922049694230086,
+   "generated": 0.022051784049587228,
+   "gap": 0.00012973435535714242,
+   "gap_two_swift_samples": 4.950481295069864e-06
+  },
+  "BENEFICIARY_BIC8 given USD_AMOUNT band": {
+   "swift": 0.007067325841684314,
+   "generated": 0.006961664181662886,
+   "gap": 0.00010566166002142809,
+   "gap_two_swift_samples": 4.963037661545946e-07
+  },
+  "USD_AMOUNT band given TOTAL_DURATION band": {
+   "swift": 0.0003806630231085149,
+   "generated": 0.00034007874062657185,
+   "gap": 4.058428248194303e-05,
+   "gap_two_swift_samples": 3.2658912547295946e-06
+  },
+  "TOTAL_DURATION band given USD_AMOUNT band": {
+   "swift": 0.00048545499833215297,
+   "generated": 0.0004372505529923823,
+   "gap": 4.820444533977069e-05,
+   "gap_two_swift_samples": 3.863132425776128e-06
+  },
+  "USD_AMOUNT band given CONTINUITY_QFLAG": {
+   "swift": 3.7910439529469472e-06,
+   "generated": 4.761198716933371e-06,
+   "gap": 9.70154763986424e-07,
+   "gap_two_swift_samples": 1.7395141434758938e-07
+  },
+  "CONTINUITY_QFLAG given USD_AMOUNT band": {
+   "swift": 3.122619090606086e-05,
+   "generated": 3.928400978976721e-05,
+   "gap": 8.057818883706349e-06,
+   "gap_two_swift_samples": 1.2819006934621457e-06
+  },
+  "USD_AMOUNT band given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.0007284410831620912,
+   "generated": 0.0007222950769717251,
+   "gap": 6.146006190366096e-06,
+   "gap_two_swift_samples": 9.074158335929412e-06
+  },
+  "CURRENCY_CONVERSION_COUNT given USD_AMOUNT band": {
+   "swift": 0.0013572036816381435,
+   "generated": 0.0013479105105265595,
+   "gap": 9.293171111583948e-06,
+   "gap_two_swift_samples": 1.623004428201913e-05
+  },
+  "USD_AMOUNT band given PARTICIPANT_COUNT": {
+   "swift": 3.541119375483678e-05,
+   "generated": 4.6499839111059306e-05,
+   "gap": 1.1088645356222529e-05,
+   "gap_two_swift_samples": 2.659580654452691e-06
+  },
+  "PARTICIPANT_COUNT given USD_AMOUNT band": {
+   "swift": 7.617192728746005e-05,
+   "generated": 0.00010017262960393743,
+   "gap": 2.4000702316477382e-05,
+   "gap_two_swift_samples": 5.739713136447485e-06
+  },
+  "USD_AMOUNT band given TRANSACTION_TYPE_CODE": {
+   "swift": 5.036429272373122e-05,
+   "generated": 4.880905217805972e-05,
+   "gap": 1.555240545671504e-06,
+   "gap_two_swift_samples": 3.1887251087671083e-06
+  },
+  "TRANSACTION_TYPE_CODE given USD_AMOUNT band": {
+   "swift": 0.00014321684760961703,
+   "generated": 0.00013975498083096947,
+   "gap": 3.461866778647568e-06,
+   "gap_two_swift_samples": 8.704610842523946e-06
+  },
+  "USD_AMOUNT band given ORDERING_TYPE": {
+   "swift": 0.021806456561870996,
+   "generated": 0.021680893222083025,
+   "gap": 0.00012556333978797074,
+   "gap_two_swift_samples": 0.00016442010402700422
+  },
+  "ORDERING_TYPE given USD_AMOUNT band": {
+   "swift": 0.09420191600682258,
+   "generated": 0.09402854595986693,
+   "gap": 0.00017337004695565372,
+   "gap_two_swift_samples": 0.0009468947376071735
+  },
+  "USD_AMOUNT band given BENEFICIARY_TYPE": {
+   "swift": 0.029226051431404186,
+   "generated": 0.029626355416013092,
+   "gap": 0.000400303984608906,
+   "gap_two_swift_samples": 4.981167013019469e-05
+  },
+  "BENEFICIARY_TYPE given USD_AMOUNT band": {
+   "swift": 0.10881773706820867,
+   "generated": 0.11057938073649955,
+   "gap": 0.0017616436682908743,
+   "gap_two_swift_samples": 9.737225027353635e-05
+  },
+  "USD_AMOUNT band given ANOMALY_TYPE": {
+   "swift": 0.0003018936689965773,
+   "generated": 0.0002572910425296077,
+   "gap": 4.4602626466969586e-05,
+   "gap_two_swift_samples": 6.384490751897394e-05
+  },
+  "ANOMALY_TYPE given USD_AMOUNT band": {
+   "swift": 0.09472611421158049,
+   "generated": 0.09053716880880011,
+   "gap": 0.004188945402780378,
+   "gap_two_swift_samples": 0.02224942026511771
+  },
+  "USD_AMOUNT band given hour": {
+   "swift": 0.0004346916208596549,
+   "generated": 0.00041422222643197403,
+   "gap": 2.0469394427680848e-05,
+   "gap_two_swift_samples": 3.361207548601005e-05
+  },
+  "hour given USD_AMOUNT band": {
+   "swift": 0.00030956996916661067,
+   "generated": 0.00029583132541593604,
+   "gap": 1.373864375067463e-05,
+   "gap_two_swift_samples": 2.3732292709069218e-05
+  },
+  "USD_AMOUNT band given weekday": {
+   "swift": 2.9000866558904125e-05,
+   "generated": 3.3075388306467355e-05,
+   "gap": 4.074521747563229e-06,
+   "gap_two_swift_samples": 1.1278847737144557e-07
+  },
+  "weekday given USD_AMOUNT band": {
+   "swift": 3.497379590493839e-05,
+   "generated": 3.998778974752545e-05,
+   "gap": 5.013993842587058e-06,
+   "gap_two_swift_samples": 1.5760136910597332e-07
+  },
+  "ORDERING_BIC8 given BENEFICIARY_BIC8": {
+   "swift": 0.31814517306174844,
+   "generated": 0.3686479340663963,
+   "gap": 0.050502761004647845,
+   "gap_two_swift_samples": 0.000280947055448566
+  },
+  "BENEFICIARY_BIC8 given ORDERING_BIC8": {
+   "swift": 0.32868659659934457,
+   "generated": 0.371190957128286,
+   "gap": 0.04250436052894141,
+   "gap_two_swift_samples": 0.0001505825282643869
+  },
+  "ORDERING_BIC8 given TOTAL_DURATION band": {
+   "swift": 0.06514328180914468,
+   "generated": 0.05814046390072501,
+   "gap": 0.007002817908419667,
+   "gap_two_swift_samples": 0.00014416461230451483
+  },
+  "TOTAL_DURATION band given ORDERING_BIC8": {
+   "swift": 0.2662322223251852,
+   "generated": 0.23842161224922645,
+   "gap": 0.027810610075958725,
+   "gap_two_swift_samples": 0.0006141038609210336
+  },
+  "ORDERING_BIC8 given CONTINUITY_QFLAG": {
+   "swift": 0.0004649374172975223,
+   "generated": 0.00039105150994608027,
+   "gap": 7.388590735144202e-05,
+   "gap_two_swift_samples": 7.008679592645801e-06
+  },
+  "CONTINUITY_QFLAG given ORDERING_BIC8": {
+   "swift": 0.01227262286208267,
+   "generated": 0.010290813649919284,
+   "gap": 0.001981809212163385,
+   "gap_two_swift_samples": 0.00023908202561929645
+  },
+  "ORDERING_BIC8 given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.012348802165891617,
+   "generated": 0.013756780818823599,
+   "gap": 0.0014079786529319818,
+   "gap_two_swift_samples": 5.053475871122891e-05
+  },
+  "CURRENCY_CONVERSION_COUNT given ORDERING_BIC8": {
+   "swift": 0.07373235908981389,
+   "generated": 0.08188030786998893,
+   "gap": 0.008147948780175038,
+   "gap_two_swift_samples": 0.00021196763690146947
+  },
+  "ORDERING_BIC8 given PARTICIPANT_COUNT": {
+   "swift": 0.002345960723297822,
+   "generated": 0.0020488520612744815,
+   "gap": 0.0002971086620233406,
+   "gap_two_swift_samples": 1.6247643469689474e-06
+  },
+  "PARTICIPANT_COUNT given ORDERING_BIC8": {
+   "swift": 0.016171779538302167,
+   "generated": 0.01407746542243223,
+   "gap": 0.002094314115869937,
+   "gap_two_swift_samples": 1.9141854425655525e-05
+  },
+  "ORDERING_BIC8 given TRANSACTION_TYPE_CODE": {
+   "swift": 0.006818767609659463,
+   "generated": 0.006306372806676967,
+   "gap": 0.0005123948029824967,
+   "gap_two_swift_samples": 0.00012373962625421026
+  },
+  "TRANSACTION_TYPE_CODE given ORDERING_BIC8": {
+   "swift": 0.062138384634113406,
+   "generated": 0.05759208555309058,
+   "gap": 0.004546299081022824,
+   "gap_two_swift_samples": 0.000931378907779834
+  },
+  "ORDERING_BIC8 given ORDERING_TYPE": {
+   "swift": 0.013302152847135451,
+   "generated": 0.013372437412185615,
+   "gap": 7.028456505016323e-05,
+   "gap_two_swift_samples": 9.865977200040899e-06
+  },
+  "ORDERING_TYPE given ORDERING_BIC8": {
+   "swift": 0.18415319922282897,
+   "generated": 0.1849734376128952,
+   "gap": 0.0008202383900662302,
+   "gap_two_swift_samples": 0.00046290889188602136
+  },
+  "ORDERING_BIC8 given BENEFICIARY_TYPE": {
+   "swift": 0.0014234970406219888,
+   "generated": 0.0009269435503942847,
+   "gap": 0.0004965534902277041,
+   "gap_two_swift_samples": 4.1167184345676684e-05
+  },
+  "BENEFICIARY_TYPE given ORDERING_BIC8": {
+   "swift": 0.01698512758640596,
+   "generated": 0.011034825147679356,
+   "gap": 0.005950302438726605,
+   "gap_two_swift_samples": 0.0004927762569066491
+  },
+  "ORDERING_BIC8 given ANOMALY_TYPE": {
+   "swift": 0.0003005203100239411,
+   "generated": 0.0002762475373586081,
+   "gap": 2.4272772665333015e-05,
+   "gap_two_swift_samples": 7.399156876467818e-07
+  },
+  "ANOMALY_TYPE given ORDERING_BIC8": {
+   "swift": 0.3021845414855613,
+   "generated": 0.31003941017569836,
+   "gap": 0.007854868690137073,
+   "gap_two_swift_samples": 0.0063727084309198045
+  },
+  "ORDERING_BIC8 given hour": {
+   "swift": 0.028121737745701335,
+   "generated": 0.026452261443866087,
+   "gap": 0.0016694763018352474,
+   "gap_two_swift_samples": 0.00011722510233607569
+  },
+  "hour given ORDERING_BIC8": {
+   "swift": 0.06418039827686245,
+   "generated": 0.06025454497570001,
+   "gap": 0.003925853301162442,
+   "gap_two_swift_samples": 0.00026729697638830374
+  },
+  "ORDERING_BIC8 given weekday": {
+   "swift": 0.003271907486934105,
+   "generated": 0.002300793999421241,
+   "gap": 0.0009711134875128643,
+   "gap_two_swift_samples": 2.5110865527186443e-05
+  },
+  "weekday given ORDERING_BIC8": {
+   "swift": 0.01264490324722338,
+   "generated": 0.008871895720696988,
+   "gap": 0.003773007526526392,
+   "gap_two_swift_samples": 9.56927956710981e-05
+  },
+  "BENEFICIARY_BIC8 given TOTAL_DURATION band": {
+   "swift": 0.05376424435618536,
+   "generated": 0.05381859380163824,
+   "gap": 5.434944545287812e-05,
+   "gap_two_swift_samples": 9.984202750733251e-05
+  },
+  "TOTAL_DURATION band given BENEFICIARY_BIC8": {
+   "swift": 0.2126805985078398,
+   "generated": 0.21918654490441988,
+   "gap": 0.006505946396580087,
+   "gap_two_swift_samples": 0.0004654604043963506
+  },
+  "BENEFICIARY_BIC8 given CONTINUITY_QFLAG": {
+   "swift": 0.0004643827716069232,
+   "generated": 0.00043450561608481165,
+   "gap": 2.987715552211156e-05,
+   "gap_two_swift_samples": 8.407967548248975e-06
+  },
+  "CONTINUITY_QFLAG given BENEFICIARY_BIC8": {
+   "swift": 0.011864852209308814,
+   "generated": 0.011356004550020053,
+   "gap": 0.0005088476592887605,
+   "gap_two_swift_samples": 0.00027241255396333146
+  },
+  "BENEFICIARY_BIC8 given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.009721644608700633,
+   "generated": 0.010131017838986988,
+   "gap": 0.0004093732302863553,
+   "gap_two_swift_samples": 3.109550811805639e-05
+  },
+  "CURRENCY_CONVERSION_COUNT given BENEFICIARY_BIC8": {
+   "swift": 0.05618448198398321,
+   "generated": 0.05988666741484896,
+   "gap": 0.0037021854308657495,
+   "gap_two_swift_samples": 0.00013528128195941513
+  },
+  "BENEFICIARY_BIC8 given PARTICIPANT_COUNT": {
+   "swift": 0.0023003442787603826,
+   "generated": 0.0022537960408115115,
+   "gap": 4.65482379488711e-05,
+   "gap_two_swift_samples": 1.7587840765444143e-05
+  },
+  "PARTICIPANT_COUNT given BENEFICIARY_BIC8": {
+   "swift": 0.015348758699118774,
+   "generated": 0.01537952409538087,
+   "gap": 3.076539626209636e-05,
+   "gap_two_swift_samples": 0.00011631831995909982
+  },
+  "BENEFICIARY_BIC8 given TRANSACTION_TYPE_CODE": {
+   "swift": 0.0028568170150917267,
+   "generated": 0.002544985804125269,
+   "gap": 0.00031183121096645767,
+   "gap_two_swift_samples": 1.5227255594322218e-05
+  },
+  "TRANSACTION_TYPE_CODE given BENEFICIARY_BIC8": {
+   "swift": 0.02519879870683335,
+   "generated": 0.023082505407025264,
+   "gap": 0.0021162932998080863,
+   "gap_two_swift_samples": 6.64607693636049e-05
+  },
+  "BENEFICIARY_BIC8 given ORDERING_TYPE": {
+   "swift": 0.001085528602371129,
+   "generated": 0.0011160875083687364,
+   "gap": 3.055890599760742e-05,
+   "gap_two_swift_samples": 1.9441266299375162e-05
+  },
+  "ORDERING_TYPE given BENEFICIARY_BIC8": {
+   "swift": 0.014545945276641076,
+   "generated": 0.015332446505699641,
+   "gap": 0.0007865012290585657,
+   "gap_two_swift_samples": 0.000229136513366519
+  },
+  "BENEFICIARY_BIC8 given BENEFICIARY_TYPE": {
+   "swift": 0.0063750937003121365,
+   "generated": 0.0066709985546942975,
+   "gap": 0.000295904854382161,
+   "gap_two_swift_samples": 6.38527246874061e-05
+  },
+  "BENEFICIARY_TYPE given BENEFICIARY_BIC8": {
+   "swift": 0.07362785717602482,
+   "generated": 0.07887101546890396,
+   "gap": 0.005243158292879135,
+   "gap_two_swift_samples": 0.0006999407678670716
+  },
+  "BENEFICIARY_BIC8 given ANOMALY_TYPE": {
+   "swift": 0.00039084831576095743,
+   "generated": 0.0003904052938839725,
+   "gap": 4.430218769849062e-07,
+   "gap_two_swift_samples": 9.352937807836773e-06
+  },
+  "ANOMALY_TYPE given BENEFICIARY_BIC8": {
+   "swift": 0.3804083178397039,
+   "generated": 0.4351596330428223,
+   "gap": 0.05475131520311838,
+   "gap_two_swift_samples": 0.002043270965583155
+  },
+  "BENEFICIARY_BIC8 given hour": {
+   "swift": 0.010522388065191604,
+   "generated": 0.010138772917589389,
+   "gap": 0.0003836151476022155,
+   "gap_two_swift_samples": 5.80007096544332e-05
+  },
+  "hour given BENEFICIARY_BIC8": {
+   "swift": 0.023244377097789863,
+   "generated": 0.022936482589686807,
+   "gap": 0.0003078945081030557,
+   "gap_two_swift_samples": 0.00013796693439671256
+  },
+  "BENEFICIARY_BIC8 given weekday": {
+   "swift": 0.002935974397675688,
+   "generated": 0.0026963525263139897,
+   "gap": 0.00023962187136169827,
+   "gap_two_swift_samples": 3.109539073249288e-05
+  },
+  "weekday given BENEFICIARY_BIC8": {
+   "swift": 0.01098272484694246,
+   "generated": 0.010325944381472347,
+   "gap": 0.000656780465470113,
+   "gap_two_swift_samples": 0.0001128585879473995
+  },
+  "TOTAL_DURATION band given CONTINUITY_QFLAG": {
+   "swift": 0.0005577260372749618,
+   "generated": 0.0005024529261375165,
+   "gap": 5.527311113744527e-05,
+   "gap_two_swift_samples": 2.8605678563836646e-05
+  },
+  "CONTINUITY_QFLAG given TOTAL_DURATION band": {
+   "swift": 0.003602241506655547,
+   "generated": 0.0032243635185463405,
+   "gap": 0.0003778779881092064,
+   "gap_two_swift_samples": 0.00016960096361061296
+  },
+  "TOTAL_DURATION band given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.020083213118853447,
+   "generated": 0.02091138502320703,
+   "gap": 0.0008281719043535841,
+   "gap_two_swift_samples": 0.0003188001252379877
+  },
+  "CURRENCY_CONVERSION_COUNT given TOTAL_DURATION band": {
+   "swift": 0.029341040429836908,
+   "generated": 0.030351371442053496,
+   "gap": 0.0010103310122165886,
+   "gap_two_swift_samples": 0.0004324111963888676
+  },
+  "TOTAL_DURATION band given PARTICIPANT_COUNT": {
+   "swift": 0.024437803434633653,
+   "generated": 0.025661688148178707,
+   "gap": 0.0012238847135450544,
+   "gap_two_swift_samples": 0.00031370880622923203
+  },
+  "PARTICIPANT_COUNT given TOTAL_DURATION band": {
+   "swift": 0.04122002578290186,
+   "generated": 0.04299638702425996,
+   "gap": 0.0017763612413580973,
+   "gap_two_swift_samples": 0.0005125415585035265
+  },
+  "TOTAL_DURATION band given TRANSACTION_TYPE_CODE": {
+   "swift": 0.01931502706061959,
+   "generated": 0.02010849182880963,
+   "gap": 0.00079346476819004,
+   "gap_two_swift_samples": 0.00023094846055355875
+  },
+  "TRANSACTION_TYPE_CODE given TOTAL_DURATION band": {
+   "swift": 0.043068367170914695,
+   "generated": 0.044781180295120813,
+   "gap": 0.0017128131242061181,
+   "gap_two_swift_samples": 0.0003838532996523411
+  },
+  "TOTAL_DURATION band given ORDERING_TYPE": {
+   "swift": 6.899015388195608e-05,
+   "generated": 7.085536028612365e-05,
+   "gap": 1.8652064041675714e-06,
+   "gap_two_swift_samples": 1.2436487532641673e-05
+  },
+  "ORDERING_TYPE given TOTAL_DURATION band": {
+   "swift": 0.00023369717600595842,
+   "generated": 0.0002390035637629618,
+   "gap": 5.306387757003379e-06,
+   "gap_two_swift_samples": 4.26416781319232e-05
+  },
+  "TOTAL_DURATION band given BENEFICIARY_TYPE": {
+   "swift": 4.761142757071909e-06,
+   "generated": 2.0471920933746012e-06,
+   "gap": 2.7139506636973076e-06,
+   "gap_two_swift_samples": 1.5306114614915038e-08
+  },
+  "BENEFICIARY_TYPE given TOTAL_DURATION band": {
+   "swift": 1.3900565381037556e-05,
+   "generated": 5.942971351743559e-06,
+   "gap": 7.957594029293998e-06,
+   "gap_two_swift_samples": 4.2142187542643e-08
+  },
+  "TOTAL_DURATION band given ANOMALY_TYPE": {
+   "swift": 5.2729382160572626e-05,
+   "generated": 4.683552592698697e-05,
+   "gap": 5.893856233585653e-06,
+   "gap_two_swift_samples": 5.099093190430592e-06
+  },
+  "ANOMALY_TYPE given TOTAL_DURATION band": {
+   "swift": 0.012973588381015522,
+   "generated": 0.012818191646635495,
+   "gap": 0.00015539673438002763,
+   "gap_two_swift_samples": 0.0010357158712549497
+  },
+  "TOTAL_DURATION band given hour": {
+   "swift": 0.00018448907335262478,
+   "generated": 0.00011145857295069374,
+   "gap": 7.303050040193104e-05,
+   "gap_two_swift_samples": 6.68806386146172e-07
+  },
+  "hour given TOTAL_DURATION band": {
+   "swift": 0.00010302435872144556,
+   "generated": 6.191178924087461e-05,
+   "gap": 4.1112569480570945e-05,
+   "gap_two_swift_samples": 3.8280112825464757e-07
+  },
+  "TOTAL_DURATION band given weekday": {
+   "swift": 2.042692972399478e-05,
+   "generated": 9.546008257276171e-06,
+   "gap": 1.0880921466718608e-05,
+   "gap_two_swift_samples": 7.063904064737108e-06
+  },
+  "weekday given TOTAL_DURATION band": {
+   "swift": 1.9316418514786065e-05,
+   "generated": 8.976217564389807e-06,
+   "gap": 1.0340200950396259e-05,
+   "gap_two_swift_samples": 6.680030702662511e-06
+  },
+  "CONTINUITY_QFLAG given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.03404054972133905,
+   "generated": 0.03319807745879668,
+   "gap": 0.0008424722625423667,
+   "gap_two_swift_samples": 0.0012658382844336624
+  },
+  "CURRENCY_CONVERSION_COUNT given CONTINUITY_QFLAG": {
+   "swift": 0.0076999334498238795,
+   "generated": 0.0075086149914489145,
+   "gap": 0.00019131845837496494,
+   "gap_two_swift_samples": 0.00032732480715954963
+  },
+  "CONTINUITY_QFLAG given PARTICIPANT_COUNT": {
+   "swift": 0.0408859704781383,
+   "generated": 0.04034722540507733,
+   "gap": 0.0005387450730609672,
+   "gap_two_swift_samples": 0.0008416122965376055
+  },
+  "PARTICIPANT_COUNT given CONTINUITY_QFLAG": {
+   "swift": 0.010677473356145124,
+   "generated": 0.010534448299747498,
+   "gap": 0.0001430250563976259,
+   "gap_two_swift_samples": 0.0002701069116632718
+  },
+  "CONTINUITY_QFLAG given TRANSACTION_TYPE_CODE": {
+   "swift": 0.03161484286555074,
+   "generated": 0.031187309805745172,
+   "gap": 0.0004275330598055675,
+   "gap_two_swift_samples": 0.0010315369299715785
+  },
+  "TRANSACTION_TYPE_CODE given CONTINUITY_QFLAG": {
+   "swift": 0.010914458838708483,
+   "generated": 0.010822942036433648,
+   "gap": 9.151680227483493e-05,
+   "gap_two_swift_samples": 0.0004343643715900604
+  },
+  "CONTINUITY_QFLAG given ORDERING_TYPE": {
+   "swift": 1.2709342940923728e-06,
+   "generated": 1.433522549377709e-06,
+   "gap": 1.6258825528533618e-07,
+   "gap_two_swift_samples": 1.3767501618105877e-07
+  },
+  "ORDERING_TYPE given CONTINUITY_QFLAG": {
+   "swift": 6.665573830211647e-07,
+   "generated": 7.535074938543433e-07,
+   "gap": 8.695011083317861e-08,
+   "gap_two_swift_samples": 7.372644762768491e-08
+  },
+  "CONTINUITY_QFLAG given BENEFICIARY_TYPE": {
+   "swift": 2.1400595050921983e-06,
+   "generated": 3.640079014718375e-06,
+   "gap": 1.5000195096261767e-06,
+   "gap_two_swift_samples": 2.1360307905076273e-06
+  },
+  "BENEFICIARY_TYPE given CONTINUITY_QFLAG": {
+   "swift": 9.673757677898512e-07,
+   "generated": 1.646672501565838e-06,
+   "gap": 6.792967337759869e-07,
+   "gap_two_swift_samples": 9.655623675069965e-07
+  },
+  "CONTINUITY_QFLAG given ANOMALY_TYPE": {
+   "swift": 1.2426745529016339e-05,
+   "generated": 1.4567740805807041e-05,
+   "gap": 2.1409952767907024e-06,
+   "gap_two_swift_samples": 1.1311672159566115e-06
+  },
+  "ANOMALY_TYPE given CONTINUITY_QFLAG": {
+   "swift": 0.0004733832979940246,
+   "generated": 0.0006212908331548275,
+   "gap": 0.0001479075351608029,
+   "gap_two_swift_samples": 5.041333101179341e-05
+  },
+  "CONTINUITY_QFLAG given hour": {
+   "swift": 4.188344260334151e-05,
+   "generated": 4.7613940202217235e-05,
+   "gap": 5.730497598875727e-06,
+   "gap_two_swift_samples": 5.025451585434676e-06
+  },
+  "hour given CONTINUITY_QFLAG": {
+   "swift": 3.6212602333169496e-06,
+   "generated": 4.121405820715717e-06,
+   "gap": 5.001455873987674e-07,
+   "gap_two_swift_samples": 4.4828841127521287e-07
+  },
+  "CONTINUITY_QFLAG given weekday": {
+   "swift": 5.29400375725965e-06,
+   "generated": 7.111147573534377e-06,
+   "gap": 1.8171438162747271e-06,
+   "gap_two_swift_samples": 2.109257746636918e-06
+  },
+  "weekday given CONTINUITY_QFLAG": {
+   "swift": 7.750966335090324e-07,
+   "generated": 1.0419878072375354e-06,
+   "gap": 2.6689117372850307e-07,
+   "gap_two_swift_samples": 3.040174937369658e-07
+  },
+  "CURRENCY_CONVERSION_COUNT given PARTICIPANT_COUNT": {
+   "swift": 0.5350897192158623,
+   "generated": 0.5358721369701631,
+   "gap": 0.0007824177543007682,
+   "gap_two_swift_samples": 0.0006310906279796136
+  },
+  "PARTICIPANT_COUNT given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.6177750803177605,
+   "generated": 0.6186035321309699,
+   "gap": 0.000828451813209341,
+   "gap_two_swift_samples": 0.001175139309714912
+  },
+  "CURRENCY_CONVERSION_COUNT given TRANSACTION_TYPE_CODE": {
+   "swift": 0.3662655776814208,
+   "generated": 0.3665732733432354,
+   "gap": 0.00030769566181459984,
+   "gap_two_swift_samples": 0.00022342175482675808
+  },
+  "TRANSACTION_TYPE_CODE given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.5590065258189554,
+   "generated": 0.5624466227901639,
+   "gap": 0.003440096971208506,
+   "gap_two_swift_samples": 0.000717093620566045
+  },
+  "CURRENCY_CONVERSION_COUNT given ORDERING_TYPE": {
+   "swift": 6.175907213101193e-06,
+   "generated": 7.957590015248713e-06,
+   "gap": 1.7816828021475204e-06,
+   "gap_two_swift_samples": 1.930560813736887e-06
+  },
+  "ORDERING_TYPE given CURRENCY_CONVERSION_COUNT": {
+   "swift": 1.4319399325035464e-05,
+   "generated": 1.8493440091401612e-05,
+   "gap": 4.174040766366148e-06,
+   "gap_two_swift_samples": 4.532319109105473e-06
+  },
+  "CURRENCY_CONVERSION_COUNT given BENEFICIARY_TYPE": {
+   "swift": 2.1214032627402818e-05,
+   "generated": 2.774994533434836e-05,
+   "gap": 6.535912706945542e-06,
+   "gap_two_swift_samples": 5.7580884969801075e-06
+  },
+  "BENEFICIARY_TYPE given CURRENCY_CONVERSION_COUNT": {
+   "swift": 4.239378382249214e-05,
+   "generated": 5.550238578864029e-05,
+   "gap": 1.310860196614815e-05,
+   "gap_two_swift_samples": 1.15771553281586e-05
+  },
+  "CURRENCY_CONVERSION_COUNT given ANOMALY_TYPE": {
+   "swift": 3.620676384575473e-05,
+   "generated": 5.8699559920412554e-05,
+   "gap": 2.249279607465782e-05,
+   "gap_two_swift_samples": 2.4602198046139363e-07
+  },
+  "ANOMALY_TYPE given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.006097542395541145,
+   "generated": 0.01106854877325967,
+   "gap": 0.004971006377718526,
+   "gap_two_swift_samples": 7.85843898953283e-05
+  },
+  "CURRENCY_CONVERSION_COUNT given hour": {
+   "swift": 0.0012167422417191061,
+   "generated": 0.001069911756297481,
+   "gap": 0.00014683048542162513,
+   "gap_two_swift_samples": 1.6648633226142495e-05
+  },
+  "hour given CURRENCY_CONVERSION_COUNT": {
+   "swift": 0.0004650777291785879,
+   "generated": 0.00040946078552044725,
+   "gap": 5.5616943658140646e-05,
+   "gap_two_swift_samples": 6.9342080404177905e-06
+  },
+  "CURRENCY_CONVERSION_COUNT given weekday": {
+   "swift": 4.94323146820671e-05,
+   "generated": 2.5497451522351714e-05,
+   "gap": 2.3934863159715383e-05,
+   "gap_two_swift_samples": 4.457650363430673e-06
+  },
+  "weekday given CURRENCY_CONVERSION_COUNT": {
+   "swift": 3.199573901258757e-05,
+   "generated": 1.6518584077209168e-05,
+   "gap": 1.54771549353784e-05,
+   "gap_two_swift_samples": 2.853030385905734e-06
+  },
+  "PARTICIPANT_COUNT given TRANSACTION_TYPE_CODE": {
+   "swift": 0.6326210000583792,
+   "generated": 0.6322516909316478,
+   "gap": 0.0003693091267313875,
+   "gap_two_swift_samples": 0.0001769976615045854
+  },
+  "TRANSACTION_TYPE_CODE given PARTICIPANT_COUNT": {
+   "swift": 0.8362971147636867,
+   "generated": 0.8403482424178664,
+   "gap": 0.004051127654179698,
+   "gap_two_swift_samples": 0.0024175374510307934
+  },
+  "PARTICIPANT_COUNT given ORDERING_TYPE": {
+   "swift": 4.7849823226712465e-06,
+   "generated": 5.106412457926448e-06,
+   "gap": 3.2143013525520145e-07,
+   "gap_two_swift_samples": 1.0476100918787503e-06
+  },
+  "ORDERING_TYPE given PARTICIPANT_COUNT": {
+   "swift": 9.609495696243674e-06,
+   "generated": 1.028018230823753e-05,
+   "gap": 6.70686611993856e-07,
+   "gap_two_swift_samples": 2.13038529635345e-06
+  },
+  "PARTICIPANT_COUNT given BENEFICIARY_TYPE": {
+   "swift": 1.2740408322733398e-05,
+   "generated": 1.1813747548711921e-05,
+   "gap": 9.266607740214767e-07,
+   "gap_two_swift_samples": 1.0396922763724112e-05
+  },
+  "BENEFICIARY_TYPE given PARTICIPANT_COUNT": {
+   "swift": 2.2052534824514775e-05,
+   "generated": 2.04684985597779e-05,
+   "gap": 1.5840362647368736e-06,
+   "gap_two_swift_samples": 1.7993806792880644e-05
+  },
+  "PARTICIPANT_COUNT given ANOMALY_TYPE": {
+   "swift": 1.6134282925247448e-05,
+   "generated": 5.190591622144462e-05,
+   "gap": 3.5771633296197174e-05,
+   "gap_two_swift_samples": 1.7775570605789667e-07
+  },
+  "ANOMALY_TYPE given PARTICIPANT_COUNT": {
+   "swift": 0.0023534826908726382,
+   "generated": 0.008478547937956275,
+   "gap": 0.006125065247083636,
+   "gap_two_swift_samples": 7.133223560208202e-05
+  },
+  "PARTICIPANT_COUNT given hour": {
+   "swift": 0.00014948905054857115,
+   "generated": 0.00014683446000449653,
+   "gap": 2.654590544074625e-06,
+   "gap_two_swift_samples": 4.3194622762502774e-05
+  },
+  "hour given PARTICIPANT_COUNT": {
+   "swift": 4.949172169727125e-05,
+   "generated": 4.867894157723464e-05,
+   "gap": 8.127801200366087e-07,
+   "gap_two_swift_samples": 1.4283382082521192e-05
+  },
+  "PARTICIPANT_COUNT given weekday": {
+   "swift": 3.6868981035535875e-05,
+   "generated": 2.9815512045350153e-05,
+   "gap": 7.053468990185722e-06,
+   "gap_two_swift_samples": 3.6918228181409966e-06
+  },
+  "weekday given PARTICIPANT_COUNT": {
+   "swift": 2.0669908528562747e-05,
+   "generated": 1.673274129323312e-05,
+   "gap": 3.937167235329629e-06,
+   "gap_two_swift_samples": 2.0785164187265338e-06
+  },
+  "TRANSACTION_TYPE_CODE given ORDERING_TYPE": {
+   "swift": 4.848076702011999e-06,
+   "generated": 1.175389513241058e-06,
+   "gap": 3.6726871887709407e-06,
+   "gap_two_swift_samples": 4.928158540118334e-06
+  },
+  "ORDERING_TYPE given TRANSACTION_TYPE_CODE": {
+   "swift": 7.364999930148955e-06,
+   "generated": 1.7803174170331085e-06,
+   "gap": 5.584682513115847e-06,
+   "gap_two_swift_samples": 7.559247819215205e-06
+  },
+  "TRANSACTION_TYPE_CODE given BENEFICIARY_TYPE": {
+   "swift": 2.9796086453788386e-06,
+   "generated": 6.729882675780485e-06,
+   "gap": 3.750274030401646e-06,
+   "gap_two_swift_samples": 3.629557667010186e-06
+  },
+  "BENEFICIARY_TYPE given TRANSACTION_TYPE_CODE": {
+   "swift": 3.901372344473982e-06,
+   "generated": 8.772765026635403e-06,
+   "gap": 4.871392682161421e-06,
+   "gap_two_swift_samples": 4.780094094762168e-06
+  },
+  "TRANSACTION_TYPE_CODE given ANOMALY_TYPE": {
+   "swift": 2.6109678074617258e-05,
+   "generated": 2.040873817245922e-05,
+   "gap": 5.7009399021580394e-06,
+   "gap_two_swift_samples": 3.0070422784090555e-06
+  },
+  "ANOMALY_TYPE given TRANSACTION_TYPE_CODE": {
+   "swift": 0.002881017280838828,
+   "generated": 0.002508138277286899,
+   "gap": 0.0003728790035519287,
+   "gap_two_swift_samples": 0.00027635975539222
+  },
+  "TRANSACTION_TYPE_CODE given hour": {
+   "swift": 0.0003097760527123066,
+   "generated": 0.00015994463197487033,
+   "gap": 0.00014983142073743625,
+   "gap_two_swift_samples": 2.6106225514538437e-05
+  },
+  "hour given TRANSACTION_TYPE_CODE": {
+   "swift": 7.758075932899332e-05,
+   "generated": 3.989454431502082e-05,
+   "gap": 3.76862150139725e-05,
+   "gap_two_swift_samples": 6.3172949245906635e-06
+  },
+  "TRANSACTION_TYPE_CODE given weekday": {
+   "swift": 8.586891552950541e-06,
+   "generated": 1.0797608723852446e-05,
+   "gap": 2.2107171709019047e-06,
+   "gap_two_swift_samples": 1.940862403469809e-06
+  },
+  "weekday given TRANSACTION_TYPE_CODE": {
+   "swift": 3.6416349101171326e-06,
+   "generated": 4.5591419408139785e-06,
+   "gap": 9.175070306968459e-07,
+   "gap_two_swift_samples": 8.365213765252375e-07
+  },
+  "ORDERING_TYPE given BENEFICIARY_TYPE": {
+   "swift": 1.4165514586564603e-09,
+   "generated": 2.6968548338552584e-06,
+   "gap": 2.695438282396602e-06,
+   "gap_two_swift_samples": 1.3281701612311604e-09
+  },
+  "BENEFICIARY_TYPE given ORDERING_TYPE": {
+   "swift": 1.2209201635124896e-09,
+   "generated": 2.3209775785265344e-06,
+   "gap": 2.3197566583630217e-06,
+   "gap_two_swift_samples": 1.1448724823410453e-09
+  },
+  "ORDERING_TYPE given ANOMALY_TYPE": {
+   "swift": 0.0008291502632402103,
+   "generated": 0.0007120223180873953,
+   "gap": 0.00011712794515281503,
+   "gap_two_swift_samples": 2.335704732073934e-05
+  },
+  "ANOMALY_TYPE given ORDERING_TYPE": {
+   "swift": 0.06022465548173463,
+   "generated": 0.057771454220715654,
+   "gap": 0.0024532012610189793,
+   "gap_two_swift_samples": 0.0027355883953492435
+  },
+  "ORDERING_TYPE given hour": {
+   "swift": 0.0003108505918930059,
+   "generated": 0.00012859837228523262,
+   "gap": 0.00018225221960777328,
+   "gap_two_swift_samples": 8.351932358350946e-05
+  },
+  "hour given ORDERING_TYPE": {
+   "swift": 5.12453682463255e-05,
+   "generated": 2.1176963227472212e-05,
+   "gap": 3.0068405018853285e-05,
+   "gap_two_swift_samples": 1.3834985153016032e-05
+  },
+  "ORDERING_TYPE given weekday": {
+   "swift": 1.0279175836102927e-05,
+   "generated": 3.444751817201172e-06,
+   "gap": 6.8344240189017545e-06,
+   "gap_two_swift_samples": 6.263554567211046e-06
+  },
+  "weekday given ORDERING_TYPE": {
+   "swift": 2.8695609654383757e-06,
+   "generated": 9.602798956172235e-07,
+   "gap": 1.909281069821152e-06,
+   "gap_two_swift_samples": 1.750650182972468e-06
+  },
+  "BENEFICIARY_TYPE given ANOMALY_TYPE": {
+   "swift": 1.1164262008084579e-05,
+   "generated": 8.311328967331842e-06,
+   "gap": 2.852933040752737e-06,
+   "gap_two_swift_samples": 5.61218357342421e-06
+  },
+  "ANOMALY_TYPE given BENEFICIARY_TYPE": {
+   "swift": 0.0009408409048907218,
+   "generated": 0.0007835681779160356,
+   "gap": 0.00015727272697468615,
+   "gap_two_swift_samples": 0.00046430209161570573
+  },
+  "BENEFICIARY_TYPE given hour": {
+   "swift": 2.689579498513116e-05,
+   "generated": 1.8299783103023703e-05,
+   "gap": 8.596011882107457e-06,
+   "gap_two_swift_samples": 2.3387423982558678e-05
+  },
+  "hour given BENEFICIARY_TYPE": {
+   "swift": 5.144372343621875e-06,
+   "generated": 3.50155359494219e-06,
+   "gap": 1.642818748679685e-06,
+   "gap_two_swift_samples": 4.472424665855662e-06
+  },
+  "BENEFICIARY_TYPE given weekday": {
+   "swift": 4.813973096273111e-06,
+   "generated": 2.4252854984330392e-06,
+   "gap": 2.388687597840072e-06,
+   "gap_two_swift_samples": 1.18643282919627e-06
+  },
+  "weekday given BENEFICIARY_TYPE": {
+   "swift": 1.55921465878824e-06,
+   "generated": 7.855781464026441e-07,
+   "gap": 7.73636512385596e-07,
+   "gap_two_swift_samples": 3.845082135334056e-07
+  },
+  "ANOMALY_TYPE given hour": {
+   "swift": 0.0114698667686438,
+   "generated": 0.024453149028588177,
+   "gap": 0.012983282259944377,
+   "gap_two_swift_samples": 0.002711381505127026
+  },
+  "hour given ANOMALY_TYPE": {
+   "swift": 2.6032759821777227e-05,
+   "generated": 4.962988998249205e-05,
+   "gap": 2.3597130160714822e-05,
+   "gap_two_swift_samples": 5.566663085797842e-06
+  },
+  "ANOMALY_TYPE given weekday": {
+   "swift": 0.0031348727611240058,
+   "generated": 0.0053262159405057016,
+   "gap": 0.002191343179381696,
+   "gap_two_swift_samples": 0.000754025640215988
+  },
+  "weekday given ANOMALY_TYPE": {
+   "swift": 1.204858366677755e-05,
+   "generated": 1.829948955232918e-05,
+   "gap": 6.250905885551632e-06,
+   "gap_two_swift_samples": 3.0659035793189233e-06
+  },
+  "hour given weekday": {
+   "swift": 0.0022165095620003544,
+   "generated": 0.0016129028022392675,
+   "gap": 0.000603606759761087,
+   "gap_two_swift_samples": 1.866611563474275e-05
+  },
+  "weekday given hour": {
+   "swift": 0.003753391363536023,
+   "generated": 0.002730359820031184,
+   "gap": 0.001023031543504839,
+   "gap_two_swift_samples": 3.122092798133044e-05
+  }
+ },
+ "counts": {
+  "swift_sample": {
+   "rows": 1000000,
+   "first_second": 1682861811,
+   "last_second": 1690779397,
+   "distinct_ob": 6894,
+   "distinct_bb": 6746,
+   "distinct_path": 616130,
+   "distinct_sacct": 150891,
+   "distinct_racct": 414240
+  },
+  "generated": {
+   "rows": 1000000,
+   "first_second": 1682853746,
+   "last_second": 1690847547,
+   "distinct_ob": 5190,
+   "distinct_bb": 6334,
+   "distinct_path": 555271,
+   "distinct_sacct": 183143,
+   "distinct_racct": 443641
+  }
+ }
+}

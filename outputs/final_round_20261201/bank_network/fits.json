@@ -1,0 +1,431 @@
+{
+ "version_1": {
+  "bank_network_version": 1,
+  "model_bytes": 4026528,
+  "fit": null,
+  "runs": [
+   [
+    "2026",
+    "42.1",
+    "seconds",
+    "f2f57212b7455e86e27f02ce715117f8cb5b778650faffd513150cb1991dbedb"
+   ],
+   [
+    "7",
+    "40.5",
+    "seconds",
+    "90b7b28c484c203f5f76d0e97973d206269de082ee8d3f9e6e11033cc7f4efef"
+   ],
+   [
+    "42",
+    "44.5",
+    "seconds",
+    "14eb99a051410cc18d122b2217cc9caa2c58149950cda2a161544b50c14f7968"
+   ]
+  ]
+ },
+ "version_2": {
+  "bank_network_version": 2,
+  "model_bytes": 4096266,
+  "fit": {
+   "fitted_on": "whole Swift file",
+   "payments": 10000000,
+   "pairs": 964733,
+   "payments_with_an_end_bank_outside_the_bank_list": 142,
+   "minimum_payments_of_a_stored_pair": 2,
+   "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+   "pairs_with_a_payment_on_three_or_more_banks": 618954,
+   "pairs_from_a_bank_to_itself": 2,
+   "payments_from_a_bank_to_itself": 6,
+   "stored_pairs": 571656,
+   "payments_on_stored_pairs": 9606920,
+   "stored_pairs_with_a_known_payment_type": 474709,
+   "stored_pairs_that_are_covered": 19036,
+   "first_banks_of_stored_pairs": 7218,
+   "last_banks_of_stored_pairs": 6555,
+   "pairs_not_stored": 392938,
+   "payments_on_pairs_not_stored": 392938,
+   "first_banks_of_pairs_not_stored": 7317,
+   "last_banks_of_pairs_not_stored": 8125,
+   "first_banks_with_no_stored_pair": 1106,
+   "pairs_not_stored_from_a_bank_to_itself": 1,
+   "bytes_of_the_network_tables": 1380061,
+   "bytes_of_the_tables_it_replaces": 1311237
+  },
+  "runs": [
+   [
+    "2026",
+    "39.2",
+    "seconds",
+    "c567c04ff3c89e075fe6457e8845e63962a62b16d19d970c1659ed24370ab4a7"
+   ],
+   [
+    "7",
+    "37.2",
+    "seconds",
+    "e21b03e79f03487cd9196734d4a4714eb98ba9263c5053d8b003db798ebcf76c"
+   ],
+   [
+    "42",
+    "40.6",
+    "seconds",
+    "ec6df9250b75f1e9734d3219d54da7e558ea736f520127db1709d73527cc1cc5"
+   ]
+  ]
+ },
+ "version_3_plain_weights": {
+  "bank_network_version": 3,
+  "model_bytes": 4203074,
+  "fit": {
+   "fitted_on": "whole Swift file",
+   "payments": 10000000,
+   "pairs": 964733,
+   "payments_with_an_end_bank_outside_the_bank_list": 142,
+   "minimum_payments_of_a_stored_pair": 2,
+   "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+   "pairs_with_a_payment_on_three_or_more_banks": 618954,
+   "pairs_from_a_bank_to_itself": 2,
+   "payments_from_a_bank_to_itself": 6,
+   "stored_pairs": 571656,
+   "payments_on_stored_pairs": 9606920,
+   "stored_pairs_with_a_known_payment_type": 474709,
+   "stored_pairs_that_are_covered": 19036,
+   "first_banks_of_stored_pairs": 7218,
+   "last_banks_of_stored_pairs": 6555,
+   "pairs_not_stored": 392938,
+   "payments_on_pairs_not_stored": 392938,
+   "first_banks_of_pairs_not_stored": 7317,
+   "last_banks_of_pairs_not_stored": 8125,
+   "first_banks_with_no_stored_pair": 1106,
+   "pairs_not_stored_from_a_bank_to_itself": 1,
+   "country_pairs_of_pairs_not_stored": 20172,
+   "bytes_of_the_network_tables": 1486812,
+   "bytes_of_the_tables_it_replaces": 1311237
+  },
+  "rule_tables": {
+   "sent": [
+    "uint16",
+    8609
+   ],
+   "received": [
+    "uint8",
+    8609
+   ],
+   "from_country": [
+    "uint8",
+    20172
+   ],
+   "to_country": [
+    "uint8",
+    20172
+   ],
+   "country_pair_payments": [
+    "uint16",
+    20172
+   ]
+  },
+  "runs": [
+   [
+    "2026",
+    "39.2",
+    "seconds",
+    "88023b5e2abb7cc1a69b19b5411e0b8fd3bdcca40251be2e07ef02f532afbba9"
+   ],
+   [
+    "7",
+    "37.3",
+    "seconds",
+    "3b3c96cb28a32a8a24930346b07ef73f4402281ec03b8b4e0f3b2c14d750a049"
+   ],
+   [
+    "42",
+    "40.6",
+    "seconds",
+    "a955108cf5282cf56b8ba1ec5833806dc19fb90f4ff8889f2bbae03651b31394"
+   ]
+  ]
+ },
+ "version_3": {
+  "bank_network_version": 3,
+  "model_bytes": 4269395,
+  "fit": {
+   "fitted_on": "whole Swift file",
+   "payments": 10000000,
+   "pairs": 964733,
+   "payments_with_an_end_bank_outside_the_bank_list": 142,
+   "minimum_payments_of_a_stored_pair": 2,
+   "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+   "pairs_with_a_payment_on_three_or_more_banks": 618954,
+   "pairs_from_a_bank_to_itself": 2,
+   "payments_from_a_bank_to_itself": 6,
+   "stored_pairs": 571656,
+   "payments_on_stored_pairs": 9606920,
+   "stored_pairs_with_a_known_payment_type": 474709,
+   "stored_pairs_that_are_covered": 19036,
+   "first_banks_of_stored_pairs": 7218,
+   "last_banks_of_stored_pairs": 6555,
+   "pairs_not_stored": 392938,
+   "payments_on_pairs_not_stored": 392938,
+   "first_banks_of_pairs_not_stored": 7317,
+   "last_banks_of_pairs_not_stored": 8125,
+   "first_banks_with_no_stored_pair": 1106,
+   "pairs_not_stored_from_a_bank_to_itself": 1,
+   "country_pairs_of_pairs_not_stored": 20172,
+   "rule_weights_balanced": true,
+   "largest_relative_error_of_expected_payments_before_and_after": [
+    0.8070643428330576,
+    1.1639774966099026e-07
+   ],
+   "bytes_of_the_network_tables": 1553026,
+   "bytes_of_the_tables_it_replaces": 1311237
+  },
+  "rule_tables": {
+   "sent": [
+    "uint16",
+    8609
+   ],
+   "received": [
+    "float32",
+    8609
+   ],
+   "from_country": [
+    "uint8",
+    20172
+   ],
+   "to_country": [
+    "uint8",
+    20172
+   ],
+   "country_pair_payments": [
+    "float32",
+    20172
+   ]
+  }
+ },
+ "version_3_stored_from_ten_payments": {
+  "bank_network_version": 3,
+  "model_bytes": 3287402,
+  "fit": {
+   "fitted_on": "whole Swift file",
+   "payments": 10000000,
+   "pairs": 964733,
+   "payments_with_an_end_bank_outside_the_bank_list": 142,
+   "minimum_payments_of_a_stored_pair": 10,
+   "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+   "pairs_with_a_payment_on_three_or_more_banks": 618954,
+   "pairs_from_a_bank_to_itself": 2,
+   "payments_from_a_bank_to_itself": 6,
+   "stored_pairs": 164511,
+   "payments_on_stored_pairs": 8048249,
+   "stored_pairs_with_a_known_payment_type": 164225,
+   "stored_pairs_that_are_covered": 10950,
+   "first_banks_of_stored_pairs": 5049,
+   "last_banks_of_stored_pairs": 4181,
+   "pairs_not_stored": 800083,
+   "payments_on_pairs_not_stored": 1951609,
+   "first_banks_of_pairs_not_stored": 8058,
+   "last_banks_of_pairs_not_stored": 8186,
+   "first_banks_with_no_stored_pair": 3275,
+   "pairs_not_stored_from_a_bank_to_itself": 2,
+   "country_pairs_of_pairs_not_stored": 23336,
+   "bytes_of_the_network_tables": 571140,
+   "bytes_of_the_tables_it_replaces": 1311237
+  },
+  "rule_tables": {
+   "sent": [
+    "uint16",
+    8609
+   ],
+   "received": [
+    "uint16",
+    8609
+   ],
+   "from_country": [
+    "uint8",
+    23336
+   ],
+   "to_country": [
+    "uint8",
+    23336
+   ],
+   "country_pair_payments": [
+    "uint16",
+    23336
+   ]
+  },
+  "runs": [
+   [
+    "2026",
+    "38.6",
+    "seconds",
+    "9405ff734c5ee23196defa37730968af51a2145c8798aaf2d2c690e86374f036"
+   ],
+   [
+    "7",
+    "36.9",
+    "seconds",
+    "e338565ab36335f2b89ed1d36eff73911feab515017cb7efde7d2ec41298f01d"
+   ],
+   [
+    "42",
+    "39.7",
+    "seconds",
+    "9e6fed96c9ee9873906da8448f58cf3c335e96bc7e0a9fcb19fa5a876dc3c741"
+   ]
+  ]
+ },
+ "version_3_duration_fitted_again": {
+  "bank_network_version": 3,
+  "model_bytes": 4268787,
+  "fit": {
+   "fitted_on": "whole Swift file",
+   "payments": 10000000,
+   "pairs": 964733,
+   "payments_with_an_end_bank_outside_the_bank_list": 142,
+   "minimum_payments_of_a_stored_pair": 2,
+   "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+   "pairs_with_a_payment_on_three_or_more_banks": 618954,
+   "pairs_from_a_bank_to_itself": 2,
+   "payments_from_a_bank_to_itself": 6,
+   "stored_pairs": 571656,
+   "payments_on_stored_pairs": 9606920,
+   "stored_pairs_with_a_known_payment_type": 474709,
+   "stored_pairs_that_are_covered": 19036,
+   "first_banks_of_stored_pairs": 7218,
+   "last_banks_of_stored_pairs": 6555,
+   "pairs_not_stored": 392938,
+   "payments_on_pairs_not_stored": 392938,
+   "first_banks_of_pairs_not_stored": 7317,
+   "last_banks_of_pairs_not_stored": 8125,
+   "first_banks_with_no_stored_pair": 1106,
+   "pairs_not_stored_from_a_bank_to_itself": 1,
+   "country_pairs_of_pairs_not_stored": 20172,
+   "rule_weights_balanced": true,
+   "largest_relative_error_of_expected_payments_before_and_after": [
+    0.8070643428330576,
+    1.1639774966099026e-07
+   ],
+   "bytes_of_the_network_tables": 1553026,
+   "bytes_of_the_tables_it_replaces": 1311237
+  },
+  "rule_tables": {
+   "sent": [
+    "uint16",
+    8609
+   ],
+   "received": [
+    "float32",
+    8609
+   ],
+   "from_country": [
+    "uint8",
+    20172
+   ],
+   "to_country": [
+    "uint8",
+    20172
+   ],
+   "country_pair_payments": [
+    "float32",
+    20172
+   ]
+  },
+  "runs": [
+   [
+    "2026",
+    "36.6",
+    "seconds",
+    "fbda5d1583c5a5f55e61031f92a80de4ee8cfd7b799053f0aac9fd315991383a"
+   ],
+   [
+    "7",
+    "34.3",
+    "seconds",
+    "53b45f318217d4f0c6ea2bd6dd82d57850e6cca11bbdef4f8b8a7e0b7bbb9984"
+   ],
+   [
+    "42",
+    "33.6",
+    "seconds",
+    "ca91a2da5a4ae9a46cc5613d403a1e6412f0fdaab922580db09ffab1c0ca34b9"
+   ]
+  ]
+ },
+ "text_rules_on_version_3": {
+  "bank_network_version": 3,
+  "model_bytes": 4269340,
+  "fit": {
+   "fitted_on": "whole Swift file",
+   "payments": 10000000,
+   "pairs": 964733,
+   "payments_with_an_end_bank_outside_the_bank_list": 142,
+   "minimum_payments_of_a_stored_pair": 2,
+   "pairs_with_both_payment_types_on_three_or_more_banks": 0,
+   "pairs_with_a_payment_on_three_or_more_banks": 618954,
+   "pairs_from_a_bank_to_itself": 2,
+   "payments_from_a_bank_to_itself": 6,
+   "stored_pairs": 571656,
+   "payments_on_stored_pairs": 9606920,
+   "stored_pairs_with_a_known_payment_type": 474709,
+   "stored_pairs_that_are_covered": 19036,
+   "first_banks_of_stored_pairs": 7218,
+   "last_banks_of_stored_pairs": 6555,
+   "pairs_not_stored": 392938,
+   "payments_on_pairs_not_stored": 392938,
+   "first_banks_of_pairs_not_stored": 7317,
+   "last_banks_of_pairs_not_stored": 8125,
+   "first_banks_with_no_stored_pair": 1106,
+   "pairs_not_stored_from_a_bank_to_itself": 1,
+   "country_pairs_of_pairs_not_stored": 20172,
+   "rule_weights_balanced": true,
+   "largest_relative_error_of_expected_payments_before_and_after": [
+    0.8070643428330576,
+    1.1639774966099026e-07
+   ],
+   "bytes_of_the_network_tables": 1553026,
+   "bytes_of_the_tables_it_replaces": 1311237
+  },
+  "rule_tables": {
+   "sent": [
+    "uint16",
+    8609
+   ],
+   "received": [
+    "float32",
+    8609
+   ],
+   "from_country": [
+    "uint8",
+    20172
+   ],
+   "to_country": [
+    "uint8",
+    20172
+   ],
+   "country_pair_payments": [
+    "float32",
+    20172
+   ]
+  },
+  "runs": [
+   [
+    "2026",
+    "38.5",
+    "seconds",
+    "928e6e2c78c20cab88431ae8c929574cae1986637a7761fba37b99f2ffacc162"
+   ],
+   [
+    "7",
+    "36.4",
+    "seconds",
+    "2ad9b59193bb13b61bc1db93b5aa6e7894c7b987642183f4bf3b55e200e4344a"
+   ],
+   [
+    "42",
+    "36.2",
+    "seconds",
+    "6d82c303bc706c685553125be52bb161e489df4bed34a32f9ddfe2fe00a9392e"
+   ]
+  ]
+ }
+}
