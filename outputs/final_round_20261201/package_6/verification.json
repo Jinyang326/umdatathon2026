@@ -128,7 +128,8 @@
   "42": 0.00129
  },
  "unit_tests": {
-  "passed": null,
+  "passed": 107,
+  "failed": 0,
   "where": "the Mac, python -m unittest discover -s tests"
  },
  "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 49 entries on, 9 replaced, 15 off",

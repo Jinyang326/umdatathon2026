@@ -105,7 +105,8 @@
   "42": 0.00125
  },
  "unit_tests": {
-  "passed": null,
+  "passed": 107,
+  "failed": 0,
   "where": "the Mac, python -m unittest discover -s tests"
  },
  "accounts_seed_2026": {
