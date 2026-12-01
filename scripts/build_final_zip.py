@@ -24,6 +24,8 @@ LEFT_OUT = {
     "receiver_affiliations.py": ("affiliation_fit",),
     "scam_senders.py": ("v9_fit",),
 }
+# Modules that go into the ZIP only when the model carries their table.
+WITH_TABLE = {"bank_network.py": ("bank_network",)}
 
 
 def build(model, output):
@@ -33,6 +35,7 @@ def build(model, output):
     if needed:
         raise ValueError(f"The model needs modules that are left out of the ZIP: {needed}")
     files = {name: ROOT / name for name in RUNTIME}
+    files.update({module: ROOT / module for module, keys in WITH_TABLE.items() if tables & set(keys)})
     files["model.pkl"] = model
     sizes = {name: file.stat().st_size for name, file in files.items()}
     total = sum(sizes.values())
