@@ -113,6 +113,19 @@ payment (58.4% of pairs, 18.1% of payments) are closer to the Swift sample than 
 July payments on a pair with no earlier payment is within 1.5 percentage points of the Swift sample with the
 new-pair step off.
 
+### Addendum to card N3, written after its first run and before the next
+
+First run of version 3: the first measure and every pass rule hold on the three seeds. Receiving banks stand at
+6,936, 6,873 and 6,893 against 6,754, 6,753 and 6,784 in the Swift samples. Cause: the rule never draws a stored
+partner. The stored partners of a large first bank are the large last banks, so its draws move to small banks and
+to countries where it has few partners.
+
+Change, in the fit only: the weight of each last bank and of each pair of countries is scaled in turn until the
+payments each is expected to receive under the rule equal its payments in the file.
+
+First measure: receiving banks. Pass: closer to the Swift sample on all three seeds, no family worse by more than
+the floor, and the total of the 70 checks not lower than in the first run.
+
 ## Card N3b: the rule carrying more (version 3, pairs stored from ten payments)
 
 The plan's "list for the busiest pairs and a rule for the rest": 164,511 stored pairs carry 80.5% of payments and
