@@ -494,6 +494,25 @@ class PaymentGenerator:
             # how often each bank is named so; only 4.8% of them share the first bank's country. The currency and the
             # hour still follow the first bank on the route, the amount and the account follow the customer's bank.
             self.missing_bank_cdf={side:np.cumsum(np.asarray(w,dtype=np.float64)/np.sum(w)) for side,w in model['missing_customer_bank_weights'].items()}
+        self.romance_victims=None
+        if 'romance_victim_countries' in model:
+            # Final round: in the Swift file a romance-scam victim banks where the victims live (India 19% and China 17%
+            # of series), not where ordinary senders bank. A victim's country is drawn from those shares, then a bank of
+            # that country by how often it is a first bank.
+            table=model['romance_victim_countries']
+            fv=np.asarray(model['first_values']);fp=np.asarray(model['first_p'],dtype=np.float64)
+            banks={}
+            for country in np.asarray(table['countries']):
+                own=model['bank_country'][fv]==country
+                if own.any():banks[int(country)]=(fv[own],np.cumsum(fp[own]/fp[own].sum()))
+            keep=[i for i,c in enumerate(table['countries']) if int(c) in banks]
+            weights=np.asarray(table['series'],dtype=np.float64)[keep]
+            self.romance_victims=(np.asarray(table['countries'])[keep].astype(np.int64),np.cumsum(weights/weights.sum()),banks)
+        if 'romance_victim_banks' in model:
+            # The same rule kept at the level of the bank: the victim's bank is drawn by how many series it has in the file.
+            table=model['romance_victim_banks']
+            weights=np.asarray(table['series'],dtype=np.float64)
+            self.romance_victims=(None,np.cumsum(weights/weights.sum()),np.asarray(table['banks']).astype(np.int64))
         self.slots=np.ones((2,model['nb'],2),dtype=np.int64)
         for (role,b,business),count in model['slots'].items():self.slots[int(role=='receiver'),b,int(business)]=max(count,1)
         fake=Faker('en_US');fake.seed_instance(seed)
@@ -555,12 +574,16 @@ class PaymentGenerator:
         h2=(mix64(key+np.uint64(self.seed+50033))%np.uint64(2**32)).astype(np.float64)/2**32
         h3=(mix64(key+np.uint64(self.seed+50047))%np.uint64(2**32)).astype(np.float64)/2**32
         normal=np.sqrt(-2*np.log(np.maximum(h2,1e-12)))*np.cos(2*np.pi*h3)
-        s=np.clip(p['s']+p['d']*(2*h1-1),0.05,None)
+        # Final round: the share of regulars (qs) and the steepness of their ranks (ss) can change with the size of the
+        # bank, on the logarithm of its accounts; without the two numbers every bank uses the same q and s.
+        size=np.log(np.maximum(c,1))-5
+        s=np.clip(p['s']+p['d']*(2*h1-1)+p.get('ss',0.0)*size,0.05,None)
         s=np.where(np.abs(s-1)<1e-6,1.000001,s)
         k=np.clip(np.ceil(p['kappa']*np.exp(p['sigma']*normal)*c**p['g']),1,c)
         u,v,w=self.rng.random(n),self.rng.random(n),self.rng.random(n)
         rank=np.clip(np.floor((((k+1)**(1-s)-1)*v+1)**(1/(1-s))),1,k)-1
-        return np.where(u<p['q'],rank,k+np.floor(c*w)).astype(np.uint64)
+        q=np.clip(p['q']+p.get('qs',0.0)*size,0.02,0.98)
+        return np.where(u<q,rank,k+np.floor(c*w)).astype(np.uint64)
 
     def duration(self,path,pc):
         m=self.m;n=len(pc)
@@ -681,6 +704,8 @@ class PaymentGenerator:
                 if ix is None:continue
                 base=ix[0]
                 es[base]=min(es[base],self.end-7201)
+                if kind=='ROMANCE_SCAM' and self.romance_victims is not None:
+                    self.romance_victim_bank(base,path,ob,cur,es,record_tags)
                 if kind=='ROMANCE_SCAM':
                     sb[base]=False
                     victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
@@ -869,6 +894,26 @@ class PaymentGenerator:
                 text_fields[side+'details'] = details; text_fields[side+'tokens'] = party_tokens
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
         return out.assign(**text_fields)
+
+    def romance_victim_bank(self,base,path,ob,cur,es,record_tags):
+        """The victim's bank, currency and hour, drawn from the victim's country (see romance_victim_countries)."""
+        m=self.m;countries,cdf,banks=self.romance_victims
+        u=(mix64(record_tags[base:base+1]*np.uint64(8)+np.uint64(self.seed+77101+np.arange(5)))%np.uint64(2**32)).astype(np.float64)/2**32
+        pick=min(int(np.searchsorted(cdf,u[0],side='right')),len(cdf)-1)
+        if countries is None:
+            bank=int(banks[pick]);country=int(m['bank_country'][bank])
+        else:
+            country=int(countries[pick])
+            values,bank_cdf=banks[country]
+            bank=int(values[min(int(np.searchsorted(bank_cdf,u[1],side='right')),len(values)-1)])
+        path[base,0]=bank;ob[base]=bank
+        cur[base]=int(m['currency'].draw_uniform(np.array([country]),u[2:3],u[3:4])[0])
+        day=es[base]//86400
+        hour=m['hour'].draw_uniform(np.array([country]),u[4:5],u[3:4])
+        if 'weekday_hours' in m:
+            from additive_fidelity import clock_hours
+            hour=clock_hours(m,np.array([day]),np.array([country]),hour,record_tags[base:base+1],self.seed)
+        es[base]=min(int(day*86400+int(hour[0])*3600+es[base]%3600),self.end-7201)
 
     def assign_scam_receiver(self,base,path,pc,bb,rb,rid,es,kind=None):
         if 'scam_activity' in self.m:

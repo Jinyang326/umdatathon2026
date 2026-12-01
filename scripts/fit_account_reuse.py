@@ -11,6 +11,10 @@ account, payments per sender and receiver pair, receiver accounts per receiving 
 Labelled payments keep their accounts. The search is differential evolution, one side at a time (receivers, senders,
 receivers again); each step keeps the other side's numbers. A redraw takes about half a second, so the fit takes
 about half an hour. Only the fitted numbers and the distances are printed; the model stays on the team's computer.
+
+With --source SWIFT.parquet the fit also uses the share of payments by account rank (rank 1, 2 to 3, 4 to 7, ...)
+of sender and receiver accounts, on rows 3, 13, 23, ... of the file, and two more numbers per side: qs and ss move
+the share of regulars and the steepness of their ranks with the size of the bank (`popular_slots`).
 """
 import argparse
 import json
@@ -28,6 +32,25 @@ CHECKS = ["payments per sender account", "payments per receiver account", "recei
           "senders per receiver account", "payments per sender and receiver pair", "receiver accounts per receiving bank",
           "share of a bank's payments to its busiest receiver"]
 BOUNDS = [(0.2, 0.95), (0.1, 2.5), (np.log(0.01), np.log(20)), (0.0, 1.0), (0.0, 1.0), (0.0, 3.0)]
+SLOPES = [(-0.15, 0.15), (-0.3, 0.3)]
+
+
+def ranked_shares(source):
+    """Payments by band of account rank (rank 1, 2 to 3, ...), sender and receiver, on every tenth row of the file."""
+    import duckdb
+    out = {}
+    with duckdb.connect() as con:
+        con.execute(f"CREATE TEMP TABLE s AS SELECT ORDERING_ACCOUNT sa, BENEFICIARY_ACCOUNT ra, row_number() OVER () - 1 rn FROM read_parquet('{source}')")
+        for name, column in (("sender", "sa"), ("receiver", "ra")):
+            out[name] = {str(k): float(v) for k, v in con.execute(f"""WITH x AS (SELECT {column} k, count(*) n FROM s WHERE rn % 10 = 3 GROUP BY 1),
+                r AS (SELECT n, row_number() OVER (ORDER BY n DESC) rk FROM x) SELECT CAST(floor(log2(rk)) AS INTEGER), sum(n) FROM r GROUP BY 1""").fetchall()}
+    return out
+
+
+def ranked_hist(ids):
+    counts = np.sort(np.bincount(pd.factorize(ids)[0]))[::-1]
+    band = np.floor(np.log2(np.arange(1, len(counts) + 1))).astype(int)
+    return {str(int(b)): float(counts[band == b].sum()) for b in np.unique(band)}
 
 
 def js(a, b):
@@ -108,45 +131,61 @@ class Redraw:
     def ids(self, r, p):
         """PaymentGenerator.popular_slots, with fixed draws so that the search sees a smooth surface."""
         c = self.capacity[r]; h1, normal = self.hash[r]; u, v, w = self.draws[r]
-        s = np.clip(p["s"] + p["d"] * (2 * h1 - 1), 0.05, None)
+        size = np.log(np.maximum(c, 1)) - 5
+        s = np.clip(p["s"] + p["d"] * (2 * h1 - 1) + p.get("ss", 0.0) * size, 0.05, None)
         s = np.where(np.abs(s - 1) < 1e-6, 1.000001, s)
         k = np.clip(np.ceil(p["kappa"] * np.exp(p["sigma"] * normal) * c ** p["g"]), 1, c)
         rank = np.clip(np.floor((((k + 1) ** (1 - s) - 1) * v + 1) ** (1 / (1 - s))), 1, k) - 1
-        slot = np.where(u < p["q"], rank, k + np.floor(c * w)).astype(np.int64)
+        q = np.clip(p["q"] + p.get("qs", 0.0) * size, 0.02, 0.98)
+        slot = np.where(u < q, rank, k + np.floor(c * w)).astype(np.int64)
         return np.where(self.unlabelled, (self.banks[r] * 2 + self.business[r]) * (1 << 31) + slot, self.kept[r])
 
-    def distances(self, reference, sender, receiver):
-        found = checks(self.ids(0, sender), self.ids(1, receiver), self.banks[1])
-        return {name: js(reference[name], found[name]) for name in CHECKS}
+    def distances(self, reference, sender, receiver, ranked=None):
+        senders, receivers = self.ids(0, sender), self.ids(1, receiver)
+        found = checks(senders, receivers, self.banks[1])
+        out = {name: js(reference[name], found[name]) for name in CHECKS}
+        if ranked:
+            out["payment share by account rank, sender"] = js(ranked["sender"], ranked_hist(senders))
+            out["payment share by account rank, receiver"] = js(ranked["receiver"], ranked_hist(receivers))
+        return out
 
 
 def as_numbers(x):
-    return {"q": float(x[0]), "s": float(x[1]), "kappa": float(np.exp(x[2])), "g": float(x[3]), "d": float(x[4]), "sigma": float(x[5])}
+    out = {"q": float(x[0]), "s": float(x[1]), "kappa": float(np.exp(x[2])), "g": float(x[3]), "d": float(x[4]), "sigma": float(x[5])}
+    if len(x) > 6:
+        out["qs"], out["ss"] = float(x[6]), float(x[7])
+    return out
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path); parser.add_argument("cache", type=Path); parser.add_argument("output", type=Path)
     parser.add_argument("--seed", type=int, default=7); parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--source", type=Path, help="Swift Parquet file: add the ranked shares and the two size numbers")
+    parser.add_argument("--sides", default="receiver,sender,receiver", help="order of the rounds, for example sender")
     args = parser.parse_args()
     reference = pickle.loads((args.cache / "reference-2026.pkl").read_bytes())["histograms"]
+    ranked = ranked_shares(args.source) if args.source else None
+    bounds = BOUNDS + (SLOPES if ranked else [])
     model, calls, labels, mix64 = capture(args.package, args.seed)
     redraw = Redraw(model, calls, labels, mix64, args.seed)
     numbers = {"sender": dict(model["sender_popularity"]), "receiver": dict(model["receiver_popularity"])}
-    start = redraw.distances(reference, numbers["sender"], numbers["receiver"])
+    start = redraw.distances(reference, numbers["sender"], numbers["receiver"], ranked)
     print("start", round(float(np.mean(list(start.values()))), 5), flush=True)
     began = time.time()
-    for side in ["receiver", "sender", "receiver"][:args.rounds]:
+    for side in args.sides.split(",")[:args.rounds]:
         def objective(x):
             trial = dict(numbers); trial[side] = as_numbers(x)
-            return float(np.mean(list(redraw.distances(reference, trial["sender"], trial["receiver"]).values())))
+            return float(np.mean(list(redraw.distances(reference, trial["sender"], trial["receiver"], ranked).values())))
         p = numbers[side]
         x0 = [min(max(p["q"], .2), .95), p["s"], np.log(p["kappa"]), p["g"], p["d"], p["sigma"]]
-        result = differential_evolution(objective, BOUNDS, popsize=12, maxiter=14, seed=args.seed, x0=x0, tol=1e-7, polish=False,
-                                        updating="immediate")
+        if ranked:
+            x0 += [p.get("qs", 0.0), p.get("ss", 0.0)]
+        result = differential_evolution(objective, bounds, popsize=10 if ranked else 12, maxiter=12 if ranked else 14, seed=args.seed,
+                                        x0=x0, tol=1e-7, polish=False, updating="immediate")
         numbers[side] = as_numbers(result.x)
         print(f"{side}: mean {result.fun:.5f}, {time.time() - began:.0f} s, {json.dumps({k: round(v, 4) for k, v in numbers[side].items()})}", flush=True)
-    end = redraw.distances(reference, numbers["sender"], numbers["receiver"])
+    end = redraw.distances(reference, numbers["sender"], numbers["receiver"], ranked)
     model["sender_popularity"], model["receiver_popularity"] = numbers["sender"], numbers["receiver"]
     model["account_reuse_fit"] = {"script": "scripts/fit_account_reuse.py", "seed": args.seed, "checks": CHECKS,
                                   "mean_before": float(np.mean(list(start.values()))), "mean_after": float(np.mean(list(end.values())))}

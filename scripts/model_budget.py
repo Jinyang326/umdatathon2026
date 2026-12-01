@@ -33,12 +33,13 @@ GROUPS = {
     "Currency and amounts": (
         "currency_v4", "currency", "v7_rates", "zones", "levels", "rates", "currency_home_v4", "currency_names",
         "amount", "v7_amount_offset", "v7_cent"),
-    "Calendar and clock": ("weekday_hours", "hour", "day_counts", "weekday", "v8_weeks", "v8_fit"),
+    "Calendar and clock": ("weekday_hours", "hour", "day_counts", "weekday", "v8_weeks", "v8_fit", "hour_fit"),
     "Swift bank list": ("bank_codes", "bank_country", "countries"),
     "Party text": ("party_text", "v7_text", "party_text_rules_fit", "party_text_layouts_fit"),
     "Scams and payment errors": (
         "scam_activity", "scam_metadata", "v7_event_gaps", "v7_history", "v7_fit", "v10_fit", "romance_sizes",
-        "romance_size_p", "duplicate_sizes", "duplicate_size_p", "typo_p", "typo_k", "label_rates", "gap_prob"),
+        "romance_size_p", "duplicate_sizes", "duplicate_size_p", "typo_p", "typo_k", "label_rates", "gap_prob",
+        "romance_victim_countries", "romance_victim_fit"),
 }
 
 

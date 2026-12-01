@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "70574dd6f92ab0d032423a6ff64743e875929df2539b95a2dedafa398bde59ef",
-    "uncompressed_bytes": 4777994,
+    "sha256": "fab4033e6a6824e16af9d4410004223364cab93026992c38777e2736bfdcc8ec",
+    "uncompressed_bytes": 4943611,
     "files": 16
   },
   "traced_rows": 50000,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 5,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 3,
-    "final_round_additions_on": 21,
-    "final_round_additions": 24,
+    "final_round_additions_on": 23,
+    "final_round_additions": 26,
     "reduced": 2,
     "unreached": 0
   },
@@ -535,7 +535,7 @@
     {
       "step": 6,
       "kind": "final",
-      "name": "Regular senders: 92% of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts",
+      "name": "Regular senders: most of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts; in a package fitted with the ranked shares the share of regulars falls with the size of the bank",
       "short": "Regular senders",
       "tables": [
         "sender_popularity"
@@ -874,6 +874,36 @@
       ],
       "fit": "before July",
       "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "A romance-scam victim banks where the victims live: the country of the first bank is drawn from the file's 500 series (India 96, China 86), then a bank of that country, and the currency and the hour of that country",
+      "short": "Romance victims by country",
+      "tables": [
+        "romance_victim_countries"
+      ],
+      "calls": [
+        "synthetic_generator.py:romance_victim_bank"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 5,
+      "kind": "final",
+      "name": "The hour follows the country of the first bank on the route, not the country of ORDERING_BIC8",
+      "short": "Hour by the first bank's country",
+      "tables": [
+        "hour_fit"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
       "status": "on",
       "evidence": {}
     },
@@ -1261,7 +1291,7 @@
     {
       "step": 13,
       "kind": "final",
-      "name": "Party text in the layouts of the file: uppercase, 4,000 layouts per party type, Faker names and places of the party's country",
+      "name": "Party text in the layouts of the file: uppercase, 6,000 layouts per party type, Faker names and places of the party's country",
       "short": "Party text in the Swift layout",
       "tables": [
         "party_text"
