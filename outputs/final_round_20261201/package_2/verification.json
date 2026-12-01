@@ -120,5 +120,5 @@
   "two_swift_samples": 0.0294
  },
  "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 43 entries on, 5 replaced, 13 off",
- "unit_tests": "see the release note"
+ "unit_tests": "104 pass on the Mac (Python 3.14.0rc2, DuckDB 1.5.4), 1 December 2026"
 }

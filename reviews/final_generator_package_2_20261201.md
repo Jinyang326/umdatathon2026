@@ -25,6 +25,7 @@ note.
 | Output | 1,000,000 rows, 20 columns |
 | Code in the ZIP | the files of the repository (`tests/test_submission_package.py`) |
 | Rule map | rebuilt from this ZIP: 43 entries on, 5 replaced, 13 off ([PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md)) |
+| Unit tests | 104 pass on the Mac |
 
 The run from the ZIP on the Mac writes the output of the tested candidate (SHA-256 beginning `928e6e2c`, seed
 2026). The Mac has an older Faker release (40.54.0), which changes party text only, so its output differs from the
