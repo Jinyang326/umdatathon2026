@@ -2,12 +2,14 @@
 import argparse
 import hashlib
 import pickle
+import stat
 import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+DATE_TIME = (2026, 12, 2, 0, 0, 0)   # fixed, so the same files give the same ZIP
 LIMIT = 5_000_000
 RUNTIME = (
     "main.py", "synthetic_generator.py", "notebook_support.py",
@@ -46,7 +48,13 @@ def build(model, output):
         )
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         for name, file in files.items():
-            archive.writestr(name, file.read_bytes())
+            # Readable by everyone (rw-r--r--), so the package still opens when it is unpacked by one user and run by
+            # another; ZipFile.writestr with a bare name stores rw------- instead.
+            entry = ZipInfo(name, date_time=DATE_TIME)
+            entry.create_system = 3
+            entry.external_attr = (stat.S_IFREG | 0o644) << 16
+            entry.compress_type = ZIP_DEFLATED
+            archive.writestr(entry, file.read_bytes())
     print(f"{total:,} uncompressed bytes, SHA-256 {hashlib.sha256(output.read_bytes()).hexdigest()}")
 
 

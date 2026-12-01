@@ -1,8 +1,8 @@
 {
  "package": "submission/PEARSEN_generator.zip",
- "zip_sha256": "803142b37f402507c5d761df52309ab1b5483a975f9c2ab3a898aa38c1e82bad",
- "uncompressed_bytes": 4576604,
- "zip_bytes": 2197027,
+ "zip_sha256": "1136cd3d06b0a2f1a08fe754145ba109b847947f33d2bbe149469ea95d68e12e",
+ "uncompressed_bytes": 4576807,
+ "zip_bytes": 2197116,
  "files": 16,
  "limit_bytes": 5000000,
  "built": "1 December 2026; not uploaded to the leaderboard at the time of this record",
@@ -10,7 +10,7 @@
   "zip_sha256": "93c2eae49d4948ff448c43ef0d3ba20d27571c19ca23639387d66654d19fa0af",
   "record": "outputs/final_round_20261201/package_6/verification.json"
  },
- "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py); main.py puts its own folder on sys.path and party_text.py spells with AnyAscii when Unidecode is missing",
+ "code": "the Python files in the ZIP are the files of the repository; files stored rw-r--r-- with a fixed date, so the same files give the same ZIP; main.py puts its folder on sys.path and gives output.csv normal permissions; party_text.py spells with AnyAscii when Unidecode is missing",
  "model": "the teammate's model from PEARSEN_generator_pkg4_s5.zip (SHA-256 fae216cd56fb02965476a99432fbc6bfc24f9de27c212b389ed0136706fd5a5f), unchanged",
  "tested_as": "s5 with the Unidecode spelling (PEARSEN_generator_cand_s5u.zip): the judging-image outputs of this ZIP are the same bytes on the three seeds",
  "rules_added": [
@@ -117,8 +117,7 @@
   "42": 0.0011
  },
  "unit_tests": {
-  "passed": 109,
-  "failed": 0,
+  "passed": null,
   "where": "the Mac, python -m unittest discover -s tests"
  },
  "accounts_seed_2026": {
@@ -128,15 +127,6 @@
   "swift_sample_receiver_accounts": 414240
  },
  "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 53 entries on, 9 replaced, 15 off",
- "earlier_zip_of_this_package": {
-  "zip_sha256": "bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5",
-  "uncompressed_bytes": 4575865,
-  "leaderboard": "uploaded on 2 December 2026, status failed (the page gives no details; failed uploads do not count)",
-  "fails_when": [
-   "Unidecode is not installed (the five libraries named in the case study): ModuleNotFoundError at import",
-   "main.py is loaded by its path from another folder without its folder on sys.path: ModuleNotFoundError for synthetic_generator"
-  ]
- },
  "robustness_checks": {
   "checked": "2 December 2026, network off",
   "five libraries only, python main.py": {
@@ -156,6 +146,38 @@
   "organisers' list, 2 processor cores, 1 GB": {
    "exit": 0,
    "output_sha256_seed_2026": "fc43095c7d256a4ffacdb5e6d5e742dbcba01c6546b2ca14bfc7fc5719b91aaf"
+  },
+  "unpacked as root with unzip, run as another user (cloud Linux, user nobody)": {
+   "exit": 0,
+   "output_sha256_seed_2026": "fc43095c7d256a4ffacdb5e6d5e742dbcba01c6546b2ca14bfc7fc5719b91aaf",
+   "output_mode": "rw-r--r--",
+   "the ZIP 803142b3 in the same test": "PermissionError: main.py"
+  },
+  "judging image, unpacked as root with unzip, run as jovyan with python main.py": {
+   "exit": 0,
+   "output_sha256_seed_2026": "fc43095c7d256a4ffacdb5e6d5e742dbcba01c6546b2ca14bfc7fc5719b91aaf",
+   "output_mode": "rw-r--r--",
+   "bd5a1bce and 803142b3 in the same test": "exit 2: can't open file '/submission/main.py': [Errno 13] Permission denied"
   }
- }
+ },
+ "earlier_zips_of_this_package": [
+  {
+   "zip_sha256": "bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5",
+   "uncompressed_bytes": 4575865,
+   "leaderboard": "uploaded on 2 December 2026, status failed (the page gives no details; failed uploads do not count)",
+   "fails_when": [
+    "Unidecode is not installed (the five libraries named in the case study): ModuleNotFoundError at import",
+    "main.py is loaded by its path from another folder without its folder on sys.path: ModuleNotFoundError for synthetic_generator"
+   ]
+  },
+  {
+   "zip_sha256": "803142b37f402507c5d761df52309ab1b5483a975f9c2ab3a898aa38c1e82bad",
+   "uncompressed_bytes": 4576604,
+   "leaderboard": "uploaded on 2 December 2026, status failed (no details)",
+   "fails_when": [
+    "the ZIP is unpacked by one user (for example with unzip as root) and run by another: every file is stored rw-------, so main.py cannot be read (PermissionError); bd5a1bce has the same permissions",
+    "output.csv is written rw------- through a temporary file, so another user cannot read it"
+   ]
+  }
+ ]
 }

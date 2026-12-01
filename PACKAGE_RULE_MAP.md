@@ -1,6 +1,6 @@
 # Business-rule map of the submitted package
 
-What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `803142b3`, 4,576,604 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
+What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `1136cd3d`, 4,576,807 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
 
 ## Summary
 

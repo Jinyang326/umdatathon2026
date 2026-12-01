@@ -58,6 +58,10 @@ def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHU
                 connection.execute("DELETE FROM chunk_frame")
                 connection.commit()
         os.replace(pending, output)
+        # The temporary file is created rw-------; give output.csv the permissions a plain open() would give it.
+        mask = os.umask(0)
+        os.umask(mask)
+        os.chmod(output, 0o666 & ~mask)
     finally:
         if pending is not None:
             pending.unlink(missing_ok=True)

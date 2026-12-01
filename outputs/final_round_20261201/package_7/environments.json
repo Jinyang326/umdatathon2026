@@ -1,6 +1,6 @@
 {
  "package": "submission/PEARSEN_generator.zip",
- "zip_sha256": "803142b37f402507c5d761df52309ab1b5483a975f9c2ab3a898aa38c1e82bad",
+ "zip_sha256": "1136cd3d06b0a2f1a08fe754145ba109b847947f33d2bbe149469ea95d68e12e",
  "date": "2026-12-01",
  "how": "scripts/package_run_report.py compare and called on the unpacked ZIP; library check in the judging image",
  "libraries_the_package_imports_when_it_runs": [
@@ -258,5 +258,5 @@
   "seconds_seed_2026": 44.7,
   "output_sha256_seed_2026": "b2f8b358d2947654d2d8bbbf99fb99045b16c4d5ff77394dab232d71d8eb1df6"
  },
- "zip_note": "runs, timings and hashes were made with bd5a1bce, which has the same tables and writes the same bytes; 803142b3 adds the sys.path entry and the AnyAscii fallback (verification.json, robustness_checks)"
+ "zip_note": "runs, timings and hashes were made with bd5a1bce, which has the same tables and writes the same bytes; 1136cd3d adds the sys.path entry, the AnyAscii fallback, readable file permissions and normal permissions for output.csv (verification.json, robustness_checks)"
 }

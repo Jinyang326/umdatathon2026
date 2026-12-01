@@ -37,5 +37,14 @@ class RobustEntry(unittest.TestCase):
             self.assertEqual(result.stdout.strip(), "True")
 
 
+    def test_zip_entries_are_readable_by_everyone(self):
+        with zipfile.ZipFile(ROOT / "submission" / "PEARSEN_generator.zip") as archive:
+            modes = {(item.external_attr >> 16) & 0o777 for item in archive.infolist()}
+        self.assertEqual(modes, {0o644})
+
+    def test_output_gets_normal_permissions(self):
+        source = (ROOT / "main.py").read_text()
+        self.assertIn("os.chmod(output, 0o666 & ~mask)", source)
+
 if __name__ == "__main__":
     unittest.main()

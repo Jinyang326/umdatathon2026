@@ -63,3 +63,14 @@ another folder. `803142b3` (4,576,604 bytes) falls back to AnyAscii and puts its
 - five libraries only, `python main.py`: exit 0, the bytes of s5 as sent (`c9411f9a`);
 - the organisers' list, loaded by path from another folder: exit 0, the bytes of package 7 (`fc43095c`);
 - 2 processor cores with 2 GB, and with 1 GB: exit 0, `fc43095c`, 53.5 seconds with 2 GB.
+
+## Addendum, 2 December 2026: the second upload failed too; ZIP `1136cd3d`
+`803142b3` also showed "failed". Every file in both ZIPs was stored with the permissions rw------- (`ZipFile.writestr`
+with a bare name stores them so), and `output.csv` was written rw------- through a temporary file. Unpacked with
+`unzip` as root and run as another user, `803142b3` stops at once: `PermissionError: [Errno 13] Permission denied:
+'.../main.py'` (cloud Linux, user `nobody`). `1136cd3d` (4,576,807 bytes) stores every file rw-r--r-- with a fixed
+date, so the same files always give the same ZIP, and gives `output.csv` the permissions a plain `open()` gives. In
+the same test it exits 0 with the bytes of package 7 (`fc43095c`) and an `output.csv` of rw-r--r--.
+In the judging image, unpacked as root with `unzip` and run as its normal user (`jovyan`) with `python main.py`:
+`bd5a1bce` and `803142b3` exit 2 ("can't open file '/submission/main.py': [Errno 13] Permission denied");
+`1136cd3d` exits 0 with `fc43095c` and an `output.csv` of rw-r--r--.
