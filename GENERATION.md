@@ -65,6 +65,16 @@ python scripts/build_final_zip.py package-3.pkl submission/PEARSEN_generator.zip
 python business_rule_map/package_map.py
 ```
 
+[Package 4](reviews/final_generator_package_4_20261201.md) adds six tables to package 3's model, each switched on by
+its own entry, and then fits the account reuse on one run of the package:
+
+```bash
+python scripts/package_4_tables.py /path/to/source.parquet package-3.pkl package-4-tables.pkl
+python scripts/fit_account_reuse.py PACKAGE_FOLDER /path/to/score-cache package-4.pkl --seed 7   # PACKAGE_FOLDER: the code and package-4-tables.pkl as model.pkl
+python scripts/build_final_zip.py package-4.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
+```
+
 `scripts/network_measures.py` measures the bank network and `scripts/rule_checks.py` each rule inside its condition.
 `scripts/score_targeted.py` scores the checks named at the second workshop; `scripts/run_package_seeds.py` writes
 one million rows per seed from a ZIP or a package folder.

@@ -86,10 +86,11 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 ## Final pitch of 1 December 2026 (submitted package)
 
 `finale.py` builds 12 slides and two backup slides on the package in [`submission/`](../../submission/README.md)
-(package 3, SHA-256 beginning `707027cd`). Every number is read from a result file and the build stops if the files
-disagree. Records of this package are in `outputs/final_round_20261201/package_3/`; the first package of 1 December
-(`215e7f8f`) keeps its records in `outputs/final_round_20261201/submitted/`, and earlier models and packages theirs in
-`outputs/final_round_20261130/`.
+(package 4, SHA-256 beginning `70574dd6`). Every number is read from a result file and the build stops if the files
+disagree. Records of this package are in `outputs/final_round_20261201/package_4/`, with the same file names as the
+records of package 3 listed below; package 3 keeps its records in `outputs/final_round_20261201/package_3/`, the
+first package of 1 December (`215e7f8f`) in `outputs/final_round_20261201/submitted/`, and earlier models and
+packages theirs in `outputs/final_round_20261130/`.
 
 | Slides | Numbers from |
 |---|---|
@@ -123,6 +124,13 @@ draws the others by rule, with no separate new-pair step, and reaches 21% of Jul
 22%); in the whole file 5.11% of July payments fall on a new pair and 5.08% are expected if the day does not depend on
 the pair. Slide 9 explains the packed pair list (about 2.7 bytes a pair) and reports that the package uses 6,886
 sending banks against 6,894. Slide 11 names the gaps of package 3: party text, receiver accounts and whole routes.
+
+Changes for package 4 (1 December 2026): distance 0.06, "nearly eight times closer", score 93.0 against 94.3.
+Slide 2 adds the missing customer bank drawn on its own, repeated hidden parts, short account formats as written and
+piece lengths from the file. Slide 7 gives the fitted shares (68% of a bank's payments to regular receivers, 92% from
+regular senders) and 347,204 receiver accounts. The routing notes add the customer bank that is missing from the
+route. Slide 11 names the next steps: receivers by size of bank, address lengths by country, and the anomaly type
+given the currency, now the largest Theil's U gap.
 
 Figures that grow or shrink with the size of a file (new pairs, repeat payees, Theil's U given a bank, counts of banks
 and accounts) are quoted from a Swift sample of one million payments and named as such on the slides. The home-currency

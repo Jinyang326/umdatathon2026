@@ -4,22 +4,24 @@
 
 | | |
 |---|---|
-| SHA-256 | `707027cdca867c731b1003d1fe3a84c2c5f4fd90c238a4f012a33c77b8cc5e16` |
-| Size | 4,520,590 bytes uncompressed, against a limit of 5 MB (2,140,716 bytes as a ZIP) |
+| SHA-256 | `70574dd6f92ab0d032423a6ff64743e875929df2539b95a2dedafa398bde59ef` |
+| Size | 4,777,994 bytes uncompressed, against a limit of 5 MB (2,201,788 bytes as a ZIP) |
 | Files | 16, all in the root of the ZIP |
 | Built | 1 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `54550e7c` |
-| Run time | 45.2 seconds in the judging image, network off |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `708adc01` |
+| Run time | 47.2 seconds in the judging image, network off |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-What changed against the package before (package 2, `d0b2de49`): durations of 1 to 60 seconds are spread as in the
-file, by number of banks; a sender's business name is drawn to an observed length; sender accounts are reused
-like receiver accounts; the numbers of the regular receivers are fitted. Each was run on three seeds before it
-was taken. [Release note](../reviews/final_generator_package_3_20261201.md),
+What changed against the package before (package 3, `707027cd`): short account formats are written as they
+stand; the reuse of sender and receiver accounts is fitted on seven account checks; 4,000 text layouts per side and
+customer type, with business names, company keywords and free words at the file's lengths; a hidden place on a
+route can hide a further bank, as in the file; a customer's bank that is missing from the route is drawn on its
+own, and the hour stays with the first bank. Each was run on three seeds before it was taken.
+[Results note](../reviews/final_generator_package_4_20261201.md), [package 3](../reviews/final_generator_package_3_20261201.md),
 [package 2](../reviews/final_generator_package_2_20261201.md),
 [bank network results](../reviews/final_generator_bank_network_results_20261201.md),
 [party text results](../reviews/final_generator_party_text_results_20261201.md),
-[verification record](../outputs/final_round_20261201/package_3/verification.json).
+[verification record](../outputs/final_round_20261201/package_4/verification.json).
 What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
 `tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.
@@ -35,7 +37,7 @@ history before the repository is opened to anyone outside the team.
 | File | Purpose |
 |---|---|
 | `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it; `main` is the same function |
-| `model.pkl` | Every fitted table (4,026,503 bytes), including the Swift bank list, each bank's account format and middle-bank weight, and the party-text layouts |
+| `model.pkl` | Every fitted table (4,527,913 bytes), including the Swift bank list, each bank's account format and middle-bank weight, and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
 | `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue (not called since package 2; it still gives the weight of each bank) |

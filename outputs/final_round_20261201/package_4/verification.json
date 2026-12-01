@@ -110,7 +110,9 @@
  },
  "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 48 entries on, 7 replaced, 13 off",
  "unit_tests": {
-  "passed": null,
+  "passed": 107,
+  "python": "3.14.0rc2",
+  "duckdb": "1.5.4",
   "where": "the Mac, python -m unittest discover -s tests"
  },
  "accounts_seed_2026": {
