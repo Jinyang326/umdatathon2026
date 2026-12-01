@@ -193,6 +193,48 @@ def type_fallback(model, source):
     print(model["covered_pair_share_fit"])
 
 
+def party_text_rules(model, source):
+    """How the file cuts a long line, and how often a text that is one short code is the party's own bank code."""
+    import duckdb
+    con = duckdb.connect()
+    table = dict(model["party_text"])
+    shares, record, body_uses = [], {}, {}
+    for role, side in enumerate(("ORDERING", "BENEFICIARY")):
+        con.execute(f"""
+            CREATE OR REPLACE TEMP TABLE one AS
+            SELECT starts_with(tok, '/') account, bank,
+                   CASE WHEN starts_with(tok, '/') THEN split_part(det, chr(10), 2) ELSE det END body,
+                   CASE WHEN starts_with(tok, '/') THEN substr(tok, strpos(tok, chr(10)) + 1) ELSE tok END body_tokens
+            FROM (SELECT {side}_TOKENS tok, {side}_DETAILS det, {side}_BIC8 bank FROM read_parquet('{source}'))
+            WHERE tok IS NOT NULL AND len(string_split(tok, chr(10))) = CASE WHEN starts_with(tok, '/') THEN 2 ELSE 1 END""")
+        rows = dict((bool(account), (int(texts), int(codes))) for account, texts, codes in con.execute(
+            "SELECT account, count(*), count_if(body = bank) FROM one WHERE regexp_full_match(body_tokens, '<chr:[^<>]*>') GROUP BY 1").fetchall())
+        shares.append([rows.get(True, (1, 0))[1] / max(rows.get(True, (1, 0))[0], 1),
+                       rows.get(False, (1, 0))[1] / max(rows.get(False, (1, 0))[0], 1)])
+        record[side.lower()] = {"texts_of_one_code_with_an_account_line": rows.get(True, (0, 0))[0],
+                                "of_which_the_party_bank_code": rows.get(True, (0, 0))[1],
+                                "texts_of_one_code_without_an_account_line": rows.get(False, (0, 0))[0],
+                                "of_which_the_party_bank_code_": rows.get(False, (0, 0))[1]}
+        for mask, uses in con.execute("""SELECT regexp_replace(regexp_replace(bank, '[0-9]', '9', 'g'), '[A-Z]', 'A', 'g'), count(*)
+                                         FROM one WHERE body = bank GROUP BY 1""").fetchall():
+            body_uses[mask] = body_uses.get(mask, 0) + int(uses)
+    weights = np.asarray(table["mask_weights"], dtype=np.float64).copy()
+    for mask, uses in body_uses.items():
+        if mask in table["masks"]:
+            tag = f"<chr:{mask}>"
+            total = con.execute(f"""SELECT sum((len(a) - len(replace(a, '{tag}', ''))) / {len(tag)}) + sum((len(b) - len(replace(b, '{tag}', ''))) / {len(tag)})
+                                    FROM (SELECT coalesce(ORDERING_TOKENS, '') a, coalesce(BENEFICIARY_TOKENS, '') b FROM read_parquet('{source}'))""").fetchone()[0]
+            kept = max(1 - uses / max(float(total), 1.0), 0.0)
+            weights[table["masks"].index(mask)] *= kept
+            record[f"mask {mask}"] = {"uses_in_the_file": int(total), "uses_as_a_bank_code_text": uses, "share_of_its_weight_kept": kept}
+    table["mask_weights"] = weights.astype(np.float32)
+    table["bank_code_share"] = shares
+    table["cut_between_pieces"] = True
+    model["party_text"] = table
+    model["party_text_rules_fit"] = record
+    print(shares, record)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path)
@@ -203,6 +245,7 @@ if __name__ == "__main__":
     parser.add_argument("--currency-rule", type=Path)
     parser.add_argument("--type-fallback", type=Path)
     parser.add_argument("--account-serial-digits", action="store_true")
+    parser.add_argument("--party-text-rules", type=Path)
     args = parser.parse_args()
     with args.base.open("rb") as stream:
         model = pickle.load(stream)
@@ -218,6 +261,8 @@ if __name__ == "__main__":
         type_fallback(model, args.type_fallback)
     if args.account_serial_digits:
         model["account_serial_digits"] = True
+    if args.party_text_rules:
+        party_text_rules(model, args.party_text_rules)
     with args.output.open("xb") as stream:
         pickle.dump(model, stream, protocol=pickle.HIGHEST_PROTOCOL)
     print(f"{args.output.stat().st_size:,} bytes")
