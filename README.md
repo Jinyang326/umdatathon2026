@@ -51,6 +51,18 @@ Team PEARSEN is one of the 10 finalist teams in the Swift case (announced on 28 
 rules below are from the Datathon 2026 Official Handbook (copy received on 28 November 2026; section numbers in
 brackets). The handbook itself is not stored in this repository.
 
+### Final-round deliverables
+
+| Deliverable | File | State on 1 December 2026 |
+|---|---|---|
+| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 3, SHA-256 beginning `707027cd`, 4,520,590 of 5,000,000 bytes. Verified in the judging image: [release note](reviews/final_generator_package_3_20261201.md), [record](outputs/final_round_20261201/package_3/verification.json). Not uploaded to the leaderboard yet (0 of 3 uploads used). |
+| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 3: 46 entries on, 5 replaced, 13 off. |
+| Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Describes the first package of 1 December (`215e7f8f`); the rebuild on package 3 is in progress. |
+| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
+| How to rebuild | [GENERATION.md](GENERATION.md) | Fit scripts and the build chain up to package 3. |
+
+The preliminary-round PDFs are listed under [Competition Deliverables](#competition-deliverables).
+
 | Date | Event |
 |---|---|
 | Saturday 28 November 2026 | Finalist announcement and online finalist briefing (2.3.4, 2.4.2) |
@@ -124,6 +136,34 @@ The [recovery follow-up](reviews/recovery_followup_20261129.md) estimates 95,956
 The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf) gives the main tests and their limits.
 
 ## Remaining Gaps to Close
+
+### Generator: what package 3 does not yet match
+
+On our 100-point scale package 3 stands at 92.3 (seeds 2026, 7 and 42: 92.33, 92.30, 92.26). Two samples of the
+Swift file compared with each other score 94.3, so 2.0 points are still open. The first package of 1 December
+(`215e7f8f`) scored 89.8 and package 2 scored 91.8. The scale is ours: 70 Jensen-Shannon checks on one million
+payments, weighted 65% features, 20% graph and 15% text, the weights of the leaderboard's three groups. The
+leaderboard's own list of checks is not published, so its scores will differ from these.
+
+| Area | Points still open | What is behind it |
+|---|---:|---|
+| Party text | 0.78 | Spread over 28 checks, mostly the sender's name and address. The mix of business name forms differs by country, and texts of five lines are too few (2.7% of sender texts against 4.7% in the file, measured on package 2) |
+| Accounts (graph) | 0.70 | Share of a bank's payments to its busiest receiver, senders per receiver account, payments and receivers per sender account, receiver accounts per bank. Receiver accounts are too few: 315,721 against 414,240 in a Swift sample |
+| Bank codes | 0.31 | The full route (BIC8_PATH) and the single steps on it, which depend on the middle banks. The first and last bank match |
+| Account text | 0.12 | Number of digits and of characters in the two account columns |
+| Ordinary fields | 0.08 | 14 checks (time, currency, amount, duration, flags); 0.0055 against 0.0036 between two Swift samples |
+| Total | 1.99 | Seed 2026: 94.32 minus 92.33 |
+
+Theil's U (how far one column predicts another) is not part of those points. Its three largest gaps are the
+currency given the sending bank (0.069; two Swift samples 0.001), the anomaly type given the currency (0.050; two
+Swift samples 0.010) and the anomaly type given the receiving bank (0.031; two Swift samples 0.002).
+
+Order of work: receivers fitted with the number of accounts as a target, business names by country, texts of
+five lines, then the route string. Plan and measures:
+[plan for the next update](reviews/final_generator_next_update_plan_20261201.md),
+[records of package 3](outputs/final_round_20261201/package_3/).
+
+### Analysis: what the submitted rules do not yet explain
 
 What the submitted analysis does not yet explain. The table gives the final-round decision for each gap
 (proposed on 28 November 2026; owners are not assigned yet). A test is listed only for what the rule notebooks
