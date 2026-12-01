@@ -26,7 +26,8 @@ GROUPS = {
         "style_transfer", "residence_names", "receiver_popularity", "omissions",
         "bank_format", "bank_second_format", "bank_second_format_share", "bank_format_fit", "iban_bank_body",
         "account_serial_digits", "account_mask_as_written", "account_reuse_fit", "missing_customer_bank_weights",
-        "missing_customer_bank_fit"),
+        "missing_customer_bank_fit", "receiver_structure", "sender_structure", "country_serial_lo", "country_serial_hi",
+        "country_serial_fit"),
     "Processing time": (
         "short_duration_curves", "short_duration_fit", "pair_delay_values", "pair_delay_keys", "delay_values", "bank_time", "bank_mu", "v7_duration", "noise",
         "delay_probability", "correction", "duration_calibration_fit", "calibrate_labelled_durations"),
@@ -35,7 +36,7 @@ GROUPS = {
         "amount", "v7_amount_offset", "v7_cent"),
     "Calendar and clock": ("weekday_hours", "hour", "day_counts", "weekday", "v8_weeks", "v8_fit", "hour_fit"),
     "Swift bank list": ("bank_codes", "bank_country", "countries"),
-    "Party text": ("party_text", "v7_text", "party_text_rules_fit", "party_text_layouts_fit"),
+    "Party text": ("party_text", "v7_text", "party_text_rules_fit", "party_text_layouts_fit", "party_text_v2_fit"),
     "Scams and payment errors": (
         "scam_activity", "scam_metadata", "v7_event_gaps", "v7_history", "v7_fit", "v10_fit", "romance_sizes",
         "romance_size_p", "duplicate_sizes", "duplicate_size_p", "typo_p", "typo_k", "label_rates", "gap_prob",

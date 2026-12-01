@@ -226,12 +226,28 @@ def encode_pattern(pattern,indices):
     return result
 
 
-def serial_pattern(pattern,ids,role,seed):
+def serial_pattern(pattern,ids,role,seed,serial_lo=None,serial_hi=None):
     """Fill a masked account the way the Swift file does: the digits are a six-digit number fixed per account,
     right-aligned and padded with zeros on the left (with fewer than six digit places, its last digits); every
     letter is drawn per account; other characters stay as they are in the mask."""
     from synthetic_generator import mix64
-    serial=mix64(np.asarray(ids,dtype=np.uint64)+np.uint64(role*7919+104729))%np.uint64(10**6)
+    raw_serial=mix64(np.asarray(ids,dtype=np.uint64)+np.uint64(role*7919+104729))
+    if serial_lo is not None and serial_hi is not None:
+        lo=np.asarray(serial_lo,dtype=np.uint64)
+        hi=np.asarray(serial_hi,dtype=np.uint64)
+        span=np.maximum(hi-lo+np.uint64(1),np.uint64(1))
+        d0=(np.uint64(1)+(raw_serial%np.uint64(9)))*np.uint64(100000)
+        d1=(np.uint64(1)+((raw_serial//np.uint64(9))%np.uint64(9)))*np.uint64(10000)
+        s_nz2=d0+d1+((raw_serial//np.uint64(81))%np.uint64(10000))
+        same_d0=(lo>=np.uint64(100000))&((lo//np.uint64(100000))==(hi//np.uint64(100000)))&(((lo//np.uint64(10000))%np.uint64(10))!=np.uint64(0))&(((hi//np.uint64(10000))%np.uint64(10))!=np.uint64(0))
+        serial=np.where(span>=np.uint64(50000),lo+(raw_serial%span),
+                        np.where(same_d0,s_nz2,
+                                 np.where(lo>=np.uint64(100000),np.uint64(100000)+(raw_serial%np.uint64(900000)),
+                                          np.where(lo>=np.uint64(10000),np.uint64(10000)+(raw_serial%np.uint64(90000)),
+                                                   np.where(lo>=np.uint64(1000),np.uint64(1000)+(raw_serial%np.uint64(9000)),
+                                                            lo+(raw_serial%span))))))
+    else:
+        serial=raw_serial%np.uint64(10**6)
     places=sum(c=='9' for c in pattern)
     text=np.array([f'{int(v):06d}' for v in serial],dtype=object)
     digits=np.array([('0'*max(places-6,0)+t)[-places:] if places else '' for t in text],dtype=object)
@@ -324,6 +340,7 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
     iban_draw=(mix64(record_hash)%2**32)/2**32
     if v8_draws is not None:
         iban_draw=np.where(np.isnan(v8_draws[1]),iban_draw,v8_draws[1])
+    has_serial_range = ('country_serial_lo' in model and 'country_serial_hi' in model)
     result=np.empty(len(ids),dtype=object);tokens=np.empty(len(ids),dtype=object)
     order=np.argsort(selected);cuts=np.r_[0,np.flatnonzero(np.diff(selected[order]))+1,len(order)]
     for start,end in zip(cuts[:-1],cuts[1:]):
@@ -338,6 +355,10 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
         ctx=context[take]+bucket*stride
         prefix=np.array([base36(int(c)) for c in ctx],dtype=object)
         body=encode_identity_pattern(working,local_values,ctx,ids[take],seed)
+        if has_serial_range:
+            bc_idx=model['bank_country'][banks[take]]
+            s_lo=model['country_serial_lo'][bc_idx].astype(np.uint64)
+            s_hi=model['country_serial_hi'][bc_idx].astype(np.uint64)
         if country_prefix:
             body=cc+body
             mask_token='<chr:'+''.join('A' if c.isalpha() else c for c in mask)+'>'
@@ -350,7 +371,8 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
                     # of its bank code), eight zeros and six digits that are not a running number. The two check
                     # digits stay as drawn; the six digits are fixed per account.
                     bank_digits=np.array([code[:4] for code in np.asarray(model['bank_codes'],dtype=object)[banks[take]]],dtype=object)
-                    six=mix64(ids[take]+np.uint64(role*7919+104729))%np.uint64(10**6)
+                    raw_six=mix64(ids[take]+np.uint64(role*7919+104729))
+                    six=(s_lo+(raw_six%np.maximum(s_hi-s_lo+np.uint64(1),np.uint64(1)))) if has_serial_range else (raw_six%np.uint64(10**6))
                     body=np.array([b[:4]+d+'00000000'+f'{int(s):06d}' for b,d,s in zip(body,bank_digits,six)],dtype=object)
                     if model.get('account_serial_digits'):
                         # The file's check digits take the 97 values from 00 to 96, about equally often.
@@ -367,7 +389,7 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
             pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in shown)
             token=np.full(len(body),f'<chr:{pattern}>',dtype=object)
             if model.get('account_serial_digits'):
-                body=serial_pattern(pattern,ids[take],role,seed)
+                body=serial_pattern(pattern,ids[take],role,seed,s_lo,s_hi) if has_serial_range else serial_pattern(pattern,ids[take],role,seed)
         # Every account in the Swift file starts with _FAKE_; the research export keeps a unique six-character prefix.
         result[take]=('_FAKE_'+body) if model.get('swift_account_prefix') else prefix+body;tokens[take]='/'+token
     return result,tokens,structured

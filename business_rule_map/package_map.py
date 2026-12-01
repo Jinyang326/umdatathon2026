@@ -11,7 +11,7 @@ of the register below:
 
 Writes business_rule_map/package_rules.json and PACKAGE_RULE_MAP.md. Sizes of the tables left out come from
 outputs/final_round_20261130/aligned/model_budget.json. The run needs the libraries of the judging image
-(AnyAscii, Faker, Pycountry).
+(Unidecode, Faker, Pycountry).
 """
 import hashlib
 import json
@@ -114,10 +114,18 @@ REGISTER = [
       short="Accounts keep type and country", tables=["slots"], fit="exact"),
     E(step=6, kind="final", name="Regular receivers: 68% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts",
       short="Regular receivers", tables=["receiver_popularity"], calls=["synthetic_generator.py:popular_slots"],
-      fit="six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)"),
+      fit="six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
+      replaced_by=["receiver_structure"], replaced_note="receivers drawn by bank and customer type replace the six shared numbers"),
     E(step=6, kind="final", name="Regular senders: most of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts; in a package fitted with the ranked shares the share of regulars falls with the size of the bank",
       short="Regular senders", tables=["sender_popularity"], calls=["synthetic_generator.py:popular_slots"],
-      fit="six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)"),
+      fit="six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
+      replaced_by=["sender_structure"], replaced_note="senders drawn by bank and customer type replace the six shared numbers"),
+    E(step=6, kind="final", name="Receivers by bank and customer type: the busiest receiver takes its own share of the bank's payments, the others follow a long tail, and a sender often goes back to a receiver it paid before",
+      short="Receivers by bank: busiest and long tail", tables=["receiver_structure"], calls=["synthetic_generator.py:receiver_structure_slots"],
+      fit="before July, three numbers per bank and customer type, by a teammate (fit record in the model)"),
+    E(step=6, kind="final", name="Senders by bank and customer type: each bank has a fitted number of senders, and the busy ones send most of its payments",
+      short="Senders by bank: fitted count", tables=["sender_structure"], calls=["synthetic_generator.py:sender_structure_slots"],
+      fit="before July, two numbers per bank and customer type, by a teammate (fit record in the model)"),
     E(step=6, kind="table", name="Senders from the fitted roster of sender accounts and their activity",
       short="Fitted roster of senders", tables=["global_sender", "sender_activity"], fit="before July"),
     E(step=6, kind="table", name="Receivers from the fitted roster, with the payees a sender returns to",
@@ -215,6 +223,9 @@ REGISTER = [
       short="IBAN body with the bank's digits", tables=["iban_bank_body"], fit="whole file"),
     E(step=13, kind="final", name="The digits of an account are one six-digit number, padded with zeros on the left; IBAN check digits run from 00 to 96",
       short="Account digits zero-padded", tables=["account_serial_digits"], fit="whole file"),
+    E(step=13, kind="final", name="The six-digit account number lies within the range seen for the bank's country",
+      short="Account numbers in the country's range", tables=["country_serial_lo", "country_serial_hi"],
+      calls=["generation_refinements.py:serial_pattern"], fit="before July, 228 of 229 countries, by a teammate"),
     E(step=13, kind="final", name="Every account starts with _FAKE_", short="_FAKE_ account prefix",
       tables=["swift_account_prefix"], fit="whole file"),
     E(step=13, kind="final", name="A short account format is written as it stands, so accounts in that format can share their text, as in the file",
@@ -230,9 +241,9 @@ REGISTER = [
       short="Piece lengths from the file", tables=["party_text.piece_lengths"], calls=["party_text.py:render"], fit="whole file"),
     E(step=13, kind="final", name="A text that is one short code is the bank code of the party's own bank",
       short="Party written as its bank code", tables=["party_text.bank_code_share"], calls=["party_text.py:render"], fit="whole file"),
-    E(step=13, kind="final", name="Party text in the layouts of the file: uppercase, 6,000 layouts per party type, Faker names and places of the party's country",
+    E(step=13, kind="final", name="Party text in the layouts of the file: uppercase, 2,500 layouts per side and customer type and 1,000 for a third detail line, Faker names and places of the party's country",
       short="Party text in the Swift layout", tables=["party_text"], calls=["party_text.py:render", "party_text.py:build_pool"],
-      fit="whole file"),
+      fit="before July, 3,000,000 payments, by a teammate"),
     E(step=13, kind="table", name="Text layouts of the first round", short="First-round text layouts",
       tables=["v7_text"], replaced_by=["party_text"], fit="before July",
       replaced_note="the layouts counted in the file replace them"),

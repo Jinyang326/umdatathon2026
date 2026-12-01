@@ -1,0 +1,184 @@
+{
+ "code_bytes": 266473,
+ "bytes_in_functions_never_called": 152445,
+ "share_never_called": 0.5721,
+ "files": {
+  "additive_fidelity.py": {
+   "bytes": 10793,
+   "bytes_in_functions_never_called": 9854,
+   "functions_never_called": [
+    "fit_timing",
+    "duration",
+    "fit_event_routing",
+    "scam_receiver",
+    "stable_amount_offsets",
+    "fit_additive",
+    "fit_bounded"
+   ]
+  },
+  "bank_network.py": {
+   "bytes": 7944,
+   "bytes_in_functions_never_called": 1791,
+   "functions_never_called": [
+    "_short",
+    "pack"
+   ]
+  },
+  "endpoint_novelty.py": {
+   "bytes": 4252,
+   "bytes_in_functions_never_called": 3126,
+   "functions_never_called": [
+    "__init__",
+    "replace"
+   ]
+  },
+  "generation_refinements.py": {
+   "bytes": 25748,
+   "bytes_in_functions_never_called": 12432,
+   "functions_never_called": [
+    "fit_frequency_moments",
+    "activity_sampler",
+    "receiver_slots",
+    "calibrate_preference",
+    "fit_refinements",
+    "fit_account_formats"
+   ]
+  },
+  "main.py": {
+   "bytes": 3053,
+   "bytes_in_functions_never_called": 0,
+   "functions_never_called": []
+  },
+  "notebook_support.py": {
+   "bytes": 25579,
+   "bytes_in_functions_never_called": 23732,
+   "functions_never_called": [
+    "source_csv",
+    "fingerprint",
+    "connect_source",
+    "exact_cdf_distance",
+    "explained",
+    "fit_amounts",
+    "infer_rates",
+    "one_digit_share",
+    "evaluate_amounts",
+    "json_value",
+    "export_amount_results",
+    "ledger_row",
+    "export_ledger",
+    "final_round_result"
+   ]
+  },
+  "party_city_fidelity.py": {
+   "bytes": 6918,
+   "bytes_in_functions_never_called": 6438,
+   "functions_never_called": [
+    "fit_party_layout",
+    "city_strings",
+    "decorate_cities",
+    "unexplained_overlong_lines"
+   ]
+  },
+  "party_text.py": {
+   "bytes": 29901,
+   "bytes_in_functions_never_called": 652,
+   "functions_never_called": [
+    "line_shape"
+   ]
+  },
+  "payment_fidelity.py": {
+   "bytes": 20877,
+   "bytes_in_functions_never_called": 14364,
+   "functions_never_called": [
+    "currency_counts",
+    "fit_currency",
+    "route_currency",
+    "duration_quantiles",
+    "fit_curves",
+    "fit_day_rates",
+    "fit_amounts",
+    "fit_text",
+    "fit_event_gaps",
+    "fit_network",
+    "refine_receiver",
+    "calendar_weights",
+    "fit_fidelity"
+   ]
+  },
+  "romance_first_payment.py": {
+   "bytes": 1360,
+   "bytes_in_functions_never_called": 986,
+   "functions_never_called": [
+    "fit_v10"
+   ]
+  },
+  "route_refinements.py": {
+   "bytes": 9370,
+   "bytes_in_functions_never_called": 8007,
+   "functions_never_called": [
+    "prepare_routes",
+    "route_evidence",
+    "account_evidence",
+    "receiver_affiliations",
+    "is_iban_template",
+    "fit_route_candidate"
+   ]
+  },
+  "synthetic_generator.py": {
+   "bytes": 95960,
+   "bytes_in_functions_never_called": 52517,
+   "functions_never_called": [
+    "sql_literal",
+    "__init__",
+    "grouped_alias",
+    "_frame",
+    "prepare_source",
+    "fit_model",
+    "save_model",
+    "popular_slots",
+    "romance_victim_bank",
+    "wrapped",
+    "optional",
+    "generate_dataset",
+    "generated_files",
+    "conversion_errors",
+    "duplicate_group_errors",
+    "validate_dataset",
+    "extra_diagnostics"
+   ]
+  },
+  "three_bank_routes.py": {
+   "bytes": 5635,
+   "bytes_in_functions_never_called": 5360,
+   "functions_never_called": [
+    "__init__",
+    "lookup",
+    "draw",
+    "route_keys",
+    "fit_three_bank_routes",
+    "draw_three_bank_routes"
+   ]
+  },
+  "two_bank_currency.py": {
+   "bytes": 4207,
+   "bytes_in_functions_never_called": 3960,
+   "functions_never_called": [
+    "bank_index",
+    "fit_two_bank_currency",
+    "draw_two_bank_currency"
+   ]
+  },
+  "weekly_targets_and_scam_routes.py": {
+   "bytes": 14876,
+   "bytes_in_functions_never_called": 9226,
+   "functions_never_called": [
+    "fit_weeks",
+    "fit_top_receivers",
+    "fit_scam_routes",
+    "sender_ranks",
+    "stratified_sender_draws",
+    "fit_v8"
+   ]
+  }
+ }
+}

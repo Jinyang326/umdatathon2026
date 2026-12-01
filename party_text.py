@@ -14,7 +14,7 @@ from bisect import bisect_right
 
 import numpy as np
 import pycountry
-from anyascii import anyascii
+from unidecode import unidecode
 from faker import Faker
 from faker.config import AVAILABLE_LOCALES
 
@@ -22,6 +22,11 @@ WRAP, NUMBERED_WRAP = 35, 33
 POOL = 1200
 MASK64 = (1 << 64) - 1
 DIGITS, LETTERS = "0123456789", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+SHORT_COMPANY_KEYWORDS = (
+    "SA", "AG", "NV", "BV", "AB", "AS", "OY", "SE", "CO", "LLP", "LTD", "INC", "PLC", "LLC",
+    "SRL", "SPA", "SAS", "GMBH", "SARL", "CORP", "SL", "KG", "LP", "PC", "GROUP", "TRUST",
+    "HOLDING", "LIMITED", "COMPANY", "PARTNERS",
+)
 # Countries without a Faker locale of their own; the rest fall back to British English.
 NEAREST = {"HK": "zh_CN", "MO": "zh_CN", "SG": "id_ID", "MY": "id_ID", "EC": "es_CO", "PE": "es_CO", "BO": "es_CO", "PY": "es_AR",
            "UY": "es_AR", "ET": "sw", "TZ": "sw", "KE": "en_KE", "UG": "en_GB", "MW": "en_GB", "IM": "en_GB", "JE": "en_GB",
@@ -42,15 +47,10 @@ OTHER_WORDS = 0xD6E8FEB86659FD93
 BUSINESS_LENGTH_QUANTILES = (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 23, 23, 24, 25, 25, 26, 27, 28, 29, 31, 33, 34, 36, 38, 42, 46)
 
 def plain_upper(text):
-    """Uppercase ASCII; Chinese characters keep a space after each syllable, as in the file (SUN  WEI )."""
+    """Uppercase ASCII spelled with Unidecode, as in the file (IAROSLAV, NATAL'IA, SUN  WEI )."""
     out = []
     for char in text:
-        if "㐀" <= char <= "鿿":
-            out.append(anyascii(char) + " ")
-        elif char in "\r\n\t":
-            out.append(" ")
-        else:
-            out.append(anyascii(char))
+        out.append(" " if char in "\r\n\t" else unidecode(char))
     return "".join(out).upper()
 
 
@@ -140,23 +140,63 @@ def compile_layout(blob, codes):
     return prefix, compiled
 
 
+def _adj_street_mask(steps):
+    """Bitmask of step indices whose <chr> token sits immediately next to <street>."""
+    tokens = [idx for idx, step in enumerate(steps) if not isinstance(step, str)]
+    mask = 0
+    for pos, idx in enumerate(tokens):
+        if steps[idx][0] == "chr":
+            prev_street = pos > 0 and steps[tokens[pos - 1]][0] == "street"
+            next_street = pos + 1 < len(tokens) and steps[tokens[pos + 1]][0] == "street"
+            if prev_street or next_street:
+                mask |= 1 << idx
+    return mask
+
+
 class PartyText:
     def __init__(self, table, seed):
         self.seed = int(seed)
         codes = table["codes"]
-        self.groups = {}
+        self.groups, self._group_lines, self.t3_prob = {}, {}, {}
         for key, group in table["groups"].items():
             layouts = [compile_layout(blob, codes) for blob in group["layouts"].split(b"\x00")]
             weights = np.asarray(group["weights"], dtype=np.float64)
-            self.groups[key] = (layouts, np.cumsum(weights / weights.sum()))
+            cdf = np.cumsum(weights / weights.sum())
+            self.groups[key] = (layouts, cdf)
+            self._group_lines[key] = [
+                (prefix, [(num, st, _adj_street_mask(st)) for num, st in lines])
+                for prefix, lines in layouts
+            ]
+            if "t3_prob" in group:
+                raw_prob = np.asarray(group["t3_prob"], dtype=np.float64)
+                if np.issubdtype(np.asarray(group["t3_prob"]).dtype, np.integer):
+                    raw_prob = raw_prob / 65535.0
+                self.t3_prob[key] = raw_prob
+            else:
+                self.t3_prob[key] = None
+        self.t3_groups = {}
+        for key, group in table.get("t3_groups", {}).items():
+            layouts = [
+                [(num, st) for num, st in compile_layout(blob, codes)[1]]
+                for blob in group["layouts"].split(b"\x00")
+            ]
+            weights = np.asarray(group["weights"], dtype=np.float64)
+            self.t3_groups[key] = (layouts, np.cumsum(weights / weights.sum()).tolist())
+        self.sender_t3_mix = table.get("sender_t3_mix")
         self.masks = list(table["masks"])
         mask_weights = np.asarray(table["mask_weights"], dtype=np.float64)
         self.mask_cdf = np.cumsum(mask_weights / mask_weights.sum()).tolist()
+        self.masks_by_context = {}
+        for ctx, entry in table.get("masks_by_context", {}).items():
+            w = np.asarray(entry["weights"], dtype=np.float64)
+            self.masks_by_context[ctx] = (list(entry["masks"]), np.cumsum(w / w.sum()).tolist())
         self.words = {kind: list(table[kind]) or ["X"] for kind in ("finance_word", "stop_word", "other_word")}
         self.pools, self.country_locales, self.country_names = {}, {}, {}
         # Final round: how the file cuts a long line, and the share of one-code texts that are the party's bank code.
         self.cut_as_file = bool(table.get("cut_between_pieces"))
         self.bank_code_share = table.get("bank_code_share")
+        self.global_plain_wrap = bool(table.get("global_plain_wrap"))
+        self.enrich_pools = bool(table.get("enrich_pools"))
         # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
         # kind (128 quantiles), and the piece is the pool value of the nearest length.
         self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
@@ -167,8 +207,18 @@ class PartyText:
         found = cache.get(name)
         if found is None:
             groups = {}
-            for value in sorted(set(values)):
-                groups.setdefault(len(value), []).append(value)
+            if self.enrich_pools and name == "company_keyword":
+                for value in sorted(set(values)):
+                    groups.setdefault(len(value), []).append(value)
+                fallback_groups = {}
+                for kw in SHORT_COMPANY_KEYWORDS:
+                    fallback_groups.setdefault(len(kw), []).append(kw)
+                for n, kws in fallback_groups.items():
+                    if n not in groups:
+                        groups[n] = sorted(set(kws))
+            else:
+                for value in sorted(set(values)):
+                    groups.setdefault(len(value), []).append(value)
             lengths = sorted(groups)
             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
         return found
@@ -213,11 +263,25 @@ class PartyText:
             layouts, cdf = self.groups[(role, flag)]
             rows = np.flatnonzero(business == flag)
             choice[rows] = np.minimum(np.searchsorted(cdf, uniform[rows], side="right"), len(layouts) - 1)
-        stable, varying = np.asarray(account_hash, dtype=np.uint64).tolist(), np.asarray(layout_hash, dtype=np.uint64).tolist()
+        stable = np.asarray(account_hash, dtype=np.uint64).tolist()
+        varying = np.asarray(layout_hash, dtype=np.uint64).tolist()
+        rec_list = np.asarray(record_hash, dtype=np.uint64).tolist() if self.t3_groups else None
         details, tokens = [None] * count, [None] * count
         masks, mask_cdf, words = self.masks, self.mask_cdf, self.words
+        masks_by_ctx = self.masks_by_context
+        group_lines = {flag: self._group_lines[(role, flag)] for flag in (False, True)}
+        t3_probs = {flag: self.t3_prob.get((role, flag)) for flag in (False, True)}
+        t3_groups = {flag: self.t3_groups.get((role, flag)) for flag in (False, True)}
+        sender_mix = self.sender_t3_mix
+        global_plain_wrap = self.global_plain_wrap
+        has_piece_lengths = bool(self.piece_lengths)
+        bank_code_share = self.bank_code_share
+        cut_as_file = self.cut_as_file
+
         for row in range(count):
-            prefix, lines = self.groups[(role, bool(business[row]))][0][choice[row]]
+            biz = bool(business[row])
+            row_choice = choice[row]
+            prefix, base_lines = group_lines[biz][row_choice]
             country, key, state = countries[row], stable[row], varying[row] | 1
             pool = self.pool(country, key >> 40)
             text_lines, token_lines = [], []
@@ -227,24 +291,71 @@ class PartyText:
                     text_lines.append("//" + body); token_lines.append("/<separator:/>" + token[1:])
                 else:
                     text_lines.append("/" + body); token_lines.append(token)
-            code_only = (self.bank_code_share is not None and banks is not None and len(lines) == 1 and not lines[0][0]
-                         and len(lines[0][1]) == 1 and not isinstance(lines[0][1][0], str) and lines[0][1][0][0] == "chr")
-            for numbered, steps in lines:
+
+            line_entries = [(num, st, adj_mask, False) for num, st, adj_mask in base_lines]
+            t3_state = 1
+            t3_prob_arr = t3_probs[biz]
+            t3_group = t3_groups[biz]
+            if t3_group is not None and t3_prob_arr is not None:
+                p = float(t3_prob_arr[row_choice])
+                if p > 0.0:
+                    rkey = rec_list[row]
+                    if role == 1:
+                        u_rec = ((rkey * 0x9E3779B97F4A7C15) & MASK64) / float(1 << 64)
+                        has_t3 = u_rec < p
+                        t3_hash = rkey
+                    else:
+                        alpha_always, q_mixed, always_same = sender_mix[biz] if sender_mix else (0.62, 0.20, 0.15)
+                        a = min(p, alpha_always * p)
+                        rem = p - a
+                        m = min(1.0 - a, rem / q_mixed) if (rem > 0.0 and q_mixed > 0.0) else 0.0
+                        q = (rem / m) if m > 0.0 else 0.0
+                        u_acct = ((key * 0xBF58476D1CE4E5B9) & MASK64) / float(1 << 64)
+                        u_rec = ((rkey * 0x94D049BB133111EB) & MASK64) / float(1 << 64)
+                        if u_acct < a:
+                            has_t3 = True
+                            u_fix = ((key * 0xD6E8FEB86659FD93) & MASK64) / float(1 << 64)
+                            t3_hash = key if u_fix < always_same else rkey
+                        elif u_acct < a + m:
+                            has_t3 = u_rec < q
+                            t3_hash = rkey
+                        else:
+                            has_t3 = False
+                    if has_t3:
+                        t3_layouts, t3_cdf = t3_group
+                        u_pick = (((t3_hash * 0x517CC1B727220A95) & MASK64) >> 11) / float(1 << 53)
+                        t3_lines = t3_layouts[min(bisect_right(t3_cdf, u_pick), len(t3_layouts) - 1)]
+                        t3_state = ((t3_hash * 0x94D049BB133111EB) & MASK64) | 1
+                        line_entries.extend((num, st, 0, True) for num, st in t3_lines)
+
+            is_standalone = (
+                len(line_entries) == 1
+                and not line_entries[0][0]
+                and len(line_entries[0][1]) == 1
+                and not isinstance(line_entries[0][1][0], str)
+                and line_entries[0][1][0][0] == "chr"
+            )
+            code_only = is_standalone and bank_code_share is not None and banks is not None
+            is_plain_multi = global_plain_wrap and len(line_entries) >= 2 and not any(entry[0] for entry in line_entries)
+            rendered_lines = [] if is_plain_multi else None
+
+            for numbered, steps, adj_mask, is_t3 in line_entries:
                 text, tags, first, spans = "", "", True, []
                 replacements = []
-                for step in steps:
+                cur_state = t3_state if is_t3 else state
+                for step_idx, step in enumerate(steps):
                     if isinstance(step, str):
                         text += step; tags += step
                         continue
                     kind, param, tag = step
                     begin = len(text)
                     if kind in STABLE:
-                        if kind == "business" and not business[row]:
+                        if kind == "business" and not biz:
                             kind = "name"
                         values = pool[kind]
                         piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
-                        sized = self.sized(role, bool(business[row]), tag, pool, kind, values,
-                                           ((key * STABLE[kind]) & MASK64) >> 17) if self.piece_lengths else None
+                        sized = self.sized(role, biz, tag, pool, kind, values,
+                                           ((key * STABLE[kind]) & MASK64) >> 17) if has_piece_lengths else None
                         if sized is not None:
                             piece = sized
                         elif role == 0 and kind in ("business", "business_core"):
@@ -261,27 +372,39 @@ class PartyText:
                     elif kind == "country_name":
                         piece = self.country_name(country); tags += f"<country_name:{country}:en-gb>"
                     elif kind == "other_words":
-                        source = ("name" if not business[row] else "business") if first else "street"
+                        source = ("name" if not biz else "business") if first else "street"
                         values = pool[source]
                         piece = values[(((key * OTHER_WORDS) & MASK64) >> 40) % len(values)]
-                        if self.piece_lengths:
+                        if has_piece_lengths:
                             cached = "other_words:" + source in pool.get("_by_length", {})
                             words_too = values if cached else values + [word for value in values for word in value.split()]
-                            sized = self.sized(role, bool(business[row]), "other_words", pool, "other_words:" + source, words_too,
+                            sized = self.sized(role, biz, "other_words", pool, "other_words:" + source, words_too,
                                                ((key * OTHER_WORDS) & MASK64) >> 17)
                             piece = sized if sized is not None else piece
                         tags += f"<other_words:{len(piece)}>"
                     elif kind == "separator":
                         piece = param; tags += f"<separator:{param}>"
                     else:
-                        state = (state * 6364136223846793005 + 1442695040888963407) & MASK64
-                        draw = state >> 20
-                        if kind == "chr" and code_only and ((draw >> 7) % 1000003) / 1000003.0 < self.bank_code_share[role][int(prefix == "N")]:
+                        cur_state = (cur_state * 6364136223846793005 + 1442695040888963407) & MASK64
+                        draw = cur_state >> 20
+                        if kind == "chr" and code_only and ((draw >> 7) % 1000003) / 1000003.0 < bank_code_share[role][int(prefix == "N")]:
                             # In the file a text that is one bank code is the code of the party's own bank.
                             piece = str(banks[row])
                             tags += "<chr:" + "".join("9" if char.isdigit() else "A" if char.isalpha() else char for char in piece) + ">"
                         elif kind == "chr":
-                            mask = masks[min(bisect_right(mask_cdf, (draw % 1000003) / 1000003.0), len(masks) - 1)]
+                            if masks_by_ctx:
+                                if is_standalone:
+                                    ctx = "standalone"
+                                elif is_t3:
+                                    ctx = "t3_extra"
+                                elif (adj_mask >> step_idx) & 1:
+                                    ctx = "adj_street"
+                                else:
+                                    ctx = "other_body"
+                                m_list, m_cdf = masks_by_ctx.get(ctx, (masks, mask_cdf))
+                            else:
+                                m_list, m_cdf = masks, mask_cdf
+                            mask = m_list[min(bisect_right(m_cdf, (draw % 1000003) / 1000003.0), len(m_list) - 1)]
                             piece = ""
                             for char in mask:
                                 draw = (draw * 2862933555777941757 + 3037000493) & MASK64
@@ -298,8 +421,8 @@ class PartyText:
                             piece = word.upper(); tags += f"<{kind}:{word}>"
                         elif kind == "other_word":
                             piece = words[kind][draw % len(words[kind])]
-                            if self.piece_lengths:
-                                sized = self.sized(role, bool(business[row]), "other_word", pool, "other_word", words[kind], draw >> 3)
+                            if has_piece_lengths:
+                                sized = self.sized(role, biz, "other_word", pool, "other_word", words[kind], draw >> 3)
                                 piece = sized if sized is not None else piece
                             tags += f"<other_word:{len(piece)}>"
                         else:  # an account written inside the text
@@ -307,6 +430,10 @@ class PartyText:
                     text += piece
                     spans.append((begin, len(text)))
                     first = False
+                if is_t3:
+                    t3_state = cur_state
+                else:
+                    state = cur_state
                 width = NUMBERED_WRAP if numbered else WRAP
                 if replacements:
                     original, original_tags = text, tags
@@ -321,7 +448,7 @@ class PartyText:
                     def line_shape(value, pieces):
                         if len(value) <= width:
                             return int(bool(value or numbered)), ()
-                        if not self.cut_as_file:
+                        if not cut_as_file:
                             cuts = tuple(range(width, len(value), width))
                             return 1 + len(cuts), cuts
                         rows = sum(bool(value[i:i + width].strip()) for i in range(0, len(value), width))
@@ -331,7 +458,10 @@ class PartyText:
 
                     if line_shape(text, spans) != line_shape(original, original_spans):
                         text, tags, spans = original, original_tags, original_spans
-                if len(text) > width and self.cut_as_file:
+                if rendered_lines is not None:
+                    rendered_lines.append((text, tags, spans))
+                    continue
+                if len(text) > width and cut_as_file:
                     # The file cuts every `width` characters, drops the spaces at the cut, and writes a line break
                     # in TOKENS only when the cut falls inside a piece.
                     marks = "".join(f"<line_break:{cut}>" for cut in range(width, len(text), width)
@@ -350,6 +480,47 @@ class PartyText:
                     token_lines.append(numbered + tags)
                     if text or numbered:
                         text_lines.append(numbered + text)
+
+            if rendered_lines is not None:
+                body_parts, offsets, pos = [], [], 0
+                for text, _, spans in rendered_lines:
+                    if text:
+                        if body_parts:
+                            pos += 1
+                        offsets.append((pos, pos + len(text), [(a + pos, b + pos) for a, b in spans]))
+                        body_parts.append(text)
+                        pos += len(text)
+                    else:
+                        offsets.append(None)
+                body = "\n".join(body_parts)
+                for j, (_, tags, _) in enumerate(rendered_lines):
+                    if j == 0 and offsets[0] is not None and len(body) > WRAP:
+                        lo, hi, shifted = offsets[0]
+                        marks = "".join(
+                            f"<line_break:{cut}>"
+                            for cut in range(WRAP, len(body), WRAP)
+                            if lo < cut < hi and any(a < cut < b for a, b in shifted)
+                        )
+                        token_lines.append(marks + tags)
+                    else:
+                        token_lines.append(tags)
+                if len(body) > WRAP:
+                    for start in range(0, len(body), WRAP):
+                        chunk = body[start:start + WRAP]
+                        parts = chunk.split("\n")
+                        last_idx = len(parts) - 1
+                        for idx, part in enumerate(parts):
+                            if start > 0 and idx == 0:
+                                part = part.lstrip(" ")
+                            if start + WRAP < len(body) and idx == last_idx:
+                                part = part.rstrip(" ")
+                            if part:
+                                text_lines.append(part)
+                else:
+                    for text, _, _ in rendered_lines:
+                        if text:
+                            text_lines.append(text)
+
             details[row] = "\n".join(text_lines)
             tokens[row] = "\n".join(token_lines)
         return details, tokens

@@ -1,0 +1,141 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "93c2eae49d4948ff448c43ef0d3ba20d27571c19ca23639387d66654d19fa0af",
+ "uncompressed_bytes": 4538721,
+ "zip_bytes": 2201194,
+ "files": 16,
+ "limit_bytes": 5000000,
+ "built": "1 December 2026; not uploaded to the leaderboard at the time of this record",
+ "package_before": {
+  "zip_sha256": "70574dd6f92ab0d032423a6ff64743e875929df2539b95a2dedafa398bde59ef",
+  "record": "outputs/final_round_20261201/package_4/verification.json",
+  "note": "package 5 (fab4033e) was verified but not pushed"
+ },
+ "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
+ "model": "the teammate's model from PEARSEN_generator_pkg4_s3.zip (SHA-256 e364ec81465f693393f9b93bd3189c2aa04cb6a15b0acdf3a4aa5b3dcf3d4893), unchanged; scripts/package_6_tables.py without options",
+ "rules_added": [
+  "receivers by bank and customer type: the busiest receiver's own share, a long tail and a sender's return to a receiver it paid before (receiver_structure)",
+  "senders by bank and customer type: a fitted number of senders per bank (sender_structure)",
+  "the six-digit account number within the range seen for the bank's country (country_serial_lo, country_serial_hi)",
+  "party text: 2,500 layouts per side and customer type and 1,000 for a third detail line",
+  "names and places spelled with Unidecode, as in the Swift file"
+ ],
+ "cards": [
+  "reviews/final_generator_package_6_card_20261201.md",
+  "reviews/final_generator_unidecode_card_20261201.md"
+ ],
+ "results": [
+  "reviews/final_generator_package_6_20261201.md"
+ ],
+ "rows": 1000000,
+ "columns": 20,
+ "output_sha256": {
+  "2026": "e3670b9d3a12346fd034018be1d0b1b6734841ddf3751a79d0047750895e20d0",
+  "7": "ec49e6ccf200f6e8bc8229b31d5cceb1bca9925211fa3b828f26996aadcc6526",
+  "42": "f86dd43ff8d14ddae9dcf4eb962a0cee8940ba28f90c9b8e1cfa5262698024f0"
+ },
+ "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+ "local_image": "pearsen-scipy:verification-unidecode: pearsen-scipy:verification (image id sha256:2bb415e9325aa8446b2019683acb626b408b63325fb3c1caa86bc5f35ad17326) with Unidecode-1.4.0-py3-none-any.whl (SHA-256 c3c7606c27503ad8d501270406e345ddb480a7b5f38827eafe4fa82a137f0021) installed",
+ "added_with_pip": {
+  "AnyAscii": "0.3.3",
+  "Faker": "40.63.0",
+  "Geopandas": "1.2.0",
+  "Polars": "2.2.0",
+  "Pycountry": "26.2.16",
+  "Unidecode": "1.4.0"
+ },
+ "image_libraries": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1"
+ },
+ "organisers_library_list": "requirements.txt of 1 December 2026: every library the package imports has the same version in the local image; 15 libraries the package does not import differ, and Unidecode 1.4.0 is the only library in the list and not in pearsen-scipy:verification",
+ "network": "none",
+ "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+ "seconds_in_image": {
+  "2026": 49.0,
+  "7": 49.4,
+  "42": 50.0
+ },
+ "limit_seconds": 3600,
+ "entry_points": {
+  "checked": "in the judging image, network off, seed 2026, 1 December 2026",
+  "python main.py, run from another folder": {
+   "exit": 0,
+   "output_sha256": "e3670b9d3a12346fd034018be1d0b1b6734841ddf3751a79d0047750895e20d0"
+  },
+  "import main; main.__main__()": {
+   "exit": 0,
+   "output_sha256": "e3670b9d3a12346fd034018be1d0b1b6734841ddf3751a79d0047750895e20d0"
+  },
+  "import main; main.main()": {
+   "exit": 0,
+   "output_sha256": "e3670b9d3a12346fd034018be1d0b1b6734841ddf3751a79d0047750895e20d0"
+  }
+ },
+ "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0 and Unidecode 1.4.0: same output bytes for seeds 2026, 7 and 42 (93 to 94 seconds)",
+ "same_bytes_as_the_teammate_package": "with the teammate's model and AnyAscii spelling, the code of this repository writes the bytes of his package on seed 7 (SHA-256 5ad8f86518a9d3d29fbc796f756580cadc00e25f99f1d5178f21a07126f37227)",
+ "records_equal_to_a_swift_record": {
+  "swift_records_compared": 10000000,
+  "by_digest_of_20_fields": {
+   "2026": 0,
+   "7": 0,
+   "42": 0
+  },
+  "outputs": "the three outputs written in the judging image"
+ },
+ "scores_on_our_scale": {
+  "note": "100 x (1 - mean Jensen-Shannon distance) per group, weights 0.65, 0.20, 0.15; not the leaderboard's scale",
+  "package_6": {
+   "2026": 93.382,
+   "7": 93.403,
+   "42": 93.382
+  },
+  "teammate_package_as_sent": {
+   "2026": 93.388,
+   "7": 93.409,
+   "42": 93.389
+  },
+  "with_hour_tables": {
+   "2026": 93.385,
+   "7": 93.406,
+   "42": 93.385
+  },
+  "with_hour_tables_and_unidecode": {
+   "2026": 93.379,
+   "7": 93.399,
+   "42": 93.378
+  },
+  "with_hour_tables_romance_victims_and_unidecode": {
+   "2026": 93.378,
+   "7": 93.399,
+   "42": 93.378
+  },
+  "two_swift_samples": 94.32
+ },
+ "mean_distance_of_the_70_checks": {
+  "package_6": {
+   "2026": 0.0495,
+   "7": 0.0487,
+   "42": 0.0493
+  },
+  "two_swift_samples": 0.0294
+ },
+ "theil_u_mean_gap": {
+  "2026": 0.00132,
+  "7": 0.00112,
+  "42": 0.00129
+ },
+ "unit_tests": {
+  "passed": null,
+  "where": "the Mac, python -m unittest discover -s tests"
+ },
+ "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 49 entries on, 9 replaced, 15 off",
+ "accounts_seed_2026": {
+  "sender_accounts": 151321,
+  "receiver_accounts": 418961,
+  "swift_sample_sender_accounts": 150891,
+  "swift_sample_receiver_accounts": 414240
+ }
+}

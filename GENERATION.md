@@ -75,6 +75,26 @@ python scripts/build_final_zip.py package-4.pkl submission/PEARSEN_generator.zip
 python business_rule_map/package_map.py
 ```
 
+[Package 5](reviews/final_generator_package_5_20261201.md) adds romance victims by country, hour tables by the
+first bank's country and 6,000 text layouts to package 4's model:
+
+```bash
+python scripts/package_5_tables.py /path/to/source.parquet package-4.pkl package-5.pkl
+```
+
+[Package 6](reviews/final_generator_package_6_20261201.md) is the teammate's model from
+`PEARSEN_generator_pkg4_s3.zip` (built on package 4; receivers and senders by bank and customer type, account
+numbers in the range of the bank's country, a third detail line in the party text), with the code of this
+repository and the Unidecode spelling. His fitting scripts are not in this repository; the fit records inside the
+model give the cut-off and the counts. The script can also add package 5's hour tables and romance victims, which the
+package 6 results left out:
+
+```bash
+python scripts/package_6_tables.py teammate-model.pkl package-5.pkl package-6.pkl   # options: --hour-tables --romance-victims
+python scripts/build_final_zip.py package-6.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
+```
+
 `scripts/network_measures.py` measures the bank network and `scripts/rule_checks.py` each rule inside its condition.
 `scripts/score_targeted.py` scores the checks named at the second workshop; `scripts/run_package_seeds.py` writes
 one million rows per seed from a ZIP or a package folder.

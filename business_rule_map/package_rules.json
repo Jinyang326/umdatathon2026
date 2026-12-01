@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "fab4033e6a6824e16af9d4410004223364cab93026992c38777e2736bfdcc8ec",
-    "uncompressed_bytes": 4943611,
+    "sha256": "93c2eae49d4948ff448c43ef0d3ba20d27571c19ca23639387d66654d19fa0af",
+    "uncompressed_bytes": 4538721,
     "files": 16
   },
   "traced_rows": 50000,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 5,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 3,
-    "final_round_additions_on": 23,
-    "final_round_additions": 26,
+    "final_round_additions_on": 22,
+    "final_round_additions": 29,
     "reduced": 2,
     "unreached": 0
   },
@@ -528,9 +528,17 @@
         "synthetic_generator.py:popular_slots"
       ],
       "fit": "six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
+      "replaced_by": [
+        "receiver_structure"
+      ],
+      "replaced_note": "receivers drawn by bank and customer type replace the six shared numbers",
       "rule": "",
-      "status": "on",
-      "evidence": {}
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "receiver_structure"
+        ]
+      }
     },
     {
       "step": 6,
@@ -544,6 +552,46 @@
         "synthetic_generator.py:popular_slots"
       ],
       "fit": "six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
+      "replaced_by": [
+        "sender_structure"
+      ],
+      "replaced_note": "senders drawn by bank and customer type replace the six shared numbers",
+      "rule": "",
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "sender_structure"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Receivers by bank and customer type: the busiest receiver takes its own share of the bank's payments, the others follow a long tail, and a sender often goes back to a receiver it paid before",
+      "short": "Receivers by bank: busiest and long tail",
+      "tables": [
+        "receiver_structure"
+      ],
+      "calls": [
+        "synthetic_generator.py:receiver_structure_slots"
+      ],
+      "fit": "before July, three numbers per bank and customer type, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Senders by bank and customer type: each bank has a fitted number of senders, and the busy ones send most of its payments",
+      "short": "Senders by bank: fitted count",
+      "tables": [
+        "sender_structure"
+      ],
+      "calls": [
+        "synthetic_generator.py:sender_structure_slots"
+      ],
+      "fit": "before July, two numbers per bank and customer type, by a teammate (fit record in the model)",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -890,8 +938,16 @@
       ],
       "fit": "whole file",
       "rule": "",
-      "status": "on",
-      "evidence": {}
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "romance_victim_countries"
+        ],
+        "functions_not_reached": [
+          "synthetic_generator.py:romance_victim_bank"
+        ]
+      },
+      "left_out_megabytes": null
     },
     {
       "step": 5,
@@ -904,8 +960,14 @@
       "fit": "before July",
       "rule": "",
       "calls": [],
-      "status": "on",
-      "evidence": {}
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "hour_fit"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": null
     },
     {
       "step": 10,
@@ -1190,6 +1252,23 @@
     {
       "step": 13,
       "kind": "final",
+      "name": "The six-digit account number lies within the range seen for the bank's country",
+      "short": "Account numbers in the country's range",
+      "tables": [
+        "country_serial_lo",
+        "country_serial_hi"
+      ],
+      "calls": [
+        "generation_refinements.py:serial_pattern"
+      ],
+      "fit": "before July, 228 of 229 countries, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
       "name": "Every account starts with _FAKE_",
       "short": "_FAKE_ account prefix",
       "tables": [
@@ -1291,7 +1370,7 @@
     {
       "step": 13,
       "kind": "final",
-      "name": "Party text in the layouts of the file: uppercase, 6,000 layouts per party type, Faker names and places of the party's country",
+      "name": "Party text in the layouts of the file: uppercase, 2,500 layouts per side and customer type and 1,000 for a third detail line, Faker names and places of the party's country",
       "short": "Party text in the Swift layout",
       "tables": [
         "party_text"
@@ -1300,7 +1379,7 @@
         "party_text.py:render",
         "party_text.py:build_pool"
       ],
-      "fit": "whole file",
+      "fit": "before July, 3,000,000 payments, by a teammate",
       "rule": "",
       "status": "on",
       "evidence": {}

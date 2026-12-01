@@ -39,6 +39,15 @@ def probabilities(weights):
     return w / w.sum()
 
 
+def _ndtr_approx(x):
+    """Pure-NumPy normal CDF approximation (Abramowitz & Stegun 7.1.26, max error < 1.5e-7)."""
+    z = np.abs(x) * 0.7071067811865475
+    t = 1.0 / (1.0 + 0.3275911 * z)
+    poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))))
+    erfc_z = poly * np.exp(-z * z)
+    return np.where(x >= 0.0, 1.0 - 0.5 * erfc_z, 0.5 * erfc_z)
+
+
 class RaggedAlias:
     """Vectorised categorical draws with a different sparse table for each key."""
     def __init__(self, tables, fallback):
@@ -422,7 +431,7 @@ class PaymentGenerator:
             # Final round: bank pairs are stored packed and expanded here; a rule draws the pairs that are not stored.
             from bank_network import BankNetwork
             self.bank_network=BankNetwork(model,seed);model=self.bank_network.model
-        self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed)
+        self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed);self.sender_rng=np.random.default_rng(seed+88001)
         self.start=model['source_start'];self.end=1690848000  # 1 August 2023 UTC, experiment calendar.
         self.days=np.arange(self.start//86400,(self.end-1)//86400+1)
         daymass=model['weekday'][(self.days+3)%7].copy()
@@ -541,11 +550,11 @@ class PaymentGenerator:
             self.pool_bank=meta['bank'][draw];self.pool_type=meta['business'][draw]
             self.pool_residence=meta['residence'][draw];self.pool_tail_next=finite
 
-    def account_ids(self,banks,business,role,offset=0):
+    def account_ids(self,banks,business,role,offset=0,sender_ids=None):
         n=len(banks);capacity=self.slots[role,banks,business.astype(int)]
         if role==0 and 'global_sender' in self.m:
-            from population_refinements import sender_ids
-            return sender_ids(self.m,banks,business,np.arange(offset,offset+n,dtype=np.uint64),self.seed)
+            from population_refinements import sender_ids as global_sender_ids
+            return global_sender_ids(self.m,banks,business,np.arange(offset,offset+n,dtype=np.uint64),self.seed)
         if 'sender_activity' in self.m:
             from generation_refinements import NEW_SLOT
             if role==0:
@@ -553,12 +562,48 @@ class PaymentGenerator:
                 slots=self.m['sender_activity'].draw(key,self.rng)
                 slots=np.where(slots<0,NEW_SLOT+offset+np.arange(n),slots).astype(np.uint64)
             else:slots=np.uint64(NEW_SLOT)+offset+np.arange(n,dtype=np.uint64)
+        elif role==1 and 'receiver_structure' in self.m:
+            slots=self.receiver_structure_slots(banks,business,sender_ids)
+        elif role==0 and 'sender_structure' in self.m:
+            slots=self.sender_structure_slots(banks,business)
         elif role==1 and 'receiver_popularity' in self.m:
             slots=self.popular_slots(banks,business,capacity,self.m['receiver_popularity'])
         elif role==0 and 'sender_popularity' in self.m:
             slots=self.popular_slots(banks,business,capacity,self.m['sender_popularity'])
         else:slots=(self.rng.random(n)*capacity).astype(np.uint64)
         return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
+
+    def sender_structure_slots(self,banks,business):
+        """Per-(bank, type) finite size-biased LogNormal sender selection."""
+        ss=self.m['sender_structure']
+        bi=banks.astype(np.int64);ti=business.astype(np.int64)
+        K=ss['K'][bi,ti].astype(np.float64)
+        sigma=ss['sigma'][bi,ti].astype(np.float64)
+        z=self.sender_rng.standard_normal(len(banks))
+        r=np.floor(K*_ndtr_approx(z-sigma))
+        return np.clip(r,0.0,np.minimum(K-1.0,float((1<<29)-1))).astype(np.uint64)
+
+    def receiver_structure_slots(self,banks,business,sender_ids=None):
+        """Two-layer per-(bank, type) receiver selection: top-1 atom + shifted power-law tail + marginal-preserving repeat anchor."""
+        rs=self.m['receiver_structure']
+        n=len(banks);bi=banks.astype(np.int64);ti=business.astype(np.int64)
+        p1=rs['p1'][bi,ti].astype(np.float64)
+        alpha=rs['alpha'][bi,ti].astype(np.float64)
+        c1=np.exp(rs['log_c1'][bi,ti].astype(np.float64))
+        u,v=self.rng.random(n),self.rng.random(n)
+        repeat_prob=float(rs.get('repeat_prob',0.0))
+        if sender_ids is not None and repeat_prob>0.0:
+            rep=self.rng.random(n)<repeat_prob
+            n_anc=int(rs.get('repeat_anchors',1))
+            anc=self.rng.integers(0,n_anc,n,dtype=np.uint64) if n_anc>1 else np.uint64(0)
+            key=mix64(np.asarray(sender_ids,dtype=np.uint64)+bi.astype(np.uint64)*np.uint64(1000003)+ti.astype(np.uint64)*np.uint64(7919)+anc*np.uint64(2654435761)+np.uint64(self.seed+61001))
+            u_rep=(key%np.uint64(2**32)).astype(np.float64)/2**32
+            v_rep=(mix64(key+np.uint64(17))%np.uint64(2**32)).astype(np.float64)/2**32
+            u=np.where(rep,u_rep,u);v=np.where(rep,v_rep,v)
+        r_tail=np.floor(c1*np.power(np.maximum(v,1e-12),-1.0/alpha)-(c1-1.0))
+        # Ordinary slots must remain strictly below NEW_SLOT (1 << 29) and POOL_SLOT (1 << 30).
+        r_tail=np.clip(r_tail,1.0,float((1<<29)-1))
+        return np.where(u<p1,0,r_tail).astype(np.uint64)
 
     def popular_slots(self,banks,business,capacity,p):
         """Final package: a bank's receivers are a few regulars, drawn by rank, and many one-off accounts.
@@ -678,7 +723,7 @@ class PaymentGenerator:
         # A compact hour table stores uint16, but 19:00 already exceeds 65,535 seconds.
         es = dy * 86400 + hour.astype(np.int64) * 3600 + rng.integers(0, 3600, n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
-        sid=self.account_ids(ob,sb,0,offset);rid=self.account_ids(bb,rb,1,offset)
+        sid=self.account_ids(ob,sb,0,offset);rid=self.account_ids(bb,rb,1,offset,sender_ids=sid)
         self.current_pool_index=np.full(n,-1,dtype=np.int64)
         expected=m['levels'][m['bank_country'][ob]]+m['amount']['sender_factor_log10']*sb+m['amount']['receiver_factor_log10']*rb+m['bank_mu'][ob]
         frame=pd.DataFrame({'expected':expected,'rate':m['rates'][cur],'cur':np.array(m['currency_names'])[cur]})
