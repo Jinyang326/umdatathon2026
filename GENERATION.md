@@ -55,6 +55,16 @@ python scripts/build_final_zip.py package-2.pkl submission/PEARSEN_generator.zip
 python business_rule_map/package_map.py
 ```
 
+[Package 3](reviews/final_generator_package_3_20261201.md) adds the sender and receiver account numbers of a
+teammate's package to that model and then fits the short-duration curves last:
+
+```bash
+python scripts/run_package_seeds.py PACKAGE_FOLDER runs 11 12 13 14
+python scripts/fit_short_duration_curves.py /path/to/source.parquet package-3-without-curves.pkl package-3.pkl runs/output-1?.csv
+python scripts/build_final_zip.py package-3.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
+```
+
 `scripts/network_measures.py` measures the bank network and `scripts/rule_checks.py` each rule inside its condition.
 `scripts/score_targeted.py` scores the checks named at the second workshop; `scripts/run_package_seeds.py` writes
 one million rows per seed from a ZIP or a package folder.

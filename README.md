@@ -73,8 +73,8 @@ brackets). The handbook itself is not stored in this repository.
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (package 2, SHA-256 beginning `d0b2de49`, since 1 December 2026; the pitch still describes the package before,
-  `215e7f8f`). Its `main.py`
+  (package 3, SHA-256 beginning `707027cd`, since 1 December 2026; the pitch still describes package `215e7f8f`).
+  Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
   account format per bank, zero-padded account digits, the bank count by one probability, middle banks by how busy
@@ -83,6 +83,9 @@ brackets). The handbook itself is not stored in this repository.
   with its number of payments, draws the pairs with one payment by rule, cuts long lines of party text as the
   file does and writes a party that is one code as its own bank code: 0.0726 to 0.0734 on the 70 features,
   Theil's U mean gap 0.0016 to 0.0020, 44.8 seconds in the judging image, no record equal to a Swift record.
+  [Package 3](reviews/final_generator_package_3_20261201.md) adds four changes from the team (short durations by
+  number of banks, sender business name lengths, reuse of sender accounts, fitted numbers for regular receivers):
+  0.0689 to 0.0696 on the 70 features, 45 seconds in the judging image, no record equal to a Swift record.
   The [plan for the next update](reviews/final_generator_next_update_plan_20261201.md) ranks what is left; a
   [check of the six digits that end an IBAN](reviews/account_six_digit_numbers_check_20261201.md) found that the
   file does not spread them evenly. The model inside the ZIP holds the Swift

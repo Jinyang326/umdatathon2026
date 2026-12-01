@@ -99,6 +99,21 @@ def calibrate_duration(duration, pc, curves):
     return result
 
 
+def redistribute_short_durations(duration, participants, record_tags, seed, curves):
+    """Split crowded seconds across nearby ranks in the observed short-duration distribution."""
+    from synthetic_generator import mix64
+
+    for group, (generated_cdf, reference_cdf) in curves.items():
+        rows = np.flatnonzero(np.minimum(participants, 6) == group)
+        seconds = duration[rows]
+        ranks = mix64(record_tags[rows] + np.uint64(seed + 43777)) >> np.uint64(11)
+        fractions = ranks.astype(np.float64) * (1.0 / (1 << 53))
+        left, right = generated_cdf[seconds - 1], generated_cdf[seconds]
+        quantiles = np.minimum(left + (right - left) * fractions, np.nextafter(1.0, 0.0))
+        supported = right > left
+        duration[rows[supported]] = np.searchsorted(reference_cdf, quantiles[supported], side="right")
+
+
 def fit_curves(source, base):
     curves = {}
     for length in source.keys() & base.keys():

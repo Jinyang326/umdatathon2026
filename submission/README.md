@@ -4,22 +4,22 @@
 
 | | |
 |---|---|
-| SHA-256 | `d0b2de499e3dfca1d6a9c2eaf6f8f8110bc5d4aa04fc922e98431f4a4cd75ec1` |
-| Size | 4,510,331 bytes uncompressed, against a limit of 5 MB (2,135,043 bytes as a ZIP) |
+| SHA-256 | `707027cdca867c731b1003d1fe3a84c2c5f4fd90c238a4f012a33c77b8cc5e16` |
+| Size | 4,520,590 bytes uncompressed, against a limit of 5 MB (2,140,716 bytes as a ZIP) |
 | Files | 16, all in the root of the ZIP |
 | Built | 1 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `37642d2c` |
-| Run time | 44.8 seconds in the judging image, network off |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `54550e7c` |
+| Run time | 45.2 seconds in the judging image, network off |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-What changed against the package before (`215e7f8f`), each change tested on its own card before it was kept:
-every pair of first and last bank with two or more payments in the file is stored with its number of payments and
-payment type; a rule draws the pairs with one payment; the sampled route list and the new-pair step are out;
-duration curves fitted again; a long line of party text is cut as the file cuts it; a text that is one short code
-is the party's own bank code. [Release note](../reviews/final_generator_package_2_20261201.md),
+What changed against the package before (package 2, `d0b2de49`): durations of 1 to 60 seconds are spread as in the
+file, by number of banks; a sender's business name is drawn to an observed length; sender accounts are reused
+like receiver accounts; the numbers of the regular receivers are fitted. Each was run on three seeds before it
+was taken. [Release note](../reviews/final_generator_package_3_20261201.md),
+[package 2](../reviews/final_generator_package_2_20261201.md),
 [bank network results](../reviews/final_generator_bank_network_results_20261201.md),
 [party text results](../reviews/final_generator_party_text_results_20261201.md),
-[verification record](../outputs/final_round_20261201/package_2/verification.json).
+[verification record](../outputs/final_round_20261201/package_3/verification.json).
 What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
 `tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.
@@ -59,8 +59,8 @@ fit the tables from the Swift file, and a run calls none of them. Geopandas and 
 
 | Machine | Libraries | Seconds | Output |
 |---|---|---|---|
-| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0) | as published | 44.8 | SHA-256 beginning `37642d2c` |
-| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0) | | 68.6 (seed 2026) | the same bytes on seed 2026 |
+| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0) | as published | 45.2 | SHA-256 beginning `54550e7c` |
+| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0) | | 88.4 (seed 2026) | the same bytes on seed 2026 |
 
 For an earlier package (`7a9fa966`), an older Faker release (40.54.0) changed the party text of 827 of one million payments and
 nothing else. Record: [environments.json](../outputs/final_round_20261201/submitted/environments.json), made with

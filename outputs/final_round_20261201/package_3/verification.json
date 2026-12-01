@@ -1,0 +1,126 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "707027cdca867c731b1003d1fe3a84c2c5f4fd90c238a4f012a33c77b8cc5e16",
+ "uncompressed_bytes": 4520590,
+ "zip_bytes": 2140716,
+ "files": 16,
+ "limit_bytes": 5000000,
+ "built": "1 December 2026; not uploaded to the leaderboard at the time of this record",
+ "package_before": {
+  "zip_sha256": "d0b2de499e3dfca1d6a9c2eaf6f8f8110bc5d4aa04fc922e98431f4a4cd75ec1",
+  "record": "outputs/final_round_20261201/package_2/verification.json"
+ },
+ "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
+ "rules_added": [
+  "durations of 1 to 60 seconds without an anomaly label are spread as in the file, by number of banks (method by Jinyang; curves fitted by scripts/fit_short_duration_curves.py from four runs of this package without them)",
+  "a sender's business name is drawn to one of 128 observed lengths, keeping the lines and cuts of the text (by Jinyang; table in party_text.py)",
+  "sender accounts are reused like receiver accounts: table sender_popularity and two lines in synthetic_generator.py (from a teammate's package; six fitted numbers, fit script not in the repository)",
+  "receiver_popularity: six fitted numbers from the same package replace the six set by trial"
+ ],
+ "cards": [],
+ "results": [
+  "reviews/final_generator_package_3_20261201.md"
+ ],
+ "rows": 1000000,
+ "columns": 20,
+ "output_sha256": {
+  "2026": "54550e7c699750f4ecea89c71e1e267ba4a4f1e01a8563b439de3e85b8290203",
+  "7": "207667e4150d33d4b372371505389afc5f9c1a4f37ce2c408ee085bb7b256990",
+  "42": "5fe80d3a3c264eea279f613df57effb1dbb2b25ad122ceca74f70603d2889507"
+ },
+ "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+ "local_image": "pearsen-scipy:verification, image id sha256:2bb415e9325aa8446b2019683acb626b408b63325fb3c1caa86bc5f35ad17326 (the judging image with the five libraries added)",
+ "added_with_pip": {
+  "AnyAscii": "0.3.3",
+  "Faker": "40.63.0",
+  "Geopandas": "1.2.0",
+  "Polars": "2.2.0",
+  "Pycountry": "26.2.16"
+ },
+ "image_libraries": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1"
+ },
+ "libraries_read_in_the_image_on_1_december": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1",
+  "Faker": "40.63.0",
+  "Pycountry": "26.2.16",
+  "Polars": "2.2.0",
+  "Geopandas": "1.2.0"
+ },
+ "network": "none",
+ "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+ "seconds_in_image": {
+  "2026": 45.2,
+  "7": 44.3,
+  "42": 44.8
+ },
+ "limit_seconds": 3600,
+ "entry_points": {
+  "checked": "in the judging image, network off, seed 2026, 1 December 2026",
+  "python main.py, run from another folder": {
+   "exit": 0,
+   "output_sha256": "54550e7c699750f4ecea89c71e1e267ba4a4f1e01a8563b439de3e85b8290203"
+  },
+  "import main; main.__main__()": {
+   "exit": 0,
+   "output_sha256": "54550e7c699750f4ecea89c71e1e267ba4a4f1e01a8563b439de3e85b8290203"
+  },
+  "import main; main.main()": {
+   "exit": 0,
+   "output_sha256": "54550e7c699750f4ecea89c71e1e267ba4a4f1e01a8563b439de3e85b8290203"
+  }
+ },
+ "same_bytes_elsewhere": "Linux x86-64 with NumPy 2.5.3 and pandas 3.0.5 (Faker 40.63.0): same output bytes for seed 2026, 88.4 seconds",
+ "mac_outside_a_container": {
+  "libraries": "Python 3.14.0rc2, NumPy 2.3.3, pandas 2.3.2, Faker 40.54.0",
+  "seconds_seed_2026": 35.9,
+  "output_sha256_seed_2026": "5db7a1427c07bba8a516fc386d68f425a46edfb99a6118c575d0b04bcf022a02",
+  "note": "an older Faker release changes party text only"
+ },
+ "records_equal_to_a_swift_record": {
+  "swift_records_compared": 10000000,
+  "by_digest_of_20_fields": {
+   "2026": 0,
+   "7": 0,
+   "42": 0
+  },
+  "outputs": "the three outputs written in the judging image"
+ },
+ "scores_on_our_scale": {
+  "note": "100 x (1 - mean Jensen-Shannon distance) per group, weights 0.65, 0.20, 0.15; not the leaderboard's scale",
+  "package_3": {
+   "2026": 92.33,
+   "7": 92.3,
+   "42": 92.26
+  },
+  "package_before": {
+   "2026": 91.83,
+   "7": 91.81,
+   "42": 91.79
+  },
+  "two_swift_samples": 94.32
+ },
+ "mean_distance_of_the_70_checks": {
+  "package_3": {
+   "2026": 0.0689,
+   "7": 0.0696,
+   "42": 0.0692
+  },
+  "two_swift_samples": 0.0294
+ },
+ "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 46 entries on, 5 replaced, 13 off",
+ "unit_tests": "see the release note",
+ "left_out": "the currency table of the same teammate package: it adds nothing to the total and lowers the home-currency share from 93.4% to 89.5%",
+ "accounts_seed_2026": {
+  "sender_accounts": 153733,
+  "receiver_accounts": 315721,
+  "swift_sample_sender_accounts": 150891,
+  "swift_sample_receiver_accounts": 414240
+ }
+}

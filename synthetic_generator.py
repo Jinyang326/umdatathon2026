@@ -530,6 +530,8 @@ class PaymentGenerator:
             else:slots=np.uint64(NEW_SLOT)+offset+np.arange(n,dtype=np.uint64)
         elif role==1 and 'receiver_popularity' in self.m:
             slots=self.popular_slots(banks,business,capacity,self.m['receiver_popularity'])
+        elif role==0 and 'sender_popularity' in self.m:
+            slots=self.popular_slots(banks,business,capacity,self.m['sender_popularity'])
         else:slots=(self.rng.random(n)*capacity).astype(np.uint64)
         return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
 
@@ -799,6 +801,14 @@ class PaymentGenerator:
         fallback=(mix64(keys+self.seed)%1_000_000)<covered_share*1_000_000
         covered=sparse_lookup(m['pair_type_keys'],m['pair_type_values'],keys,fallback)
         ttype=np.where(pc==2,'Direct',np.where(covered,'Covered','Indirect'))
+        if 'short_duration_curves' in m:
+            from payment_fidelity import redistribute_short_durations
+
+            short = np.flatnonzero((label == '') & (dur >= 1) & (dur <= 60))
+            durations = dur[short]
+            redistribute_short_durations(durations, pc[short], record_tags[short], self.seed,
+                                         m['short_duration_curves'])
+            dur[short] = durations
         out=pd.DataFrame(dict(es=es,cur=np.asarray(m['currency_names'])[cur],amt=amt,
             ob=self.codes[ob],bb=self.codes[bb],route=route,dur=dur,
             flag=np.where(hidden.any(axis=1),'N','Y'),conv=conv,pc=pc,ttype=ttype,
