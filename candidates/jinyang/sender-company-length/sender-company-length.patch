@@ -1,0 +1,89 @@
+--- a/party_text.py
++++ b/party_text.py
+@@ -39,6 +39,8 @@
+ OTHER_WORDS = 0xD6E8FEB86659FD93
+ 
+ 
++BUSINESS_LENGTH_QUANTILES = (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 23, 23, 24, 25, 25, 26, 27, 28, 29, 31, 33, 34, 36, 38, 42, 46)
++
+ def plain_upper(text):
+     """Uppercase ASCII; Chinese characters keep a space after each syllable, as in the file (SUN  WEI )."""
+     out = []
+@@ -83,6 +85,14 @@
+                 break
+         else:
+             whole.append(company)
++    def company_lengths(values):
++        variants = sorted(set(values) | {value.split()[0] for value in values})
++        by_length = {}
++        for value in variants:
++            by_length.setdefault(len(value), []).append(value)
++        return [by_length[min(by_length, key=lambda n: (abs(n - target), n))]
++                for target in range(max(BUSINESS_LENGTH_QUANTILES) + 1)]
++
+     first, last = many(fake.first_name), many(fake.last_name)
+     city = fake.city
+     if locale in UNORDERED_CITIES:
+@@ -90,7 +100,8 @@
+         names = sorted({name for provider in fake.providers for name in getattr(provider, "cities", ()) if isinstance(name, str)})
+         picks = iter(np.random.default_rng(seed).integers(0, len(names), POOL).tolist())
+         city = lambda: names[next(picks)]
+-    return {"first_name": first, "last_name": last, "business": whole or cores or companies, "business_core": cores or whole or companies,
++    return {"business_by_length": company_lengths(whole or cores or companies),
++            "core_by_length": company_lengths(cores or whole or companies), "first_name": first, "last_name": last, "business": whole or cores or companies, "business_core": cores or whole or companies,
+             "company_keyword": keywords, "street": many(fake.street_name), "city": many(city), "post_code": many(fake.postcode),
+             "name": [a + " " + b for a, b in zip(first, last)]}
+ 
+@@ -197,6 +208,7 @@
+                          and len(lines[0][1]) == 1 and not isinstance(lines[0][1][0], str) and lines[0][1][0][0] == "chr")
+             for numbered, steps in lines:
+                 text, tags, first, spans = "", "", True, []
++                replacements = []
+                 for step in steps:
+                     if isinstance(step, str):
+                         text += step; tags += step
+@@ -208,6 +220,14 @@
+                             kind = "name"
+                         values = pool[kind]
+                         piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
++                        if role == 0 and kind in ("business", "business_core"):
++                            target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
++                            options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
++                            replacement = options[(key >> 16) % len(options)]
++                            if replacement != piece:
++                                replacements.append((len(spans), begin, len(tags), piece, replacement,
++                                                     f"<{tag}:{len(piece)}>", f"<{tag}:{len(replacement)}>"))
++                                piece = replacement
+                         tags += f"<{tag}:{country}:{len(piece)}>" if kind in ("city", "post_code") else f"<{tag}:{len(piece)}>"
+                     elif kind == "country_code":
+                         piece = country; tags += f"<country_code:{country}>"
+@@ -249,6 +269,29 @@
+                     spans.append((begin, len(text)))
+                     first = False
+                 width = NUMBERED_WRAP if numbered else WRAP
++                if replacements:
++                    original, original_tags = text, tags
++                    original_spans = spans.copy()
++                    for index, start, tag_start, old, new, old_tag, new_tag in reversed(replacements):
++                        original = original[:start] + old + original[start + len(new):]
++                        original_tags = original_tags[:tag_start] + old_tag + original_tags[tag_start + len(new_tag):]
++                        delta = len(old) - len(new)
++                        original_spans[index] = (start, start + len(old))
++                        original_spans[index + 1:] = [(a + delta, b + delta) for a, b in original_spans[index + 1:]]
++
++                    def line_shape(value, pieces):
++                        if len(value) <= width:
++                            return int(bool(value or numbered)), ()
++                        if not self.cut_as_file:
++                            cuts = tuple(range(width, len(value), width))
++                            return 1 + len(cuts), cuts
++                        rows = sum(bool(value[i:i + width].strip()) for i in range(0, len(value), width))
++                        marks = tuple(cut for cut in range(width, len(value), width)
++                                      if any(a < cut < b for a, b in pieces))
++                        return rows, marks
++
++                    if line_shape(text, spans) != line_shape(original, original_spans):
++                        text, tags, spans = original, original_tags, original_spans
+                 if len(text) > width and self.cut_as_file:
+                     # The file cuts every `width` characters, drops the spaces at the cut, and writes a line break
+                     # in TOKENS only when the cut falls inside a piece.

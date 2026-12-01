@@ -1,0 +1,89 @@
+{
+  "baseline": "Locally rebuilt 9ef760d bank network and party text rules",
+  "reference_rows": 1000000,
+  "source_rows": 10000000,
+  "candidate_zip_sha256": "8f63e3a4ffb4dbf3afa9d23e2b01dd001578a9f189065ab3cc73d2a2e9701d87",
+  "uncompressed_bytes": 4513564,
+  "local_default_run_seconds": 40.92,
+  "team_tests_passed": 14,
+  "overlap": {
+    "source_rows": 10000000,
+    "generated_rows_per_seed": 1000000,
+    "full_row_fingerprint_matches": {
+      "2026": 0
+    }
+  },
+  "default_csv_sha256": "9235c08c9923ee4fdc0f6b423020ba3c3ee8516d683d9b423c3db3adf85c3f6d",
+  "three_local_entry_points_same_output": true,
+  "judging_image_run": false,
+  "results": {
+    "7": {
+      "rows": 1000000,
+      "scores_before_and_after": [
+        91.8271454186889,
+        91.86199291722737
+      ],
+      "groups_before_and_after": {
+        "ordinary fields": [
+          0.007994790749839362,
+          0.007994790749839362
+        ],
+        "bank codes": [
+          0.23900213828203318,
+          0.23900213828203318
+        ],
+        "account text": [
+          0.033383282708320736,
+          0.033383282708320736
+        ],
+        "party text": [
+          0.07731723784743942,
+          0.0741643689320527
+        ],
+        "graph shape": [
+          0.06033422265226459,
+          0.06033422265226459
+        ],
+        "all features": [
+          0.07322859842983105,
+          0.07196745086367637
+        ]
+      },
+      "line_count_preserved_row_by_row": true
+    },
+    "42": {
+      "rows": 1000000,
+      "scores_before_and_after": [
+        91.80558485760699,
+        91.83325017413547
+      ],
+      "groups_before_and_after": {
+        "ordinary fields": [
+          0.007940988821958714,
+          0.007940988821958714
+        ],
+        "bank codes": [
+          0.23928295735071325,
+          0.23928295735071325
+        ],
+        "account text": [
+          0.033423318377968685,
+          0.033423318377968685
+        ],
+        "party text": [
+          0.07530852103510914,
+          0.07280546858729356
+        ],
+        "graph shape": [
+          0.06229382436097045,
+          0.06229382436097045
+        ],
+        "all features": [
+          0.07273210740979394,
+          0.07173088643066769
+        ]
+      },
+      "line_count_preserved_row_by_row": true
+    }
+  }
+}
