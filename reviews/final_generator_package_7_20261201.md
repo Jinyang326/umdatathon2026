@@ -53,3 +53,13 @@ in no sender text of package 7 (about half in the file). The teammate's fitting 
 repository; the fit records inside the model give the cut-off and the counts.
 
 Records: [outputs/final_round_20261201/package_7/](../outputs/final_round_20261201/package_7/).
+
+## Addendum, 2 December 2026: the upload failed; robust ZIP `803142b3`
+The leaderboard showed "failed" for `bd5a1bce` and gives teams no details; its page code says failed and timed-out
+uploads do not count. Two ways that ZIP stops, both run in the judging image with the network off:
+`ModuleNotFoundError: No module named 'unidecode'` when only the five libraries named in the case study are
+installed, and `ModuleNotFoundError: No module named 'synthetic_generator'` when `main.py` is loaded by its path from
+another folder. `803142b3` (4,576,604 bytes) falls back to AnyAscii and puts its folder on `sys.path`:
+- five libraries only, `python main.py`: exit 0, the bytes of s5 as sent (`c9411f9a`);
+- the organisers' list, loaded by path from another folder: exit 0, the bytes of package 7 (`fc43095c`);
+- 2 processor cores with 2 GB, and with 1 GB: exit 0, `fc43095c`, 53.5 seconds with 2 GB.

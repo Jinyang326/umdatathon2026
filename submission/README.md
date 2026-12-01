@@ -4,13 +4,19 @@
 
 | | |
 |---|---|
-| SHA-256 | `bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5` |
-| Size | 4,575,865 bytes uncompressed, against a limit of 5 MB (2,196,721 bytes as a ZIP) |
+| SHA-256 | `803142b37f402507c5d761df52309ab1b5483a975f9c2ab3a898aa38c1e82bad` |
+| Size | 4,576,604 bytes uncompressed, against a limit of 5 MB (2,197,027 bytes as a ZIP) |
 | Files | 16, all in the root of the ZIP |
 | Built | 1 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
 | Output | 1,000,000 rows, 20 columns; SHA-256 beginning `fc43095c` (seed 2026) |
 | Run time | 52 seconds in the judging image with Unidecode added, network off; peak memory 813 MB |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
+
+This ZIP replaces `bd5a1bce` (same tables and the same output), whose leaderboard upload of 2 December 2026 failed;
+the page gives no reason. That ZIP stops where Unidecode is not installed and where `main.py` is loaded by its path
+without its folder on `sys.path`. This one spells with AnyAscii when Unidecode is missing (the bytes of the
+teammate's s5) and puts its own folder on `sys.path`; both cases, and runs with 2 GB and 1 GB of memory, were run in
+the judging image.
 
 What changed against package 6 (`93c2eae4`): the day of a payment follows the weekday profile of the first bank's
 country; romance victims are drawn by country with their home currency; a bank's second account format is never its

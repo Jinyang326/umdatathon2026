@@ -14,7 +14,11 @@ from bisect import bisect_right
 
 import numpy as np
 import pycountry
-from unidecode import unidecode
+try:  # Unidecode is in the organisers' library list of 1 December 2026; the five libraries named in the case study have AnyAscii
+    from unidecode import unidecode
+except ImportError:
+    unidecode = None
+from anyascii import anyascii
 from faker import Faker
 from faker.config import AVAILABLE_LOCALES
 
@@ -47,10 +51,19 @@ OTHER_WORDS = 0xD6E8FEB86659FD93
 BUSINESS_LENGTH_QUANTILES = (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 23, 23, 24, 25, 25, 26, 27, 28, 29, 31, 33, 34, 36, 38, 42, 46)
 
 def plain_upper(text):
-    """Uppercase ASCII spelled with Unidecode, as in the file (IAROSLAV, NATAL'IA, SUN  WEI )."""
+    """Uppercase ASCII spelled with Unidecode, as in the file (IAROSLAV, NATAL'IA, SUN  WEI ).
+
+    Without Unidecode the text is spelled with AnyAscii, keeping a space after each Chinese syllable."""
     out = []
     for char in text:
-        out.append(" " if char in "\r\n\t" else unidecode(char))
+        if char in "\r\n\t":
+            out.append(" ")
+        elif unidecode is not None:
+            out.append(unidecode(char))
+        elif "\u3400" <= char <= "\u9fff":
+            out.append(anyascii(char) + " ")
+        else:
+            out.append(anyascii(char))
     return "".join(out).upper()
 
 

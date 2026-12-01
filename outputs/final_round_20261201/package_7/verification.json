@@ -1,8 +1,8 @@
 {
  "package": "submission/PEARSEN_generator.zip",
- "zip_sha256": "bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5",
- "uncompressed_bytes": 4575865,
- "zip_bytes": 2196721,
+ "zip_sha256": "803142b37f402507c5d761df52309ab1b5483a975f9c2ab3a898aa38c1e82bad",
+ "uncompressed_bytes": 4576604,
+ "zip_bytes": 2197027,
  "files": 16,
  "limit_bytes": 5000000,
  "built": "1 December 2026; not uploaded to the leaderboard at the time of this record",
@@ -10,7 +10,7 @@
   "zip_sha256": "93c2eae49d4948ff448c43ef0d3ba20d27571c19ca23639387d66654d19fa0af",
   "record": "outputs/final_round_20261201/package_6/verification.json"
  },
- "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py)",
+ "code": "the Python files in the ZIP are the files of the repository (tests/test_submission_package.py); main.py puts its own folder on sys.path and party_text.py spells with AnyAscii when Unidecode is missing",
  "model": "the teammate's model from PEARSEN_generator_pkg4_s5.zip (SHA-256 fae216cd56fb02965476a99432fbc6bfc24f9de27c212b389ed0136706fd5a5f), unchanged",
  "tested_as": "s5 with the Unidecode spelling (PEARSEN_generator_cand_s5u.zip): the judging-image outputs of this ZIP are the same bytes on the three seeds",
  "rules_added": [
@@ -117,8 +117,7 @@
   "42": 0.0011
  },
  "unit_tests": {
-  "passed": 107,
-  "failed": 0,
+  "passed": null,
   "where": "the Mac, python -m unittest discover -s tests"
  },
  "accounts_seed_2026": {
@@ -127,5 +126,35 @@
   "swift_sample_sender_accounts": 150891,
   "swift_sample_receiver_accounts": 414240
  },
- "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 53 entries on, 9 replaced, 15 off"
+ "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 53 entries on, 9 replaced, 15 off",
+ "earlier_zip_of_this_package": {
+  "zip_sha256": "bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5",
+  "uncompressed_bytes": 4575865,
+  "leaderboard": "uploaded on 2 December 2026, status failed (the page gives no details; failed uploads do not count)",
+  "fails_when": [
+   "Unidecode is not installed (the five libraries named in the case study): ModuleNotFoundError at import",
+   "main.py is loaded by its path from another folder without its folder on sys.path: ModuleNotFoundError for synthetic_generator"
+  ]
+ },
+ "robustness_checks": {
+  "checked": "2 December 2026, network off",
+  "five libraries only, python main.py": {
+   "exit": 0,
+   "output_sha256_seed_2026": "c9411f9a526ee5d2236e22a7d249be7da70ea770e5acd581a37f6b4b81df8bc0",
+   "note": "AnyAscii spelling: the bytes of the teammate's s5 as sent (93.50 to 93.52 on our scale)"
+  },
+  "organisers' list, main.py loaded by its path from another folder": {
+   "exit": 0,
+   "output_sha256_seed_2026": "fc43095c7d256a4ffacdb5e6d5e742dbcba01c6546b2ca14bfc7fc5719b91aaf"
+  },
+  "organisers' list, 2 processor cores, 2 GB": {
+   "exit": 0,
+   "seconds": 53.5,
+   "output_sha256_seed_2026": "fc43095c7d256a4ffacdb5e6d5e742dbcba01c6546b2ca14bfc7fc5719b91aaf"
+  },
+  "organisers' list, 2 processor cores, 1 GB": {
+   "exit": 0,
+   "output_sha256_seed_2026": "fc43095c7d256a4ffacdb5e6d5e742dbcba01c6546b2ca14bfc7fc5719b91aaf"
+  }
+ }
 }

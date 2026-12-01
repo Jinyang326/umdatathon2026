@@ -3,11 +3,17 @@ import csv
 import os
 import pickle
 import sqlite3
+import sys
 from contextlib import closing
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from synthetic_generator import COLUMNS, PaymentGenerator, rendered_select
+# The other modules sit next to this file; a caller that loads main.py by its path may not put this folder on sys.path.
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from synthetic_generator import COLUMNS, PaymentGenerator, rendered_select  # noqa: E402
 
 OUTPUT_COLUMNS = tuple(column for column in COLUMNS if column != "DISCLAIMER")
 FINAL_ROWS = 1_000_000
@@ -58,7 +64,7 @@ def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHU
 
 
 def __main__():
-    root = Path(__file__).resolve().parent
+    root = ROOT
     # This file is produced locally by the team's fit, then bundled with the source.
     with (root / "model.pkl").open("rb") as stream:
         model = pickle.load(stream)
