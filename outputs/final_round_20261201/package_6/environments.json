@@ -1,0 +1,260 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "93c2eae49d4948ff448c43ef0d3ba20d27571c19ca23639387d66654d19fa0af",
+ "date": "2026-12-01",
+ "how": "scripts/package_run_report.py compare and called on the unpacked ZIP; library check in the judging image and a full run in the cloud listing the modules loaded",
+ "libraries_the_package_imports_when_it_runs": [
+  "numpy",
+  "pandas",
+  "scipy",
+  "unidecode",
+  "faker",
+  "pycountry"
+ ],
+ "libraries_note": "Unidecode in place of AnyAscii (package 4 and earlier); every one of the six has the same version in the organisers' library list of 1 December 2026 and in the local judging image",
+ "judging_image": {
+  "image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+  "local_build": "pearsen-scipy:verification-unidecode (the five added libraries and Unidecode 1.4.0)",
+  "network": "none",
+  "faker_unidecode_pycountry_available": true,
+  "duckdb_available": false,
+  "seconds_seed_2026": 49.0,
+  "output_sha256_seed_2026": "e3670b9d3a12346fd034018be1d0b1b6734841ddf3751a79d0047750895e20d0"
+ },
+ "linux_x86_64": {
+  "libraries": {
+   "Python": "3.13.18",
+   "NumPy": "2.5.3",
+   "pandas": "3.0.5",
+   "Faker": "40.63.0",
+   "SciPy": "1.18.1",
+   "Unidecode": "1.4.0"
+  },
+  "seconds": {
+   "2026": 93.0,
+   "7": 94.0,
+   "42": 94.1
+  },
+  "output_sha256": {
+   "2026": "e3670b9d3a12346fd034018be1d0b1b6734841ddf3751a79d0047750895e20d0",
+   "7": "ec49e6ccf200f6e8bc8229b31d5cceb1bca9925211fa3b828f26996aadcc6526",
+   "42": "f86dd43ff8d14ddae9dcf4eb962a0cee8940ba28f90c9b8e1cfa5262698024f0"
+  },
+  "same_bytes_as_the_judging_image": [
+   "2026",
+   "7",
+   "42"
+  ]
+ },
+ "code_called_when_the_package_runs": {
+  "code_bytes": 266473,
+  "bytes_in_functions_never_called": 152445,
+  "share_never_called": 0.5721,
+  "files": {
+   "additive_fidelity.py": {
+    "bytes": 10793,
+    "bytes_in_functions_never_called": 9854,
+    "functions_never_called": [
+     "fit_timing",
+     "duration",
+     "fit_event_routing",
+     "scam_receiver",
+     "stable_amount_offsets",
+     "fit_additive",
+     "fit_bounded"
+    ]
+   },
+   "bank_network.py": {
+    "bytes": 7944,
+    "bytes_in_functions_never_called": 1791,
+    "functions_never_called": [
+     "_short",
+     "pack"
+    ]
+   },
+   "endpoint_novelty.py": {
+    "bytes": 4252,
+    "bytes_in_functions_never_called": 3126,
+    "functions_never_called": [
+     "__init__",
+     "replace"
+    ]
+   },
+   "generation_refinements.py": {
+    "bytes": 25748,
+    "bytes_in_functions_never_called": 12432,
+    "functions_never_called": [
+     "fit_frequency_moments",
+     "activity_sampler",
+     "receiver_slots",
+     "calibrate_preference",
+     "fit_refinements",
+     "fit_account_formats"
+    ]
+   },
+   "main.py": {
+    "bytes": 3053,
+    "bytes_in_functions_never_called": 0,
+    "functions_never_called": []
+   },
+   "notebook_support.py": {
+    "bytes": 25579,
+    "bytes_in_functions_never_called": 23732,
+    "functions_never_called": [
+     "source_csv",
+     "fingerprint",
+     "connect_source",
+     "exact_cdf_distance",
+     "explained",
+     "fit_amounts",
+     "infer_rates",
+     "one_digit_share",
+     "evaluate_amounts",
+     "json_value",
+     "export_amount_results",
+     "ledger_row",
+     "export_ledger",
+     "final_round_result"
+    ]
+   },
+   "party_city_fidelity.py": {
+    "bytes": 6918,
+    "bytes_in_functions_never_called": 6438,
+    "functions_never_called": [
+     "fit_party_layout",
+     "city_strings",
+     "decorate_cities",
+     "unexplained_overlong_lines"
+    ]
+   },
+   "party_text.py": {
+    "bytes": 29901,
+    "bytes_in_functions_never_called": 652,
+    "functions_never_called": [
+     "line_shape"
+    ]
+   },
+   "payment_fidelity.py": {
+    "bytes": 20877,
+    "bytes_in_functions_never_called": 14364,
+    "functions_never_called": [
+     "currency_counts",
+     "fit_currency",
+     "route_currency",
+     "duration_quantiles",
+     "fit_curves",
+     "fit_day_rates",
+     "fit_amounts",
+     "fit_text",
+     "fit_event_gaps",
+     "fit_network",
+     "refine_receiver",
+     "calendar_weights",
+     "fit_fidelity"
+    ]
+   },
+   "romance_first_payment.py": {
+    "bytes": 1360,
+    "bytes_in_functions_never_called": 986,
+    "functions_never_called": [
+     "fit_v10"
+    ]
+   },
+   "route_refinements.py": {
+    "bytes": 9370,
+    "bytes_in_functions_never_called": 8007,
+    "functions_never_called": [
+     "prepare_routes",
+     "route_evidence",
+     "account_evidence",
+     "receiver_affiliations",
+     "is_iban_template",
+     "fit_route_candidate"
+    ]
+   },
+   "synthetic_generator.py": {
+    "bytes": 95960,
+    "bytes_in_functions_never_called": 52517,
+    "functions_never_called": [
+     "sql_literal",
+     "__init__",
+     "grouped_alias",
+     "_frame",
+     "prepare_source",
+     "fit_model",
+     "save_model",
+     "popular_slots",
+     "romance_victim_bank",
+     "wrapped",
+     "optional",
+     "generate_dataset",
+     "generated_files",
+     "conversion_errors",
+     "duplicate_group_errors",
+     "validate_dataset",
+     "extra_diagnostics"
+    ]
+   },
+   "three_bank_routes.py": {
+    "bytes": 5635,
+    "bytes_in_functions_never_called": 5360,
+    "functions_never_called": [
+     "__init__",
+     "lookup",
+     "draw",
+     "route_keys",
+     "fit_three_bank_routes",
+     "draw_three_bank_routes"
+    ]
+   },
+   "two_bank_currency.py": {
+    "bytes": 4207,
+    "bytes_in_functions_never_called": 3960,
+    "functions_never_called": [
+     "bank_index",
+     "fit_two_bank_currency",
+     "draw_two_bank_currency"
+    ]
+   },
+   "weekly_targets_and_scam_routes.py": {
+    "bytes": 14876,
+    "bytes_in_functions_never_called": 9226,
+    "functions_never_called": [
+     "fit_weeks",
+     "fit_top_receivers",
+     "fit_scam_routes",
+     "sender_ranks",
+     "stratified_sender_draws",
+     "fit_v8"
+    ]
+   }
+  },
+  "run": "__main__(), one million rows, the Mac"
+ },
+ "older_faker_release": {
+  "compared": "the Mac output (Faker 40.54.0) against the judging image output (Faker 40.63.0), row by row, seed 2026",
+  "rows": 1000000,
+  "rows_that_differ": 787,
+  "rows_that_differ_by_column": {
+   "ORDERING_DETAILS": 258,
+   "ORDERING_TOKENS": 236,
+   "BENEFICIARY_DETAILS": 529,
+   "BENEFICIARY_TOKENS": 495
+  },
+  "rows_that_differ_in_other_columns": 0,
+  "how": "scripts/package_run_report.py compare, 1 December 2026; every differing row differs in party text columns only"
+ },
+ "mac": {
+  "machine": "Apple M4 laptop, run outside a container",
+  "libraries": {
+   "Python": "3.14.0rc2",
+   "NumPy": "2.3.3",
+   "pandas": "2.3.2",
+   "Faker": "40.54.0",
+   "Unidecode": "1.4.0",
+   "Pycountry": "26.2.16"
+  },
+  "seconds_seed_2026": 42.2,
+  "output_sha256_seed_2026": "2ec5298a6008be14833df29d22a90c66bb7295694ac5b19619d77abae623c4e0"
+ }
+}

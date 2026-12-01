@@ -86,9 +86,12 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 ## Final pitch of 1 December 2026 (submitted package)
 
 `finale.py` builds 12 slides and two backup slides on the package in [`submission/`](../../submission/README.md)
-(package 4, SHA-256 beginning `70574dd6`). Every number is read from a result file and the build stops if the files
-disagree. Records of this package are in `outputs/final_round_20261201/package_4/`, with the same file names as the
-records of package 3 listed below; package 3 keeps its records in `outputs/final_round_20261201/package_3/`, the
+(package 6, SHA-256 beginning `93c2eae4`). Every number is read from a result file and the build stops if the files
+disagree. Records of this package are in `outputs/final_round_20261201/package_6/`, with the same file names as the
+records of package 3 listed below (`environments.json` adds the Unidecode check; `bank_network_fit.json` adds the
+fitted receiver and sender structure, read on slide 7; the rows of the preliminary-round generator in
+`format_checks.json` and `route_and_formats.json`, and `new_pairs_expected.json`, are carried over from package 4);
+package 4 keeps its records in `outputs/final_round_20261201/package_4/`, package 3 in `outputs/final_round_20261201/package_3/`, the
 first package of 1 December (`215e7f8f`) in `outputs/final_round_20261201/submitted/`, and earlier models and
 packages theirs in `outputs/final_round_20261130/`.
 
@@ -96,7 +99,7 @@ packages theirs in `outputs/final_round_20261130/`.
 |---|---|
 | 3 Bank codes and accounts, 4 Party text | `package_3/format_checks.json` (`scripts/format_checks.py`, 300,000 records per file), `package_3/account_formats.json` (`scripts/account_layout_check.py`) and `package_3/route_and_formats.json` (`scripts/route_and_format_check.py`, the bank's main account format); slide 4 also `bank_network/party_text_rules_fit.json` (texts of one short code) and `package_3/text_lines.json` (lines per text, in the notes) |
 | 5 Routing | `package_3/route_and_formats.json` (bank count, whole Swift file), `package_3/targeted.json` and `previous/targeted.json` (`scripts/score_targeted.py`: Theil's U of the bank count, middle places), `outputs/final_round_20261128/recovery_pair_occupancy.json` and `outputs/final/results_ledger.json` (payments on known bank pairs, no error), `package_3/bank_network_fit.json` (pairs with a payment on three or more banks, none with both types) |
-| 7 Senders and receivers | `outputs/final_round_20261130/{v10,v12-exposure}-*.json` and `package_3/evaluator-*.json` (`scripts/evaluate_final_generator.py`, three seeds), `package_3/main-2026.json` for account counts, `package_3/bank_network_fit.json` for the shares of regular receivers and senders |
+| 7 Senders and receivers | `outputs/final_round_20261130/{v10,v12-exposure}-*.json` and `package_3/evaluator-*.json` (`scripts/evaluate_final_generator.py`, three seeds), `package_3/main-2026.json` for account counts, `package_3/bank_network_fit.json` for the shares of regular receivers and senders (package 6: the median share of the busiest receiver and the share of payments back to an earlier receiver) |
 | 8 New bank pairs | `package_3/new_pairs_by_route_length.json` (`scripts/new_pairs_by_route_length.py`, three seeds; new pair: first and last bank with no payment before July, at any route length), `package_3/new_pairs_expected.json` (whole file: share observed, share expected if the day is independent of the pair) and `package_3/bank_network_fit.json` (stored pairs and pairs drawn by rule) |
 | 9 Size limit | `package_3/model_budget.json` (`scripts/model_budget.py`), `package_3/bank_network_fit.json` (bytes of the packed pairs and of the tables they replace) and `package_3/evaluator-*.json`; sizes of the tables left out from `submitted/model_budget.json` |
 | 1 Opening, 10 Scores, 11 What remains | `outputs/final_round_20261130/aligned/step0-packaged-clock-corrected-2026.json` and `package_3/main-*.json` (`scripts/score_like_leaderboard.py`); 10 also `package_3/verification.json` (the weighted score); 11 also `package_3/targeted.json` and `package_3/text_lines.json` |

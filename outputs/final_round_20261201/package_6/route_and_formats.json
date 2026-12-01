@@ -91,5 +91,36 @@
    "21": 3.513035925475999e-09,
    "22": 1.2918047478302212e-09
   }
- }
+ },
+ "Earlier package": {
+  "bank_count": {
+   "payments": 1000000,
+   "share_by_bank_count": {
+    "2": 0.631533,
+    "3": 0.232752,
+    "4": 0.086073,
+    "5": 0.031721,
+    "6": 0.011265,
+    "7": 0.004285,
+    "8": 0.001342,
+    "9": 0.000663,
+    "10": 0.000201,
+    "11": 8.3e-05,
+    "12": 3.2e-05,
+    "13": 2.2e-05,
+    "14": 2.8e-05
+   },
+   "mean_bank_count": 2.582492
+  },
+  "account_formats": {
+   "banks": 8564,
+   "banks_with_one_format": 3539,
+   "share_of_banks_with_one_format": 0.4132414759458197,
+   "account_places": 2000000,
+   "share_of_account_places_in_the_bank_main_format": 0.7726515,
+   "banks_whose_main_format_is_iban": 0,
+   "banks_whose_main_format_is_masked": 8564
+  }
+ },
+ "note": "'Earlier package' is copied from package_4/route_and_formats.json: the preliminary-round generator cut to 5 MB"
 }

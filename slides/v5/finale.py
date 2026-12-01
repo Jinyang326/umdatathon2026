@@ -50,7 +50,7 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
-PACKAGE = NEW / "package_4"     # the package the slides describe
+PACKAGE = NEW / "package_6"     # the package the slides describe
 FIRST = NEW / "submitted"       # the first package of 1 December 2026, kept for comparison
 OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
 ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
@@ -193,7 +193,7 @@ def opening():
     slide = frame("UMDAC Datathon 2026 · Swift final round", "Reconstructing a cross-border payment generator")
     first, now = family(BEFORE, "all features"), family(AFTER[2026], "all features")
     floor = family(AFTER[2026], "all features", "two_swift_samples")
-    assert 7.5 < first / now < 8
+    assert 9 < first / now < 9.5
     top_receiver = measure("submitted", "receiver_top_one", "reference") * 100
     opening_amount = ROMANCE["2026"]["july"]["source"]["median_usd"]
     text(slide, LEFT, TOP + .2, 11.3,
@@ -213,7 +213,7 @@ def opening():
     footer(slide, "Team PEARSEN · Wei Min, Jinyang and Wee Ming · Swift final-round case study, 28 November 2026")
     notes(slide, "0:00 to 0:40. Three findings carry the generator. The columns have fixed layouts. We build the route "
           "first, because the currency, the payment type and the duration follow from it. Customers repeat: a bank's busiest receiver "
-          f"takes about {top_receiver:.0f}% of its payments. Built in that order, the generator is nearly eight times closer "
+          f"takes about {top_receiver:.0f}% of its payments. Built in that order, the generator is about nine times closer "
           "to the file than our preliminary-round generator cut to 5 MB.")
 
 
@@ -226,7 +226,7 @@ def payment():
     listed = [[e for step in block["steps"] for e in RULES["entries"] if e["step"] == step and shown(e)] for block in RULES["blocks"]]
     assert [e["short"] for items in listed for e in items if e["status"] == "replaced"] == ["Weekly totals near round targets"]
     most = max(len(items) for items in listed)
-    gap, step_h = .30, (.168 if most <= 10 else .152)
+    gap, step_h = .30, (.168 if most <= 10 else .152 if most <= 11 else .140)
     heights = [.46 + step_h * max(len(items) for items in listed[r * 3:r * 3 + 3]) for r in (0, 1)]
     rows_y = (TOP, TOP + heights[0] + .10)
     width = (RIGHT - LEFT - 2 * gap) / 3
@@ -238,7 +238,7 @@ def payment():
         if c < 2:
             line(slide, x + width + .04, y + .26, x + width + gap - .04, y + .26, ACCENT, 2, arrow=True)
         items = listed[i]
-        assert len(items) <= 11, block["name"]
+        assert len(items) <= 12, block["name"]
         for k, e in enumerate(items):
             yy = y + .40 + k * step_h
             if e["status"] == "replaced":
@@ -351,9 +351,9 @@ def party_text():
           "characters after an account line, or as numbered lines, exactly the MT103 customer fields. The token column is "
           "the recipe for the text, and a text that is one short code is always the party's own bank code. Our "
           "preliminary-round generator wrote mixed case, one field per line. The package now cuts the text where the file "
-          f"does: the longest line has exactly 35 characters in {now[cut]:.0f}% of records against {swift[cut]:.0f}%. Texts of "
-          f"five lines are still too few: {LINES['Submitted package']['ORDERING_DETAILS']['5']:.1f}% of sender texts against "
-          f"{LINES['Swift file']['ORDERING_DETAILS']['5']:.1f}% in the file.")
+          f"does: the longest line has exactly 35 characters in {now[cut]:.0f}% of records against {swift[cut]:.0f}%. A third "
+          f"detail line brings texts of five lines to {LINES['Submitted package']['ORDERING_DETAILS']['5']:.1f}% of sender texts, "
+          f"against {LINES['Swift file']['ORDERING_DETAILS']['5']:.1f}% in the file. Names are spelled with Unidecode, as in the file.")
 
 
 def routing():
@@ -448,7 +448,7 @@ def romance():
 
 
 def receivers():
-    slide = frame("Business rule · Senders and receivers", "Banks send a large share of their payments to a few regular receivers")
+    slide = frame("Business rule · Senders and receivers", "Each bank has its own busiest receiver, and senders return to past payees")
     chart = [("Swift sample", measure("submitted", "receiver_top_one", "reference"), BLUE),
              ("Preliminary generator, 761 MB", measure("full", "receiver_top_one"), GREY),
              ("Preliminary generator, 5 MB", measure("earlier", "receiver_top_one"), GREY),
@@ -464,30 +464,32 @@ def receivers():
     table(slide, LEFT, TOP + 3.70, (3.0, 1.7, 1.7), [("File", "Sender accounts", "Receiver accounts")]
           + [(k, f"{v['distinct_sacct']:,}", f"{v['distinct_racct']:,}") for k, v in counts], size=12, height=.33)
     x = LEFT + 7.0
-    receiver, sender = NETWORK["receiver_popularity"]["q"], NETWORK["sender_popularity"]["q"]
+    fit, repeat = NETWORK["receiver_structure"]["fit"], NETWORK["receiver_structure"]["repeat_prob"]
     text(slide, x, TOP + .02, 5.1, "How the generator draws them", 16, INK, True)
     text(slide, x, TOP + .45, 5.1,
-         f"{receiver:.0%} of a bank's payments go to a few regular receivers chosen by rank, and the other {1 - receiver:.0%} "
-         f"spread over the bank's accounts. Senders are drawn the same way: {sender:.0%} of a bank's payments come from "
-         "its regular senders.", 14, max_h=1.25)
-    chip(slide, x, TOP + 1.85, "reading")
-    text(slide, x, TOP + 2.25, 5.1,
+         "For each bank and customer type, the busiest receiver takes its own share of the bank's payments "
+         f"(median {fit['p1_median_n20']:.0%} where a bank has 20 or more receivers) and the others follow a long tail. "
+         f"A sender goes back to a receiver it paid before in {repeat:.0%} of payments. Each bank has a fitted number of senders.",
+         14, max_h=1.55)
+    chip(slide, x, TOP + 2.10, "reading")
+    text(slide, x, TOP + 2.50, 5.1,
          "Payroll, suppliers and family support send money to the same accounts again and again.", 14, ACCENT, True)
-    text(slide, x, TOP + 3.10, 5.1, "Limits", 14, INK, True)
+    text(slide, x, TOP + 3.25, 5.1, "Limits", 14, INK, True)
     swift_accounts, now_accounts = counts[0][1]["distinct_racct"], counts[2][1]["distinct_racct"]
-    assert now_accounts < .9 * swift_accounts
-    text(slide, x, TOP + 3.45, 5.1,
-         f"Six numbers per side are fitted against the account checks. The fit leaves too few receiver accounts, and repeat "
-         f"payments to the same payee are still too rare: {pct(measure('submitted', 'sender_payee_repeat_share') * 100)} of payments "
-         f"against {pct(measure('submitted', 'sender_payee_repeat_share', 'reference') * 100)} in a Swift sample of the same size.", 13, max_h=1.3)
+    swift_senders, now_senders = counts[0][1]["distinct_sacct"], counts[2][1]["distinct_sacct"]
+    assert abs(now_accounts / swift_accounts - 1) < .02 and abs(now_senders / swift_senders - 1) < .02
+    text(slide, x, TOP + 3.60, 5.1,
+         f"Fitted on payments before July. Repeat payments to the same payee are still a little rare: "
+         f"{pct(measure('submitted', 'sender_payee_repeat_share') * 100)} of payments against "
+         f"{pct(measure('submitted', 'sender_payee_repeat_share', 'reference') * 100)} in a Swift sample of the same size.", 13, max_h=1.15)
     footer(slide, "Busiest receiver: unlabelled July payments, weighted by payments, median of three seeds. Account counts: seed 2026.")
     shares = [v * 100 for _, v, _ in chart]
     notes(slide, f"5:20 to 6:10. Cut to 5 MB, our preliminary-round generator gave almost every payment a new receiver account, so a bank's busiest "
-          f"receiver got {shares[2]:.0f}% of its payments against {shares[0]:.0f}% in a Swift sample. Now {receiver:.0%} of a bank's "
-          f"payments go to regular receivers drawn by rank, and senders are drawn the same way, which brings the busiest "
-          f"receiver's share to {shares[3]:.0f}% and the number of sender accounts close to the sample's. The fit leaves too few "
-          f"receiver accounts, {now_accounts:,} against {swift_accounts:,}, and repeat payments between the same two accounts are "
-          "still too rare.")
+          f"receiver got {shares[2]:.0f}% of its payments against {shares[0]:.0f}% in a Swift sample. Now each bank and customer type "
+          f"has its own busiest receiver and a long tail behind it, and a sender goes back to a receiver it paid before in {repeat:.0%} "
+          f"of payments. The busiest receiver's share is {shares[3]:.0f}%, and the package writes {now_senders:,} sender and "
+          f"{now_accounts:,} receiver accounts, against {swift_senders:,} and {swift_accounts:,} in the sample. Repeat payments "
+          "between the same two accounts are still a little rare.")
 
 
 def novel(name, key):
@@ -579,7 +581,7 @@ def budget():
          f"and currencies of two-bank payments ({mb['two_bank_currency_tables']:.0f}\u00a0MB).", 14, max_h=1.0)
     corridor = measure("full", "corridor", "jensen_shannon"), measure("submitted", "corridor", "jensen_shannon")
     banks = AFTER[2026]["counts"]
-    assert abs(corridor[0] - corridor[1]) < .0005 and banks["generated"]["distinct_ob"] > .99 * banks["swift_sample"]["distinct_ob"]
+    assert f"{corridor[0]:.3f}" == f"{corridor[1]:.3f}" and banks["generated"]["distinct_ob"] > .99 * banks["swift_sample"]["distinct_ob"]
     text(slide, x, TOP + 3.74, 4.5,
          f"The cut no longer shows in the routes: the package uses {banks['generated']['distinct_ob']:,} sending banks, against "
          f"{banks['swift_sample']['distinct_ob']:,} in a Swift sample, and country corridors are at {corridor[1]:.3f} in "
@@ -597,7 +599,7 @@ def budget():
 
 
 def evaluation():
-    slide = frame("Scores", "Scored on every column, our package is nearly eight times closer to the file")
+    slide = frame("Scores", "Scored on every column, our package is about nine times closer to the file")
     fams = ["ordinary fields", "bank codes", "account text", "party text", "graph shape", "all features"]
     labels = ["Ordinary fields (14)", "Bank codes (8)", "Account text (10)", "Party text (28)", "Graph shape (10)", "All 70 features"]
     floor = [family(BEFORE, f, "two_swift_samples") for f in fams]
@@ -622,7 +624,7 @@ def evaluation():
     text(slide, x, TOP + 3.20, 4.3,
          "Swift weights feature distributions 65%, graph properties 20% and text 15%. Its metrics and bins are not "
          f"published; these 70 checks are ours. With those weights and 100 for no distance, the package scores "
-         f"{ours['package_4']['2026']:.1f} and two Swift samples {ours['two_swift_samples']:.1f}.", 13, ACCENT, True, max_h=1.75)
+         f"{ours['package_6']['2026']:.1f} and two Swift samples {ours['two_swift_samples']:.1f}.", 13, ACCENT, True, max_h=1.75)
     footer(slide, "One million payments, seed 2026. Bank codes: two Swift samples share few whole routes, so their own distance is high. Weights: Swift (2026), workshop 2.")
     notes(slide, "7:45 to 8:50. 70 checks over all 20 columns, with the leaderboard's two measures: Jensen-Shannon "
           f"distance and Theil's U. Our preliminary-round generator, cut to 5 MB, scored {before[-1]:.2f}; the submitted package {after[-1]:.2f}, against "
@@ -644,31 +646,31 @@ def verification():
                         f"{linux['libraries']['pandas']}. An older Faker release changes names in "
                         f"{ENVIRONMENTS['older_faker_release']['rows_that_differ']:,} of one million payments, nothing else."),
     ], y=TOP, h=3.2, head=17, body=14)
-    assert ENVIRONMENTS["libraries_the_package_imports_when_it_runs"] == ["numpy", "pandas", "scipy", "anyascii", "faker", "pycountry"]
-    assert ENVIRONMENTS["judging_image"]["faker_anyascii_pycountry_available"]
+    assert ENVIRONMENTS["libraries_the_package_imports_when_it_runs"] == ["numpy", "pandas", "scipy", "unidecode", "faker", "pycountry"]
+    assert ENVIRONMENTS["judging_image"]["faker_unidecode_pycountry_available"]
     text(slide, LEFT, TOP + 3.50, RIGHT - LEFT,
-         f"Loads NumPy, pandas, SciPy, AnyAscii, Faker and Pycountry, all in the judging image. {VERIFY['unit_tests']['passed']} unit tests pass.", 15)
+         f"Loads NumPy, pandas, SciPy, Unidecode, Faker and Pycountry, all in the organisers' library list. {VERIFY['unit_tests']['passed']} unit tests pass.", 15)
     footer(slide, "Run on a laptop with 4 processor cores and 5 GB given to the container. Seeds 2026, 7 and 42.")
     notes(slide, "Backup for questions. Size, run time, repeated records and output, each measured on the "
-          "package we submit, in the published image with its five added libraries and no network. The package loads "
-          "NumPy, pandas, SciPy, AnyAscii, Faker and Pycountry, all in that image.")
+          "package we submit, in the published image with its added libraries and no network. The package loads "
+          "NumPy, pandas, SciPy, Unidecode, Faker and Pycountry, all in the organisers' list of 1 December.")
 
 
 def remaining():
-    slide = frame("What remains", "The largest gaps left are party text, receiver accounts and whole routes")
+    slide = frame("What remains", "The largest gaps left are party text, whole routes and receiver accounts by bank")
     js = AFTER[2026]["jensen_shannon_distance"]
     counts = AFTER[2026]["counts"]
-    swift_top, now_top = measure("submitted", "receiver_top_one", "reference"), measure("submitted", "receiver_top_one")
     five = {name: LINES[name]["ORDERING_DETAILS"]["5"] for name in ("Swift file", "Submitted package")}
-    assert five["Submitted package"] < .7 * five["Swift file"]
+    assert abs(five["Submitted package"] - five["Swift file"]) < 1.5   # a third detail line in package 6
     for end_bank in ("ORDERING_BIC8", "BENEFICIARY_BIC8"):
         assert js[end_bank]["generated"] - js[end_bank]["two_swift_samples"] < .003
-    picks = [("ORDERING_TOKENS, characters", "Characters of ORDERING_TOKENS",
-              f"Texts of five lines are too few: {pct(five['Submitted package'])} of sender texts, {pct(five['Swift file'])} in the file"),
-             ("share of a bank's payments to its busiest receiver", "Busiest receiver's share, by bank",
-              f"Right on average ({pct(100 * now_top, 0)} against {pct(100 * swift_top, 0)}), not bank by bank"),
-             ("senders per receiver account", "Senders per receiver account",
-              f"{counts['generated']['distinct_racct']:,} receiver accounts, {counts['swift_sample']['distinct_racct']:,} in a Swift sample"),
+    busiest = js["share of a bank's payments to its busiest receiver"]
+    assert busiest["generated"] < busiest["two_swift_samples"] + .01   # receivers by bank in package 6
+    picks = [("ORDERING_DETAILS, uppercase letters", "Uppercase letters of ORDERING_DETAILS",
+              "Seven countries lack Arabic-script names: half of their sender texts carry @ in the file, none of ours"),
+             ("receiver accounts per receiving bank", "Receiver accounts per bank",
+              f"{counts['generated']['distinct_racct']:,} in all against {counts['swift_sample']['distinct_racct']:,} in a Swift sample; the spread over banks differs"),
+             ("USD_AMOUNT, cents", "Cents of USD_AMOUNT", "The largest gap among the 14 ordinary fields"),
              ("BIC8_PATH", "Whole route (BIC8_PATH)", "First and last bank each match; their combination with the middle banks does not")]
     other = TARGETED["jensen_shannon_distance"]["length of other account formats, beneficiary"]
     assert other["generated"] < .03   # short formats are written as they stand (0.10 in package 3)
@@ -686,17 +688,18 @@ def remaining():
     anomaly = AFTER[2026]["theil_u_gap"]["ANOMALY_TYPE given CURRENCY_CODE"]
     assert anomaly["gap"] == max(g["gap"] for g in AFTER[2026]["theil_u_gap"].values())
     text(slide, LEFT, end + .70, RIGHT - LEFT, [
-        f"Receivers: the reuse formula, fitted on seven account checks, still writes too few receiver accounts; next is a formula by size of bank. "
-        f"{(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f}\u00a0MB of the 5\u00a0MB are still free.",
-        "Party text: the lengths of addresses by country, for the missing texts of five lines.",
-        f"Scams: the anomaly type given the currency, now the largest Theil's U gap ({anomaly['gap']:.3f}; two Swift samples {anomaly['gap_two_swift_samples']:.3f}).",
+        "Party text: Arabic-script names for the United Arab Emirates, Bahrain, Egypt, Jordan, Libya, Syria and Yemen; "
+        f"Faker writes English names for their locales. {(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f}\u00a0MB of the 5\u00a0MB are still free.",
+        f"Scams: the anomaly type given the currency, the largest Theil's U gap ({anomaly['gap']:.3f}; two Swift samples {anomaly['gap_two_swift_samples']:.3f}).",
+        "Hours: tables by the first bank's country lower Theil's U, but cost on the hour of the week; both need to improve together.",
     ], 14, gap=6, max_h=BOT - end - .70)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
                   "which share few whole routes.")
-    notes(slide, "8:50 to 9:45. Party text: name lengths are fitted for all countries together, and texts of five lines are too "
-          "few. Receivers: the busiest receiver takes the right share on average but not bank by bank, and the fit leaves too "
-          "few receiver accounts. Whole routes: the first and the last bank each match the file, their combination with the "
-          "middle banks does not yet. Account text is now at the floor of the 70 checks; the length of the formats that are "
+    notes(slide, "8:50 to 9:45. Party text: about half of the sender texts of banks in seven Arabic-speaking countries carry "
+          "the at sign that Unidecode writes for an Arabic letter, and none of ours do, because Faker writes English names for "
+          "those locales. Receivers: the totals and the busiest receiver now match the sample; the spread of receiver accounts "
+          "over banks does not yet. Whole routes: the first and the last bank each match the file, their combination with the "
+          "middle banks does not yet. Account text is at the floor of the 70 checks; the length of the formats that are "
           f"not IBANs is at {other['generated']:.3f} against {other['two_swift_samples']:.3f}. Close with the three next steps, then take questions.")
 
 
@@ -715,21 +718,23 @@ def references():
 
 
 def rule_map():
-    slide = frame("Backup · Rule map of the submitted package", "What each of the 13 steps applies, and what did not fit in 5 MB")
-    rows = [("Step", "In the package", "Not in the 5 MB model")]
+    slide = frame("Backup · Rule map of the submitted package", "What each of the 13 steps applies, and what is not in the package")
+    rows = [("Step", "In the package", "Not in the package")]
     for step in RULES["steps"]:
         here = [e for e in RULES["entries"] if e["step"] == step["step"]]
         # The rule register says "first round"; the slides use the organisers' name for it.
         on = "; ".join(e["short"].replace("First-round", "Preliminary-round") + (" (replaced)" if e["status"] == "replaced" else "")
                        for e in here if e["status"] != "off")
         off = "; ".join(e["short"] + (f" ({e['left_out_megabytes']:.0f} MB)" if (e.get("left_out_megabytes") or 0) >= 1 else "")
+                        + (" (tested, left out)" if e["kind"] == "final" else "")
                         for e in here if e["status"] == "off")
         rows.append((f"{step['step']}  {step['name']}", on, off or " "))
     table(slide, LEFT, TOP - .08, (1.70, 7.15, 3.28), rows, size=9, height=.28,
           align=(PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT))
-    footer(slide, "Megabytes: size of the table in the 761 MB preliminary-round model. Replaced: another table in the model takes its place.")
+    footer(slide, "Megabytes: size of the table in the 761 MB preliminary-round model. Replaced: another table in the model takes its place. Tested, left out: final-round rules the three-seed tests did not keep.")
     notes(slide, "Backup for questions. Every step in the order the code runs, with what acts in the package and which "
-          "preliminary-round tables are not in the 5 MB model.")
+          "preliminary-round tables are not in the 5 MB model. Two final-round rules, hours by the first bank's country and "
+          "romance victims by country, were tested and left out.")
 
 
 TALK = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, remaining, references]
