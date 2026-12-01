@@ -1,0 +1,41 @@
+--- a/payment_fidelity.py
++++ b/payment_fidelity.py
+@@ -99,6 +99,21 @@
+     return result
+ 
+ 
++def redistribute_short_durations(duration, participants, record_tags, seed, curves):
++    """Split crowded seconds across nearby ranks in the observed short-duration distribution."""
++    from synthetic_generator import mix64
++
++    for group, (generated_cdf, reference_cdf) in curves.items():
++        rows = np.flatnonzero(np.minimum(participants, 6) == group)
++        seconds = duration[rows]
++        ranks = mix64(record_tags[rows] + np.uint64(seed + 43777)) >> np.uint64(11)
++        fractions = ranks.astype(np.float64) * (1.0 / (1 << 53))
++        left, right = generated_cdf[seconds - 1], generated_cdf[seconds]
++        quantiles = np.minimum(left + (right - left) * fractions, np.nextafter(1.0, 0.0))
++        supported = right > left
++        duration[rows[supported]] = np.searchsorted(reference_cdf, quantiles[supported], side="right")
++
++
+ def fit_curves(source, base):
+     curves = {}
+     for length in source.keys() & base.keys():
+--- a/synthetic_generator.py
++++ b/synthetic_generator.py
+@@ -799,6 +799,14 @@
+         fallback=(mix64(keys+self.seed)%1_000_000)<covered_share*1_000_000
+         covered=sparse_lookup(m['pair_type_keys'],m['pair_type_values'],keys,fallback)
+         ttype=np.where(pc==2,'Direct',np.where(covered,'Covered','Indirect'))
++        if 'short_duration_curves' in m:
++            from payment_fidelity import redistribute_short_durations
++
++            short = np.flatnonzero((label == '') & (dur >= 1) & (dur <= 60))
++            durations = dur[short]
++            redistribute_short_durations(durations, pc[short], record_tags[short], self.seed,
++                                         m['short_duration_curves'])
++            dur[short] = durations
+         out=pd.DataFrame(dict(es=es,cur=np.asarray(m['currency_names'])[cur],amt=amt,
+             ob=self.codes[ob],bb=self.codes[bb],route=route,dur=dur,
+             flag=np.where(hidden.any(axis=1),'N','Y'),conv=conv,pc=pc,ttype=ttype,
