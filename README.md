@@ -55,11 +55,11 @@ brackets). The handbook itself is not stored in this repository.
 
 | Deliverable | File | State on 1 December 2026 |
 |---|---|---|
-| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 6, SHA-256 beginning `93c2eae4`, 4,538,721 of 5,000,000 bytes. Verified in the judging image with Unidecode added: [results note](reviews/final_generator_package_6_20261201.md), [record](outputs/final_round_20261201/package_6/verification.json). Not uploaded to the leaderboard yet (0 of 3 uploads used). Upload deadline: 4 December 2026, 12am (finalists' briefing, section 5). |
-| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 6: 49 entries on, 9 replaced, 15 off. |
-| Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Rebuilt on package 6 on 1 December 2026; every number is read from the records of that package ([sources by slide](slides/v5/README.md)). |
-| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
-| How to rebuild | [GENERATION.md](GENERATION.md) | Fit scripts and the build chain up to package 6. |
+| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 7, SHA-256 beginning `bd5a1bce`, 4,575,865 of 5,000,000 bytes. Verified in the judging image with Unidecode added: [results note](reviews/final_generator_package_7_20261201.md), [record](outputs/final_round_20261201/package_7/verification.json). Not uploaded to the leaderboard yet (0 of 3 uploads used). Upload deadline: 4 December 2026, 12am (finalists' briefing, section 5). |
+| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 7: 53 entries on, 9 replaced, 15 off. |
+| Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Rebuilt on package 7 on 1 December 2026; every number is read from the records of that package ([sources by slide](slides/v5/README.md)). |
+| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
+| How to rebuild | [GENERATION.md](GENERATION.md) | Fit scripts and the build chain up to package 7. |
 
 The preliminary-round PDFs are listed under [Competition Deliverables](#competition-deliverables).
 
@@ -85,7 +85,7 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (package 6, SHA-256 beginning `93c2eae4`, since 1 December 2026).
+  (package 7, SHA-256 beginning `bd5a1bce`, since 1 December 2026).
   Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
@@ -110,6 +110,11 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   numbers in the range of the bank's country and a third detail line in the party text. It spells names with
   Unidecode, as the Swift file does (IAROSLAV 836 times in the file, YAROSLAV never): 93.38 to 93.40 on our scale,
   Theil's U mean gap 0.0011 to 0.0013, 49 seconds in the judging image, no record equal to a Swift record.
+  [Package 7](reviews/final_generator_package_7_20261201.md) takes the teammate's next model (s5): the day by the
+  weekday profile of the first bank's country, romance victims by country, a bank's second account format never on
+  its first account, cents, rates and durations fitted again, and post codes, street words and free words by country:
+  93.49 to 93.51 on our scale, Theil's U mean gap 0.0011 to 0.0012, 52 seconds in the judging image, no record equal
+  to a Swift record.
   The [plan for the next update](reviews/final_generator_next_update_plan_20261201.md) ranks what is left; a
   [check of the six digits that end an IBAN](reviews/account_six_digit_numbers_check_20261201.md) found that the
   file does not spread them evenly. The model inside the ZIP holds the Swift
@@ -149,31 +154,30 @@ The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf) gives th
 
 ## Remaining Gaps to Close
 
-### Generator: what package 6 does not yet match
+### Generator: what package 7 does not yet match
 
-On our 100-point scale package 6 stands at 93.4 (seeds 2026, 7 and 42: 93.38, 93.40, 93.38). Two samples of the
-Swift file compared with each other score 94.3, so 0.94 points are still open. Package 4 scored 93.0, package 3
-92.3, package 2 91.8 and the first package of 1 December (`215e7f8f`) 89.8. The scale is ours: 70 Jensen-Shannon
-checks on one million payments, weighted 65% features, 20% graph and 15% text, the weights of the leaderboard's three
-groups. The leaderboard's own list of checks is not published, so its scores will differ from these.
+On our 100-point scale package 7 stands at 93.5 (seeds 2026, 7 and 42: 93.51, 93.51, 93.49). Two samples of the
+Swift file compared with each other score 94.3, so 0.81 points are still open on seed 2026. Package 6 scored 93.4,
+package 4 93.0, package 3 92.3, package 2 91.8 and the first package of 1 December (`215e7f8f`) 89.8. The scale is
+ours: 70 Jensen-Shannon checks on one million payments, weighted 65% features, 20% graph and 15% text, the weights
+of the leaderboard's three groups. The leaderboard's own list of checks is not published, so its scores will differ
+from these.
 
 | Area | Points still open | What is behind it |
 |---|---:|---|
-| Party text | 0.48 | Digits, uppercase letters and characters of the sender's DETAILS and TOKENS. Arabic-script names are missing for the United Arab Emirates, Bahrain, Egypt, Jordan, Libya, Syria and Yemen: about half of their senders' texts carry `@` in the file, none in ours |
+| Party text | 0.39 | Characters, digits and uppercase letters of the sender's DETAILS and TOKENS. Arabic-script names are missing for the United Arab Emirates, Bahrain, Egypt, Jordan, Libya, Syria and Yemen: about half of their senders' texts carry `@` in the file, none in ours |
 | Bank codes | 0.21 | The full route (BIC8_PATH) and the single steps on it, which two Swift samples share little of. The first and last bank match |
-| Accounts (graph) | 0.16 | Receiver accounts per receiving bank (0.025 against 0.009), senders per receiver account |
-| Ordinary fields | 0.08 | Cents of USD_AMOUNT (0.016 against 0.006) and the hour of the week |
+| Accounts (graph) | 0.16 | Receiver accounts per receiving bank, senders per receiver account |
+| Ordinary fields | 0.04 | 14 checks (time, currency, amount, duration, flags), each near the floor |
 | Account text | 0.00 | At the floor |
-| Total | 0.94 | Seed 2026: 94.32 minus 93.38 |
+| Total | 0.81 | Seed 2026: 94.32 minus 93.51 |
 
 Theil's U (how far one column predicts another) is not part of those points. Its largest gaps are the anomaly type
-given the currency (0.053; two Swift samples 0.010) and given the receiving bank (0.034; 0.002), and the duration
-band given the sending bank (0.020; 0.001). Package 5's hour tables lower the Theil's U gap (0.00116 against 0.00125)
-but cost 0.003 points on the hour-of-week check, so package 6 leaves them out; one option of
-`scripts/package_6_tables.py` adds them.
+given the sending bank (0.048; two Swift samples 0.006), given the currency (0.039; 0.010) and given the receiving
+bank (0.034; 0.002). The romance-victim rule lowers the second and raises the first.
 
-Order of work: Arabic-script names for the countries above, cents, anomaly types by currency and receiving bank.
-Records: [package 6](outputs/final_round_20261201/package_6/).
+Order of work: Arabic-script names for the countries above, anomaly types by bank, receiver accounts by bank.
+Records: [package 7](outputs/final_round_20261201/package_7/).
 
 ### Analysis: what the submitted rules do not yet explain
 

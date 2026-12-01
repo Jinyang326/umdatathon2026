@@ -4,26 +4,27 @@
 
 | | |
 |---|---|
-| SHA-256 | `93c2eae49d4948ff448c43ef0d3ba20d27571c19ca23639387d66654d19fa0af` |
-| Size | 4,538,721 bytes uncompressed, against a limit of 5 MB (2,201,194 bytes as a ZIP) |
+| SHA-256 | `bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5` |
+| Size | 4,575,865 bytes uncompressed, against a limit of 5 MB (2,196,721 bytes as a ZIP) |
 | Files | 16, all in the root of the ZIP |
 | Built | 1 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `e3670b9d` (seed 2026) |
-| Run time | 49.0 seconds in the judging image with Unidecode added, network off |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `fc43095c` (seed 2026) |
+| Run time | 52 seconds in the judging image with Unidecode added, network off; peak memory 813 MB |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-What changed against package 4 (`70574dd6`): receivers and senders are drawn by bank and customer type (the busiest
-receiver takes its own share, the others follow a long tail, and a sender often goes back to a receiver it paid
-before); the six-digit account number lies within the range seen for the bank's country; the party text has 2,500
-layouts per side and customer type and 1,000 for a third detail line; names and places are spelled with Unidecode,
-as in the Swift file. The tables come from a teammate's package built on package 4; the code is this repository's.
-Each was run on three seeds before it was taken.
-[Results note](../reviews/final_generator_package_6_20261201.md), [package 4](../reviews/final_generator_package_4_20261201.md),
+What changed against package 6 (`93c2eae4`): the day of a payment follows the weekday profile of the first bank's
+country; romance victims are drawn by country with their home currency; a bank's second account format is never its
+first account; cents, rates and durations are fitted again; post codes, street words and free words follow the masks
+and lengths of the party's country. Package 6 had taken from package 4 receivers and senders drawn by bank and
+customer type, account numbers in the range of the bank's country, a third detail line and the Unidecode spelling.
+The tables come from a teammate's packages built on package 4; the code is this repository's. Each was run on three
+seeds before it was taken.
+[Results note](../reviews/final_generator_package_7_20261201.md), [package 6](../reviews/final_generator_package_6_20261201.md), [package 4](../reviews/final_generator_package_4_20261201.md),
 [package 3](../reviews/final_generator_package_3_20261201.md),
 [package 2](../reviews/final_generator_package_2_20261201.md),
 [bank network results](../reviews/final_generator_bank_network_results_20261201.md),
 [party text results](../reviews/final_generator_party_text_results_20261201.md),
-[verification record](../outputs/final_round_20261201/package_6/verification.json).
+[verification record](../outputs/final_round_20261201/package_7/verification.json).
 What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
 `tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.
@@ -39,7 +40,7 @@ history before the repository is opened to anyone outside the team.
 | File | Purpose |
 |---|---|
 | `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it; `main` is the same function |
-| `model.pkl` | Every fitted table (4,272,248 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
+| `model.pkl` | Every fitted table (4,302,958 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
 | `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue (not called since package 2; it still gives the weight of each bank) |
@@ -64,8 +65,8 @@ fit the tables from the Swift file, and a run calls none of them. Geopandas and 
 
 | Machine | Libraries | Seconds | Output |
 |---|---|---|---|
-| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0, Unidecode 1.4.0) | versions of the organisers' list | 49.0 | SHA-256 beginning `e3670b9d` |
-| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0, Unidecode 1.4.0) | | 93.0 (seed 2026) | the same bytes on seeds 2026, 7 and 42 |
+| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0, Unidecode 1.4.0) | versions of the organisers' list | 52 | SHA-256 beginning `fc43095c` |
+| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0, Unidecode 1.4.0) | | 98 (seed 2026) | the same bytes on seeds 2026, 7 and 42 |
 
 For an earlier package (`7a9fa966`), an older Faker release (40.54.0) changed the party text of 827 of one million payments and
 nothing else. Record: [environments.json](../outputs/final_round_20261201/submitted/environments.json), made with

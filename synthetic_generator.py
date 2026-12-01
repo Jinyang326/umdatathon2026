@@ -463,6 +463,41 @@ class PaymentGenerator:
             self.top_receiver_slots=model['top_receiver_transfer'][1]
             self.affiliations_requested=self.affiliations_placed=0
         self.endpoint_p = probabilities(model['endpoint_p']) if model.get('compact_fit') else model.get('endpoint_p')
+        self.day_cdf_by_country = None
+        if model.get('country_weekday_calendar') and 'weekday_hours' in model:
+            wh = np.asarray(model['weekday_hours'], dtype=np.float64)
+            nc = len(model['countries'])
+            if self.bank_network is not None and self.bank_network.share > 0.0:
+                p_c_listed = np.bincount(model['bank_country'][model['endpoint_a']], weights=self.endpoint_p, minlength=nc).astype(np.float64)
+                rule_sent = np.asarray(model['bank_network']['rule']['sent'], dtype=np.float64)
+                p_c_unlisted = np.bincount(model['bank_country'], weights=rule_sent / max(rule_sent.sum(), 1.0), minlength=nc).astype(np.float64)
+                p_c = (1.0 - self.bank_network.share) * p_c_listed + self.bank_network.share * p_c_unlisted
+            elif 'endpoint_p' in model and self.endpoint_p is not None:
+                p_c = np.bincount(model['bank_country'][model['endpoint_a']], weights=self.endpoint_p, minlength=nc).astype(np.float64)
+            else:
+                p_c = np.bincount(model['bank_country'][model['first_values']], weights=model['first_p'], minlength=nc).astype(np.float64)
+            p_c = p_c / max(p_c.sum(), 1e-15)
+            day_wd = (self.days + 3) % 7
+            p_wd = np.bincount(day_wd, weights=self.day_p, minlength=7).astype(np.float64)
+            p_wd = p_wd / max(p_wd.sum(), 1e-15)
+            M = wh.sum(axis=2) + 4.0 * p_wd[None, :]
+            active_c = p_c > 0.0
+            M[~active_c] = 0.0
+            for _ in range(30):
+                row_sum = M.sum(axis=1, keepdims=True)
+                M[active_c] *= p_c[active_c, None] / np.maximum(row_sum[active_c], 1e-15)
+                col_sum = M.sum(axis=0, keepdims=True)
+                active_w = p_wd > 0.0
+                M[:, active_w] *= p_wd[None, active_w] / np.maximum(col_sum[:, active_w], 1e-15)
+            p_w_given_c = np.tile(p_wd, (nc, 1))
+            rs = M.sum(axis=1)
+            valid = rs > 0.0
+            p_w_given_c[valid] = M[valid] / rs[valid, None]
+            day_within_wd = self.day_p / np.maximum(p_wd[day_wd], 1e-15)
+            p_day_given_c = p_w_given_c[:, day_wd] * day_within_wd[None, :]
+            p_day_given_c /= np.maximum(p_day_given_c.sum(axis=1, keepdims=True), 1e-15)
+            self.day_cdf_by_country = np.cumsum(p_day_given_c, axis=1)
+            self.day_cdf_by_country[:, -1] = 1.0
         if 'middle_weights' in model:
             self.middle_cdf = np.cumsum(probabilities(np.asarray(model['middle_weights'], dtype=np.float64)))
         self.endpoint_novelty = None
@@ -714,8 +749,13 @@ class PaymentGenerator:
             cur=draw_route_currency(m,fc,path,cur,record_tags,self.seed)
         if m.get('three_bank_joint_currency') and len(triples):
             cur[triples]=joint_currency
-        dy=rng.choice(self.days,n,p=self.day_p)
         hour_country=m['bank_country'][first] if self.missing_bank_cdf is not None else m['bank_country'][ob]
+        if self.day_cdf_by_country is not None:
+            u_day = rng.random(n)
+            day_idx = (self.day_cdf_by_country[hour_country] <= u_day[:, None]).sum(axis=1).clip(max=len(self.days) - 1)
+            dy = self.days[day_idx]
+        else:
+            dy=rng.choice(self.days,n,p=self.day_p)
         hour=m['hour'].draw(hour_country,rng)
         if 'weekday_hours' in m:
             from additive_fidelity import clock_hours
@@ -752,6 +792,19 @@ class PaymentGenerator:
                 if kind=='ROMANCE_SCAM' and self.romance_victims is not None:
                     self.romance_victim_bank(base,path,ob,cur,es,record_tags)
                 if kind=='ROMANCE_SCAM':
+                    if 'romance_sender_country' in m:
+                        rsc = m['romance_sender_country']
+                        rom_rng = np.random.default_rng(np.random.SeedSequence([self.seed, int(record_tags[base]), 77101]))
+                        vc = int(rom_rng.choice(rsc['country_idx'], p=rsc['p']))
+                        sampler = self.by_country_side['sender'] if (self.by_country_side is not None and np.any(m['bank_country'] == vc) and vc < len(self.by_country_side['sender'].size)) else self.by_country
+                        first_bank = int(sampler.draw(np.array([vc], dtype=np.int64), rom_rng)[0])
+                        path[base, 0] = first_bank
+                        ob[base] = first_bank
+                        home_cur = int(m['currency_home_v4'][vc]) if 'currency_home_v4' in m else -1
+                        if home_cur >= 0 and rom_rng.random() < float(rsc['home_currency_prob']):
+                            cur[base] = home_cur
+                        else:
+                            cur[base] = int(m['currency'].draw(np.array([vc], dtype=np.int64), rom_rng)[0])
                     sb[base]=False
                     victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
                     sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(victim_slot)

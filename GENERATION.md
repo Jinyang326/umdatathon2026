@@ -95,6 +95,16 @@ python scripts/build_final_zip.py package-6.pkl submission/PEARSEN_generator.zip
 python business_rule_map/package_map.py
 ```
 
+[Package 7](reviews/final_generator_package_7_20261201.md) is the teammate's next model, from
+`PEARSEN_generator_pkg4_s5.zip` (SHA-256 fae216cd...), as he built it: on top of his s3 tables it fits the weekday
+profile by the first bank's country, romance victims by country, the second account format, cents, rates, durations
+and party-text masks by country, all on payments before July. With the code of this repository:
+
+```bash
+python scripts/build_final_zip.py teammate-s5-model.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
+```
+
 `scripts/network_measures.py` measures the bank network and `scripts/rule_checks.py` each rule inside its condition.
 `scripts/score_targeted.py` scores the checks named at the second workshop; `scripts/run_package_seeds.py` writes
 one million rows per seed from a ZIP or a package folder.

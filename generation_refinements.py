@@ -304,6 +304,9 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
         if role==1:
             second=model['bank_second_format'][banks].astype(np.int64)
             switch=(second>=0)&(((mix64(h+np.uint64(4099))%2**32)/2**32)<model['bank_second_format_share'][banks])
+            if model.get('second_format_tail_only'):
+                slot_id=(ids%np.uint64(2**31)).astype(np.int64)
+                switch&=(slot_id!=0)
             own=np.where(switch,second,own)
         selected=np.where(own>=0,own,selected.astype(np.int64))
     if role==0:context=banks.astype(np.int64)*2+business.astype(int)

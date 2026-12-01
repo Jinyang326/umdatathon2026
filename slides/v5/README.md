@@ -86,8 +86,8 @@ Slide 16 in the full deck gives the same count estimates and their scope. Both d
 ## Final pitch of 1 December 2026 (submitted package)
 
 `finale.py` builds 12 slides and two backup slides on the package in [`submission/`](../../submission/README.md)
-(package 6, SHA-256 beginning `93c2eae4`). Every number is read from a result file and the build stops if the files
-disagree. Records of this package are in `outputs/final_round_20261201/package_6/`, with the same file names as the
+(package 7, SHA-256 beginning `bd5a1bce`). Every number is read from a result file and the build stops if the files
+disagree. Records of this package are in `outputs/final_round_20261201/package_7/`, with the same file names as the
 records of package 3 listed below (`environments.json` adds the Unidecode check; `bank_network_fit.json` adds the
 fitted receiver and sender structure, read on slide 7; the rows of the preliminary-round generator in
 `format_checks.json` and `route_and_formats.json`, and `new_pairs_expected.json`, are carried over from package 4);

@@ -50,7 +50,7 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
-PACKAGE = NEW / "package_6"     # the package the slides describe
+PACKAGE = NEW / "package_7"     # the package the slides describe
 FIRST = NEW / "submitted"       # the first package of 1 December 2026, kept for comparison
 OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
 ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
@@ -193,7 +193,7 @@ def opening():
     slide = frame("UMDAC Datathon 2026 · Swift final round", "Reconstructing a cross-border payment generator")
     first, now = family(BEFORE, "all features"), family(AFTER[2026], "all features")
     floor = family(AFTER[2026], "all features", "two_swift_samples")
-    assert 9 < first / now < 9.5
+    assert 9.5 < first / now < 10.5
     top_receiver = measure("submitted", "receiver_top_one", "reference") * 100
     opening_amount = ROMANCE["2026"]["july"]["source"]["median_usd"]
     text(slide, LEFT, TOP + .2, 11.3,
@@ -213,7 +213,7 @@ def opening():
     footer(slide, "Team PEARSEN · Wei Min, Jinyang and Wee Ming · Swift final-round case study, 28 November 2026")
     notes(slide, "0:00 to 0:40. Three findings carry the generator. The columns have fixed layouts. We build the route "
           "first, because the currency, the payment type and the duration follow from it. Customers repeat: a bank's busiest receiver "
-          f"takes about {top_receiver:.0f}% of its payments. Built in that order, the generator is about nine times closer "
+          f"takes about {top_receiver:.0f}% of its payments. Built in that order, the generator is about ten times closer "
           "to the file than our preliminary-round generator cut to 5 MB.")
 
 
@@ -226,7 +226,8 @@ def payment():
     listed = [[e for step in block["steps"] for e in RULES["entries"] if e["step"] == step and shown(e)] for block in RULES["blocks"]]
     assert [e["short"] for items in listed for e in items if e["status"] == "replaced"] == ["Weekly totals near round targets"]
     most = max(len(items) for items in listed)
-    gap, step_h = .30, (.168 if most <= 10 else .152 if most <= 11 else .140)
+    gap, step_h = .30, (.168 if most <= 10 else .152 if most <= 11 else .140 if most <= 12 else .128)
+    size = 11 if most <= 12 else 10
     heights = [.46 + step_h * max(len(items) for items in listed[r * 3:r * 3 + 3]) for r in (0, 1)]
     rows_y = (TOP, TOP + heights[0] + .10)
     width = (RIGHT - LEFT - 2 * gap) / 3
@@ -238,7 +239,7 @@ def payment():
         if c < 2:
             line(slide, x + width + .04, y + .26, x + width + gap - .04, y + .26, ACCENT, 2, arrow=True)
         items = listed[i]
-        assert len(items) <= 12, block["name"]
+        assert len(items) <= 14, block["name"]
         for k, e in enumerate(items):
             yy = y + .40 + k * step_h
             if e["status"] == "replaced":
@@ -247,7 +248,7 @@ def payment():
                 box(slide, x + .17, yy + .035, .13, .13, fill=ORANGE, shape=MSO_SHAPE.DIAMOND)
             else:
                 box(slide, x + .18, yy + .045, .11, .11, fill=ACCENT, shape=MSO_SHAPE.OVAL)
-            _text(slide, x + .38, yy, width - .5, e["short"], 11, MUTED if e["status"] == "replaced" else INK)
+            _text(slide, x + .38, yy, width - .5, e["short"], size, MUTED if e["status"] == "replaced" else INK)
     y = rows_y[1] + heights[1] + .10
     legend = [(ACCENT, MSO_SHAPE.OVAL, None, "From the preliminary round"), (ORANGE, MSO_SHAPE.DIAMOND, None, "Added in the final round"),
               ("FFFFFF", MSO_SHAPE.OVAL, MUTED, "Replaced: the file's daily volumes carry the weekly totals")]
@@ -599,7 +600,7 @@ def budget():
 
 
 def evaluation():
-    slide = frame("Scores", "Scored on every column, our package is about nine times closer to the file")
+    slide = frame("Scores", "Scored on every column, our package is about ten times closer to the file")
     fams = ["ordinary fields", "bank codes", "account text", "party text", "graph shape", "all features"]
     labels = ["Ordinary fields (14)", "Bank codes (8)", "Account text (10)", "Party text (28)", "Graph shape (10)", "All 70 features"]
     floor = [family(BEFORE, f, "two_swift_samples") for f in fams]
@@ -624,7 +625,7 @@ def evaluation():
     text(slide, x, TOP + 3.20, 4.3,
          "Swift weights feature distributions 65%, graph properties 20% and text 15%. Its metrics and bins are not "
          f"published; these 70 checks are ours. With those weights and 100 for no distance, the package scores "
-         f"{ours['package_6']['2026']:.1f} and two Swift samples {ours['two_swift_samples']:.1f}.", 13, ACCENT, True, max_h=1.75)
+         f"{ours['package_7']['2026']:.1f} and two Swift samples {ours['two_swift_samples']:.1f}.", 13, ACCENT, True, max_h=1.75)
     footer(slide, "One million payments, seed 2026. Bank codes: two Swift samples share few whole routes, so their own distance is high. Weights: Swift (2026), workshop 2.")
     notes(slide, "7:45 to 8:50. 70 checks over all 20 columns, with the leaderboard's two measures: Jensen-Shannon "
           f"distance and Theil's U. Our preliminary-round generator, cut to 5 MB, scored {before[-1]:.2f}; the submitted package {after[-1]:.2f}, against "
@@ -647,6 +648,7 @@ def verification():
                         f"{ENVIRONMENTS['older_faker_release']['rows_that_differ']:,} of one million payments, nothing else."),
     ], y=TOP, h=3.2, head=17, body=14)
     assert ENVIRONMENTS["libraries_the_package_imports_when_it_runs"] == ["numpy", "pandas", "scipy", "unidecode", "faker", "pycountry"]
+    assert VERIFY["unit_tests"]["passed"], "run the unit tests on the Mac and record them first"
     assert ENVIRONMENTS["judging_image"]["faker_unidecode_pycountry_available"]
     text(slide, LEFT, TOP + 3.50, RIGHT - LEFT,
          f"Loads NumPy, pandas, SciPy, Unidecode, Faker and Pycountry, all in the organisers' library list. {VERIFY['unit_tests']['passed']} unit tests pass.", 15)
@@ -664,13 +666,14 @@ def remaining():
     assert abs(five["Submitted package"] - five["Swift file"]) < 1.5   # a third detail line in package 6
     for end_bank in ("ORDERING_BIC8", "BENEFICIARY_BIC8"):
         assert js[end_bank]["generated"] - js[end_bank]["two_swift_samples"] < .003
+    ordinary = max((k for k, v in js.items() if v["family"] == "ordinary fields"), key=lambda k: js[k]["generated"] - js[k]["two_swift_samples"])
     busiest = js["share of a bank's payments to its busiest receiver"]
     assert busiest["generated"] < busiest["two_swift_samples"] + .01   # receivers by bank in package 6
     picks = [("ORDERING_DETAILS, uppercase letters", "Uppercase letters of ORDERING_DETAILS",
               "Seven countries lack Arabic-script names: half of their sender texts carry @ in the file, none of ours"),
              ("receiver accounts per receiving bank", "Receiver accounts per bank",
               f"{counts['generated']['distinct_racct']:,} in all against {counts['swift_sample']['distinct_racct']:,} in a Swift sample; the spread over banks differs"),
-             ("USD_AMOUNT, cents", "Cents of USD_AMOUNT", "The largest gap among the 14 ordinary fields"),
+             (ordinary, ordinary.replace(", bins of a tenth of a power of ten", ""), "The largest gap among the 14 ordinary fields"),
              ("BIC8_PATH", "Whole route (BIC8_PATH)", "First and last bank each match; their combination with the middle banks does not")]
     other = TARGETED["jensen_shannon_distance"]["length of other account formats, beneficiary"]
     assert other["generated"] < .03   # short formats are written as they stand (0.10 in package 3)
@@ -686,11 +689,13 @@ def remaining():
     assert abs(currency["generated"] - currency["swift"]) < .01   # closed in package 4 by the missing customer bank rule
     text(slide, LEFT, end + .30, RIGHT - LEFT, "Next steps", 16, INK, True)
     anomaly = AFTER[2026]["theil_u_gap"]["ANOMALY_TYPE given CURRENCY_CODE"]
-    assert anomaly["gap"] == max(g["gap"] for g in AFTER[2026]["theil_u_gap"].values())
+    by_bank = AFTER[2026]["theil_u_gap"]["ANOMALY_TYPE given ORDERING_BIC8"]
+    assert sorted(g["gap"] for g in AFTER[2026]["theil_u_gap"].values())[-2:] == sorted([anomaly["gap"], by_bank["gap"]])
     text(slide, LEFT, end + .70, RIGHT - LEFT, [
         "Party text: Arabic-script names for the United Arab Emirates, Bahrain, Egypt, Jordan, Libya, Syria and Yemen; "
         f"Faker writes English names for their locales. {(BUDGET['limit_bytes'] - BUDGET['package_bytes']) / 1e6:.2f}\u00a0MB of the 5\u00a0MB are still free.",
-        f"Scams: the anomaly type given the currency, the largest Theil's U gap ({anomaly['gap']:.3f}; two Swift samples {anomaly['gap_two_swift_samples']:.3f}).",
+        f"Scams: the anomaly type given the sending bank ({by_bank['gap']:.3f}; two Swift samples {by_bank['gap_two_swift_samples']:.3f}) "
+        f"and given the currency ({anomaly['gap']:.3f}; {anomaly['gap_two_swift_samples']:.3f}), the largest Theil's U gaps: romance victims by country trade one for the other.",
         "Hours: tables by the first bank's country lower Theil's U, but cost on the hour of the week; both need to improve together.",
     ], 14, gap=6, max_h=BOT - end - .70)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
@@ -733,8 +738,8 @@ def rule_map():
           align=(PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT))
     footer(slide, "Megabytes: size of the table in the 761 MB preliminary-round model. Replaced: another table in the model takes its place. Tested, left out: final-round rules the three-seed tests did not keep.")
     notes(slide, "Backup for questions. Every step in the order the code runs, with what acts in the package and which "
-          "preliminary-round tables are not in the 5 MB model. Two final-round rules, hours by the first bank's country and "
-          "romance victims by country, were tested and left out.")
+          "preliminary-round tables are not in the 5 MB model. Two final-round versions were tested and left out: hours by "
+          "the first bank's country, and romance victims fitted on the whole file; the package uses the version fitted before July.")
 
 
 TALK = [opening, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, remaining, references]

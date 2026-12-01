@@ -1,0 +1,48 @@
+{
+ "how": "lines of a party text counted as line breaks plus one, DuckDB, 1 December 2026; whole Swift file and the package output of seed 2026",
+ "share_of_texts_by_number_of_lines_percent": {
+  "Swift file": {
+   "ORDERING_DETAILS": {
+    "1": 2.35,
+    "2": 16.59,
+    "3": 44.52,
+    "4": 31.64,
+    "5": 4.74,
+    "6": 0.16,
+    "7": 0.0
+   },
+   "records": 10000000,
+   "BENEFICIARY_DETAILS": {
+    "1": 2.49,
+    "2": 15.91,
+    "3": 45.22,
+    "4": 31.02,
+    "5": 5.27,
+    "6": 0.08,
+    "7": 0.0
+   }
+  },
+  "Submitted package": {
+   "ORDERING_DETAILS": {
+    "1": 2.61,
+    "2": 15.67,
+    "3": 44.92,
+    "4": 31.41,
+    "5": 5.26,
+    "6": 0.13,
+    "7": 0.0
+   },
+   "records": 1000000,
+   "BENEFICIARY_DETAILS": {
+    "1": 2.51,
+    "2": 15.76,
+    "3": 45.14,
+    "4": 30.75,
+    "5": 5.65,
+    "6": 0.18,
+    "7": 0.0,
+    "8": 0.0
+   }
+  }
+ }
+}

@@ -153,6 +153,16 @@ def _adj_street_mask(steps):
     return mask
 
 
+def _load_mask_map(raw):
+    out = {}
+    for key, entry in raw.items():
+        w = np.asarray(entry["weights"], dtype=np.float64)
+        tot = float(w.sum())
+        if entry["masks"] and tot > 0.0:
+            out[key] = (list(entry["masks"]), np.cumsum(w / tot).tolist())
+    return out
+
+
 class PartyText:
     def __init__(self, table, seed):
         self.seed = int(seed)
@@ -186,10 +196,10 @@ class PartyText:
         self.masks = list(table["masks"])
         mask_weights = np.asarray(table["mask_weights"], dtype=np.float64)
         self.mask_cdf = np.cumsum(mask_weights / mask_weights.sum()).tolist()
-        self.masks_by_context = {}
-        for ctx, entry in table.get("masks_by_context", {}).items():
-            w = np.asarray(entry["weights"], dtype=np.float64)
-            self.masks_by_context[ctx] = (list(entry["masks"]), np.cumsum(w / w.sum()).tolist())
+        self.masks_by_context = _load_mask_map(table.get("masks_by_context", {}))
+        self.adj_street_by_country = _load_mask_map(table.get("adj_street_masks_by_country", {}))
+        self.other_body_by_country = _load_mask_map(table.get("other_body_masks_by_country", {}))
+        self.post_code_masks = _load_mask_map(table.get("country_post_code_masks", {}))
         self.words = {kind: list(table[kind]) or ["X"] for kind in ("finance_word", "stop_word", "other_word")}
         self.pools, self.country_locales, self.country_names = {}, {}, {}
         # Final round: how the file cuts a long line, and the share of one-code texts that are the party's bank code.
@@ -197,9 +207,11 @@ class PartyText:
         self.bank_code_share = table.get("bank_code_share")
         self.global_plain_wrap = bool(table.get("global_plain_wrap"))
         self.enrich_pools = bool(table.get("enrich_pools"))
+        self.country_prefix_pool = bool(table.get("country_prefix_pool"))
         # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
         # kind (128 quantiles), and the piece is the pool value of the nearest length.
         self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
+        self.country_piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("country_piece_lengths", {}).items()}
 
     def by_length(self, pool, name, values):
         """Pool values indexed by length: entry n holds the values whose length is nearest to n."""
@@ -217,18 +229,33 @@ class PartyText:
                     if n not in groups:
                         groups[n] = sorted(set(kws))
             else:
-                for value in sorted(set(values)):
-                    groups.setdefault(len(value), []).append(value)
+                expanded = list(values)
+                if self.country_prefix_pool and name in ("business", "business_core"):
+                    for value in values:
+                        parts = value.split()
+                        for k in range(1, min(len(parts), 7)):
+                            expanded.append(" ".join(parts[:k]))
+                elif self.country_prefix_pool and name.startswith("other_words:"):
+                    for value in values:
+                        parts = value.split()
+                        for k in (1, 2, 3):
+                            if len(parts) > k:
+                                expanded.append(" ".join(parts[:k]))
+                for value in sorted(set(expanded)):
+                    if value:
+                        groups.setdefault(len(value), []).append(value)
             lengths = sorted(groups)
             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
         return found
 
-    def sized(self, role, business, tag, pool, name, values, bits):
+    def sized(self, role, business, tag, pool, name, values, bits, country=None):
         """A value of the length drawn for this piece, or None when the table has no lengths for it."""
-        lengths = self.piece_lengths.get((role, business, tag))
+        lengths = self.country_piece_lengths.get((country, tag)) if (country is not None and self.country_piece_lengths) else None
+        if lengths is None:
+            lengths = self.piece_lengths.get((role, business, tag))
         if lengths is None:
             return None
-        options = self.by_length(pool, name, values)[int(lengths[bits & 127])]
+        options = self.by_length(pool, name, values)[int(lengths[bits & (len(lengths) - 1)])]
         return options[(bits >> 7) % len(options)]
 
     def pool(self, country, key):
@@ -269,12 +296,15 @@ class PartyText:
         details, tokens = [None] * count, [None] * count
         masks, mask_cdf, words = self.masks, self.mask_cdf, self.words
         masks_by_ctx = self.masks_by_context
+        adj_by_cc = self.adj_street_by_country
+        oth_by_cc = self.other_body_by_country
+        pc_by_cc = self.post_code_masks
         group_lines = {flag: self._group_lines[(role, flag)] for flag in (False, True)}
         t3_probs = {flag: self.t3_prob.get((role, flag)) for flag in (False, True)}
         t3_groups = {flag: self.t3_groups.get((role, flag)) for flag in (False, True)}
         sender_mix = self.sender_t3_mix
         global_plain_wrap = self.global_plain_wrap
-        has_piece_lengths = bool(self.piece_lengths)
+        has_piece_lengths = bool(self.piece_lengths or self.country_piece_lengths)
         bank_code_share = self.bank_code_share
         cut_as_file = self.cut_as_file
 
@@ -352,21 +382,31 @@ class PartyText:
                     if kind in STABLE:
                         if kind == "business" and not biz:
                             kind = "name"
-                        values = pool[kind]
-                        piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
-                        sized = self.sized(role, biz, tag, pool, kind, values,
-                                           ((key * STABLE[kind]) & MASK64) >> 17) if has_piece_lengths else None
-                        if sized is not None:
-                            piece = sized
-                        elif role == 0 and kind in ("business", "business_core"):
-                            target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
-                            options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
-                            replacement = options[(key >> 16) % len(options)]
-                            if replacement != piece:
-                                replacements.append((len(spans), begin, len(tags), piece, replacement,
-                                                     f"<{tag}:{len(piece)}>", f"<{tag}:{len(replacement)}>"))
-                                piece = replacement
-                        tags += f"<{tag}:{country}:{len(piece)}>" if kind in ("city", "post_code") else f"<{tag}:{len(piece)}>"
+                        if kind == "post_code" and pc_by_cc and country in pc_by_cc:
+                            pc_masks_list, pc_cdf = pc_by_cc[country]
+                            d = (key * STABLE["post_code"]) & MASK64
+                            pmask = pc_masks_list[min(bisect_right(pc_cdf, ((d >> 20) % 1000003) / 1000003.0), len(pc_masks_list) - 1)]
+                            piece = ""
+                            for ch in pmask:
+                                d = (d * 2862933555777941757 + 3037000493) & MASK64
+                                piece += DIGITS[(d >> 30) % 10] if ch == "9" else LETTERS[(d >> 30) % 26] if ch == "A" else ch
+                            tags += f"<post_code:{country}:{len(piece)}>"
+                        else:
+                            values = pool[kind]
+                            piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
+                            sized = self.sized(role, biz, tag, pool, kind, values,
+                                               ((key * STABLE[kind]) & MASK64) >> 17, country=country) if has_piece_lengths else None
+                            if sized is not None:
+                                piece = sized
+                            elif role == 0 and kind in ("business", "business_core"):
+                                target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
+                                options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
+                                replacement = options[(key >> 16) % len(options)]
+                                if replacement != piece:
+                                    replacements.append((len(spans), begin, len(tags), piece, replacement,
+                                                         f"<{tag}:{len(piece)}>", f"<{tag}:{len(replacement)}>"))
+                                    piece = replacement
+                            tags += f"<{tag}:{country}:{len(piece)}>" if kind in ("city", "post_code") else f"<{tag}:{len(piece)}>"
                     elif kind == "country_code":
                         piece = country; tags += f"<country_code:{country}>"
                     elif kind == "country_name":
@@ -379,7 +419,7 @@ class PartyText:
                             cached = "other_words:" + source in pool.get("_by_length", {})
                             words_too = values if cached else values + [word for value in values for word in value.split()]
                             sized = self.sized(role, biz, "other_words", pool, "other_words:" + source, words_too,
-                                               ((key * OTHER_WORDS) & MASK64) >> 17)
+                                               ((key * OTHER_WORDS) & MASK64) >> 17, country=country)
                             piece = sized if sized is not None else piece
                         tags += f"<other_words:{len(piece)}>"
                     elif kind == "separator":
@@ -392,18 +432,14 @@ class PartyText:
                             piece = str(banks[row])
                             tags += "<chr:" + "".join("9" if char.isdigit() else "A" if char.isalpha() else char for char in piece) + ">"
                         elif kind == "chr":
-                            if masks_by_ctx:
-                                if is_standalone:
-                                    ctx = "standalone"
-                                elif is_t3:
-                                    ctx = "t3_extra"
-                                elif (adj_mask >> step_idx) & 1:
-                                    ctx = "adj_street"
-                                else:
-                                    ctx = "other_body"
-                                m_list, m_cdf = masks_by_ctx.get(ctx, (masks, mask_cdf))
+                            if is_standalone:
+                                m_list, m_cdf = masks_by_ctx.get("standalone", (masks, mask_cdf))
+                            elif is_t3:
+                                m_list, m_cdf = masks_by_ctx.get("t3_extra", (masks, mask_cdf))
+                            elif (adj_mask >> step_idx) & 1:
+                                m_list, m_cdf = adj_by_cc.get(country) or masks_by_ctx.get("adj_street", (masks, mask_cdf))
                             else:
-                                m_list, m_cdf = masks, mask_cdf
+                                m_list, m_cdf = oth_by_cc.get(country) or masks_by_ctx.get("other_body", (masks, mask_cdf))
                             mask = m_list[min(bisect_right(m_cdf, (draw % 1000003) / 1000003.0), len(m_list) - 1)]
                             piece = ""
                             for char in mask:
