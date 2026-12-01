@@ -60,9 +60,10 @@ package. Both are open.
 ## How to repeat
 
 ```bash
-python scripts/candidate_code/party_text_lines.py CODE_FOLDER
 python scripts/candidate_model.py timed.pkl text.pkl --party-text-rules SWIFT.parquet
 ```
 
-With the two table entries absent, the candidate code writes the same output as before (SHA-256 `fbda5d15...`,
-seed 2026).
+The tests ran on a copy of the package code. Since package 2
+([release note](final_generator_package_2_20261201.md)) both rules are in `party_text.py`, switched on by two
+entries of the party text table. With the entries absent the code writes the same output as before (SHA-256
+`fbda5d15...`, seed 2026).

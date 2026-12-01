@@ -143,6 +143,9 @@ class PartyText:
         self.mask_cdf = np.cumsum(mask_weights / mask_weights.sum()).tolist()
         self.words = {kind: list(table[kind]) or ["X"] for kind in ("finance_word", "stop_word", "other_word")}
         self.pools, self.country_locales, self.country_names = {}, {}, {}
+        # Final round: how the file cuts a long line, and the share of one-code texts that are the party's bank code.
+        self.cut_as_file = bool(table.get("cut_between_pieces"))
+        self.bank_code_share = table.get("bank_code_share")
 
     def pool(self, country, key):
         locales = self.country_locales.get(country)
@@ -161,7 +164,7 @@ class PartyText:
             name = self.country_names[country] = plain_upper(found.name if found else country)
         return name
 
-    def render(self, role, business, countries, accounts, account_tokens, account_hash, record_hash):
+    def render(self, role, business, countries, accounts, account_tokens, account_hash, record_hash, banks=None):
         """Return DETAILS and TOKENS for one side of a batch.
 
         account_hash fixes what belongs to the account (names, address); record_hash varies the receiver's layout
@@ -190,13 +193,16 @@ class PartyText:
                     text_lines.append("//" + body); token_lines.append("/<separator:/>" + token[1:])
                 else:
                     text_lines.append("/" + body); token_lines.append(token)
+            code_only = (self.bank_code_share is not None and banks is not None and len(lines) == 1 and not lines[0][0]
+                         and len(lines[0][1]) == 1 and not isinstance(lines[0][1][0], str) and lines[0][1][0][0] == "chr")
             for numbered, steps in lines:
-                text, tags, first = "", "", True
+                text, tags, first, spans = "", "", True, []
                 for step in steps:
                     if isinstance(step, str):
                         text += step; tags += step
                         continue
                     kind, param, tag = step
+                    begin = len(text)
                     if kind in STABLE:
                         if kind == "business" and not business[row]:
                             kind = "name"
@@ -215,7 +221,11 @@ class PartyText:
                     else:
                         state = (state * 6364136223846793005 + 1442695040888963407) & MASK64
                         draw = state >> 20
-                        if kind == "chr":
+                        if kind == "chr" and code_only and ((draw >> 7) % 1000003) / 1000003.0 < self.bank_code_share[role][int(prefix == "N")]:
+                            # In the file a text that is one bank code is the code of the party's own bank.
+                            piece = str(banks[row])
+                            tags += "<chr:" + "".join("9" if char.isdigit() else "A" if char.isalpha() else char for char in piece) + ">"
+                        elif kind == "chr":
                             mask = masks[min(bisect_right(mask_cdf, (draw % 1000003) / 1000003.0), len(masks) - 1)]
                             piece = ""
                             for char in mask:
@@ -236,9 +246,20 @@ class PartyText:
                         else:  # an account written inside the text
                             piece = country + "".join(DIGITS[(draw >> shift) % 10] for shift in range(0, 40, 2)); tags += f"<iban:{len(piece)}>"
                     text += piece
+                    spans.append((begin, len(text)))
                     first = False
                 width = NUMBERED_WRAP if numbered else WRAP
-                if len(text) > width:
+                if len(text) > width and self.cut_as_file:
+                    # The file cuts every `width` characters, drops the spaces at the cut, and writes a line break
+                    # in TOKENS only when the cut falls inside a piece.
+                    marks = "".join(f"<line_break:{cut}>" for cut in range(width, len(text), width)
+                                    if any(start < cut < end for start, end in spans))
+                    token_lines.append(marks + numbered + tags)
+                    for start in range(0, len(text), width):
+                        part = text[start:start + width].strip()
+                        if part:
+                            text_lines.append(numbered + part)
+                elif len(text) > width:
                     cuts = (len(text) - 1) // width
                     marks = "".join(f"<line_break:{width * (index + 1)}>" for index in range(cuts))
                     token_lines.append(marks + numbered + tags)

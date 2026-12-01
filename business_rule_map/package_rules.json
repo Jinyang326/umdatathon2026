@@ -1,8 +1,8 @@
 {
   "package": {
-    "sha256": "215e7f8fa6b0aa0f3ef98a9980fffbe84b456be1a1ece14372f24d2039fae263",
-    "uncompressed_bytes": 4257210,
-    "files": 15
+    "sha256": "d0b2de499e3dfca1d6a9c2eaf6f8f8110bc5d4aa04fc922e98431f4a4cd75ec1",
+    "uncompressed_bytes": 4510331,
+    "files": 16
   },
   "traced_rows": 20000,
   "summary": {
@@ -12,12 +12,12 @@
       "R022"
     ],
     "numbered_rules_off": [],
-    "first_round_tables_on": 6,
+    "first_round_tables_on": 5,
     "first_round_tables_off": 13,
-    "first_round_tables_replaced": 2,
-    "final_round_additions_on": 14,
-    "final_round_additions": 14,
-    "reduced": 3,
+    "first_round_tables_replaced": 3,
+    "final_round_additions_on": 16,
+    "final_round_additions": 17,
+    "reduced": 2,
     "unreached": 0
   },
   "steps": [
@@ -146,8 +146,48 @@
       ],
       "fit": "before July",
       "reduced": "128,000 weighted draws of the route catalogue stand for the whole catalogue",
+      "replaced_by": [
+        "bank_network"
+      ],
+      "replaced_note": "every bank pair with two or more payments in the whole file, with its number of payments",
       "rule": "",
       "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "bank_network"
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "Every pair of first and last bank with two or more payments in the file is stored with its number of payments, packed by first bank",
+      "short": "Stored bank pairs",
+      "tables": [
+        "bank_network"
+      ],
+      "calls": [
+        "bank_network.py:unpack"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "A pair with one payment in the file is drawn by rule: the first bank by what it sends on such pairs, the country of the last bank by the first bank's country, the last bank by its weight in that country, never a stored partner",
+      "short": "Pairs with one payment by rule",
+      "tables": [
+        "bank_network.rule"
+      ],
+      "calls": [
+        "bank_network.py:unlisted_pairs"
+      ],
+      "fit": "whole file",
+      "rule": "",
       "status": "on",
       "evidence": {}
     },
@@ -215,9 +255,17 @@
         "endpoint_novelty.py:replace"
       ],
       "fit": "before July",
+      "replaced_by": [
+        "bank_network.rule"
+      ],
+      "replaced_note": "a pair's payments fall on days independently of the pair, so the stored pairs and the rule for pairs with one payment give the new pairs of July without a step of their own",
       "rule": "",
-      "status": "on",
-      "evidence": {}
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "bank_network.rule"
+        ]
+      }
     },
     {
       "step": 1,
@@ -911,13 +959,14 @@
       "name": "With three or more banks, the first and the last bank together decide Covered or Indirect",
       "short": "Payment type from the end-bank pair",
       "tables": [
-        "pair_type_keys",
-        "pair_type_values",
+        "bank_network",
         "pcovered"
       ],
-      "fit": "before July",
-      "reduced": "pair types kept for the bank pairs left in the route catalogue; other pairs draw from their first bank's Covered share",
-      "calls": [],
+      "calls": [
+        "bank_network.py:unpack"
+      ],
+      "fit": "whole file",
+      "reduced": "the type is stored with every stored bank pair that has a payment on three or more banks; other pairs draw from their first bank's Covered share",
       "status": "on",
       "evidence": {}
     },
@@ -1058,15 +1107,32 @@
       "step": 13,
       "kind": "rule",
       "rule": "R010",
-      "name": "Numbered name and address lines break after 33 characters; running text is cut every 35",
+      "name": "Numbered name and address lines break after 33 characters; running text is cut every 35; the spaces at the cut are dropped and TOKENS marks a cut only inside a piece",
       "short": "Lines of 33 and 35 characters",
       "tables": [
-        "party_text"
+        "party_text",
+        "party_text.cut_between_pieces"
       ],
       "calls": [
         "party_text.py:render"
       ],
       "fit": "whole file",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A text that is one short code is the bank code of the party's own bank",
+      "short": "Party written as its bank code",
+      "tables": [
+        "party_text.bank_code_share"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "whole file",
+      "rule": "",
       "status": "on",
       "evidence": {}
     },

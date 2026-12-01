@@ -4,22 +4,22 @@
 
 | | |
 |---|---|
-| SHA-256 | `215e7f8fa6b0aa0f3ef98a9980fffbe84b456be1a1ece14372f24d2039fae263` |
-| Size | 4,257,210 bytes uncompressed, against a limit of 5 MB (1,800,919 bytes as a ZIP) |
-| Files | 15, all in the root of the ZIP |
+| SHA-256 | `d0b2de499e3dfca1d6a9c2eaf6f8f8110bc5d4aa04fc922e98431f4a4cd75ec1` |
+| Size | 4,510,331 bytes uncompressed, against a limit of 5 MB (2,135,043 bytes as a ZIP) |
+| Files | 16, all in the root of the ZIP |
 | Built | 1 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `57cd6ce7` |
-| Run time | 45.7 seconds in the judging image, network off |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `37642d2c` |
+| Run time | 44.8 seconds in the judging image, network off |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-What changed against the package before (`7a9fa966`), each change tested on its own card before it was kept:
-the IBAN body carries the bank's four digits, eight zeros and six digits; every bank writes its accounts in one
-format; the digits of an account are one six-digit number padded with zeros; the number of banks on a route follows
-one probability; middle banks are drawn by how busy they are; duration curves fitted again; bank pairs without a stored
-payment type use their first bank's share of Covered pairs. Card and results:
-[card](../reviews/final_generator_targeted_changes_card_20261130.md),
-[results](../reviews/final_generator_targeted_changes_results_20261201.md),
-[verification record](../outputs/final_round_20261201/submitted/verification.json).
+What changed against the package before (`215e7f8f`), each change tested on its own card before it was kept:
+every pair of first and last bank with two or more payments in the file is stored with its number of payments and
+payment type; a rule draws the pairs with one payment; the sampled route list and the new-pair step are out;
+duration curves fitted again; a long line of party text is cut as the file cuts it; a text that is one short code
+is the party's own bank code. [Release note](../reviews/final_generator_package_2_20261201.md),
+[bank network results](../reviews/final_generator_bank_network_results_20261201.md),
+[party text results](../reviews/final_generator_party_text_results_20261201.md),
+[verification record](../outputs/final_round_20261201/package_2/verification.json).
 What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
 `tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.
@@ -38,7 +38,8 @@ history before the repository is opened to anyone outside the team.
 | `model.pkl` | Every fitted table (4,026,503 bytes), including the Swift bank list, each bank's account format and middle-bank weight, and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
-| `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue |
+| `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue (not called since package 2; it still gives the weight of each bank) |
+| `bank_network.py` | The stored bank pairs, and the rule for pairs with one payment |
 | `generation_refinements.py` | Activity, recurring payees and account numbers |
 | `route_refinements.py` | Route and currency tables |
 | `three_bank_routes.py` | Three-bank routes as whole routes (their table is not in the 5 MB model, so the draw is not called) |
@@ -58,10 +59,10 @@ fit the tables from the Swift file, and a run calls none of them. Geopandas and 
 
 | Machine | Libraries | Seconds | Output |
 |---|---|---|---|
-| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0) | as published | 45.7 | SHA-256 beginning `57cd6ce7` |
-| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0) | | 72.9 and 72.3 (seeds 7, 42) | the same bytes on seeds 2026, 7 and 42 |
+| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0) | as published | 44.8 | SHA-256 beginning `37642d2c` |
+| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0) | | 68.6 (seed 2026) | the same bytes on seed 2026 |
 
-For the package before, an older Faker release (40.54.0) changed the party text of 827 of one million payments and
+For an earlier package (`7a9fa966`), an older Faker release (40.54.0) changed the party text of 827 of one million payments and
 nothing else. Record: [environments.json](../outputs/final_round_20261201/submitted/environments.json), made with
 [`scripts/package_run_report.py`](../scripts/package_run_report.py).
 

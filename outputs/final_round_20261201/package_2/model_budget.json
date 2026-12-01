@@ -1,0 +1,31 @@
+{
+  "package_bytes": 4510331,
+  "model_bytes": 4269340,
+  "code_bytes": 240991,
+  "files": 16,
+  "limit_bytes": 5000000,
+  "groups_pickled_separately": {
+    "Routes and bank pairs": 1722576,
+    "Customers, accounts and receivers": 857378,
+    "Processing time": 751875,
+    "Currency and amounts": 385782,
+    "Calendar and clock": 212883,
+    "Swift bank list": 130465,
+    "Party text": 119512,
+    "Scams and payment errors": 50208,
+    "Settings and other small tables": 135
+  },
+  "note": "Each group is pickled on its own, so the groups add up to slightly less than the model file.",
+  "other_tables": [
+    "account_format_by_bank_country",
+    "bank_popularity",
+    "compact_fit",
+    "source_sha256",
+    "source_start",
+    "swift_account_prefix",
+    "train_cut",
+    "train_rows",
+    "version"
+  ],
+  "full_model_tables_left_out": {}
+}

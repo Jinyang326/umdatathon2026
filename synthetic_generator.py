@@ -417,6 +417,11 @@ class PaymentGenerator:
     def __init__(self,model,seed,rows,window_total=None):
         from faker import Faker
         import unicodedata
+        self.bank_network=None
+        if model.get('bank_network_version',0)>=2:
+            # Final round: bank pairs are stored packed and expanded here; a rule draws the pairs that are not stored.
+            from bank_network import BankNetwork
+            self.bank_network=BankNetwork(model,seed);model=self.bank_network.model
         self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed)
         self.start=model['source_start'];self.end=1690848000  # 1 August 2023 UTC, experiment calendar.
         self.days=np.arange(self.start//86400,(self.end-1)//86400+1)
@@ -580,6 +585,8 @@ class PaymentGenerator:
                 # one follows with the same probability, so the count is two plus a geometric number of banks.
                 rule=m['route_rule']
                 pc=np.minimum(1+rng.geometric(1-rule['further_bank_probability'],n),rule['most_banks']).astype(np.int32)
+            if self.bank_network is not None:
+                first,target=self.bank_network.unlisted_pairs(first,target)
             if self.endpoint_novelty is not None:
                 # The new-pair step was fitted on catalogue entries of three or more banks and keeps that eligibility.
                 novelty_length = catalogue_length if m.get('route_rule', {}).get('novelty_by_catalogue_length') else pc
@@ -830,7 +837,8 @@ class PaymentGenerator:
                 accounts = np.asarray(text_fields[side+'acc'] if side+'acc' in text_fields else out[side+'acc'], dtype=object)
                 details, party_tokens = self.party_text.render(
                     role, business, sc if side == 's' else rc, accounts, text_fields[side+'account_token'],
-                    mix64(ids + np.uint64(self.seed + 77003 + role)), mix64(np.asarray(record_tags, dtype=np.uint64) + np.uint64(self.seed + 91019 + role)))
+                    mix64(ids + np.uint64(self.seed + 77003 + role)), mix64(np.asarray(record_tags, dtype=np.uint64) + np.uint64(self.seed + 91019 + role)),
+                    banks=out['ob' if side == 's' else 'bb'].to_numpy())
                 text_fields[side+'details'] = details; text_fields[side+'tokens'] = party_tokens
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
         return out.assign(**text_fields)

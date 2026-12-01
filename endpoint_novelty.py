@@ -51,7 +51,7 @@ class EndpointNovelty:
             }
         self.known = defaultdict(set)
         for first, last, length in zip(model["endpoint_a"], model["endpoint_b"], model["endpoint_pc"]):
-            if length >= 3:
+            if length >= 3 or model.get("bank_network_version", 0) >= 1:
                 self.known[int(first)].add(int(last))
         self.recurring = defaultdict(list)
         self.novel_seen = defaultdict(set)

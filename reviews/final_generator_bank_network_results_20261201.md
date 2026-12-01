@@ -127,7 +127,6 @@ by country of the first bank 0.041 (0.036).
 ## How to repeat
 
 ```bash
-python scripts/candidate_code/bank_network_lines.py PACKAGE_FOLDER . CODE_FOLDER
 python scripts/fit_bank_network.py PACKAGE_FOLDER/model.pkl network.pkl --version 3 --source SWIFT.parquet
 python scripts/run_package_seeds.py CANDIDATE_FOLDER RUNS 11 12 13 14 --without v7_duration
 python scripts/fit_duration_calibration.py quantiles uncalibrated.json RUNS/output-1?.csv
@@ -136,8 +135,6 @@ python scripts/network_measures.py SWIFT.parquet network.json NAME:SEED=FILE.csv
 python scripts/rule_checks.py SWIFT.parquet rules.json NAME:SEED=FILE.csv
 ```
 
-The generator calls the module from four lines in `synthetic_generator.py`; version 1 needs one line in
-`endpoint_novelty.py`. Both are in
-[`scripts/candidate_code/bank_network_lines.py`](../scripts/candidate_code/bank_network_lines.py) and are applied
-to a copy of the package code, because the repository's generator files must equal the submitted ZIP until a new
-package is built.
+The tests ran on a copy of the package code with the calling lines added. Since package 2
+([release note](final_generator_package_2_20261201.md)) the lines are in the generator files: four in
+`synthetic_generator.py`, and one in `endpoint_novelty.py` for version 1.

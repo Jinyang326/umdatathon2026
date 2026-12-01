@@ -42,6 +42,20 @@ python scripts/build_final_zip.py final-1201.pkl submission/PEARSEN_generator.zi
 python business_rule_map/package_map.py
 ```
 
+[Package 2](reviews/final_generator_package_2_20261201.md) of 1 December 2026 replaces the route list by the bank
+network and adds two party text rules:
+
+```bash
+python scripts/fit_bank_network.py final-1201.pkl network.pkl --version 3 --source /path/to/source.parquet
+python scripts/run_package_seeds.py PACKAGE_FOLDER runs 11 12 13 14 --without v7_duration
+python scripts/fit_duration_calibration.py quantiles uncalibrated-network.json runs/output-1?.csv
+python scripts/fit_duration_calibration.py fit /path/to/source_profiles.duckdb network.pkl uncalibrated-network.json timed-network.pkl
+python scripts/candidate_model.py timed-network.pkl package-2.pkl --party-text-rules /path/to/source.parquet
+python scripts/build_final_zip.py package-2.pkl submission/PEARSEN_generator.zip
+python business_rule_map/package_map.py
+```
+
+`scripts/network_measures.py` measures the bank network and `scripts/rule_checks.py` each rule inside its condition.
 `scripts/score_targeted.py` scores the checks named at the second workshop; `scripts/run_package_seeds.py` writes
 one million rows per seed from a ZIP or a package folder.
 
