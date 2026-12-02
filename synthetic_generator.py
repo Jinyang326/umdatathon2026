@@ -613,7 +613,7 @@ class PaymentGenerator:
         """Per-(bank, type) finite size-biased LogNormal sender selection with optional singleton tail."""
         ss=self.m['sender_structure']
         bi=banks.astype(np.int64);ti=business.astype(np.int64)
-        K=ss['K'][bi,ti].astype(np.float64)
+        K=ss['K'][bi,ti].astype(np.float64)*float(ss.get('K_scale',1.0))
         sigma=ss['sigma'][bi,ti].astype(np.float64)
         z=self.sender_rng.standard_normal(len(banks))
         r=np.floor(K*_ndtr_approx(z-sigma))
@@ -1039,7 +1039,9 @@ class PaymentGenerator:
     def romance_victim_bank(self,base,path,ob,cur,es,record_tags):
         """The victim's bank, currency and hour, drawn from the victim's country (see romance_victim_countries)."""
         m=self.m;countries,cdf,banks=self.romance_victims
-        u=(mix64(record_tags[base:base+1]*np.uint64(8)+np.uint64(self.seed+77101+np.arange(5)))%np.uint64(2**32)).astype(np.float64)/2**32
+        p_home=float(m.get('romance_home_currency_prob',0.0))
+        n_u=6 if p_home>0.0 else 5
+        u=(mix64(record_tags[base:base+1]*np.uint64(8)+np.uint64(self.seed+77101+np.arange(n_u)))%np.uint64(2**32)).astype(np.float64)/2**32
         pick=min(int(np.searchsorted(cdf,u[0],side='right')),len(cdf)-1)
         if countries is None:
             bank=int(banks[pick]);country=int(m['bank_country'][bank])
@@ -1048,7 +1050,14 @@ class PaymentGenerator:
             values,bank_cdf=banks[country]
             bank=int(values[min(int(np.searchsorted(bank_cdf,u[1],side='right')),len(values)-1)])
         path[base,0]=bank;ob[base]=bank
-        cur[base]=int(m['currency'].draw_uniform(np.array([country]),u[2:3],u[3:4])[0])
+        if p_home>0.0 and 'currency_home_v4' in m:
+            home_cur=int(m['currency_home_v4'][country])
+            if home_cur>=0 and u[5]<p_home:
+                cur[base]=home_cur
+            else:
+                cur[base]=int(m['currency'].draw_uniform(np.array([country]),u[2:3],u[3:4])[0])
+        else:
+            cur[base]=int(m['currency'].draw_uniform(np.array([country]),u[2:3],u[3:4])[0])
         day=es[base]//86400
         hour=m['hour'].draw_uniform(np.array([country]),u[4:5],u[3:4])
         if 'weekday_hours' in m:

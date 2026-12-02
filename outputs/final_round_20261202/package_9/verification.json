@@ -1,0 +1,239 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "a0f45e998958702620c26251660d0cdd1e623ea41f3a8c617e7813775b269658",
+ "uncompressed_bytes": 4744539,
+ "zip_bytes": 2223769,
+ "files": 16,
+ "limit_bytes": 5000000,
+ "built": "2 December 2026 by the teammate (PEARSEN_generator_pkg8_s10.zip), from package 8; its Python files are the files of this repository (scripts/build_final_zip.py gives b6ddbff6 from the same files, compressed differently); not uploaded at the time of this record",
+ "package_before": {
+  "zip_sha256": "628ed21539ca96f6df8c4551450ae0fe5a5dd83e4305bda34aa59602d4238932",
+  "record": "outputs/final_round_20261202/package_8/verification.json",
+  "leaderboard": "package 8 uploaded on 2 December 2026 at 1:18:37 PM (Malaysian time), status failed (no details)"
+ },
+ "code": "package 8 with the teammate's s10 changes to party_text.py, synthetic_generator.py and notebook_support.py; main.py unchanged (durations as whole seconds, its folder on sys.path, output.csv with normal permissions); party_text.py spells with AnyAscii when Unidecode is missing and stops only if both are missing; files stored rw-r--r-- with a fixed date",
+ "model": "the teammate's model from PEARSEN_generator_pkg8_s10.zip, unchanged; fit record pkg6_s10_fit, cut-off 1 July 2023",
+ "rules_added": [
+  "token line breaks wherever a cut splits two characters that are not spaces (party_text exact_line_breaks), and the first-line fix for an unnumbered piece in a numbered layout",
+  "sender layouts by customer type and by whether the account is an IBAN (four groups)",
+  "Swift's own country names in party text (swift_v5_text)",
+  "the receiver's country drawn by the bank's country and the receiver's customer type (residence_by_type)",
+  "round amounts with cut points 3.25 and 7.55 (amount cut_15)",
+  "romance victims at the 215 banks of the 341 romance series before July, paying in their home currency in 94.7% of series (romance_victim_banks, romance_home_currency_prob)"
+ ],
+ "left_out": "nothing of s10",
+ "results": [
+  "reviews/final_generator_teammate_s10_20261202.md"
+ ],
+ "rows": 1000000,
+ "columns": 20,
+ "output_sha256": {
+  "2026": "4999f1e07c8d4170d3914a5487ea159a00f8e3ef8b47fee612b9520e550a019e",
+  "7": "21b0ff94eb248ae5c73a90297c38f7278aa9f0ded8b6c3a6a5cfeea89ac23463",
+  "42": "4d487090065b4f48a69d8d0a13afebc608161b1ab57d873f13e90faaa7145bb5"
+ },
+ "judging_image": "quay.io/jupyter/scipy-notebook@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc",
+ "local_image": "pearsen-scipy:verification-unidecode: pearsen-scipy:verification (image id sha256:2bb415e9325aa8446b2019683acb626b408b63325fb3c1caa86bc5f35ad17326) with Unidecode-1.4.0-py3-none-any.whl (SHA-256 c3c7606c27503ad8d501270406e345ddb480a7b5f38827eafe4fa82a137f0021) installed",
+ "added_with_pip": {
+  "AnyAscii": "0.3.3",
+  "Faker": "40.63.0",
+  "Geopandas": "1.2.0",
+  "Polars": "2.2.0",
+  "Pycountry": "26.2.16",
+  "Unidecode": "1.4.0"
+ },
+ "image_libraries": {
+  "Python": "3.13.18",
+  "NumPy": "2.5.5",
+  "pandas": "3.1.1",
+  "SciPy": "1.18.1"
+ },
+ "organisers_library_list": "requirements.txt of 1 December 2026: every library the package imports has the same version in the local image; 15 libraries the package does not import differ, and Unidecode 1.4.0 is the only library in the list and not in pearsen-scipy:verification",
+ "network": "none",
+ "machine": "Apple-silicon laptop, 4 processor cores and 5 GB given to the container",
+ "seconds_in_image": {
+  "2026": 56.2,
+  "7": 72.5,
+  "42": 69.0
+ },
+ "limit_seconds": 3600,
+ "peak_memory_mb_seed_7": 824,
+ "entry_points": {
+  "checked": "in the judging image, network off, seed 2026, 2 December 2026",
+  "python main.py, run from another folder": {
+   "exit": 0,
+   "output_sha256": "4999f1e07c8d4170d3914a5487ea159a00f8e3ef8b47fee612b9520e550a019e"
+  },
+  "import main; main.__main__()": {
+   "exit": 0,
+   "output_sha256": "4999f1e07c8d4170d3914a5487ea159a00f8e3ef8b47fee612b9520e550a019e"
+  },
+  "import main; main.main()": {
+   "exit": 0,
+   "output_sha256": "4999f1e07c8d4170d3914a5487ea159a00f8e3ef8b47fee612b9520e550a019e"
+  }
+ },
+ "same_bytes_elsewhere": "cloud Linux x86-64: the same output bytes on seeds 2026, 7 and 42",
+ "records_equal_to_a_swift_record": {
+  "swift_records_compared": 10000000,
+  "by_text_of_all_20_columns": {
+   "2026": 0,
+   "7": 0,
+   "42": 0
+  },
+  "outputs": "the three outputs written in the judging image; evaluator-SEED.json source_record_overlaps"
+ },
+ "scores_on_our_scale": {
+  "note": "100 x (1 - mean Jensen-Shannon distance) per group, weights 0.65, 0.20, 0.15; not the leaderboard's scale",
+  "package_9": {
+   "2026": 93.795,
+   "7": 93.787,
+   "42": 93.746
+  },
+  "package_8": {
+   "2026": 93.741,
+   "7": 93.745,
+   "42": 93.695
+  },
+  "package_7": {
+   "2026": 93.514,
+   "7": 93.513,
+   "42": 93.492
+  },
+  "two_swift_samples": 94.32
+ },
+ "mean_distance_of_the_70_checks": {
+  "package_9": {
+   "2026": 0.0401,
+   "7": 0.0401,
+   "42": 0.0408
+  },
+  "package_8": {
+   "2026": 0.042,
+   "7": 0.0416,
+   "42": 0.0426
+  },
+  "two_swift_samples": 0.0294
+ },
+ "theil_u_mean_gap": {
+  "2026": 0.00091,
+  "7": 0.00076,
+  "42": 0.0009
+ },
+ "rule_checks_mean": {
+  "package_9": {
+   "2026": 0.0126,
+   "7": 0.0123,
+   "42": 0.0125
+  },
+  "package_8": {
+   "2026": 0.0129,
+   "7": 0.0125
+  },
+  "two_swift_samples": 0.0107
+ },
+ "unit_tests": {
+  "passed": null,
+  "where": "the Mac, python -m unittest discover -s tests"
+ },
+ "accounts_seed_2026": {
+  "sender_accounts": 151804,
+  "receiver_accounts": 421588,
+  "swift_sample_sender_accounts": 150891,
+  "swift_sample_receiver_accounts": 414240
+ },
+ "rule_map": "PACKAGE_RULE_MAP.md and business_rule_map/package_rules.json, rebuilt from this ZIP: 62 entries on, 10 replaced, 15 off; four entries added for the s10 rules, the receiver's country by bank country now replaced",
+ "robustness_checks": {
+  "checked": "2 December 2026, network off",
+  "judging image with Unidecode, unpacked as root with unzip, run as jovyan with cd into the folder and python main.py": {
+   "exit": 0,
+   "seconds": 55,
+   "output_sha256_seed_2026": "4999f1e07c8d4170d3914a5487ea159a00f8e3ef8b47fee612b9520e550a019e"
+  },
+  "five libraries only, 2 processor cores, 2 GB": {
+   "exit": 0,
+   "output_sha256_seed_2026": "e67c1ec9cc214dce73c3670ef93d731a265c934284bb0e6c6258d9c1c2772241",
+   "note": "AnyAscii spelling"
+  },
+  "column types against the Swift file (Polars 2.2.0 and pandas 3.1.1 defaults; Swift file read on its first 300,000 records)": {
+   "same type in all 20 columns": true,
+   "stack output.csv under the Swift file": "succeeds",
+   "join with the Swift file on all 20 columns": "succeeds",
+   "read output.csv with the Swift file's column types": "succeeds"
+  }
+ },
+ "earlier_zips": [
+  {
+   "zip_sha256": "bd5a1bce8d5a12f61661de40751998ac3eb9640089720a4a1419429aa67f31f5",
+   "uncompressed_bytes": 4575865,
+   "leaderboard": "uploaded on 2 December 2026, status failed (the page gives no details; failed uploads do not count)",
+   "fails_when": [
+    "Unidecode is not installed (the five libraries named in the case study): ModuleNotFoundError at import",
+    "main.py is loaded by its path from another folder without its folder on sys.path: ModuleNotFoundError for synthetic_generator"
+   ]
+  },
+  {
+   "zip_sha256": "803142b37f402507c5d761df52309ab1b5483a975f9c2ab3a898aa38c1e82bad",
+   "uncompressed_bytes": 4576604,
+   "leaderboard": "uploaded on 2 December 2026, status failed (no details)",
+   "fails_when": [
+    "the ZIP is unpacked by one user (for example with unzip as root) and run by another: every file is stored rw-------, so main.py cannot be read (PermissionError); bd5a1bce has the same permissions",
+    "output.csv is written rw------- through a temporary file, so another user cannot read it"
+   ]
+  },
+  {
+   "zip_sha256": "1136cd3d06b0a2f1a08fe754145ba109b847947f33d2bbe149469ea95d68e12e",
+   "uncompressed_bytes": 4576807,
+   "leaderboard": "uploaded on 2 December 2026, status failed (no details)",
+   "fails_when": [
+    "a reader takes the column types from the Swift file, stacks the two files or joins them on all columns: every duration is written 34.0 where the Swift file writes 34 in all 10,000,000 records"
+   ]
+  },
+  {
+   "zip_sha256": "628ed21539ca96f6df8c4551450ae0fe5a5dd83e4305bda34aa59602d4238932",
+   "uncompressed_bytes": 4611021,
+   "leaderboard": "uploaded on 2 December 2026 at 1:18:37 PM, status failed within about ten minutes (no details)",
+   "fails_when": [
+    "not found: it passes every check of this record; the error has been asked of the organisers"
+   ]
+  }
+ ],
+ "romance_trade": {
+  "anomaly type given CURRENCY_CODE, gap": {
+   "package_8": {
+    "2026": 0.0459,
+    "7": 0.043,
+    "42": 0.055
+   },
+   "package_9": {
+    "2026": 0.013,
+    "7": 0.0054,
+    "42": 0.0148
+   }
+  },
+  "anomaly type given ORDERING_BIC8, gap": {
+   "package_8": {
+    "2026": 0.0056,
+    "7": 0.0022,
+    "42": 0.0213
+   },
+   "package_9": {
+    "2026": 0.0363,
+    "7": 0.0412,
+    "42": 0.052
+   }
+  },
+  "two_swift_samples": {
+   "anomaly type given CURRENCY_CODE": 0.0101,
+   "anomaly type given ORDERING_BIC8": 0.0064
+  },
+  "source": "cloud light scorer and main-SEED.json"
+ },
+ "leaderboard_uploads_2_december": [
+  "6:55:19 AM failed",
+  "7:08:20 AM failed",
+  "7:27:26 AM failed",
+  "7:51:03 AM failed",
+  "1:18:37 PM failed (package 8)"
+ ]
+}

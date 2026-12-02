@@ -49,3 +49,8 @@ Receiver texts with "@" per million: Swift 16,568, package 8 16,887 (package 7 1
 ## Still open
 Romance currency (above); "@" receivers by country; sender party text (the largest gap, about 0.3 points); graph shape
 0.009 to 0.011 against 0.006.
+
+## Addendum, 2 December 2026: the upload failed
+Package 8 was uploaded at 1:18:37 PM (Malaysian time) and showed "failed" about ten minutes later, as the four uploads
+of the morning did. Whole-second durations did not make it score; the cause is not known. Package 9
+([s10](final_generator_teammate_s10_20261202.md)) replaces it in `submission/`.

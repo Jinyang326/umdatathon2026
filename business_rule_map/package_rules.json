@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "628ed21539ca96f6df8c4551450ae0fe5a5dd83e4305bda34aa59602d4238932",
-    "uncompressed_bytes": 4611021,
+    "sha256": "a0f45e998958702620c26251660d0cdd1e623ea41f3a8c617e7813775b269658",
+    "uncompressed_bytes": 4744539,
     "files": 16
   },
   "traced_rows": 50000,
@@ -12,11 +12,11 @@
       "R022"
     ],
     "numbered_rules_off": [],
-    "first_round_tables_on": 5,
+    "first_round_tables_on": 4,
     "first_round_tables_off": 13,
-    "first_round_tables_replaced": 3,
-    "final_round_additions_on": 32,
-    "final_round_additions": 39,
+    "first_round_tables_replaced": 4,
+    "final_round_additions_on": 36,
+    "final_round_additions": 43,
     "reduced": 2,
     "unreached": 0
   },
@@ -803,6 +803,22 @@
       "evidence": {}
     },
     {
+      "step": 7,
+      "kind": "final",
+      "name": "Round amounts: a leading figure under 3.25 rounds to 1, under 7.55 to 5, otherwise to 10",
+      "short": "Cut points of round amounts",
+      "tables": [
+        "amount.cut_15"
+      ],
+      "calls": [
+        "notebook_support.py:generate_amounts"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
       "step": 8,
       "kind": "rule",
       "rule": "R015",
@@ -1009,9 +1025,7 @@
         "tables_not_in_the_model": [
           "romance_victim_countries"
         ],
-        "functions_not_reached": [
-          "synthetic_generator.py:romance_victim_bank"
-        ]
+        "functions_not_reached": []
       },
       "left_out_megabytes": null
     },
@@ -1036,6 +1050,23 @@
         "functions_not_reached": []
       },
       "left_out_megabytes": null
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "A romance-scam victim banks at one of the 215 banks of the 341 romance series before July, drawn by its number of series, and pays in the home currency in 94.7% of series",
+      "short": "Romance victims at their banks, home currency",
+      "tables": [
+        "romance_victim_banks",
+        "romance_home_currency_prob"
+      ],
+      "calls": [
+        "synthetic_generator.py:romance_victim_bank"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
     },
     {
       "step": 5,
@@ -1164,8 +1195,32 @@
         "residence"
       ],
       "fit": "before July",
+      "replaced_by": [
+        "residence_by_type"
+      ],
+      "replaced_note": "the receiver's customer type is added to the bank's country",
       "rule": "",
       "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "residence_by_type"
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "kind": "final",
+      "name": "The receiver's country is drawn by the country of the receiving bank and the receiver's customer type",
+      "short": "Receiver's country by bank country and customer type",
+      "tables": [
+        "residence_by_type"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, 452 keys, by a teammate (fit record in the model)",
+      "rule": "",
       "status": "on",
       "evidence": {}
     },
@@ -1547,6 +1602,23 @@
         "party_text.py:render"
       ],
       "fit": "before July, 18 groups, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "TOKENS mark a line break wherever a cut splits two characters that are not spaces; sender layouts follow the customer type and whether the account is an IBAN; countries are written with Swift's own names",
+      "short": "Line breaks, IBAN layouts, Swift country names",
+      "tables": [
+        "party_text.exact_line_breaks",
+        "party_text.swift_v5_text"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
       "rule": "",
       "status": "on",
       "evidence": {}

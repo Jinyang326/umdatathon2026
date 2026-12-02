@@ -4,31 +4,27 @@
 
 | | |
 |---|---|
-| SHA-256 | `628ed21539ca96f6df8c4551450ae0fe5a5dd83e4305bda34aa59602d4238932` |
-| Size | 4,611,021 bytes uncompressed, against a limit of 5 MB (2,203,647 bytes as a ZIP) |
+| SHA-256 | `a0f45e998958702620c26251660d0cdd1e623ea41f3a8c617e7813775b269658` |
+| Size | 4,744,539 bytes uncompressed, against a limit of 5 MB (2,223,769 bytes as a ZIP) |
 | Files | 16, all in the root of the ZIP |
-| Built | 2 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `3f41b403` (seed 2026) |
-| Run time | 51 seconds in the judging image with Unidecode added, network off; peak memory 819 MB |
+| Built | 2 December 2026 by a teammate from package 8; its Python files are the files of this repository |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `4999f1e0` (seed 2026) |
+| Run time | 56 to 73 seconds in the judging image with Unidecode added, network off; peak memory 824 MB |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-Package 8 is the teammate's s9 (code and model) with this repository's `main.py`. Our scale: 93.74, 93.74, 93.70 on
-seeds 2026, 7 and 42 (package 7: 93.51, 93.51, 93.49; two Swift samples 94.32).
+Package 9 is the teammate's s10, built on package 8. Our scale: 93.80, 93.79, 93.75 on seeds 2026, 7 and 42
+(package 8: 93.74, 93.74, 93.70; two Swift samples 94.32). What it adds: line breaks marked as the file marks them,
+sender layouts by account type, Swift's own country names, the receiver's country by customer type, new cut points
+for round amounts, and romance victims at their own banks in their home currency.
 
-It replaces package 7, whose three uploads of 2 December 2026 failed (`bd5a1bce`, `803142b3`, `1136cd3d`); the page
-gives no reason. Package 7 wrote every duration as "34.0" where the Swift file writes "34", so a reader that takes
-the column types from the Swift file, stacks the two files or joins them on all columns stops. This ZIP writes whole
-seconds. It also keeps the earlier fixes: every file stored rw-r--r--, `output.csv` with normal permissions,
-`main.py` puts its own folder on `sys.path`, and names are spelled with AnyAscii when Unidecode is missing.
-
-What s7 to s9 add: Arabic-script sender names for banks in Arab countries; one-time senders; bank pairs drawn by
-binomial counts, a new pair used once; receiver repeats split into the busiest receivers and the tail; words between
-pieces of party text placed by their neighbours; amount offsets fitted again and a small spread of exchange rates.
-Left out: package 7's romance victims by country (it fixes the currency of romance scams but moves them to the wrong
-sending banks).
-[Results note](../reviews/final_generator_teammate_s9_20261202.md), [package 7](../reviews/final_generator_package_7_20261201.md),
-[package 6](../reviews/final_generator_package_6_20261201.md), [package 4](../reviews/final_generator_package_4_20261201.md),
-[verification record](../outputs/final_round_20261202/package_8/verification.json).
+No upload has scored yet. Five uploads of 2 December 2026 failed (6:55, 7:08, 7:27 and 7:51 AM: package 7 and its
+fixes; 1:18 PM: package 8); the page gives no reason, and the organisers have been asked for the error. This ZIP
+keeps every fix made after those uploads: durations written as whole seconds, every file stored rw-r--r--,
+`output.csv` with normal permissions, `main.py` puts its own folder on `sys.path`, and names are spelled with
+AnyAscii when Unidecode is missing.
+[Results note](../reviews/final_generator_teammate_s10_20261202.md), [package 8](../reviews/final_generator_teammate_s9_20261202.md),
+[package 7](../reviews/final_generator_package_7_20261201.md),
+[verification record](../outputs/final_round_20261202/package_9/verification.json).
 What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
 `tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.

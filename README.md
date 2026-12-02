@@ -55,8 +55,8 @@ brackets). The handbook itself is not stored in this repository.
 
 | Deliverable | File | State on 2 December 2026 |
 |---|---|---|
-| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 8 (the teammate's s9 with whole-second durations), SHA-256 beginning `628ed215`, 4,611,021 of 5,000,000 bytes; 93.74, 93.74, 93.70 on our scale. Verified in the judging image with Unidecode added: [results note](reviews/final_generator_teammate_s9_20261202.md), [record](outputs/final_round_20261202/package_8/verification.json). Three uploads of package 7 failed on 2 December 2026; no upload has scored yet. Upload deadline: 4 December 2026, 12am (finalists' briefing, section 5). |
-| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 8: 59 entries on, 9 replaced, 15 off. |
+| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 9 (the teammate's s10, built on package 8), SHA-256 beginning `a0f45e99`, 4,744,539 of 5,000,000 bytes; 93.80, 93.79, 93.75 on our scale. Verified in the judging image with Unidecode added: [results note](reviews/final_generator_teammate_s10_20261202.md), [record](outputs/final_round_20261202/package_9/verification.json). Five uploads failed on 2 December 2026 (package 7 and its fixes, then package 8); no upload has scored yet. Upload deadline: 4 December 2026, 12am (finalists' briefing, section 5). |
+| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 9: 62 entries on, 10 replaced, 15 off. |
 | Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Rebuilt on package 7 on 1 December 2026; every number is read from the records of that package ([sources by slide](slides/v5/README.md)). |
 | Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
 | How to rebuild | [GENERATION.md](GENERATION.md) | Fit scripts and the build chain up to package 7. |
@@ -85,7 +85,7 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (package 8, SHA-256 beginning `628ed215`, since 2 December 2026; it replaces package 7, whose three uploads failed: `bd5a1bce`, `803142b3`, `1136cd3d`).
+  (package 9, SHA-256 beginning `a0f45e99`, since 2 December 2026; it replaces package 8 and package 7, whose uploads failed).
   Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one

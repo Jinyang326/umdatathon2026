@@ -18,7 +18,12 @@ try:  # Unidecode is in the organisers' library list of 1 December 2026; the fiv
     from unidecode import unidecode
 except ImportError:
     unidecode = None
-from anyascii import anyascii
+try:
+    from anyascii import anyascii
+except ImportError:
+    anyascii = None
+if unidecode is None and anyascii is None:
+    raise ImportError("party_text requires either unidecode or anyascii")
 from faker import Faker
 from faker.config import AVAILABLE_LOCALES
 
@@ -230,12 +235,14 @@ def _adj_street_mask(steps):
     return mask
 
 
-def _other_words_bucket(prev_tok, next_tok):
+def _other_words_bucket(prev_tok, next_tok, has_street_before=True):
     """Semantic placement bucket for an <other_words> token from its neighbor tags."""
     if next_tok in ("country_code", "country_name") and prev_tok in ("street", "chr", "post_code", "other_words"):
         return "before_cc"
     if next_tok is None and prev_tok in ("business", "business_core", "last_name", "street", "city", "post_code", "chr"):
         return "tail_end"
+    if next_tok == "city" and prev_tok == "chr" and not has_street_before:
+        return "chr_to_city_nost"
     if next_tok == "city" and prev_tok in ("street", "chr", "other_words"):
         return "before_city"
     if next_tok == "post_code" and prev_tok == "street":
@@ -326,6 +333,8 @@ class PartyText:
         self.swift_v5_locales = bool(table.get("swift_v5_locales"))
         self.swift_v5_text = bool(table.get("swift_v5_text"))
         self.safe_prefix_pool = bool(table.get("safe_prefix_pool"))
+        self.exact_line_breaks = bool(table.get("exact_line_breaks"))
+        self.fix_numbered_ow1 = bool(table.get("fix_numbered_ow1"))
         # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
         # kind (128 quantiles), and the piece is the pool value of the nearest length.
         self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
@@ -434,10 +443,20 @@ class PartyText:
         uniform = (np.asarray(layout_hash, dtype=np.uint64) >> np.uint64(11)).astype(np.float64) / float(1 << 53)
         choice = np.zeros(count, dtype=np.int64)
         business = np.asarray(business, dtype=bool)
-        for flag in (False, True):
-            layouts, cdf = self.groups[(role, flag)]
-            rows = np.flatnonzero(business == flag)
-            choice[rows] = np.minimum(np.searchsorted(cdf, uniform[rows], side="right"), len(layouts) - 1)
+        use_iban_groups = role == 0 and (0, False, False) in self.groups and (0, False, True) in self.groups
+        if use_iban_groups:
+            is_iban = np.fromiter(("<iban:" in tok for tok in account_tokens), dtype=bool, count=count)
+            for flag in (False, True):
+                for ib in (False, True):
+                    layouts, cdf = self.groups[(0, flag, ib)]
+                    rows = np.flatnonzero((business == flag) & (is_iban == ib))
+                    choice[rows] = np.minimum(np.searchsorted(cdf, uniform[rows], side="right"), len(layouts) - 1)
+        else:
+            is_iban = None
+            for flag in (False, True):
+                layouts, cdf = self.groups[(role, flag)]
+                rows = np.flatnonzero(business == flag)
+                choice[rows] = np.minimum(np.searchsorted(cdf, uniform[rows], side="right"), len(layouts) - 1)
         stable = np.asarray(account_hash, dtype=np.uint64).tolist()
         varying = np.asarray(layout_hash, dtype=np.uint64).tolist()
         rec_list = np.asarray(record_hash, dtype=np.uint64).tolist() if self.t3_groups else None
@@ -447,8 +466,12 @@ class PartyText:
         adj_by_cc = self.adj_street_by_country
         oth_by_cc = self.other_body_by_country
         pc_by_cc = self.post_code_masks
-        group_lines = {flag: self._group_lines[(role, flag)] for flag in (False, True)}
-        t3_probs = {flag: self.t3_prob.get((role, flag)) for flag in (False, True)}
+        if use_iban_groups:
+            group_lines = {(flag, ib): self._group_lines[(0, flag, ib)] for flag in (False, True) for ib in (False, True)}
+            t3_probs = {(flag, ib): self.t3_prob.get((0, flag, ib)) for flag in (False, True) for ib in (False, True)}
+        else:
+            group_lines = {flag: self._group_lines[(role, flag)] for flag in (False, True)}
+            t3_probs = {flag: self.t3_prob.get((role, flag)) for flag in (False, True)}
         t3_groups = {flag: self.t3_groups.get((role, flag)) for flag in (False, True)}
         sender_mix = self.sender_t3_mix
         global_plain_wrap = self.global_plain_wrap
@@ -460,8 +483,9 @@ class PartyText:
 
         for row in range(count):
             biz = bool(business[row])
+            gkey = (biz, bool(is_iban[row])) if use_iban_groups else biz
             row_choice = choice[row]
-            prefix, base_lines = group_lines[biz][row_choice]
+            prefix, base_lines = group_lines[gkey][row_choice]
             country, key, state = countries[row], stable[row], varying[row] | 1
             pool = self.pool(country, key >> 40)
             text_lines, token_lines = [], []
@@ -474,7 +498,7 @@ class PartyText:
 
             line_entries = [(num, st, adj_mask, False) for num, st, adj_mask in base_lines]
             t3_state = 1
-            t3_prob_arr = t3_probs[biz]
+            t3_prob_arr = t3_probs[gkey]
             t3_group = t3_groups[biz]
             if t3_group is not None and t3_prob_arr is not None:
                 p = float(t3_prob_arr[row_choice])
@@ -629,10 +653,11 @@ class PartyText:
                             if swift_v4_text:
                                 prev_tok = next((steps[k][0] for k in range(step_idx - 1, -1, -1) if not isinstance(steps[k], str)), None)
                                 next_tok = next((steps[k][0] for k in range(step_idx + 1, len(steps)) if not isinstance(steps[k], str)), None)
+                                has_street_before = any(not isinstance(steps[k], str) and steps[k][0] == "street" for k in range(step_idx))
                                 ow_seed = ((key * OTHER_WORDS) & MASK64)
                                 ow_bits = ow_seed >> 17
                                 ctx_lengths = self.other_words_ctx_lengths
-                                ctx_bucket = _other_words_bucket(prev_tok, next_tok) if ctx_lengths else None
+                                ctx_bucket = _other_words_bucket(prev_tok, next_tok, has_street_before) if ctx_lengths else None
                                 ctx_arr = ctx_lengths.get((role, ctx_bucket)) if ctx_lengths else None
                                 ctx_len = int(ctx_arr[ow_bits & (len(ctx_arr) - 1)]) if ctx_arr is not None else None
 
@@ -654,7 +679,29 @@ class PartyText:
                                             return sized_cand
                                     return ref
 
-                                if ctx_bucket == "before_city":
+                                if (
+                                    self.fix_numbered_ow1
+                                    and entry_idx == 0
+                                    and not numbered
+                                    and len(steps) == 1
+                                    and any(e[0] in ("2/", "3/") for e in line_entries[1:])
+                                ):
+                                    target_total = min(len(_default_sized_ref()), 35)
+                                    if target_total >= 4:
+                                        name_src = "business" if biz else "name"
+                                        vals = pool[name_src]
+                                        opts = self.by_length(pool, "other_words:" + name_src, vals)[target_total - 2]
+                                        piece = "1/" + opts[(ow_seed >> 7) % len(opts)]
+                                        tags += f"<other_words:{len(piece)}>"
+                                    else:
+                                        piece = _default_sized_ref()
+                                        tags += f"<other_words:{len(piece)}>"
+                                elif ctx_bucket == "chr_to_city_nost":
+                                    first_tok_idx = next((k for k in range(len(steps)) if not isinstance(steps[k], str)), -1)
+                                    prev_idx = next((k for k in range(step_idx - 1, -1, -1) if not isinstance(steps[k], str)), -1)
+                                    piece = _sized_field("last_name") if prev_idx == first_tok_idx else _sized_field("street")
+                                    tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
+                                elif ctx_bucket == "before_city":
                                     if pc_by_cc and country in pc_by_cc:
                                         piece = _sample_mask(pc_by_cc[country], ow_seed)
                                     else:
@@ -781,9 +828,16 @@ class PartyText:
                         continue
                     if len(text) > width and cut_as_file:
                         # The file cuts every `width` characters, drops the spaces at the cut, and writes a line break
-                        # in TOKENS only when the cut falls inside a piece.
-                        marks = "".join(f"<line_break:{cut}>" for cut in range(width, len(text), width)
-                                        if any(start < cut < end for start, end in spans))
+                        # in TOKENS only when the cut falls inside a piece (or non-space boundary when exact_line_breaks).
+                        if self.exact_line_breaks:
+                            marks = "".join(
+                                f"<line_break:{cut}>"
+                                for cut in range(width, len(text), width)
+                                if text[cut - 1] != " " and text[cut] != " "
+                            )
+                        else:
+                            marks = "".join(f"<line_break:{cut}>" for cut in range(width, len(text), width)
+                                            if any(start < cut < end for start, end in spans))
                         token_lines.append(line_tok_prefix + marks + numbered + tags)
                         for start in range(0, len(text), width):
                             part = text[start:start + width].strip()
@@ -813,12 +867,19 @@ class PartyText:
                 body = "\n".join(body_parts)
                 for j, (_, tags, _) in enumerate(rendered_lines):
                     if j == 0 and offsets[0] is not None and len(body) > WRAP:
-                        lo, hi, shifted = offsets[0]
-                        marks = "".join(
-                            f"<line_break:{cut}>"
-                            for cut in range(WRAP, len(body), WRAP)
-                            if lo < cut < hi and any(a < cut < b for a, b in shifted)
-                        )
+                        if self.exact_line_breaks:
+                            marks = "".join(
+                                f"<line_break:{cut}>"
+                                for cut in range(WRAP, len(body), WRAP)
+                                if body[cut - 1] not in (" ", "\n") and body[cut] not in (" ", "\n")
+                            )
+                        else:
+                            lo, hi, shifted = offsets[0]
+                            marks = "".join(
+                                f"<line_break:{cut}>"
+                                for cut in range(WRAP, len(body), WRAP)
+                                if lo < cut < hi and any(a < cut < b for a, b in shifted)
+                            )
                         token_lines.append(marks + tags)
                     else:
                         token_lines.append(tags)

@@ -247,7 +247,8 @@ def generate_amounts(frame: pd.DataFrame, model: dict, seed: int):
     local = latent / rate
     power = 10 ** np.floor(np.log10(local))
     front, u = local / power, rng.random(len(frame))
-    nice15 = np.where(front < 3, 1., np.where(front < 7.5, 5., 10.)) * power
+    c_lo, c_hi = model.get("cut_15", (3.0, 7.5))
+    nice15 = np.where(front < c_lo, 1., np.where(front < c_hi, 5., 10.)) * power
     other = rng.choice(model["other_digits"], len(frame), p=model["other_weights"]) * power
     cut = model["p15"] + model["prest"]
     written = np.where(u < model["p15"], nice15, np.where(u < cut, other, local))
