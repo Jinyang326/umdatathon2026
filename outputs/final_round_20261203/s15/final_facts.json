@@ -6,7 +6,7 @@
   "files": 16
  },
  "leaderboard": {
-  "checked": "2 December 2026, 11:20:52 PM (Malaysian time), scores as of 11:19:05 PM",
+  "checked": "screenshot from Eugene on 3 December 2026; latest entry on the board reached 2 December 2026, 11:39:09 PM",
   "weights": {
    "graph": 20,
    "features": 64,
@@ -18,8 +18,7 @@
    "graph": 88.2,
    "features": 97.5,
    "text": 99.2,
-   "place": 2,
-   "teams": 9
+   "place": 3
   },
   "first_scored_upload": {
    "upload": "5:37:47 PM, the S11 package with the direct main.py (e2356757)",
@@ -29,13 +28,42 @@
    "text": 99.2
   },
   "first_place": {
+   "team": "TEMPEH GEPREK",
+   "total": 96.25,
+   "graph": 88.4,
+   "features": 97.8,
+   "text": 99.9,
+   "reached": "2 December 2026, 11:39:09 PM"
+  },
+  "source": "screenshots from Eugene",
+  "earlier_snapshot": {
+   "checked": "2 December 2026, 11:20:52 PM (Malaysian time), scores as of 11:19:05 PM",
+   "place": 2,
+   "teams": 9,
+   "first_place": {
+    "team": "Frogger",
+    "total": 96.09,
+    "graph": 88.2,
+    "features": 97.6,
+    "text": 99.8
+   }
+  },
+  "second_place": {
    "team": "Frogger",
    "total": 96.09,
    "graph": 88.2,
    "features": 97.6,
-   "text": 99.8
+   "text": 99.8,
+   "reached": "2 December 2026, 12:42:57 AM"
   },
-  "source": "screenshots from Eugene"
+  "fourth_place": {
+   "team": "DDoS",
+   "total": 95.89,
+   "graph": 88.1,
+   "features": 97.5,
+   "text": 99.2
+  },
+  "behind_first": 0.31
  },
  "account_network": {
   "note": "joined sender and receiver accounts, one million payments; s15 accounts equal s13's (only text and USD amounts changed after s13); Swift samples: hash(blk, r) % 10 = 0 and 1 of the parquet copy; script graphm.py",

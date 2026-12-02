@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Package | s15, the second scored upload: **95.94 on the leaderboard**, second of nine teams |
+| Package | s15, the second scored upload: **95.94 on the leaderboard**, third, 0.31 behind first (board as of 2 December 2026, 11:39 PM) |
 | SHA-256 | `7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47` |
 | Size | 4,894,207 bytes uncompressed, 2,245,017 bytes compressed |
 | Files | 16, all in the ZIP root |

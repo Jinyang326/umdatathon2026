@@ -253,7 +253,7 @@ def opening():
              "We build each payment **from its route**: currency, payment type and duration follow from it.", 24, INK)
     y = text(slide, LEFT, y + .12, 11.6,
          f"Distance to the file **{now:.3f}**, twelve times closer · Leaderboard **{board['total']:.2f}**, "
-         f"**{ORDINAL[board['place']]}** of {TEAMS[board['teams']]}", 18, ACCENT)
+         f"**{ORDINAL[board['place']]}**, {BOARD['behind_first']:.2f} behind first", 18, ACCENT)
     columns(slide, [
         ("Columns have fixed layouts", [f"**All {FORMATS['swift_banks']:,}** bank codes: four digits, country, two characters",
                                         f"**{main:.1f}%** of accounts use their bank's **main format**",
@@ -273,7 +273,7 @@ def opening():
           f"type and the duration follow from it. Three: customers repeat. A bank's busiest receiver takes about {top_receiver:.0f}% "
           f"of its payments, and about {ALSO_RECEIVE:.0f}% of the accounts that send also receive. Built in that order, the generator "
           "is about twelve times closer to the file than our preliminary-round generator cut to 5 MB, and scores "
-          f"{board['total']:.2f} on the leaderboard, {ORDINAL[board['place']]} of {board['teams']} teams.")
+          f"{board['total']:.2f} on the leaderboard, {ORDINAL[board['place']]}, {BOARD['behind_first']:.2f} behind the first team.")
 
 
 def changed():
@@ -771,7 +771,7 @@ def evaluation():
     board, first = BOARD["final_package"], BOARD["first_scored_upload"]
     text(slide, x, TOP + .02, 4.3, "Leaderboard", 16, INK, True)
     text(slide, x, TOP + .38, 4.3, f"**{board['total']:.2f}**", 36, ACCENT)
-    text(slide, x + 1.95, TOP + .58, 2.35, f"**{ORDINAL[board['place']].capitalize()}** of {TEAMS[board['teams']]} teams", 15, INK)
+    text(slide, x + 1.95, TOP + .58, 2.35, f"**{ORDINAL[board['place']].capitalize()}**, {BOARD['behind_first']:.2f} behind first", 15, INK)
     text(slide, x, TOP + 1.18, 4.3, [
         f"Graph **{board['graph']}** · Features **{board['features']}** · Text **{board['text']}**",
         f"First scored upload **{first['total']:.2f}**, graph **{first['graph']}**"], 13, gap=5, max_h=.9)
@@ -784,9 +784,10 @@ def evaluation():
         f"Graph: ours **{graph_ours:.1f}**, the leaderboard's **{first['graph']}**: ours missed the **account network**"],
          13, gap=7, max_h=BOT - TOP - 2.63)
     footer(slide, "One million payments, seed 2026. Bank codes: two Swift samples share few whole routes, so their own distance is high. "
-                  f"Leaderboard weights: graph {BOARD['weights']['graph']}%, features {BOARD['weights']['features']}%, text {BOARD['weights']['text']}%; 2 December 2026, 11:19 PM.")
+                  f"Leaderboard weights: graph {BOARD['weights']['graph']}%, features {BOARD['weights']['features']}%, text {BOARD['weights']['text']}%; board as of 2 December 2026, 11:39 PM.")
     notes(slide, "10:05 to 11:00. Two scorecards. The leaderboard, with Swift's own metrics: "
-          f"{board['total']:.2f}, second of nine, with graph {board['graph']}, features {board['features']} and text {board['text']}. "
+          f"{board['total']:.2f}, third, {BOARD['behind_first']:.2f} behind first, with graph {board['graph']}, features {board['features']} "
+          f"and text {board['text']}; the first team has {BOARD['first_place']['features']} and {BOARD['first_place']['text']} on features and text. "
           "And our 70 checks over all 20 columns, with the same two measures, Jensen-Shannon distance and Theil's U: "
           f"the preliminary-round generator cut to 5 MB was at {before[-1]:.2f}, the package is at {after[-1]:.3f}, two samples of the "
           f"file at {floor[-1]:.3f}. Our checks rated the graph at {graph_ours:.0f}, the leaderboard at {first['graph']:.0f}: the "

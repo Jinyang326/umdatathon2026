@@ -1,8 +1,9 @@
 # s15: accounts shared between roles, sender text punctuation, one exchange rate per day
 
-s15 is the package of the second scored upload (2 December 2026, 11:15:15 PM): **95.94 on the leaderboard, second of nine
-teams** (graph 88.2, features 97.5, text 99.2). The first scored upload, S11 with the entry point that writes output.csv
-directly (SHA-256 e2356757), had 95.83 (graph 87.7, features 97.5, text 99.2).
+s15 is the package of the second scored upload (2 December 2026, 11:15:15 PM): **95.94 on the leaderboard** (graph 88.2,
+features 97.5, text 99.2). It was second when scored; since 11:39 PM it is third, 0.31 behind TEMPEH GEPREK (96.25: graph
+88.4, features 97.8, text 99.9) and 0.15 behind Frogger (96.09). The first scored upload, S11 with the entry point that
+writes output.csv directly (SHA-256 e2356757), had 95.83 (graph 87.7, features 97.5, text 99.2).
 
 ## What changed after S11
 
