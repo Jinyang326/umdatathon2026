@@ -131,8 +131,8 @@
   "two_swift_samples": 0.0107
  },
  "unit_tests": {
-  "passed": null,
-  "where": "the Mac, python -m unittest discover -s tests"
+  "passed": 111,
+  "where": "the Mac, python -m unittest discover -s tests, 2 December 2026"
  },
  "accounts_seed_2026": {
   "sender_accounts": 151804,
