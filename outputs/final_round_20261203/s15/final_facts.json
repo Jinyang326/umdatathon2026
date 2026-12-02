@@ -1,0 +1,210 @@
+{
+ "package": {
+  "name": "s15",
+  "zip_sha256": "7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47",
+  "uncompressed_bytes": 4894207,
+  "files": 16
+ },
+ "leaderboard": {
+  "checked": "2 December 2026, 11:20:52 PM (Malaysian time), scores as of 11:19:05 PM",
+  "weights": {
+   "graph": 20,
+   "features": 64,
+   "text": 16
+  },
+  "final_package": {
+   "upload": "second scored upload, 11:15:15 PM",
+   "total": 95.94,
+   "graph": 88.2,
+   "features": 97.5,
+   "text": 99.2,
+   "place": 2,
+   "teams": 9
+  },
+  "first_scored_upload": {
+   "upload": "5:37:47 PM, the S11 package with the direct main.py (e2356757)",
+   "total": 95.83,
+   "graph": 87.7,
+   "features": 97.5,
+   "text": 99.2
+  },
+  "first_place": {
+   "team": "Frogger",
+   "total": 96.09,
+   "graph": 88.2,
+   "features": 97.6,
+   "text": 99.8
+  },
+  "source": "screenshots from Eugene"
+ },
+ "account_network": {
+  "note": "joined sender and receiver accounts, one million payments; s15 accounts equal s13's (only text and USD amounts changed after s13); Swift samples: hash(blk, r) % 10 = 0 and 1 of the parquet copy; script graphm.py",
+  "swift_sample": {
+   "sender_accounts": 150467,
+   "receiver_accounts": 414008,
+   "shared": 75397,
+   "sent_by_shared": 0.8903809509520023,
+   "received_by_shared": 0.6027917398110499,
+   "reciprocal_pairs": 0.00828685565687499,
+   "shared_strength_rank_corr": 0.7063850991022261,
+   "shared_same_type": 0.44776317360107165
+  },
+  "second_swift_sample": {
+   "shared": 74977,
+   "reciprocal_pairs": 0.008336084957325785,
+   "shared_strength_rank_corr": 0.7062445349753138
+  },
+  "final_package": {
+   "sender_accounts": 151804,
+   "receiver_accounts": 421604,
+   "shared": 77614,
+   "sent_by_shared": 0.888645,
+   "received_by_shared": 0.579873,
+   "reciprocal_pairs": 0.0070344597727180465,
+   "shared_strength_rank_corr": 0.6624408382180021,
+   "shared_same_type": 0.459594918442549
+  },
+  "first_scored_upload": {
+   "shared": 212,
+   "reciprocal_pairs": 0.0,
+   "shared_strength_rank_corr": 0.10405255461949917
+  },
+  "mean_of_six_measures": {
+   "two_swift_samples": 0.003,
+   "first_scored_upload": 0.0601,
+   "final_package": 0.0071
+  },
+  "whole_file": {
+   "sender_accounts": 391132,
+   "receiver_accounts": 2590877,
+   "in_both_roles": 253120,
+   "payments_sent_by_such_accounts": 0.9765,
+   "payments_received_by_such_accounts": 0.6426,
+   "same_bank_in_both_roles": 0.9987,
+   "same_customer_type_in_both_roles": 0.496
+  }
+ },
+ "exact_usd_amounts": {
+  "note": "payments by how often their exact USD amount occurs, bins 1, 2, 3-4, 5-9, 10-19, 20-49, 50-99, 100-499, 500+; Jensen-Shannon distance to a Swift sample",
+  "distance": {
+   "two_swift_samples": 0.0045,
+   "with_the_spread": 0.1044,
+   "one_rate_per_day": 0.0272
+  },
+  "distinct_usd_amounts": {
+   "swift_samples": [
+    631610,
+    631092
+   ],
+   "with_the_spread": 671588,
+   "one_rate_per_day": 627020
+  },
+  "eur_above_1000_sharing_an_exact_amount_that_day_percent": {
+   "swift_samples": [
+    14.85,
+    14.99
+   ],
+   "with_the_spread": 0.76,
+   "one_rate_per_day": 14.51,
+   "whole_file": 21.26,
+   "whole_file_next_day": 0.85
+  },
+  "cents_distance": {
+   "with_the_spread": 0.0088,
+   "one_rate_per_day": 0.0113,
+   "two_swift_samples": 0.006
+  }
+ },
+ "bank_pair_test": {
+  "note": "one-payment pairs of first and last bank, whole file; not kept in the package",
+  "mean_stored_partners_shared": {
+   "swift": 80.3,
+   "draw_by_weight": 67.5
+  },
+  "sending_banks_per_receiving_bank": {
+   "without": 0.008,
+   "walk": 0.0175,
+   "best_of_three": 0.0129,
+   "two_swift_samples": 0.008
+  },
+  "customer_bank_average_clustering": {
+   "swift": 0.5215,
+   "without": 0.4885,
+   "best_of_three": 0.5346
+  },
+  "our_total": {
+   "without": 93.877,
+   "walk": 93.839,
+   "best_of_three": 93.856
+  }
+ },
+ "middle_banks": {
+  "middle_bank_a_stored_partner_of_either_end": {
+   "swift": 0.881,
+   "draw_by_busyness": 0.881,
+   "package": 0.88
+  },
+  "three_bank_payments": 2097906
+ },
+ "progression": {
+  "note": "mean Jensen-Shannon distance over our 70 checks, seed 2026, each against the same cached Swift sample",
+  "steps": [
+   [
+    "Preliminary-round generator cut to 5 MB",
+    "outputs/final_round_20261130/aligned/step0-packaged-clock-corrected-2026.json"
+   ],
+   [
+    "Fixed layouts, bank count and middle banks",
+    "outputs/final_round_20261201/submitted/package-2026.json"
+   ],
+   [
+    "All bank pairs with two or more payments stored",
+    "outputs/final_round_20261201/package_2/main-2026.json"
+   ],
+   [
+    "Short account formats as written",
+    "outputs/final_round_20261201/package_4/main-2026.json"
+   ],
+   [
+    "Receivers and senders by bank",
+    "outputs/final_round_20261201/package_6/main-2026.json"
+   ],
+   [
+    "Weekday by the first bank's country",
+    "outputs/final_round_20261201/package_7/main-2026.json"
+   ],
+   [
+    "Arabic-script names, bank pairs as in a sample",
+    "outputs/final_round_20261202/package_8/main-2026.json"
+   ],
+   [
+    "Line breaks, receiver's country by customer type",
+    "outputs/final_round_20261202/package_9/main-2026.json"
+   ],
+   [
+    "Sender text by account rank",
+    "outputs/final_round_20261202/package_10/main-2026.json"
+   ],
+   [
+    "Shared accounts, coupled by rank",
+    "outputs/final_round_20261203/s13/main-2026.json"
+   ],
+   [
+    "Sender text punctuation and numbers",
+    "outputs/final_round_20261203/s14/main-2026.json"
+   ],
+   [
+    "One rate per currency and day",
+    "outputs/final_round_20261203/s15/main-2026.json"
+   ]
+  ]
+ },
+ "scam_victims": {
+  "romance_counts_follow_bank_volume_correlation": {
+   "India": 0.98,
+   "China": 0.96
+  },
+  "home_currency_share": 0.947,
+  "source": "teammate's s9 and s10 reviews, 2 December 2026 (claude/um-2026-teammate-s9-reviewed..., um-2026-teammate-s10-reviewed...)"
+ }
+}

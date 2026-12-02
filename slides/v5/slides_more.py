@@ -705,5 +705,5 @@ cp = prs.core_properties; cp.title = 'UMDAC Datathon 2026, Swift payments: slide
 cp.subject = 'Reconstructed business rules of the provided payment file'; cp.keywords = ''; cp.comments = ''; cp.last_modified_by = 'Team PEARSEN'
 if PROBLEMS: print('PROBLEMS:', *PROBLEMS, sep='\n  ')
 OUT = Path(__file__).resolve().parent / 'out'; OUT.mkdir(exist_ok=True)
-dest = OUT / {'20': 'UMDAC_2026_PEARSEN_slides_v5.pptx', '15': 'UMDAC_2026_PEARSEN_slides_v5_15.pptx', 'backup': 'UMDAC_2026_PEARSEN_slides_v5_backup.pptx', 'finale': 'UMDAC_2026_PEARSEN_final_pitch.pptx', 'finale12': 'UMDAC_2026_PEARSEN_final_pitch_12.pptx'}[MODE]
+dest = OUT / {'20': 'UMDAC_2026_PEARSEN_slides_v5.pptx', '15': 'UMDAC_2026_PEARSEN_slides_v5_15.pptx', 'backup': 'UMDAC_2026_PEARSEN_slides_v5_backup.pptx', 'finale': 'UMDAC_2026_PEARSEN_final_pitch.pptx', 'finale12': 'UMDAC_2026_PEARSEN_final_pitch_talk.pptx'}[MODE]
 prs.save(dest); print(dest, len(prs.slides), 'slides')

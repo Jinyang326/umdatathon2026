@@ -1,0 +1,37 @@
+{
+ "zip_sha256": "7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47",
+ "uncompressed_bytes": 4894207,
+ "files": 16,
+ "limit_bytes": 5000000,
+ "main_py_equals_the_scored_main_py": true,
+ "writes": [
+  "output.csv"
+ ],
+ "run": {
+  "seconds": [
+   98,
+   102
+  ],
+  "cores": 2,
+  "peak_memory_mb": 882,
+  "environment": "Linux, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1, Faker 40.63.0, Unidecode 1.4.0 (the organisers' versions)"
+ },
+ "same_output_on_a_repeat_run": "cf927768cb15137d",
+ "leaderboard_run": "scored 95.94 on 2 December 2026, 11:15:15 PM",
+ "swift_records_sharing_time_sender_and_receiver_account": 0,
+ "swift_records_compared": 10000000,
+ "libraries_imported": [
+  "numpy",
+  "pandas",
+  "scipy",
+  "unidecode (anyascii if missing)",
+  "faker",
+  "pycountry"
+ ],
+ "scores_on_our_scale": {
+  "2026": 93.869,
+  "7": 93.848,
+  "42": 93.831,
+  "two_swift_samples": 94.319
+ }
+}

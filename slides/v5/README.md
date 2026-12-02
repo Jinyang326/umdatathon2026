@@ -4,8 +4,8 @@ The full deck keeps the detailed evidence. The live pitch uses the same rule and
 
 | File | Slides | Contents |
 |---|---|---|
-| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 14 | Grand Finale live talk on the submitted generator: how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, senders and receivers, new bank pairs), what the cut from 761 MB to 5 MB kept and how the bank pairs are packed, the score on every column and the gaps left; references; two backup slides (rule map of the package, package checks) |
-| `out/UMDAC_2026_PEARSEN_final_pitch_12.pdf` (and `.pptx`) | 12 | The same talk without the two backup slides and without speaker notes |
+| `out/UMDAC_2026_PEARSEN_final_pitch.pdf` (and `.pptx`) | 17 | Grand Finale talk on the s15 package (scored 95.94): opening, what building the generator changed in the preliminary rules, the test method, how it builds a payment, six rules (bank codes and accounts, party text, routing, romance scams, senders and receivers with accounts shared between roles, new bank pairs), the size limit, scores with the leaderboard, distance step by step, gaps left; references; two backup slides (rule map of the package, package checks). Speaker notes timed to about 12 minutes |
+| `out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf` (and `.pptx`) | 15 | The same talk without the two backup slides and without speaker notes |
 | `out/UMDAC_2026_PEARSEN_slides_v5.pdf` (and `.pptx`) | 20 | All slides, one per feature group, with the implementation slide (18) |
 | `out/UMDAC_2026_PEARSEN_slides_v5_15.pdf` (and `.pptx`) | 15 | One main chart per feature slide, with the rule, how it was tested and why it matters. Slides 11–13 give V10 validation, the recovery follow-up and the scam review workload. |
 | `out/UMDAC_2026_PEARSEN_slides_v5_backup.pdf` (and `.pptx`) | 6 | Those five slides, numbered B1 to B5, for questions, and their references (B6) |
@@ -30,8 +30,8 @@ The [generator and pitch work plan](../../reviews/final_generator_and_pitch_plan
 
 ```bash
 cd slides/v5
-for deck in 20 15 backup finale finale12; do python slides_more.py $deck; done
-for f in out/UMDAC_2026_PEARSEN_slides_v5 out/UMDAC_2026_PEARSEN_slides_v5_15 out/UMDAC_2026_PEARSEN_slides_v5_backup out/UMDAC_2026_PEARSEN_final_pitch out/UMDAC_2026_PEARSEN_final_pitch_12; do
+for deck in 20 15 backup finale finale12; do python slides_more.py $deck; done   # finale12 writes the talk-only deck, out/UMDAC_2026_PEARSEN_final_pitch_talk.pptx
+for f in out/UMDAC_2026_PEARSEN_slides_v5 out/UMDAC_2026_PEARSEN_slides_v5_15 out/UMDAC_2026_PEARSEN_slides_v5_backup out/UMDAC_2026_PEARSEN_final_pitch out/UMDAC_2026_PEARSEN_final_pitch_talk; do
   soffice --headless --convert-to pdf $f.pptx --outdir out
   python ../../dashboard/v5/link_urls.py $f.pdf
 done
@@ -147,3 +147,14 @@ cut to fit the size limit before it wrote codes, accounts and text as the file d
 
 Slide 2 lists the rules each of six generator steps applies and slide 13 (backup) the full 13-step map; both read
 `business_rule_map/package_rules.json`, which `business_rule_map/package_map.py` builds from the submitted ZIP.
+
+## Changes on 3 December 2026 (pitch on s15)
+
+- Records of s15 in `outputs/final_round_20261203/s15/`, built by `scripts/pitch_s15_records.py` from the s15 output (seed 2026)
+  with the definitions of `format_checks.py`, `route_and_format_check.py`, `new_pairs_by_route_length.py`,
+  `evaluate_final_generator.py` and `model_budget.py`; Swift-side values stay those of the package 7 records. Our 70 checks for
+  seeds 2026, 7 and 42 by `score_like_leaderboard.py` against the cached references. `final_facts.json` holds the leaderboard
+  results, the account network, the exact-USD-amount check, the bank-pair test that was not kept and the step-by-step distances.
+- The rule register of package 10 with the s13, s14 and s15 changes entered by hand (`package_rules.json`, note inside).
+- New slides: what building the generator changed (02), method (03), distance step by step (13). Routing and romance slides
+  carry a "differs from reality" line (PMPG, 2026; UK Finance, 2026). The design slide joins closely related field entries on one line.
