@@ -1,0 +1,13 @@
+1085a1086
+>         top_receiver=None
+1089a1091,1092
+>             # Receiver slot 0 is the busiest receiver of its bank and customer type; marked before accounts are coupled.
+>             top_receiver=(rid%np.uint64(2**31))==0
+1111a1115
+>             if top_receiver is not None:top_receiver[ix]=top_receiver[ix[0]]
+1224a1229,1233
+>         if 'top_receiver_residence' in m and top_receiver is not None:
+>             # The busiest receiver of a bank and customer type lives where Swift's busiest receiver there lives.
+>             pinned=m['top_receiver_residence'][bb,rb.astype(np.int64)].astype(np.int64)
+>             use=top_receiver&(pinned<255)&~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'])
+>             ri=np.where(use,pinned,ri.astype(np.int64))
