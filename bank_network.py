@@ -118,6 +118,17 @@ class BankNetwork:
         self.receivers = np.argsort(self.country, kind="stable")
         self.received = np.concatenate([[0.0], np.cumsum(rule["received"][self.receivers], dtype=np.float64)])
         self.country_rows = np.searchsorted(self.country[self.receivers], np.arange(countries + 1))
+        self.stored_out_deg = np.bincount(first, minlength=banks)
+        self.stored_in_deg = np.bincount(last, minlength=banks)
+        self.disassort = network.get("disassort_unlisted")
+        if self.disassort:
+            deg_in = self.stored_in_deg.astype(np.float64) + 1.0
+            base_r = rule["received"].astype(np.float64)
+            w_hi = base_r * np.power(deg_in, float(self.disassort["beta_hi"]))
+            w_lo = base_r * np.power(deg_in, -float(self.disassort["beta_lo"]))
+            self.received_hi = np.concatenate([[0.0], np.cumsum(w_hi[self.receivers], dtype=np.float64)])
+            self.received_lo = np.concatenate([[0.0], np.cumsum(w_lo[self.receivers], dtype=np.float64)])
+            self.disassort_cut = int(self.disassort["cut_deg"])
 
     def _within(self, total, rows, group):
         """One row per entry of `group`, drawn by weight among the rows of that group."""
@@ -174,7 +185,16 @@ class BankNetwork:
                 break
             origin = sender[pending]
             destination = self.to_country[self._within(self.pair_total, self.pair_rows, self.country[origin])]
-            candidate = self.receivers[self._within(self.received, self.country_rows, destination)]
+            if self.disassort:
+                hi_mask = self.stored_out_deg[origin] < self.disassort_cut
+                picked = np.empty(len(origin), dtype=np.int64)
+                if np.any(hi_mask):
+                    picked[hi_mask] = self.receivers[self._within(self.received_hi, self.country_rows, destination[hi_mask])]
+                if np.any(~hi_mask):
+                    picked[~hi_mask] = self.receivers[self._within(self.received_lo, self.country_rows, destination[~hi_mask])]
+                candidate = picked
+            else:
+                candidate = self.receivers[self._within(self.received, self.country_rows, destination)]
             key = origin * self.banks + candidate
             at = np.minimum(np.searchsorted(self.keys, key), len(self.keys) - 1)
             free = (self.keys[at] != key) & (candidate != origin)

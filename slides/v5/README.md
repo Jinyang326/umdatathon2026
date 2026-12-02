@@ -155,7 +155,8 @@ Slide 2 lists the rules each of six generator steps applies and slide 13 (backup
   `evaluate_final_generator.py` and `model_budget.py`; Swift-side values stay those of the package 7 records. Our 70 checks for
   seeds 2026, 7 and 42 by `score_like_leaderboard.py` against the cached references. `final_facts.json` holds the leaderboard
   results, the account network, the exact-USD-amount check, the bank-pair test that was not kept and the step-by-step distances.
-- The rule register of package 10 with the s13, s14 and s15 changes entered by hand (`package_rules.json`, note inside).
+- The rule register of s15 (`package_rules.json`), a copy of `business_rule_map/package_rules.json` that `business_rule_map/package_map.py`
+  builds from the s15 ZIP by a traced run of 50,000 rows; a switch set to zero in the model, such as the exchange-rate spread, marks its entry off.
 - New slides: what building the generator changed (02), method (03), distance step by step (13). Routing and romance slides
   carry a "differs from reality" line (PMPG, 2026; UK Finance, 2026). The design slide joins closely related field entries on one line.
 - Shorter slide text for speaking: short phrases with the key words and numbers in bold, detail in the speaker notes; table cells

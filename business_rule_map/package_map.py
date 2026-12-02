@@ -126,6 +126,11 @@ REGISTER = [
     E(step=6, kind="final", name="Receivers by bank and customer type: the busiest receiver takes its own share of the bank's payments, the others follow a long tail, and a sender often goes back to a receiver it paid before",
       short="Receivers by bank: busiest and long tail", tables=["receiver_structure"], calls=["synthetic_generator.py:receiver_structure_slots"],
       fit="before July, three numbers per bank and customer type, by a teammate (fit record in the model)"),
+    E(step=6, kind="final", name="A bank's receiver accounts include its sender accounts, coupled by rank: its busiest senders are its busiest receivers",
+      short="Busiest senders also receive",
+      tables=["rank_coupled_accounts", "sender_structure", "receiver_structure", "role_probability_by_bank"],
+      calls=["synthetic_generator.py:chunk"],
+      fit="before July, by a teammate (fit record pkg10_s13_fit in the model)", off_when_zero=True),
     E(step=6, kind="final", name="Senders by bank and customer type: each bank has a fitted number of senders, and the busy ones send most of its payments",
       short="Senders by bank: fitted count", tables=["sender_structure"], calls=["synthetic_generator.py:sender_structure_slots"],
       fit="before July, two numbers per bank and customer type, by a teammate (fit record in the model)"),
@@ -157,7 +162,8 @@ REGISTER = [
       calls=["payment_fidelity.py:reprice_ordinary"], fit="before July"),
     E(step=7, kind="final", name="Each payment's exchange rate varies by up to 0.2% around the day's rate",
       short="Exchange-rate spread", tables=["fx_row_jitter"], calls=["payment_fidelity.py:reprice_ordinary"],
-      fit="before July, by a teammate (fit record in the model)"),
+      fit="before July, by a teammate (fit record in the model)", off_when_zero=True,
+      off_note="tested, left out: one rate per currency and day, as in the file"),
     E(step=7, kind="final", name="Round amounts: a leading figure under 3.25 rounds to 1, under 7.55 to 5, otherwise to 10",
       short="Cut points of round amounts", tables=["amount.cut_15"], calls=["notebook_support.py:generate_amounts"],
       fit="before July, by a teammate (fit record in the model)"),
@@ -288,9 +294,12 @@ REGISTER = [
     E(step=13, kind="final", name="TOKENS mark a line break wherever a cut splits two characters that are not spaces; sender layouts follow the customer type and whether the account is an IBAN; countries are written with Swift's own names",
       short="Line breaks, IBAN layouts, Swift country names", tables=["party_text.exact_line_breaks", "party_text.swift_v5_text"],
       calls=["party_text.py:render"], fit="before July, by a teammate (fit record in the model)"),
-    E(step=13, kind="final", name="Frequent business senders with non-IBAN accounts use layouts and piece lengths fitted by sending bank and account activity rank",
-      short="Business sender text by bank and account rank", tables=["party_text.sender_rank_layouts"],
-      calls=["party_text.py:render"], fit="before July, 380 account ranks across 57 banks"),
+    E(step=13, kind="final", name="Sender text layouts and lengths by bank and account rank, for every customer type and account format",
+      short="Sender text by account rank", tables=["party_text.sender_rank_layouts_all"],
+      calls=["party_text.py:render"], fit="before July, by a teammate (fit records pkg10_s13_fit and pkg10_s14_fit in the model)"),
+    E(step=13, kind="final", name="Business names keep their punctuation; numbered pieces, fixed characters and the third detail line as in the file",
+      short="Text punctuation and numbers", tables=["party_text.preserve_business_punct", "party_text.exact_t3_index", "party_text.fix_numbered_ow1"],
+      calls=["party_text.py:render"], fit="before July, by a teammate (fit record pkg10_s14_fit in the model)", off_when_zero=True),
     E(step=13, kind="table", name="Text layouts of the first round", short="First-round text layouts",
       tables=["v7_text"], replaced_by=["party_text"], fit="before July",
       replaced_note="the layouts counted in the file replace them"),
@@ -313,7 +322,10 @@ main.write_csv(model, Path(here) / "trace.csv", rows=50000, seed=2026)
 sys.setprofile(None)
 tables = sorted(model)
 nested = sorted(f"{k}.{inner}" for k, v in model.items() if isinstance(v, dict) for inner in v if isinstance(inner, str))
-print(json.dumps({"tables": tables, "nested": nested, "calls": {k: sorted(v) for k, v in calls.items()}}))
+scalar = lambda v: isinstance(v, (bool, int, float)) and not v
+zero = sorted([k for k, v in model.items() if scalar(v)]
+              + [f"{k}.{inner}" for k, v in model.items() if isinstance(v, dict) for inner, w in v.items() if isinstance(inner, str) and scalar(w)])
+print(json.dumps({"tables": tables, "nested": nested, "zero": zero, "calls": {k: sorted(v) for k, v in calls.items()}}))
 """
 
 
@@ -328,13 +340,18 @@ def inspect(package):
                   "uncompressed_bytes": sum(item.file_size for item in files), "files": len(files)}
 
 
-def status(entry, tables, calls):
+def status(entry, tables, calls, zero=()):
     missing = [t for t in entry["tables"] if t not in tables]
     unreached = [c for c in entry.get("calls", []) if c.split(":")[1] not in calls.get(c.split(":")[0], [])]
+    # A switch or a size in the model that is zero or false turns its entry off, though the table is present.
+    switched_off = [t for t in entry["tables"] if entry.get("off_when_zero") and t in zero]
     if entry.get("replaced_by") and all(t in tables for t in entry["replaced_by"]):
         return "replaced", {"replaced_by": entry["replaced_by"]}
-    if missing or unreached:
-        return "off", {"tables_not_in_the_model": missing, "functions_not_reached": unreached}
+    if missing or unreached or switched_off:
+        evidence = {"tables_not_in_the_model": missing, "functions_not_reached": unreached}
+        if switched_off:
+            evidence["zero_in_the_model"] = switched_off
+        return "off", evidence
     return "on", {}
 
 
@@ -352,7 +369,7 @@ def build(package):
         entry = dict(raw)
         entry.setdefault("rule", "")
         entry.setdefault("calls", [])
-        state, evidence = status(entry, tables, seen["calls"])
+        state, evidence = status(entry, tables, seen["calls"], set(seen.get("zero", [])))
         entry["status"] = state
         entry["evidence"] = evidence
         if state == "off":
@@ -371,7 +388,9 @@ def build(package):
         "final_round_additions_on": sum(e["kind"] == "final" and e["status"] == "on" for e in entries),
         "final_round_additions": sum(e["kind"] == "final" for e in entries),
         "reduced": sum(bool(e.get("reduced")) and e["status"] == "on" for e in entries),
-        "unreached": sum(e["status"] == "off" and not e["evidence"]["tables_not_in_the_model"] for e in entries),
+        "unreached": sum(e["status"] == "off" and not e["evidence"]["tables_not_in_the_model"]
+                         and bool(e["evidence"]["functions_not_reached"]) for e in entries),
+        "zero_in_the_model": sum(e["status"] == "off" and bool(e["evidence"].get("zero_in_the_model")) for e in entries),
     }
     return {"package": facts, "traced_rows": 50000, "summary": summary,
             "steps": [{"step": n, "name": name, "sets": sets} for n, name, sets in STEPS],
@@ -394,6 +413,8 @@ def cell(entry):
         why.append("table left out of the 5 MB model" + (f" ({size} MB in the first-round model)" if size and size >= 0.1 else ""))
     elif entry["evidence"]["functions_not_reached"]:
         why.append("its table is in the model but the code does not reach it")
+    elif entry["evidence"].get("zero_in_the_model"):
+        why.append("set to zero in the model")
     if entry.get("off_note"):
         why.append(entry["off_note"])
     return "Off: " + "; ".join(why)
@@ -458,7 +479,7 @@ def markdown(result):
     lines += ["", "## How the marks are decided", "",
               "An entry is **in the package** when every table it needs is in `model.pkl` and every function it names was "
               "called in the traced run. It is **replaced** when a table in the model takes its place, and **off** when a "
-              "table is missing or the code is never reached. Which tables and functions belong to an entry is our reading "
+              "table is missing, a switch or size it names is zero in the model, or the code is never reached. Which tables and functions belong to an entry is our reading "
               "of `synthetic_generator.py`; the tables and the calls are read from the package itself.", "",
               "Rebuild after any change of the package:", "", "```bash", "python business_rule_map/package_map.py", "```", ""]
     return "\n".join(lines)

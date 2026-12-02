@@ -53,13 +53,13 @@ brackets). The handbook itself is not stored in this repository.
 
 ### Final-round deliverables
 
-| Deliverable | File | State on 2 December 2026 |
+| Deliverable | File | State on 3 December 2026 |
 |---|---|---|
-| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 10 (S11), SHA-256 beginning `637c556a`, 4,756,098 of 5,000,000 bytes. Local scores on seeds 2026, 7 and 42 are 93.81, 93.79, 93.77. [Results](reviews/final_generator_s11_20261202.md) · [Verification](outputs/final_round_20261202/package_10/verification.json). Upload deadline per the finalists' briefing is 4 December 2026 at midnight MYT. |
-| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from Package 10 with 63 active entries, 10 replaced and 15 off. |
-| Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Rebuilt on package 7 on 1 December 2026; every number is read from the records of that package ([sources by slide](slides/v5/README.md)). |
+| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | s15, SHA-256 beginning `7ca0170f`, 4,894,207 of 5,000,000 bytes. **95.94 on the leaderboard, second of nine** (second scored upload, 2 December 2026, 11:15 PM). Local scores on seeds 2026, 7 and 42 are 93.87, 93.85, 93.83. [Results](reviews/final_generator_s15_20261203.md) · [Verification](outputs/final_round_20261203/s15/verification.json). Upload deadline per the finalists' briefing is 4 December 2026 at midnight MYT. |
+| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from s15: 20 of 21 numbered rules act, one replaced; 38 of 46 final-round additions act. |
+| Pitch, 15 minutes | [19 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [17-slide talk copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf) | Rebuilt on s15 on 3 December 2026; every number is read from the records of s15 and the earlier packages ([sources by slide](slides/v5/README.md)). |
 | Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
-| How to rebuild | [GENERATION.md](GENERATION.md) | Early build chain and fit scripts. See the [submission README](submission/README.md#rebuild) for the S11 build. |
+| How to rebuild | [GENERATION.md](GENERATION.md) | Early build chain and fit scripts. See the [submission README](submission/README.md#rebuild) for the s15 package. |
 
 The preliminary-round PDFs are listed under [Competition Deliverables](#competition-deliverables).
 
@@ -77,15 +77,15 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   The [generator and pitch work plan](reviews/final_generator_and_pitch_plan_20261130.md) covers packaging,
   similarity tests, the proposed routing experiment and the live presentation.
   See the [release and verification notes](reviews/final_generator_release_20261130.md) and
-  the [pitch for presenting](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) (12 slides and two backup slides,
-  with speaker notes in the PowerPoint file) and the [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf)
+  the [pitch for presenting](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) (now 17 slides and two backup slides,
+  with speaker notes in the PowerPoint file) and the [talk copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf)
   for handing over (no backup slides, no speaker notes).
   Scored on every column as written (70 features and 182 column pairs), the package of those notes is 0.4521
   from a Swift sample of the same size, where two Swift samples are 0.0294 apart: its bank codes, account
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (Package 10, SHA-256 beginning `637c556a`, since 2 December 2026).
+  (s15, SHA-256 beginning `7ca0170f`, since 3 December 2026).
   Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one

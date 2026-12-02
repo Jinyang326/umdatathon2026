@@ -1,6 +1,8 @@
 {
+ "package": "submission/PEARSEN_generator.zip",
  "zip_sha256": "7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47",
  "uncompressed_bytes": 4894207,
+ "zip_bytes": 2245017,
  "files": 16,
  "limit_bytes": 5000000,
  "main_py_equals_the_scored_main_py": true,
@@ -33,5 +35,14 @@
   "7": 93.848,
   "42": 93.831,
   "two_swift_samples": 94.319
- }
+ },
+ "previous": "S11 with the scored entry point (SHA-256 e2356757, 95.83 on the leaderboard)",
+ "rebuild": {
+  "command": "python scripts/build_final_zip.py model.pkl PEARSEN_generator.zip, with model.pkl from this ZIP",
+  "same_files": true,
+  "zip_sha256": "1a827f980dec1627126c7841ca2e4c146251e41f099277150e724e130a75ba47",
+  "note": "same 16 files and bytes inside; the ZIP itself differs in compression, so the committed ZIP is the uploaded one"
+ },
+ "unit_tests_passed": 111,
+ "results": "reviews/final_generator_s15_20261203.md"
 }

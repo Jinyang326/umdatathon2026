@@ -104,6 +104,32 @@ SWIFT_COUNTRY_NAMES = {
 # One odd multiplier per kind of piece: the high bits of account_hash * multiplier pick the piece, so an account keeps
 # its name and address, and the kinds do not move together.
 UNORDERED_CITIES = {"it_IT"}
+RANK_PIECE_ORDER = ("business", "business_core", "city", "company_keyword", "first_name", "last_name", "street", "other_words")
+
+
+def _unpack_rank_entry(entry):
+    """Unpack compact rank entry (layout_idx, packed_lens_bytes[, t3_spec[, chr_tuple]]) to standard runtime tuple."""
+    layout_idx = entry[0]
+    raw_lens = entry[1]
+    if isinstance(raw_lens, (bytes, bytearray)):
+        fitted_lengths = {RANK_PIECE_ORDER[raw_lens[i]]: raw_lens[i + 1] for i in range(0, len(raw_lens), 2)}
+    else:
+        fitted_lengths = dict(raw_lens)
+    ow_len = fitted_lengths.pop("other_words", None)
+    t3_spec = entry[2] if len(entry) >= 3 else None
+    extra = {}
+    if ow_len is not None:
+        extra["ow"] = ow_len
+    if len(entry) >= 4 and entry[3] is not None:
+        if isinstance(entry[3], dict):
+            extra.update(entry[3])
+        else:
+            extra["chr"] = entry[3]
+    if extra:
+        return (layout_idx, fitted_lengths, t3_spec, extra)
+    if t3_spec is not None:
+        return (layout_idx, fitted_lengths, t3_spec)
+    return (layout_idx, fitted_lengths)
 STABLE = {"first_name": 0x9E3779B97F4A7C15, "last_name": 0xC2B2AE3D27D4EB4F, "business": 0x165667B19E3779F9,
           "business_core": 0x165667B19E3779F9, "company_keyword": 0x27D4EB2F165667C5, "street": 0x85EBCA77C2B2AE63,
           "city": 0xFF51AFD7ED558CCD, "post_code": 0xC4CEB9FE1A85EC53, "name": 0x2545F4914F6CDD1D}
@@ -136,7 +162,7 @@ def locales_for(country):
     return own or (NEAREST.get(country, "en_GB"),)
 
 
-def build_pool(locale, seed, full_company_pool=False):
+def build_pool(locale, seed, full_company_pool=False, preserve_business_punct=False):
     fake = Faker(locale)
     fake.seed_instance(seed)
 
@@ -162,10 +188,13 @@ def build_pool(locale, seed, full_company_pool=False):
             whole.append(company)
     business_pool = whole
     if full_company_pool and companies:
-        business_pool = [
-            (val.replace(", ", " ").replace(",", "") if (idx % 2 == 0 and "," in val) else val)
-            for idx, val in enumerate(companies)
-        ]
+        if preserve_business_punct:
+            business_pool = list(companies)
+        else:
+            business_pool = [
+                (val.replace(", ", " ").replace(",", "") if (idx % 2 == 0 and "," in val) else val)
+                for idx, val in enumerate(companies)
+            ]
 
     def company_lengths(values):
         variants = sorted(set(values) | {value.split()[0] for value in values})
@@ -313,13 +342,39 @@ class PartyText:
             self.t3_groups[key] = (layouts, np.cumsum(weights / weights.sum()).tolist())
         self.sender_t3_mix = table.get("sender_t3_mix")
         self.sender_rank_layouts = table.get("sender_rank_layouts", {})
+        raw_rank_all = table.get("sender_rank_layouts_all", {})
+        if table.get("compact_rank_layouts") and raw_rank_all:
+            self.sender_rank_layouts_all = {
+                gk: {
+                    bank: tuple(None if e is None else _unpack_rank_entry(e) for e in entries)
+                    for bank, entries in bmap.items()
+                }
+                for gk, bmap in raw_rank_all.items()
+            }
+        else:
+            self.sender_rank_layouts_all = raw_rank_all
+        self.exact_t3_index = bool(table.get("exact_t3_index"))
+        self.sender_bank_layouts = {}
+        for gk, bmap in table.get("sender_bank_layouts", {}).items():
+            out_b = {}
+            for bank, (idxs, bweights) in bmap.items():
+                bw = np.asarray(bweights, dtype=np.float64)
+                btot = float(bw.sum())
+                if len(idxs) and btot > 0.0:
+                    out_b[bank] = (np.asarray(idxs, dtype=np.int64), np.cumsum(bw / btot).tolist())
+            if out_b:
+                self.sender_bank_layouts[gk] = out_b
         self.masks = list(table["masks"])
         mask_weights = np.asarray(table["mask_weights"], dtype=np.float64)
         self.mask_cdf = np.cumsum(mask_weights / mask_weights.sum()).tolist()
         self.masks_by_context = _load_mask_map(table.get("masks_by_context", {}))
+        self.masks_by_role_biz_ctx = _load_mask_map(table.get("masks_by_role_biz_ctx", {}))
         self.adj_street_by_country = _load_mask_map(table.get("adj_street_masks_by_country", {}))
+        self.adj_street_by_rb_cc = _load_mask_map(table.get("adj_street_masks_by_rb_cc", {}))
         self.other_body_by_country = _load_mask_map(table.get("other_body_masks_by_country", {}))
+        self.other_body_by_rb_cc = _load_mask_map(table.get("other_body_masks_by_rb_cc", {}))
         self.post_code_masks = _load_mask_map(table.get("country_post_code_masks", {}))
+        self.post_code_masks_by_role = _load_mask_map(table.get("post_code_masks_by_role", {}))
         self.words = {kind: list(table[kind]) or ["X"] for kind in ("finance_word", "stop_word", "other_word")}
         self.pools, self.country_locales, self.country_names = {}, {}, {}
         # Final round: how the file cuts a long line, and the share of one-code texts that are the party's bank code.
@@ -330,12 +385,14 @@ class PartyText:
         self.country_prefix_pool = bool(table.get("country_prefix_pool"))
         self.swift_v4_text = bool(table.get("swift_v4_text"))
         self.full_company_pool = bool(table.get("full_company_pool"))
+        self.preserve_business_punct = bool(table.get("preserve_business_punct"))
         self.ow_bank_code_share = float(table.get("ow_bank_code_share", 0.0))
         self.swift_v5_locales = bool(table.get("swift_v5_locales"))
         self.swift_v5_text = bool(table.get("swift_v5_text"))
         self.safe_prefix_pool = bool(table.get("safe_prefix_pool"))
         self.exact_line_breaks = bool(table.get("exact_line_breaks"))
         self.fix_numbered_ow1 = bool(table.get("fix_numbered_ow1"))
+        self.swift_v6_ow_numbered = bool(table.get("swift_v6_ow_numbered"))
         # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
         # kind (128 quantiles), and the piece is the pool value of the nearest length.
         self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
@@ -419,7 +476,12 @@ class PartyText:
         locale = locales[key % len(locales)]
         pool = self.pools.get(locale)
         if pool is None:
-            pool = self.pools[locale] = build_pool(locale, self.seed * 1009 + sum(map(ord, locale)), full_company_pool=self.full_company_pool)
+            pool = self.pools[locale] = build_pool(
+                locale,
+                self.seed * 1009 + sum(map(ord, locale)),
+                full_company_pool=self.full_company_pool,
+                preserve_business_punct=self.preserve_business_punct,
+            )
         return pool
 
     def country_name(self, country):
@@ -445,12 +507,12 @@ class PartyText:
         uniform = (np.asarray(layout_hash, dtype=np.uint64) >> np.uint64(11)).astype(np.float64) / float(1 << 53)
         choice = np.zeros(count, dtype=np.int64)
         business = np.asarray(business, dtype=bool)
-        use_iban_groups = role == 0 and (0, False, False) in self.groups and (0, False, True) in self.groups
+        use_iban_groups = (role, False, False) in self.groups and (role, False, True) in self.groups
         if use_iban_groups:
             is_iban = np.fromiter(("<iban:" in tok for tok in account_tokens), dtype=bool, count=count)
             for flag in (False, True):
                 for ib in (False, True):
-                    layouts, cdf = self.groups[(0, flag, ib)]
+                    layouts, cdf = self.groups[(role, flag, ib)]
                     rows = np.flatnonzero((business == flag) & (is_iban == ib))
                     choice[rows] = np.minimum(np.searchsorted(cdf, uniform[rows], side="right"), len(layouts) - 1)
         else:
@@ -465,12 +527,16 @@ class PartyText:
         details, tokens = [None] * count, [None] * count
         masks, mask_cdf, words = self.masks, self.mask_cdf, self.words
         masks_by_ctx = self.masks_by_context
+        masks_by_rb_ctx = self.masks_by_role_biz_ctx
         adj_by_cc = self.adj_street_by_country
+        adj_by_rb_cc = self.adj_street_by_rb_cc
         oth_by_cc = self.other_body_by_country
+        oth_by_rb_cc = self.other_body_by_rb_cc
         pc_by_cc = self.post_code_masks
+        pc_by_role = self.post_code_masks_by_role
         if use_iban_groups:
-            group_lines = {(flag, ib): self._group_lines[(0, flag, ib)] for flag in (False, True) for ib in (False, True)}
-            t3_probs = {(flag, ib): self.t3_prob.get((0, flag, ib)) for flag in (False, True) for ib in (False, True)}
+            group_lines = {(flag, ib): self._group_lines[(role, flag, ib)] for flag in (False, True) for ib in (False, True)}
+            t3_probs = {(flag, ib): self.t3_prob.get((role, flag, ib)) for flag in (False, True) for ib in (False, True)}
         else:
             group_lines = {flag: self._group_lines[(role, flag)] for flag in (False, True)}
             t3_probs = {flag: self.t3_prob.get((role, flag)) for flag in (False, True)}
@@ -483,18 +549,47 @@ class PartyText:
         swift_v4_text = self.swift_v4_text
         ow_bank_code_share = self.ow_bank_code_share
 
-        rank_layouts = self.sender_rank_layouts if use_iban_groups and banks is not None and sender_slots is not None else {}
-        slots = sender_slots.tolist() if rank_layouts else None
+        rank_layouts_all = self.sender_rank_layouts_all if (role == 0 and use_iban_groups and banks is not None and sender_slots is not None and self.sender_rank_layouts_all) else None
+        rank_layouts = self.sender_rank_layouts if (role == 0 and use_iban_groups and banks is not None and sender_slots is not None and rank_layouts_all is None) else {}
+        bank_layouts = self.sender_bank_layouts if (role == 0 and use_iban_groups and banks is not None and self.sender_bank_layouts) else None
+        slots = sender_slots.tolist() if (rank_layouts_all or rank_layouts) else None
         for row in range(count):
             biz = bool(business[row])
             gkey = (biz, bool(is_iban[row])) if use_iban_groups else biz
             row_choice = choice[row]
             fitted_lengths = {}
-            if rank_layouts and gkey == (True, False):
+            t3_override = None
+            slot_extra = None
+            matched_whale = False
+            if rank_layouts_all is not None:
+                group_map = rank_layouts_all.get(gkey)
+                if group_map:
+                    fitted = group_map.get(banks[row])
+                    slot = slots[row]
+                    if fitted is not None and 0 <= slot < len(fitted) and fitted[slot] is not None:
+                        entry = fitted[slot]
+                        row_choice, fitted_lengths = entry[0], entry[1]
+                        if len(entry) >= 3:
+                            t3_override = entry[2]
+                        if len(entry) >= 4:
+                            slot_extra = entry[3]
+                        matched_whale = True
+            elif rank_layouts and gkey == (True, False):
                 fitted = rank_layouts.get(banks[row])
                 slot = slots[row]
                 if fitted is not None and 0 <= slot < len(fitted) and fitted[slot] is not None:
-                    row_choice, fitted_lengths = fitted[slot]
+                    entry = fitted[slot]
+                    row_choice, fitted_lengths = entry[0], entry[1]
+                    if len(entry) >= 3:
+                        t3_override = entry[2]
+                    matched_whale = True
+            if not matched_whale and bank_layouts is not None:
+                bank_map = bank_layouts.get(gkey)
+                if bank_map is not None:
+                    bank_dist = bank_map.get(banks[row])
+                    if bank_dist is not None:
+                        b_idxs, b_cdf = bank_dist
+                        row_choice = int(b_idxs[min(bisect_right(b_cdf, float(uniform[row])), len(b_idxs) - 1)])
             prefix, base_lines = group_lines[gkey][row_choice]
             country, key, state = countries[row], stable[row], varying[row] | 1
             pool = self.pool(country, key >> 40)
@@ -510,35 +605,51 @@ class PartyText:
             t3_state = 1
             t3_prob_arr = t3_probs[gkey]
             t3_group = t3_groups[biz]
-            if t3_group is not None and t3_prob_arr is not None:
-                p = float(t3_prob_arr[row_choice])
-                if p > 0.0:
-                    rkey = rec_list[row]
-                    if role == 1:
-                        u_rec = ((rkey * 0x9E3779B97F4A7C15) & MASK64) / float(1 << 64)
-                        has_t3 = u_rec < p
-                        t3_hash = rkey
+            exact_t3_lines = None
+            if t3_group is not None and (t3_override is not None or t3_prob_arr is not None):
+                if t3_override is not None:
+                    if self.exact_t3_index:
+                        has_t3 = t3_override >= 0
+                        t3_hash = key
+                        if has_t3 and t3_override < len(t3_group[0]):
+                            exact_t3_lines = t3_group[0][t3_override]
                     else:
-                        alpha_always, q_mixed, always_same = sender_mix[biz] if sender_mix else (0.62, 0.20, 0.15)
-                        a = min(p, alpha_always * p)
-                        rem = p - a
-                        m = min(1.0 - a, rem / q_mixed) if (rem > 0.0 and q_mixed > 0.0) else 0.0
-                        q = (rem / m) if m > 0.0 else 0.0
-                        u_acct = ((key * 0xBF58476D1CE4E5B9) & MASK64) / float(1 << 64)
-                        u_rec = ((rkey * 0x94D049BB133111EB) & MASK64) / float(1 << 64)
-                        if u_acct < a:
-                            has_t3 = True
-                            u_fix = ((key * 0xD6E8FEB86659FD93) & MASK64) / float(1 << 64)
-                            t3_hash = key if u_fix < always_same else rkey
-                        elif u_acct < a + m:
-                            has_t3 = u_rec < q
+                        has_t3 = bool(t3_override)
+                        t3_hash = key
+                else:
+                    p = float(t3_prob_arr[row_choice])
+                    if p > 0.0:
+                        rkey = rec_list[row]
+                        if role == 1:
+                            u_rec = ((rkey * 0x9E3779B97F4A7C15) & MASK64) / float(1 << 64)
+                            has_t3 = u_rec < p
                             t3_hash = rkey
                         else:
-                            has_t3 = False
-                    if has_t3:
+                            alpha_always, q_mixed, always_same = sender_mix[biz] if sender_mix else (0.62, 0.20, 0.15)
+                            a = min(p, alpha_always * p)
+                            rem = p - a
+                            m = min(1.0 - a, rem / q_mixed) if (rem > 0.0 and q_mixed > 0.0) else 0.0
+                            q = (rem / m) if m > 0.0 else 0.0
+                            u_acct = ((key * 0xBF58476D1CE4E5B9) & MASK64) / float(1 << 64)
+                            u_rec = ((rkey * 0x94D049BB133111EB) & MASK64) / float(1 << 64)
+                            if u_acct < a:
+                                has_t3 = True
+                                u_fix = ((key * 0xD6E8FEB86659FD93) & MASK64) / float(1 << 64)
+                                t3_hash = key if u_fix < always_same else rkey
+                            elif u_acct < a + m:
+                                has_t3 = u_rec < q
+                                t3_hash = rkey
+                            else:
+                                has_t3 = False
+                    else:
+                        has_t3 = False
+                if has_t3:
                         t3_layouts, t3_cdf = t3_group
-                        u_pick = (((t3_hash * 0x517CC1B727220A95) & MASK64) >> 11) / float(1 << 53)
-                        t3_lines = t3_layouts[min(bisect_right(t3_cdf, u_pick), len(t3_layouts) - 1)]
+                        if exact_t3_lines is not None:
+                            t3_lines = exact_t3_lines
+                        else:
+                            u_pick = (((t3_hash * 0x517CC1B727220A95) & MASK64) >> 11) / float(1 << 53)
+                            t3_lines = t3_layouts[min(bisect_right(t3_cdf, u_pick), len(t3_layouts) - 1)]
                         t3_state = ((t3_hash * 0x94D049BB133111EB) & MASK64) | 1
                         line_entries.extend((num, st, 0, True) for num, st in t3_lines)
 
@@ -610,6 +721,10 @@ class PartyText:
             is_plain_multi = (not handled) and global_plain_wrap and len(line_entries) >= 2 and not any(entry[0] for entry in line_entries)
             rendered_lines = [] if is_plain_multi else None
 
+            pc_override = slot_extra.get("pc") if slot_extra else None
+            chr_overrides = slot_extra.get("chr") if slot_extra else None
+            ow_override = slot_extra.get("ow") if slot_extra else None
+            base_chr_idx = 0
             if not handled:
                 for entry_idx, (numbered, steps, adj_mask, is_t3) in enumerate(line_entries):
                     text, tags, first, spans = "", "", True, []
@@ -626,10 +741,17 @@ class PartyText:
                         if kind in STABLE:
                             if kind == "business" and not biz:
                                 kind = "name"
-                            if kind == "post_code" and pc_by_cc and country in pc_by_cc:
-                                pc_masks_list, pc_cdf = pc_by_cc[country]
+                            pc_pair = (
+                                pc_by_role.get((role, country)) or (pc_by_cc.get(country) if pc_by_cc else None)
+                            )
+                            row_pc_override = pc_override if not is_t3 else None
+                            if kind == "post_code" and (row_pc_override is not None or pc_pair is not None):
                                 d = (key * STABLE["post_code"]) & MASK64
-                                pmask = pc_masks_list[min(bisect_right(pc_cdf, ((d >> 20) % 1000003) / 1000003.0), len(pc_masks_list) - 1)]
+                                if row_pc_override is not None:
+                                    pmask = row_pc_override
+                                else:
+                                    pc_masks_list, pc_cdf = pc_pair
+                                    pmask = pc_masks_list[min(bisect_right(pc_cdf, ((d >> 20) % 1000003) / 1000003.0), len(pc_masks_list) - 1)]
                                 piece = ""
                                 for ch in pmask:
                                     d = (d * 2862933555777941757 + 3037000493) & MASK64
@@ -685,6 +807,11 @@ class PartyText:
                                 def _default_sized_ref():
                                     default_src = ("name" if not biz else "business") if first else "street"
                                     values = pool[default_src]
+                                    if ow_override is not None and not is_t3:
+                                        cached = "other_words:" + default_src in pool.get("_by_length", {})
+                                        words_too = values if cached else values + [word for value in values for word in value.split()]
+                                        opts = self.by_length(pool, "other_words:" + default_src, words_too)[ow_override]
+                                        return opts[(ow_bits >> 7) % len(opts)]
                                     ref = values[(ow_seed >> 40) % len(values)]
                                     if has_piece_lengths:
                                         cached = "other_words:" + default_src in pool.get("_by_length", {})
@@ -702,12 +829,28 @@ class PartyText:
                                     and len(steps) == 1
                                     and any(e[0] in ("2/", "3/") for e in line_entries[1:])
                                 ):
-                                    target_total = min(len(_default_sized_ref()), 35)
+                                    target_total = min(ow_override, 35) if (ow_override is not None and not is_t3) else min(len(_default_sized_ref()), 35)
                                     if target_total >= 4:
                                         name_src = "business" if biz else "name"
                                         vals = pool[name_src]
                                         opts = self.by_length(pool, "other_words:" + name_src, vals)[target_total - 2]
                                         piece = "1/" + opts[(ow_seed >> 7) % len(opts)]
+                                        tags += f"<other_words:{len(piece)}>"
+                                    else:
+                                        piece = _default_sized_ref()
+                                        tags += f"<other_words:{len(piece)}>"
+                                elif (
+                                    self.swift_v6_ow_numbered
+                                    and not is_t3
+                                    and not numbered
+                                    and len(steps) == 1
+                                    and any(e[0] in ("1/", "2/") for e in line_entries[:entry_idx])
+                                ):
+                                    target_total = min(ow_override, 35) if ow_override is not None else min(len(_default_sized_ref()), 35)
+                                    if target_total >= 6:
+                                        city_vals = pool["city"]
+                                        opts = self.by_length(pool, "city", city_vals)[max(1, target_total - 5)]
+                                        piece = f"3/{country}/{opts[(ow_seed >> 7) % len(opts)]}"[:35]
                                         tags += f"<other_words:{len(piece)}>"
                                     else:
                                         piece = _default_sized_ref()
@@ -718,8 +861,9 @@ class PartyText:
                                     piece = _sized_field("last_name") if prev_idx == first_tok_idx else _sized_field("street")
                                     tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
                                 elif ctx_bucket == "before_city":
-                                    if pc_by_cc and country in pc_by_cc:
-                                        piece = _sample_mask(pc_by_cc[country], ow_seed)
+                                    pc_src = pc_by_role.get((role, country)) or (pc_by_cc.get(country) if pc_by_cc else None)
+                                    if pc_src is not None:
+                                        piece = _sample_mask(pc_src, ow_seed)
                                     else:
                                         pc_vals = pool["post_code"]
                                         piece = pc_vals[(ow_seed >> 40) % len(pc_vals)]
@@ -772,20 +916,41 @@ class PartyText:
                         else:
                             cur_state = (cur_state * 6364136223846793005 + 1442695040888963407) & MASK64
                             draw = cur_state >> 20
+                            if kind == "chr":
+                                row_chr_override = None
+                                if not is_t3:
+                                    if chr_overrides is not None and base_chr_idx < len(chr_overrides):
+                                        row_chr_override = chr_overrides[base_chr_idx]
+                                    base_chr_idx += 1
                             if kind == "chr" and code_only and ((draw >> 7) % 1000003) / 1000003.0 < bank_code_share[role][int(prefix == "N")]:
                                 # In the file a text that is one bank code is the code of the party's own bank.
                                 piece = str(banks[row])
                                 tags += "<chr:" + "".join("9" if char.isdigit() else "A" if char.isalpha() else char for char in piece) + ">"
                             elif kind == "chr":
-                                if is_standalone:
-                                    m_list, m_cdf = masks_by_ctx.get("standalone", (masks, mask_cdf))
-                                elif is_t3:
-                                    m_list, m_cdf = masks_by_ctx.get("t3_extra", (masks, mask_cdf))
-                                elif (adj_mask >> step_idx) & 1:
-                                    m_list, m_cdf = adj_by_cc.get(country) or masks_by_ctx.get("adj_street", (masks, mask_cdf))
+                                if row_chr_override is not None:
+                                    mask = row_chr_override
                                 else:
-                                    m_list, m_cdf = oth_by_cc.get(country) or masks_by_ctx.get("other_body", (masks, mask_cdf))
-                                mask = m_list[min(bisect_right(m_cdf, (draw % 1000003) / 1000003.0), len(m_list) - 1)]
+                                    if is_standalone:
+                                        m_list, m_cdf = masks_by_rb_ctx.get((role, biz, "standalone")) or masks_by_ctx.get("standalone", (masks, mask_cdf))
+                                    elif is_t3:
+                                        m_list, m_cdf = masks_by_rb_ctx.get((role, biz, "t3_extra")) or masks_by_ctx.get("t3_extra", (masks, mask_cdf))
+                                    elif (adj_mask >> step_idx) & 1:
+                                        m_list, m_cdf = (
+                                            adj_by_rb_cc.get((role, biz, country))
+                                            or adj_by_rb_cc.get((role, country))
+                                            or adj_by_cc.get(country)
+                                            or masks_by_rb_ctx.get((role, biz, "adj_street"))
+                                            or masks_by_ctx.get("adj_street", (masks, mask_cdf))
+                                        )
+                                    else:
+                                        m_list, m_cdf = (
+                                            oth_by_rb_cc.get((role, biz, country))
+                                            or oth_by_rb_cc.get((role, country))
+                                            or oth_by_cc.get(country)
+                                            or masks_by_rb_ctx.get((role, biz, "other_body"))
+                                            or masks_by_ctx.get("other_body", (masks, mask_cdf))
+                                        )
+                                    mask = m_list[min(bisect_right(m_cdf, (draw % 1000003) / 1000003.0), len(m_list) - 1)]
                                 piece = ""
                                 for char in mask:
                                     draw = (draw * 2862933555777941757 + 3037000493) & MASK64

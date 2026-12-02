@@ -2,17 +2,19 @@
 
 | | |
 |---|---|
-| Package | Package 10 (S11) |
-| SHA-256 | `637c556a0688c1b6584535493b9e9169c69b5d37febb425f107e25920ce1cceb` |
-| Size | 4,756,098 bytes uncompressed, 2,226,760 bytes compressed |
+| Package | s15, the second scored upload: **95.94 on the leaderboard**, second of nine teams |
+| SHA-256 | `7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47` |
+| Size | 4,894,207 bytes uncompressed, 2,245,017 bytes compressed |
 | Files | 16, all in the ZIP root |
-| Output | 1,000,000 rows, 20 columns |
-| Local Linux run | 82 seconds through the default entry point |
-| Exact Swift record matches | Zero on all three seeds |
+| Output | 1,000,000 rows, 20 columns; writes output.csv and nothing else |
+| Local Linux run | 98 to 102 seconds on two cores, peak memory 882 MB |
+| Exact Swift record matches | None share even time, sender account and receiver account |
 
-S11 fits text layouts and piece lengths by bank and activity rank for frequent business senders with non-IBAN accounts. Local scores on seeds 2026, 7 and 42 are 93.81, 93.79, 93.77. The worker error for the failed S9 upload remains unknown in the team's release record.
+s15 is S11 with the scored entry point, accounts shared between roles and coupled by rank, sender text punctuation and
+numbers as in the file, and one exchange rate per currency and day. Local scores on seeds 2026, 7 and 42 are 93.87,
+93.85, 93.83.
 
-[Results](../reviews/final_generator_s11_20261202.md) · [Verification](../outputs/final_round_20261202/package_10/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
+[Results](../reviews/final_generator_s15_20261203.md) · [Verification](../outputs/final_round_20261203/s15/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
 
 ## Keep this repository private
 
@@ -24,8 +26,8 @@ history before the repository is opened to anyone outside the team.
 
 | File | Purpose |
 |---|---|
-| `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it; `main` is the same function |
-| `model.pkl` | Every fitted table (4,454,293 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
+| `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it, directly, with no temporary file; `main` is the same function |
+| `model.pkl` | Every fitted table (4,563,456 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
 | `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue (not called since package 2; it still gives the weight of each bank) |
@@ -56,11 +58,21 @@ The verified default entry point is `python main.py`. It writes `output.csv` bes
 
 ## Rebuild
 
-Extract `model.pkl` from the Package 9 ZIP at commit `60c41ba` as `s10.pkl`. Then run these commands on the local Swift Parquet file.
+`model.pkl` of s15 comes from the teammates' s13 and s14 builds, which start from S11 (the build below), with
+`fx_row_jitter` set to 0. Their fit records are in the model; their fit scripts are not in this repository.
+
+```bash
+unzip -p PEARSEN_generator.zip model.pkl > s15.pkl
+python scripts/build_final_zip.py s15.pkl rebuilt.zip
+```
+
+This gives the same 16 files with the same bytes; the ZIP itself differs in compression, so the committed ZIP is the
+uploaded one.
+
+S11 was built from the Package 9 ZIP at commit `60c41ba` (its `model.pkl` saved as `s10.pkl`) on the local Swift
+Parquet file:
 
 ```bash
 python scripts/fit_sender_rank_shapes.py swift.parquet s10.pkl s11.pkl
 python scripts/build_final_zip.py s11.pkl PEARSEN_generator.zip
 ```
-
-Repeating the build reproduced the release ZIP byte for byte.

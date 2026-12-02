@@ -431,7 +431,7 @@ class PaymentGenerator:
             # Final round: bank pairs are stored packed and expanded here; a rule draws the pairs that are not stored.
             from bank_network import BankNetwork
             self.bank_network=BankNetwork(model,seed);model=self.bank_network.model
-        self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed);self.sender_rng=np.random.default_rng(seed+88001)
+        self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed);self.sender_rng=np.random.default_rng(seed+88001);self.recv_rng=np.random.default_rng(seed+88002)
         self.route_schedule = self.bank_network.draw_route_indices(rows, self.rng) if self.bank_network is not None else None
         self.start=model['source_start'];self.end=1690848000  # 1 August 2023 UTC, experiment calendar.
         self.days=np.arange(self.start//86400,(self.end-1)//86400+1)
@@ -585,6 +585,169 @@ class PaymentGenerator:
             meta=model['scam_metadata'];draw=self.rng.choice(len(meta['p']),capacity,p=meta['p'])
             self.pool_bank=meta['bank'][draw];self.pool_type=meta['business'][draw]
             self.pool_residence=meta['residence'][draw];self.pool_tail_next=finite
+        self.core_rb_top = None
+        self.core_rb_rem = None
+        self.ro_p_rB = None
+        self.ss_p0_mod = None
+        self.ss_p0_keep = None
+        if 'sender_structure' in model and 'p0' in model['sender_structure']:
+            from scipy.special import ndtr, ndtri
+            ss = model['sender_structure']
+            nb = model['nb']
+            k_scale = float(ss.get('K_scale', 1.0))
+            K_mat = ss['K'].astype(np.float64) * k_scale
+            sig_mat = ss['sigma'].astype(np.float64)
+            p0_obs = np.asarray(ss['p0'], dtype=np.float64)
+            with np.errstate(divide='ignore', invalid='ignore'):
+                inv_k = np.minimum(1.0 / np.maximum(K_mat, 1.0), 1.0 - 1e-12)
+                p0_mod = np.where(K_mat > 1.0, ndtr(ndtri(inv_k) + sig_mat), 1.0)
+            p0_keep = np.where((p0_mod > 0.0) & (p0_obs < p0_mod), np.clip(p0_obs / np.maximum(p0_mod, 1e-12), 0.0, 1.0), 1.0)
+            self.ss_p0_mod = p0_mod
+            self.ss_p0_keep = p0_keep
+        if 'unified_accounts' in model and 'sender_structure' in model and 'role_probability_by_bank' in model:
+            from scipy.special import ndtr, ndtri
+            ss = model['sender_structure']
+            ua = model['unified_accounts']
+            nb = model['nb']
+            k_scale = float(ss.get('K_scale', 1.0))
+            K_mat = ss['K'].astype(np.float64) * k_scale
+            sig_mat = ss['sigma'].astype(np.float64)
+            p_sB_arr = np.asarray(model['role_probability_by_bank']['sender'], dtype=np.float64)
+            p_rB_arr = np.asarray(model['role_probability_by_bank']['receiver'], dtype=np.float64)
+            p_core_arr = np.asarray(ua['p_core'], dtype=np.float64)
+            top_k = 32
+            core_top = np.zeros((nb, 2, top_k), dtype=bool)
+            core_rem = np.empty(nb, dtype=np.float64)
+            ro_p_rB = p_rB_arr.copy()
+            r_idx = np.arange(top_k, dtype=np.float64)
+            for b in range(nb):
+                cands = []
+                for ti in (0, 1):
+                    K_val, sig_val = K_mat[b, ti], sig_mat[b, ti]
+                    if K_val <= 0:
+                        continue
+                    w_type = p_sB_arr[b] if ti == 1 else (1.0 - p_sB_arr[b])
+                    if w_type <= 0:
+                        continue
+                    hi_q = np.minimum((r_idx + 1.0) / K_val, 1.0 - 1e-12)
+                    lo_q = np.minimum(r_idx / K_val, 1.0 - 1e-12)
+                    c_hi = np.where((r_idx + 1.0) >= K_val, 1.0, ndtr(ndtri(hi_q) + sig_val))
+                    c_lo = np.where(r_idx == 0, 0.0, np.where(r_idx >= K_val, 1.0, ndtr(ndtri(lo_q) + sig_val)))
+                    probs = np.maximum(c_hi - c_lo, 0.0)
+                    if self.ss_p0_keep is not None and K_val > 1.0 and self.ss_p0_keep[b, ti] < 1.0:
+                        p0_m = float(self.ss_p0_mod[b, ti])
+                        p0_t = p0_m * float(self.ss_p0_keep[b, ti])
+                        scale_rest = (1.0 - p0_t) / max(1.0 - p0_m, 1e-12)
+                        probs[0] = p0_t
+                        probs[1:] *= scale_rest
+                    probs *= w_type
+                    for r in range(top_k):
+                        if probs[r] > 0:
+                            cands.append((probs[r], ti, r))
+                cands.sort(reverse=True)
+                rem_B = float(p_rB_arr[b])
+                rem_C = 1.0 - rem_B
+                act_B = 0.0
+                top_sum = 0.0
+                for w, ti, r in cands:
+                    top_sum += w
+                    if rem_B >= rem_C:
+                        core_top[b, ti, r] = True
+                        rem_B -= w
+                        act_B += w
+                    else:
+                        core_top[b, ti, r] = False
+                        rem_C -= w
+                core_rem[b] = float(np.clip(rem_B / max(rem_B + rem_C, 1e-9), 0.0, 1.0))
+                rem_w = max(1.0 - top_sum, 0.0)
+                act_B += rem_w * core_rem[b]
+                pc_b = float(p_core_arr[b])
+                if 0.0 < pc_b < 0.999 and (K_mat[b, 0] > 0 or K_mat[b, 1] > 0):
+                    ro_p_rB[b] = float(np.clip((p_rB_arr[b] - pc_b * act_B) / max(1.0 - pc_b, 1e-6), 0.0, 1.0))
+            self.core_rb_top = core_top
+            self.core_rb_rem = core_rem
+            self.ro_p_rB = ro_p_rB
+        self.rc_key = None
+        self.rc_val = None
+        self.rc_core_tx_share = None
+        if (
+            model.get('rank_coupled_accounts')
+            and 'sender_structure' in model
+            and 'receiver_structure' in model
+            and 'role_probability_by_bank' in model
+        ):
+            from scipy.special import ndtr, ndtri
+            ss = model['sender_structure']
+            rs = model['receiver_structure']
+            nb = model['nb']
+            K_mat = np.asarray(ss['K'], dtype=np.int64)
+            sig_mat = np.asarray(ss['sigma'], dtype=np.float64)
+            p_sB_arr = np.asarray(model['role_probability_by_bank']['sender'], dtype=np.float64)
+            p_rB_arr = np.asarray(model['role_probability_by_bank']['receiver'], dtype=np.float64)
+            p1_mat = np.asarray(rs['p1'], dtype=np.float64)
+            alp_mat = np.asarray(rs['alpha'], dtype=np.float64)
+            c1_mat = np.exp(np.asarray(rs['log_c1'], dtype=np.float64)) * float(rs.get('c1_scale', 1.0))
+            rc_keys, rc_vals = [], []
+            rc_share = np.zeros(nb, dtype=np.float64)
+            for b in range(nb):
+                k0, k1 = int(K_mat[b, 0]), int(K_mat[b, 1])
+                kt = k0 + k1
+                if kt <= 0:
+                    continue
+                s_w, s_id = [], []
+                for ti, kv, pt in ((0, k0, 1.0 - p_sB_arr[b]), (1, k1, p_sB_arr[b])):
+                    if kv <= 0:
+                        continue
+                    if pt <= 0.0:
+                        s_w.append(np.zeros(kv, dtype=np.float64))
+                    else:
+                        idx = np.arange(kv, dtype=np.float64)
+                        hi = np.minimum((idx + 1.0) / kv, 1.0 - 1e-12)
+                        lo = np.minimum(idx / kv, 1.0 - 1e-12)
+                        c_hi = np.where(idx + 1 >= kv, 1.0, ndtr(ndtri(hi) + sig_mat[b, ti]))
+                        c_lo = np.where(idx == 0, 0.0, ndtr(ndtri(lo) + sig_mat[b, ti]))
+                        s_w.append(pt * np.maximum(c_hi - c_lo, 0.0))
+                    s_id.append(np.arange(kv, dtype=np.uint64) * np.uint64(2) + np.uint64(ti))
+                sw = np.concatenate(s_w)
+                sid_b = np.concatenate(s_id)
+                s_order = sid_b[np.argsort(-sw, kind='stable')]
+
+                r_w, r_id = [], []
+                for ti, pt in ((0, 1.0 - p_rB_arr[b]), (1, p_rB_arr[b])):
+                    if pt <= 0.0:
+                        continue
+                    w = np.empty(kt, dtype=np.float64)
+                    p1v = p1_mat[b, ti]
+                    av = max(float(alp_mat[b, ti]), 0.01)
+                    c1v = max(float(c1_mat[b, ti]), 1e-6)
+                    w[0] = pt * p1v
+                    if kt > 1:
+                        rr = np.arange(1, kt, dtype=np.float64)
+                        s_lo = np.power((rr - 1.0 + c1v) / c1v, -av)
+                        s_hi = np.power((rr + c1v) / c1v, -av)
+                        w[1:] = pt * (1.0 - p1v) * np.maximum(s_lo - s_hi, 0.0)
+                    r_w.append(w)
+                    r_id.append(np.arange(kt, dtype=np.uint64) * np.uint64(2) + np.uint64(ti))
+                if not r_w:
+                    continue
+                rw = np.concatenate(r_w)
+                rid_b = np.concatenate(r_id)
+                top_idx = np.argsort(-rw, kind='stable')[:kt]
+                r_order = rid_b[top_idx]
+                rc_share[b] = float(np.clip(rw[top_idx].sum(), 0.0, 0.999))
+                n_map = min(len(r_order), len(s_order))
+                b_hi = np.uint64(b) * np.uint64(2**32)
+                r_codes = b_hi + (r_order[:n_map] & np.uint64(1)) * np.uint64(2**31) + (r_order[:n_map] >> np.uint64(1))
+                s_codes = b_hi + (s_order[:n_map] & np.uint64(1)) * np.uint64(2**31) + (s_order[:n_map] >> np.uint64(1))
+                rc_keys.append(r_codes)
+                rc_vals.append(s_codes)
+            if rc_keys:
+                all_k = np.concatenate(rc_keys)
+                all_v = np.concatenate(rc_vals)
+                ord_k = np.argsort(all_k)
+                self.rc_key = all_k[ord_k]
+                self.rc_val = all_v[ord_k]
+                self.rc_core_tx_share = rc_share
 
     def account_ids(self,banks,business,role,offset=0,sender_ids=None):
         n=len(banks);capacity=self.slots[role,banks,business.astype(int)]
@@ -609,6 +772,27 @@ class PaymentGenerator:
         else:slots=(self.rng.random(n)*capacity).astype(np.uint64)
         return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
 
+    def _apply_p0_calibration(self, r, bi, ti, K, sigma, rng, strength=1.0):
+        """Reduce over-predicted slot-0 mass to exact pre-July p0 and redistribute into slots 1..K-1."""
+        if self.ss_p0_keep is None or strength <= 0.0:
+            return r
+        keep = self.ss_p0_keep[bi, ti]
+        if strength < 1.0:
+            keep = 1.0 - strength * (1.0 - keep)
+        hit0 = np.flatnonzero((r == 0.0) & (keep < 1.0))
+        if not len(hit0):
+            return r
+        rej = hit0[rng.random(len(hit0)) >= keep[hit0]]
+        if len(rej):
+            from scipy.special import ndtri
+            p0_m = self.ss_p0_mod[bi[rej], ti[rej]]
+            u_cond = np.clip(p0_m + rng.random(len(rej)) * (1.0 - p0_m), 1e-12, 1.0 - 1e-12)
+            z_new = ndtri(u_cond)
+            r_new = np.floor(K[rej] * _ndtr_approx(z_new - sigma[rej]))
+            r = r.copy()
+            r[rej] = np.maximum(1.0, r_new)
+        return r
+
     def sender_structure_slots(self,banks,business,offset=0):
         """Per-(bank, type) finite size-biased LogNormal sender selection with optional singleton tail."""
         ss=self.m['sender_structure']
@@ -617,6 +801,7 @@ class PaymentGenerator:
         sigma=ss['sigma'][bi,ti].astype(np.float64)
         z=self.sender_rng.standard_normal(len(banks))
         r=np.floor(K*_ndtr_approx(z-sigma))
+        r=self._apply_p0_calibration(r,bi,ti,K,sigma,self.sender_rng,float(ss.get('ss_p0_strength',1.0)))
         has_tail='q_tail' in ss and bool(np.any(np.asarray(ss['q_tail'],dtype=np.float64)>0.0))
         max_slot=float((1<<28)-1 if has_tail else (1<<29)-1)
         slots=np.clip(r,0.0,np.minimum(K-1.0,max_slot)).astype(np.uint64)
@@ -672,6 +857,100 @@ class PaymentGenerator:
         # Ordinary slots must remain strictly below NEW_SLOT (1 << 29) and POOL_SLOT (1 << 30).
         r_tail=np.clip(r_tail,1.0,float((1<<29)-1))
         return np.where(u<p1,0,r_tail).astype(np.uint64)
+
+    def receiver_unified_slots(self,banks,rb,sender_ids=None,offset=0):
+        """Unified bank account graph: dual-role core draws from sender universe + receiver-only shifted power-law tail."""
+        ua=self.m['unified_accounts']
+        ss=self.m['sender_structure']
+        n=len(banks)
+        bi=banks.astype(np.int64)
+        p_core=np.asarray(ua['p_core'],dtype=np.float64)[bi]
+        has_senders=(ss['K'][bi,0]>0)|(ss['K'][bi,1]>0)
+        is_core=(self.recv_rng.random(n)<p_core)&has_senders
+        rid_out=np.empty(n,dtype=np.uint64)
+        rb_out=np.asarray(rb,dtype=bool).copy()
+        idx_c=np.flatnonzero(is_core)
+        if len(idx_c):
+            bb_c=bi[idx_c]
+            nc=len(idx_c)
+            u_sb=self.recv_rng.random(nc)
+            z=self.recv_rng.standard_normal(nc)
+            p_rep_c=float(ua.get('repeat_prob_core',0.0))
+            if sender_ids is not None and p_rep_c>0.0:
+                rep=self.recv_rng.random(nc)<p_rep_c
+                n_anc_c=int(ua.get('repeat_anchors_core',2))
+                anc=self.recv_rng.integers(0,n_anc_c,nc,dtype=np.uint64) if n_anc_c>1 else np.uint64(0)
+                sid_u=np.asarray(sender_ids,dtype=np.uint64)[idx_c]+bb_c.astype(np.uint64)*np.uint64(1000003)
+                key_c=mix64(sid_u+anc*np.uint64(2654435761)+np.uint64(self.seed+61001))
+                u1=np.clip((key_c%np.uint64(2**32)).astype(np.float64)/2**32,1e-12,1.0-1e-12)
+                u2=((mix64(key_c+np.uint64(17))%np.uint64(2**32)).astype(np.float64)/2**32)
+                z_rep=np.sqrt(-2.0*np.log(u1))*np.cos(2.0*np.pi*u2)
+                u_sb_rep=((mix64(key_c+np.uint64(53))%np.uint64(2**32)).astype(np.float64)/2**32)
+                z=np.where(rep,z_rep,z)
+                u_sb=np.where(rep,u_sb_rep,u_sb)
+            k0=ss['K'][bb_c,0].astype(np.float64)
+            k1=ss['K'][bb_c,1].astype(np.float64)
+            p_sB=self.m['role_probability_by_bank']['sender'][bb_c]
+            sb_core=np.where(k0<=0,True,np.where(k1<=0,False,u_sb<p_sB))
+            ti_c=sb_core.astype(np.int64)
+            K=ss['K'][bb_c,ti_c].astype(np.float64)*float(ss.get('K_scale',1.0))
+            sigma=ss['sigma'][bb_c,ti_c].astype(np.float64)
+            r=np.floor(K*_ndtr_approx(z-sigma))
+            r=self._apply_p0_calibration(r,bb_c,ti_c,K,sigma,self.recv_rng,float(ua.get('core_p0_strength',1.0)))
+            max_slot=float((1<<28)-1)
+            slot_core=np.clip(r,0.0,np.minimum(np.maximum(K-1.0,0.0),max_slot)).astype(np.uint64)
+            rid_c=bb_c.astype(np.uint64)*np.uint64(2**32)+sb_core.astype(np.uint64)*np.uint64(2**31)+slot_core
+            rid_out[idx_c]=rid_c
+            # Deterministic receiver type per core account (rtype invariant: zero violations, stratified per bank).
+            u_rb=(mix64(rid_c+np.uint64(self.seed+88103))%np.uint64(2**32)).astype(np.float64)/2**32
+            if self.core_rb_top is not None:
+                is_top=slot_core<np.uint64(32)
+                rem_rb=u_rb<self.core_rb_rem[bb_c]
+                top_rb=self.core_rb_top[bb_c,ti_c,np.minimum(slot_core,np.uint64(31)).astype(np.int64)]
+                rb_out[idx_c]=np.where(is_top,top_rb,rem_rb)
+            else:
+                rb_out[idx_c]=u_rb<self.m['role_probability_by_bank']['receiver'][bb_c]
+        idx_r=np.flatnonzero(~is_core)
+        if len(idx_r):
+            bb_r=bi[idx_r]
+            if self.ro_p_rB is not None:
+                rb_out[idx_r]=self.recv_rng.random(len(idx_r))<self.ro_p_rB[bb_r]
+            ti_r=rb_out[idx_r].astype(np.int64)
+            nr=len(idx_r)
+            p1=np.clip(ua['ro_p1'][bb_r,ti_r].astype(np.float64)*float(ua.get('ro_p1_scale',1.0)),0.0,0.99)
+            alpha=ua['ro_alpha'][bb_r,ti_r].astype(np.float64)*float(ua.get('ro_alpha_scale',1.0))
+            c1=np.exp(ua['ro_log_c1'][bb_r,ti_r].astype(np.float64))*float(ua.get('ro_c1_scale',1.0))
+            u,v=self.recv_rng.random(nr),self.recv_rng.random(nr)
+            p_rep_r=float(ua.get('repeat_prob_ro',0.0))
+            row_keys=mix64(np.uint64(self.seed+99371)+np.uint64(offset)+idx_r.astype(np.uint64))
+            if sender_ids is not None and p_rep_r>0.0:
+                rep_t=self.recv_rng.random(nr)<p_rep_r
+                n_anc_r=int(ua.get('repeat_anchors_ro',2))
+                anc_r=self.recv_rng.integers(0,n_anc_r,nr,dtype=np.uint64) if n_anc_r>1 else np.uint64(0)
+                sid_u=(np.asarray(sender_ids,dtype=np.uint64)[idx_r]
+                       +bb_r.astype(np.uint64)*np.uint64(1000003)
+                       +ti_r.astype(np.uint64)*np.uint64(7919))
+                key_t=mix64(sid_u+anc_r*np.uint64(2654435761)+np.uint64(self.seed+61001))
+                u_rep=(key_t%np.uint64(2**32)).astype(np.float64)/2**32
+                v_rep=(mix64(key_t+np.uint64(17))%np.uint64(2**32)).astype(np.float64)/2**32
+                gamma_r=float(ua.get('repeat_gamma_ro',1.0))
+                if gamma_r!=1.0:
+                    v_rep=np.power(np.maximum(v_rep,1e-12),gamma_r)
+                u=np.where(rep_t,u_rep,u)
+                v=np.where(rep_t,v_rep,v)
+                row_keys=np.where(rep_t,key_t,row_keys)
+            inv_a=1.0/np.maximum(alpha,0.01)
+            log_term=np.log(np.maximum(c1,1e-6))-inv_a*np.log(np.maximum(v,1e-12))
+            ro_head=float(1<<27)
+            over=log_term>np.log(ro_head)
+            r_tail=np.where(over,ro_head,np.floor(np.exp(np.minimum(log_term,30.0))-(c1-1.0)))
+            tail_over_slot=np.uint64(1<<27)+(row_keys&np.uint64((1<<27)-1))
+            r_slot=np.where(over,tail_over_slot,np.clip(r_tail,1.0,ro_head-1.0).astype(np.uint64))
+            ro_slot=np.where(u<p1,np.uint64(0),r_slot)
+            rid_out[idx_r]=(bb_r.astype(np.uint64)*np.uint64(2**32)
+                            +rb_out[idx_r].astype(np.uint64)*np.uint64(2**31)
+                            +np.uint64(1<<28)+ro_slot)
+        return rid_out,rb_out
 
     def popular_slots(self,banks,business,capacity,p):
         """Final package: a bank's receivers are a few regulars, drawn by rank, and many one-off accounts.
@@ -802,7 +1081,16 @@ class PaymentGenerator:
         # A compact hour table stores uint16, but 19:00 already exceeds 65,535 seconds.
         es = dy * 86400 + hour.astype(np.int64) * 3600 + rng.integers(0, 3600, n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
-        sid=self.account_ids(ob,sb,0,offset);rid=self.account_ids(bb,rb,1,offset,sender_ids=sid)
+        sid=self.account_ids(ob,sb,0,offset)
+        is_rc_dual=None
+        if 'unified_accounts' in m and 'sender_activity' not in m and 'global_receiver' not in m:
+            rid,rb=self.receiver_unified_slots(bb,rb,sender_ids=sid,offset=offset)
+        else:
+            rid=self.account_ids(bb,rb,1,offset,sender_ids=sid)
+            if self.rc_key is not None:
+                pos=np.minimum(np.searchsorted(self.rc_key,rid),len(self.rc_key)-1)
+                is_rc_dual=(self.rc_key[pos]==rid)
+                rid=np.where(is_rc_dual,self.rc_val[pos],rid)
         self.current_pool_index=np.full(n,-1,dtype=np.int64)
         expected=m['levels'][m['bank_country'][ob]]+m['amount']['sender_factor_log10']*sb+m['amount']['receiver_factor_log10']*rb+m['bank_mu'][ob]
         frame=pd.DataFrame({'expected':expected,'rate':m['rates'][cur],'cur':np.array(m['currency_names'])[cur]})
@@ -820,6 +1108,7 @@ class PaymentGenerator:
             return ix
         def copy_core(ix):
             for array in [path,pc,ob,bb,sb,rb,cur,sid,rid,amt,dur,hidden,record_tags,self.current_pool_index]:array[ix]=array[ix[0]]
+            if is_rc_dual is not None:is_rc_dual[ix]=is_rc_dual[ix[0]]
         for kind,sizes,p in [('DUPLICATE_PAYMENT',m['duplicate_sizes'],m['duplicate_size_p']),
                              ('ROMANCE_SCAM',m['romance_sizes'],m['romance_size_p'])]:
             groups=int(rng.poisson(n*m['label_rates'].get(kind,0)/np.dot(sizes,p)))
@@ -848,6 +1137,7 @@ class PaymentGenerator:
                     victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
                     sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(victim_slot)
                     self.assign_scam_receiver(base,path,pc,bb,rb,rid,es,kind)
+                    if is_rc_dual is not None:is_rc_dual[base]=False
                     dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
                     ob[base]=path[base,0];bb[base]=path[base,pc[base]-1]
                 copy_core(ix);label[ix]=kind
@@ -882,6 +1172,7 @@ class PaymentGenerator:
                         victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
                         sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(2**31+victim_slot)
                     self.assign_scam_receiver(base,path,pc,bb,rb,rid,es,kind)
+                    if is_rc_dual is not None:is_rc_dual[base]=False
                     dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
                 # Changed sender/receiver attributes must feed the amount model.
                 revised=m['levels'][m['bank_country'][ob[ix]]]+m['amount']['sender_factor_log10']*sb[ix]+m['amount']['receiver_factor_log10']*rb[ix]+m['bank_mu'][ob[ix]]
@@ -948,7 +1239,16 @@ class PaymentGenerator:
         if 'scam_activity' in m:
             scam=self.current_pool_index>=0
             ri[scam]=self.pool_residence[self.current_pool_index[scam]]
-        rid=bb.astype(np.uint64)*np.uint64(2**40)+rb.astype(np.uint64)*np.uint64(2**39)+ri.astype(np.uint64)*np.uint64(2**31)+(rid%np.uint64(2**31))
+        repacked_rid=bb.astype(np.uint64)*np.uint64(2**40)+rb.astype(np.uint64)*np.uint64(2**39)+ri.astype(np.uint64)*np.uint64(2**31)+(rid%np.uint64(2**31))
+        is_core_rid=None
+        if 'unified_accounts' in m and 'sender_activity' not in m and 'global_receiver' not in m:
+            is_core_rid=(~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM']))&((rid&np.uint64((1<<31)-1))<np.uint64(1<<28))
+            rid=np.where(is_core_rid,rid,repacked_rid)
+        elif is_rc_dual is not None:
+            is_core_rid=is_rc_dual&(~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM']))
+            rid=np.where(is_core_rid,rid,repacked_rid)
+        else:
+            rid=repacked_rid
         receiver_format_bank=bb
         if 'global_receiver' in m:
             from population_refinements import receiver_ids
@@ -1013,7 +1313,7 @@ class PaymentGenerator:
                     multibank[known]=m['receiver_multibank_v4'][actor[known]]
                     if 'affiliation_fit' in m:
                         multibank|=extra_multibank
-                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags,multibank)
+                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags,multibank,core_mask=(is_core_rid if side=='r' else None))
                 text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
             else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
             if 'v7_text' in m:
@@ -1033,7 +1333,7 @@ class PaymentGenerator:
                     mix64(ids + np.uint64(self.seed + 77003 + role)), mix64(np.asarray(record_tags, dtype=np.uint64) + np.uint64(self.seed + 91019 + role)),
                     banks=out['ob' if side == 's' else 'bb'].to_numpy(),
                     sender_slots=(ids & np.uint64((1 << 31) - 1)
-                                  if role == 0 and self.party_text.sender_rank_layouts and 'sender_structure' in m
+                                  if role == 0 and (self.party_text.sender_rank_layouts or self.party_text.sender_rank_layouts_all) and 'sender_structure' in m
                                   and 'sender_activity' not in m and 'global_sender' not in m else None))
                 text_fields[side+'details'] = details; text_fields[side+'tokens'] = party_tokens
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()

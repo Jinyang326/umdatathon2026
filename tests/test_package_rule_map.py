@@ -33,7 +33,8 @@ class PackageRuleMap(unittest.TestCase):
             else:
                 missing = entry["evidence"]["tables_not_in_the_model"]
                 self.assertEqual(sorted(missing), sorted(t for t, here in zip(entry["tables"], present) if not here), entry["short"])
-                self.assertTrue(missing or entry["evidence"]["functions_not_reached"], entry["short"])
+                self.assertTrue(missing or entry["evidence"]["functions_not_reached"] or entry["evidence"].get("zero_in_the_model"),
+                                entry["short"])
 
     def test_every_step_and_every_numbered_rule_is_in_the_register(self):
         self.assertEqual(sorted({entry["step"] for entry in REGISTER["entries"]}), list(range(1, 14)))
