@@ -95,7 +95,14 @@ class BankNetwork:
         expanded["pair_type_values"] = covered
         self.model = expanded
         self.share = 0.0
+        self.binomial_pair_draw = bool(network.get("binomial_pair_draw"))
+        self.dedup_unlisted = bool(network.get("dedup_unlisted"))
+        self.stored_payments = payments.astype(np.int64)
+        self.seen_unlisted = set() if self.dedup_unlisted else None
         rule = network.get("rule")
+        self.total_payments = float(payments.sum()) + (
+            float(rule["payments"]) if rule is not None and model.get("bank_network_version", 0) >= 3 else 0.0
+        )
         if rule is None or model.get("bank_network_version", 0) < 3:
             return
         self.rng = np.random.default_rng(np.random.SeedSequence([seed, 13]))
@@ -118,11 +125,44 @@ class BankNetwork:
         value = total[low] + self.rng.random(len(group)) * (total[high] - total[low])
         return np.clip(np.searchsorted(total, value, side="right") - 1, low, high - 1)
 
-    def unlisted_pairs(self, first, target):
+    def draw_route_indices(self, rows, rng):
+        """Draw `rows` stored pair indices via finite-population binomial sampling (-1 marks unlisted slots)."""
+        if not self.binomial_pair_draw or self.total_payments <= 0 or rows > int(self.total_payments):
+            return None
+        p_scale = min(float(rows) / self.total_payments, 1.0)
+        counts = rng.binomial(self.stored_payments, p_scale).astype(np.int64)
+        n_unlisted_pop = max(0, int(round(self.total_payments - float(self.stored_payments.sum()))))
+        n_unlisted = int(rng.binomial(n_unlisted_pop, p_scale)) if (self.share > 0 and n_unlisted_pop > 0) else 0
+        n_unlisted = min(n_unlisted, rows)
+        target_stored = rows - n_unlisted
+        diff = target_stored - int(counts.sum())
+        if diff > 0:
+            rem = np.maximum(self.stored_payments - counts, 0).astype(np.float64)
+            probs = rem / rem.sum() if rem.sum() > 0 else self.stored_payments / float(self.stored_payments.sum())
+            extra = rng.choice(len(counts), size=diff, replace=True, p=probs)
+            counts += np.bincount(extra, minlength=len(counts))
+        elif diff < 0:
+            active = np.flatnonzero(counts > 0)
+            drop_need = -diff
+            while drop_need > 0 and len(active):
+                take = min(drop_need, len(active))
+                chosen = rng.choice(active, size=take, replace=False, p=counts[active] / float(counts[active].sum()))
+                counts[chosen] -= 1
+                drop_need -= take
+                active = np.flatnonzero(counts > 0)
+        indices = np.repeat(np.arange(len(counts), dtype=np.int32), counts)
+        if n_unlisted:
+            indices = np.concatenate([indices, np.full(n_unlisted, -1, dtype=np.int32)])
+        return rng.permutation(indices)
+
+    def unlisted_pairs(self, first, target, chosen=None):
         """Give a share of the payments a pair outside the stored list. Returns new first and last banks."""
-        if self.share <= 0:
-            return first, target
-        chosen = np.flatnonzero(self.rng.random(len(first)) < self.share)
+        if chosen is None:
+            if self.share <= 0:
+                return first, target
+            chosen = np.flatnonzero(self.rng.random(len(first)) < self.share)
+        else:
+            chosen = np.asarray(chosen, dtype=np.int64)
         if not len(chosen):
             return first, target
         value = self.rng.random(len(chosen)) * self.sent[-1]
@@ -138,8 +178,23 @@ class BankNetwork:
             key = origin * self.banks + candidate
             at = np.minimum(np.searchsorted(self.keys, key), len(self.keys) - 1)
             free = (self.keys[at] != key) & (candidate != origin)
-            receiver[pending[free]] = candidate[free]
-            pending = pending[~free]
+            if self.dedup_unlisted:
+                free_pos = np.flatnonzero(free)
+                still_pending = []
+                for idx_in_p in range(len(pending)):
+                    if not free[idx_in_p]:
+                        still_pending.append(pending[idx_in_p])
+                        continue
+                    k_int = int(key[idx_in_p])
+                    if k_int in self.seen_unlisted:
+                        still_pending.append(pending[idx_in_p])
+                    else:
+                        self.seen_unlisted.add(k_int)
+                        receiver[pending[idx_in_p]] = candidate[idx_in_p]
+                pending = np.asarray(still_pending, dtype=np.int64)
+            else:
+                receiver[pending[free]] = candidate[free]
+                pending = pending[~free]
         placed = receiver >= 0
         first, target = first.copy(), target.copy()
         first[chosen[placed]] = sender[placed]

@@ -179,9 +179,15 @@ def reprice_ordinary(generator,frame,es,cur,sb,rb,ob,tags,ordinary,amount_seed):
     from notebook_support import generate_amounts
     model = generator.m
     rates = generator.daily_fx[es//86400-generator.days[0],cur]
+    cur_names = np.asarray(model['currency_names'])[cur]
+    fx_jitter = float(model.get('fx_row_jitter', 0.0))
+    if fx_jitter > 0.0:
+        non_usd = cur_names != 'USD'
+        rates = rates.copy()
+        rates[non_usd] *= 1.0 + fx_jitter * (2.0 * uniforms(tags[non_usd], generator.seed, 332029) - 1.0)
     sender,receiver = sb.astype(int),rb.astype(int)
     adjustment = model['v7_amount_offset'][model['bank_country'][ob],sender,receiver]
-    updated = frame.assign(expected=frame.expected+adjustment,rate=rates,cur=np.asarray(model['currency_names'])[cur])
+    updated = frame.assign(expected=frame.expected+adjustment,rate=rates,cur=cur_names)
     _,amount = generate_amounts(updated,model['amount'],amount_seed)
     tiny = (amount<=1)&(uniforms(tags,generator.seed,332020)<model['v7_cent'][sender,receiver])
     amount[tiny] = .01

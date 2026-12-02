@@ -4,35 +4,31 @@
 
 | | |
 |---|---|
-| SHA-256 | `1136cd3d06b0a2f1a08fe754145ba109b847947f33d2bbe149469ea95d68e12e` |
-| Size | 4,576,807 bytes uncompressed, against a limit of 5 MB (2,197,116 bytes as a ZIP) |
+| SHA-256 | `628ed21539ca96f6df8c4551450ae0fe5a5dd83e4305bda34aa59602d4238932` |
+| Size | 4,611,021 bytes uncompressed, against a limit of 5 MB (2,203,647 bytes as a ZIP) |
 | Files | 16, all in the root of the ZIP |
-| Built | 1 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `fc43095c` (seed 2026) |
-| Run time | 52 seconds in the judging image with Unidecode added, network off; peak memory 813 MB |
+| Built | 2 December 2026 with [`scripts/build_final_zip.py`](../scripts/build_final_zip.py), from the code in this repository |
+| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `3f41b403` (seed 2026) |
+| Run time | 51 seconds in the judging image with Unidecode added, network off; peak memory 819 MB |
 | Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
 
-This ZIP replaces `bd5a1bce` and `803142b3` (same tables and the same output), whose leaderboard uploads of
-2 December 2026 failed; the page gives no reason. Both stored every file as rw-------, so a package unpacked by one
-user and run by another cannot read `main.py`; this ZIP stores rw-r--r-- and gives `output.csv` normal permissions.
-Earlier fixes in the same ZIP: That ZIP stops where Unidecode is not installed and where `main.py` is loaded by its path
-without its folder on `sys.path`. This one spells with AnyAscii when Unidecode is missing (the bytes of the
-teammate's s5) and puts its own folder on `sys.path`; both cases, and runs with 2 GB and 1 GB of memory, were run in
-the judging image.
+Package 8 is the teammate's s9 (code and model) with this repository's `main.py`. Our scale: 93.74, 93.74, 93.70 on
+seeds 2026, 7 and 42 (package 7: 93.51, 93.51, 93.49; two Swift samples 94.32).
 
-What changed against package 6 (`93c2eae4`): the day of a payment follows the weekday profile of the first bank's
-country; romance victims are drawn by country with their home currency; a bank's second account format is never its
-first account; cents, rates and durations are fitted again; post codes, street words and free words follow the masks
-and lengths of the party's country. Package 6 had taken from package 4 receivers and senders drawn by bank and
-customer type, account numbers in the range of the bank's country, a third detail line and the Unidecode spelling.
-The tables come from a teammate's packages built on package 4; the code is this repository's. Each was run on three
-seeds before it was taken.
-[Results note](../reviews/final_generator_package_7_20261201.md), [package 6](../reviews/final_generator_package_6_20261201.md), [package 4](../reviews/final_generator_package_4_20261201.md),
-[package 3](../reviews/final_generator_package_3_20261201.md),
-[package 2](../reviews/final_generator_package_2_20261201.md),
-[bank network results](../reviews/final_generator_bank_network_results_20261201.md),
-[party text results](../reviews/final_generator_party_text_results_20261201.md),
-[verification record](../outputs/final_round_20261201/package_7/verification.json).
+It replaces package 7, whose three uploads of 2 December 2026 failed (`bd5a1bce`, `803142b3`, `1136cd3d`); the page
+gives no reason. Package 7 wrote every duration as "34.0" where the Swift file writes "34", so a reader that takes
+the column types from the Swift file, stacks the two files or joins them on all columns stops. This ZIP writes whole
+seconds. It also keeps the earlier fixes: every file stored rw-r--r--, `output.csv` with normal permissions,
+`main.py` puts its own folder on `sys.path`, and names are spelled with AnyAscii when Unidecode is missing.
+
+What s7 to s9 add: Arabic-script sender names for banks in Arab countries; one-time senders; bank pairs drawn by
+binomial counts, a new pair used once; receiver repeats split into the busiest receivers and the tail; words between
+pieces of party text placed by their neighbours; amount offsets fitted again and a small spread of exchange rates.
+Left out: package 7's romance victims by country (it fixes the currency of romance scams but moves them to the wrong
+sending banks).
+[Results note](../reviews/final_generator_teammate_s9_20261202.md), [package 7](../reviews/final_generator_package_7_20261201.md),
+[package 6](../reviews/final_generator_package_6_20261201.md), [package 4](../reviews/final_generator_package_4_20261201.md),
+[verification record](../outputs/final_round_20261202/package_8/verification.json).
 What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
 `tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
 `tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.

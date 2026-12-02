@@ -39,6 +39,63 @@ NEAREST = {"HK": "zh_CN", "MO": "zh_CN", "SG": "id_ID", "MY": "id_ID", "EC": "es
 PREFERRED = {"IN": ("hi_IN",), "CH": ("de_CH", "fr_CH", "it_CH"), "BE": ("nl_BE", "fr_BE"), "CA": ("en_CA", "fr_CA"), "DK": ("da_DK",),
              "LU": ("de_LU",), "IE": ("en_IE",), "NG": ("en_NG",), "PH": ("en_PH",), "TH": ("th_TH",), "BD": ("bn_BD",), "DZ": ("ar_DZ", "fr_DZ"),
              "BA": ("bs_BA",)}
+SWIFT_V5_LOCALES = {
+    "AE": ("ar_DZ",), "BH": ("ar_DZ",), "EG": ("ar_DZ",), "JO": ("ar_DZ",),
+    "LY": ("ar_DZ",), "SY": ("ar_DZ",), "YE": ("ar_DZ",), "SA": ("ar_DZ",),
+    "QA": ("ar_DZ",), "OM": ("ar_DZ",), "KW": ("ar_DZ",), "IQ": ("ar_DZ",),
+    "PS": ("ar_DZ",), "SD": ("ar_DZ", "en_GB"), "SS": ("ar_DZ", "en_GB"),
+    "DZ": ("ar_DZ", "fr_DZ"),
+    "CH": ("de_CH", "fr_CH", "it_IT"),
+    "LU": ("de_LU", "fr_FR"),
+    "ET": ("sw",),
+    "KP": ("ko_KR",),
+    "CY": ("el_GR",), "AL": ("el_GR",),
+    "MT": ("it_IT",), "SM": ("it_IT",),
+    "BA": ("hr_HR",), "ME": ("hr_HR",), "RS": ("hu_HU",),
+    "PA": ("es_CO",), "GT": ("es_CO",), "DO": ("es_CO",), "HN": ("es_CO",),
+    "CU": ("es_CO",), "CR": ("es_CO",), "VE": ("es_CO",), "NI": ("es_CO",),
+    "LB": ("fr_FR",), "KH": ("fr_FR",), "BF": ("fr_FR",), "BI": ("fr_FR",),
+    "BJ": ("fr_FR",), "HT": ("fr_FR",), "CM": ("fr_FR",), "MG": ("fr_FR",),
+    "SN": ("fr_FR",), "LA": ("fr_FR",), "RW": ("fr_FR",), "CI": ("fr_FR",),
+    "GN": ("fr_FR",), "NC": ("fr_FR",), "WF": ("fr_FR",),
+    "MZ": ("pt_PT",), "AO": ("pt_PT",), "CV": ("pt_PT",), "GW": ("pt_PT",),
+    "KG": ("ru_RU",), "MN": ("ru_RU",), "TM": ("ru_RU",),
+    "UZ": ("uk_UA",), "TJ": ("ru_RU", "fa_IR"), "AF": ("fa_IR",),
+    "SX": ("nl_NL",),
+    "IN": ("hi_IN", "en_IN"),
+}
+SWIFT_COUNTRY_NAMES = {
+    "GB": "UNITED GREAT BRITAIN AND NORTHERN IRELAND",
+    "AR": "ARGENTINE REPUBLIC",
+    "KP": "DEMOCRATIC REPUBLIC OF KOREA",
+    "CD": "DEMOCRATIC REPUBLIC OF CONGO",
+    "BS": "THE BAHAMAS",
+    "BO": "BOLIVIA",
+    "KR": "REPUBLIC OF KOREA",
+    "ET": "DEMOCRATIC ETHIOPIA",
+    "CG": "REPUBLIC OF THE CONGO",
+    "CI": "COTE D IVOIRE",
+    "GF": "GUYANA",
+    "RU": "RUSSIA",
+    "TR": "TURKEY",
+    "VN": "VIETNAM",
+    "TW": "TAIWAN",
+    "PT": "PORTUGUESE REPUBLIC",
+    "SK": "SLOVAK REPUBLIC",
+    "MO": "MACAU",
+    "VG": "BRITISH VIRGIN ISLANDS",
+    "LA": "LAO REPUBLIC",
+    "MM": "BURMA",
+    "VE": "VENEZUELA",
+    "VA": "VATICAN CITY",
+    "UY": "ORIENTAL URUGUAY",
+    "MD": "MOLDOVA",
+    "TZ": "TANZANIA",
+    "PS": "PALESTINE",
+    "IR": "IRAN",
+    "SY": "SYRIA",
+    "VI": "UNITED STATES VIRGIN ISLANDS",
+}
 # One odd multiplier per kind of piece: the high bits of account_hash * multiplier pick the piece, so an account keeps
 # its name and address, and the kinds do not move together.
 UNORDERED_CITIES = {"it_IT"}
@@ -74,7 +131,7 @@ def locales_for(country):
     return own or (NEAREST.get(country, "en_GB"),)
 
 
-def build_pool(locale, seed):
+def build_pool(locale, seed, full_company_pool=False):
     fake = Faker(locale)
     fake.seed_instance(seed)
 
@@ -98,6 +155,13 @@ def build_pool(locale, seed):
                 break
         else:
             whole.append(company)
+    business_pool = whole
+    if full_company_pool and companies:
+        business_pool = [
+            (val.replace(", ", " ").replace(",", "") if (idx % 2 == 0 and "," in val) else val)
+            for idx, val in enumerate(companies)
+        ]
+
     def company_lengths(values):
         variants = sorted(set(values) | {value.split()[0] for value in values})
         by_length = {}
@@ -113,8 +177,8 @@ def build_pool(locale, seed):
         names = sorted({name for provider in fake.providers for name in getattr(provider, "cities", ()) if isinstance(name, str)})
         picks = iter(np.random.default_rng(seed).integers(0, len(names), POOL).tolist())
         city = lambda: names[next(picks)]
-    return {"business_by_length": company_lengths(whole or cores or companies),
-            "core_by_length": company_lengths(cores or whole or companies), "first_name": first, "last_name": last, "business": whole or cores or companies, "business_core": cores or whole or companies,
+    return {"business_by_length": company_lengths(business_pool or cores or companies),
+            "core_by_length": company_lengths(cores or whole or companies), "first_name": first, "last_name": last, "business": business_pool or cores or companies, "business_core": cores or whole or companies,
             "company_keyword": keywords, "street": many(fake.street_name), "city": many(city), "post_code": many(fake.postcode),
             "name": [a + " " + b for a, b in zip(first, last)]}
 
@@ -164,6 +228,41 @@ def _adj_street_mask(steps):
             if prev_street or next_street:
                 mask |= 1 << idx
     return mask
+
+
+def _other_words_bucket(prev_tok, next_tok):
+    """Semantic placement bucket for an <other_words> token from its neighbor tags."""
+    if next_tok in ("country_code", "country_name") and prev_tok in ("street", "chr", "post_code", "other_words"):
+        return "before_cc"
+    if next_tok is None and prev_tok in ("business", "business_core", "last_name", "street", "city", "post_code", "chr"):
+        return "tail_end"
+    if next_tok == "city" and prev_tok in ("street", "chr", "other_words"):
+        return "before_city"
+    if next_tok == "post_code" and prev_tok == "street":
+        return "street_to_pc"
+    if next_tok == "post_code" and prev_tok == "chr":
+        return "chr_to_pc"
+    if next_tok == "street" and prev_tok in ("business", "business_core", "first_name"):
+        return "name_to_street"
+    if next_tok == "chr" and prev_tok in ("business", "business_core", "first_name"):
+        return "name_to_chr"
+    if next_tok == "street" and prev_tok in ("company_keyword", "last_name"):
+        return "kw_to_street"
+    return "other"
+
+
+def _sample_mask(mask_pair, seed_val):
+    """Sample a string from a (masks, cdf) pair using a 64-bit LCG seed."""
+    m_list, m_cdf = mask_pair
+    if not m_list:
+        return ""
+    d = seed_val & MASK64
+    hmask = m_list[min(bisect_right(m_cdf, ((d >> 20) % 1000003) / 1000003.0), len(m_list) - 1)]
+    out = []
+    for ch in hmask:
+        d = (d * 2862933555777941757 + 3037000493) & MASK64
+        out.append(DIGITS[(d >> 30) % 10] if ch == "9" else LETTERS[(d >> 30) % 26] if ch == "A" else ch)
+    return "".join(out)
 
 
 def _load_mask_map(raw):
@@ -221,10 +320,20 @@ class PartyText:
         self.global_plain_wrap = bool(table.get("global_plain_wrap"))
         self.enrich_pools = bool(table.get("enrich_pools"))
         self.country_prefix_pool = bool(table.get("country_prefix_pool"))
+        self.swift_v4_text = bool(table.get("swift_v4_text"))
+        self.full_company_pool = bool(table.get("full_company_pool"))
+        self.ow_bank_code_share = float(table.get("ow_bank_code_share", 0.0))
+        self.swift_v5_locales = bool(table.get("swift_v5_locales"))
+        self.swift_v5_text = bool(table.get("swift_v5_text"))
+        self.safe_prefix_pool = bool(table.get("safe_prefix_pool"))
         # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
         # kind (128 quantiles), and the piece is the pool value of the nearest length.
         self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
         self.country_piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("country_piece_lengths", {}).items()}
+        self.other_words_ctx_lengths = {
+            key: np.frombuffer(value, dtype=np.uint8)
+            for key, value in table.get("other_words_ctx_lengths", {}).items()
+        }
 
     def by_length(self, pool, name, values):
         """Pool values indexed by length: entry n holds the values whose length is nearest to n."""
@@ -242,28 +351,48 @@ class PartyText:
                     if n not in groups:
                         groups[n] = sorted(set(kws))
             else:
-                expanded = list(values)
-                if self.country_prefix_pool and name in ("business", "business_core"):
+                if self.safe_prefix_pool and self.country_prefix_pool and name in ("business", "business_core"):
+                    for value in sorted(set(values)):
+                        if value:
+                            groups.setdefault(len(value), []).append(value)
+                    fallback = {}
                     for value in values:
                         parts = value.split()
                         for k in range(1, min(len(parts), 7)):
-                            expanded.append(" ".join(parts[:k]))
-                elif self.country_prefix_pool and name.startswith("other_words:"):
-                    for value in values:
-                        parts = value.split()
-                        for k in (1, 2, 3):
-                            if len(parts) > k:
+                            cand = " ".join(parts[:k])
+                            if cand and not cand.endswith(",") and cand.count("<<") == cand.count(">>"):
+                                fallback.setdefault(len(cand), set()).add(cand)
+                    for n, cands in fallback.items():
+                        if len(groups.get(n, ())) < 4:
+                            existing = set(groups.get(n, ()))
+                            groups[n] = sorted(existing | cands)
+                else:
+                    expanded = list(values)
+                    if self.country_prefix_pool and name in ("business", "business_core"):
+                        for value in values:
+                            parts = value.split()
+                            for k in range(1, min(len(parts), 7)):
                                 expanded.append(" ".join(parts[:k]))
-                for value in sorted(set(expanded)):
-                    if value:
-                        groups.setdefault(len(value), []).append(value)
+                    elif self.country_prefix_pool and name.startswith("other_words:"):
+                        for value in values:
+                            parts = value.split()
+                            for k in (1, 2, 3):
+                                if len(parts) > k:
+                                    expanded.append(" ".join(parts[:k]))
+                    for value in sorted(set(expanded)):
+                        if value:
+                            groups.setdefault(len(value), []).append(value)
             lengths = sorted(groups)
             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
         return found
 
     def sized(self, role, business, tag, pool, name, values, bits, country=None):
         """A value of the length drawn for this piece, or None when the table has no lengths for it."""
-        lengths = self.country_piece_lengths.get((country, tag)) if (country is not None and self.country_piece_lengths) else None
+        lengths = None
+        if country is not None and self.country_piece_lengths:
+            lengths = self.country_piece_lengths.get((role, country, tag))
+            if lengths is None:
+                lengths = self.country_piece_lengths.get((country, tag))
         if lengths is None:
             lengths = self.piece_lengths.get((role, business, tag))
         if lengths is None:
@@ -274,18 +403,24 @@ class PartyText:
     def pool(self, country, key):
         locales = self.country_locales.get(country)
         if locales is None:
-            locales = self.country_locales[country] = locales_for(country)
+            locales = self.country_locales[country] = (
+                (SWIFT_V5_LOCALES.get(country) or locales_for(country)) if self.swift_v5_locales else locales_for(country)
+            )
         locale = locales[key % len(locales)]
         pool = self.pools.get(locale)
         if pool is None:
-            pool = self.pools[locale] = build_pool(locale, self.seed * 1009 + sum(map(ord, locale)))
+            pool = self.pools[locale] = build_pool(locale, self.seed * 1009 + sum(map(ord, locale)), full_company_pool=self.full_company_pool)
         return pool
 
     def country_name(self, country):
         name = self.country_names.get(country)
         if name is None:
-            found = pycountry.countries.get(alpha_2=country)
-            name = self.country_names[country] = plain_upper(found.name if found else country)
+            if self.swift_v5_text and country in SWIFT_COUNTRY_NAMES:
+                name = SWIFT_COUNTRY_NAMES[country]
+            else:
+                found = pycountry.countries.get(alpha_2=country)
+                name = plain_upper(found.name if found else country)
+            self.country_names[country] = name
         return name
 
     def render(self, role, business, countries, accounts, account_tokens, account_hash, record_hash, banks=None):
@@ -320,6 +455,8 @@ class PartyText:
         has_piece_lengths = bool(self.piece_lengths or self.country_piece_lengths)
         bank_code_share = self.bank_code_share
         cut_as_file = self.cut_as_file
+        swift_v4_text = self.swift_v4_text
+        ow_bank_code_share = self.ow_bank_code_share
 
         for row in range(count):
             biz = bool(business[row])
@@ -371,164 +508,296 @@ class PartyText:
                         t3_state = ((t3_hash * 0x94D049BB133111EB) & MASK64) | 1
                         line_entries.extend((num, st, 0, True) for num, st in t3_lines)
 
+            handled = False
+            merged_ow_prefix = ""
+            if swift_v4_text:
+                if (
+                    prefix == "N"
+                    and line_entries
+                    and not line_entries[0][0]
+                    and len(line_entries[0][1]) >= 2
+                    and not isinstance(line_entries[0][1][0], str)
+                    and line_entries[0][1][0][0] == "other_words"
+                    and isinstance(line_entries[0][1][1], str)
+                    and line_entries[0][1][1].startswith("1/")
+                ):
+                    body = accounts[row][6:]
+                    text_lines.append("/" + body)
+                    st0 = line_entries[0][1]
+                    rest = st0[1][2:]
+                    new_st0 = ([rest] if rest else []) + list(st0[2:])
+                    line_entries[0] = ("1/", new_st0, _adj_street_mask(new_st0), line_entries[0][3])
+                    merged_ow_prefix = f"<other_words:{len(body) + 2}>"
+                elif (
+                    prefix == "N"
+                    and banks is not None
+                    and len(line_entries) == 2
+                    and not line_entries[0][0]
+                    and not line_entries[1][0]
+                    and len(line_entries[0][1]) == 1
+                    and not isinstance(line_entries[0][1][0], str)
+                    and line_entries[0][1][0][0] == "other_words"
+                    and len(line_entries[1][1]) == 1
+                    and not isinstance(line_entries[1][1][0], str)
+                    and line_entries[1][1][0][0] in ("chr", "other_words")
+                ):
+                    body = accounts[row][6:]
+                    bic = str(banks[row])
+                    text_lines.extend(["/" + body, bic])
+                    kind2 = line_entries[1][1][0][0]
+                    tok2 = "<chr:" + "".join("9" if c.isdigit() else "A" if c.isalpha() else c for c in bic) + ">" if kind2 == "chr" else f"<other_words:{len(bic)}>"
+                    token_lines.extend([f"<other_words:{len(body) + 1}>", tok2])
+                    handled = True
+                elif (
+                    len(line_entries) == 1
+                    and not line_entries[0][0]
+                    and len(line_entries[0][1]) == 1
+                    and not isinstance(line_entries[0][1][0], str)
+                    and line_entries[0][1][0][0] == "other_words"
+                    and banks is not None
+                    and ow_bank_code_share > 0.0
+                ):
+                    u_ow = (((state * 0x9E3779B97F4A7C15) & MASK64) >> 11) / float(1 << 53)
+                    if u_ow < ow_bank_code_share:
+                        bic = str(banks[row])
+                        text_lines.append(bic)
+                        token_lines.append(f"<other_words:{len(bic)}>")
+                        handled = True
+
             is_standalone = (
-                len(line_entries) == 1
+                not handled
+                and len(line_entries) == 1
                 and not line_entries[0][0]
                 and len(line_entries[0][1]) == 1
                 and not isinstance(line_entries[0][1][0], str)
                 and line_entries[0][1][0][0] == "chr"
             )
             code_only = is_standalone and bank_code_share is not None and banks is not None
-            is_plain_multi = global_plain_wrap and len(line_entries) >= 2 and not any(entry[0] for entry in line_entries)
+            is_plain_multi = (not handled) and global_plain_wrap and len(line_entries) >= 2 and not any(entry[0] for entry in line_entries)
             rendered_lines = [] if is_plain_multi else None
 
-            for numbered, steps, adj_mask, is_t3 in line_entries:
-                text, tags, first, spans = "", "", True, []
-                replacements = []
-                cur_state = t3_state if is_t3 else state
-                for step_idx, step in enumerate(steps):
-                    if isinstance(step, str):
-                        text += step; tags += step
-                        continue
-                    kind, param, tag = step
-                    begin = len(text)
-                    if kind in STABLE:
-                        if kind == "business" and not biz:
-                            kind = "name"
-                        if kind == "post_code" and pc_by_cc and country in pc_by_cc:
-                            pc_masks_list, pc_cdf = pc_by_cc[country]
-                            d = (key * STABLE["post_code"]) & MASK64
-                            pmask = pc_masks_list[min(bisect_right(pc_cdf, ((d >> 20) % 1000003) / 1000003.0), len(pc_masks_list) - 1)]
-                            piece = ""
-                            for ch in pmask:
-                                d = (d * 2862933555777941757 + 3037000493) & MASK64
-                                piece += DIGITS[(d >> 30) % 10] if ch == "9" else LETTERS[(d >> 30) % 26] if ch == "A" else ch
-                            tags += f"<post_code:{country}:{len(piece)}>"
-                        else:
-                            values = pool[kind]
-                            piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
-                            sized = self.sized(role, biz, tag, pool, kind, values,
-                                               ((key * STABLE[kind]) & MASK64) >> 17, country=country) if has_piece_lengths else None
-                            if sized is not None:
-                                piece = sized
-                            elif role == 0 and kind in ("business", "business_core"):
-                                target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
-                                options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
-                                replacement = options[(key >> 16) % len(options)]
-                                if replacement != piece:
-                                    replacements.append((len(spans), begin, len(tags), piece, replacement,
-                                                         f"<{tag}:{len(piece)}>", f"<{tag}:{len(replacement)}>"))
-                                    piece = replacement
-                            tags += f"<{tag}:{country}:{len(piece)}>" if kind in ("city", "post_code") else f"<{tag}:{len(piece)}>"
-                    elif kind == "country_code":
-                        piece = country; tags += f"<country_code:{country}>"
-                    elif kind == "country_name":
-                        piece = self.country_name(country); tags += f"<country_name:{country}:en-gb>"
-                    elif kind == "other_words":
-                        source = ("name" if not biz else "business") if first else "street"
-                        values = pool[source]
-                        piece = values[(((key * OTHER_WORDS) & MASK64) >> 40) % len(values)]
-                        if has_piece_lengths:
-                            cached = "other_words:" + source in pool.get("_by_length", {})
-                            words_too = values if cached else values + [word for value in values for word in value.split()]
-                            sized = self.sized(role, biz, "other_words", pool, "other_words:" + source, words_too,
-                                               ((key * OTHER_WORDS) & MASK64) >> 17, country=country)
-                            piece = sized if sized is not None else piece
-                        tags += f"<other_words:{len(piece)}>"
-                    elif kind == "separator":
-                        piece = param; tags += f"<separator:{param}>"
-                    else:
-                        cur_state = (cur_state * 6364136223846793005 + 1442695040888963407) & MASK64
-                        draw = cur_state >> 20
-                        if kind == "chr" and code_only and ((draw >> 7) % 1000003) / 1000003.0 < bank_code_share[role][int(prefix == "N")]:
-                            # In the file a text that is one bank code is the code of the party's own bank.
-                            piece = str(banks[row])
-                            tags += "<chr:" + "".join("9" if char.isdigit() else "A" if char.isalpha() else char for char in piece) + ">"
-                        elif kind == "chr":
-                            if is_standalone:
-                                m_list, m_cdf = masks_by_ctx.get("standalone", (masks, mask_cdf))
-                            elif is_t3:
-                                m_list, m_cdf = masks_by_ctx.get("t3_extra", (masks, mask_cdf))
-                            elif (adj_mask >> step_idx) & 1:
-                                m_list, m_cdf = adj_by_cc.get(country) or masks_by_ctx.get("adj_street", (masks, mask_cdf))
+            if not handled:
+                for entry_idx, (numbered, steps, adj_mask, is_t3) in enumerate(line_entries):
+                    text, tags, first, spans = "", "", True, []
+                    replacements = []
+                    cur_state = t3_state if is_t3 else state
+                    line_tok_prefix = merged_ow_prefix if (entry_idx == 0 and merged_ow_prefix) else ""
+                    for step_idx, step in enumerate(steps):
+                        if isinstance(step, str):
+                            text += (step.replace(" > ", " ").replace(">", "") if (swift_v4_text and ">" in step) else step)
+                            tags += step
+                            continue
+                        kind, param, tag = step
+                        begin = len(text)
+                        if kind in STABLE:
+                            if kind == "business" and not biz:
+                                kind = "name"
+                            if kind == "post_code" and pc_by_cc and country in pc_by_cc:
+                                pc_masks_list, pc_cdf = pc_by_cc[country]
+                                d = (key * STABLE["post_code"]) & MASK64
+                                pmask = pc_masks_list[min(bisect_right(pc_cdf, ((d >> 20) % 1000003) / 1000003.0), len(pc_masks_list) - 1)]
+                                piece = ""
+                                for ch in pmask:
+                                    d = (d * 2862933555777941757 + 3037000493) & MASK64
+                                    piece += DIGITS[(d >> 30) % 10] if ch == "9" else LETTERS[(d >> 30) % 26] if ch == "A" else ch
+                                tags += f"<post_code:{country}:{len(piece)}>"
                             else:
-                                m_list, m_cdf = oth_by_cc.get(country) or masks_by_ctx.get("other_body", (masks, mask_cdf))
-                            mask = m_list[min(bisect_right(m_cdf, (draw % 1000003) / 1000003.0), len(m_list) - 1)]
-                            piece = ""
-                            for char in mask:
-                                draw = (draw * 2862933555777941757 + 3037000493) & MASK64
-                                piece += DIGITS[(draw >> 30) % 10] if char == "9" else LETTERS[(draw >> 30) % 26] if char == "A" else char
-                            tags += f"<chr:{mask}>"
-                        elif kind == "numerical":
-                            piece = ""
-                            for _ in range(int(param or 0)):
-                                draw = (draw * 2862933555777941757 + 3037000493) & MASK64
-                                piece += DIGITS[(draw >> 30) % 10]
-                            tags += f"<numerical:{len(piece)}>"
-                        elif kind in ("finance_word", "stop_word"):
-                            word = words[kind][draw % len(words[kind])]
-                            piece = word.upper(); tags += f"<{kind}:{word}>"
-                        elif kind == "other_word":
-                            piece = words[kind][draw % len(words[kind])]
-                            if has_piece_lengths:
-                                sized = self.sized(role, biz, "other_word", pool, "other_word", words[kind], draw >> 3)
-                                piece = sized if sized is not None else piece
-                            tags += f"<other_word:{len(piece)}>"
-                        else:  # an account written inside the text
-                            piece = country + "".join(DIGITS[(draw >> shift) % 10] for shift in range(0, 40, 2)); tags += f"<iban:{len(piece)}>"
-                    text += piece
-                    spans.append((begin, len(text)))
-                    first = False
-                if is_t3:
-                    t3_state = cur_state
-                else:
-                    state = cur_state
-                width = NUMBERED_WRAP if numbered else WRAP
-                if replacements:
-                    original, original_tags = text, tags
-                    original_spans = spans.copy()
-                    for index, start, tag_start, old, new, old_tag, new_tag in reversed(replacements):
-                        original = original[:start] + old + original[start + len(new):]
-                        original_tags = original_tags[:tag_start] + old_tag + original_tags[tag_start + len(new_tag):]
-                        delta = len(old) - len(new)
-                        original_spans[index] = (start, start + len(old))
-                        original_spans[index + 1:] = [(a + delta, b + delta) for a, b in original_spans[index + 1:]]
+                                values = pool[kind]
+                                piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
+                                size_tag = "business_core" if (swift_v4_text and kind == "business_core") else tag
+                                sized = self.sized(role, biz, size_tag, pool, kind, values,
+                                                   ((key * STABLE[kind]) & MASK64) >> 17, country=country) if has_piece_lengths else None
+                                if sized is None and size_tag != tag:
+                                    sized = self.sized(role, biz, tag, pool, kind, values,
+                                                       ((key * STABLE[kind]) & MASK64) >> 17, country=country)
+                                if sized is not None:
+                                    piece = sized
+                                elif role == 0 and kind in ("business", "business_core"):
+                                    target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
+                                    options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
+                                    replacement = options[(key >> 16) % len(options)]
+                                    if replacement != piece:
+                                        replacements.append((len(spans), begin, len(tags), piece, replacement,
+                                                             f"<{tag}:{len(piece)}>", f"<{tag}:{len(replacement)}>"))
+                                        piece = replacement
+                                tags += f"<{tag}:{country}:{len(piece)}>" if kind in ("city", "post_code") else f"<{tag}:{len(piece)}>"
+                        elif kind == "country_code":
+                            piece = country; tags += f"<country_code:{country}>"
+                        elif kind == "country_name":
+                            piece = self.country_name(country); tags += f"<country_name:{country}:en-gb>"
+                        elif kind == "other_words":
+                            if swift_v4_text:
+                                prev_tok = next((steps[k][0] for k in range(step_idx - 1, -1, -1) if not isinstance(steps[k], str)), None)
+                                next_tok = next((steps[k][0] for k in range(step_idx + 1, len(steps)) if not isinstance(steps[k], str)), None)
+                                ow_seed = ((key * OTHER_WORDS) & MASK64)
+                                ow_bits = ow_seed >> 17
+                                ctx_lengths = self.other_words_ctx_lengths
+                                ctx_bucket = _other_words_bucket(prev_tok, next_tok) if ctx_lengths else None
+                                ctx_arr = ctx_lengths.get((role, ctx_bucket)) if ctx_lengths else None
+                                ctx_len = int(ctx_arr[ow_bits & (len(ctx_arr) - 1)]) if ctx_arr is not None else None
 
-                    def line_shape(value, pieces):
-                        if len(value) <= width:
-                            return int(bool(value or numbered)), ()
-                        if not cut_as_file:
-                            cuts = tuple(range(width, len(value), width))
-                            return 1 + len(cuts), cuts
-                        rows = sum(bool(value[i:i + width].strip()) for i in range(0, len(value), width))
-                        marks = tuple(cut for cut in range(width, len(value), width)
-                                      if any(a < cut < b for a, b in pieces))
-                        return rows, marks
+                                def _sized_field(field_name):
+                                    vals = pool[field_name]
+                                    s_val = self.sized(role, biz, field_name, pool, field_name, vals, ow_bits, country=country)
+                                    return s_val if s_val is not None else vals[(ow_seed >> 40) % len(vals)]
 
-                    if line_shape(text, spans) != line_shape(original, original_spans):
-                        text, tags, spans = original, original_tags, original_spans
-                if rendered_lines is not None:
-                    rendered_lines.append((text, tags, spans))
-                    continue
-                if len(text) > width and cut_as_file:
-                    # The file cuts every `width` characters, drops the spaces at the cut, and writes a line break
-                    # in TOKENS only when the cut falls inside a piece.
-                    marks = "".join(f"<line_break:{cut}>" for cut in range(width, len(text), width)
-                                    if any(start < cut < end for start, end in spans))
-                    token_lines.append(marks + numbered + tags)
-                    for start in range(0, len(text), width):
-                        part = text[start:start + width].strip()
-                        if part:
-                            text_lines.append(numbered + part)
-                elif len(text) > width:
-                    cuts = (len(text) - 1) // width
-                    marks = "".join(f"<line_break:{width * (index + 1)}>" for index in range(cuts))
-                    token_lines.append(marks + numbered + tags)
-                    text_lines.extend(numbered + text[start:start + width] for start in range(0, len(text), width))
-                else:
-                    token_lines.append(numbered + tags)
-                    if text or numbered:
-                        text_lines.append(numbered + text)
+                                def _default_sized_ref():
+                                    default_src = ("name" if not biz else "business") if first else "street"
+                                    values = pool[default_src]
+                                    ref = values[(ow_seed >> 40) % len(values)]
+                                    if has_piece_lengths:
+                                        cached = "other_words:" + default_src in pool.get("_by_length", {})
+                                        words_too = values if cached else values + [word for value in values for word in value.split()]
+                                        sized_cand = self.sized(role, biz, "other_words", pool, "other_words:" + default_src, words_too,
+                                                                ow_bits, country=country)
+                                        if sized_cand is not None:
+                                            return sized_cand
+                                    return ref
+
+                                if ctx_bucket == "before_city":
+                                    if pc_by_cc and country in pc_by_cc:
+                                        piece = _sample_mask(pc_by_cc[country], ow_seed)
+                                    else:
+                                        pc_vals = pool["post_code"]
+                                        piece = pc_vals[(ow_seed >> 40) % len(pc_vals)]
+                                    tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
+                                elif ctx_bucket == "street_to_pc":
+                                    piece = _sample_mask(adj_by_cc.get(country) or masks_by_ctx.get("adj_street", (masks, mask_cdf)), ow_seed)
+                                    tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
+                                elif ctx_bucket in ("chr_to_pc", "name_to_chr"):
+                                    piece = _sized_field("street")
+                                    tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
+                                elif ctx_bucket == "before_cc":
+                                    piece = _sized_field("city")
+                                    tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
+                                elif ctx_bucket == "tail_end":
+                                    if ctx_len == 2:
+                                        piece = country
+                                        tags += "<other_words:2>"
+                                    else:
+                                        piece = _sized_field("city")
+                                        tags += f"<other_words:{ctx_len if ctx_len is not None else len(piece)}>"
+                                elif next_tok == "street":
+                                    ow_len = ctx_len if ctx_len is not None else len(_default_sized_ref())
+                                    if prev_tok in ("first_name", "chr"):
+                                        ln_vals = pool["last_name"]
+                                        piece = ln_vals[(ow_seed >> 40) % len(ln_vals)]
+                                    else:
+                                        piece = _sample_mask(adj_by_cc.get(country) or masks_by_ctx.get("adj_street", (masks, mask_cdf)), ow_seed)
+                                    tags += f"<other_words:{ow_len}>"
+                                elif next_tok == "last_name" and prev_tok is None:
+                                    ow_len = len(_default_sized_ref())
+                                    fn_vals = pool["first_name"]
+                                    piece = fn_vals[(ow_seed >> 40) % len(fn_vals)]
+                                    tags += f"<other_words:{ow_len}>"
+                                else:
+                                    piece = _default_sized_ref()
+                                    tags += f"<other_words:{len(piece)}>"
+                            else:
+                                source = ("name" if not biz else "business") if first else "street"
+                                values = pool[source]
+                                piece = values[(((key * OTHER_WORDS) & MASK64) >> 40) % len(values)]
+                                if has_piece_lengths:
+                                    cached = "other_words:" + source in pool.get("_by_length", {})
+                                    words_too = values if cached else values + [word for value in values for word in value.split()]
+                                    sized = self.sized(role, biz, "other_words", pool, "other_words:" + source, words_too,
+                                                       ((key * OTHER_WORDS) & MASK64) >> 17, country=country)
+                                    piece = sized if sized is not None else piece
+                                tags += f"<other_words:{len(piece)}>"
+                        elif kind == "separator":
+                            piece = param; tags += f"<separator:{param}>"
+                        else:
+                            cur_state = (cur_state * 6364136223846793005 + 1442695040888963407) & MASK64
+                            draw = cur_state >> 20
+                            if kind == "chr" and code_only and ((draw >> 7) % 1000003) / 1000003.0 < bank_code_share[role][int(prefix == "N")]:
+                                # In the file a text that is one bank code is the code of the party's own bank.
+                                piece = str(banks[row])
+                                tags += "<chr:" + "".join("9" if char.isdigit() else "A" if char.isalpha() else char for char in piece) + ">"
+                            elif kind == "chr":
+                                if is_standalone:
+                                    m_list, m_cdf = masks_by_ctx.get("standalone", (masks, mask_cdf))
+                                elif is_t3:
+                                    m_list, m_cdf = masks_by_ctx.get("t3_extra", (masks, mask_cdf))
+                                elif (adj_mask >> step_idx) & 1:
+                                    m_list, m_cdf = adj_by_cc.get(country) or masks_by_ctx.get("adj_street", (masks, mask_cdf))
+                                else:
+                                    m_list, m_cdf = oth_by_cc.get(country) or masks_by_ctx.get("other_body", (masks, mask_cdf))
+                                mask = m_list[min(bisect_right(m_cdf, (draw % 1000003) / 1000003.0), len(m_list) - 1)]
+                                piece = ""
+                                for char in mask:
+                                    draw = (draw * 2862933555777941757 + 3037000493) & MASK64
+                                    piece += DIGITS[(draw >> 30) % 10] if char == "9" else LETTERS[(draw >> 30) % 26] if char == "A" else char
+                                tags += f"<chr:{mask}>"
+                            elif kind == "numerical":
+                                piece = ""
+                                for _ in range(int(param or 0)):
+                                    draw = (draw * 2862933555777941757 + 3037000493) & MASK64
+                                    piece += DIGITS[(draw >> 30) % 10]
+                                tags += f"<numerical:{len(piece)}>"
+                            elif kind in ("finance_word", "stop_word"):
+                                word = words[kind][draw % len(words[kind])]
+                                piece = word.upper(); tags += f"<{kind}:{word}>"
+                            elif kind == "other_word":
+                                piece = words[kind][draw % len(words[kind])]
+                                if has_piece_lengths:
+                                    sized = self.sized(role, biz, "other_word", pool, "other_word", words[kind], draw >> 3)
+                                    piece = sized if sized is not None else piece
+                                tags += f"<other_word:{len(piece)}>"
+                            else:  # an account written inside the text
+                                piece = country + "".join(DIGITS[(draw >> shift) % 10] for shift in range(0, 40, 2)); tags += f"<iban:{len(piece)}>"
+                        text += piece
+                        spans.append((begin, len(text)))
+                        first = False
+                    if is_t3:
+                        t3_state = cur_state
+                    else:
+                        state = cur_state
+                    width = NUMBERED_WRAP if numbered else WRAP
+                    if replacements:
+                        original, original_tags = text, tags
+                        original_spans = spans.copy()
+                        for index, start, tag_start, old, new, old_tag, new_tag in reversed(replacements):
+                            original = original[:start] + old + original[start + len(new):]
+                            original_tags = original_tags[:tag_start] + old_tag + original_tags[tag_start + len(new_tag):]
+                            delta = len(old) - len(new)
+                            original_spans[index] = (start, start + len(old))
+                            original_spans[index + 1:] = [(a + delta, b + delta) for a, b in original_spans[index + 1:]]
+
+                        def line_shape(value, pieces):
+                            if len(value) <= width:
+                                return int(bool(value or numbered)), ()
+                            if not cut_as_file:
+                                cuts = tuple(range(width, len(value), width))
+                                return 1 + len(cuts), cuts
+                            rows = sum(bool(value[i:i + width].strip()) for i in range(0, len(value), width))
+                            marks = tuple(cut for cut in range(width, len(value), width)
+                                          if any(a < cut < b for a, b in pieces))
+                            return rows, marks
+
+                        if line_shape(text, spans) != line_shape(original, original_spans):
+                            text, tags, spans = original, original_tags, original_spans
+                    if rendered_lines is not None:
+                        rendered_lines.append((text, tags, spans))
+                        continue
+                    if len(text) > width and cut_as_file:
+                        # The file cuts every `width` characters, drops the spaces at the cut, and writes a line break
+                        # in TOKENS only when the cut falls inside a piece.
+                        marks = "".join(f"<line_break:{cut}>" for cut in range(width, len(text), width)
+                                        if any(start < cut < end for start, end in spans))
+                        token_lines.append(line_tok_prefix + marks + numbered + tags)
+                        for start in range(0, len(text), width):
+                            part = text[start:start + width].strip()
+                            if part:
+                                text_lines.append(numbered + part)
+                    elif len(text) > width:
+                        cuts = (len(text) - 1) // width
+                        marks = "".join(f"<line_break:{width * (index + 1)}>" for index in range(cuts))
+                        token_lines.append(line_tok_prefix + marks + numbered + tags)
+                        text_lines.extend(numbered + text[start:start + width] for start in range(0, len(text), width))
+                    else:
+                        token_lines.append(line_tok_prefix + numbered + tags)
+                        if text or numbered:
+                            text_lines.append(numbered + text)
 
             if rendered_lines is not None:
                 body_parts, offsets, pos = [], [], 0

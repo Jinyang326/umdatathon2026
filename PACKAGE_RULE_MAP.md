@@ -1,11 +1,11 @@
 # Business-rule map of the submitted package
 
-What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `1136cd3d`, 4,576,807 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
+What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `628ed215`, 4,611,021 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
 
 ## Summary
 
 - **20 of the 21 numbered rules act in the package.** Replaced: R022.
-- **26 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
+- **32 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
 - **13 first-round tables are off**: they did not fit in 5 MB. In the package: 5. Replaced: 3.
 - **2 entries run on smaller tables** than in the first round.
 
@@ -15,7 +15,7 @@ What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes
 flowchart TB
   subgraph G0["Route and customers"]
     direction LR
-    S1["1 · Route<br/>4 in the package, 1 off"]
+    S1["1 · Route<br/>5 in the package, 1 off"]
     S2["2 · Customer banks<br/>2 in the package, 1 off"]
     S3["3 · Customer types<br/>1 in the package"]
     S1 --> S2 --> S3
@@ -23,19 +23,19 @@ flowchart TB
   subgraph G1["The payment"]
     direction LR
     S4["4 · Currency<br/>2 in the package, 2 off"]
-    S5["5 · Day and hour<br/>3 in the package, 1 off"]
-    S6["6 · Accounts<br/>3 in the package, 2 off"]
-    S7["7 · Amount<br/>6 in the package"]
+    S5["5 · Day and hour<br/>4 in the package"]
+    S6["6 · Accounts<br/>5 in the package, 2 off"]
+    S7["7 · Amount<br/>7 in the package"]
     S8["8 · Duration<br/>5 in the package, 2 off"]
     S4 --> S5 --> S6 --> S7 --> S8
   end
   subgraph G2["Events, receivers and fields"]
     direction LR
     S9["9 · Hidden route parts<br/>2 in the package"]
-    S10["10 · Anomalies<br/>6 in the package, 3 off"]
+    S10["10 · Anomalies<br/>5 in the package, 4 off"]
     S11["11 · Receiver's country<br/>1 in the package, 2 off"]
     S12["12 · Route fields<br/>4 in the package"]
-    S13["13 · Party details<br/>14 in the package, 1 off"]
+    S13["13 · Party details<br/>16 in the package, 1 off"]
     S9 --> S10 --> S11 --> S12 --> S13
   end
   G0 --> G1
@@ -51,6 +51,7 @@ Sets: the first and last bank, the number of banks and the banks in between.
 |  | Routes seen before July: the first and the last bank | First-round table | before July | Replaced: every bank pair with two or more payments in the whole file, with its number of payments | `endpoint_p`, `endpoint_a`, `endpoint_b`, `endpoint_pc` |
 |  | Every pair of first and last bank with two or more payments in the file is stored with its number of payments, packed by first bank | Final round | whole file | In the package | `bank_network`; calls `unpack` |
 |  | A pair with one payment in the file is drawn by rule: the first bank by what it sends on such pairs, the country of the last bank by the first bank's country, the last bank by its weight in that country, never a stored partner | Final round | whole file | In the package | `bank_network.rule`; calls `unlisted_pairs` |
+|  | The stored pairs are drawn by binomial counts of their payments, as in a sample of the file, and a pair outside the list is used only once | Final round | the stored pair counts, by a teammate | In the package | `bank_network.binomial_pair_draw`, `bank_network.dedup_unlisted`; calls `draw_route_indices` |
 |  | Banks in between, drawn bank by bank from the next-bank steps | First-round table | before July | Replaced: each middle bank is drawn by how busy it is as a middle bank | `middle_v4` |
 |  | The number of banks is two plus further banks, each added with probability 0.368, whatever the end banks | Final round | whole file | In the package | `route_rule` |
 |  | Each middle bank is drawn on its own by how busy the bank is as a middle bank | Final round | whole file | In the package | `middle_weights` |
@@ -96,7 +97,7 @@ Sets: the day, the hour and the second.
 |  | Daily volumes of the whole file, 93 days | Final round | whole file | In the package | `day_counts` |
 | R022 | Each weekly total lies near a round target | First-round rule | before July | Replaced: the daily volumes of the file carry its 13 weekly totals | `v8_weeks` |
 | R013 | Weekdays are busier than weekends; each sender-bank country has its own busy hours | First-round rule | before July | In the package | `hour`, `weekday_hours`; calls `clock_hours` |
-|  | The hour follows the country of the first bank on the route, not the country of ORDERING_BIC8 | Final round | before July | Off: not in this package | `hour_fit` |
+|  | The hour follows the country of the first bank on the route, not the country of ORDERING_BIC8 | Final round | before July | In the package | `hour_fit` |
 |  | The day of a payment follows the weekday profile of the first bank's country, matched to the file's daily volumes | Final round | before July, by a teammate | In the package | `country_weekday_calendar`, `weekday_hours`; calls `chunk` |
 
 ### Step 6: Accounts
@@ -110,6 +111,8 @@ Sets: which sender and which receiver account.
 |  | Regular senders: most of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts; in a package fitted with the ranked shares the share of regulars falls with the size of the bank | Final round | six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package) | Replaced: senders drawn by bank and customer type replace the six shared numbers | `sender_popularity`; calls `popular_slots` |
 |  | Receivers by bank and customer type: the busiest receiver takes its own share of the bank's payments, the others follow a long tail, and a sender often goes back to a receiver it paid before | Final round | before July, three numbers per bank and customer type, by a teammate (fit record in the model) | In the package | `receiver_structure`; calls `receiver_structure_slots` |
 |  | Senders by bank and customer type: each bank has a fitted number of senders, and the busy ones send most of its payments | Final round | before July, two numbers per bank and customer type, by a teammate (fit record in the model) | In the package | `sender_structure`; calls `sender_structure_slots` |
+|  | A share of senders appear once only, apart from the fitted senders of their bank | Final round | before July, by a teammate (fit record in the model) | In the package | `sender_structure.q_tail`; calls `sender_structure_slots` |
+|  | A sender goes back to one of the busiest receivers and to the tail at different rates, with a tail exponent and a scale | Final round | before July, by a teammate (fit record in the model) | In the package | `receiver_structure.repeat_prob_whale`, `receiver_structure.repeat_prob_tail`; calls `receiver_structure_slots` |
 |  | Senders from the fitted roster of sender accounts and their activity | First-round table | before July | Off: table left out of the 5 MB model (29.8 MB in the first-round model) | `global_sender`, `sender_activity` |
 |  | Receivers from the fitted roster, with the payees a sender returns to | First-round table | before July | Off: table left out of the 5 MB model (187.3 MB in the first-round model) | `global_receiver`, `receiver_activity` |
 
@@ -125,6 +128,7 @@ Sets: the amount in the payment currency and in usd.
 | R008 | Many amounts have no cents or are round in the payment currency | First-round rule | before July | In the package | `amount`; calls `generate_amounts` |
 | R007 | Amounts are converted with one rate per currency and day | First-round rule | before July | In the package | `v7_rates`, `v7_amount_offset`; calls `reprice_ordinary` |
 |  | Amount offset by sender country and customer types; share of one-cent amounts | First-round table | before July | In the package | `v7_amount_offset`, `v7_cent`; calls `reprice_ordinary` |
+|  | Each payment's exchange rate varies by up to 0.2% around the day's rate | Final round | before July, by a teammate (fit record in the model) | In the package | `fx_row_jitter`; calls `reprice_ordinary` |
 
 ### Step 8: Duration
 
@@ -158,7 +162,7 @@ Sets: scam series, duplicates, typing mistakes and recalls.
 | R016 | Duplicates and romance scams come in groups, with fitted group sizes and time gaps | First-round rule | before July | In the package | `duplicate_sizes`, `romance_sizes`, `label_rates`, `v7_event_gaps`; calls `event_times` |
 |  | A romance series opens with its own small amount, then grows about 1.5 times per payment | First-round table | before July | In the package | `v10_fit`; calls `first_amount` |
 |  | A romance-scam victim banks where the victims live: the country of the first bank is drawn from the file's 500 series (India 96, China 86), then a bank of that country, and the currency and the hour of that country | Final round | whole file | Off: not in this package | `romance_victim_countries`; calls `romance_victim_bank` |
-|  | A romance-scam victim banks where the victims live: the country of the first bank is drawn from the 341 series before July, then a bank of that country, and the home currency in 95% of series | Final round | before July, 80 countries, by a teammate | In the package | `romance_sender_country`; calls `chunk` |
+|  | A romance-scam victim banks where the victims live: the country of the first bank is drawn from the 341 series before July, then a bank of that country, and the home currency in 95% of series | Final round | before July, 80 countries, by a teammate | Off: not in this package | `romance_sender_country`; calls `chunk` |
 | R014 | Romance scams are sent by individuals, CEO scams by businesses | First-round rule | before July | In the package | `label_rates` |
 | R019 | The three scam types pay into one shared pool of receiver accounts | First-round rule | before July | In the package | `scam_activity`; calls `assign_scam_receiver` |
 | R020 | A typing mistake moves the decimal point of an ordinary amount | First-round rule | before July | In the package | `typo_k`, `typo_p` |
@@ -207,6 +211,8 @@ Sets: bank codes, accounts, names and addresses as the file writes them.
 |  | A text that is one short code is the bank code of the party's own bank | Final round | whole file | In the package | `party_text.bank_code_share`; calls `render` |
 |  | Party text in the layouts of the file: uppercase, 2,500 layouts per side and customer type and 1,000 for a third detail line, Faker names and places of the party's country | Final round | before July, 3,000,000 payments, by a teammate | In the package | `party_text`; calls `render`, `build_pool` |
 |  | Post codes, words next to the street and free words follow the masks and lengths of the party's country | Final round | before July, 1,500,000 payments, by a teammate | In the package | `party_text.country_post_code_masks`, `party_text.adj_street_masks_by_country`, `party_text.other_body_masks_by_country`, `party_text.country_piece_lengths`; calls `render` |
+|  | Senders of banks in Arab countries carry Arabic-script names, and company names come from the full pool | Final round | before July, by a teammate | In the package | `party_text.swift_v5_locales`, `party_text.full_company_pool`; calls `render` |
+|  | Words between two pieces of party text take the length and kind of the pieces beside them | Final round | before July, 18 groups, by a teammate (fit record in the model) | In the package | `party_text.other_words_ctx_lengths`; calls `render` |
 |  | Text layouts of the first round | First-round table | before July | Replaced: the layouts counted in the file replace them | `v7_text` |
 |  | Long city layouts | First-round table | before July | Off: table left out of the 5 MB model (0.4 MB in the first-round model) | `city_layout_fit`, `long_city_counts` |
 

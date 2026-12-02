@@ -74,3 +74,11 @@ the same test it exits 0 with the bytes of package 7 (`fc43095c`) and an `output
 In the judging image, unpacked as root with `unzip` and run as its normal user (`jovyan`) with `python main.py`:
 `bd5a1bce` and `803142b3` exit 2 ("can't open file '/submission/main.py': [Errno 13] Permission denied");
 `1136cd3d` exits 0 with `fc43095c` and an `output.csv` of rw-r--r--.
+
+## Addendum, 2 December 2026: the third upload failed; durations written as whole seconds
+`1136cd3d` also showed "failed". The Swift file writes TOTAL_DURATION as a whole number in all 10,000,000 records;
+package 7 wrote "34.0" in every record. With Polars 2.2.0 and pandas 3.1.1 the column is an integer in the Swift file
+and a decimal in output.csv, so stacking the two files, joining them on all 20 columns and reading output.csv with the
+Swift file's column types all stop ([card](final_generator_duration_format_card_20261202.md)). `main.py` now writes
+whole seconds. Package 7 with that change (`2f21c0b1`) passed the card's checks but was not put in the repository:
+[package 8](final_generator_teammate_s9_20261202.md), the teammate's s9 with the same `main.py`, replaced it.

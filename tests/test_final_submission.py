@@ -56,7 +56,7 @@ class FinalCsvTests(unittest.TestCase):
                 with duckdb.connect() as connection:
                     connection.register("chunk_frame", frame)
                     expected = connection.execute(
-                        f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({final_select(variable, 'DOUBLE')})"
+                        f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({final_select(variable, 'BIGINT')})"
                     ).fetchall()
                 self.assertEqual(actual, sorted([str(value) for value in row] for row in expected))
                 result = evaluate(path, path, 7, exact_overlap=True)
@@ -80,7 +80,7 @@ class FinalCsvTests(unittest.TestCase):
         self.assertTrue(all(row["ORDERING_BIC8"] in codes and row["BENEFICIARY_BIC8"] in codes for row in rows))
         self.assertTrue(all(set(row["BIC8_PATH"].split(";")) <= codes | {"..."} for row in rows))
         self.assertEqual({int(row["EPOCH_SECONDS"]) // 86400 for row in rows}, {model["source_start"] // 86400 + 10})
-        self.assertTrue(all(row["TOTAL_DURATION"].endswith(".0") for row in rows))
+        self.assertTrue(all(row["TOTAL_DURATION"].isdigit() for row in rows))  # whole seconds, as in the Swift file
         model["day_counts"] = model["day_counts"][:-1]
         with self.assertRaises(ValueError):
             PaymentGenerator(model, 3, 10)

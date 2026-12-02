@@ -1,0 +1,128 @@
+{
+ "two Swift samples": {
+  "2026": {
+   "hour of the day, by country of the sending bank": 0.02408759788251838,
+   "weekday, by country of the sending bank": 0.012359489376960204,
+   "currency, by country of the first bank": 0.035823177687055556,
+   "payment type, by number of banks": 0.001454385743796842,
+   "currency conversions, by number of banks": 0.0013880787825591566,
+   "duration, by number of banks": 0.005709919876245521,
+   "duration, by payment type": 0.004856046567745648,
+   "amount, by customer types": 0.007882633720960703,
+   "amount, by currency": 0.024322539107776885,
+   "anomaly type, by sender type and currency": 0.00708006773945231,
+   "anomaly type, by customer types": 0.0024916939724459026,
+   "receiver type, by sender type": 4.0328558702720045e-05,
+   "number of banks, by country of the first bank": 0.011351840471224036
+  },
+  "7": {
+   "hour of the day, by country of the sending bank": 0.02355835928745954,
+   "weekday, by country of the sending bank": 0.0121134591360438,
+   "currency, by country of the first bank": 0.03477997942297159,
+   "payment type, by number of banks": 0.000610105510596812,
+   "currency conversions, by number of banks": 0.0010962181297272154,
+   "duration, by number of banks": 0.006296879738580396,
+   "duration, by payment type": 0.005238811214838845,
+   "amount, by customer types": 0.007840751980078213,
+   "amount, by currency": 0.024505383728111528,
+   "anomaly type, by sender type and currency": 0.006547731617551347,
+   "anomaly type, by customer types": 0.0026703234158549248,
+   "receiver type, by sender type": 0.000502181993065254,
+   "number of banks, by country of the first bank": 0.011819590280185881
+  },
+  "42": {
+   "hour of the day, by country of the sending bank": 0.02487884723764927,
+   "weekday, by country of the sending bank": 0.01155146215972907,
+   "currency, by country of the first bank": 0.03552152914898541,
+   "payment type, by number of banks": 0.0003192231825711097,
+   "currency conversions, by number of banks": 0.001244683672504793,
+   "duration, by number of banks": 0.006538058923254152,
+   "duration, by payment type": 0.005377540125731887,
+   "amount, by customer types": 0.006767297796140205,
+   "amount, by currency": 0.024072775025162148,
+   "anomaly type, by sender type and currency": 0.006650638560427593,
+   "anomaly type, by customer types": 0.0022729893441641716,
+   "receiver type, by sender type": 0.0009154481673646699,
+   "number of banks, by country of the first bank": 0.012496565336656681
+  }
+ },
+ "Package 7": {
+  "2026": {
+   "hour of the day, by country of the sending bank": 0.029258970974330736,
+   "weekday, by country of the sending bank": 0.013316201349405709,
+   "currency, by country of the first bank": 0.04022777710616168,
+   "payment type, by number of banks": 0.0007897627026952636,
+   "currency conversions, by number of banks": 0.0008938749842334371,
+   "duration, by number of banks": 0.007658285006136514,
+   "duration, by payment type": 0.008432962133273311,
+   "amount, by customer types": 0.011825977703445296,
+   "amount, by currency": 0.03001004113732832,
+   "anomaly type, by sender type and currency": 0.008172032090293819,
+   "anomaly type, by customer types": 0.002916094118303199,
+   "receiver type, by sender type": 0.00032853316749973977,
+   "number of banks, by country of the first bank": 0.012465694707158463
+  },
+  "7": {
+   "hour of the day, by country of the sending bank": 0.03037045849529232,
+   "weekday, by country of the sending bank": 0.012276720665889246,
+   "currency, by country of the first bank": 0.04070576690411915,
+   "payment type, by number of banks": 0.00028326706583751927,
+   "currency conversions, by number of banks": 0.0020016340152432693,
+   "duration, by number of banks": 0.007434851133582359,
+   "duration, by payment type": 0.007805150061114219,
+   "amount, by customer types": 0.01216430768459913,
+   "amount, by currency": 0.031307111742521085,
+   "anomaly type, by sender type and currency": 0.00815167266913521,
+   "anomaly type, by customer types": 0.0037762313631217173,
+   "receiver type, by sender type": 0.0007727191951301319,
+   "number of banks, by country of the first bank": 0.012627075349161195
+  }
+ },
+ "s9 whole": {
+  "2026": {
+   "hour of the day, by country of the sending bank": 0.025589918723556836,
+   "weekday, by country of the sending bank": 0.012902452105061014,
+   "currency, by country of the first bank": 0.04035488122259064,
+   "payment type, by number of banks": 0.001235018771730918,
+   "currency conversions, by number of banks": 0.0012909761368268542,
+   "duration, by number of banks": 0.00841150464649454,
+   "duration, by payment type": 0.008693895080049894,
+   "amount, by customer types": 0.011491242054614022,
+   "amount, by currency": 0.031044539194433653,
+   "anomaly type, by sender type and currency": 0.010676097872850074,
+   "anomaly type, by customer types": 0.0032488290553076165,
+   "receiver type, by sender type": 0.00036316991615033945,
+   "number of banks, by country of the first bank": 0.011829212488029575
+  },
+  "7": {
+   "hour of the day, by country of the sending bank": 0.025422453057909942,
+   "weekday, by country of the sending bank": 0.012630743604347629,
+   "currency, by country of the first bank": 0.04067521952515983,
+   "payment type, by number of banks": 0.0005785546561123233,
+   "currency conversions, by number of banks": 0.0013618913447220884,
+   "duration, by number of banks": 0.0072173207100915005,
+   "duration, by payment type": 0.008131721713783692,
+   "amount, by customer types": 0.01180336678233394,
+   "amount, by currency": 0.030282835277322683,
+   "anomaly type, by sender type and currency": 0.009012711396505781,
+   "anomaly type, by customer types": 0.00299487767275398,
+   "receiver type, by sender type": 0.0007600777176036638,
+   "number of banks, by country of the first bank": 0.01202679529873051
+  },
+  "42": {
+   "hour of the day, by country of the sending bank": 0.025479165523245174,
+   "weekday, by country of the sending bank": 0.013443648573681388,
+   "currency, by country of the first bank": 0.040068838714496874,
+   "payment type, by number of banks": 0.00042639507060568356,
+   "currency conversions, by number of banks": 0.0010482202102726629,
+   "duration, by number of banks": 0.007736845773121568,
+   "duration, by payment type": 0.00794911910177181,
+   "amount, by customer types": 0.012044695553328438,
+   "amount, by currency": 0.031058111318022295,
+   "anomaly type, by sender type and currency": 0.00912118967711072,
+   "anomaly type, by customer types": 0.0027794994591903953,
+   "receiver type, by sender type": 0.0013520720094765339,
+   "number of banks, by country of the first bank": 0.01270855691989309
+  }
+ }
+}

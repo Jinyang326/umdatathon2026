@@ -432,6 +432,7 @@ class PaymentGenerator:
             from bank_network import BankNetwork
             self.bank_network=BankNetwork(model,seed);model=self.bank_network.model
         self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed);self.sender_rng=np.random.default_rng(seed+88001)
+        self.route_schedule = self.bank_network.draw_route_indices(rows, self.rng) if self.bank_network is not None else None
         self.start=model['source_start'];self.end=1690848000  # 1 August 2023 UTC, experiment calendar.
         self.days=np.arange(self.start//86400,(self.end-1)//86400+1)
         daymass=model['weekday'][(self.days+3)%7].copy()
@@ -600,7 +601,7 @@ class PaymentGenerator:
         elif role==1 and 'receiver_structure' in self.m:
             slots=self.receiver_structure_slots(banks,business,sender_ids)
         elif role==0 and 'sender_structure' in self.m:
-            slots=self.sender_structure_slots(banks,business)
+            slots=self.sender_structure_slots(banks,business,offset)
         elif role==1 and 'receiver_popularity' in self.m:
             slots=self.popular_slots(banks,business,capacity,self.m['receiver_popularity'])
         elif role==0 and 'sender_popularity' in self.m:
@@ -608,15 +609,24 @@ class PaymentGenerator:
         else:slots=(self.rng.random(n)*capacity).astype(np.uint64)
         return banks.astype(np.uint64)*np.uint64(2**32)+business.astype(np.uint64)*np.uint64(2**31)+slots
 
-    def sender_structure_slots(self,banks,business):
-        """Per-(bank, type) finite size-biased LogNormal sender selection."""
+    def sender_structure_slots(self,banks,business,offset=0):
+        """Per-(bank, type) finite size-biased LogNormal sender selection with optional singleton tail."""
         ss=self.m['sender_structure']
         bi=banks.astype(np.int64);ti=business.astype(np.int64)
         K=ss['K'][bi,ti].astype(np.float64)
         sigma=ss['sigma'][bi,ti].astype(np.float64)
         z=self.sender_rng.standard_normal(len(banks))
         r=np.floor(K*_ndtr_approx(z-sigma))
-        return np.clip(r,0.0,np.minimum(K-1.0,float((1<<29)-1))).astype(np.uint64)
+        has_tail='q_tail' in ss and bool(np.any(np.asarray(ss['q_tail'],dtype=np.float64)>0.0))
+        max_slot=float((1<<28)-1 if has_tail else (1<<29)-1)
+        slots=np.clip(r,0.0,np.minimum(K-1.0,max_slot)).astype(np.uint64)
+        if has_tail:
+            q_arr=np.asarray(ss['q_tail'],dtype=np.float64)
+            q=q_arr[ti] if q_arr.ndim==1 else float(q_arr)
+            is_tail=self.sender_rng.random(len(banks))<q
+            tail_slots=np.uint64(1<<28)+np.uint64(offset)+np.arange(len(banks),dtype=np.uint64)
+            slots=np.where(is_tail,tail_slots,slots)
+        return slots
 
     def receiver_structure_slots(self,banks,business,sender_ids=None):
         """Two-layer per-(bank, type) receiver selection: top-1 atom + shifted power-law tail + marginal-preserving repeat anchor."""
@@ -624,17 +634,40 @@ class PaymentGenerator:
         n=len(banks);bi=banks.astype(np.int64);ti=business.astype(np.int64)
         p1=rs['p1'][bi,ti].astype(np.float64)
         alpha=rs['alpha'][bi,ti].astype(np.float64)
-        c1=np.exp(rs['log_c1'][bi,ti].astype(np.float64))
+        c1=np.exp(rs['log_c1'][bi,ti].astype(np.float64))*float(rs.get('c1_scale',1.0))
         u,v=self.rng.random(n),self.rng.random(n)
-        repeat_prob=float(rs.get('repeat_prob',0.0))
-        if sender_ids is not None and repeat_prob>0.0:
-            rep=self.rng.random(n)<repeat_prob
-            n_anc=int(rs.get('repeat_anchors',1))
-            anc=self.rng.integers(0,n_anc,n,dtype=np.uint64) if n_anc>1 else np.uint64(0)
-            key=mix64(np.asarray(sender_ids,dtype=np.uint64)+bi.astype(np.uint64)*np.uint64(1000003)+ti.astype(np.uint64)*np.uint64(7919)+anc*np.uint64(2654435761)+np.uint64(self.seed+61001))
-            u_rep=(key%np.uint64(2**32)).astype(np.float64)/2**32
-            v_rep=(mix64(key+np.uint64(17))%np.uint64(2**32)).astype(np.float64)/2**32
-            u=np.where(rep,u_rep,u);v=np.where(rep,v_rep,v)
+        if sender_ids is not None and ('repeat_prob_whale' in rs or 'repeat_prob_tail' in rs):
+            pw_cfg=rs.get('repeat_prob_whale',rs.get('repeat_prob',0.0))
+            pt_cfg=rs.get('repeat_prob_tail',rs.get('repeat_prob',0.0))
+            pw_arr=np.asarray(pw_cfg,dtype=np.float64);pt_arr=np.asarray(pt_cfg,dtype=np.float64)
+            pw=pw_arr[ti] if pw_arr.ndim==1 else float(pw_arr)
+            pt=pt_arr[ti] if pt_arr.ndim==1 else float(pt_arr)
+            sid_u=np.asarray(sender_ids,dtype=np.uint64)+bi.astype(np.uint64)*np.uint64(1000003)+ti.astype(np.uint64)*np.uint64(7919)
+            if np.any(pw_arr>0.0):
+                rep_w=self.rng.random(n)<pw
+                key_w=mix64(sid_u+np.uint64(self.seed+61001))
+                u_rep=(key_w%np.uint64(2**32)).astype(np.float64)/2**32
+                u=np.where(rep_w,u_rep,u)
+            if np.any(pt_arr>0.0):
+                rep_t=self.rng.random(n)<pt
+                n_anc_t=int(rs.get('repeat_anchors_tail',rs.get('repeat_anchors',1)))
+                anc_t=self.rng.integers(0,n_anc_t,n,dtype=np.uint64) if n_anc_t>1 else np.uint64(0)
+                key_t=mix64(sid_u+anc_t*np.uint64(2654435761)+np.uint64(self.seed+61001))
+                v_rep=(mix64(key_t+np.uint64(17))%np.uint64(2**32)).astype(np.float64)/2**32
+                gamma_t=float(rs.get('repeat_tail_gamma',1.0))
+                if gamma_t!=1.0:
+                    v_rep=np.power(np.maximum(v_rep,1e-12),gamma_t)
+                v=np.where(rep_t,v_rep,v)
+        else:
+            repeat_prob=float(rs.get('repeat_prob',0.0))
+            if sender_ids is not None and repeat_prob>0.0:
+                rep=self.rng.random(n)<repeat_prob
+                n_anc=int(rs.get('repeat_anchors',1))
+                anc=self.rng.integers(0,n_anc,n,dtype=np.uint64) if n_anc>1 else np.uint64(0)
+                key=mix64(np.asarray(sender_ids,dtype=np.uint64)+bi.astype(np.uint64)*np.uint64(1000003)+ti.astype(np.uint64)*np.uint64(7919)+anc*np.uint64(2654435761)+np.uint64(self.seed+61001))
+                u_rep=(key%np.uint64(2**32)).astype(np.float64)/2**32
+                v_rep=(mix64(key+np.uint64(17))%np.uint64(2**32)).astype(np.float64)/2**32
+                u=np.where(rep,u_rep,u);v=np.where(rep,v_rep,v)
         r_tail=np.floor(c1*np.power(np.maximum(v,1e-12),-1.0/alpha)-(c1-1.0))
         # Ordinary slots must remain strictly below NEW_SLOT (1 << 29) and POOL_SLOT (1 << 30).
         r_tail=np.clip(r_tail,1.0,float((1<<29)-1))
@@ -686,7 +719,13 @@ class PaymentGenerator:
     def chunk(self,n,offset):
         m,rng=self.m,self.rng
         if 'endpoint_p' in m:
-            route_draw=rng.choice(len(m['endpoint_p']),n,p=self.endpoint_p)
+            if self.route_schedule is not None:
+                sched=self.route_schedule[offset:offset+n]
+                unlisted_pos=np.flatnonzero(sched<0)
+                route_draw=np.where(sched>=0,sched,0)
+            else:
+                route_draw=rng.choice(len(m['endpoint_p']),n,p=self.endpoint_p)
+                unlisted_pos=None
             first=m['endpoint_a'][route_draw].astype(np.int32)
             target=m['endpoint_b'][route_draw].astype(np.int32)
             pc=m['endpoint_pc'][route_draw].astype(np.int32)
@@ -697,7 +736,7 @@ class PaymentGenerator:
                 rule=m['route_rule']
                 pc=np.minimum(1+rng.geometric(1-rule['further_bank_probability'],n),rule['most_banks']).astype(np.int32)
             if self.bank_network is not None:
-                first,target=self.bank_network.unlisted_pairs(first,target)
+                first,target=self.bank_network.unlisted_pairs(first,target,chosen=unlisted_pos)
             if self.endpoint_novelty is not None:
                 # The new-pair step was fitted on catalogue entries of three or more banks and keeps that eligibility.
                 novelty_length = catalogue_length if m.get('route_rule', {}).get('novelty_by_catalogue_length') else pc
@@ -791,20 +830,20 @@ class PaymentGenerator:
                 es[base]=min(es[base],self.end-7201)
                 if kind=='ROMANCE_SCAM' and self.romance_victims is not None:
                     self.romance_victim_bank(base,path,ob,cur,es,record_tags)
+                elif kind=='ROMANCE_SCAM' and 'romance_sender_country' in m:
+                    rsc = m['romance_sender_country']
+                    rom_rng = np.random.default_rng(np.random.SeedSequence([self.seed, int(record_tags[base]), 77101]))
+                    vc = int(rom_rng.choice(rsc['country_idx'], p=rsc['p']))
+                    sampler = self.by_country_side['sender'] if (self.by_country_side is not None and np.any(m['bank_country'] == vc) and vc < len(self.by_country_side['sender'].size)) else self.by_country
+                    first_bank = int(sampler.draw(np.array([vc], dtype=np.int64), rom_rng)[0])
+                    path[base, 0] = first_bank
+                    ob[base] = first_bank
+                    home_cur = int(m['currency_home_v4'][vc]) if 'currency_home_v4' in m else -1
+                    if home_cur >= 0 and rom_rng.random() < float(rsc['home_currency_prob']):
+                        cur[base] = home_cur
+                    else:
+                        cur[base] = int(m['currency'].draw(np.array([vc], dtype=np.int64), rom_rng)[0])
                 if kind=='ROMANCE_SCAM':
-                    if 'romance_sender_country' in m:
-                        rsc = m['romance_sender_country']
-                        rom_rng = np.random.default_rng(np.random.SeedSequence([self.seed, int(record_tags[base]), 77101]))
-                        vc = int(rom_rng.choice(rsc['country_idx'], p=rsc['p']))
-                        sampler = self.by_country_side['sender'] if (self.by_country_side is not None and np.any(m['bank_country'] == vc) and vc < len(self.by_country_side['sender'].size)) else self.by_country
-                        first_bank = int(sampler.draw(np.array([vc], dtype=np.int64), rom_rng)[0])
-                        path[base, 0] = first_bank
-                        ob[base] = first_bank
-                        home_cur = int(m['currency_home_v4'][vc]) if 'currency_home_v4' in m else -1
-                        if home_cur >= 0 and rom_rng.random() < float(rsc['home_currency_prob']):
-                            cur[base] = home_cur
-                        else:
-                            cur[base] = int(m['currency'].draw(np.array([vc], dtype=np.int64), rom_rng)[0])
                     sb[base]=False
                     victim_slot=(3*2**29 if 'sender_activity' in m else 2**30)+offset+base
                     sid[base]=np.uint64(ob[base])*np.uint64(2**32)+np.uint64(victim_slot)
@@ -887,7 +926,11 @@ class PaymentGenerator:
         # Ordinary residence is conditional on sender/bank country. Encode the
         # selected residence in the synthetic entity key so reuse stays consistent.
         h=mix64(rid+np.uint64(self.seed));h2=mix64(h)
-        ri=m['residence'].draw_uniform(m['bank_country'][bb],(h%2**32)/2**32,(h2%2**32)/2**32)
+        if 'residence_by_type' in m:
+            res_key=m['bank_country'][bb].astype(np.int64)*2+rb.astype(np.int64)
+            ri=m['residence_by_type'].draw_uniform(res_key,(h%2**32)/2**32,(h2%2**32)/2**32)
+        else:
+            ri=m['residence'].draw_uniform(m['bank_country'][bb],(h%2**32)/2**32,(h2%2**32)/2**32)
         if 'joint_residence' in m:
             ordinary=~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'])
             context=m['bank_country'][ob[ordinary]]*len(m['countries'])+m['bank_country'][bb[ordinary]]

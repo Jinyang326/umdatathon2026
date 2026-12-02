@@ -21,12 +21,14 @@ FINAL_SEED = 2026
 CHUNK_ROWS = 100_000
 
 
-def final_select(variable_layout, real="REAL", direct_text=False):
-    """The research export, with durations written with one decimal as in the Swift file (4.0)."""
+def final_select(variable_layout, whole="INTEGER", direct_text=False):
+    """The research export, with durations written as whole seconds as in the Swift file (34, never 34.0).
+
+    A reader that takes its column types from the Swift file reads TOTAL_DURATION as an integer, so 34.0 does not parse."""
     select = rendered_select(variable_layout, direct_text)
     if "dur AS TOTAL_DURATION" not in select:
         raise ValueError("The export no longer names the duration column as expected")
-    return select.replace("dur AS TOTAL_DURATION", f"CAST(dur AS {real}) AS TOTAL_DURATION")
+    return select.replace("dur AS TOTAL_DURATION", f"CAST(dur AS {whole}) AS TOTAL_DURATION")
 
 
 def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHUNK_ROWS):
