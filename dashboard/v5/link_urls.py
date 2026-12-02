@@ -13,7 +13,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
 
 HERE = Path(__file__).resolve().parent
-SOURCES = [HERE / 'pages.py', HERE / 'pages_more.py', HERE / 'final_round_numbers.py', HERE.parent.parent / 'slides' / 'v5' / 'slides.py', HERE.parent.parent / 'slides' / 'v5' / 'slides_more.py']
+SOURCES = [HERE / 'pages.py', HERE / 'pages_more.py', HERE / 'final_round_numbers.py', HERE.parent.parent / 'slides' / 'v5' / 'slides.py', HERE.parent.parent / 'slides' / 'v5' / 'slides_more.py', HERE.parent.parent / 'slides' / 'v5' / 'finale.py']
 URL = re.compile(r'https?://[^\s\'"]+')
 
 

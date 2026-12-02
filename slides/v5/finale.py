@@ -13,7 +13,7 @@ from slides import (
 )
 
 import slide_kit
-from slide_kit import font, runs_of, SAFE
+from slide_kit import font, runs_of, n_lines, SAFE
 
 _text = text
 
@@ -138,27 +138,72 @@ def columns(slide, items, y=TOP, h=2.55, head=17, body=14):
         text(slide, x + .20, y + 1.0, width - .4, content, body, max_h=h - 1.12)
 
 
-def table(slide, x, y, widths, rows, size=13, height=.40, bold_rows=(0,), align=None):
+
+
+def fill(cell, value, size, bold=False, color=INK, align=PP_ALIGN.LEFT):
+    """Cell text with **bold** markup."""
+    cell.text = ""
+    para = cell.text_frame.paragraphs[0]
+    para.alignment = align
+    cell.text_frame.word_wrap = True
+    for part, heavy in runs_of(value or " ", bold):
+        run = para.add_run()
+        run.text = part
+        run.font.name, run.font.size, run.font.bold = "Arial", Pt(size), heavy
+        run.font.color.rgb = RGBColor.from_string(color)
+
+
+def fits(value, size, width, height, bold=False):
+    need = n_lines(value or " ", size, width - .20, bold) * size * 1.2 / 72 + .08
+    if need > height + .01:
+        PROBLEMS.append(f"cell {need:.2f} in tall, row {height:.2f}: {value[:60]}")
+
+
+def table(slide, x, y, widths, rows, size=13, height=.40, bold_rows=(0,), align=None, check=True):
     shape = slide.shapes.add_table(len(rows), len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(height * len(rows)))
-    grid = shape.table
-    for column, width in zip(grid.columns, widths):
+    grid_ = shape.table
+    for column, width in zip(grid_.columns, widths):
         column.width = Inches(width)
     for i, row in enumerate(rows):
-        grid.rows[i].height = Inches(height)
+        grid_.rows[i].height = Inches(height)
         for j, value in enumerate(row):
-            cell = grid.cell(i, j)
+            cell = grid_.cell(i, j)
             cell.fill.solid()
             cell.fill.fore_color.rgb = RGBColor.from_string(INK if i == 0 else (LIGHT if i % 2 else PALE))
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.margin_left = cell.margin_right = Inches(.10)
             cell.margin_top = cell.margin_bottom = Inches(.03)
-            cell.text = value or " "
-            para = cell.text_frame.paragraphs[0]
-            para.alignment = (align[j] if align else (PP_ALIGN.LEFT if j == 0 else PP_ALIGN.RIGHT))
-            run = para.runs[0]
-            run.font.name, run.font.size, run.font.bold = "Arial", Pt(size), i in bold_rows
-            run.font.color.rgb = RGBColor.from_string("FFFFFF" if i == 0 else INK)
+            fill(cell, value, size, i in bold_rows, "FFFFFF" if i == 0 else INK,
+                 align[j] if align else (PP_ALIGN.LEFT if j == 0 else PP_ALIGN.RIGHT))
+            if check:
+                fits(value, size, widths[j], height, i in bold_rows)
     return y + height * len(rows)
+
+
+def grid(slide, y, widths, rows, body=13, head=13, row_h=.60, head_h=.42, styles=None):
+    """A table across the slide: a dark header row, then rows with **bold** markup; styles[j] = (bold, colour) of column j."""
+    styles = styles or [(False, INK)] * len(widths)
+    shape = slide.shapes.add_table(len(rows), len(widths), Inches(LEFT), Inches(y), Inches(sum(widths)),
+                                   Inches(head_h + row_h * (len(rows) - 1)))
+    g = shape.table
+    for column, width in zip(g.columns, widths):
+        column.width = Inches(width)
+    for i, row in enumerate(rows):
+        g.rows[i].height = Inches(head_h if i == 0 else row_h)
+        for j, value in enumerate(row):
+            cell = g.cell(i, j)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = RGBColor.from_string(INK if i == 0 else (LIGHT if i % 2 else PALE))
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.margin_left = cell.margin_right = Inches(.10)
+            cell.margin_top = cell.margin_bottom = Inches(.04)
+            bold, color = (True, "FFFFFF") if i == 0 else styles[j]
+            fill(cell, value, head if i == 0 else body, bold, color)
+            fits(value, head if i == 0 else body, widths[j], head_h if i == 0 else row_h, bold)
+    end = y + head_h + row_h * (len(rows) - 1)
+    if end > BOT + .01:
+        PROBLEMS.append(f"table ends at {end:.2f}: {rows[0][1]}")
+    return end
 
 
 def mono(slide, x, y, w, lines, size=12):
@@ -187,6 +232,13 @@ def segments(slide, x, y, parts, unit=.36, h=.46):
     return x
 
 
+ORDINAL = {1: "first", 2: "second", 3: "third"}
+TEAMS = {9: "nine", 10: "ten"}
+Q = ROUTES["one_probability_rule"]["probability_of_a_further_bank"]
+WHOLE = FACTS["account_network"]["whole_file"]
+ALSO_RECEIVE = 100 * WHOLE["in_both_roles"] / WHOLE["sender_accounts"]
+
+
 # ---------------------------------------------------------------- slides
 
 def opening():
@@ -195,117 +247,99 @@ def opening():
     floor = family(AFTER[2026], "all features", "two_swift_samples")
     assert 11.5 < first / now < 12.5
     top_receiver = measure("submitted", "receiver_top_one", "reference") * 100
-    opening_amount = ROMANCE["2026"]["july"]["source"]["median_usd"]
-    board, whole = BOARD["final_package"], FACTS["account_network"]["whole_file"]
-    text(slide, LEFT, TOP + .2, 11.3,
-         "We build each payment from its route, because currency, payment type and duration follow from it. Our generator "
-         f"is at {now:.2f} in distance from the file and scores {board['total']:.2f} on the leaderboard.", 24, INK, True)
+    board = BOARD["final_package"]
+    main = 100 * ROUTES["Swift file"]["account_formats"]["share_of_account_places_in_the_bank_main_format"]
+    y = text(slide, LEFT, TOP + .10, 11.6,
+             "We build each payment **from its route**: currency, payment type and duration follow from it.", 24, INK)
+    y = text(slide, LEFT, y + .12, 11.6,
+         f"Distance to the file **{now:.3f}**, twelve times closer · Leaderboard **{board['total']:.2f}**, "
+         f"**{ORDINAL[board['place']]}** of {TEAMS[board['teams']]}", 18, ACCENT)
     columns(slide, [
-        ("Columns have fixed layouts", f"All {FORMATS['swift_banks']:,} bank codes are four digits, a country and two characters. "
-                                       f"{pct(100 * ROUTES['Swift file']['account_formats']['share_of_account_places_in_the_bank_main_format'])} "
-                                       "of accounts use their bank's main format. Names and addresses follow MT103."),
-        ("The route decides", f"Further banks join with one probability. {pct(100 * HOME_CURRENCY['value'])} of July payments use "
-                              "the first bank's home currency. The end banks set Covered or Indirect, and each bank adds its time to the duration."),
-        ("Customers repeat", f"A bank sends {top_receiver:.0f}% of its July payments to its busiest receiver, in a Swift sample "
-                             f"of one million payments. In the file {100 * whole['in_both_roles'] / whole['sender_accounts']:.0f}% of "
-                             "sender accounts also receive."),
-    ], y=3.25, h=2.45)
-    text(slide, LEFT, 5.86, RIGHT - LEFT,
-         f"Distance: mean over 70 column checks on one million payments. Two samples of the file differ by {floor:.2f}; our "
+        ("Columns have fixed layouts", [f"**All {FORMATS['swift_banks']:,}** bank codes: four digits, country, two characters",
+                                        f"**{main:.1f}%** of accounts use their bank's **main format**",
+                                        "Names and addresses as in **MT103**"]),
+        ("The route decides", [f"Each further bank joins with **one probability**, {Q:.2f}",
+                               f"**{100 * HOME_CURRENCY['value']:.1f}%** of payments in the first bank's **home currency**",
+                               "The end banks fix **Covered or Indirect**"]),
+        ("Customers repeat", [f"A bank's busiest receiver takes **{top_receiver:.0f}%** of its payments",
+                              f"**{ALSO_RECEIVE:.0f}%** of sender accounts **also receive**"]),
+    ], y=y + .25, h=5.80 - y - .25, head=17, body=14)
+    text(slide, LEFT, 5.96, RIGHT - LEFT,
+         f"Distance: the mean of 70 column checks on one million payments. Two Swift samples differ by {floor:.3f}; our "
          f"preliminary-round generator cut to 5 MB was at {first:.2f}.", 13, MUTED)
     footer(slide, "Team PEARSEN · Wei Min, Jinyang and Wee Ming · Swift final-round case study, 28 November 2026")
-    notes(slide, "0:00 to 0:45. Three findings carry the generator. The columns have fixed layouts. We build the route "
-          "first, because the currency, the payment type and the duration follow from it. Customers repeat: a bank's busiest receiver "
-          f"takes about {top_receiver:.0f}% of its payments, and most accounts that send also receive. Built in that order, the generator "
-          f"is about twelve times closer to the file than our preliminary-round generator cut to 5 MB, and scores {board['total']:.2f} on the "
-          f"leaderboard, {board['place']} of {board['teams']} teams.")
+    notes(slide, "0:00 to 0:45. Three findings carry the generator. One: the columns have fixed layouts, the BIC and IBAN layouts and "
+          "the MT103 layout for names and addresses. Two: the route decides. We build it first, because the currency, the payment "
+          f"type and the duration follow from it. Three: customers repeat. A bank's busiest receiver takes about {top_receiver:.0f}% "
+          f"of its payments, and about {ALSO_RECEIVE:.0f}% of the accounts that send also receive. Built in that order, the generator "
+          "is about twelve times closer to the file than our preliminary-round generator cut to 5 MB, and scores "
+          f"{board['total']:.2f} on the leaderboard, {ORDINAL[board['place']]} of {board['teams']} teams.")
 
 
 def changed():
-    slide = frame("From rules to generator", "Building the generator corrected two rules and narrowed three open questions")
+    slide = frame("From rules to generator", "Building the generator changed two rules and answered three open questions")
     swift = FORMATS["Swift sample"]
     numbered = swift["party text: numbered lines 1/, 2/, 3/"]
     day = AFTER[2026]["jensen_shannon_distance"]["EPOCH_SECONDS, day"]
     day_before = BEFORE["jensen_shannon_distance"]["EPOCH_SECONDS, day"]["generated"]
     observed = 100 * EXPECTED["share_of_july_payments_on_a_pair_with_no_earlier_payment"]
     expected = 100 * EXPECTED["the_same_share_if_days_were_drawn_independently_of_the_pair"]
-    projection = OCCUPANCY["source_projections"]["July"]
-    net, whole = FACTS["account_network"], FACTS["account_network"]["whole_file"]
+    net = FACTS["account_network"]
     victims = FACTS["scam_victims"]
-    rows = [("The preliminary round said", "Building the generator showed", "The rule now"),
-            ("Names and addresses fit a cut after 33 characters; a limit of 35 does not hold",
-             f"{100 - numbered:.0f}% of texts are one string cut every 35 characters; the 33-character cut holds for the "
-             f"numbered lines ({numbered:.0f}%)", "Two layouts: running text at 35, numbered lines at 33"),
-            ("Each week lies near a round total, a multiple of 50,000",
-             f"Round weekly totals do not place the days: distance by day {day_before:.2f}, against "
-             f"{day['two_swift_samples']:.3f} between two Swift samples", f"The file's daily volumes ({day['generated']:.3f} by day)"),
-            ("Which new bank pairs appear in July is unresolved",
-             f"A payment's day does not depend on its pair: {observed:.2f}% of July payments on new pairs, {expected:.2f}% "
-             f"expected; {projection['estimated_new_pairs']:,} new pairs estimated, {projection['actual_new_pairs']:,} seen",
-             "No new-pair step: stored pairs and one rule for pairs with one payment"),
-            ("Who pays whom is not recovered: four in five July payments go to new payees",
-             f"{100 * whole['in_both_roles'] / whole['sender_accounts']:.0f}% of sender accounts also receive, and an account's "
-             f"ranks as sender and as receiver correlate at {net['swift_sample']['shared_strength_rank_corr']:.2f}",
-             "A bank's receivers include its senders, coupled by rank"),
-            ("How scam victims are chosen is unresolved",
-             f"Romance victims per bank follow the bank's volume (correlation {victims['romance_counts_follow_bank_volume_correlation']['India']:.2f} "
-             f"in India, {victims['romance_counts_follow_bank_volume_correlation']['China']:.2f} in China); "
-             f"{100 * victims['home_currency_share']:.1f}% pay in their home currency", "Victims at their banks by volume, in their home currency")]
-    shape = slide.shapes.add_table(len(rows), 3, Inches(LEFT), Inches(TOP), Inches(RIGHT - LEFT), Inches(4.75))
-    grid = shape.table
-    for column, width in zip(grid.columns, (3.55, 5.33, 3.25)):
-        column.width = Inches(width)
-    for i, row in enumerate(rows):
-        grid.rows[i].height = Inches(.42 if i == 0 else .86)
-        for j, value in enumerate(row):
-            cell = grid.cell(i, j)
-            cell.fill.solid()
-            cell.fill.fore_color.rgb = RGBColor.from_string(INK if i == 0 else (LIGHT if i % 2 else PALE))
-            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            cell.margin_left = cell.margin_right = Inches(.10)
-            cell.margin_top = cell.margin_bottom = Inches(.04)
-            cell.text = value
-            run = cell.text_frame.paragraphs[0].runs[0]
-            run.font.name, run.font.size, run.font.bold = "Arial", Pt(12.5 if i else 13), i == 0 or j == 2
-            run.font.color.rgb = RGBColor.from_string("FFFFFF" if i == 0 else (ACCENT if j == 2 else INK))
+    corr = victims["romance_counts_follow_bank_volume_correlation"]
+    rows = [("", "Preliminary round", "Building the generator showed", "The rule now"),
+            ("**Corrected**", "Text cut after **33** characters; 35 rejected",
+             f"**{100 - numbered:.0f}%** of texts cut every **35**; 33 only in numbered lines", "**Two layouts**: 35 and 33"),
+            ("**Replaced**", "Each week near a **round total**",
+             f"Totals do not place the days: distance by day **{day_before:.2f}**, samples **{day['two_swift_samples']:.3f}**",
+             "The file's **daily volumes**"),
+            ("**Answered**", "New July bank pairs: **unresolved**",
+             f"A payment's day does not depend on its pair: **{observed:.2f}%** seen, **{expected:.2f}%** expected",
+             "**No new-pair step**: one-payment pairs by rule"),
+            ("**In part**", "Who pays whom: **not recovered**",
+             f"**{ALSO_RECEIVE:.0f}%** of sender accounts also receive; rank correlation **{net['swift_sample']['shared_strength_rank_corr']:.2f}**",
+             "Receivers include senders, **coupled by rank**"),
+            ("**In part**", "Scam victims: **unresolved**",
+             f"Victims follow bank volume (**{corr['India']:.2f}** India, **{corr['China']:.2f}** China); "
+             f"**{100 * victims['home_currency_share']:.1f}%** home currency", "Victims **by bank volume**, home currency")]
+    end = grid(slide, TOP, (1.40, 3.05, 4.65, 3.03), rows, body=13, head=13, row_h=.64,
+               styles=[(False, ACCENT), (False, MUTED), (False, INK), (False, INK)])
+    text(slide, LEFT, end + .28, RIGHT - LEFT,
+         "Preliminary round: **35** hypotheses written before opening the file; **11** supported, **10** revised, **5** rejected, "
+         "**9** not tested.", 14, INK)
     footer(slide, "Preliminary statements as submitted on 19 November 2026. Day distance: Jensen-Shannon, one million payments, seed 2026. "
-                  "Shares of sender accounts: whole file; rank correlation: a Swift sample of one million.")
-    notes(slide, "0:45 to 2:15. The preliminary round gave us 21 rules. Turning them into a generator tested them a second time, "
-          "because a generator that follows a wrong rule shows it at once. Two rules changed. The 33-character cut was right only for "
-          "the numbered layout; most texts are cut at 35, as in the MT103 message. The round weekly totals describe the file, but they do "
-          "not say which day gets which payment, so the generator uses the file's daily volumes. Three open questions became rules: new "
-          "bank pairs are not a July event, they come from the many pairs with one payment; most accounts that send also receive, and the "
-          "busiest senders are the busiest receivers; romance victims are spread over banks by volume and pay in their home currency.")
+                  "Sender accounts: whole file; rank correlation: a Swift sample of one million.")
+    notes(slide, "0:45 to 2:15. The preliminary round gave us 21 rules from 35 hypotheses written before we opened the file. Turning "
+          "the rules into a generator tested them a second time, because a generator that follows a wrong rule shows it at once. "
+          f"Corrected: the 33-character cut holds only for the numbered layout; {100 - numbered:.0f}% of texts are one string cut "
+          "every 35 characters, as in the MT103 message, so a limit we had rejected now holds. Replaced: the round weekly totals "
+          "describe the file, but they do not say which day gets which payment, so the generator uses the file's daily volumes. "
+          f"Answered: a payment's day does not depend on its pair, {observed:.2f}% observed against {expected:.2f}% expected, so new "
+          "bank pairs are not a July event; they come from the many pairs with one payment. Answered in part: most accounts that send "
+          "also receive, and the busiest senders are the busiest receivers. Romance victims are spread over banks by volume and pay in "
+          "their home currency. The account type stays fixed within a role but is independent between roles.")
 
 
 def method():
     slide = frame("Method", "Each change to the generator was a test written down before it ran")
     columns(slide, [
-        ("1  Rule or gap", "A rule from the preliminary round or a gap in our checks. Fitted on payments before July where the rule "
-                           "allows; July is the later check."),
-        ("2  Card first", "The change and when to keep it, written before the run: the total improves and no check gets worse by more "
-                          "than two Swift samples differ."),
-        ("3  Score", "One million payments against a Swift sample: 70 distribution checks and 182 column pairs by Theil's U. Two "
-                     "Swift samples set the floor."),
-        ("4  Guards", "No Swift record repeated. The run in the judging image writes output.csv and nothing else. Same output on a repeat run."),
-    ], y=TOP, h=2.75, head=16, body=13)
-    usd, pairs = FACTS["exact_usd_amounts"], FACTS["bank_pair_test"]
-    eur = usd["eur_above_1000_sharing_an_exact_amount_that_day_percent"]
-    text(slide, LEFT, TOP + 3.05, RIGHT - LEFT, "Two tests of the last day", 16, INK, True)
-    text(slide, LEFT, TOP + 3.45, RIGHT - LEFT, [
-        f"**Kept: one exchange rate per currency and day.** A 0.2% spread had crept in. Without it, exact USD amounts repeat as in the "
-        f"file: {eur['one_rate_per_day']:.1f}% of EUR payments above USD 1,000 share their amount with another that day, against "
-        f"{sum(eur['swift_samples']) / len(eur['swift_samples']):.1f}% in a Swift sample and {eur['with_the_spread']:.1f}% with the spread.",
-        f"**Dropped: one-off bank pairs drawn among partners of partners.** In the file such pairs share "
-        f"{pairs['mean_stored_partners_shared']['swift']:.0f} partners on average, against {pairs['mean_stored_partners_shared']['draw_by_weight']:.0f} "
-        f"for a draw by weight. Two builds brought clustering closer but bank degrees further, so the total fell.",
-    ], 14, gap=8, max_h=BOT - TOP - 3.45)
+        ("1  Rule or gap", ["A preliminary **rule**, or a **gap** in our checks", "Fitted **before July**, checked **on July**"]),
+        ("2  Card first", ["The change and its **keep rule**, written **before the run**"]),
+        ("3  Score", ["**70** distribution checks", "**182** column pairs, Theil's U", "Floor: **two Swift samples**"]),
+        ("4  Guards", ["**No Swift record** repeated", "Writes **only output.csv**", "**Same output** on every run"]),
+    ], y=TOP, h=3.0, head=16, body=14)
+    summary = RULES["summary"]
+    on, total = summary["final_round_additions_on"], summary["final_round_additions"]
+    text(slide, LEFT, TOP + 3.40, RIGHT - LEFT,
+         "**Keep rule:** the total improves and **no check gets worse** by more than two Swift samples differ.", 17, INK)
+    text(slide, LEFT, TOP + 4.05, RIGHT - LEFT,
+         f"**{on}** final-round additions act in the package; **{total - on}** were tested and left out.", 17, ACCENT)
     footer(slide, "Floor: the same distance between two Swift samples of one million payments. Leaderboard uploads: two of three used.")
-    notes(slide, "2:15 to 3:05. Every change followed the same four steps. We wrote down the change and its keep rule before the "
-          "run, so a result could not move the goalposts. Two examples from the last day. We removed a small exchange-rate spread, "
-          "because with it exact USD amounts almost never repeated within a day, while in the file they do; now they repeat as in "
-          "the file. And we found that one-off bank pairs share more partners than chance gives, built it twice, and dropped it, "
-          "because the bank degrees moved away from the file.")
+    notes(slide, "2:15 to 3:00. Every change followed the same four steps. A rule from the preliminary round, or a gap one of our "
+          "checks showed. We wrote down the change and its keep rule before the run, so a result could not move the goalposts. "
+          "Each run is scored on 70 distribution checks and 182 column pairs, against a floor set by two Swift samples. And three "
+          f"guards: no Swift record repeated, only output.csv written, the same output on a repeat run. {on} additions passed; "
+          f"{total - on} were tested and left out. Slide 15 shows what directed each of them.")
 
 
 def payment():
@@ -364,17 +398,17 @@ def payment():
         x += .2 + font(11.5, False).getlength(label) / 7200 + .45
     replaced = len(summary["numbered_rules_replaced"])
     assert not summary["numbered_rules_off"] and replaced == 1
-    end = y + .32 + .52
+    end = y + .32 + .30
     if end > BOT + .03: PROBLEMS.append(f"payment slide ends at {end:.2f}")
     text(slide, LEFT, y + .32, RIGHT - LEFT,
-         f"Every rule of the preliminary round acts in the package except one, which the file's own daily volumes replace. "
-         f"{summary['first_round_tables_off']} of its tables are not in the 5 MB model.", 15, ACCENT, True)
+         f"**{summary['numbered_rules_on']} of {summary['numbered_rules']}** preliminary rules act · **{replaced}** replaced by daily "
+         f"volumes · **{summary['first_round_tables_off']}** tables left out of the 5 MB model", 15, ACCENT)
     footer(slide, f"Rules marked as acting were confirmed in a run of {RULES['traced_rows']:,} payments.")
-    notes(slide, "3:05 to 3:50. Six steps in the order the code runs them. The route comes first because several columns "
+    notes(slide, "3:00 to 3:40. Six steps in the order the code runs them. The route comes first because several columns "
           "depend on it; parties, currency, time, amount and duration follow from the route and the countries of its "
           "banks; events are applied before the fields are written. Orange marks what the final round added, most of it "
-          "in the route and in the fields. One preliminary-round rule, weekly totals near round targets, is replaced by the "
-          "daily volumes of the file.")
+          f"in the route and in the fields. {summary['numbered_rules_on']} of the {summary['numbered_rules']} preliminary-round rules "
+          "act in the package; one, weekly totals near round targets, is replaced by the daily volumes of the file.")
 
 
 def codes():
@@ -383,18 +417,14 @@ def codes():
     chip(slide, LEFT, TOP + .02, "exact")
     text(slide, LEFT, TOP + .42, 6.4, "Bank code (BIC8)", 16, INK, True)
     segments(slide, LEFT, TOP + .82, [(4, "1234", "Four digits"), (2, "CC", "Country"), (2, "XX", "Two characters")], unit=.48)
-    text(slide, LEFT, TOP + 1.82, 6.3,
-         f"Swift's BIC is a four-character prefix, the ISO country code and a two-character suffix. "
-         f"All {FORMATS['swift_banks']:,} banks of the file use four digits.", 13)
+    text(slide, LEFT, TOP + 1.82, 6.3, f"The BIC layout: **all {FORMATS['swift_banks']:,}** banks use **four digits** as the prefix", 14)
     text(slide, LEFT, TOP + 2.66, 6.4, "Account (IBAN)", 16, INK, True)
     segments(slide, LEFT, TOP + 3.06, [(5, "_FAKE_", "Prefix"), (2, "CC", "Country"), (3, "kk", "Check digits"),
                                         (3, "1234", "Bank's digits"), (5, "00000000", "Eight zeros"), (4, "serial", "Six digits")], unit=.30)
     ibans = sum(ACCOUNTS["swift_file"][role]["iban"] for role in ("sender", "beneficiary"))
     assert all(ACCOUNTS["swift_file"][role]["iban"] == ACCOUNTS["swift_file"][role]["iban_with_bank_digits_eight_zeros_six_digits"]
                for role in ("sender", "beneficiary"))
-    text(slide, LEFT, TOP + 4.06, 6.3,
-         "An IBAN is the country, two check digits and a national number with the bank at a fixed place. "
-         f"All {ibans / 1e6:.1f} million IBANs in the file follow this layout.", 13)
+    text(slide, LEFT, TOP + 4.06, 6.3, f"**All {ibans / 1e6:.1f} million** IBANs: the bank's digits, **eight zeros**, six digits", 14)
     x = LEFT + 6.85
     main = lambda name: ROUTES[name]["account_formats"]["share_of_account_places_in_the_bank_main_format"] * 100
     text(slide, x, TOP + .02, 5.3, "Shares of records, 300,000 per file", 14, INK, True)
@@ -404,14 +434,14 @@ def codes():
             ("IBANs in the file's layout", pct(swift["IBAN accounts with bank number, eight zeros and serial"], 0), "none", pct(now["IBAN accounts with bank number, eight zeros and serial"], 0)),
             ("IBANs passing the check", pct(swift["IBAN accounts passing the MOD-97 check"]), "none", pct(now["IBAN accounts passing the MOD-97 check"])),
             ("In the bank's main format", pct(main("Swift file")), pct(main("Earlier package"), 0), pct(main("Submitted package")))]
-    end = table(slide, x, TOP + .45, (2.3, .8, 1.16, 1.04), rows, size=12, height=.42)
+    end = table(slide, x, TOP + .45, (2.3, .8, 1.16, 1.04), rows, size=12, height=.42, check=False)
     text(slide, x, end + .30, 5.3,
-         "Differs from reality: real check digits are computed so that every IBAN passes the MOD 97-10 test. "
-         f"In the file {pct(swift['IBAN accounts passing the MOD-97 check'])} pass, about the 1 in 97 that random digits give.", 13, ACCENT, True, max_h=1.0)
+         f"**Differs from reality:** only **{pct(swift['IBAN accounts passing the MOD-97 check'])}** pass the MOD 97-10 check, about what "
+         "random digits give; real check digits are computed by it.", 13, ACCENT, max_h=1.0)
     footer(slide, "BIC: Swift (2026). IBAN: Swift (2026), IBAN Registry, Release 103. 1234, CC, XX, kk and serial are placeholders. "
                   "Last table row: every record of each file.")
     one = ROUTES["Swift file"]["account_formats"]
-    notes(slide, "3:50 to 4:40. Reading the raw columns, not only their distributions, showed fixed layouts. Bank codes have "
+    notes(slide, "3:40 to 4:25. Reading the raw columns, not only their distributions, showed fixed layouts. Bank codes have "
           "the BIC layout with a numeric prefix. Accounts start with _FAKE_, and an IBAN carries its bank's four digits, "
           f"eight zeros and a six-digit number. Each bank writes its accounts in one format: {one['banks_with_one_format']:,} "
           f"of {one['banks']:,} banks use a single format, and the rest add a second one for some receivers. The package "
@@ -434,9 +464,8 @@ def party_text():
     text(slide, LEFT, TOP + 2.30, 6.3, f"Numbered lines, {pct(swift['party text: numbered lines 1/, 2/, 3/'], 0)} of records", 14, INK, True)
     box(slide, LEFT, TOP + 2.68, 6.2, 1.28, fill=PALE, line=RULE)
     mono(slide, LEFT + .15, TOP + 2.80, 5.9, numbered, 12)
-    text(slide, LEFT, TOP + 4.15, 6.3,
-         "The same layouts as the ordering and beneficiary customer fields of an MT103 message: an account line, then up "
-         "to four lines of 35 characters, or numbered lines 1/ to 3/ of 33 characters.", 13, max_h=.9)
+    text(slide, LEFT, TOP + 4.18, 6.3,
+         "As in **MT103** fields 50 and 59: up to **4 × 35** characters, or numbered lines of **33**", 14, max_h=.7)
     x = LEFT + 6.75
     cats = ["Letters in lowercase", "Longest line of 35 characters", "Numbered lines"]
     keys = ["party text: letters in lowercase", "party text: longest line exactly 35 characters", "party text: numbered lines 1/, 2/, 3/"]
@@ -447,13 +476,12 @@ def party_text():
     codes_ = TEXT_RULES["ordering"]
     one_code = codes_["texts_of_one_code_with_an_account_line"] + codes_["texts_of_one_code_without_an_account_line"]
     assert one_code == codes_["of_which_the_party_bank_code"] + codes_["of_which_the_party_bank_code_"]
-    text(slide, x, TOP + 3.62, 5.38,
-         "The token column names each piece and marks a cut only inside a piece. A text that is one short code is always "
-         f"the party's own bank code: all {one_code:,} such sender texts in the file. The generator draws a layout "
-         "of the file and fills it with Faker names and places of the party's country.", 13, ACCENT, True, max_h=1.35)
+    text(slide, x, TOP + 3.70, 5.38, [
+        f"A text of one short code is the **party's own bank code**: **all {one_code:,}** such sender texts",
+        "Layouts drawn from the file, **Faker** names and places of the party's country"], 14, ACCENT, gap=8, max_h=1.25)
     footer(slide, "Message layout: Deutsche Bank (2022), MT103 fields 50a and 59a.")
     cut = "party text: longest line exactly 35 characters"
-    notes(slide, "4:40 to 5:30. In the file every name and address is uppercase, written as one string cut every 35 "
+    notes(slide, "4:25 to 5:10. In the file every name and address is uppercase, written as one string cut every 35 "
           "characters after an account line, or as numbered lines, exactly the MT103 customer fields. The token column is "
           "the recipe for the text, and a text that is one short code is always the party's own bank code. Our "
           "preliminary-round generator wrote mixed case, one field per line. The package now cuts the text where the file "
@@ -465,8 +493,7 @@ def party_text():
 def routing():
     slide = frame("Business rule · Routing", "A route adds banks by one probability, and its bank pair fixes the payment type")
     rule = ROUTES["one_probability_rule"]
-    q = rule["probability_of_a_further_bank"]
-    assert abs(q - 0.3677) < .0005
+    assert abs(Q - 0.3677) < .0005
     def share(shares, n):
         return 100 * (sum(v for k, v in shares.items() if int(k) >= n) if n == 6 else shares.get(str(n), 0))
     files = (ROUTES["Swift file"]["bank_count"]["share_by_bank_count"], rule["share_by_bank_count"],
@@ -477,41 +504,33 @@ def routing():
     table(slide, LEFT, TOP + .45, (1.75, 1.55, 1.7, 1.45), rows, size=12, height=.33)
     theil = "bank count given the sending bank of the route"
     middle = "share of middle-bank traffic at the 50 busiest middle banks"
-    text(slide, LEFT, 4.12, 6.45,
-         f"Each further bank joins with probability {q:.2f}, whatever the sending bank: Theil's U of the count given that "
-         f"bank is {TARGETED['theil_u'][theil]['swift']:.3f} in a Swift sample and {TARGETED['theil_u'][theil]['generated']:.3f} in "
-         f"the package ({PREVIOUS['theil_u'][theil]['generated']:.3f} before this rule).", 14)
-    text(slide, LEFT, 5.16, 6.45,
-         f"Each middle bank is drawn by how busy it is: the 50 busiest hold {100 * TARGETED['counts'][middle]['swift']:.0f}% "
-         f"of middle places in a Swift sample and {100 * TARGETED['counts'][middle]['generated']:.0f}% in the package. "
-         f"Before this rule they held {100 * PREVIOUS['counts'][middle]['generated']:.0f}%.", 14)
+    text(slide, LEFT, 4.15, 6.45, [
+        f"Further bank: **{Q:.2f}**, **whatever the sending bank** (Theil's U {TARGETED['theil_u'][theil]['swift']:.3f} in a sample, "
+        f"{TARGETED['theil_u'][theil]['generated']:.3f} in the package)",
+        f"Middle banks **by how busy**: the top 50 hold **{100 * TARGETED['counts'][middle]['generated']:.0f}%** of places "
+        f"(sample **{100 * TARGETED['counts'][middle]['swift']:.0f}%**, before **{100 * PREVIOUS['counts'][middle]['generated']:.0f}%**)"],
+         14, gap=10, max_h=BOT - 4.15)
     x = LEFT + 7.06
     text(slide, x, TOP + .05, 4.91, "Payment type from the bank pair", 16, INK, True)
     cohort = OCCUPANCY["source"]["all"]
     known = cohort["payments"] - cohort["payments_on_new_pairs"]
     test = next(e for e in LEDGER if e["metric"] == "Type accuracy on covered records")
     assert test["errors"] == 0 and test["value"] == 1.0 and test["excluded"] == cohort["payments_on_new_pairs"]
-    text(slide, x, TOP + .45, 4.91,
-         f"Of {cohort['payments']:,} July payments on routes of three or more banks, {known:,} "
-         f"({pct(100 * known / cohort['payments'])}) used a bank pair seen before July. The pair gave the payment type for every one of them.", 15)
     fit = NETWORK["fit"]
     assert fit["pairs_with_both_payment_types_on_three_or_more_banks"] == 0
-    text(slide, x, 3.45, 4.91,
-         f"In the whole file none of the {fit['pairs_with_a_payment_on_three_or_more_banks']:,} pairs with such a payment has "
-         "both types. A pair with no stored type takes its first bank's Covered share.", 14, max_h=.80)
+    text(slide, x, TOP + .50, 4.91, [
+        f"On a known pair, **all {known:,}** July payments get the right type",
+        f"**None** of {fit['pairs_with_a_payment_on_three_or_more_banks']:,} pairs in the file has **both types**",
+        "A pair with no stored type takes the first bank's **Covered share**"], 15, gap=10, max_h=2.6)
     chip(slide, x, 4.42, "reading")
-    text(slide, x, 4.82, 4.91,
-         "A standing arrangement between correspondent banks could save them from choosing how to settle each payment.", 15, ACCENT, True)
-    text(slide, x, 5.62, 4.91,
-         "Differs from reality: the sending bank sets the cover method for each payment (PMPG, 2026); in the file a pair never "
-         "changes method.", 13, max_h=.85)
+    text(slide, x, 4.82, 4.91, "A **standing arrangement** between correspondent banks saves choosing a method for each payment.", 15, ACCENT)
     footer(slide, "Bank count: whole Swift file and seed 2026. Theil's U and middle places: one million payments. "
-                  "Payment-type test: rules fitted before July, checked on July. PMPG (2026), cover payments guideline 4.1.1.")
-    notes(slide, "5:30 to 6:45. Two route rules hold on the whole file. The number of banks is two, plus each further bank "
-          f"with one probability, {q:.2f}; the table shows the rule matching the file. The count does not depend on the "
+                  "Payment-type test: rules fitted before July, checked on July routes of three or more banks.")
+    notes(slide, "5:10 to 6:15. Two route rules hold on the whole file. The number of banks is two, plus each further bank "
+          f"with one probability, {Q:.2f}; the table shows the rule matching the file. The count does not depend on the "
           "sending bank, and each middle bank is drawn by how busy it is. Before these two rules the sending bank said "
           "too much about the count, and a few busy banks took almost every middle place. On routes of three or "
-          "more banks, the end-bank pair fixes Covered or Indirect: tested on July, right for every payment on a known "
+          f"more banks, the end-bank pair fixes Covered or Indirect: tested on July, right for all {known:,} payments on a known "
           "pair, and in the whole file no pair has both types. A pair with no stored type takes its first bank's Covered "
           "share. If asked about the customer's bank: 1 payment in 20 names a bank that is not on the route, and 95% of "
           "those banks are abroad; the currency and the hour still follow the first bank, the amount and the account the "
@@ -541,22 +560,17 @@ def romance():
     text(slide, LEFT, 5.66, 6.62, f"Dashed line: Swift file, USD {source:.2f}", 13, INK, True)
     x = LEFT + 7.05
     text(slide, x, TOP + .1, 4.93, "How we found and tested it", 17, INK, True)
-    text(slide, x, 2.25, 4.93,
-         "We fitted the first payment on 341 earlier pairs. Each run reused the accounts, dates and growth draws.", 15)
+    text(slide, x, 2.25, 4.93, "Fitted on **341** earlier pairs; accounts, dates and growth **held fixed**", 15)
     for i, (version, label, glyph, color) in enumerate((("v9", "Ordinary amount, shifted", "◆", "A04F07"),
                                                         ("v10", "Separate opening amount", "●", BLUE))):
         values = [run["july"][version]["median_usd"] for run in ROMANCE.values()]
-        text(slide, x, 3.42 + .56 * i, 4.93, f"{glyph}  {label}: USD {min(values):.0f} to {max(values):.0f}", 15, color, True)
-    chip(slide, x, 4.52, "reading")
-    text(slide, x, 4.92, 4.93,
-         "A small first transfer is consistent with building trust. Later payments typically grew about 1.5 times.", 15)
-    text(slide, x, 5.72, 4.93,
-         "Differs from reality: a real romance scam averages 9.7 payments (UK Finance, 2026); in the file a series has 2 to 8.", 13, max_h=.75)
-    footer(slide, "Three runs of ten million payments; each line joins the same seed. July: 159 pairs in the file, 131 to 150 per run. "
-                  "UK Finance (2026), Annual fraud report.")
-    notes(slide, "6:45 to 7:25. Romance-scam series start small. The ordinary amount rule, even shifted down, started "
+        text(slide, x, 3.20 + .56 * i, 4.93, f"{glyph}  {label}: USD {min(values):.0f} to {max(values):.0f}", 15, color, True)
+    chip(slide, x, 4.42, "reading")
+    text(slide, x, 4.82, 4.93, "A **small first transfer** builds trust; later payments grow about **1.5 times**.", 15, ACCENT)
+    footer(slide, "Three runs of ten million payments; each line joins the same seed. July: 159 pairs in the file, 131 to 150 per run.")
+    notes(slide, "6:15 to 6:50. Romance-scam series start small. The ordinary amount rule, even shifted down, started "
           "them in the hundreds, so the first payment got its own fitted amount. The test kept everything else of each "
-          "event the same. The submitted package keeps this rule. The trust explanation is our reading.")
+          "event the same. The package keeps this rule. The trust explanation is our reading.")
 
 
 def receivers():
@@ -574,30 +588,26 @@ def receivers():
     assert AFTER[2026]["counts"]["swift_sample"] == BEFORE["counts"]["swift_sample"]
     text(slide, LEFT, TOP + 3.32, 6.4, "Accounts in one million payments", 14, INK, True)
     table(slide, LEFT, TOP + 3.70, (3.0, 1.7, 1.7), [("File", "Sender accounts", "Receiver accounts")]
-          + [(k, f"{v['distinct_sacct']:,}", f"{v['distinct_racct']:,}") for k, v in counts], size=12, height=.33)
+          + [(k, f"{v['distinct_sacct']:,}", f"{v['distinct_racct']:,}") for k, v in counts], size=12, height=.33, check=False)
     x = LEFT + 7.0
     fit = NETWORK["receiver_structure"]["fit"]
     net = FACTS["account_network"]
     sw, ours = net["swift_sample"], net["final_package"]
     text(slide, x, TOP + .02, 5.1, "How the generator draws them", 16, INK, True)
-    text(slide, x, TOP + .42, 5.1, [
-        "For each bank and customer type, the busiest receiver takes its own share of the bank's payments "
-        f"(median {fit['p1_median_n20']:.0%} where a bank has 20 or more receivers) and the others follow a long tail.",
-        "A bank's receivers include its senders, coupled by rank. Accounts in both roles: "
-        f"{sw['shared']:,} in a Swift sample, {ours['shared']:,} in the package; rank correlation of what they send and "
-        f"receive {sw['shared_strength_rank_corr']:.2f} and {ours['shared_strength_rank_corr']:.2f}."], 13, gap=6, max_h=2.15)
-    chip(slide, x, TOP + 2.72, "reading")
-    text(slide, x, TOP + 3.10, 5.1,
-         "Payroll, suppliers and family support send money to the same accounts again and again.", 14, ACCENT, True)
-    text(slide, x, TOP + 3.80, 5.1, "Limits", 14, INK, True)
-    text(slide, x, TOP + 4.14, 5.1,
-         f"Fitted on payments before July. Payments back between two accounts are still rarer: {100 * ours['reciprocal_pairs']:.2f}% of "
-         f"account pairs against {100 * sw['reciprocal_pairs']:.2f}% in a Swift sample.", 13, max_h=.85)
+    text(slide, x, TOP + .45, 5.1, [
+        f"Busiest receiver per bank and customer type: median **{fit['p1_median_n20']:.0%}**, then a long tail",
+        f"Senders **also receive**: **{sw['shared']:,}** accounts in a sample, **{ours['shared']:,}** in the package",
+        f"Rank correlation of sent and received: **{sw['shared_strength_rank_corr']:.2f}** and **{ours['shared_strength_rank_corr']:.2f}**"],
+         14, gap=8, max_h=2.3)
+    chip(slide, x, TOP + 2.85, "reading")
+    text(slide, x, TOP + 3.23, 5.1, "**Payroll, suppliers and family support** pay the same accounts again and again.", 14, ACCENT)
+    text(slide, x, TOP + 4.05, 5.1,
+         f"**Limit:** payments back are still rarer, **{100 * ours['reciprocal_pairs']:.2f}%** of account pairs against "
+         f"**{100 * sw['reciprocal_pairs']:.2f}%**", 13, max_h=.8)
     footer(slide, "Busiest receiver: unlabelled July payments, weighted by payments; Swift and preliminary: median of three seeds; package: seed 2026. "
-                  "Accounts in both roles: a Swift sample of a tenth of the file.")
+                  "Accounts in both roles: a Swift sample of a tenth of the file. Fitted on payments before July.")
     shares = [v * 100 for _, v, _ in chart]
-    now_senders, now_accounts = counts[2][1]["distinct_sacct"], counts[2][1]["distinct_racct"]
-    notes(slide, f"7:25 to 8:25. Cut to 5 MB, our preliminary-round generator gave almost every payment a new receiver account, so a bank's busiest "
+    notes(slide, f"6:50 to 7:45. Cut to 5 MB, our preliminary-round generator gave almost every payment a new receiver account, so a bank's busiest "
           f"receiver got {shares[2]:.0f}% of its payments against {shares[0]:.0f}% in a Swift sample. Now each bank and customer type "
           f"has its own busiest receiver and a long tail behind it; the share is {shares[3]:.0f}%. Building the account graph showed one more "
           "rule: an account that sends usually also receives, at the same bank, and the busiest senders are the busiest receivers. "
@@ -611,9 +621,11 @@ def novel(name, key):
     return median(NOVEL[name][str(seed)][key] for seed in SEEDS if str(seed) in NOVEL[name])
 
 
+STEP = "Package with the new-pair step (SHA-256 215e7f8f)"
+
+
 def new_pairs():
     every, longer = "share_of_july_payments_on_new_pairs", "share_of_july_payments_three_or_more_banks_on_new_pairs"
-    step = "Package with the new-pair step (SHA-256 215e7f8f)"
     swift, now = (100 * novel(n, every) for n in ("Swift sample", "Submitted package"))
     whole = 100 * NOVEL["Swift file"]["all"][every]
     observed = 100 * EXPECTED["share_of_july_payments_on_a_pair_with_no_earlier_payment"]
@@ -624,42 +636,76 @@ def new_pairs():
     slide = frame("Business rule · New bank pairs",
                   f"New bank pairs: {pct(swift, 0)} of July payments in a Swift sample, {pct(now, 0)} in the package")
     names = {"Swift sample": "Swift sample", "5 MB model, no new-pair step": "Familiar pairs only",
-             step: "With a separate new-pair step", "Submitted package": "Submitted: stored pairs and one rule"}
+             STEP: "With a separate new-pair step", "Submitted package": "Submitted: stored pairs and one rule"}
     rows = [("July payments to a new pair", "All routes", "Three or more banks")]
     rows += [(shown, pct(100 * novel(name, every)), pct(100 * novel(name, longer))) for name, shown in names.items()]
-    end = table(slide, LEFT, TOP + .20, (4.1, 1.35, 1.35), rows, size=13, height=.46, bold_rows=(0, 1, 4))
+    end = table(slide, LEFT, TOP + .20, (4.1, 1.35, 1.35), rows, size=13, height=.46, bold_rows=(0, 1, 4), check=False)
     stored = 100 * fit["payments_on_stored_pairs"] / fit["payments"]
-    text(slide, LEFT, end + .25, 6.8, [
-        f"The package stores the {fit['stored_pairs']:,} pairs with two or more payments, which carry {pct(stored)} of the file's "
-        f"payments. The {fit['pairs_not_stored']:,} pairs with one payment are drawn by rule: a first bank, the country of "
-        "the last bank, then a last bank that is not a stored partner.",
-        f"In the whole file the share is {pct(whole)}: ten million payments have seen more pairs before July than one million.",
-    ], 14, gap=8, max_h=BOT - end - .25)
+    text(slide, LEFT, end + .30, 6.8, [
+        f"**{fit['stored_pairs']:,}** pairs with two or more payments **stored**: **{pct(stored)}** of payments",
+        f"**{fit['pairs_not_stored']:,}** one-payment pairs **drawn by rule**: first bank, last bank's country, a new partner"],
+         14, gap=10, max_h=BOT - end - .30)
     x = LEFT + 7.43
     text(slide, x, TOP + .20, 4.58, "Why no separate step is needed", 17, INK, True)
     july = [100 * v for v in EXPECTED["share_of_payments_in_july_by_size_of_pair"].values()]
     assert len(july) == 3 and max(july) - min(july) < .1
-    text(slide, x, TOP + .75, 4.58,
-         f"In the whole file {pct(observed, 2)} of July payments fall on a pair with no earlier payment. Days drawn "
-         f"independently of the pair give {pct(expected, 2)}, from the sizes of the pairs alone.", 15, max_h=1.4)
-    text(slide, x, TOP + 2.20, 4.58,
-         f"July holds {min(july):.1f}% to {pct(max(july))} of the payments of pairs of every size. New pairs come from the "
-         "many small pairs, not from a change in July.", 15, ACCENT, True, max_h=1.15)
     projection = OCCUPANCY["source_projections"]["July"]
-    text(slide, x, TOP + 3.50, 4.58,
-         f"On routes of three or more banks, earlier pair counts give an estimate of "
-         f"{projection['estimated_new_pairs']:,} pairs new in July, against {projection['actual_new_pairs']:,} observed.", 14, max_h=1.2)
     assert projection["test_payments_supplied"] == OCCUPANCY["source"]["all"]["payments"]
+    text(slide, x, TOP + .75, 4.58, [
+        f"A payment's day ignores its pair: **{pct(observed, 2)}** seen, **{pct(expected, 2)}** expected",
+        f"Good–Toulmin estimate: **{projection['estimated_new_pairs']:,}** new pairs, **{projection['actual_new_pairs']:,}** seen"],
+         15, gap=12, max_h=2.0)
+    text(slide, x, TOP + 2.85, 4.58,
+         f"July holds **{min(july):.1f}% to {pct(max(july))}** of pairs of every size: **no July effect**; new pairs come from the "
+         "many small pairs.", 15, ACCENT, max_h=1.3)
     footer(slide, "Table: one million payments each; medians of three seeds, the submitted package seed 2026. New pair: first and last bank "
-                  "with no earlier payment in the same file. Estimate: Good and Toulmin (1956), whole file.")
-    notes(slide, f"8:25 to 9:10. In a Swift sample of one million payments, {swift:.0f}% of July payments go to a bank pair with no "
+                  "with no earlier payment in the same file. Estimate: Good and Toulmin (1956), routes of three or more banks, whole file.")
+    notes(slide, f"7:45 to 8:25. In a Swift sample of one million payments, {swift:.0f}% of July payments go to a bank pair with no "
           f"earlier payment in the sample, on short and long routes alike. In the whole file the share is {whole:.0f}%, because ten "
           "million payments have seen more pairs before July. Our package writes one million payments, so the sample of the "
           "same size is the comparison. A generator that only reuses familiar pairs makes almost no new ones, and a separate "
-          f"new-pair step reached {100 * novel(step, every):.1f}%. The file gave a simpler answer: the day of a payment does not "
+          f"new-pair step reached {100 * novel(STEP, every):.1f}%. The file gave a simpler answer: the day of a payment does not "
           f"depend on its pair, {observed:.2f}% observed against {expected:.2f}% expected, so new pairs follow from the many pairs "
           "with one payment. The package stores every pair with two or more payments, draws the others by rule, and "
           f"reaches {now:.0f}%. The Good and Toulmin estimate shows the count of new pairs is predictable from earlier data.")
+
+
+def practice():
+    slide = frame("Real banking practice", "The file copies real message layouts and simplifies routes, rates and timing")
+    real = FACTS["real_practice"]
+    share = ROUTES["Swift file"]["bank_count"]
+    two = 100 * share["share_by_bank_count"]["2"]
+    middle = share["mean_bank_count"] - 2
+    first = 100 * real["file_first_bank_share_of_two_bank_durations"]["value"]
+    indirect = 100 * real["file_indirect_share"]["value"]
+    passing = FORMATS["Swift sample"]["IBAN accounts passing the MOD-97 check"]
+    rows = [("", "In the file", "In real banking", "Match"),
+            ("**Party text**", "Running text cut at **35**, numbered lines at **33**",
+             "MT103 fields 50K and 59: **4 × 35** characters; 50F and 59F: numbered lines of **33**", "**Matches**"),
+            ("**Exchange rate**", "**One rate** per currency and day, for every payment",
+             "Reference rates **once a working day**, for information, **not for transactions**", "**In part**"),
+            ("**Payment type**", f"The end-bank pair **fixes** the type; **{indirect:.1f}%** Indirect",
+             "The sending bank decides **per payment**; most settle **serially**", "**In part**"),
+            ("**Intermediaries**", f"**{two:.0f}%** of payments have none; **{middle:.2f}** on average", "**Just over one** on average", "**Differs**"),
+            ("**Duration**", f"The first bank explains **{first:.0f}%** of two-bank durations", "Delays mostly at the **beneficiary bank**", "**Differs**"),
+            ("**Romance scams**", "Series of **2 to 8** payments, the first small", "**9.7** payments per scam on average", "**Differs**"),
+            ("**IBAN check**", f"**{passing:.1f}%** pass MOD 97-10, as random digits", "Check digits **computed by MOD 97-10**", "**Differs**")]
+    end = grid(slide, TOP, (1.95, 4.05, 4.88, 1.25), rows, body=13, head=13, row_h=.52,
+               styles=[(False, INK), (False, INK), (False, INK), (False, ACCENT)])
+    chip(slide, LEFT, end + .20, "reading")
+    text(slide, LEFT + 1.38, end + .17, RIGHT - LEFT - 1.38,
+         "A generator built **from rules**: it copies **layouts** and draws **routes and times** more simply.", 15, ACCENT)
+    footer(slide, "Deutsche Bank (2022), MT103; ECB, euro reference rates; Nilsson et al. (2022), BIS; PMPG (2026), cover payments 4.1.1; "
+                  "UK Finance (2026); Swift (2026), IBAN Registry. Indirect share: routes of three or more banks.")
+    notes(slide, "8:25 to 9:25. How the rules compare with real banking. The layouts match: the MT103 customer fields allow four lines "
+          "of 35 characters, or numbered lines of 33, which is exactly what the file writes. The exchange rate matches in part: one "
+          "rate per currency and day is how the ECB publishes reference rates, but the ECB says not to use them for transactions, and "
+          "the file applies them to every payment. The payment type matches in part: most real payments are settled serially, and "
+          f"{indirect:.0f}% of the file's long routes are Indirect, but a real sending bank chooses for each payment, while in the "
+          f"file the bank pair fixes it. Three things differ. Real payments pass through just over one intermediary; in the file "
+          f"{two:.0f}% have none. Real delays sit mostly at the beneficiary bank; in the file the first bank explains most of the "
+          "duration. Real romance scams average 9.7 payments; the file's series have 2 to 8. And IBAN check digits are computed so "
+          "that a valid IBAN passes; the file's pass about as often as random digits.")
 
 
 def budget():
@@ -678,39 +724,35 @@ def budget():
     assert RULES["steps"][0]["name"] == "Route" and names[0] == "Routes and bank pairs" and values[0] == max(values)
     on = {e["short"] for e in RULES["entries"] if e["status"] == "on"}
     assert {"Currency follows the first bank", "Payment type from the end-bank pair", "Duration from bank times", "Stored bank pairs"} <= on
-    text(slide, x, TOP + .02, 4.5, "Kept first: the routes", 16, INK, True)
-    text(slide, x, TOP + .42, 4.5,
-         f"The generator starts each payment from its route: {pct(100 * HOME_CURRENCY['value'])} of July payments use the first "
-         "bank's home currency, the end banks set Covered or Indirect, and each bank adds its time to the duration.", 14, max_h=1.0)
     before = NETWORK["pairs_in_the_tables_it_replaces"]["pairs"]
     assert 6.5 < fit["stored_pairs"] / before < 7.5
-    text(slide, x, TOP + 1.52, 4.5,
-         f"Packed, not cut: sorted by first bank, a pair takes about {fit['bytes_of_the_network_tables'] / fit['stored_pairs']:.1f} "
-         f"bytes for its last bank, number of payments and payment type. Plain tables took "
-         f"{fit['bytes_of_the_tables_it_replaces'] / 1e6:.1f}\u00a0MB for {before:,} pairs, a seventh as many.", 14, max_h=1.0)
     mb = {k: LEFT_OUT[k] / 1e6 for k in ("three_bank_tables", "global_receiver", "receiver_activity", "two_bank_currency_tables")}
     off = RULES["summary"]["first_round_tables_off"]
-    text(slide, x, TOP + 2.62, 4.5,
-         f"Left out: {off} tables of the preliminary-round model, among them three-bank routes "
-         f"({mb['three_bank_tables']:.0f}\u00a0MB), receiver tables ({mb['global_receiver']:.0f}\u00a0MB and {mb['receiver_activity']:.0f}\u00a0MB) "
-         f"and currencies of two-bank payments ({mb['two_bank_currency_tables']:.0f}\u00a0MB).", 14, max_h=1.0)
     corridor = measure("full", "corridor", "jensen_shannon"), RECEIVERS["corridor_jensen_shannon_from_package_10"]
     banks = AFTER[2026]["counts"]
     assert abs(corridor[0] - corridor[1]) < .002 and banks["generated"]["distinct_ob"] > .99 * banks["swift_sample"]["distinct_ob"]
-    text(slide, x, TOP + 3.74, 4.5,
-         f"The cut no longer shows in the routes: the package uses {banks['generated']['distinct_ob']:,} sending banks, against "
-         f"{banks['swift_sample']['distinct_ob']:,} in a Swift sample, and country corridors are at {corridor[1]:.3f} in "
-         f"distance, against {corridor[0]:.3f} with the 761 MB model.", 14, ACCENT, True, max_h=1.2)
+    y = TOP + .02
+    for head, body in (("Routes first", "Currency, type and duration **read the route**"),
+                       ("Packed, not cut", f"**{fit['bytes_of_the_network_tables'] / fit['stored_pairs']:.1f} bytes** a pair: "
+                                           f"**{fit['stored_pairs']:,}** pairs, **seven times** as many as plain tables"),
+                       ("Left out", f"**{off}** tables, among them three-bank routes (**{mb['three_bank_tables']:.0f} MB**) "
+                                    f"and receiver rosters (**{mb['global_receiver'] + mb['receiver_activity']:.0f} MB**)")):
+        text(slide, x, y, 4.5, head, 16, INK, True)
+        y = text(slide, x, y + .36, 4.5, body, 14, max_h=.8) + .22
+    text(slide, x, y + .05, 4.5,
+         f"**{banks['generated']['distinct_ob']:,}** sending banks, sample **{banks['swift_sample']['distinct_ob']:,}**; corridors "
+         f"**{corridor[1]:.3f}**, the 761 MB model **{corridor[0]:.3f}**", 14, ACCENT, max_h=BOT - y - .05)
     footer(slide, f"Each group measured alone; together slightly under the {BUDGET['model_bytes'] / 1e6:.2f} MB model file. Orange: the routes. "
-                  "Bank counts: one million payments, seed 2026. Distances: medians of three seeds.")
-    notes(slide, "9:10 to 9:55. The design decision the size limit forced: what to keep from a preliminary-round model of 761 MB. "
+                  "Bank counts: one million payments, seed 2026. Corridor distances: medians of three seeds.")
+    notes(slide, "9:25 to 10:05. The design decision the size limit forced: what to keep from a preliminary-round model of 761 MB. "
           "We kept the routes first, because the later steps read the route: most payments use the first bank's home "
           "currency, the two end banks set Covered or Indirect, and each bank adds its time to the duration. The list of bank "
           "pairs was limited by its layout, not by the number of pairs: sorted by first bank, a pair takes under three bytes, so "
-          f"all {fit['stored_pairs']:,} pairs with two or more payments fit. We kept the text small by storing layouts and letting "
-          f"Faker write names and places. {off} tables of the preliminary-round model did not fit: whole three-bank routes, the "
-          "rosters of senders and receivers, and the currency of two-bank payments. Their rules still act on smaller tables. "
-          "With the packed pairs the package uses as many sending banks as a Swift sample.")
+          f"all {fit['stored_pairs']:,} pairs with two or more payments fit, seven times as many as plain tables held. We kept the "
+          f"text small by storing layouts and letting Faker write names and places. {off} tables of the preliminary-round model did "
+          "not fit: whole three-bank routes, the rosters of senders and receivers, and the currency of two-bank payments "
+          f"({mb['two_bank_currency_tables']:.0f} MB). Their rules still act on smaller tables. With the packed pairs the package uses "
+          "as many sending banks as a Swift sample.")
 
 
 def evaluation():
@@ -728,30 +770,28 @@ def evaluation():
     x = LEFT + 7.75
     board, first = BOARD["final_package"], BOARD["first_scored_upload"]
     text(slide, x, TOP + .02, 4.3, "Leaderboard", 16, INK, True)
-    text(slide, x, TOP + .40, 4.3,
-         f"{board['total']:.2f}, {['first', 'second', 'third'][board['place'] - 1]} of {['nine', 'ten'][board['teams'] - 9]} teams: graph {board['graph']}, "
-         f"feature distributions {board['features']}, text {board['text']}. Weights "
-         f"{BOARD['weights']['graph']}%, {BOARD['weights']['features']}% and {BOARD['weights']['text']}%.", 14, ACCENT, True, max_h=1.1)
-    text(slide, x, TOP + 1.45, 4.3,
-         f"The first scored upload, before accounts were shared between roles, had {first['total']:.2f} with graph {first['graph']}.", 13, max_h=.8)
-    text(slide, x, TOP + 2.30, 4.3, "Our checks", 16, INK, True)
+    text(slide, x, TOP + .38, 4.3, f"**{board['total']:.2f}**", 36, ACCENT)
+    text(slide, x + 1.95, TOP + .58, 2.35, f"**{ORDINAL[board['place']].capitalize()}** of {TEAMS[board['teams']]} teams", 15, INK)
+    text(slide, x, TOP + 1.18, 4.3, [
+        f"Graph **{board['graph']}** · Features **{board['features']}** · Text **{board['text']}**",
+        f"First scored upload **{first['total']:.2f}**, graph **{first['graph']}**"], 13, gap=5, max_h=.9)
+    text(slide, x, TOP + 2.25, 4.3, "Our checks", 16, INK, True)
     seven, fortytwo = family(AFTER[7], "all features"), family(AFTER[42], "all features")
-    ours = VERIFY["scores_on_our_scale"]
-    text(slide, x, TOP + 2.68, 4.3, [
-        "Each column as written: values, lengths, digits and letters of the text, and the shape of the bank graph. "
-        "Two Swift samples set the floor.",
-        f"Mean over 70 features on seeds 7 and 42: {seven:.4f} and {fortytwo:.4f}. Theil's U, 182 column pairs: mean gap "
-        f"{theil_gap(AFTER[2026]):.4f}, from {theil_gap(BEFORE):.4f}; two Swift samples {theil_floor(AFTER[2026]):.4f}.",
-        f"With the leaderboard's weights our checks give {ours['2026']:.1f}, two Swift samples {ours['two_swift_samples']:.1f}. "
-        "They missed the joined account network that moved the leaderboard's graph score."], 12, gap=5, max_h=BOT - TOP - 2.68)
+    graph_ours = FACTS["our_checks_first_scored_upload"]["graph_points"]
+    text(slide, x, TOP + 2.63, 4.3, [
+        f"Distance **{after[-1]:.3f}**; seeds 7 and 42 **{seven:.3f}** and **{fortytwo:.3f}**; floor **{floor[-1]:.3f}**",
+        f"Theil's U gap **{theil_gap(AFTER[2026]):.4f}**, from **{theil_gap(BEFORE):.4f}**",
+        f"Graph: ours **{graph_ours:.1f}**, the leaderboard's **{first['graph']}**: ours missed the **account network**"],
+         13, gap=7, max_h=BOT - TOP - 2.63)
     footer(slide, "One million payments, seed 2026. Bank codes: two Swift samples share few whole routes, so their own distance is high. "
-                  "Leaderboard: 2 December 2026, 11:19 PM.")
-    notes(slide, "9:55 to 10:55. Two scorecards. The leaderboard, with Swift's own metrics: "
+                  f"Leaderboard weights: graph {BOARD['weights']['graph']}%, features {BOARD['weights']['features']}%, text {BOARD['weights']['text']}%; 2 December 2026, 11:19 PM.")
+    notes(slide, "10:05 to 11:00. Two scorecards. The leaderboard, with Swift's own metrics: "
           f"{board['total']:.2f}, second of nine, with graph {board['graph']}, features {board['features']} and text {board['text']}. "
           "And our 70 checks over all 20 columns, with the same two measures, Jensen-Shannon distance and Theil's U: "
           f"the preliminary-round generator cut to 5 MB was at {before[-1]:.2f}, the package is at {after[-1]:.3f}, two samples of the "
-          f"file at {floor[-1]:.3f}. Our checks rated the graph at 99, the leaderboard at 88: the leaderboard measures the joined "
-          "account network, ours did not, and the upload that shared accounts between roles is the one that moved it.")
+          f"file at {floor[-1]:.3f}. Our checks rated the graph at {graph_ours:.0f}, the leaderboard at {first['graph']:.0f}: the "
+          "leaderboard measures the joined account network, ours did not, and the upload that shared accounts between roles is the "
+          "one that moved it.")
 
 
 def progression():
@@ -770,16 +810,108 @@ def progression():
     x = LEFT + 8.05
     text(slide, x, TOP + .02, 4.0, "Reading the steps", 16, INK, True)
     text(slide, x, TOP + .42, 4.0, [
-        f"Before these steps, the preliminary-round generator cut to 5 MB was at {values[0]:.3f}.",
-        f"The largest steps came from layouts and the bank network: {values[1]:.3f} to {values[2]:.3f} to {values[3]:.3f}.",
-        f"The last steps are small on our checks; the shared accounts moved the leaderboard's graph score from "
-        f"{BOARD['first_scored_upload']['graph']} to {BOARD['final_package']['graph']}."], 14, gap=8, max_h=3.2)
-    text(slide, x, TOP + 3.75, 4.0,
-         f"Left to close on our checks: {values[-1] - floor:.3f}, against {values[1] - floor:.3f} after the first step.", 14, ACCENT, True, max_h=1.0)
+        f"Largest step: **layouts**, bank count and middle banks, **{values[0]:.3f}\u00a0→\u00a0{values[1]:.3f}**",
+        f"Then **bank pairs** and account formats: **{values[1]:.3f}\u00a0→\u00a0{values[3]:.3f}**",
+        f"Last steps small here; **shared accounts** lifted the leaderboard's graph **{BOARD['first_scored_upload']['graph']}\u00a0→\u00a0"
+        f"{BOARD['final_package']['graph']}**"], 14, gap=10, max_h=3.0)
+    text(slide, x, TOP + 3.55, 4.0,
+         f"Left to close: **{values[-1] - floor:.3f}** above the floor, from **{values[1] - floor:.3f}** after the first step", 15, ACCENT, max_h=1.0)
     footer(slide, "Each step against the same cached Swift sample. Orange: the submitted package. Blue: the floor, two Swift samples of one million payments.")
-    notes(slide, "10:55 to 11:35. Every bar is one tested change, in the order we made them. The big steps came first: writing the "
+    notes(slide, "11:00 to 11:35. Every bar is one tested change, in the order we made them. The big steps came first: writing the "
           "columns in the file's layouts and storing the bank network. The later steps are small on our checks, but they matter "
           "on the leaderboard, as the account change showed.")
+
+
+def attempts():
+    slide = frame("Scores · what directed each change", "Each change started from a gap that one of the checks showed")
+    every = "share_of_july_payments_on_new_pairs"
+    familiar, step, sample, now = (100 * novel(n, every) for n in ("5 MB model, no new-pair step", STEP, "Swift sample", "Submitted package"))
+    steps = [load(ROOT / path) for _, path in FACTS["progression"]["steps"]]
+    graph = [d["mean_jensen_shannon_distance_by_family"]["graph shape"]["generated"] for d in steps[1:3]]
+    before = NETWORK["pairs_in_the_tables_it_replaces"]["pairs"]
+    fit = NETWORK["fit"]
+    top = [100 * measure("earlier", "receiver_top_one"), 100 * measure("submitted", "receiver_top_one", "reference"), 100 * RECEIVERS["receiver_top_one"]]
+    board, first = BOARD["final_package"], BOARD["first_scored_upload"]
+    graph_ours = FACTS["our_checks_first_scored_upload"]["graph_points"]
+    pairs = FACTS["bank_pair_test"]
+    usd = FACTS["exact_usd_amounts"]["eur_above_1000_sharing_an_exact_amount_that_day_percent"]
+    rows = [("What a check showed", "What we tried", "Result", "Decision"),
+            (f"Familiar pairs only: **{familiar:.1f}%** of July payments on new pairs, sample **{sample:.0f}%**",
+             "A separate **new-pair step**", f"**{step:.1f}%**; the day ignores the pair, so one-payment pairs by rule: **{now:.1f}%**",
+             "**Replaced**"),
+            (f"Only **{before:,}** bank pairs fit in plain tables", f"Pack **all {fit['stored_pairs']:,}** pairs with two or more payments",
+             f"Graph checks **{graph[0]:.3f}\u00a0→\u00a0{graph[1]:.3f}**", "**Kept**"),
+            (f"Busiest receiver: **{top[0]:.1f}%** of a bank's payments, sample **{top[1]:.1f}%**",
+             "A **busiest receiver** per bank and customer type", f"**{top[2]:.1f}%**", "**Kept**"),
+            (f"Graph: ours **{graph_ours:.1f}**, the leaderboard's **{first['graph']}**",
+             "Accounts **shared** between roles, coupled by rank", f"Leaderboard graph **{board['graph']}**, total **{board['total']:.2f}**",
+             "**Kept**"),
+            (f"One-off pairs share **{pairs['mean_stored_partners_shared']['swift']:.0f}** partners, "
+             f"**{pairs['mean_stored_partners_shared']['draw_by_weight']:.0f}** by weight",
+             "Draw them among **partners of partners**",
+             f"Clustering closer, bank degrees further: total **{pairs['our_total']['without']:.2f}\u00a0→\u00a0{pairs['our_total']['walk']:.2f}**",
+             "**Dropped**"),
+            (f"Exact USD amounts shared that day: **{usd['with_the_spread']:.1f}%**, sample **{sum(usd['swift_samples']) / 2:.1f}%**",
+             "**One rate** per currency and day", f"**{usd['one_rate_per_day']:.1f}%**", "**Kept**")]
+    end = grid(slide, TOP, (3.85, 3.25, 3.78, 1.25), rows, body=13, head=13, row_h=.58,
+               styles=[(False, INK), (False, INK), (False, INK), (False, ACCENT)])
+    text(slide, LEFT, end + .25, RIGHT - LEFT,
+         "Our graph check missed the **account network**; the leaderboard's graph score pointed to it.", 15, ACCENT)
+    footer(slide, "Graph checks: mean Jensen-Shannon distance of our 10 graph features, seed 2026. Totals on our scale, leaderboard weights. "
+                  "Exact amounts: EUR payments above USD 1,000, one million payments.")
+    notes(slide, "11:35 to 12:35. What directed each change: a check showed a gap, we tried one change, and the keep rule decided. "
+          f"New pairs: a separate step reached {step:.0f}%, but the file showed the day ignores the pair, so the step was replaced by "
+          "one-payment pairs drawn by rule. Bank pairs: packing them let every pair with two or more payments fit. Receivers: a "
+          "busiest receiver per bank and customer type. Shared accounts: our graph check said 99, the leaderboard said 88, so we "
+          "looked at what the leaderboard measures, the joined account network, and found that senders also receive. Two last tests: "
+          "one-off pairs among partners of partners brought clustering closer but bank degrees further, so we dropped it; one rate "
+          "per day made exact amounts repeat as in the file, so we kept it.")
+
+
+def remaining():
+    slide = frame("What remains", "The largest gaps left are sender text, whole routes and the cents of amounts")
+    js = AFTER[2026]["jensen_shannon_distance"]
+    picks = [("ORDERING_DETAILS, uppercase letters", "Letters of the sender details", "Sender names and addresses: letters, characters, words"),
+             ("BIC8_PATH", "Whole route (BIC8_PATH)", "Which exact routes a sample holds; two samples differ almost as much"),
+             ("USD_AMOUNT, cents", "Cents of USD_AMOUNT",
+              f"A little further with one rate per day ({FACTS['exact_usd_amounts']['cents_distance']['with_the_spread']:.4f} with the spread)"),
+             ("receiver accounts per receiving bank", "Receiver accounts per bank", "The spread of receiver accounts over banks")]
+    rows = [("Feature", "Submitted", "Floor", "What is behind it")]
+    for key, name, cause in picks:
+        rows.append((name, f"{js[key]['generated']:.3f}", f"{js[key]['two_swift_samples']:.3f}", cause))
+    end = table(slide, LEFT, TOP + .10, (3.55, 1.25, 1.0, 6.33), rows, size=12, height=.44,
+                align=(PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.LEFT))
+    by_bank = AFTER[2026]["theil_u_gap"]["ANOMALY_TYPE given ORDERING_BIC8"]
+    assert by_bank["gap"] == max(g["gap"] for g in AFTER[2026]["theil_u_gap"].values())
+    text(slide, LEFT, end + .35, RIGHT - LEFT, "Next steps", 16, INK, True)
+    text(slide, LEFT, end + .75, RIGHT - LEFT, [
+        f"**Sender text:** letters and words; leaderboard text **{BOARD['final_package']['text']}**, leading team **{BOARD['first_place']['text']}**",
+        "**Bank pairs:** a partner rule that **keeps the bank degrees**",
+        f"**Scams:** anomaly type by sending bank, the largest Theil's U gap (**{by_bank['gap']:.3f}**, samples {by_bank['gap_two_swift_samples']:.3f})",
+    ], 15, gap=8, max_h=BOT - end - .75)
+    footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
+                  "which share few whole routes.")
+    notes(slide, "12:35 to 13:20. Sender text is the largest gap we can still close, and it is where the leading team is ahead on the "
+          "leaderboard. Whole routes are mostly a matter of which exact routes a sample holds. The cents became visible when we went "
+          "back to one rate per day. Close with the three next steps, then take questions.")
+
+
+def references():
+    slide = frame("References", "Data, standards and methods")
+    text(slide, LEFT, TOP, RIGHT - LEFT, [
+        "Deutsche Bank. (2022, June). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf",
+        "European Central Bank. (2026). Euro foreign exchange reference rates. Retrieved 3 December 2026, from https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+        "Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. Biometrika, 43(1-2), 45–63. https://doi.org/10.1093/biomet/43.1-2.45",
+        "Nilsson, T., Bouther, R., Van Acoleyen, M., & Cohen, L. (2022, February 8). SWIFT gpi data indicate drivers of fast cross-border payments. Bank for International Settlements. https://www.bis.org/cpmi/publ/swift_gpi.pdf",
+        "Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248",
+        "Swift. (2026). Business Identifier Code (BIC). Retrieved 30 November 2026, from https://www.swift.com/bic",
+        "Swift. (2026, September). IBAN registry (Release 103). https://www.swift.com/sites/default/files/files/iban-registry_4.pdf",
+        "Swift. (2026, November 28). UMDAC Datathon 2026: Final round [Case study].",
+        "Swift. (2026, November 30). UMDAC Datathon 2026: Workshop 2 [Online workshop].",
+        "Swift. (2026). UMDAC Datathon 2026 fictitious payment dataset [Data set]. 10 million payments, 30 April to 31 July 2023.",
+        "UK Finance. (2026). Annual fraud report 2026. https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf",
+    ], 12.5, gap=7, max_h=BOT - TOP)
+    footer(slide, "")
 
 
 def verification():
@@ -803,57 +935,6 @@ def verification():
           "it directly. The package loads NumPy, pandas, SciPy, Unidecode, Faker and Pycountry, all in the organisers' list of 1 December.")
 
 
-def remaining():
-    slide = frame("What remains", "The largest gaps left are sender text, whole routes and the cents of amounts")
-    js = AFTER[2026]["jensen_shannon_distance"]
-    picks = [("ORDERING_DETAILS, uppercase letters", "Letters of the sender details",
-              "Names and addresses of senders: letters, characters and words per text"),
-             ("BIC8_PATH", "Whole route (BIC8_PATH)",
-              "Which exact routes a sample holds; two Swift samples differ almost as much"),
-             ("USD_AMOUNT, cents", "Cents of USD_AMOUNT",
-              f"Larger with one rate per day than with the 0.2% spread ({FACTS['exact_usd_amounts']['cents_distance']['with_the_spread']:.4f})"),
-             ("receiver accounts per receiving bank", "Receiver accounts per bank", "The spread of receiver accounts over banks")]
-    rows = [("Feature", "Submitted", "Floor", "What is behind it")]
-    for key, name, cause in picks:
-        rows.append((name, f"{js[key]['generated']:.3f}", f"{js[key]['two_swift_samples']:.3f}", cause))
-    end = table(slide, LEFT, TOP + .10, (3.55, 1.25, 1.0, 6.33), rows, size=12, height=.44,
-                align=(PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.LEFT))
-    by_bank = AFTER[2026]["theil_u_gap"]["ANOMALY_TYPE given ORDERING_BIC8"]
-    assert by_bank["gap"] == max(g["gap"] for g in AFTER[2026]["theil_u_gap"].values())
-    pairs = FACTS["bank_pair_test"]
-    text(slide, LEFT, end + .30, RIGHT - LEFT, "Next steps", 16, INK, True)
-    text(slide, LEFT, end + .70, RIGHT - LEFT, [
-        f"Sender text: letters, characters and words of ORDERING_DETAILS ({js['ORDERING_DETAILS, uppercase letters']['generated']:.3f} "
-        f"against {js['ORDERING_DETAILS, uppercase letters']['two_swift_samples']:.3f}). On the leaderboard text is {BOARD['final_package']['text']} "
-        f"against {BOARD['first_place']['text']} for the leading team.",
-        f"Bank pairs: one-off partners share {pairs['mean_stored_partners_shared']['swift']:.0f} partners on average against "
-        f"{pairs['mean_stored_partners_shared']['draw_by_weight']:.0f} by weight; a rule that keeps the bank degrees is still to find.",
-        f"Scams: the anomaly type given the sending bank, the largest Theil's U gap ({by_bank['gap']:.3f}; two Swift samples "
-        f"{by_bank['gap_two_swift_samples']:.3f}).",
-    ], 14, gap=6, max_h=BOT - end - .70)
-    footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
-                  "which share few whole routes.")
-    notes(slide, "11:35 to 12:25. Sender text is the largest gap we can still close, and it is where the leading team is ahead on the "
-          "leaderboard. Whole routes are mostly a matter of which exact routes a sample holds. The cents became visible when we went "
-          "back to one rate per day. Close with the three next steps, then take questions.")
-
-
-def references():
-    slide = frame("References", "Data, standards and methods")
-    text(slide, LEFT, TOP, RIGHT - LEFT, [
-        "Deutsche Bank. (2022, June). Payments formatting guide. https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf",
-        "Payments Market Practice Group. (2026, April). Cover payments: Market practice guideline (Version 4.1.1). Swift. https://swift.com/swift_resource/252248",
-        "Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. Biometrika, 43(1-2), 45–63. https://doi.org/10.1093/biomet/43.1-2.45",
-        "UK Finance. (2026). Annual fraud report 2026. https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf",
-        "Swift. (2026). Business Identifier Code (BIC). Retrieved 30 November 2026, from https://www.swift.com/bic",
-        "Swift. (2026, September). IBAN registry (Release 103). https://www.swift.com/sites/default/files/files/iban-registry_4.pdf",
-        "Swift. (2026, November 28). UMDAC Datathon 2026: Final round [Case study].",
-        "Swift. (2026, November 30). UMDAC Datathon 2026: Workshop 2 [Online workshop].",
-        "Swift. (2026). UMDAC Datathon 2026 fictitious payment dataset [Data set]. 10 million payments, 30 April to 31 July 2023.",
-    ], 14, gap=12, max_h=BOT - TOP)
-    footer(slide, "")
-
-
 def rule_map():
     slide = frame("Backup · Rule map of the submitted package", "What each of the 13 steps applies, and what is not in the package")
     rows = [("Step", "In the package", "Not in the package")]
@@ -867,13 +948,14 @@ def rule_map():
                         for e in here if e["status"] == "off")
         rows.append((f"{step['step']}  {step['name']}", on, off or " "))
     table(slide, LEFT, TOP - .08, (1.70, 7.15, 3.28), rows, size=8, height=.25,
-          align=(PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT))
+          align=(PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT), check=False)
     footer(slide, "Megabytes: size of the table in the 761 MB preliminary-round model. Replaced: another table in the model takes its place. Tested, left out: final-round rules the tests did not keep.")
     notes(slide, "Backup for questions. Every step in the order the code runs, with what acts in the package and which "
           "preliminary-round tables are not in the 5 MB model. Final-round versions tested and left out include romance victims fitted "
           "on the whole file and a 0.2% exchange-rate spread; the package uses one rate per currency and day.")
 
 
-TALK = [opening, changed, method, payment, codes, party_text, routing, romance, receivers, new_pairs, budget, evaluation, progression, remaining, references]
+TALK = [opening, changed, method, payment, codes, party_text, routing, romance, receivers, new_pairs, practice, budget,
+        evaluation, progression, attempts, remaining, references]
 BACKUP = [rule_map, verification]
 SLIDES = TALK + BACKUP

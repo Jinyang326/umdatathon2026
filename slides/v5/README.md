@@ -158,3 +158,9 @@ Slide 2 lists the rules each of six generator steps applies and slide 13 (backup
 - The rule register of package 10 with the s13, s14 and s15 changes entered by hand (`package_rules.json`, note inside).
 - New slides: what building the generator changed (02), method (03), distance step by step (13). Routing and romance slides
   carry a "differs from reality" line (PMPG, 2026; UK Finance, 2026). The design slide joins closely related field entries on one line.
+- Shorter slide text for speaking: short phrases with the key words and numbers in bold, detail in the speaker notes; table cells
+  take the same `**bold**` markup and are checked for fit. Slide 02 has a column for the kind of change (corrected, replaced,
+  answered, answered in part). New slides: real banking practice (11), from `final_facts.json` → `real_practice` (Deutsche Bank,
+  ECB, BIS, PMPG, UK Finance, Swift IBAN Registry), which takes over the "differs from reality" lines of routing and romance; and
+  what directed each change (15), from the leaderboard, our checks and the bank-pair and exchange-rate tests. Notes run 0:00 to 13:20.
+  `dashboard/v5/link_urls.py` now also reads the addresses in `finale.py`.
