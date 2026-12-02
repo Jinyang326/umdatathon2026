@@ -312,6 +312,7 @@ class PartyText:
             weights = np.asarray(group["weights"], dtype=np.float64)
             self.t3_groups[key] = (layouts, np.cumsum(weights / weights.sum()).tolist())
         self.sender_t3_mix = table.get("sender_t3_mix")
+        self.sender_rank_layouts = table.get("sender_rank_layouts", {})
         self.masks = list(table["masks"])
         mask_weights = np.asarray(table["mask_weights"], dtype=np.float64)
         self.mask_cdf = np.cumsum(mask_weights / mask_weights.sum()).tolist()
@@ -432,7 +433,8 @@ class PartyText:
             self.country_names[country] = name
         return name
 
-    def render(self, role, business, countries, accounts, account_tokens, account_hash, record_hash, banks=None):
+    def render(self, role, business, countries, accounts, account_tokens, account_hash, record_hash, banks=None,
+               sender_slots=None):
         """Return DETAILS and TOKENS for one side of a batch.
 
         account_hash fixes what belongs to the account (names, address); record_hash varies the receiver's layout
@@ -481,10 +483,18 @@ class PartyText:
         swift_v4_text = self.swift_v4_text
         ow_bank_code_share = self.ow_bank_code_share
 
+        rank_layouts = self.sender_rank_layouts if use_iban_groups and banks is not None and sender_slots is not None else {}
+        slots = sender_slots.tolist() if rank_layouts else None
         for row in range(count):
             biz = bool(business[row])
             gkey = (biz, bool(is_iban[row])) if use_iban_groups else biz
             row_choice = choice[row]
+            fitted_lengths = {}
+            if rank_layouts and gkey == (True, False):
+                fitted = rank_layouts.get(banks[row])
+                slot = slots[row]
+                if fitted is not None and 0 <= slot < len(fitted) and fitted[slot] is not None:
+                    row_choice, fitted_lengths = fitted[slot]
             prefix, base_lines = group_lines[gkey][row_choice]
             country, key, state = countries[row], stable[row], varying[row] | 1
             pool = self.pool(country, key >> 40)
@@ -629,8 +639,14 @@ class PartyText:
                                 values = pool[kind]
                                 piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
                                 size_tag = "business_core" if (swift_v4_text and kind == "business_core") else tag
-                                sized = self.sized(role, biz, size_tag, pool, kind, values,
-                                                   ((key * STABLE[kind]) & MASK64) >> 17, country=country) if has_piece_lengths else None
+                                bits = ((key * STABLE[kind]) & MASK64) >> 17
+                                target = fitted_lengths.get(tag) if not is_t3 else None
+                                if target is not None:
+                                    options = self.by_length(pool, kind, values)[target]
+                                    sized = options[(bits >> 7) % len(options)]
+                                else:
+                                    sized = self.sized(role, biz, size_tag, pool, kind, values, bits,
+                                                       country=country) if has_piece_lengths else None
                                 if sized is None and size_tag != tag:
                                     sized = self.sized(role, biz, tag, pool, kind, values,
                                                        ((key * STABLE[kind]) & MASK64) >> 17, country=country)

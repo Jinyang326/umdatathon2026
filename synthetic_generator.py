@@ -1031,7 +1031,10 @@ class PaymentGenerator:
                 details, party_tokens = self.party_text.render(
                     role, business, sc if side == 's' else rc, accounts, text_fields[side+'account_token'],
                     mix64(ids + np.uint64(self.seed + 77003 + role)), mix64(np.asarray(record_tags, dtype=np.uint64) + np.uint64(self.seed + 91019 + role)),
-                    banks=out['ob' if side == 's' else 'bb'].to_numpy())
+                    banks=out['ob' if side == 's' else 'bb'].to_numpy(),
+                    sender_slots=(ids & np.uint64((1 << 31) - 1)
+                                  if role == 0 and self.party_text.sender_rank_layouts and 'sender_structure' in m
+                                  and 'sender_activity' not in m and 'global_sender' not in m else None))
                 text_fields[side+'details'] = details; text_fields[side+'tokens'] = party_tokens
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
         return out.assign(**text_fields)

@@ -1,11 +1,11 @@
 # Business-rule map of the submitted package
 
-What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `a0f45e99`, 4,744,539 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
+What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `637c556a`, 4,756,098 bytes, 16 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
 
 ## Summary
 
 - **20 of the 21 numbered rules act in the package.** Replaced: R022.
-- **36 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
+- **37 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
 - **13 first-round tables are off**: they did not fit in 5 MB. In the package: 4. Replaced: 4.
 - **2 entries run on smaller tables** than in the first round.
 
@@ -35,7 +35,7 @@ flowchart TB
     S10["10 · Anomalies<br/>6 in the package, 4 off"]
     S11["11 · Receiver's country<br/>1 in the package, 2 off"]
     S12["12 · Route fields<br/>4 in the package"]
-    S13["13 · Party details<br/>17 in the package, 1 off"]
+    S13["13 · Party details<br/>18 in the package, 1 off"]
     S9 --> S10 --> S11 --> S12 --> S13
   end
   G0 --> G1
@@ -217,6 +217,7 @@ Sets: bank codes, accounts, names and addresses as the file writes them.
 |  | Senders of banks in Arab countries carry Arabic-script names, and company names come from the full pool | Final round | before July, by a teammate | In the package | `party_text.swift_v5_locales`, `party_text.full_company_pool`; calls `render` |
 |  | Words between two pieces of party text take the length and kind of the pieces beside them | Final round | before July, 18 groups, by a teammate (fit record in the model) | In the package | `party_text.other_words_ctx_lengths`; calls `render` |
 |  | TOKENS mark a line break wherever a cut splits two characters that are not spaces; sender layouts follow the customer type and whether the account is an IBAN; countries are written with Swift's own names | Final round | before July, by a teammate (fit record in the model) | In the package | `party_text.exact_line_breaks`, `party_text.swift_v5_text`; calls `render` |
+|  | Frequent business senders with non-IBAN accounts use layouts and piece lengths fitted by sending bank and account activity rank | Final round | before July, 380 account ranks across 57 banks | In the package | `party_text.sender_rank_layouts`; calls `render` |
 |  | Text layouts of the first round | First-round table | before July | Replaced: the layouts counted in the file replace them | `v7_text` |
 |  | Long city layouts | First-round table | before July | Off: table left out of the 5 MB model (0.4 MB in the first-round model) | `city_layout_fit`, `long_city_counts` |
 

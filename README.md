@@ -55,11 +55,11 @@ brackets). The handbook itself is not stored in this repository.
 
 | Deliverable | File | State on 2 December 2026 |
 |---|---|---|
-| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 9 (the teammate's s10, built on package 8), SHA-256 beginning `a0f45e99`, 4,744,539 of 5,000,000 bytes; 93.80, 93.79, 93.75 on our scale. Verified in the judging image with Unidecode added: [results note](reviews/final_generator_teammate_s10_20261202.md), [record](outputs/final_round_20261202/package_9/verification.json). Five uploads failed on 2 December 2026 (package 7 and its fixes, then package 8); no upload has scored yet. Upload deadline: 4 December 2026, 12am (finalists' briefing, section 5). |
-| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from package 9: 62 entries on, 10 replaced, 15 off. |
+| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | Package 10 (S11), SHA-256 beginning `637c556a`, 4,756,098 of 5,000,000 bytes. Local scores on seeds 2026, 7 and 42 are 93.81, 93.79, 93.77. [Results](reviews/final_generator_s11_20261202.md) · [Verification](outputs/final_round_20261202/package_10/verification.json). Upload deadline per the finalists' briefing is 4 December 2026 at midnight MYT. |
+| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from Package 10 with 63 active entries, 10 replaced and 15 off. |
 | Pitch, 15 minutes | [14 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [12-slide copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_12.pdf) | Rebuilt on package 7 on 1 December 2026; every number is read from the records of that package ([sources by slide](slides/v5/README.md)). |
 | Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
-| How to rebuild | [GENERATION.md](GENERATION.md) | Fit scripts and the build chain up to package 7. |
+| How to rebuild | [GENERATION.md](GENERATION.md) | Early build chain and fit scripts. See the [submission README](submission/README.md#rebuild) for the S11 build. |
 
 The preliminary-round PDFs are listed under [Competition Deliverables](#competition-deliverables).
 
@@ -85,7 +85,7 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (package 9, SHA-256 beginning `a0f45e99`, since 2 December 2026; it replaces package 8 and package 7, whose uploads failed).
+  (Package 10, SHA-256 beginning `637c556a`, since 2 December 2026).
   Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
@@ -141,11 +141,8 @@ no bank holidays in the file (H1); the share of payments in another currency ris
 to 11.9% with five or more (P1, passed); information known before a new pair's first payment ranks Covered pairs better but
 finds no exact rule (P2, not passed); account replacement victims with an ordinary payment look drawn in proportion to their
 payments, but with every labelled payment the business result fails narrowly, and CEO victims are not explained (P4). The generator receiver repair (P5) raises a bank's busiest receiver from 10.1% to 12.4% of its July
-payments (file 17.0%) but makes four receiver-country comparisons worse by up to 0.45 points, so it is not adopted;
-a second version (P5b) gives 12.2% with those comparisons worse by up to 1.09 points, and a third (receiver history, run by
-Codex) 14.9% to 15.0% with them worse by up to 2.04 points. A Codex review of `bb46dde` corrected four wordings in version 5,
-and a Codex audit of `a0171ca` ten more points ([reviews/final_round_audit_20261129.md](reviews/final_round_audit_20261129.md));
-all are applied.
+payments (file 17.0%) but makes four receiver-country comparisons worse by up to 0.45 points, so it is not adopted.
+A second version (P5b) gives 12.2% and worsens those comparisons by up to 1.09 points. The receiver-history version gives 14.9% to 15.0% and worsens them by up to 2.04 points. Reviews of `bb46dde` and `a0171ca` corrected 14 points in version 5. [Audit](reviews/final_round_audit_20261129.md)
 Generator version 10 stays the reference (table below).
 
 The [recovery follow-up](reviews/recovery_followup_20261129.md) estimates 95,956 new July bank pairs and

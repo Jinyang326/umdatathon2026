@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "a0f45e998958702620c26251660d0cdd1e623ea41f3a8c617e7813775b269658",
-    "uncompressed_bytes": 4744539,
+    "sha256": "637c556a0688c1b6584535493b9e9169c69b5d37febb425f107e25920ce1cceb",
+    "uncompressed_bytes": 4756098,
     "files": 16
   },
   "traced_rows": 50000,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 4,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 4,
-    "final_round_additions_on": 36,
-    "final_round_additions": 43,
+    "final_round_additions_on": 37,
+    "final_round_additions": 44,
     "reduced": 2,
     "unreached": 0
   },
@@ -1619,6 +1619,22 @@
         "party_text.py:render"
       ],
       "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Frequent business senders with non-IBAN accounts use layouts and piece lengths fitted by sending bank and account activity rank",
+      "short": "Business sender text by bank and account rank",
+      "tables": [
+        "party_text.sender_rank_layouts"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, 380 account ranks across 57 banks",
       "rule": "",
       "status": "on",
       "evidence": {}

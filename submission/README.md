@@ -1,33 +1,18 @@
 # Final-round submission package
 
-`PEARSEN_generator.zip` is the generator the team uploads to the leaderboard.
-
 | | |
 |---|---|
-| SHA-256 | `a0f45e998958702620c26251660d0cdd1e623ea41f3a8c617e7813775b269658` |
-| Size | 4,744,539 bytes uncompressed, against a limit of 5 MB (2,223,769 bytes as a ZIP) |
-| Files | 16, all in the root of the ZIP |
-| Built | 2 December 2026 by a teammate from package 8; its Python files are the files of this repository |
-| Output | 1,000,000 rows, 20 columns; SHA-256 beginning `4999f1e0` (seed 2026) |
-| Run time | 56 to 73 seconds in the judging image with Unidecode added, network off; peak memory 824 MB |
-| Records equal to a Swift record | 0 of 10,000,000, on seeds 2026, 7 and 42 |
+| Package | Package 10 (S11) |
+| SHA-256 | `637c556a0688c1b6584535493b9e9169c69b5d37febb425f107e25920ce1cceb` |
+| Size | 4,756,098 bytes uncompressed, 2,226,760 bytes compressed |
+| Files | 16, all in the ZIP root |
+| Output | 1,000,000 rows, 20 columns |
+| Local Linux run | 82 seconds through the default entry point |
+| Exact Swift record matches | Zero on all three seeds |
 
-Package 9 is the teammate's s10, built on package 8. Our scale: 93.80, 93.79, 93.75 on seeds 2026, 7 and 42
-(package 8: 93.74, 93.74, 93.70; two Swift samples 94.32). What it adds: line breaks marked as the file marks them,
-sender layouts by account type, Swift's own country names, the receiver's country by customer type, new cut points
-for round amounts, and romance victims at their own banks in their home currency.
+S11 fits text layouts and piece lengths by bank and activity rank for frequent business senders with non-IBAN accounts. Local scores on seeds 2026, 7 and 42 are 93.81, 93.79, 93.77. The worker error for the failed S9 upload remains unknown in the team's release record.
 
-No upload has scored yet. Five uploads of 2 December 2026 failed (6:55, 7:08, 7:27 and 7:51 AM: package 7 and its
-fixes; 1:18 PM: package 8); the page gives no reason, and the organisers have been asked for the error. This ZIP
-keeps every fix made after those uploads: durations written as whole seconds, every file stored rw-r--r--,
-`output.csv` with normal permissions, `main.py` puts its own folder on `sys.path`, and names are spelled with
-AnyAscii when Unidecode is missing.
-[Results note](../reviews/final_generator_teammate_s10_20261202.md), [package 8](../reviews/final_generator_teammate_s9_20261202.md),
-[package 7](../reviews/final_generator_package_7_20261201.md),
-[verification record](../outputs/final_round_20261202/package_9/verification.json).
-What each generator step applies: [PACKAGE_RULE_MAP.md](../PACKAGE_RULE_MAP.md).
-`tests/test_submission_package.py` fails if this ZIP differs from the record or from the code in the repository;
-`tests/test_package_rules.py` runs 30,000 rows from the ZIP and checks the rules in its output.
+[Results](../reviews/final_generator_s11_20261202.md) · [Verification](../outputs/final_round_20261202/package_10/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
 
 ## Keep this repository private
 
@@ -40,7 +25,7 @@ history before the repository is opened to anyone outside the team.
 | File | Purpose |
 |---|---|
 | `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it; `main` is the same function |
-| `model.pkl` | Every fitted table (4,302,958 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
+| `model.pkl` | Every fitted table (4,454,293 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
 | `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue (not called since package 2; it still gives the weight of each bank) |
@@ -58,42 +43,7 @@ history before the repository is opened to anyone outside the team.
 
 ## Libraries it loads
 
-When it runs, the package imports NumPy, pandas, SciPy, Unidecode, Faker and Pycountry. All six are in the
-organisers' library list of 1 December 2026 (Unidecode 1.4.0 was added to it that day; AnyAscii stays in the list
-and is no longer imported); the runs have no network. DuckDB is not in that image: the package imports it only inside the functions that
-fit the tables from the Swift file, and a run calls none of them. Geopandas and Polars are not used.
-
-| Machine | Libraries | Seconds | Output |
-|---|---|---|---|
-| Judging image (Python 3.13.18, NumPy 2.5.5, pandas 3.1.1, Faker 40.63.0, Unidecode 1.4.0) | versions of the organisers' list | 52 | SHA-256 beginning `fc43095c` |
-| Linux x86-64 (NumPy 2.5.3, pandas 3.0.5, Faker 40.63.0, Unidecode 1.4.0) | | 98 (seed 2026) | the same bytes on seeds 2026, 7 and 42 |
-
-For an earlier package (`7a9fa966`), an older Faker release (40.54.0) changed the party text of 827 of one million payments and
-nothing else. Record: [environments.json](../outputs/final_round_20261201/submitted/environments.json), made with
-[`scripts/package_run_report.py`](../scripts/package_run_report.py).
-
-## Code a run calls
-
-Of the 230,707 bytes of Python in the ZIP, 143,792 (62%) sit in functions that a run of
-`__main__()` never calls. Most of that code fits the tables from the Swift file and checks output against it;
-the rest draws from first-round tables that are not in the 5 MB model.
-
-| File | Bytes | Bytes in functions never called |
-|---|---:|---:|
-| `additive_fidelity.py` | 10,793 | 9,854 |
-| `endpoint_novelty.py` | 4,207 | 0 |
-| `generation_refinements.py` | 23,636 | 12,432 |
-| `main.py` | 3,053 | 0 |
-| `notebook_support.py` | 25,579 | 23,732 |
-| `party_city_fidelity.py` | 6,918 | 6,438 |
-| `party_text.py` | 13,752 | 0 |
-| `payment_fidelity.py` | 20,036 | 14,364 |
-| `romance_first_payment.py` | 1,360 | 986 |
-| `route_refinements.py` | 9,370 | 8,007 |
-| `synthetic_generator.py` | 87,285 | 49,433 |
-| `three_bank_routes.py` | 5,635 | 5,360 |
-| `two_bank_currency.py` | 4,207 | 3,960 |
-| `weekly_targets_and_scam_routes.py` | 14,876 | 9,226 |
+The runtime uses NumPy, pandas, SciPy, Faker, Pycountry and either Unidecode or AnyAscii. It runs offline. DuckDB is used to fit the layout table.
 
 ## Run it as the judges do
 
@@ -102,11 +52,15 @@ unzip PEARSEN_generator.zip -d run && cd run
 python -c "import main; main.__main__()"   # writes output.csv in the same folder
 ```
 
-At the second workshop the organisers said the entry point is the usual pattern of calling a Python file. The
-package gives the same `output.csv` when it is run as `python main.py` from any folder, through `main.__main__()`
-and through `main.main()`; all three were run in the judging image.
+The verified default entry point is `python main.py`. It writes `output.csv` beside the script and also exposes `main()` and `__main__()`.
 
 ## Rebuild
 
-The commands are in [GENERATION.md](../GENERATION.md). A rebuild from the same model and code gives the same
-`output.csv`; the ZIP's own SHA-256 changes with the build time stored in it.
+Extract `model.pkl` from the Package 9 ZIP at commit `60c41ba` as `s10.pkl`. Then run these commands on the local Swift Parquet file.
+
+```bash
+python scripts/fit_sender_rank_shapes.py swift.parquet s10.pkl s11.pkl
+python scripts/build_final_zip.py s11.pkl PEARSEN_generator.zip
+```
+
+Repeating the build reproduced the release ZIP byte for byte.

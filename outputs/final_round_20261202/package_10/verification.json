@@ -1,0 +1,44 @@
+{
+  "package": "submission/PEARSEN_generator.zip",
+  "zip_sha256": "637c556a0688c1b6584535493b9e9169c69b5d37febb425f107e25920ce1cceb",
+  "uncompressed_bytes": 4756098,
+  "zip_bytes": 2226760,
+  "files": 16,
+  "limit_bytes": 5000000,
+  "previous": "S10 at 60c41ba (package 9)",
+  "fit": {
+    "cutoff_utc": "2023-07-01T00:00:00Z",
+    "banks": 57,
+    "sender_account_ranks": 380
+  },
+  "rows": 1000000,
+  "columns": 20,
+  "output_sha256": {
+    "2026": "36c358eeba14ef7f32446b5797859b21b12230108cb96aff8ad8a4510580ee63",
+    "7": "418722338962c5c5d0c8e4327b743792c2c6ad8f1b7ffdf4f534fb1911d2aabe",
+    "42": "d2b5be2c4beba745c0a35d0f4de90572f7da729a3c067b737cde21b0057de299"
+  },
+  "generation_seconds": {
+    "2026": 60.8,
+    "7": 61.8,
+    "42": 87.5
+  },
+  "default_entry_point": {
+    "method": "python main.py from a different directory after root extraction, as jovyan",
+    "image": "pearsen-scipy:verification-unidecode",
+    "network": "none",
+    "cpus": 2,
+    "memory_gib": 2,
+    "seconds": 82,
+    "other_user_csv_read": true,
+    "all_column_types_match_swift": true
+  },
+  "source_records_compared": 10000000,
+  "source_record_overlaps": {
+    "2026": 0,
+    "7": 0,
+    "42": 0
+  },
+  "unit_tests_passed": 111,
+  "results": "reviews/final_generator_s11_20261202.md"
+}
