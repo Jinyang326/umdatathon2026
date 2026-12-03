@@ -386,8 +386,16 @@
    "source": "preliminary deck, slide 12 (19 November 2026)"
   },
   "file_indirect_share": {
-   "value": 0.877,
-   "source": "preliminary deck, slide 7: always Indirect gives 87.7% correct on routes of three or more banks"
+   "value": 0.8869,
+   "indirect": 3260758,
+   "covered": 415962,
+   "payments": 3676720,
+   "july": {
+    "indirect": 945507,
+    "covered": 120192
+   },
+   "source": "whole Swift file, payments with PARTICIPANT_COUNT of three or more, counted on 3 December 2026",
+   "note": "replaces 0.877, which was the accuracy of 'always Indirect' on a test set of the preliminary deck (slide 7), not the file's share"
   }
  },
  "our_scale_totals": {
@@ -422,5 +430,13 @@
    "7": 93.895,
    "42": 93.873
   }
+ },
+ "payment_type_pairs": {
+  "pairs_with_a_payment_on_three_or_more_banks": 618954,
+  "pairs_with_two_or_more_such_payments": 322631,
+  "pairs_with_both_types": 0,
+  "payments_on_three_or_more_banks": 3676720,
+  "payments_on_pairs_with_two_or_more": 3380397,
+  "source": "whole Swift file; pair of the first and last bank of BIC8_PATH, payments with PARTICIPANT_COUNT of three or more; counted on 3 December 2026"
  }
 }

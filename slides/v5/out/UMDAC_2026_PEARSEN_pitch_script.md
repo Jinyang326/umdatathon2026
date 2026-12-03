@@ -37,7 +37,7 @@ If asked:
 
 - Duration: real delays sit mostly at the beneficiary bank; in the file the first bank explains most of the duration.
 - Romance scams: real ones average 9.7 payments; the file's series have 2 to 8.
-- Payment type: 88% of the file's long routes are Indirect, and most real payments also settle serially.
+- Payment type: 89% of the file's long routes are Indirect, and most real payments also settle serially.
 
 ## Jinyang: slides 4 to 11
 

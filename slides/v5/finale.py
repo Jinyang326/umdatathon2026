@@ -386,7 +386,13 @@ def payment():
               ("Words placed by their neighbours", "Line breaks, IBAN layouts, Swift country names", "Words, line breaks and country names as in the file"),
               ("Sender text by account rank", "Text punctuation and numbers", "Sender text by rank, punctuation, numbers"),
               ("Names by language and whole words", "Fitted lengths written exactly", "Names by language, whole words, exact lengths"),
-              ("Names by language, whole words, exact lengths", "Long company keywords", "Names by language, whole words, exact lengths")]
+              ("Names by language, whole words, exact lengths", "Long company keywords", "Names by language, whole words, exact lengths"),
+              ("Names by language, whole words, exact lengths", "Piece lengths from the file", "Names by language, whole words, file lengths"),
+              ("IBAN body with the bank's digits", "_FAKE_ prefix and zero-padded digits", "IBAN body, _FAKE_ prefix, zero-padded digits"),
+              ("First digit of receiver numbers", "Account numbers in the country's range", "Account numbers: country range, first digit"),
+              ("Account numbers: country range, first digit", "Short account formats as written", "Account numbers: range, first digit, short formats"),
+              ("Party text in the Swift layout", "Party written as its bank code", "Party text in the Swift layout, or the bank code"),
+              ("Senders by bank: fitted count", "One-time senders", "Senders by bank: fitted count, one-time senders")]
     for items in listed:
         for keep, drop, label in merges:
             k = [i for i, e in enumerate(items) if e["short"] == keep]
@@ -396,10 +402,12 @@ def payment():
                 items[k[0]] = dict(items[k[0]], short=label)
                 del items[d[0]]
     assert [e["short"] for items in listed for e in items if e["status"] == "replaced"] == ["Weekly totals near round targets"]
-    most = max(len(items) for items in listed)
-    gap, step_h = .30, (.168 if most <= 10 else .152 if most <= 11 else .140 if most <= 12 else .122 if most <= 14 else .114)
-    size = 11 if most <= 12 else 10
-    heights = [.46 + step_h * max(len(items) for items in listed[r * 3:r * 3 + 3]) for r in (0, 1)]
+    rows = [max(len(items) for items in listed[r * 3:r * 3 + 3]) for r in (0, 1)]
+    # The line pitch comes from the room the two rows have; the text must clear it (a line of 10 points needs 10.4).
+    gap, step_h = .30, min(.168, (BOT + .03 - TOP - 2 * .46 - .20 - .62) / sum(rows))
+    size = 11 if step_h * 72 >= 11.9 else 10
+    if step_h * 72 < size * 1.04: PROBLEMS.append(f"payment slide: lines of {size} points on a pitch of {step_h * 72:.1f}")
+    heights = [.46 + step_h * n for n in rows]
     rows_y = (TOP, TOP + heights[0] + .10)
     width = (RIGHT - LEFT - 2 * gap) / 3
     for i, block in enumerate(RULES["blocks"]):
@@ -554,9 +562,11 @@ def routing():
     assert test["errors"] == 0 and test["value"] == 1.0 and test["excluded"] == cohort["payments_on_new_pairs"]
     fit = NETWORK["fit"]
     assert fit["pairs_with_both_payment_types_on_three_or_more_banks"] == 0
+    PAIRS = FACTS["payment_type_pairs"]
+    assert PAIRS["pairs_with_both_types"] == 0 and PAIRS["pairs_with_a_payment_on_three_or_more_banks"] == fit["pairs_with_a_payment_on_three_or_more_banks"]
     text(slide, x, TOP + .50, 4.91, [
         f"On a known pair, **all {known:,}** July payments get the right type",
-        f"**None** of {fit['pairs_with_a_payment_on_three_or_more_banks']:,} pairs in the file has **both types**",
+        f"**None** of the {PAIRS['pairs_with_two_or_more_such_payments']:,} pairs with two or more payments on three or more banks has **both types**",
         "A pair with no stored type takes the first bank's **Covered share**"], 15, gap=10, max_h=2.6)
     chip(slide, x, 4.42, "reading")
     text(slide, x, 4.82, 4.91, "A **standing arrangement** between correspondent banks saves choosing a method for each payment.", 15, ACCENT)
@@ -825,7 +835,7 @@ def evaluation():
     seven, fortytwo = family(AFTER[7], "all features"), family(AFTER[42], "all features")
     graph_ours = FACTS["our_checks_first_scored_upload"]["graph_points"]
     text(slide, x, TOP + 2.63, 4.3, [
-        f"Distance **{after[-1]:.3f}**; seeds 7 and 42 **{seven:.3f}** and **{fortytwo:.3f}**; floor **{floor[-1]:.3f}**",
+        f"Distance **{after[-1]:.4f}**; seeds 7 and 42 **{seven:.4f}** and **{fortytwo:.4f}**; floor **{floor[-1]:.4f}**",
         f"Theil's U gap **{theil_gap(AFTER[2026]):.4f}**, from **{theil_gap(BEFORE):.4f}**",
         f"Graph: ours **{graph_ours:.1f}**, the leaderboard's **{first['graph']}**: ours missed the **account network**"],
          13, gap=7, max_h=BOT - TOP - 2.63)
@@ -871,7 +881,8 @@ def progression():
         f"Small here, large on the leaderboard: **shared accounts** lifted its graph **{BOARD['first_scored_upload']['graph']}\u00a0to\u00a0"
         f"{SECOND['graph']}**"], 14, gap=10, max_h=3.0)
     text(slide, x, TOP + 3.55, 4.0,
-         f"Left to close: **{values[-1] - floor:.3f}** above the floor, from **{values[1] - floor:.3f}** after the first step", 15, ACCENT, max_h=1.0)
+         f"Left to close: **{values[-1] - floor:.4f}** above the floor ({values[-1]:.4f} against {floor:.4f}), from **{values[1] - floor:.3f}** "
+         "after the first step", 15, ACCENT, max_h=1.0)
     footer(slide, "Each step against the same cached Swift sample. Orange: the submitted package. Blue: the floor, two Swift samples of one million payments.")
     notes(slide, f"We made {len(shown)} tested changes. The big steps came first: the file's layouts, then the "
           "stored bank network. The later steps are small, but one of them, shared accounts, raised the leaderboard's "
