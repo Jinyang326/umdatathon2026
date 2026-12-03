@@ -55,11 +55,11 @@ brackets). The handbook itself is not stored in this repository.
 
 | Deliverable | File | State on 3 December 2026 |
 |---|---|---|
-| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | s20, the third and final upload, SHA-256 beginning `bd803117`, 4,988,396 of 5,000,000 bytes. Local scores on seeds 2026, 7 and 42 are 93.92, 93.90, 93.87 (s19: the same to two decimals, +0.0001 to +0.0007; s15: 93.87, 93.85, 93.83). Not scored yet; the second upload, s15, scored **95.94**, fifth on the board of 3 December (6:10 PM), 0.57 behind TEMPEH GEPREK (96.51). [Results](reviews/final_generator_s20_20261203.md) · [Verification](outputs/final_round_20261203/s20/verification.json). Upload deadline per the finalists' briefing is 4 December 2026 at midnight MYT. |
-| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from s20: 20 of 21 numbered rules act, one replaced; 47 of 56 final-round additions act. |
-| Pitch: 10 minutes of talk, 5 minutes of questions | [Script by speaker](slides/v5/out/UMDAC_2026_PEARSEN_pitch_script.md), [19 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [17-slide talk copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf) | Rebuilt on s20 on 3 December 2026; every number is read from the records of s20 and the earlier packages ([sources by slide](slides/v5/README.md)). The leaderboard numbers are those of the second upload until s20 is scored. |
-| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md), [first scored upload](reviews/final_generator_s11_20261202.md), [second scored upload, s15](reviews/final_generator_s15_20261203.md), s16 ([card](reviews/final_generator_s16_card_20261203.md), [results](reviews/final_generator_s16_results_20261203.md)), s17 ([card](reviews/final_generator_s17_card_20261203.md), [results](reviews/final_generator_s17_results_20261203.md)), [s18](reviews/final_generator_s18_20261203.md), [s19](reviews/final_generator_s19_20261203.md), [s20](reviews/final_generator_s20_20261203.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
-| How to rebuild | [GENERATION.md](GENERATION.md) | Early build chain and fit scripts. See the [submission README](submission/README.md#rebuild) for the s20 package. |
+| Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | s21, the third and final upload, scored **96.05** on the leaderboard on 3 December 2026 (second upload, s15: 95.94; first scored upload: 95.83). SHA-256 beginning `c11f11ed`, 4,950,690 of 5,000,000 bytes. Scores on our own scale, seeds 2026, 7 and 42: 93.93, 93.91, 93.89 (s20: 93.92, 93.90, 93.87; s15: 93.87, 93.85, 93.83). [Results](reviews/final_generator_s21_20261203.md) · [Verification](outputs/final_round_20261203/s21/verification.json). |
+| What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from s21: 20 of 21 numbered rules act, one replaced; 53 of 62 final-round additions act. |
+| Pitch: 10 minutes of talk, 5 minutes of questions | [Script by speaker](slides/v5/out/UMDAC_2026_PEARSEN_pitch_script.md), [slides](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [copy without speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf) | Cover, 16 numbered slides, thank-you slide, references. Rebuilt on s21 on 3 December 2026; every number is read from the records of s21 and the earlier packages ([sources by slide](slides/v5/README.md)). Submitted as `PEARSEN.pdf`. |
+| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md), [first scored upload](reviews/final_generator_s11_20261202.md), [second scored upload, s15](reviews/final_generator_s15_20261203.md), s16 ([card](reviews/final_generator_s16_card_20261203.md), [results](reviews/final_generator_s16_results_20261203.md)), s17 ([card](reviews/final_generator_s17_card_20261203.md), [results](reviews/final_generator_s17_results_20261203.md)), [s18](reviews/final_generator_s18_20261203.md), [s19](reviews/final_generator_s19_20261203.md), [s20](reviews/final_generator_s20_20261203.md), [s21](reviews/final_generator_s21_20261203.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
+| How to rebuild | [GENERATION.md](GENERATION.md) | Early build chain and fit scripts. See the [submission README](submission/README.md#rebuild) for the s21 package. |
 
 The preliminary-round PDFs are listed under [Competition Deliverables](#competition-deliverables).
 
@@ -85,7 +85,7 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   prefix and party text did not follow the file. The [aligned package](reviews/final_generator_alignment_results_20261130.md)
   is at 0.1043 on three seeds, with no record equal to a Swift record and 43 seconds in the judging image. Since
   30 November 2026 it is the team's submission package, [`submission/PEARSEN_generator.zip`](submission/README.md)
-  (s20, SHA-256 beginning `bd803117`, since 3 December 2026).
+  (s21, SHA-256 beginning `c11f11ed`, since 3 December 2026).
   Its `main.py`
   answers to `python main.py`, `main.__main__()` and `main.main()` with the same output. On 1 December the
   [targeted changes](reviews/final_generator_targeted_changes_results_20261201.md) added the IBAN body, one
@@ -160,7 +160,9 @@ The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf) gives th
 
 ## Remaining Gaps to Close
 
-### Generator: what s20 does not yet match
+### Generator: what the package does not yet match
+
+The uploaded package is s21: 93.93, 93.91 and 93.89 on our scale on seeds 2026, 7 and 42, and 96.05 on the leaderboard. The figures of this section were measured on s20, the package before it; s21 closes the IBAN check digits and brings the account network closer, and the other gaps stand ([s21 review](reviews/final_generator_s21_20261203.md)).
 
 On our 100-point scale s20 stands at 93.92 (seeds 2026, 7 and 42: 93.92, 93.90, 93.87). Two samples of the Swift
 file compared with each other score 94.32, so 0.40 points are still open on seed 2026. Earlier packages on seed 2026:
@@ -193,8 +195,9 @@ Not part of those points:
   is 35% of the sender gap and 57% of the receiver gap; post-code length by country is 25% of the sender gap. One
   cause is found: Faker's list of Indian cities has no name of 14 to 21 characters, so cities of 14 to 17 characters
   are written with 13 (cities of 13 characters are 0.003% of receiver tokens in the file and 0.074% in s20).
-- **IBAN check digits.** In the file the two check digits of an IBAN equal its last six digits modulo 97. s20 draws
-  them evenly from 00 to 96 without that link (0.64% of its IBAN accounts agree).
+- **IBAN check digits (closed in s21).** In the file the two check digits of an IBAN equal its last six digits modulo 97,
+  in all 10,847,666 IBAN places. s20 drew them evenly from 00 to 96 (0.64% of its sender IBAN places agreed); s21 writes
+  them from the serial, one number per account, and all 1,085,343 IBAN places of its seed 2026 output agree.
 - **A sender's reference line** is on every payment of a sender or on none in the file. The package has it come and
   go; the fix is built and switched off because the digits of the sender text moved away
   ([s20 review](reviews/final_generator_s20_20261203.md)).
@@ -206,7 +209,9 @@ the two uploads was in text (98.01 to 98.48); on the leaderboard it was in graph
 both send and receive (212 in the first upload, 77,614 in the second, 75,397 in a Swift sample), which our ten graph
 checks do not measure. Our total rejects changes that make a check worse; it does not predict the leaderboard score.
 
-Records: [s20](outputs/final_round_20261203/s20/), [review](reviews/final_generator_s20_20261203.md).
+Third upload, s21: 96.05; its three group scores are not recorded here.
+
+Records: [s21](outputs/final_round_20261203/s21/), [review](reviews/final_generator_s21_20261203.md); [s20](outputs/final_round_20261203/s20/), [review](reviews/final_generator_s20_20261203.md).
 
 ### Analysis: what the final-round work answered, and what is still open
 
@@ -361,7 +366,7 @@ generator, pitch and open gaps are under [Final Round](#final-round) and
 - **Reconstruction.** `final_rules_rebuild.ipynb` re-creates every feature group from its rules and scores
   it on July; `amounts_rebuild_test.ipynb` does the same for the amount rules. Both use
   `notebook_support.py`. See [RECONSTRUCTION.md](RECONSTRUCTION.md).
-- **Generator.** The final-round package is s20 (see [Final Round](#final-round)). Version 10 is the standalone
+- **Generator.** The final-round package is s21 (see [Final Round](#final-round)). Version 10 is the standalone
   generator of the preliminary round (761 MB): it writes all 21 columns from a model fitted
   on the payments before July, with NumPy draws and Faker placeholder names and addresses. Three files of
   10,000,000 payments (seeds 2026, 7 and 42) pass all 26 structural checks, and 39 of 44 distribution

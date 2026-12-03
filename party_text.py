@@ -32,17 +32,38 @@ POOL = 1200
 MASK64 = (1 << 64) - 1
 DIGITS, LETTERS = "0123456789", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SHORT_COMPANY_KEYWORDS = (
-    "SA", "AG", "NV", "BV", "AB", "AS", "OY", "SE", "CO", "LLP", "LTD", "INC", "PLC", "LLC",
-    "SRL", "SPA", "SAS", "GMBH", "SARL", "CORP", "SL", "KG", "LP", "PC", "GROUP", "TRUST",
-    "HOLDING", "LIMITED", "COMPANY", "PARTNERS",
+    "CO", "SA", "AG", "NV", "BV", "AB", "AS", "OY", "SE", "LP", "PC",
+    "INC", "LTD", "LLC", "PLC", "LLP", "SRL", "SPA", "SAS",
+    "CORP", "SONS", "S.A.", "S.L.", "C.V.", "GMBH", "SARL",
+    "GROUP", "TRUST", "HOUSE", "CORP.", "FIGLI",
+    "GLOBAL", "STUDIO", "AGENCY", "S.A.S.", "S.R.L.", "D.O.O.",
+    "LIMITED", "HOLDING", "COMPANY", "PARTNER", "SYSTEMS", "VENTURE", "TRADING", "CAPITAL",
+    "HOLDINGS", "PARTNERS", "SERVICES", "ADVISORY", "S.A.R.L.",
+    "LOGISTICS", "SOLUTIONS", "FINANCIAL", "MARKETING", "RESOURCES",
+    "ENTERPRISE", "ASSOCIATES", "INDUSTRIES", "CONSULTING", "PROPERTIES", "INVESTMENT",
+    "CORPORATION", "DEVELOPMENT", "INVESTMENTS", "ENTERPRISES", "ENGINEERING",
+    "INCORPORATED", "TECHNOLOGIES", "CONSTRUCTION", "DISTRIBUTION",
+    "INTERNATIONAL", "MANUFACTURING", "ENTERTAINMENT", "COMMUNICATION",
+    "TRANSPORTATION", "COMMUNICATIONS", "INFRASTRUCTURE", "PHARMACEUTICAL",
+    "PHARMACEUTICALS",
+    "HOLDINGS LIMITED", "SERVICES LIMITED", "SOLUTIONS LIMITED",
+    "ENTERPRISES LIMITED", "INVESTMENTS LIMITED", "TECHNOLOGIES LIMITED",
+    "INTERNATIONAL LIMITED", "COMMUNICATIONS LIMITED", "INFRASTRUCTURE HOLDINGS",
 )
+TWO_CHAR_TOKENS = ("CA", "NY", "TX", "FL", "WA", "ON", "QC", "NW", "SW", "NE", "SE", "ST", "RD", "AV")
+BUSINESS_LOCALE_OVERRIDE = {
+    "UA": ("ru_RU", "ru_RU", "uk_UA"),
+    "IL": ("en_US",),
+    "IN": ("en_US",),
+}
 # Countries without a Faker locale of their own; the rest fall back to British English.
 NEAREST = {"HK": "zh_CN", "MO": "zh_CN", "SG": "id_ID", "MY": "id_ID", "EC": "es_CO", "PE": "es_CO", "BO": "es_CO", "PY": "es_AR",
            "UY": "es_AR", "ET": "sw", "TZ": "sw", "KE": "en_KE", "UG": "en_GB", "MW": "en_GB", "IM": "en_GB", "JE": "en_GB",
-           "GG": "en_GB", "ZA": "zu_ZA", "KW": "ar_SA", "QA": "ar_SA", "OM": "ar_SA", "IQ": "ar_AA", "LB": "ar_AA", "MA": "fr_DZ",
-           "TN": "fr_DZ", "KZ": "ru_RU", "BY": "ru_RU", "MD": "ro_RO", "RS": "sr_BA", "ME": "sr_BA", "MC": "fr_FR", "LI": "de_LI"}
-PREFERRED = {"IN": ("hi_IN",), "CH": ("de_CH", "fr_CH", "it_CH"), "BE": ("nl_BE", "fr_BE"), "CA": ("en_CA", "fr_CA"), "DK": ("da_DK",),
-             "LU": ("de_LU",), "IE": ("en_IE",), "NG": ("en_NG",), "PH": ("en_PH",), "TH": ("th_TH",), "BD": ("bn_BD",), "DZ": ("ar_DZ", "fr_DZ"),
+           "GG": "en_GB", "ZA": "en_GB", "KW": "ar_SA", "QA": "ar_SA", "OM": "ar_SA", "IQ": "ar_AA", "LB": "ar_AA", "MA": "fr_DZ",
+           "TN": "fr_DZ", "KZ": "ru_RU", "BY": "ru_RU", "MD": "ro_RO", "RS": "sr_BA", "ME": "sr_BA", "MC": "fr_FR", "LI": "de_CH",
+           "MQ": "fr_FR", "GP": "fr_FR", "RE": "fr_FR", "GF": "fr_FR", "PF": "fr_FR", "PM": "fr_FR", "YT": "fr_FR", "BQ": "nl_NL"}
+PREFERRED = {"IN": ("hi_IN", "ta_IN", "en_IN"), "CH": ("de_CH", "fr_CH", "it_CH"), "BE": ("nl_BE", "fr_BE"), "CA": ("en_CA", "fr_CA"), "DK": ("da_DK",),
+             "LU": ("de_DE", "fr_FR"), "IE": ("en_IE",), "NG": ("en_NG",), "PH": ("en_PH",), "TH": ("th_TH",), "BD": ("bn_BD",), "DZ": ("ar_DZ", "fr_DZ"),
              "BA": ("bs_BA",)}
 SWIFT_V5_LOCALES = {
     "AE": ("ar_DZ",), "BH": ("ar_DZ",), "EG": ("ar_DZ",), "JO": ("ar_DZ",),
@@ -51,7 +72,9 @@ SWIFT_V5_LOCALES = {
     "PS": ("ar_DZ",), "SD": ("ar_DZ", "en_GB"), "SS": ("ar_DZ", "en_GB"),
     "DZ": ("ar_DZ", "fr_DZ"),
     "CH": ("de_CH", "fr_CH", "it_IT"),
-    "LU": ("de_LU", "fr_FR"),
+    "LU": ("de_DE", "fr_FR"),
+    "LI": ("de_CH", "de_AT"),
+    "ZA": ("en_GB",),
     "ET": ("sw",),
     "KP": ("ko_KR",),
     "CY": ("el_GR",), "AL": ("el_GR",),
@@ -62,12 +85,14 @@ SWIFT_V5_LOCALES = {
     "LB": ("fr_FR",), "KH": ("fr_FR",), "BF": ("fr_FR",), "BI": ("fr_FR",),
     "BJ": ("fr_FR",), "HT": ("fr_FR",), "CM": ("fr_FR",), "MG": ("fr_FR",),
     "SN": ("fr_FR",), "LA": ("fr_FR",), "RW": ("fr_FR",), "CI": ("fr_FR",),
-    "GN": ("fr_FR",), "NC": ("fr_FR",), "WF": ("fr_FR",),
+    "GN": ("fr_FR",), "NC": ("fr_FR",), "WF": ("fr_FR",), "MC": ("fr_FR",),
+    "MQ": ("fr_FR",), "GP": ("fr_FR",), "RE": ("fr_FR",), "GF": ("fr_FR",),
+    "PF": ("fr_FR",), "PM": ("fr_FR",), "YT": ("fr_FR",),
     "MZ": ("pt_PT",), "AO": ("pt_PT",), "CV": ("pt_PT",), "GW": ("pt_PT",),
     "KG": ("ru_RU",), "MN": ("ru_RU",), "TM": ("ru_RU",),
     "UZ": ("uk_UA",), "TJ": ("ru_RU", "fa_IR"), "AF": ("fa_IR",),
-    "SX": ("nl_NL",),
-    "IN": ("hi_IN", "en_IN"),
+    "SX": ("nl_NL",), "BQ": ("nl_NL",),
+    "IN": ("hi_IN", "ta_IN", "en_IN"),
 }
 SWIFT_V7_LOCALES = {
     **SWIFT_V5_LOCALES,
@@ -371,11 +396,28 @@ def _load_mask_map(raw):
     return out
 
 
+def _is_numbered_layout(prefix, lines):
+    if any(num == "1/" for num, _ in lines):
+        return True
+    if (lines and not lines[0][0] and len(lines[0][1]) == 1
+        and not isinstance(lines[0][1][0], str) and lines[0][1][0][0] == "other_words"
+        and any(num in ("2/", "3/") for num, _ in lines[1:])):
+        return True
+    if (prefix == "N" and lines and not lines[0][0] and len(lines[0][1]) >= 2
+        and not isinstance(lines[0][1][0], str) and lines[0][1][0][0] == "other_words"):
+        st1 = lines[0][1][1]
+        if isinstance(st1, str) and st1.startswith("1/"):
+            return True
+        if not isinstance(st1, str) and st1[0] == "other_words" and any(num in ("2/", "3/") for num, _ in lines[1:]):
+            return True
+    return False
+
+
 class PartyText:
     def __init__(self, table, seed):
         self.seed = int(seed)
         codes = table["codes"]
-        self.groups, self._group_lines, self.t3_prob = {}, {}, {}
+        self.groups, self._group_lines, self.t3_prob, self._group_split = {}, {}, {}, {}
         for key, group in table["groups"].items():
             layouts = [compile_layout(blob, codes) for blob in group["layouts"].split(b"\x00")]
             weights = np.asarray(group["weights"], dtype=np.float64)
@@ -385,6 +427,12 @@ class PartyText:
                 (prefix, [(num, st, _adj_street_mask(st)) for num, st in lines])
                 for prefix, lines in layouts
             ]
+            is_num = np.array([_is_numbered_layout(pfx, lines) for pfx, lines in layouts], dtype=bool)
+            num_idx = np.flatnonzero(is_num)
+            pln_idx = np.flatnonzero(~is_num)
+            num_cdf = np.cumsum(weights[num_idx] / weights[num_idx].sum()).tolist() if len(num_idx) and weights[num_idx].sum() > 0 else None
+            pln_cdf = np.cumsum(weights[pln_idx] / weights[pln_idx].sum()).tolist() if len(pln_idx) and weights[pln_idx].sum() > 0 else None
+            self._group_split[key] = (num_idx.tolist(), num_cdf, pln_idx.tolist(), pln_cdf)
             if "t3_prob" in group:
                 raw_prob = np.asarray(group["t3_prob"], dtype=np.float64)
                 if np.issubdtype(np.asarray(group["t3_prob"]).dtype, np.integer):
@@ -392,6 +440,15 @@ class PartyText:
                 self.t3_prob[key] = raw_prob
             else:
                 self.t3_prob[key] = None
+        cnp = table.get("country_numbered_prob")
+        if cnp is not None:
+            self.cnp_index = {c: i for i, c in enumerate(cnp["countries"])}
+            self.cnp_probs = np.asarray(cnp["probs"], dtype=np.uint16)
+            self.cnp_recv_use_rc = bool(cnp.get("recv_use_rc", True))
+        else:
+            self.cnp_index = None
+            self.cnp_probs = None
+            self.cnp_recv_use_rc = True
         self.t3_groups = {}
         for key, group in table.get("t3_groups", {}).items():
             layouts = [
@@ -504,13 +561,20 @@ class PartyText:
                     for value in sorted(set(values)):
                         if value:
                             groups.setdefault(len(value), []).append(value)
+                    first_words = {}
                     fallback = {}
                     for value in values:
                         parts = value.split()
+                        if len(parts) >= 2:
+                            c1 = parts[0]
+                            if c1 and c1.count("<<") == c1.count(">>"):
+                                first_words.setdefault(len(c1), set()).add(c1)
                         for k in range(1, min(len(parts), 7)):
                             cand = " ".join(parts[:k])
                             if cand and not cand.endswith(",") and cand.count("<<") == cand.count(">>"):
                                 fallback.setdefault(len(cand), set()).add(cand)
+                    for n, cands in first_words.items():
+                        groups[n] = sorted(set(groups.get(n, ())) | cands)
                     for n, cands in fallback.items():
                         if len(groups.get(n, ())) < 4:
                             existing = set(groups.get(n, ()))
@@ -528,6 +592,7 @@ class PartyText:
                             for k in (1, 2, 3):
                                 if len(parts) > k:
                                     expanded.append(" ".join(parts[:k]))
+                        expanded.extend(TWO_CHAR_TOKENS)
                     for value in sorted(set(expanded)):
                         if value:
                             groups.setdefault(len(value), []).append(value)
@@ -677,14 +742,7 @@ class PartyText:
         options = self.by_length(pool, name, values)[int(lengths[bits & (len(lengths) - 1)])]
         return options[(bits >> 7) % len(options)]
 
-    def pool(self, country, key):
-        locales = self.country_locales.get(country)
-        if locales is None:
-            loc_map = SWIFT_V7_LOCALES if self.swift_v7_pools else SWIFT_V5_LOCALES
-            locales = self.country_locales[country] = (
-                (loc_map.get(country) or locales_for(country)) if self.swift_v5_locales else locales_for(country)
-            )
-        locale = locales[key % len(locales)]
+    def _locale_pool(self, locale):
         pool = self.pools.get(locale)
         if pool is None:
             pool = self.pools[locale] = build_pool(
@@ -695,6 +753,21 @@ class PartyText:
                 swift_v7_pools=self.swift_v7_pools,
             )
         return pool
+
+    def pool(self, country, key):
+        locales = self.country_locales.get(country)
+        if locales is None:
+            loc_map = SWIFT_V7_LOCALES if self.swift_v7_pools else SWIFT_V5_LOCALES
+            locales = self.country_locales[country] = (
+                (loc_map.get(country) or locales_for(country)) if self.swift_v5_locales else locales_for(country)
+            )
+        return self._locale_pool(locales[key % len(locales)])
+
+    def biz_pool(self, country, key, default_pool):
+        override = BUSINESS_LOCALE_OVERRIDE.get(country) if self.swift_v5_locales else None
+        if override is None:
+            return default_pool
+        return self._locale_pool(override[key % len(override)])
 
     def country_name(self, country):
         name = self.country_names.get(country)
@@ -749,9 +822,16 @@ class PartyText:
         if use_iban_groups:
             group_lines = {(flag, ib): self._group_lines[(role, flag, ib)] for flag in (False, True) for ib in (False, True)}
             t3_probs = {(flag, ib): self.t3_prob.get((role, flag, ib)) for flag in (False, True) for ib in (False, True)}
+            group_splits = {(flag, ib): self._group_split[(role, flag, ib)] for flag in (False, True) for ib in (False, True)}
+            is_iban_all = is_iban
         else:
             group_lines = {flag: self._group_lines[(role, flag)] for flag in (False, True)}
             t3_probs = {flag: self.t3_prob.get((role, flag)) for flag in (False, True)}
+            group_splits = {flag: self._group_split[(role, flag)] for flag in (False, True)}
+            is_iban_all = np.fromiter(("<iban:" in tok for tok in account_tokens), dtype=bool, count=count) if self.cnp_index is not None else None
+        cnp_index = self.cnp_index
+        cnp_probs = self.cnp_probs
+        cnp_recv_use_rc = self.cnp_recv_use_rc
         t3_groups = {flag: self.t3_groups.get((role, flag)) for flag in (False, True)}
         sender_mix = self.sender_t3_mix
         global_plain_wrap = self.global_plain_wrap
@@ -802,9 +882,24 @@ class PartyText:
                     if bank_dist is not None:
                         b_idxs, b_cdf = bank_dist
                         row_choice = int(b_idxs[min(bisect_right(b_cdf, float(uniform[row])), len(b_idxs) - 1)])
+            elif role == 0 and not matched_whale and cnp_index is not None:
+                cnp_cc = countries[row]
+                ci = cnp_index.get(cnp_cc)
+                if ci is not None:
+                    num_idxs, num_cdf, pln_idxs, pln_cdf = group_splits[gkey]
+                    if num_cdf is not None and pln_cdf is not None:
+                        p_num = float(cnp_probs[role, int(biz), int(is_iban_all[row]), ci]) / 65535.0
+                        vh = varying[row]
+                        u_num = (((vh * 0xD1B54A32D192ED03) & MASK64) >> 11) / float(1 << 53)
+                        u_sub = float(uniform[row])
+                        if u_num < p_num:
+                            row_choice = num_idxs[min(bisect_right(num_cdf, u_sub), len(num_idxs) - 1)]
+                        else:
+                            row_choice = pln_idxs[min(bisect_right(pln_cdf, u_sub), len(pln_idxs) - 1)]
             prefix, base_lines = group_lines[gkey][row_choice]
             country, key, state = countries[row], stable[row], varying[row] | 1
             pool = self.pool(country, key >> 40)
+            bpool = self.biz_pool(country, key >> 40, pool)
             text_lines, token_lines = [], []
             if prefix != "N":
                 body, token = accounts[row][6:], account_tokens[row]
@@ -945,6 +1040,22 @@ class PartyText:
                     merged_ow_prefix = f"<other_words:{len(body) + 2}>"
                 elif (
                     prefix == "N"
+                    and line_entries
+                    and not line_entries[0][0]
+                    and len(line_entries[0][1]) == 2
+                    and not isinstance(line_entries[0][1][0], str)
+                    and line_entries[0][1][0][0] == "other_words"
+                    and not isinstance(line_entries[0][1][1], str)
+                    and line_entries[0][1][1][0] == "other_words"
+                    and any(e[0] in ("2/", "3/") for e in line_entries[1:])
+                ):
+                    body = accounts[row][6:]
+                    text_lines.append("/" + body)
+                    new_st0 = [line_entries[0][1][1]]
+                    line_entries[0] = ("", new_st0, 0, line_entries[0][3])
+                    merged_ow_prefix = f"<other_words:{len(body) + 2}>"
+                elif (
+                    prefix == "N"
                     and banks is not None
                     and len(line_entries) == 2
                     and not line_entries[0][0]
@@ -1031,7 +1142,8 @@ class PartyText:
                                     piece += DIGITS[(d >> 30) % 10] if ch == "9" else LETTERS[(d >> 30) % 26] if ch == "A" else ch
                                 tags += f"<post_code:{country}:{len(piece)}>"
                             else:
-                                values = pool[kind]
+                                cur_pool = bpool if kind in ("business", "business_core", "company_keyword") else pool
+                                values = cur_pool[kind]
                                 piece = values[(((key * STABLE[kind]) & MASK64) >> 40) % len(values)]
                                 size_tag = "business_core" if (swift_v4_text and kind == "business_core") else tag
                                 bits = ((key * STABLE[kind]) & MASK64) >> 17
@@ -1040,25 +1152,25 @@ class PartyText:
                                     sp4 = shape4_overrides.get(tag) if shape4_overrides else None
                                     sp = shape_overrides.get(tag) if shape_overrides else None
                                     if sp4 is not None:
-                                        options = self.by_length_shaped4(pool, kind, values, target, *sp4)
+                                        options = self.by_length_shaped4(cur_pool, kind, values, target, *sp4)
                                     elif sp is not None:
-                                        options = self.by_length_shaped(pool, kind, values, target, sp[0], sp[1])
+                                        options = self.by_length_shaped(cur_pool, kind, values, target, sp[0], sp[1])
                                     elif space_overrides and tag in space_overrides:
-                                        options = self.by_length_spaced(pool, kind, values, target, space_overrides[tag])
+                                        options = self.by_length_spaced(cur_pool, kind, values, target, space_overrides[tag])
                                     else:
-                                        options = self.by_length(pool, kind, values)[target]
+                                        options = self.by_length(cur_pool, kind, values)[target]
                                     sized = options[(bits >> 7) % len(options)]
                                 else:
-                                    sized = self.sized(role, biz, size_tag, pool, kind, values, bits,
+                                    sized = self.sized(role, biz, size_tag, cur_pool, kind, values, bits,
                                                        country=country) if has_piece_lengths else None
                                 if sized is None and size_tag != tag:
-                                    sized = self.sized(role, biz, tag, pool, kind, values,
+                                    sized = self.sized(role, biz, tag, cur_pool, kind, values,
                                                        ((key * STABLE[kind]) & MASK64) >> 17, country=country)
                                 if sized is not None:
                                     piece = sized
                                 elif role == 0 and kind in ("business", "business_core"):
                                     target = BUSINESS_LENGTH_QUANTILES[(key >> 30) & 127]
-                                    options = pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
+                                    options = cur_pool["core_by_length" if kind == "business_core" else "business_by_length"][target]
                                     replacement = options[(key >> 16) % len(options)]
                                     if replacement != piece:
                                         replacements.append((len(spans), begin, len(tags), piece, replacement,
@@ -1088,17 +1200,18 @@ class PartyText:
 
                                 def _default_sized_ref():
                                     default_src = ("name" if not biz else "business") if first else "street"
-                                    values = pool[default_src]
+                                    src_pool = bpool if default_src == "business" else pool
+                                    values = src_pool[default_src]
                                     if ow_override is not None and not is_t3:
-                                        cached = "other_words:" + default_src in pool.get("_by_length", {})
+                                        cached = "other_words:" + default_src in src_pool.get("_by_length", {})
                                         words_too = values if cached else values + [word for value in values for word in value.split()]
-                                        opts = self.by_length(pool, "other_words:" + default_src, words_too)[ow_override]
+                                        opts = self.by_length(src_pool, "other_words:" + default_src, words_too)[ow_override]
                                         return opts[(ow_bits >> 7) % len(opts)]
                                     ref = values[(ow_seed >> 40) % len(values)]
                                     if has_piece_lengths:
-                                        cached = "other_words:" + default_src in pool.get("_by_length", {})
+                                        cached = "other_words:" + default_src in src_pool.get("_by_length", {})
                                         words_too = values if cached else values + [word for value in values for word in value.split()]
-                                        sized_cand = self.sized(role, biz, "other_words", pool, "other_words:" + default_src, words_too,
+                                        sized_cand = self.sized(role, biz, "other_words", src_pool, "other_words:" + default_src, words_too,
                                                                 ow_bits, country=country)
                                         if sized_cand is not None:
                                             return sized_cand
@@ -1114,8 +1227,9 @@ class PartyText:
                                     target_total = min(ow_override, 35) if (ow_override is not None and not is_t3) else min(len(_default_sized_ref()), 35)
                                     if target_total >= 4:
                                         name_src = "business" if biz else "name"
-                                        vals = pool[name_src]
-                                        opts = self.by_length(pool, "other_words:" + name_src, vals)[target_total - 2]
+                                        src_pool = bpool if name_src == "business" else pool
+                                        vals = src_pool[name_src]
+                                        opts = self.by_length(src_pool, "other_words:" + name_src, vals)[target_total - 2]
                                         piece = "1/" + opts[(ow_seed >> 7) % len(opts)]
                                         tags += f"<other_words:{len(piece)}>"
                                     else:
@@ -1217,6 +1331,8 @@ class PartyText:
                                     elif is_t3:
                                         m_list, m_cdf = masks_by_rb_ctx.get((role, biz, "t3_extra")) or masks_by_ctx.get("t3_extra", (masks, mask_cdf))
                                     elif (adj_mask >> step_idx) & 1:
+                                        if role == 1 and not is_t3:
+                                            draw = (((key * 0x85EBCA77C2B2AE63 + step_idx * 0x9E3779B97F4A7C15) & MASK64) >> 20)
                                         m_list, m_cdf = (
                                             adj_by_rb_cc.get((role, biz, country))
                                             or adj_by_rb_cc.get((role, country))
@@ -1333,7 +1449,7 @@ class PartyText:
                         if self.exact_line_breaks:
                             marks = "".join(
                                 f"<line_break:{cut}>"
-                                for cut in range(WRAP, len(body), WRAP)
+                                for cut in range(WRAP, min(len(body), 140), WRAP)
                                 if body[cut - 1] not in (" ", "\n") and body[cut] not in (" ", "\n")
                             )
                         else:

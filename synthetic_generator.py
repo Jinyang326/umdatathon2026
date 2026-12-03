@@ -432,8 +432,9 @@ class PaymentGenerator:
             from bank_network import BankNetwork
             self.bank_network=BankNetwork(model,seed);model=self.bank_network.model
         self.m=model;self.seed=seed;self.rows=rows;self.rng=np.random.default_rng(seed);self.sender_rng=np.random.default_rng(seed+88001);self.recv_rng=np.random.default_rng(seed+88002)
+        self.row_rid_overrides=None
         self.route_schedule = self.bank_network.draw_route_indices(rows, self.rng) if self.bank_network is not None else None
-        self.start=model['source_start'];self.end=1690848000  # 1 August 2023 UTC, experiment calendar.
+        self.start=model['source_start'];self.end=int(model.get('source_end',1690848000))  # exact end of calendar window.
         self.days=np.arange(self.start//86400,(self.end-1)//86400+1)
         daymass=model['weekday'][(self.days+3)%7].copy()
         daymass[0]*=(86400-self.start%86400)/86400
@@ -519,11 +520,16 @@ class PaymentGenerator:
         self.codes=np.array([letters((i+seed*997)%(26**4))+c+'S0' for i,c in enumerate(self.country)],dtype=object)
         if 'bank_codes' in model:
             # Final round: the leaderboard compares bank codes with the Swift file, so the package carries its bank list.
-            if len(model['bank_codes']) != model['nb']: raise ValueError('bank_codes must name every bank')
-            self.codes = np.asarray(model['bank_codes'], dtype=object)
+            bc_raw = model['bank_codes']
+            if isinstance(bc_raw, (bytes, bytearray)):
+                bc_list = [bc_raw[i:i+8].decode('ascii') for i in range(0, len(bc_raw), 8)]
+            else:
+                bc_list = bc_raw
+            if len(bc_list) != model['nb']: raise ValueError('bank_codes must name every bank')
+            self.codes = np.asarray(bc_list, dtype=object)
         self.by_country=RaggedAlias({i:(np.flatnonzero(model['bank_country']==i),np.ones(np.sum(model['bank_country']==i))) for i in range(len(model['countries']))},([0],[1]))
         self.by_country_side = None
-        if model.get('bank_popularity') and 'endpoint_p' in model:
+        if model.get('bank_popularity') and 'endpoint_p' in model and 'missing_customer_bank_weights' not in model:
             # Final package: when the named bank differs from the bank on the route, it is drawn by how busy each
             # bank of that country is on that side, not with equal chance (which named too many small banks).
             from endpoint_novelty import bank_mass
@@ -576,15 +582,27 @@ class PaymentGenerator:
             from payment_fidelity import word_pools
             self.word_pools=word_pools(self)
         npool=max(32,round(rows*1200/10_000_000))
-        self.pool_bank=self.rng.choice(model['first_values'],npool,p=model['first_p'])
+        fp64 = np.asarray(model['first_p'], dtype=np.float64); fp64 = fp64 / fp64.sum()
+        self.pool_bank=self.rng.choice(model['first_values'],npool,p=fp64)
         self.pool_type=self.rng.random(npool)<.75
         self.pool_birth=np.linspace(self.start,self.end-1,npool).astype(np.int64)
         if 'scam_activity' in model:
             finite=int(np.max(model['scam_activity'].sampler.values))+1
             capacity=finite+max(1000,int(rows*.003))
             meta=model['scam_metadata'];draw=self.rng.choice(len(meta['p']),capacity,p=meta['p'])
-            self.pool_bank=meta['bank'][draw];self.pool_type=meta['business'][draw]
+            self.pool_bank=meta['bank'][draw]
+            p_biz_pool = float(np.sum(meta['p'][meta['business']]))
+            srng_t = np.random.default_rng(self.seed + 511223)
+            # Keep exact s20 pool_bank / pool_residence while stratifying pool_type across the top active scam pools
+            n_strat = min(capacity, 200)
+            pt = meta['business'][draw].copy()
+            k_biz = int(round(n_strat * p_biz_pool))
+            top_t = np.zeros(n_strat, dtype=bool); top_t[:k_biz] = True
+            srng_t.shuffle(top_t)
+            pt[:n_strat] = top_t
+            self.pool_type = pt
             self.pool_residence=meta['residence'][draw];self.pool_tail_next=finite
+        self.acct_assigner = ({}, {}, {}, {}, {})
         self.core_rb_top = None
         self.core_rb_rem = None
         self.ro_p_rB = None
@@ -1078,6 +1096,12 @@ class PaymentGenerator:
         if 'weekday_hours' in m:
             from additive_fidelity import clock_hours
             hour=clock_hours(m,dy,hour_country,hour,record_tags,self.seed)
+        if 'last_day_hour_p' in m:
+            last_mask = (dy == self.days[-1])
+            if np.any(last_mask):
+                hour = hour.copy()
+                ld_rng = np.random.default_rng(self.seed + 551007 + int(offset))
+                hour[last_mask] = ld_rng.choice(24, int(last_mask.sum()), p=m['last_day_hour_p'])
         # A compact hour table stores uint16, but 19:00 already exceeds 65,535 seconds.
         es = dy * 86400 + hour.astype(np.int64) * 3600 + rng.integers(0, 3600, n)
         es=np.clip(es,self.start,self.end-1).astype(np.int64)
@@ -1221,7 +1245,19 @@ class PaymentGenerator:
                 dur[ordinary]=supported_duration(m,path[ordinary],pc[ordinary],dur[ordinary],record_tags[ordinary],self.seed)
             elif 'v7_duration' in m:
                 rows=np.arange(n) if m.get('calibrate_labelled_durations') else ordinary
-                dur[rows]=calibrate_duration(dur[rows],pc[rows],m['v7_duration'])
+                dur[rows]=calibrate_duration(dur[rows],pc[rows],m['v7_duration'],record_tags[rows],self.seed)
+                if 'scam_duration_quantiles' in m:
+                    for skind, qv in m['scam_duration_quantiles'].items():
+                        s_idx = np.flatnonzero(label == skind)
+                        if len(s_idx):
+                            key_sd = (sid[s_idx] ^ (rid[s_idx] * np.uint64(2654435761))) if skind == 'ROMANCE_SCAM' else record_tags[s_idx]
+                            u_sd = ((mix64(key_sd + np.uint64(self.seed + 441131)) >> np.uint64(11)).astype(np.float64)) / float(1 << 53)
+                            pos_f = u_sd * (len(qv) - 1)
+                            lo_i = np.floor(pos_f).astype(np.int64)
+                            hi_i = np.minimum(lo_i + 1, len(qv) - 1)
+                            frac = pos_f - lo_i
+                            val = qv[lo_i] + frac * (qv[hi_i] - qv[lo_i])
+                            dur[s_idx] = np.maximum(1, np.floor(val + ((mix64(key_sd + np.uint64(self.seed + 441137)) >> np.uint64(11)).astype(np.float64) / float(1 << 53)))).astype(np.int64)
             if 'v7_amount_offset' in m:
                 amt[ordinary]=reprice_ordinary(self,frame,es,cur,sb,rb,ob,record_tags,ordinary,amount_seed)
         elif len(changed):
@@ -1296,6 +1332,15 @@ class PaymentGenerator:
         if 'affiliation_fit' in m:
             from receiver_affiliations import add_second_observations
             extra_multibank=add_second_observations(self,rid,ri,receiver_format_bank,bb,rb,label,record_tags)
+        if self.row_rid_overrides is not None:
+            ov_rows,ov_rids,ov_core=self.row_rid_overrides
+            lo_i=int(np.searchsorted(ov_rows,offset))
+            hi_i=int(np.searchsorted(ov_rows,offset+n))
+            if hi_i>lo_i:
+                loc=ov_rows[lo_i:hi_i]-offset
+                rid[loc]=ov_rids[lo_i:hi_i]
+                if is_core_rid is not None:
+                    is_core_rid[loc]=ov_core[lo_i:hi_i]
         rc=np.asarray(m['residence_names'],dtype=object)[ri.astype(int)]
         sacc=np.array([f'{c}SYNS{int(i):014d}' for c,i in zip(sc,sid)],dtype=object)
         racc=np.array([f'{c}SYNR{int(i):014d}' for c,i in zip(rc,rid)],dtype=object)
@@ -1320,7 +1365,14 @@ class PaymentGenerator:
             # the first bank. A pair without a stored type is Covered with its first bank's share of Covered pairs.
             covered_share=m['covered_pair_share'][path[:,0]]
         fallback=(mix64(keys+self.seed)%1_000_000)<covered_share*1_000_000
-        covered=sparse_lookup(m['pair_type_keys'],m['pair_type_values'],keys,fallback)
+        covered=sparse_lookup(m['pair_type_keys'],m['pair_type_values'],keys,fallback).astype(bool)
+        if 'event_routing_s16' in m:
+            for skind, cfg in m['event_routing_s16'].items():
+                s_idx = np.flatnonzero((label == skind) & (pc >= 3) & covered)
+                if len(s_idx):
+                    key_cov = (sid[s_idx] ^ (rid[s_idx] * np.uint64(2654435761))) if skind == 'ROMANCE_SCAM' else record_tags[s_idx]
+                    u_cov = (mix64(key_cov + np.uint64(self.seed + 930103)) % np.uint64(2**32)).astype(np.float64) / 2**32
+                    covered[s_idx] = u_cov < float(cfg['retain_covered'])
         ttype=np.where(pc==2,'Direct',np.where(covered,'Covered','Indirect'))
         if 'short_duration_curves' in m:
             from payment_fidelity import redistribute_short_durations
@@ -1330,6 +1382,11 @@ class PaymentGenerator:
             redistribute_short_durations(durations, pc[short], record_tags[short], self.seed,
                                          m['short_duration_curves'])
             dur[short] = durations
+        if 'v7_duration_covered' in m:
+            from payment_fidelity import calibrate_covered_durations
+            ord_cov = np.flatnonzero((label == '') & (ttype == 'Covered'))
+            if len(ord_cov):
+                dur[ord_cov] = calibrate_covered_durations(dur[ord_cov], pc[ord_cov], ttype[ord_cov], m['v7_duration_covered'], record_tags[ord_cov], self.seed)
         out=pd.DataFrame(dict(es=es,cur=np.asarray(m['currency_names'])[cur],amt=amt,
             ob=self.codes[ob],bb=self.codes[bb],route=route,dur=dur,
             flag=np.where(hidden.any(axis=1),'N','Y'),conv=conv,pc=pc,ttype=ttype,
@@ -1351,7 +1408,7 @@ class PaymentGenerator:
                     multibank[known]=m['receiver_multibank_v4'][actor[known]]
                     if 'affiliation_fit' in m:
                         multibank|=extra_multibank
-                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags,multibank,core_mask=(is_core_rid if side=='r' else None))
+                account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags,multibank,core_mask=(is_core_rid if side=='r' else None),assigner=self.acct_assigner)
                 text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
             else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
             if 'v7_text' in m and not skip_text:
@@ -1375,6 +1432,9 @@ class PaymentGenerator:
                                   and 'sender_activity' not in m and 'global_sender' not in m else None))
                 text_fields[side+'details'] = details; text_fields[side+'tokens'] = party_tokens
         assert list(out.columns) and np.isfinite(amt).all() and (amt>0).all()
+        if skip_text:
+            text_fields['rid_u64']=rid
+            text_fields['is_core_r']=is_core_rid if is_core_rid is not None else np.zeros(n,dtype=bool)
         return out.assign(**text_fields)
 
     def romance_victim_bank(self,base,path,ob,cur,es,record_tags):

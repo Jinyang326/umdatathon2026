@@ -253,9 +253,21 @@ def generate_amounts(frame: pd.DataFrame, model: dict, seed: int):
     cut = model["p15"] + model["prest"]
     written = np.where(u < model["p15"], nice15, np.where(u < cut, other, local))
     # Absolute FX unit scales remain unresolved for many currencies: whole-unit
-    # rounding is therefore only applied where the unit is identified here (USD).
-    whole = (frame.cur.to_numpy() == "USD") & (u >= cut) & (u < cut + model["pwhole"])
+    # rounding is applied at fitted rates on USD, and gentle 2-sig-digit + whole rounding on non-USD.
+    is_usd = frame.cur.to_numpy() == "USD"
+    whole = is_usd & (u >= cut) & (u < cut + model["pwhole"])
     written = np.where(whole, np.rint(written), written)
+    p_sig2_nu = float(model.get("p_sig2_nonusd", 0.0))
+    p_whole_nu = float(model.get("p_whole_nonusd", 0.0))
+    if p_sig2_nu > 0.0:
+        sig2_m = (~is_usd) & (u >= cut) & (u < cut + p_sig2_nu) & (written >= 10.0)
+        if np.any(sig2_m):
+            p10 = np.maximum(power / 10.0, 1.0)
+            written = np.where(sig2_m, np.maximum(p10, np.rint(written / p10) * p10), written)
+    if p_whole_nu > 0.0:
+        wh_nu = (~is_usd) & (u >= cut + p_sig2_nu) & (u < cut + p_sig2_nu + p_whole_nu) & (written >= 1.0)
+        if np.any(wh_nu):
+            written = np.where(wh_nu, np.rint(written), written)
     r_usd_10 = model.get("usd_round_10_by_mag")
     r_usd_100 = model.get("usd_round_100_by_mag")
     if (r_usd_10 is not None or r_usd_100 is not None) and np.any(whole):

@@ -1,0 +1,73 @@
+{
+ "reference": "rows 3, 13, 23, ... of the Swift file",
+ "floor": "rows 7, 17, 27, ... of the Swift file",
+ "swift_values_from": "reference profiles of rows 3, 13, 23, ... and 7, 17, 27, ... of the Swift file (review_20261202/s19/targeted_reference_profiles.json)",
+ "files": {
+  "output-2026.csv": {
+   "theil_u": {
+    "bank count given the sending bank of the route": {
+     "swift": 0.016506013088731907,
+     "two_swift_samples": 0.01614212538716076,
+     "generated": 0.01620980031992431
+    },
+    "middle bank given the first bank, three-bank routes": {
+     "swift": 0.2833188582453474,
+     "two_swift_samples": 0.28320801174023064,
+     "generated": 0.2833499199840803
+    },
+    "middle bank given the currency, three-bank routes": {
+     "swift": 0.040866706115071955,
+     "two_swift_samples": 0.04112420643810874,
+     "generated": 0.04112604846817772
+    },
+    "CURRENCY_CODE given ORDERING_BIC8": {
+     "swift": 0.8214341958619159,
+     "two_swift_samples": 0.8205404625727992,
+     "generated": 0.8198371783971383
+    },
+    "BENEFICIARY_BIC8 given ORDERING_BIC8": {
+     "swift": 0.328750831517692,
+     "two_swift_samples": 0.3284226013104788,
+     "generated": 0.3293300275006289
+    }
+   },
+   "counts": {
+    "distinct sender accounts": {
+     "swift": 150609,
+     "two_swift_samples": 150440,
+     "generated": 151836
+    },
+    "distinct sender banks": {
+     "swift": 7006,
+     "two_swift_samples": 6971,
+     "generated": 6933
+    },
+    "distinct beneficiary accounts": {
+     "swift": 414414,
+     "two_swift_samples": 413823,
+     "generated": 414433
+    },
+    "distinct beneficiary banks": {
+     "swift": 6770,
+     "two_swift_samples": 6753,
+     "generated": 6712
+    },
+    "distinct middle banks": {
+     "swift": 5346,
+     "two_swift_samples": 5303,
+     "generated": 5229
+    },
+    "share of middle-bank traffic at the 50 busiest middle banks": {
+     "swift": 0.40139769921561413,
+     "two_swift_samples": 0.4001748156681564,
+     "generated": 0.4010548238230509
+    },
+    "rows": {
+     "swift": 1000882,
+     "two_swift_samples": 999039,
+     "generated": 1000000
+    }
+   }
+  }
+ }
+}

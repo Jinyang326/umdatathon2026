@@ -1,0 +1,64 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "c11f11ed9bc8d41c0ec0398a9ab01664feffdd71a857ec9f66668204bdbfe8df",
+ "uncompressed_bytes": 4950690,
+ "zip_bytes": 2277890,
+ "files": 17,
+ "limit_bytes": 5000000,
+ "writes": [
+  "output.csv"
+ ],
+ "run": {
+  "seconds": [
+   226,
+   324
+  ],
+  "cores": 2,
+  "peak_memory_mb": 1350,
+  "environment": "Linux, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1, Faker 40.63.0, Unidecode 1.4.0 (the organisers' versions)",
+  "note": "seeds 2026, 7 and 42 took 266, 246 and 324 seconds on two cores, with scoring jobs alongside for the last two; a repeat of seed 2026 alone took 226 seconds; 73 seconds and 1,379 MB on the Mac"
+ },
+ "same_output_on_a_repeat_run": {
+  "cloud_machine": "3c263912c65f4db4",
+  "repeat_equal": true,
+  "mac": "c8bc2b616f45da06",
+  "mac_repeat_equal": true,
+  "note": "the account numbers differ between the two machines (an unstable sort decides which account of a bank gets which serial); every other column is the same, and each machine repeats its own file"
+ },
+ "leaderboard_run": "third upload, 3 December 2026: 96.05",
+ "swift_records_sharing_time_sender_and_receiver_account": 0,
+ "swift_records_compared": 10000000,
+ "swift_records_note": "seed 2026 output of the Mac run (c8bc2b61) against the 50 parquet files of the Swift file",
+ "iban_places_following_the_check_digit_rule": [
+  1085343,
+  1085343
+ ],
+ "libraries_imported": [
+  "numpy",
+  "pandas",
+  "scipy",
+  "unidecode (anyascii if missing)",
+  "faker",
+  "pycountry"
+ ],
+ "scores_on_our_scale": {
+  "2026": 93.929,
+  "7": 93.908,
+  "42": 93.885,
+  "two_swift_samples": 94.319
+ },
+ "previous": "s20 (SHA-256 bd803117, not uploaded) and s21c (8b7bad3f, not uploaded); the second upload is s15 (7ca0170f, 95.94)",
+ "results": "reviews/final_generator_s21_20261203.md",
+ "main_py_note": "a first pass without text plans the receiver swaps on the whole account network; the second pass writes output.csv directly",
+ "built_from": {
+  "base": "s20, SHA-256 bd803117ec557385bbdbcf0f225288797367b5be5e29609388bd5a2e6c3e5ce2",
+  "added": "see reviews/final_generator_s21_20261203.md; built outside this repository on 3 December 2026 and checked here",
+  "zip_builder": "scripts/build_s21_zip.py (fixed order and timestamp, mode 0644, deflate level 9)"
+ },
+ "rebuild": {
+  "command": "python scripts/build_s21_zip.py DIR rebuilt.zip, with DIR holding the root .py files of this repository and model.pkl from this ZIP",
+  "same_files": true,
+  "same_zip": false,
+  "note": "the 17 files are byte for byte those of the uploaded ZIP; the compressed bytes depend on the machine's zlib (2,277,890 on the Mac that built it, 2,319,750 here)"
+ }
+}

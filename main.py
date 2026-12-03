@@ -36,8 +36,16 @@ def final_select(variable_layout, whole="INTEGER", direct_text=False):
 
 def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHUNK_ROWS):
     """Render bounded batches through the same SQL as the research export, straight into output.csv."""
-    mapping = plan_account_swaps(model, rows, seed, chunk_size) if "account_swap_s16" in model else {}
+    overrides = plan_account_swaps(model, rows, seed, chunk_size) if "account_swap_s16" in model else None
     generator = PaymentGenerator(model, seed, rows)
+    if overrides is not None:
+        if isinstance(overrides, tuple):
+            generator.row_rid_overrides = overrides
+            mapping = {}
+        else:
+            mapping = overrides
+    else:
+        mapping = {}
     select = final_select("v7_text" in model, direct_text="party_text" in model).replace("chr(10)", "char(10)")
     query = f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({select}) ORDER BY EPOCH_SECONDS"
     with (

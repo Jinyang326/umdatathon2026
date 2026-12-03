@@ -113,13 +113,14 @@ class FinalCsvTests(unittest.TestCase):
         refined = PaymentGenerator(model, 5, rows).chunk(rows, 0)
         labelled = (plain["label"] != "").to_numpy()
         self.assertTrue(labelled.any() and (~labelled).any())
-        np.testing.assert_array_equal(refined["dur"][~labelled], 2 * plain["dur"][~labelled])
+        # the calibration acts before the duration is rounded to whole seconds, so a doubled duration may differ by one
+        np.testing.assert_allclose(refined["dur"][~labelled], 2 * plain["dur"][~labelled], atol=1, rtol=0)
         np.testing.assert_array_equal(refined["dur"][labelled], plain["dur"][labelled])
         for column in ("es", "route", "amt", "label", "sacc", "racc"):
             self.assertTrue((refined[column] == plain[column]).all(), column)
         model["calibrate_labelled_durations"] = True
         everyone = PaymentGenerator(model, 5, rows).chunk(rows, 0)
-        np.testing.assert_array_equal(everyone["dur"], 2 * plain["dur"])
+        np.testing.assert_allclose(everyone["dur"], 2 * plain["dur"], atol=1, rtol=0)
         groups = everyone[everyone["label"] == "DUPLICATE_PAYMENT"].groupby(["sacc", "racc", "amt"])["dur"].nunique()
         self.assertTrue((groups == 1).all(), "payments of one duplicate group keep one duration")
 

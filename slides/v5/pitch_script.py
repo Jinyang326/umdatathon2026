@@ -14,8 +14,9 @@ ROOT = HERE.parents[1]
 DECK = HERE / "out/UMDAC_2026_PEARSEN_final_pitch.pptx"
 OUT = HERE / "out/UMDAC_2026_PEARSEN_pitch_script.md"
 RULES = json.loads((ROOT / "business_rule_map/package_rules.json").read_text())
-VERIFY = json.loads((ROOT / "outputs/final_round_20261203/s20/verification.json").read_text())
-FACTS = json.loads((ROOT / "outputs/final_round_20261203/s20/final_facts.json").read_text())
+VERIFY = json.loads((ROOT / "outputs/final_round_20261203/s21/verification.json").read_text())
+FACTS = json.loads((ROOT / "outputs/final_round_20261203/s21/final_facts.json").read_text())
+BOARD = FACTS["leaderboard"]
 
 # Who says which slides. The third part holds the slides whose numbers change when the generator changes.
 SPEAKERS = [("Wee Ming", 1, 3, "The story: three findings, what building the generator changed in our rules, the file against real banking"),
@@ -50,10 +51,12 @@ def questions():
          f"{whole} are layouts, route rules and reference data read from the whole file, such as account formats, the bank "
          "network and the daily exchange rates. The rest are exact rules. The rule map lists the fit of every part.", "Jinyang"),
         ("What changed between your second upload and the final one?",
-         "Six tested changes: the text shapes of the busiest senders by rank, with rounded amounts and receivers' countries; "
+         "Seven tested changes: the text shapes of the busiest senders by rank, with rounded amounts and receivers' countries; "
          "receivers swapped so that payments back match the file; one-payment bank pairs that close triangles; July exchange "
-         "rates read from July; text lengths written exactly; and long company keywords. On our own scale the total rose from "
-         f"{totals['s15']['2026']:.2f} to {totals['s20']['2026']:.2f}.", "Wei Min"),
+         "rates read from July; text lengths written exactly; long company keywords; and last, IBAN check digits taken from the "
+         "last six digits, durations of Covered and scam payments, and an account network with the file's triangles and small "
+         f"groups. On our own scale the total rose from {totals['s15']['2026']:.2f} to {totals['s21']['2026']:.2f}; on the "
+         f"leaderboard from {BOARD['second_scored_upload']['total']:.2f} to {BOARD['final_package']['total']:.2f}.", "Wei Min"),
         ("Which change mattered most?",
          "Writing the columns in the file's layouts, with the two route rules: the distance to the file fell from 0.452 to "
          "0.094 in that one step.", "Wei Min"),
@@ -62,22 +65,28 @@ def questions():
          f"{run['peak_memory_mb'] / 1000:.1f} GB of memory, {VERIFY['uncompressed_bytes'] / 1e6:.2f} MB uncompressed. It "
          "imports NumPy, pandas, SciPy, Unidecode, Faker and Pycountry.", "Wei Min"),
         ("Is the output the same on every run?",
-         "Yes. The seed is fixed, and two runs give the same file, checked by its SHA-256. Each change was scored on three "
-         "seeds before we kept it.", "Jinyang"),
+         "On one machine, yes: the seed is fixed, and two runs give the same file, checked by its SHA-256. Between two "
+         "machines the account numbers can differ, because a sort decides which account of a bank gets which number; the other "
+         "16 columns are identical. Each change was scored on three seeds before we kept it.", "Jinyang"),
         ("Why rules, and not a model trained on the file?",
          "The file itself reads as the output of rules: real layouts, and simplified routes, rates and timing. Rules fit in "
          "5 MB, they can be explained, and each one can be tested alone.", "Wee Ming"),
         ("What would you do with one more week?",
-         "The sender's reference line, on every payment of a sender or on none; receiver text; and scam series, which a "
-         "generated million keeps whole while a sample of the file splits them.", "Wei Min"),
+         "City and post-code lengths by country in the party text, our largest gap in how often each keyword appears; the "
+         "sender's reference line, on every payment of a sender or on none; and scam series, which a generated million keeps "
+         "whole while a sample of the file splits them.", "Wei Min"),
     ]
 
 
 def main():
     deck = Presentation(DECK)
     slides = []
-    for number, slide in enumerate(deck.slides, 1):
+    number = 0
+    for slide in deck.slides:
         texts = [shape.text_frame.text.strip() for shape in slide.shapes if shape.has_text_frame and shape.text_frame.text.strip()]
+        if len(texts) < 3 or texts[1] != "TEAM PEARSEN":
+            continue   # cover and closing slide: no number, nothing spoken from a script
+        number += 1
         note = slide.notes_slide.notes_text_frame.text if slide.has_notes_slide else ""
         spoken, _, asked = note.partition("\n\nIf asked:\n")
         slides.append((number, texts[2].replace("\n", " "), spoken, [a[2:] for a in asked.split("\n") if a.startswith("- ")]))
@@ -101,10 +110,10 @@ def main():
             out += [f"### Slide {number}. {title} ({stamp})", "", text, ""]
             if asked:
                 out += ["If asked:", ""] + [f"- {a}" for a in asked] + [""]
-    out += ["## Backup slides (questions only)", ""]
-    for number, title, spoken, asked in slides:
-        if spoken.startswith("Backup"):
-            out += [f"- **Slide {number}. {title}.** {spoken.split('. ', 1)[1]}"]
+    backups = [s for s in slides if s[2].startswith("Backup")]
+    if backups:
+        out += ["## Backup slides (questions only)", ""]
+        out += [f"- **Slide {number}. {title}.** {spoken.split('. ', 1)[1]}" for number, title, spoken, asked in backups]
     out += ["", "## Questions about the whole project", "", "| Question | Answer | Who |", "|---|---|---|"]
     out += [f"| {q} | {a} | {who} |" for q, a, who in questions()]
     out += ["", "## Lines that change if the package or its score changes", "",

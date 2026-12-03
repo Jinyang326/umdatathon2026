@@ -90,12 +90,49 @@ def duration_quantiles(con, table, cutoff):
         WHERE label='' AND es<? GROUP BY 1""",[probabilities,cutoff]).fetchall())
 
 
-def calibrate_duration(duration, pc, curves):
+def calibrate_duration(duration, pc, curves, record_tags=None, seed=0):
     result = duration.copy()
+    tags_arr = np.asarray(record_tags, dtype=np.uint64) if record_tags is not None else None
     for length,(x,y) in curves.items():
         take = np.minimum(pc,6)==length
-        values = duration[take]
-        result[take] = np.maximum(1,np.rint(values+np.interp(values,x,y-x))).astype(np.int64)
+        if not np.any(take):
+            continue
+        values = duration[take].astype(np.float64)
+        if tags_arr is not None:
+            from synthetic_generator import mix64
+            hi = values > 60.0
+            if np.any(hi):
+                u_pre = ((mix64(tags_arr[take][hi] + np.uint64(seed + 88101)) >> np.uint64(11)).astype(np.float64)) * (1.0 / (1 << 53))
+                values = values.copy()
+                values[hi] = values[hi] + (u_pre - 0.5)
+            cont = values + np.interp(values, x, y - x)
+            u_rnd = ((mix64(tags_arr[take] + np.uint64(seed + 88109)) >> np.uint64(11)).astype(np.float64)) * (1.0 / (1 << 53))
+            rounded = np.where(cont > 60.0, np.floor(cont + u_rnd), np.rint(cont))
+            result[take] = np.maximum(1, rounded).astype(np.int64)
+        else:
+            result[take] = np.maximum(1,np.rint(values+np.interp(values,x,y-x))).astype(np.int64)
+    return result
+
+
+def calibrate_covered_durations(duration, pc, ttype, curves, record_tags, seed):
+    """Apply pre-July Covered duration quantile mapping after short-duration redistribution."""
+    from synthetic_generator import mix64
+    result = duration.copy()
+    tags_arr = np.asarray(record_tags, dtype=np.uint64)
+    is_cov = (ttype == 'Covered')
+    for length, (x, y) in curves.items():
+        take = is_cov & (np.minimum(pc, 6) == length)
+        if not np.any(take):
+            continue
+        vals = duration[take].astype(np.float64)
+        hi = vals > 60.0
+        if np.any(hi):
+            u_pre = ((mix64(tags_arr[take][hi] + np.uint64(seed + 88211)) >> np.uint64(11)).astype(np.float64)) * (1.0 / (1 << 53))
+            vals = vals.copy()
+            vals[hi] = vals[hi] + (u_pre - 0.5)
+        cont = vals + np.interp(vals, x, y - x)
+        u_rnd = ((mix64(tags_arr[take] + np.uint64(seed + 88217)) >> np.uint64(11)).astype(np.float64)) * (1.0 / (1 << 53))
+        result[take] = np.maximum(1, np.floor(cont + u_rnd)).astype(np.int64)
     return result
 
 

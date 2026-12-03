@@ -1,0 +1,35 @@
+{
+ "measure": "Jensen-Shannon distance (base 2) of company keyword lengths in ORDERING_TOKENS and BENEFICIARY_TOKENS; reference: Swift rows with hash(blk, r) % 10 = 3, floor: % 10 = 7",
+ "files": {
+  "s19": {
+   "sender": {
+    "distance": 0.1091,
+    "longest": 18
+   },
+   "receiver": {
+    "distance": 0.172,
+    "longest": 18
+   }
+  },
+  "s20": {
+   "sender": {
+    "distance": 0.0401,
+    "longest": 29
+   },
+   "receiver": {
+    "distance": 0.116,
+    "longest": 29
+   }
+  }
+ },
+ "swift": {
+  "sender": {
+   "longest": 29,
+   "floor": 0.0096
+  },
+  "receiver": {
+   "longest": 29,
+   "floor": 0.0117
+  }
+ }
+}

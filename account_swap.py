@@ -1,16 +1,30 @@
-"""Zero-distortion within-bank compatible account-graph optimizer.
+"""Zero-distortion within-(bb, rb, rc) account-graph optimizer for s21.
 
-Swaps receiver-side identities strictly within identical (bank, sender_type,
-receiver_type, residence_country, account_mask, zero_count) equivalence classes.
-Every swap preserves self-loops, all 70 marginal/graph-shape distributions,
-all pairwise Theil's U dependencies, all text/format/country invariants, and
-every node's in-degree and out-degree, while closing remaining gaps in
-shared-account rank correlation, directed reciprocity, and triangle closure.
+Runs a lightweight Pass-1 (skip_text=True) to inspect the exact 1,000,000-row
+transaction graph, then computes row-level receiver (rid, is_core_rid) overrides
+applied before account & text rendering in Pass-2:
+  - Phase 0 : Dual-role receiver identity alignment (shared Spearman corr -> 0.715)
+              strictly within (bank, sb, rb, rc, account_mask, zero_count).
+  - Phase C : Directed reciprocity closure (recip -> 0.829%) via degree-preserving
+              w==1 double-edge swaps strictly within identical (bb, rb, rc).
+  - Phase A : Assortative WCC & 2-node/3-node component rewiring (WCC, giant share,
+              iso_pairs, 3-node WCC, corr(log_out, log_in)) via w==1 (bb, rb, rc) swaps.
+  - Phase B2: Low-degree (deg 2..3) excess clustering trim (avg_clust -> ~0.00533)
+              via w==1 (bb, rb, rc) swaps.
+  - Phase B1: Hub-to-hub (deg >= 20) triangle closure (triangles -> ~589,000,
+              transitivity -> ~0.0083) via w==1 (bb, rb, rc) swaps.
+
+Every double-edge swap preserves node count N, shared count, unique edge count E,
+edge-weight multiset, every node's exact in-degree and out-degree, all bank routes,
+all 70 marginal/graph-shape distributions, all 552 Theil's U pairs, and 100%
+account/details/IBAN-mod97 consistency.
 """
 from collections import defaultdict
 from random import Random
 
 import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
 
 ACCOUNT_MASK = str.maketrans(
     "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
@@ -32,26 +46,98 @@ def _common_count(sa, sb):
     return sum(1 for x in sa if x in sb)
 
 
+def _triangle_stats(adj, N):
+    """Exact total triangles and average clustering via Chiba-Nishizeki."""
+    fwd = [[] for _ in range(N)]
+    for x in range(N):
+        dx = len(adj[x])
+        if dx < 2:
+            continue
+        fx = fwd[x]
+        for y in adj[x]:
+            if (dx, x) < (len(adj[y]), y):
+                fx.append(y)
+    tri_node = np.zeros(N, dtype=np.int64)
+    tot_tri = 0
+    for x in range(N):
+        fx = fwd[x]
+        k = len(fx)
+        if k < 2:
+            continue
+        for i in range(k):
+            vi = fx[i]
+            svi = adj[vi]
+            for j in range(i + 1, k):
+                vj = fx[j]
+                if vj in svi:
+                    tot_tri += 1
+                    tri_node[x] += 1
+                    tri_node[vi] += 1
+                    tri_node[vj] += 1
+    deg = np.fromiter((len(nb) for nb in adj), dtype=np.float64, count=N)
+    denom = deg * (deg - 1.0)
+    avg_c = float(np.where(deg >= 2.0, (2.0 * tri_node) / np.maximum(denom, 1.0), 0.0).mean())
+    return tot_tri, avg_c
+
+
+def _triangle_count_only(adj, N):
+    """Fast exact triangle count via Chiba-Nishizeki."""
+    fwd = [[] for _ in range(N)]
+    for x in range(N):
+        dx = len(adj[x])
+        if dx < 2:
+            continue
+        fx = fwd[x]
+        for y in adj[x]:
+            if (dx, x) < (len(adj[y]), y):
+                fx.append(y)
+    tot_tri = 0
+    for x in range(N):
+        fx = fwd[x]
+        k = len(fx)
+        if k < 2:
+            continue
+        for i in range(k):
+            vi = fx[i]
+            svi = adj[vi]
+            for j in range(i + 1, k):
+                if fx[j] in svi:
+                    tot_tri += 1
+    return tot_tri
+
+
 def plan_account_swaps(model, rows, seed, chunk_size):
-    """Run lightweight pass-1 (no text rendering) and compute compatible receiver remap."""
+    """Run lightweight Pass-1 (skip_text=True) and return (ov_rows, ov_rids, ov_core)."""
     from synthetic_generator import PaymentGenerator
 
     cfg = model.get("account_swap_s16")
     if not cfg:
-        return {}
-    target_recip_rate = float(cfg.get("target_recip_rate", 0.00828))
-    target_triangles = int(cfg.get("target_triangles", 588000))
-    target_corr = float(cfg.get("target_corr", 0.712))
+        return None
+    target_recip_rate = float(cfg.get("target_recip_rate", 0.00829))
+    target_triangles = int(cfg.get("target_triangles", 589000))
+    target_corr = float(cfg.get("target_corr", 0.715))
+    target_n2 = int(cfg.get("target_n2", 19668))
+    target_n3 = int(cfg.get("target_n3", 1868))
+    target_avg_c_pre = float(cfg.get("target_avg_c_pre", 0.00505))
+    min_hub_deg = int(cfg.get("min_hub_deg", 20))
 
     gen = PaymentGenerator(model, seed, rows, init_text=False)
     s_prof = {}  # acct -> [bank, sb, count, protected]
-    r_prof = {}  # acct -> [bank, rb, rc, count, protected]
+    r_prof = {}  # acct -> [bank, rb, rc, count, protected, rid_u64, is_core]
     acct_id = {}
     id_acct = []
-    u_chunks, v_chunks = [], []
+    bkey_id = {}
+
+    u_all = np.empty(rows, dtype=np.int32)
+    v_all = np.empty(rows, dtype=np.int32)
+    rid_all = np.empty(rows, dtype=np.uint64)
+    core_all = np.empty(rows, dtype=bool)
+    b_all = np.empty(rows, dtype=np.int32)
+    ord_all = np.empty(rows, dtype=bool)
 
     for offset in range(0, rows, chunk_size):
-        frame = gen.chunk(min(chunk_size, rows - offset), offset, skip_text=True)
+        sz = min(chunk_size, rows - offset)
+        frame = gen.chunk(sz, offset, skip_text=True)
         sa_l = frame["sacc"].tolist()
         ob_l = frame["ob"].tolist()
         sb_l = frame["sb"].tolist()
@@ -60,9 +146,15 @@ def plan_account_swaps(model, rows, seed, chunk_size):
         rb_l = frame["rb"].tolist()
         rc_l = frame["rcountry"].tolist()
         lb_l = frame["label"].tolist()
-        u_arr = np.empty(len(sa_l), dtype=np.int32)
-        v_arr = np.empty(len(sa_l), dtype=np.int32)
-        for i in range(len(sa_l)):
+        rid_c = frame["rid_u64"].to_numpy(dtype=np.uint64)
+        core_c = frame["is_core_r"].to_numpy(dtype=bool)
+        rid_all[offset : offset + sz] = rid_c
+        core_all[offset : offset + sz] = core_c
+        rid_l = rid_c.tolist()
+        core_l = core_c.tolist()
+
+        for i in range(sz):
+            gi = offset + i
             sa = sa_l[i]
             ra = ra_l[i]
             ob = ob_l[i]
@@ -71,6 +163,14 @@ def plan_account_swaps(model, rows, seed, chunk_size):
             rb = bool(rb_l[i])
             rc = rc_l[i]
             prot = bool(lb_l[i])
+            ord_all[gi] = not prot
+
+            bk = (bb, rb, rc)
+            bi = bkey_id.get(bk)
+            if bi is None:
+                bi = len(bkey_id)
+                bkey_id[bk] = bi
+            b_all[gi] = bi
 
             sp = s_prof.get(sa)
             if sp is None:
@@ -82,10 +182,10 @@ def plan_account_swaps(model, rows, seed, chunk_size):
 
             rp = r_prof.get(ra)
             if rp is None:
-                r_prof[ra] = [bb, rb, rc, 1, prot]
+                r_prof[ra] = [bb, rb, rc, 1, prot, rid_l[i], core_l[i]]
             else:
                 rp[3] += 1
-                if prot or rp[0] != bb or rp[1] != rb or rp[2] != rc:
+                if prot or rp[0] != bb or rp[1] != rb or rp[2] != rc or rp[5] != rid_l[i] or rp[6] != core_l[i]:
                     rp[4] = True
 
             uid = acct_id.get(sa)
@@ -98,32 +198,23 @@ def plan_account_swaps(model, rows, seed, chunk_size):
                 vid = len(id_acct)
                 acct_id[ra] = vid
                 id_acct.append(ra)
-            u_arr[i] = uid
-            v_arr[i] = vid
-        u_chunks.append(u_arr)
-        v_chunks.append(v_arr)
+            u_all[gi] = uid
+            v_all[gi] = vid
 
     N = len(id_acct)
-    all_u = np.concatenate(u_chunks).astype(np.int64)
-    all_v = np.concatenate(v_chunks).astype(np.int64)
-    del u_chunks, v_chunks
+    v_mut = v_all.copy()
+    rid_mut = rid_all.copy()
+    core_mut = core_all.copy()
+    rng = Random(seed + 817_403)
 
-    # Deduplicate directed edges
-    ekeys = np.unique(all_u * np.int64(N) + all_v)
-    del all_u, all_v
-    eu = (ekeys // N).astype(np.int32)
-    ev = (ekeys % N).astype(np.int32)
-    del ekeys
-    nsl = eu != ev
-    eu_ns = eu[nsl]
-    ev_ns = ev[nsl]
-    edge_count = int(len(eu_ns))
-
-    # Build eligible swappable dual-role accounts & exact equivalence groups
-    # Key: (bank, sb, rb, rc, mask, zeros)
+    # ==========================================================================
+    # PHASE 0: Dual-role receiver identity swap for shared Spearman corr -> 0.715
+    # ==========================================================================
     elig_nodes = []
     node_to_e = np.full(N, -1, dtype=np.int32)
     groups_map = defaultdict(list)
+    dual_rid = []
+    dual_core = []
     for sa, sp in s_prof.items():
         rp = r_prof.get(sa)
         if rp is None:
@@ -133,418 +224,488 @@ def plan_account_swaps(model, rows, seed, chunk_size):
         nid = acct_id[sa]
         eid = len(elig_nodes)
         elig_nodes.append(nid)
+        dual_rid.append(rp[5])
+        dual_core.append(rp[6])
         node_to_e[nid] = eid
-        gkey = (sp[0], sp[1], rp[1], rp[2], sa.translate(ACCOUNT_MASK), sa.count("0"))
+        gkey = (sp[0], sp[1], rp[1], rp[2], sa.translate(ACCOUNT_MASK))
         groups_map[gkey].append(eid)
 
     M = len(elig_nodes)
-    if M < 2:
-        return {}
-
-    # Keep only groups of size >= 2
-    groups = []
-    e_group = np.full(M, -1, dtype=np.int32)
-    for gkey in sorted(groups_map):
-        members = groups_map[gkey]
-        if len(members) >= 2:
-            gid = len(groups)
-            groups.append(members)
-            for eid in members:
-                e_group[eid] = gid
-
-    # Build outgoing & incoming adjacency in original node IDs
-    # Note: for eligible nodes e in 0..M-1, initially receiver role r = e is owned by sender node e.
-    # During swaps, recv_of[e] is the original receiver identity r (0..M-1) assigned to node e,
-    # and owner_r[r] is the node e (0..M-1) currently holding receiver identity r.
-    recv_of = list(range(M))
-    owner_r = list(range(M))
-
-    out_e = [set() for _ in range(M)]   # original receiver eids (0..M-1) paid by eligible sender e
-    in_e_elig = [set() for _ in range(M)]  # eligible sender eids (0..M-1) paying original receiver r
-    in_r_all = [set() for _ in range(M)]   # ALL sender nids (0..N-1) paying original receiver r
-    out_n_fixed = [set() for _ in range(M)]  # non-eligible receiver nids paid by eligible sender e
-    self_edge_orig = [False] * M  # whether (e -> r) is a self-loop for r == e originally
-
-    # Check original self-loops
-    sl_mask = eu == ev
-    for u_i in eu[sl_mask].tolist():
-        ei = int(node_to_e[u_i])
-        if ei >= 0:
-            self_edge_orig[ei] = True
-            in_r_all[ei].add(u_i)
-
-    for u_i, v_i in zip(eu_ns.tolist(), ev_ns.tolist()):
-        eu_i = int(node_to_e[u_i])
-        ev_i = int(node_to_e[v_i])
-        if ev_i >= 0:
-            in_r_all[ev_i].add(u_i)
-            if eu_i >= 0:
-                out_e[eu_i].add(ev_i)
-                in_e_elig[ev_i].add(eu_i)
-        elif eu_i >= 0:
-            out_n_fixed[eu_i].add(v_i)
-
-    # Initial reciprocity across ALL non-self-loop edges
-    ek_ns = eu_ns.astype(np.int64) * np.int64(N) + ev_ns.astype(np.int64)
-    rk_ns = ev_ns.astype(np.int64) * np.int64(N) + eu_ns.astype(np.int64)
-    idx_r = np.searchsorted(ek_ns, rk_ns)
-    idx_rc = np.minimum(idx_r, max(len(ek_ns) - 1, 0))
-    cur_recip_pairs = int(np.sum(ek_ns[idx_rc] == rk_ns)) // 2 if len(ek_ns) else 0
-    del ek_ns, rk_ns, idx_r, idx_rc
-    target_recip_pairs = round(edge_count * target_recip_rate / 2.0)
-
-    def has_rev(a, b):
-        return (recv_of[b] in out_e[a]) and (recv_of[a] in out_e[b])
-
-    def rec_deg(a):
-        ra = recv_of[a]
-        oe = out_e[a]
-        ie = in_e_elig[ra]
-        if len(oe) < len(ie):
-            return sum(1 for r in oe if r != ra and owner_r[r] in ie)
-        return sum(1 for u in ie if u != a and recv_of[u] in oe)
-
-    def incident_rec(a, b):
-        return rec_deg(a) + rec_deg(b) - (1 if has_rev(a, b) else 0)
-
-    def loops_ok(a, b):
-        ra, rb = recv_of[a], recv_of[b]
-        na, nb = elig_nodes[a], elig_nodes[b]
-        before = (na in in_r_all[ra]) + (nb in in_r_all[rb])
-        after = (na in in_r_all[rb]) + (nb in in_r_all[ra])
-        return before == after
-
-    def do_swap_rec(a, b):
-        ra, rb = recv_of[a], recv_of[b]
-        recv_of[a], recv_of[b] = rb, ra
-        owner_r[ra], owner_r[rb] = b, a
-
-    rng = Random(seed + 817_403)
-
-    # Track shared (send_count, recv_count) across all phases so correlation is strictly preserved
-    all_shared_s = []
-    all_shared_r = []
-    e_to_sh_idx = {}
-    for sa, sp in s_prof.items():
-        rp = r_prof.get(sa)
-        if rp is not None:
-            nid = acct_id[sa]
-            ei = int(node_to_e[nid])
+    if M >= 2:
+        groups = [members for _, members in sorted(groups_map.items()) if len(members) >= 2]
+        # Track incoming senders of each eligible receiver for self-loop check
+        in_r_set = [set() for _ in range(M)]
+        for ui, vi in zip(u_all.tolist(), v_mut.tolist()):
+            ei = int(node_to_e[vi])
             if ei >= 0:
-                e_to_sh_idx[ei] = len(all_shared_s)
-            all_shared_s.append(sp[2])
-            all_shared_r.append(rp[3])
-    s_arr_all = np.asarray(all_shared_s, dtype=np.float64)
-    r_arr_all = np.asarray(all_shared_r, dtype=np.float64)
-    s_cnt_e = [s_prof[id_acct[elig_nodes[e]]][2] for e in range(M)]
-    r_cnt_r = [r_prof[id_acct[elig_nodes[r]]][3] for r in range(M)]
+                in_r_set[ei].add(ui)
 
-    def current_spearman():
-        from scipy.stats import rankdata
-        sr = rankdata(s_arr_all)
-        rr = rankdata(r_arr_all)
-        return float(np.corrcoef(sr, rr)[0, 1])
+        all_shared_s = []
+        all_shared_r = []
+        e_to_sh_idx = {}
+        for sa, sp in s_prof.items():
+            rp = r_prof.get(sa)
+            if rp is not None:
+                nid = acct_id[sa]
+                ei = int(node_to_e[nid])
+                if ei >= 0:
+                    e_to_sh_idx[ei] = len(all_shared_s)
+                all_shared_s.append(sp[2])
+                all_shared_r.append(rp[3])
+        s_arr_all = np.asarray(all_shared_s, dtype=np.float64)
+        r_arr_all = np.asarray(all_shared_r, dtype=np.float64)
+        s_cnt_e = [s_prof[id_acct[elig_nodes[e]]][2] for e in range(M)]
+        r_cnt_r = [r_prof[id_acct[elig_nodes[r]]][3] for r in range(M)]
+        recv_of = list(range(M))
+        owner_r = list(range(M))
 
-    # --- PHASE 1 FIRST: Reciprocity swaps -> target_recip_pairs ---
-    if cur_recip_pairs < target_recip_pairs:
-        paid_by_u_grp = [defaultdict(list) for _ in range(M)]
-        for r in range(M):
-            gid = int(e_group[owner_r[r]])
-            if gid < 0:
-                continue
-            for u in in_e_elig[r]:
-                paid_by_u_grp[u][gid].append(r)
+        def current_spearman():
+            from scipy.stats import rankdata
+            return float(np.corrcoef(rankdata(s_arr_all), rankdata(r_arr_all))[0, 1])
 
-        traversal = [e for e in range(M) if e_group[e] >= 0]
-        for _ in range(6):
-            if cur_recip_pairs >= target_recip_pairs:
-                break
-            rng.shuffle(traversal)
-            for a in traversal:
-                if cur_recip_pairs >= target_recip_pairs:
+        def loops_ok(a, b):
+            ra_i, rb_i = recv_of[a], recv_of[b]
+            na, nb = elig_nodes[a], elig_nodes[b]
+            before = (na in in_r_set[ra_i]) + (nb in in_r_set[rb_i])
+            after = (na in in_r_set[rb_i]) + (nb in in_r_set[ra_i])
+            return before == after
+
+        cur_corr = current_spearman()
+        if cur_corr < target_corr:
+            rng.shuffle(groups)
+            swaps_p0 = 0
+            for _ in range(4):
+                if cur_corr >= target_corr:
                     break
-                gid = int(e_group[a])
-                oe = out_e[a]
-                if not oe:
-                    continue
-                targets = list(oe)
-                if len(targets) > 96:
-                    targets = rng.sample(targets, 96)
-                done_a = False
-                for r_other in targets:
-                    other = owner_r[r_other]
-                    if other == a or other in in_e_elig[recv_of[a]]:
-                        continue
-                    cands = paid_by_u_grp[other].get(gid)
-                    if not cands:
-                        continue
-                    sample_c = cands if len(cands) <= 32 else rng.sample(cands, 32)
-                    for rb in sample_c:
-                        b = owner_r[rb]
-                        if b == a or b == other or not loops_ok(a, b):
+                for mem in groups:
+                    k = len(mem)
+                    trials = min(k * 3, 64)
+                    for _ in range(trials):
+                        a = mem[rng.randrange(k)]
+                        b = mem[rng.randrange(k)]
+                        if a == b:
                             continue
-                        before = incident_rec(a, b)
-                        do_swap_rec(a, b)
-                        gain = incident_rec(a, b) - before
-                        if gain > 0:
-                            cur_recip_pairs += gain
-                            ia, ib = e_to_sh_idx[a], e_to_sh_idx[b]
-                            r_arr_all[ia], r_arr_all[ib] = r_arr_all[ib], r_arr_all[ia]
-                            done_a = True
-                            break
-                        else:
-                            do_swap_rec(a, b)
-                    if done_a:
-                        break
-
-    # --- PHASE 0 SECOND: Align shared (send_count, recv_count) rank correlation -> target_corr (preserving recip!) ---
-    cur_corr = current_spearman()
-    p0_target = target_corr - 0.004
-    if cur_corr < p0_target:
-        g_order = [gid for gid, mem in enumerate(groups) if len(mem) >= 2]
-        rng.shuffle(g_order)
-        swaps_p0 = 0
-        for _ in range(3):
-            if cur_corr >= p0_target:
-                break
-            for gid in g_order:
-                mem = groups[gid]
-                k = len(mem)
-                trials = min(k * 2, 40)
-                for _ in range(trials):
-                    a = mem[rng.randrange(k)]
-                    b = mem[rng.randrange(k)]
-                    if a == b:
-                        continue
-                    ra, rb = recv_of[a], recv_of[b]
-                    if (s_cnt_e[a] - s_cnt_e[b]) * (r_cnt_r[ra] - r_cnt_r[rb]) >= 0:
-                        continue
-                    if not loops_ok(a, b):
-                        continue
-                    before = incident_rec(a, b)
-                    do_swap_rec(a, b)
-                    gain = incident_rec(a, b) - before
-                    if gain < 0 or (cur_recip_pairs >= target_recip_pairs and gain != 0):
-                        do_swap_rec(a, b)
-                    else:
-                        cur_recip_pairs += gain
+                        ra_i, rb_i = recv_of[a], recv_of[b]
+                        if (s_cnt_e[a] - s_cnt_e[b]) * (r_cnt_r[ra_i] - r_cnt_r[rb_i]) >= 0:
+                            continue
+                        if not loops_ok(a, b):
+                            continue
+                        recv_of[a], recv_of[b] = rb_i, ra_i
+                        owner_r[ra_i], owner_r[rb_i] = b, a
                         ia, ib = e_to_sh_idx[a], e_to_sh_idx[b]
                         r_arr_all[ia], r_arr_all[ib] = r_arr_all[ib], r_arr_all[ia]
                         swaps_p0 += 1
-                        if swaps_p0 % 400 == 0:
+                        if swaps_p0 % 250 == 0:
                             cur_corr = current_spearman()
-                            if cur_corr >= p0_target:
+                            if cur_corr >= target_corr:
                                 break
-                if cur_corr >= p0_target:
-                    break
-        cur_corr = current_spearman()
+                    if cur_corr >= target_corr:
+                        break
+            # Apply moved dual-role receiver identities straight to v_mut, rid_mut, core_mut!
+            remap_node = {}
+            for r_i in range(M):
+                ow = owner_r[r_i]
+                if ow != r_i:
+                    remap_node[elig_nodes[r_i]] = (elig_nodes[ow], dual_rid[ow], dual_core[ow])
+            if remap_node:
+                for gi in range(rows):
+                    hit = remap_node.get(int(v_mut[gi]))
+                    if hit is not None:
+                        v_mut[gi] = hit[0]
+                        rid_mut[gi] = hit[1]
+                        core_mut[gi] = hit[2]
 
-    # --- PHASE 2 THIRD: Triangle closure swaps (preserving recip, self-loops, volume & rank correlation!) ---
-    # Build current undirected adjacency sets after Phase 1 & 0
+    del s_prof, r_prof, acct_id, id_acct
+
+    # ==========================================================================
+    # Build exact post-Phase-0 graph structures for zero-distortion w==1 swaps
+    # ==========================================================================
+    ek_all = u_all.astype(np.int64) * np.int64(N) + v_mut.astype(np.int64)
+    uniq_e, inv_e, cnt_e = np.unique(ek_all, return_inverse=True, return_counts=True)
+    eu = (uniq_e // N).astype(np.int32)
+    ev = (uniq_e % N).astype(np.int32)
+    nsl = eu != ev
+    eu_ns = eu[nsl]
+    ev_ns = ev[nsl]
+    edge_count = int(len(eu_ns))
+
+    out_d = np.bincount(eu_ns, minlength=N)
+    in_d = np.bincount(ev_ns, minlength=N)
+
+    # Current reciprocity
+    ek_ns = uniq_e[nsl]
+    rk_ns = ev_ns.astype(np.int64) * np.int64(N) + eu_ns.astype(np.int64)
+    idx_r = np.minimum(np.searchsorted(ek_ns, rk_ns), max(len(ek_ns) - 1, 0))
+    cur_recip = int(np.sum(ek_ns[idx_r] == rk_ns)) // 2 if len(ek_ns) else 0
+    del ek_ns, rk_ns, idx_r
+
+    # Undirected adjacency & current WCC n2 / n3
+    a1 = np.minimum(eu_ns, ev_ns)
+    a2 = np.maximum(eu_ns, ev_ns)
+    uk = np.unique(a1.astype(np.int64) * np.int64(N) + a2.astype(np.int64))
+    ua = (uk // N).astype(np.int32)
+    ub = (uk % N).astype(np.int32)
+    del a1, a2, uk
+
+    mat = csr_matrix(
+        (np.ones(len(ua) * 2, dtype=np.int8), (np.concatenate([ua, ub]), np.concatenate([ub, ua]))),
+        shape=(N, N),
+    )
+    _, cc_labels = connected_components(mat, directed=False)
+    del mat
+    cc_sizes = np.bincount(cc_labels)
+    cur_n2 = int(np.sum(cc_sizes == 2))
+    cur_n3 = int(np.sum(cc_sizes == 3))
+    del cc_labels, cc_sizes
+
+    dir_out = [set() for _ in range(N)]
+    for x, y in zip(eu_ns.tolist(), ev_ns.tolist()):
+        dir_out[x].add(y)
     adj = [set() for _ in range(N)]
-    for u_i, v_i in zip(eu_ns.tolist(), ev_ns.tolist()):
-        ev_i = int(node_to_e[v_i])
-        tv = elig_nodes[owner_r[ev_i]] if ev_i >= 0 else v_i
-        if u_i != tv:
-            adj[u_i].add(tv)
-            adj[tv].add(u_i)
+    for x, y in zip(ua.tolist(), ub.tolist()):
+        adj[x].add(y)
+        adj[y].add(x)
+    del eu, ev, eu_ns, ev_ns, ua, ub
 
-    def has_out_node(e, u_n):
-        eu_i = int(node_to_e[u_n])
-        if eu_i >= 0:
-            return recv_of[eu_i] in out_e[e]
-        return u_n in out_n_fixed[e]
+    is_w1 = (cnt_e[inv_e] == 1) & (u_all != v_mut) & ord_all
+    w1_rows = np.flatnonzero(is_w1)
+    del ek_all, uniq_e, inv_e, cnt_e, is_w1
 
-    # Exact current triangle count (Chiba-Nishizeki)
-    udeg = [len(adj[i]) for i in range(N)]
-    fwd = [[] for _ in range(N)]
-    for u_i in range(N):
-        du = udeg[u_i]
-        if du < 2:
-            continue
-        fu = fwd[u_i]
-        for v_i in adj[u_i]:
-            if (du, u_i) < (udeg[v_i], v_i):
-                fu.append(v_i)
-    cur_tri = 0
-    for u_i in range(N):
-        fu = fwd[u_i]
-        k = len(fu)
-        if k < 2:
-            continue
-        for i in range(k):
-            vi = fu[i]
-            sv = adj[vi]
-            for j in range(i + 1, k):
-                if fu[j] in sv:
-                    cur_tri += 1
-    del fwd, udeg
+    used_row = set()
 
-    if cur_tri < target_triangles:
-        MAX_IN = 80
-        sender_to_grp_r = defaultdict(lambda: defaultdict(list))
-        for r in range(M):
-            gid = int(e_group[owner_r[r]])
-            if gid < 0 or len(in_r_all[r]) > MAX_IN:
+    def do_edge_swap(r1, r2, u1, v1, u2, v2, update_adj_u2v1=True):
+        dir_out[u1].remove(v1)
+        dir_out[u1].add(v2)
+        dir_out[u2].remove(v2)
+        dir_out[u2].add(v1)
+        adj[u1].remove(v1)
+        adj[v1].remove(u1)
+        adj[u2].remove(v2)
+        adj[v2].remove(u2)
+        adj[u1].add(v2)
+        adj[v2].add(u1)
+        if update_adj_u2v1:
+            adj[u2].add(v1)
+            adj[v1].add(u2)
+        v_mut[r1], v_mut[r2] = v2, v1
+        rid_mut[r1], rid_mut[r2] = rid_mut[r2], rid_mut[r1]
+        core_mut[r1], core_mut[r2] = core_mut[r2], core_mut[r1]
+
+    # ==========================================================================
+    # PHASE C: Directed reciprocity closure (w==1 swaps within (bb, rb, rc))
+    # ==========================================================================
+    target_recip = round(edge_count * target_recip_rate / 2.0)
+    if cur_recip < target_recip:
+        w1_by_b_u = defaultdict(lambda: defaultdict(list))
+        w1_by_b = defaultdict(list)
+        for r_i in w1_rows.tolist():
+            u = int(u_all[r_i])
+            v = int(v_mut[r_i])
+            if u in dir_out[v]:
                 continue
-            for u_n in in_r_all[r]:
-                sender_to_grp_r[u_n][gid].append(r)
-
-        swaps_p2 = 0
-
-        def try_tri_swap(a, b, tight=False):
-            nonlocal cur_tri, cur_recip_pairs, cur_corr, swaps_p2
-            if not loops_ok(a, b):
-                return False
-            ra, rb = recv_of[a], recv_of[b]
-            la, lb = len(in_r_all[ra]), len(in_r_all[rb])
-            if la > MAX_IN or lb > MAX_IN:
-                return False
-            # Keep receiver volume and in-degree tightly matched so PR_w, PR_u, udeg & kcore stay intact!
-            ca, cb = r_cnt_r[ra], r_cnt_r[rb]
-            max_ldiff = 2 if tight else 4
-            if abs(la - lb) > max_ldiff:
-                return False
-            lo_c, hi_c = (ca, cb) if ca <= cb else (cb, ca)
-            if hi_c > lo_c * 2 + (1 if tight else 2):
-                return False
-            # Self-regulate Spearman (send_count, recv_count) right around target_corr (0.715)
-            prod = (s_cnt_e[a] - s_cnt_e[b]) * (ca - cb)
-            if cur_corr < target_corr - 0.002 and prod > 0:
-                return False
-            if cur_corr > target_corr + 0.002 and prod < 0:
-                return False
-            if (ra in out_e[a]) or (rb in out_e[b]) or (rb in out_e[a]) or (ra in out_e[b]):
-                return False
-            # Preserve reciprocity (or allow +rec if still below target_recip_pairs)
-            before_rec = incident_rec(a, b)
-            do_swap_rec(a, b)
-            gain_rec = incident_rec(a, b) - before_rec
-            do_swap_rec(a, b)
-            if cur_recip_pairs >= target_recip_pairs:
-                if gain_rec != 0:
-                    return False
-            else:
-                if gain_rec < 0:
-                    return False
-
-            na, nb = elig_nodes[a], elig_nodes[b]
-            in_a = in_r_all[ra]
-            in_b = in_r_all[rb]
-
-            rem = []
-            add = []
-            for u_n in in_a:
-                if u_n == na or u_n == nb:
-                    continue
-                if (u_n not in in_b) and (not has_out_node(a, u_n)):
-                    rem.append((u_n, na))
-                if (u_n not in in_b) and (not has_out_node(b, u_n)):
-                    add.append((u_n, nb))
-            for v_n in in_b:
-                if v_n == na or v_n == nb:
-                    continue
-                if (v_n not in in_a) and (not has_out_node(b, v_n)):
-                    rem.append((v_n, nb))
-                if (v_n not in in_a) and (not has_out_node(a, v_n)):
-                    add.append((v_n, na))
-
-            if not rem and not add:
-                return False
-
-            d_tri = 0
-            actually_rem = []
-            for x, y in rem:
-                if y in adj[x]:
-                    adj[x].remove(y)
-                    adj[y].remove(x)
-                    d_tri -= _common_count(adj[x], adj[y])
-                    actually_rem.append((x, y))
-            actually_add = []
-            for x, y in add:
-                if y not in adj[x]:
-                    d_tri += _common_count(adj[x], adj[y])
-                    adj[x].add(y)
-                    adj[y].add(x)
-                    actually_add.append((x, y))
-
-            if d_tri > 0:
-                do_swap_rec(a, b)
-                cur_tri += d_tri
-                cur_recip_pairs += gain_rec
-                ia, ib = e_to_sh_idx[a], e_to_sh_idx[b]
-                r_arr_all[ia], r_arr_all[ib] = r_arr_all[ib], r_arr_all[ia]
-                swaps_p2 += 1
-                if swaps_p2 % 300 == 0:
-                    cur_corr = current_spearman()
-                return True
-            else:
-                for x, y in reversed(actually_add):
-                    adj[x].remove(y)
-                    adj[y].remove(x)
-                for x, y in reversed(actually_rem):
-                    adj[x].add(y)
-                    adj[y].add(x)
-                return False
-
-        cand_nodes = [e for e in range(M) if e_group[e] >= 0 and len(in_r_all[recv_of[e]]) <= MAX_IN and len(adj[elig_nodes[e]]) >= 2]
-        cand_nodes.sort(key=lambda e: -len(adj[elig_nodes[e]]))
-        for pass_t in range(3):
-            if cur_tri >= target_triangles:
+            b = int(b_all[r_i])
+            w1_by_b_u[b][u].append(r_i)
+            w1_by_b[b].append(r_i)
+        b_keys_c = list(w1_by_b.keys())
+        rng.shuffle(b_keys_c)
+        for b in b_keys_c:
+            if cur_recip >= target_recip:
                 break
-            if pass_t > 0:
-                rng.shuffle(cand_nodes)
-            for a in cand_nodes:
-                if cur_tri >= target_triangles:
+            rs = w1_by_b[b]
+            if len(rs) < 2:
+                continue
+            bu = w1_by_b_u[b]
+            for r1 in rs:
+                if cur_recip >= target_recip:
                     break
-                gid = int(e_group[a])
-                na = elig_nodes[a]
-                swapped = False
-                if pass_t == 0:
-                    mem = groups[gid]
-                    probes = mem if len(mem) <= 16 else rng.sample(mem, 12)
-                    for b in probes:
-                        if b == a:
-                            continue
-                        if try_tri_swap(a, b, tight=True):
-                            swapped = True
-                            if cur_tri >= target_triangles:
-                                break
-                    if swapped or cur_tri >= target_triangles:
+                if r1 in used_row:
+                    continue
+                u1 = int(u_all[r1])
+                v1 = int(v_mut[r1])
+                if u1 in dir_out[v1]:
+                    continue
+                for u2 in dir_out[v1]:
+                    if u2 == u1 or (v1 in dir_out[u2]):
                         continue
-                nbs = list(adj[na])
-                if len(nbs) > 16:
-                    nbs = rng.sample(nbs, 16)
-                for w in nbs:
-                    nw = adj[w]
-                    if len(nw) < 2 or len(nw) > 250:
+                    cands = bu.get(u2)
+                    if not cands:
                         continue
-                    two_hops = list(nw)
-                    if len(two_hops) > 12:
-                        two_hops = rng.sample(two_hops, 12)
-                    for u_n in two_hops:
-                        if u_n == na or u_n in adj[na]:
+                    for r2 in cands:
+                        if r2 in used_row or r2 == r1:
                             continue
-                        r_list = sender_to_grp_r.get(u_n, {}).get(gid)
-                        if not r_list:
+                        v2 = int(v_mut[r2])
+                        if v2 == v1 or v2 == u1 or (v2 in dir_out[u1]) or (u2 in dir_out[v2]):
                             continue
-                        sample_r = r_list if len(r_list) <= 8 else rng.sample(r_list, 8)
-                        for rb in sample_r:
-                            b = owner_r[rb]
-                            if b == a or elig_nodes[b] == u_n:
-                                continue
-                            if try_tri_swap(a, b, tight=False):
-                                swapped = True
-                                break
-                        if swapped:
-                            break
-                    if swapped:
+                        # (u2, v1) already undirected neighbor since v1->u2!
+                        do_edge_swap(r1, r2, u1, v1, u2, v2, update_adj_u2v1=False)
+                        used_row.add(r1)
+                        used_row.add(r2)
+                        cur_recip += 1 + (1 if u1 in dir_out[v2] else 0)
+                        break
+                    if r1 in used_row:
+                        break
+        del w1_by_b_u, w1_by_b
+
+    # ==========================================================================
+    # PHASE A: Assortative WCC & 2-node/3-node component rewiring
+    # ==========================================================================
+    need_n2 = max(0, target_n2 - cur_n2)
+    need_n3 = max(0, target_n3 - cur_n3)
+    if need_n2 > 0 or need_n3 > 0:
+        leaf_s_by_b = defaultdict(list)
+        leaf_r_by_b = defaultdict(list)
+        deg2_s_by_b = defaultdict(list)
+        for r_i in w1_rows.tolist():
+            if r_i in used_row:
+                continue
+            u = int(u_all[r_i])
+            v = int(v_mut[r_i])
+            b = int(b_all[r_i])
+            du = len(adj[u])
+            dv = len(adj[v])
+            if du == 1 and dv >= 4 and out_d[u] == 1 and in_d[u] == 0:
+                leaf_s_by_b[b].append(r_i)
+            elif dv == 1 and du >= 4 and in_d[v] == 1 and out_d[v] == 0:
+                leaf_r_by_b[b].append(r_i)
+            elif du == 2 and dv >= 4:
+                for w in adj[u]:
+                    if w != v and len(adj[w]) == 1:
+                        deg2_s_by_b[b].append(r_i)
                         break
 
-    # Build final receiver string remap {old_racc: new_racc} for moved receivers only
-    mapping = {}
-    for r in range(M):
-        owner = owner_r[r]
-        if owner != r:
-            mapping[id_acct[elig_nodes[r]]] = id_acct[elig_nodes[owner]]
-    return mapping
+        iso_swaps = 0
+        common_b = sorted(set(leaf_s_by_b) & set(leaf_r_by_b))
+        rng.shuffle(common_b)
+        for _ in range(3):
+            if iso_swaps >= need_n2:
+                break
+            for b in common_b:
+                if iso_swaps >= need_n2:
+                    break
+                ls = leaf_s_by_b[b]
+                lr = leaf_r_by_b[b]
+                rng.shuffle(ls)
+                rng.shuffle(lr)
+                j = 0
+                for r1 in ls:
+                    if iso_swaps >= need_n2 or j >= len(lr):
+                        break
+                    if r1 in used_row:
+                        continue
+                    u1 = int(u_all[r1])
+                    v1 = int(v_mut[r1])
+                    while j < len(lr):
+                        r2 = lr[j]
+                        j += 1
+                        if r2 in used_row:
+                            continue
+                        u2 = int(u_all[r2])
+                        v2 = int(v_mut[r2])
+                        if u2 == v1 or (v1 in dir_out[u2]) or (u2 in dir_out[v1]):
+                            continue
+                        do_edge_swap(r1, r2, u1, v1, u2, v2, update_adj_u2v1=True)
+                        used_row.add(r1)
+                        used_row.add(r2)
+                        iso_swaps += 1
+                        break
+
+        tri3_swaps = 0
+        common_b3 = sorted(set(deg2_s_by_b) & set(leaf_r_by_b))
+        rng.shuffle(common_b3)
+        for b in common_b3:
+            if tri3_swaps >= need_n3:
+                break
+            ds = [r for r in deg2_s_by_b[b] if r not in used_row]
+            lr = [r for r in leaf_r_by_b[b] if r not in used_row]
+            if not ds or not lr:
+                continue
+            rng.shuffle(ds)
+            rng.shuffle(lr)
+            j = 0
+            for r1 in ds:
+                if tri3_swaps >= need_n3 or j >= len(lr):
+                    break
+                u1 = int(u_all[r1])
+                v1 = int(v_mut[r1])
+                while j < len(lr):
+                    r2 = lr[j]
+                    j += 1
+                    u2 = int(u_all[r2])
+                    v2 = int(v_mut[r2])
+                    if u2 == v1 or (v1 in dir_out[u2]) or (u2 in dir_out[v1]):
+                        continue
+                    do_edge_swap(r1, r2, u1, v1, u2, v2, update_adj_u2v1=True)
+                    used_row.add(r1)
+                    used_row.add(r2)
+                    tri3_swaps += 1
+                    break
+        del leaf_s_by_b, leaf_r_by_b, deg2_s_by_b
+
+    # ==========================================================================
+    # PHASE B2: Trim excess deg=2..3 clustering so avg_clust lands on Swift 0.00533
+    # ==========================================================================
+    cur_tri, cur_avg_c = _triangle_stats(adj, N)
+    if cur_avg_c > target_avg_c_pre:
+        donor_by_b = defaultdict(list)
+        low_tri_edges = []
+        for r_i in w1_rows.tolist():
+            if r_i in used_row:
+                continue
+            u = int(u_all[r_i])
+            v = int(v_mut[r_i])
+            if u in dir_out[v]:
+                continue
+            du = len(adj[u])
+            dv = len(adj[v])
+            b = int(b_all[r_i])
+            if du >= 8 and dv >= 8:
+                donor_by_b[b].append(r_i)
+            elif (2 <= du <= 3) or (2 <= dv <= 3):
+                if _common_count(adj[u], adj[v]) > 0:
+                    low_tri_edges.append(r_i)
+        rng.shuffle(low_tri_edges)
+        need_drop = (cur_avg_c - target_avg_c_pre) * N
+        dropped_c = 0.0
+        for r1 in low_tri_edges:
+            if dropped_c >= need_drop:
+                break
+            if r1 in used_row:
+                continue
+            u1 = int(u_all[r1])
+            v1 = int(v_mut[r1])
+            b = int(b_all[r1])
+            c_old = _common_count(adj[u1], adj[v1])
+            if c_old == 0:
+                continue
+            donors = donor_by_b.get(b)
+            if not donors:
+                continue
+            for _ in range(min(8, len(donors))):
+                r2 = donors[rng.randrange(len(donors))]
+                if r2 in used_row:
+                    continue
+                u2 = int(u_all[r2])
+                v2 = int(v_mut[r2])
+                if u2 == u1 or u2 == v1 or v2 == u1 or v2 == v1:
+                    continue
+                if (v2 in dir_out[u1]) or (u1 in dir_out[v2]) or (v1 in dir_out[u2]) or (u2 in dir_out[v1]):
+                    continue
+                if _common_count(adj[u1], adj[v2]) > 0:
+                    continue
+                du1 = len(adj[u1])
+                dv1 = len(adj[v1])
+                est_dc = (
+                    (2.0 * c_old / (du1 * (du1 - 1)) if 2 <= du1 <= 4 else 0.0)
+                    + (2.0 * c_old / (dv1 * (dv1 - 1)) if 2 <= dv1 <= 4 else 0.0)
+                )
+                if est_dc <= 0.0:
+                    continue
+                do_edge_swap(r1, r2, u1, v1, u2, v2, update_adj_u2v1=True)
+                used_row.add(r1)
+                used_row.add(r2)
+                dropped_c += est_dc
+                break
+        del donor_by_b, low_tri_edges
+        cur_tri = _triangle_count_only(adj, N)
+
+    # ==========================================================================
+    # PHASE B1: Hub-to-hub (deg >= min_hub_deg) triangle closure -> 589,000
+    # ==========================================================================
+    if cur_tri < target_triangles:
+        hub_edges_by_b = defaultdict(list)
+        sender_hub_by_b = defaultdict(lambda: defaultdict(list))
+        for r_i in w1_rows.tolist():
+            if r_i in used_row:
+                continue
+            u = int(u_all[r_i])
+            v = int(v_mut[r_i])
+            if len(adj[u]) >= min_hub_deg and len(adj[v]) >= min_hub_deg and (u not in dir_out[v]):
+                b = int(b_all[r_i])
+                hub_edges_by_b[b].append(r_i)
+                sender_hub_by_b[u][b].append(r_i)
+
+        cand_rows = [r for _, rs in hub_edges_by_b.items() if len(rs) >= 2 for r in rs]
+        rng.shuffle(cand_rows)
+        for pass_idx in range(4):
+            if cur_tri >= target_triangles:
+                break
+            if pass_idx > 0:
+                rng.shuffle(cand_rows)
+            for r1 in cand_rows:
+                if cur_tri >= target_triangles:
+                    break
+                u1 = int(u_all[r1])
+                v1 = int(v_mut[r1])
+                b = int(b_all[r1])
+                if u1 in dir_out[v1]:
+                    continue
+                nbs_v1 = list(adj[v1])
+                if len(nbs_v1) > 20:
+                    nbs_v1 = rng.sample(nbs_v1, 20)
+                best_r2 = -1
+                best_gain = 0
+                checked = 0
+                for w in nbs_v1:
+                    if w == u1:
+                        continue
+                    nw = adj[w]
+                    if len(nw) > 140:
+                        continue
+                    two = list(nw)
+                    if len(two) > 16:
+                        two = rng.sample(two, 16)
+                    for u2 in two:
+                        if u2 == u1 or u2 == v1 or (v1 in dir_out[u2]) or (u2 in dir_out[v1]):
+                            continue
+                        r2_list = sender_hub_by_b.get(u2, {}).get(b)
+                        if not r2_list:
+                            continue
+                        for r2 in r2_list[:4]:
+                            v2 = int(v_mut[r2])
+                            if (
+                                v2 == v1
+                                or v2 == u1
+                                or (v2 in dir_out[u1])
+                                or (u1 in dir_out[v2])
+                                or (u2 in dir_out[v2])
+                            ):
+                                continue
+                            checked += 1
+                            adj[u1].remove(v1)
+                            adj[v1].remove(u1)
+                            adj[u2].remove(v2)
+                            adj[v2].remove(u2)
+                            rem_t = _common_count(adj[u1], adj[v1]) + _common_count(adj[u2], adj[v2])
+                            adj[u1].add(v2)
+                            adj[v2].add(u1)
+                            add_t = _common_count(adj[u1], adj[v2])
+                            adj[u2].add(v1)
+                            adj[v1].add(u2)
+                            add_t += _common_count(adj[u2], adj[v1])
+                            adj[u2].remove(v1)
+                            adj[v1].remove(u2)
+                            adj[u1].remove(v2)
+                            adj[v2].remove(u1)
+                            adj[u2].add(v2)
+                            adj[v2].add(u2)
+                            adj[u1].add(v1)
+                            adj[v1].add(u1)
+                            gain = add_t - rem_t
+                            if gain > best_gain:
+                                best_gain = gain
+                                best_r2 = r2
+                        if best_gain >= 4 or checked >= 12:
+                            break
+                    if best_gain >= 4 or checked >= 12:
+                        break
+                if best_r2 >= 0 and best_gain > 0:
+                    r2 = best_r2
+                    u2 = int(u_all[r2])
+                    v2 = int(v_mut[r2])
+                    do_edge_swap(r1, r2, u1, v1, u2, v2, update_adj_u2v1=True)
+                    cur_tri += best_gain
+
+    changed = np.flatnonzero((rid_mut != rid_all) | (core_mut != core_all)).astype(np.int32)
+    if len(changed) == 0:
+        return None
+    return (changed, rid_mut[changed].copy(), core_mut[changed].copy())

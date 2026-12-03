@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "bd803117ec557385bbdbcf0f225288797367b5be5e29609388bd5a2e6c3e5ce2",
-    "uncompressed_bytes": 4988396,
+    "sha256": "c11f11ed9bc8d41c0ec0398a9ab01664feffdd71a857ec9f66668204bdbfe8df",
+    "uncompressed_bytes": 4950690,
     "files": 17
   },
   "traced_rows": 50000,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 4,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 4,
-    "final_round_additions_on": 47,
-    "final_round_additions": 56,
+    "final_round_additions_on": 53,
+    "final_round_additions": 62,
     "reduced": 2,
     "unreached": 0,
     "zero_in_the_model": 1
@@ -638,16 +638,15 @@
     {
       "step": 6,
       "kind": "final",
-      "name": "Receiver accounts are swapped between receivers of the same bank, customer types, country, account format and number of zeros, so that more accounts pay each other back; every account keeps its number of payments",
+      "name": "Receivers are swapped between payments of the same sending bank, receiving bank and receiver country, so that the account network has the file's payments back, triangles and groups of two and three accounts; every account keeps its number of payments",
       "short": "Receivers swapped for payments back",
       "tables": [
         "account_swap_s16"
       ],
       "calls": [
-        "account_swap.py:plan_account_swaps",
-        "account_swap.py:change_account_line"
+        "account_swap.py:plan_account_swaps"
       ],
-      "fit": "Swift sample of one million payments: payments back 0.83% of account pairs, triangles and rank correlation",
+      "fit": "Swift sample of one million payments: payments back 0.83% of account pairs, triangles, groups of two and three accounts, rank correlation (s21 build)",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -1907,6 +1906,107 @@
         "functions_not_reached": []
       },
       "left_out_megabytes": 0.4
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The two check digits of an IBAN are its last six digits modulo 97, and each account of a bank has its own serial inside the country's range",
+      "short": "IBAN check digits from the serial",
+      "tables": [
+        "iban_mod97_s21"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "exact rule: in all 10,847,666 IBAN places of the file the check digits are the last six digits modulo 97 (s21)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 5,
+      "kind": "final",
+      "name": "The file ends at its last timestamp, and the last day has its own hours",
+      "short": "Last day of the file",
+      "tables": [
+        "source_end",
+        "last_day_hour_p"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "whole file: its last timestamp, 31 July 2023; hours of the last day by the s21 build",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "final",
+      "name": "Durations of Covered payments are set by number of banks, 3 to 6",
+      "short": "Covered durations by number of banks",
+      "tables": [
+        "v7_duration_covered"
+      ],
+      "calls": [
+        "synthetic_generator.py:copy_core"
+      ],
+      "fit": "before July, by the s21 build (not re-derived in this repository)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "Scam payments keep the routes and the durations of their kind",
+      "short": "Scam routes and durations",
+      "tables": [
+        "event_routing_s16",
+        "scam_duration_quantiles"
+      ],
+      "calls": [
+        "synthetic_generator.py:copy_core"
+      ],
+      "fit": "before July, by the s21 build (not re-derived in this repository)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "final",
+      "name": "Some non-USD amounts are written with two significant digits or as whole units",
+      "short": "Non-USD amounts rounded",
+      "tables": [
+        "amount.p_sig2_nonusd",
+        "amount.p_whole_nonusd"
+      ],
+      "calls": [
+        "notebook_support.py:generate_amounts"
+      ],
+      "fit": "before July, by the s21 build (not re-derived in this repository)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Numbered lines of the party text by country",
+      "short": "Numbered lines by country",
+      "tables": [
+        "party_text.country_numbered_prob"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, by the s21 build (not re-derived in this repository)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
     }
   ]
 }

@@ -39,8 +39,10 @@ PITCH_FEATURES = {
                        'Matching more fields reduces false alarms. Checking only earlier records finds fewer duplicates.'),
 }
 
+UNNUMBERED = [0]   # cover and closing slides carry no number and are not counted
+
 def frame(kicker, title):
-    s = prs.slides.add_slide(BLANK); n = len(prs.slides)
+    s = prs.slides.add_slide(BLANK); n = len(prs.slides) - UNNUMBERED[0]
     box(s, 0, 0, 0.14, H, fill=ACCENT)
     text(s, LEFT, 0.45, 8, kicker.upper(), 10, ACCENT, True)
     text(s, RIGHT - 4, 0.45, 4, 'TEAM PEARSEN', 10, MUTED, True, align='right')

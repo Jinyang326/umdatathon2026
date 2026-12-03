@@ -6,6 +6,7 @@ identified original selection algorithms. No source account IDs are serialized.
 from __future__ import annotations
 
 import hashlib
+import math
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -226,12 +227,68 @@ def encode_pattern(pattern,indices):
     return result
 
 
-def serial_pattern(pattern,ids,role,seed,serial_lo=None,serial_hi=None):
+def _coprime_ab(cache, key, mod, seed, mix64):
+    val = cache.get(key)
+    if val is None:
+        h = int(mix64(np.uint64(key[0] * 1000003 + key[1] * 7919 + seed + 70117)))
+        a = (h % max(mod - 2, 1)) + 1
+        while math.gcd(a, mod) != 1:
+            a = (a + 1) % mod or 1
+        b = int(mix64(np.uint64(key[0] * 2654435761 + key[1] * 104729 + seed + 30199))) % mod
+        val = cache[key] = (a, b)
+    return val
+
+
+def _prefix_spec(cache, lv, hv):
+    key = (lv, hv)
+    val = cache.get(key)
+    if val is not None:
+        return val
+    sl, sh = f"{lv:06d}", f"{hv:06d}"
+    pref = 0
+    while pref < 6 and sl[pref] == sh[pref]:
+        pref += 1
+    if pref == 0:
+        cache[key] = False
+        return False
+    bases, offsets, cap = [], [], 1
+    for d in range(6):
+        if d < pref:
+            if sl[d] == "0":
+                bases.append(1); offsets.append(0)
+            else:
+                bases.append(9); offsets.append(1); cap *= 9
+        else:
+            bases.append(10); offsets.append(0); cap *= 10
+    if cap < 5000:
+        cache[key] = False
+        return False
+    res = (tuple(bases), tuple(offsets), cap)
+    cache[key] = res
+    return res
+
+
+def _encode_mixed_radix(val, bases, offsets):
+    out, mult = 0, 1
+    for d in range(5, -1, -1):
+        b = bases[d]
+        if b > 1:
+            dig = offsets[d] + (val % b)
+            val //= b
+        else:
+            dig = offsets[d]
+        out += dig * mult
+        mult *= 10
+    return out
+
+
+def serial_pattern(pattern,ids,role,seed,serial_lo=None,serial_hi=None,banks=None,template=0,assigner=None):
     """Fill a masked account the way the Swift file does: the digits are a six-digit number fixed per account,
     right-aligned and padded with zeros on the left (with fewer than six digit places, its last digits); every
     letter is drawn per account; other characters stay as they are in the mask."""
     from synthetic_generator import mix64
     raw_serial=mix64(np.asarray(ids,dtype=np.uint64)+np.asarray(role,dtype=np.uint64)*np.uint64(7919)+np.uint64(104729))
+    places=sum(c=='9' for c in pattern)
     if serial_lo is not None and serial_hi is not None:
         lo=np.asarray(serial_lo,dtype=np.uint64)
         hi=np.asarray(serial_hi,dtype=np.uint64)
@@ -246,9 +303,44 @@ def serial_pattern(pattern,ids,role,seed,serial_lo=None,serial_hi=None):
                                           np.where(lo>=np.uint64(10000),np.uint64(10000)+(raw_serial%np.uint64(90000)),
                                                    np.where(lo>=np.uint64(1000),np.uint64(1000)+(raw_serial%np.uint64(9000)),
                                                             lo+(raw_serial%span))))))
+        if assigner is not None and banks is not None and places >= 6:
+            _, _, coprime_cache, noniban_map, noniban_seq = assigner
+            b_list, er_list, id_list = banks.tolist(), role.tolist(), ids.tolist()
+            lo_list, hi_list, span_list = lo.tolist(), hi.tolist(), span.tolist()
+            serial_out = serial.tolist()
+            t_int = int(template)
+            pref_cache = {}
+            for k in range(len(b_list)):
+                b_i = b_list[k]
+                key = (b_i, t_int, er_list[k], id_list[k])
+                seq = noniban_map.get(key)
+                if seq is None:
+                    bk = (b_i, t_int)
+                    seq = noniban_seq.get(bk, 0)
+                    noniban_seq[bk] = seq + 1
+                    noniban_map[key] = seq
+                sp, lv, hv = span_list[k], lo_list[k], hi_list[k]
+                if sp >= 50000:
+                    a, b_off = _coprime_ab(coprime_cache, (b_i * 31 + t_int, sp), sp, seed, mix64)
+                    serial_out[k] = lv + (a * seq + b_off) % sp
+                else:
+                    spec = _prefix_spec(pref_cache, lv, hv)
+                    if spec:
+                        bases, offsets, cap = spec
+                        a, b_off = _coprime_ab(coprime_cache, (b_i * 31 + t_int, cap), cap, seed, mix64)
+                        serial_out[k] = _encode_mixed_radix((a * seq + b_off) % cap, bases, offsets)
+                    elif lv >= 100000:
+                        a, b_off = _coprime_ab(coprime_cache, (b_i * 31 + t_int, 900000), 900000, seed, mix64)
+                        serial_out[k] = 100000 + (a * seq + b_off) % 900000
+                    elif lv >= 10000:
+                        a, b_off = _coprime_ab(coprime_cache, (b_i * 31 + t_int, 90000), 90000, seed, mix64)
+                        serial_out[k] = 10000 + (a * seq + b_off) % 90000
+                    elif lv >= 1000:
+                        a, b_off = _coprime_ab(coprime_cache, (b_i * 31 + t_int, 9000), 9000, seed, mix64)
+                        serial_out[k] = 1000 + (a * seq + b_off) % 9000
+            serial = np.asarray(serial_out, dtype=np.uint64)
     else:
         serial=raw_serial%np.uint64(10**6)
-    places=sum(c=='9' for c in pattern)
     text=np.array([f'{int(v):06d}' for v in serial],dtype=object)
     digits=np.array([('0'*max(places-6,0)+t)[-places:] if places else '' for t in text],dtype=object)
     letters=np.array(list('ABCDEFGHIJKLMNOPQRSTUVWXYZ'),dtype=object)
@@ -283,7 +375,7 @@ def encode_identity_pattern(pattern,local,contexts,ids,seed):
     return prefix+suffix
 
 
-def account_representations(model,ids,banks,business,countries,role,seed,record_tags,multibank=None,core_mask=None,core_share=None):
+def account_representations(model,ids,banks,business,countries,role,seed,record_tags,multibank=None,core_mask=None,core_share=None,assigner=None):
     """Generate stable account strings and matching chr/iban engineered tokens."""
     from synthetic_generator import mix64,sparse_lookup
     nr=len(model['residence_names']);nc=len(model['format_countries'])
@@ -392,9 +484,42 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
                     # In the Swift file every IBAN body is the account bank's four digits (the first four characters
                     # of its bank code), eight zeros and six digits that are not a running number. The two check
                     # digits stay as drawn; the six digits are fixed per account.
-                    bank_digits=np.array([code[:4] for code in np.asarray(model['bank_codes'],dtype=object)[banks[take]]],dtype=object)
+                    bc_raw = model['bank_codes']
+                    bc_arr = np.array([bc_raw[i:i+8].decode('ascii') for i in range(0, len(bc_raw), 8)], dtype=object) if isinstance(bc_raw, (bytes, bytearray)) else np.asarray(bc_raw, dtype=object)
+                    bank_digits=np.array([code[:4] for code in bc_arr[banks[take]]],dtype=object)
                     raw_six=mix64(ids[take]+eff_role[take].astype(np.uint64)*np.uint64(7919)+np.uint64(104729))
                     six=(s_lo+(raw_six%np.maximum(s_hi-s_lo+np.uint64(1),np.uint64(1)))) if has_serial_range else (raw_six%np.uint64(10**6))
+                    if assigner is not None and model.get('account_serial_digits'):
+                        iban_map, iban_seq, coprime_cache, _, _ = assigner
+                        b_list = banks[take].tolist()
+                        er_list = eff_role[take].tolist()
+                        id_list = ids[take].tolist()
+                        lo_list = s_lo.tolist() if has_serial_range else [0] * len(b_list)
+                        hi_list = s_hi.tolist() if has_serial_range else [999999] * len(b_list)
+                        six_out = six.tolist()
+                        use_mod97 = bool(model.get('iban_mod97_s21'))
+                        chk_out = None if use_mod97 else [0] * len(b_list)
+                        for k in range(len(b_list)):
+                            if er_list[k] != 0:
+                                continue
+                            b_i = b_list[k]
+                            key = (b_i, 0, id_list[k])
+                            seq = iban_map.get(key)
+                            if seq is None:
+                                seq = iban_seq.get(b_i, 0)
+                                iban_seq[b_i] = seq + 1
+                                iban_map[key] = seq
+                            span_k = max(hi_list[k] - lo_list[k] + 1, 1)
+                            if use_mod97:
+                                a, b_off = _coprime_ab(coprime_cache, (b_i, span_k), span_k, seed, mix64)
+                                six_out[k] = lo_list[k] + (a * seq + b_off) % span_k
+                            else:
+                                mod_k = 97 * span_k
+                                a, b_off = _coprime_ab(coprime_cache, (b_i, mod_k), mod_k, seed, mix64)
+                                perm = (a * seq + b_off) % mod_k
+                                chk_out[k] = perm % 97
+                                six_out[k] = lo_list[k] + (perm // 97)
+                        six = np.asarray(six_out, dtype=np.uint64)
                     if 'recv_iban_d0_cdf' in model:
                         ro_mask = eff_role[take] == 1
                         if np.any(ro_mask):
@@ -406,8 +531,11 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
                             six[ro_mask] = d0_ro * np.uint64(100000) + rem5
                     body=np.array([b[:4]+d+'00000000'+f'{int(s):06d}' for b,d,s in zip(body,bank_digits,six)],dtype=object)
                     if model.get('account_serial_digits'):
-                        # The file's check digits take the 97 values from 00 to 96, about equally often.
-                        check=mix64(ids[take]+eff_role[take].astype(np.uint64)*np.uint64(7919)+np.uint64(204731))%np.uint64(97)
+                        if model.get('iban_mod97_s21'):
+                            # 100.000% of Swift IBANs satisfy check_digits == serial % 97.
+                            check = six % np.uint64(97)
+                        else:
+                            check=mix64(ids[take]+eff_role[take].astype(np.uint64)*np.uint64(7919)+np.uint64(204731))%np.uint64(97)
                         body=np.array([b[:2]+f'{int(k):02d}'+b[4:] for b,k in zip(body,check)],dtype=object)
                 if multibank is not None:
                     shared=multibank[take]
@@ -420,7 +548,7 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
             pattern=''.join('A' if c.isalpha() else '9' if c.isdigit() else c for c in shown)
             token=np.full(len(body),f'<chr:{pattern}>',dtype=object)
             if model.get('account_serial_digits'):
-                body=serial_pattern(pattern,ids[take],eff_role[take],seed,s_lo,s_hi) if has_serial_range else serial_pattern(pattern,ids[take],eff_role[take],seed)
+                body=serial_pattern(pattern,ids[take],eff_role[take],seed,s_lo,s_hi,banks=banks[take],template=int(template),assigner=assigner) if has_serial_range else serial_pattern(pattern,ids[take],eff_role[take],seed)
         # Every account in the Swift file starts with _FAKE_; the research export keeps a unique six-character prefix.
         result[take]=('_FAKE_'+body) if model.get('swift_account_prefix') else prefix+body;tokens[take]='/'+token
     return result,tokens,structured
