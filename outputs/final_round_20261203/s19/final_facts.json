@@ -1,0 +1,402 @@
+{
+ "package": {
+  "name": "s19",
+  "zip_sha256": "96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742",
+  "uncompressed_bytes": 4981783,
+  "files": 17,
+  "built_from": "s18 (31db4b13) with July exchange rates from July payments, fitted text lengths written exactly, and the unused first-round text layouts dropped; reviews/final_generator_s19_20261203.md"
+ },
+ "leaderboard": {
+  "checked": "screenshot from Eugene on 3 December 2026 (morning); ten teams and the organisers' test entry",
+  "weights": {
+   "graph": 20,
+   "features": 64,
+   "text": 16
+  },
+  "final_package": {
+   "package": "s15",
+   "upload": "second scored upload, 2 December 2026, 11:15:15 PM",
+   "total": 95.94,
+   "graph": 88.2,
+   "features": 97.5,
+   "text": 99.2,
+   "place": 4
+  },
+  "first_scored_upload": {
+   "upload": "5:37:47 PM, the S11 package with the direct main.py (e2356757)",
+   "total": 95.83,
+   "graph": 87.7,
+   "features": 97.5,
+   "text": 99.2
+  },
+  "first_place": {
+   "team": "TEMPEH GEPREK",
+   "total": 96.25,
+   "graph": 88.4,
+   "features": 97.8,
+   "text": 99.9,
+   "reached": "2 December 2026, 11:39:09 PM"
+  },
+  "source": "screenshots from Eugene",
+  "second_place": {
+   "team": "Teh O Limau Ais",
+   "total": 96.14,
+   "graph": 88.6,
+   "features": 97.6,
+   "text": 99.6
+  },
+  "behind_first": 0.31,
+  "final_upload": {
+   "package": "s19",
+   "zip_sha256": "96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742",
+   "total": null,
+   "note": "the third upload counts as the team's output; its score is shown only to the team"
+  },
+  "third_place": {
+   "team": "Frogger",
+   "total": 96.09,
+   "graph": 88.2,
+   "features": 97.6,
+   "text": 99.8,
+   "reached": "2 December 2026, 12:42:57 AM"
+  },
+  "fifth_place": {
+   "team": "DDoS",
+   "total": 95.89,
+   "graph": 88.1,
+   "features": 97.5,
+   "text": 99.2
+  },
+  "teams": 10,
+  "earlier_snapshots": [
+   {
+    "checked": "2 December 2026, 11:20:52 PM (Malaysian time), scores as of 11:19:05 PM",
+    "place": 2,
+    "teams": 9,
+    "first_place": {
+     "team": "Frogger",
+     "total": 96.09,
+     "graph": 88.2,
+     "features": 97.6,
+     "text": 99.8
+    }
+   },
+   {
+    "checked": "2 December 2026, 11:39 PM",
+    "place": 3,
+    "first_place": "TEMPEH GEPREK 96.25"
+   }
+  ],
+  "as_of": "3 December 2026"
+ },
+ "account_network": {
+  "note": "joined sender and receiver accounts, one million payments, seed 2026; Swift samples: hash(blk, r) % 10 = 0 and 1 of the parquet copy; script scripts/graphm.py",
+  "swift_sample": {
+   "sender_accounts": 150467,
+   "receiver_accounts": 414008,
+   "shared": 75397,
+   "sent_by_shared": 0.8903809509520023,
+   "received_by_shared": 0.6027917398110499,
+   "reciprocal_pairs": 0.00828685565687499,
+   "shared_strength_rank_corr": 0.7063850991022261,
+   "shared_same_type": 0.44776317360107165
+  },
+  "second_swift_sample": {
+   "shared": 74977,
+   "reciprocal_pairs": 0.008336084957325785,
+   "shared_strength_rank_corr": 0.7062445349753138
+  },
+  "final_package": {
+   "sender_accounts": 151804,
+   "receiver_accounts": 415646,
+   "shared": 77292,
+   "sent_by_shared": 0.887938,
+   "received_by_shared": 0.587054,
+   "reciprocal_pairs": 0.008169342572610738,
+   "shared_strength_rank_corr": 0.7013798939212409,
+   "shared_same_type": 0.4586632510479739
+  },
+  "first_scored_upload": {
+   "shared": 212,
+   "reciprocal_pairs": 0.0,
+   "shared_strength_rank_corr": 0.10405255461949917
+  },
+  "whole_file": {
+   "sender_accounts": 391132,
+   "receiver_accounts": 2590877,
+   "in_both_roles": 253120,
+   "payments_sent_by_such_accounts": 0.9765,
+   "payments_received_by_such_accounts": 0.6426,
+   "same_bank_in_both_roles": 0.9987,
+   "same_customer_type_in_both_roles": 0.496
+  },
+  "scored_s15": {
+   "shared": 77614,
+   "reciprocal_pairs": 0.0070344597727180465,
+   "receiver_accounts": 421604
+  },
+  "shape": {
+   "note": "Jensen-Shannon distance (base 2) to Swift sample 0 of the histograms in account_network/*.json; script scripts/account_network_shape.py",
+   "second_swift_sample": {
+    "undirected_degree": 0.00247,
+    "k_core": 0.02232,
+    "pagerank_unweighted": 0.00455,
+    "pagerank_weighted": 0.00417,
+    "payments_back_share": 0.008324428296644582,
+    "triangles": 590957,
+    "average_clustering": 0.005229027525353669,
+    "nodes": 489693
+   },
+   "s15": {
+    "undirected_degree": 0.01266,
+    "k_core": 0.02975,
+    "pagerank_unweighted": 0.02595,
+    "pagerank_weighted": 0.02296,
+    "payments_back_share": 0.00702279149017995,
+    "triangles": 511475,
+    "average_clustering": 0.004502932971232232,
+    "nodes": 495794
+   },
+   "pkg11": {
+    "undirected_degree": 0.01345,
+    "k_core": 0.0275,
+    "pagerank_unweighted": 0.01674,
+    "pagerank_weighted": 0.01551,
+    "payments_back_share": 0.0072790472464678985,
+    "triangles": 531333,
+    "average_clustering": 0.00460439559759978,
+    "nodes": 490117
+   },
+   "final_package": {
+    "undirected_degree": 0.01146,
+    "k_core": 0.02655,
+    "pagerank_unweighted": 0.0153,
+    "pagerank_weighted": 0.0146,
+    "payments_back_share": 0.008157680961135576,
+    "triangles": 526805,
+    "average_clustering": 0.0058205747227314305,
+    "nodes": 490158
+   },
+   "swift_sample": {
+    "reciprocal_edge_share": 0.008272009683469453,
+    "triangles": 588227,
+    "average_clustering": 0.005425229233559545,
+    "nodes": 489078
+   }
+  }
+ },
+ "exact_usd_amounts": {
+  "note": "payments by how often their exact USD amount occurs, bins 1, 2, 3-4, 5-9, 10-19, 20-49, 50-99, 100-499, 500+; Jensen-Shannon distance to a Swift sample",
+  "distance": {
+   "two_swift_samples": 0.0045,
+   "with_the_spread": 0.1044,
+   "one_rate_per_day": 0.0272
+  },
+  "distinct_usd_amounts": {
+   "swift_samples": [
+    631610,
+    631092
+   ],
+   "with_the_spread": 671588,
+   "one_rate_per_day": 627020
+  },
+  "eur_above_1000_sharing_an_exact_amount_that_day_percent": {
+   "swift_samples": [
+    14.85,
+    14.99
+   ],
+   "with_the_spread": 0.76,
+   "one_rate_per_day": 14.51,
+   "whole_file": 21.26,
+   "whole_file_next_day": 0.85
+  },
+  "cents_distance": {
+   "with_the_spread": 0.0088,
+   "one_rate_per_day": 0.0113,
+   "two_swift_samples": 0.006,
+   "final_package": 0.0095
+  }
+ },
+ "bank_pair_test": {
+  "note": "one-payment pairs of first and last bank, whole file; not kept in the package",
+  "mean_stored_partners_shared": {
+   "swift": 80.3,
+   "draw_by_weight": 67.5
+  },
+  "sending_banks_per_receiving_bank": {
+   "without": 0.008,
+   "walk": 0.0175,
+   "best_of_three": 0.0129,
+   "two_swift_samples": 0.008
+  },
+  "customer_bank_average_clustering": {
+   "swift": 0.5215,
+   "without": 0.4885,
+   "best_of_three": 0.5346
+  },
+  "our_total": {
+   "without": 93.877,
+   "walk": 93.839,
+   "best_of_three": 93.856
+  },
+  "clustering_of_banks_with_two_partners": {
+   "swift_samples": [
+    0.53,
+    0.494
+   ],
+   "package": 0.421,
+   "note": "graph of first and last bank, one million payments"
+  }
+ },
+ "middle_banks": {
+  "middle_bank_a_stored_partner_of_either_end": {
+   "swift": 0.881,
+   "draw_by_busyness": 0.881,
+   "package": 0.88
+  },
+  "three_bank_payments": 2097906
+ },
+ "progression": {
+  "note": "mean Jensen-Shannon distance over our 70 checks, seed 2026, each against the same cached Swift sample",
+  "steps": [
+   [
+    "Preliminary-round generator cut to 5 MB",
+    "outputs/final_round_20261130/aligned/step0-packaged-clock-corrected-2026.json"
+   ],
+   [
+    "Fixed layouts, bank count and middle banks",
+    "outputs/final_round_20261201/submitted/package-2026.json"
+   ],
+   [
+    "All bank pairs with two or more payments stored",
+    "outputs/final_round_20261201/package_2/main-2026.json"
+   ],
+   [
+    "Short account formats as written",
+    "outputs/final_round_20261201/package_4/main-2026.json"
+   ],
+   [
+    "Receivers and senders by bank",
+    "outputs/final_round_20261201/package_6/main-2026.json"
+   ],
+   [
+    "Weekday by the first bank's country",
+    "outputs/final_round_20261201/package_7/main-2026.json"
+   ],
+   [
+    "Arabic-script names, bank pairs as in a sample",
+    "outputs/final_round_20261202/package_8/main-2026.json"
+   ],
+   [
+    "Line breaks, receiver's country by customer type",
+    "outputs/final_round_20261202/package_9/main-2026.json"
+   ],
+   [
+    "Sender text by account rank",
+    "outputs/final_round_20261202/package_10/main-2026.json"
+   ],
+   [
+    "Shared accounts, coupled by rank",
+    "outputs/final_round_20261203/s13/main-2026.json"
+   ],
+   [
+    "Sender text punctuation and numbers",
+    "outputs/final_round_20261203/s14/main-2026.json"
+   ],
+   [
+    "One rate per currency and day",
+    "outputs/final_round_20261203/s15/main-2026.json"
+   ],
+   [
+    "Busiest senders' text by rank, rounded amounts, receivers' countries",
+    "outputs/final_round_20261203/pkg11/main-2026.json"
+   ],
+   [
+    "Receivers swapped, one-payment pairs closing triangles",
+    "outputs/final_round_20261203/s18/main-2026.json"
+   ],
+   [
+    "Exact text lengths and July exchange rates",
+    "outputs/final_round_20261203/s19/main-2026.json"
+   ]
+  ]
+ },
+ "scam_victims": {
+  "romance_counts_follow_bank_volume_correlation": {
+   "India": 0.98,
+   "China": 0.96
+  },
+  "home_currency_share": 0.947,
+  "source": "teammate's s9 and s10 reviews, 2 December 2026 (claude/um-2026-teammate-s9-reviewed..., um-2026-teammate-s10-reviewed...)"
+ },
+ "our_checks_first_scored_upload": {
+  "graph_points": 99.144,
+  "text_points": 98.005,
+  "features_points": 91.194,
+  "total": 93.806,
+  "source": "score_like_leaderboard.py on the S11 direct output, seed 2026"
+ },
+ "real_practice": {
+  "mt103": {
+   "source": "Deutsche Bank (2022), Payments formatting guide",
+   "url": "https://corporate-bank.db.com/files/documents/corporate-bank-institutional-cash-payments-formatting-guide.pdf",
+   "statement": "50K and 59: optional account line [/34x] and up to four lines of 35 characters (4*35x); 50F and 59F: numbered lines 1!n/33x"
+  },
+  "ecb": {
+   "source": "European Central Bank, euro foreign exchange reference rates",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "statement": "published once per working day around 16:00 CET, for information only; use for transactions strongly discouraged"
+  },
+  "gpi": {
+   "source": "Nilsson et al. (2022), BIS",
+   "url": "https://www.bis.org/cpmi/publ/swift_gpi.pdf",
+   "statement": "just over one intermediary between originator and beneficiary banks; prolonged processing largely at the beneficiary bank; speed varies by route"
+  },
+  "pmpg": {
+   "source": "PMPG (2026), Cover payments guideline 4.1.1",
+   "url": "https://swift.com/swift_resource/252248",
+   "statement": "cover variant determined by the sending bank from the initial transaction type; most commercial payments settled serially"
+  },
+  "uk_finance": {
+   "source": "UK Finance (2026), Annual fraud report",
+   "url": "https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf",
+   "statement": "romance scams: 9.7 payments on average per scam, the highest of eight scam types"
+  },
+  "file_first_bank_share_of_two_bank_durations": {
+   "value": 0.608,
+   "source": "preliminary deck, slide 12 (19 November 2026)"
+  },
+  "file_indirect_share": {
+   "value": 0.877,
+   "source": "preliminary deck, slide 7: always Indirect gives 87.7% correct on routes of three or more banks"
+  }
+ },
+ "our_scale_totals": {
+  "note": "total on our scale with leaderboard weights, one million payments, seeds 2026, 7 and 42",
+  "s15": {
+   "2026": 93.869,
+   "7": 93.848,
+   "42": 93.831
+  },
+  "pkg11": {
+   "2026": 93.903,
+   "7": 93.879,
+   "42": 93.851
+  },
+  "pkg11_with_receiver_swap": {
+   "2026": 93.903,
+   "7": 93.879,
+   "42": 93.851
+  },
+  "s18": {
+   "2026": 93.912,
+   "7": 93.886,
+   "42": 93.862
+  },
+  "s19": {
+   "2026": 93.923,
+   "7": 93.895,
+   "42": 93.873
+  }
+ }
+}

@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "submission/PEARSEN_generator.zip"
-RECORD = json.loads((ROOT / "outputs/final_round_20261203/s18/verification.json").read_text())
+RECORD = json.loads((ROOT / "outputs/final_round_20261203/s19/verification.json").read_text())
 
 
 class SubmissionPackage(unittest.TestCase):

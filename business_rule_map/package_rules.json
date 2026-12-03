@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "31db4b13b9a8b578fc307d97fab44d711ac1461608552b47b6ad6e18a244ff87",
-    "uncompressed_bytes": 4988505,
+    "sha256": "96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742",
+    "uncompressed_bytes": 4981783,
     "files": 17
   },
   "traced_rows": 50000,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 4,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 4,
-    "final_round_additions_on": 45,
-    "final_round_additions": 53,
+    "final_round_additions_on": 46,
+    "final_round_additions": 54,
     "reduced": 2,
     "unreached": 0,
     "zero_in_the_model": 1
@@ -819,7 +819,7 @@
       "calls": [
         "payment_fidelity.py:reprice_ordinary"
       ],
-      "fit": "before July",
+      "fit": "every day of the file: rates are reference data, read from round amounts; May and June as fitted before July, July from July payments (s19_fit)",
       "off_note": "amounts are converted with one fixed rate per currency",
       "status": "on",
       "evidence": {}
@@ -1789,6 +1789,23 @@
     {
       "step": 13,
       "kind": "final",
+      "name": "A fitted piece length that no name or word of the pool has is written exactly, with a longer single word cut to that length",
+      "short": "Fitted lengths written exactly",
+      "tables": [
+        "party_text.exact_cut_lengths"
+      ],
+      "calls": [
+        "party_text.py:by_length"
+      ],
+      "fit": "rule (s19_fit)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
       "name": "Business names keep their punctuation; numbered pieces, fixed characters and the third detail line as in the file",
       "short": "Text punctuation and numbers",
       "tables": [
@@ -1818,6 +1835,7 @@
       ],
       "fit": "before July",
       "replaced_note": "the layouts counted in the file replace them",
+      "off_note": "dropped from the model in s19: the layouts counted in the file replaced them",
       "rule": "",
       "calls": [],
       "status": "replaced",

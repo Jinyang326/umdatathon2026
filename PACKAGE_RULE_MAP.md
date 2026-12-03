@@ -1,11 +1,11 @@
 # Business-rule map of the submitted package
 
-What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `31db4b13`, 4,988,505 bytes, 17 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
+What acts when [`submission/PEARSEN_generator.zip`](submission/README.md) writes a payment (SHA-256 beginning `96174e2a`, 4,981,783 bytes, 17 files). Built by [`business_rule_map/package_map.py`](business_rule_map/package_map.py) from the model inside the ZIP and a traced run of 50,000 rows; the register is [`business_rule_map/package_rules.json`](business_rule_map/package_rules.json). [BUSINESS_RULE_MAP.md](BUSINESS_RULE_MAP.md) describes the 761 MB generator of the first round, with the evidence behind each rule.
 
 ## Summary
 
 - **20 of the 21 numbered rules act in the package.** Replaced: R022.
-- **45 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
+- **46 final-round additions** write the columns as the file writes them and add new bank pairs and regular receivers.
 - **13 first-round tables are off**: they did not fit in 5 MB. In the package: 4. Replaced: 4.
 - **2 entries run on smaller tables** than in the first round.
 
@@ -35,7 +35,7 @@ flowchart TB
     S10["10 · Anomalies<br/>7 in the package, 4 off"]
     S11["11 · Receiver's country<br/>2 in the package, 2 off"]
     S12["12 · Route fields<br/>4 in the package"]
-    S13["13 · Party details<br/>21 in the package, 1 off"]
+    S13["13 · Party details<br/>22 in the package, 1 off"]
     S9 --> S10 --> S11 --> S12 --> S13
   end
   G0 --> G1
@@ -129,7 +129,7 @@ Sets: the amount in the payment currency and in usd.
 | R001 | Payments between two businesses are the largest, between two individuals the smallest | First-round rule | follows from R005 | In the package | `levels`, `amount` |
 | R006 | A sender-bank effect, and one bell curve on a logarithmic scale around the expected amount | First-round rule | before July | In the package | `bank_mu`, `amount` |
 | R008 | Many amounts have no cents or are round in the payment currency | First-round rule | before July | In the package | `amount`; calls `generate_amounts` |
-| R007 | Amounts are converted with one rate per currency and day | First-round rule | before July | In the package | `v7_rates`, `v7_amount_offset`; calls `reprice_ordinary` |
+| R007 | Amounts are converted with one rate per currency and day | First-round rule | every day of the file: rates are reference data, read from round amounts; May and June as fitted before July, July from July payments (s19_fit) | In the package | `v7_rates`, `v7_amount_offset`; calls `reprice_ordinary` |
 |  | Amount offset by sender country and customer types; share of one-cent amounts | First-round table | before July | In the package | `v7_amount_offset`, `v7_cent`; calls `reprice_ordinary` |
 |  | Each payment's exchange rate varies by up to 0.2% around the day's rate | Final round | before July, by a teammate (fit record in the model) | Off: set to zero in the model; tested, left out: one rate per currency and day, as in the file | `fx_row_jitter`; calls `reprice_ordinary` |
 |  | Round amounts: a leading figure under 3.25 rounds to 1, under 7.55 to 5, otherwise to 10 | Final round | before July, by a teammate (fit record in the model) | In the package | `amount.cut_15`; calls `generate_amounts` |
@@ -226,6 +226,7 @@ Sets: bank codes, accounts, names and addresses as the file writes them.
 |  | TOKENS mark a line break wherever a cut splits two characters that are not spaces; sender layouts follow the customer type and whether the account is an IBAN; countries are written with Swift's own names | Final round | before July, by a teammate (fit record in the model) | In the package | `party_text.exact_line_breaks`, `party_text.swift_v5_text`; calls `render` |
 |  | The 20 busiest senders of each bank write every piece of their name and address with the layout, length and character shape seen at their rank in the file, for every customer type and account format | Final round | before July, about 1,800 banks, by a teammate (fit records pkg10_s13_fit, pkg10_s14_fit and pkg11_s16_fit in the model) | In the package | `party_text.sender_rank_layouts_all`; calls `render` |
 |  | Swiss, Luxembourg and Belgian parties take German and French names; company names are cut only between whole words | Final round | before July, by a teammate (fit record pkg11_s16_fit in the model) | In the package | `party_text.swift_v7_pools`, `party_text.safe_prefix_pool`; calls `build_pool` |
+|  | A fitted piece length that no name or word of the pool has is written exactly, with a longer single word cut to that length | Final round | rule (s19_fit) | In the package | `party_text.exact_cut_lengths`; calls `by_length` |
 |  | Business names keep their punctuation; numbered pieces, fixed characters and the third detail line as in the file | Final round | before July, by a teammate (fit record pkg10_s14_fit in the model) | In the package | `party_text.preserve_business_punct`, `party_text.exact_t3_index`, `party_text.fix_numbered_ow1`; calls `render` |
 |  | Text layouts of the first round | First-round table | before July | Replaced: the layouts counted in the file replace them | `v7_text` |
 |  | Long city layouts | First-round table | before July | Off: table left out of the 5 MB model (0.4 MB in the first-round model) | `city_layout_fit`, `long_city_counts` |

@@ -1,0 +1,54 @@
+{
+ "package": "submission/PEARSEN_generator.zip",
+ "zip_sha256": "96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742",
+ "uncompressed_bytes": 4981783,
+ "zip_bytes": 2273580,
+ "files": 17,
+ "limit_bytes": 5000000,
+ "main_py_equals_the_scored_main_py": false,
+ "writes": [
+  "output.csv"
+ ],
+ "run": {
+  "seconds": [
+   168,
+   172
+  ],
+  "cores": 2,
+  "peak_memory_mb": 1183,
+  "environment": "Linux, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1, Faker 40.63.0, Unidecode 1.4.0 (the organisers' versions)"
+ },
+ "same_output_on_a_repeat_run": "fe244c442c2b9c1a",
+ "leaderboard_run": "not yet scored",
+ "swift_records_sharing_time_sender_and_receiver_account": 0,
+ "swift_records_compared": 10000000,
+ "libraries_imported": [
+  "numpy",
+  "pandas",
+  "scipy",
+  "unidecode (anyascii if missing)",
+  "faker",
+  "pycountry"
+ ],
+ "scores_on_our_scale": {
+  "2026": 93.923,
+  "7": 93.895,
+  "42": 93.873,
+  "two_swift_samples": 94.319
+ },
+ "previous": "s18 (SHA-256 31db4b13, not uploaded); the scored second upload is s15 (7ca0170f, 95.94)",
+ "unit_tests_passed": 111,
+ "results": "reviews/final_generator_s19_20261203.md",
+ "main_py_note": "main.py of s18: a first pass without text plans the receiver swap, the second writes output.csv directly",
+ "built_from": {
+  "base": "s18, SHA-256 31db4b13b9a8b578fc307d97fab44d711ac1461608552b47b6ad6e18a244ff87",
+  "added": "party_text.py: fitted lengths written exactly (exact_cut_lengths); model: July exchange rates from July payments; v7_text dropped",
+  "zip_builder": "scripts/build_s18_zip.py (fixed timestamps, mode 0644)",
+  "model_script": "scripts/make_s19_model.py on s18's model gives this model"
+ },
+ "rebuild": {
+  "command": "python scripts/build_s18_zip.py DIR rebuilt.zip, with DIR holding the root .py files of this repository and model.pkl from this ZIP",
+  "zip_sha256": "96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742",
+  "same_zip": true
+ }
+}

@@ -452,6 +452,7 @@ class PartyText:
         self.swift_v5_locales = bool(table.get("swift_v5_locales"))
         self.swift_v5_text = bool(table.get("swift_v5_text"))
         self.safe_prefix_pool = bool(table.get("safe_prefix_pool"))
+        self.exact_cut_lengths = bool(table.get("exact_cut_lengths"))
         self.exact_line_breaks = bool(table.get("exact_line_breaks"))
         self.fix_numbered_ow1 = bool(table.get("fix_numbered_ow1"))
         self.swift_v6_ow_numbered = bool(table.get("swift_v6_ow_numbered"))
@@ -512,6 +513,23 @@ class PartyText:
                     for value in sorted(set(expanded)):
                         if value:
                             groups.setdefault(len(value), []).append(value)
+            if self.exact_cut_lengths and groups:
+                # A length with no value of its own takes longer values cut to that length, so a fitted length is
+                # written exactly instead of the nearest length in the pool.
+                ordered = sorted({value for vals in groups.values() for value in vals}, key=lambda v: (len(v), v))
+                for target in range(1, min(max(groups), 255) + 1):
+                    if target in groups:
+                        continue
+                    cut = []
+                    for value in ordered:
+                        if len(value) > target:
+                            piece = value[:target]
+                            if piece[-1] not in " ,-'&./" and " " not in piece and piece.count("<<") == piece.count(">>"):
+                                cut.append(piece)
+                                if len(cut) >= 64:
+                                    break
+                    if cut:
+                        groups[target] = sorted(set(cut))
             lengths = sorted(groups)
             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
         return found

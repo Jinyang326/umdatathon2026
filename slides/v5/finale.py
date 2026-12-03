@@ -51,7 +51,7 @@ def load(path):
 
 
 PACKAGE = NEW / "package_7"     # Swift-side records, and the rules not changed since package 7
-FINAL = ROOT / "outputs/final_round_20261203/s18"   # the package the slides describe: s18, the third upload
+FINAL = ROOT / "outputs/final_round_20261203/s19"   # the package the slides describe: s19, the third upload
 FIRST = NEW / "submitted"       # the first package of 1 December 2026, kept for comparison
 OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
 ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
@@ -69,7 +69,7 @@ EXPECTED = load(PACKAGE / "new_pairs_expected.json")
 NETWORK = load(PACKAGE / "bank_network_fit.json")
 LINES = load(FINAL / "text_lines.json")["share_of_texts_by_number_of_lines_percent"]
 TEXT_RULES = load(NEW / "bank_network/party_text_rules_fit.json")["party_text_rules_fit"]
-TARGETED = load(FINAL / "targeted_routes.json")["files"]["output-2026.csv"]   # s18's routes; Swift values from the s15 record
+TARGETED = load(FINAL / "targeted_routes.json")["files"]["output-2026.csv"]   # the package's routes; Swift values from the s15 record
 PREVIOUS = load(NEW / "previous/targeted.json")["files"]["output-2026.csv"]
 LEDGER = load(ROOT / "outputs/final/results_ledger.json")
 RULES = load(FINAL / "package_rules.json")
@@ -333,7 +333,8 @@ def changed():
 def method():
     slide = frame("Method", "Each change to the generator was a test written down before it ran")
     columns(slide, [
-        ("1  Rule or gap", ["A preliminary **rule**, or a **gap** in our checks", "Fitted **before July**, checked **on July**"]),
+        ("1  Rule or gap", ["A preliminary **rule**, or a **gap** in our checks", "Fitted **before July**, checked **on July**",
+                            "Daily **exchange rates** are reference data: read for **every day**"]),
         ("2  Card first", ["The change and its **keep rule**, written **before the run**"]),
         ("3  Score", ["**70** distribution checks", "**182** column pairs, Theil's U", "Floor: **two Swift samples**"]),
         ("4  Guards", ["**No Swift record** repeated", "Writes **only output.csv**", "**Same output** on every run"]),
@@ -364,7 +365,8 @@ def payment():
               ("Account digits zero-padded", "_FAKE_ account prefix", "_FAKE_ prefix and zero-padded digits"),
               ("Party text by country", "Arabic-script sender names", "Party text by country, Arabic-script names"),
               ("Words placed by their neighbours", "Line breaks, IBAN layouts, Swift country names", "Words, line breaks and country names as in the file"),
-              ("Sender text by account rank", "Text punctuation and numbers", "Sender text by rank, punctuation, numbers")]
+              ("Sender text by account rank", "Text punctuation and numbers", "Sender text by rank, punctuation, numbers"),
+              ("Names by language and whole words", "Fitted lengths written exactly", "Names by language, whole words, exact lengths")]
     for items in listed:
         for keep, drop, label in merges:
             k = [i for i, e in enumerate(items) if e["short"] == keep]
@@ -823,8 +825,10 @@ def progression():
     floor = family(AFTER[2026], "all features", "two_swift_samples")
     assert abs(values[-1] - family(AFTER[2026], "all features")) < 1e-12 and values[0] == family(BEFORE, "all features")
     shown = steps[1:]
-    party = [family(d, "party text") for _, d in steps[-3:-1]]
-    assert steps[-3][0] == "One rate per currency and day" and party[1] < party[0]
+    names_ = [n for n, _ in steps]
+    i15 = names_.index("One rate per currency and day")
+    party = [family(d, "party text") for _, d in (steps[i15], steps[i15 + 1])]
+    assert party[1] < party[0]
     names = [n for n, _ in shown] + ["Two Swift samples"]
     vals = values[1:] + [floor]
     colours = {len(vals) - 2: ORANGE, len(vals) - 1: BLUE}
@@ -861,12 +865,15 @@ def attempts():
     graph_ours = FACTS["our_checks_first_scored_upload"]["graph_points"]
     pairs = FACTS["bank_pair_test"]
     usd = FACTS["exact_usd_amounts"]["eur_above_1000_sharing_an_exact_amount_that_day_percent"]
+    cents = FACTS["exact_usd_amounts"]["cents_distance"]
     totals = FACTS["our_scale_totals"]
     gain = lambda a, b: [totals[b][k] - totals[a][k] for k in totals[a] if k != "note"]
     text_gain, swap_gain, bank_gain = gain("s15", "pkg11"), gain("pkg11", "pkg11_with_receiver_swap"), gain("pkg11_with_receiver_swap", "s18")
     assert max(abs(g) for g in swap_gain) < 1e-9 and min(text_gain) > 0 and min(bank_gain) > 0
     upper = "ORDERING_DETAILS, uppercase letters"
-    letters = [d["jensen_shannon_distance"][upper]["generated"] for d in steps[-3:-1]]
+    names_ = [n for n, _ in FACTS["progression"]["steps"]]
+    i15 = names_.index("One rate per currency and day")
+    letters = [steps[i]["jensen_shannon_distance"][upper]["generated"] for i in (i15, i15 + 1)]
     net = FACTS["account_network"]
     back = [100 * net["scored_s15"]["reciprocal_pairs"], 100 * net["final_package"]["reciprocal_pairs"], 100 * net["swift_sample"]["reciprocal_pairs"]]
     d_floor = AFTER[2026]["jensen_shannon_distance"][upper]["two_swift_samples"]
@@ -882,7 +889,8 @@ def attempts():
              "Accounts **shared** between roles, coupled by rank", f"Leaderboard graph **{board['graph']}**, total **{board['total']:.2f}**",
              "**Kept**"),
             (f"Exact USD amounts shared that day: **{usd['with_the_spread']:.1f}%**, sample **{sum(usd['swift_samples']) / 2:.1f}%**",
-             "**One rate** per currency and day", f"**{usd['one_rate_per_day']:.1f}%**", "**Kept**"),
+             "**One rate** per currency and day; July's rates from **July payments**",
+             f"**{usd['one_rate_per_day']:.1f}%**; cents **{cents['one_rate_per_day']:.4f}\u00a0→\u00a0{cents['final_package']:.4f}**", "**Kept**"),
             (f"Uppercase letters of sender text: distance **{letters[0]:.3f}**, floor **{d_floor:.3f}**",
              "Store the **shape of each piece** for the 20 busiest senders of a bank",
              f"**{letters[1]:.3f}**; total **+{min(text_gain):.3f}** to **+{max(text_gain):.3f}**", "**Kept**"),
@@ -905,7 +913,7 @@ def attempts():
           "one-payment pairs drawn by rule. Bank pairs: packing them let every pair with two or more payments fit. Receivers: a "
           "busiest receiver per bank and customer type. Shared accounts: our graph check said 99, the leaderboard said 88, so we "
           "looked at what the leaderboard measures, the joined account network, and found that senders also receive. One rate per "
-          "day made exact amounts repeat as in the file. Sender text: storing the shape of each piece for the busiest senders of each "
+          "day made exact amounts repeat as in the file, and reading July's rates from July payments brought the cents closer. Sender text: storing the shape of each piece for the busiest senders of each "
           "bank closed the largest gap left in the text. Bank pairs: drawing one-off pairs among partners of partners closed triangles but "
           "moved bank degrees, so we dropped it; swapping pairs inside the same countries keeps every bank's partners and was kept. "
           "Payments back: swapping receivers between accounts that look alike leaves our 70 checks unchanged and brings payments back "
@@ -916,7 +924,7 @@ def remaining():
     slide = frame("What remains", "The largest gaps left are sender text, whole routes and the cents of amounts")
     js = AFTER[2026]["jensen_shannon_distance"]
     picks = [("ORDERING_DETAILS, uppercase letters", "Letters of the sender details", "Sender names and addresses: letters, characters, words"),
-             ("BIC8_PATH", "Whole route (BIC8_PATH)", "Which exact routes a sample holds; two samples differ almost as much"),
+             ("BIC8_PATH", "Whole route (BIC8_PATH)", "Longer routes are unique in the file; two samples share a tenth of rows"),
              ("USD_AMOUNT, cents", "Cents of USD_AMOUNT",
               f"A little further with one rate per day ({FACTS['exact_usd_amounts']['cents_distance']['with_the_spread']:.4f} with the spread)"),
              ("receiver accounts per receiving bank", "Receiver accounts per bank", "The spread of receiver accounts over banks")]
@@ -931,15 +939,16 @@ def remaining():
     text(slide, LEFT, end + .75, RIGHT - LEFT, [
         f"**Sender text:** letters and words; leaderboard text **{BOARD['final_package']['text']}**"
         + ("" if SCORED_IS_FINAL else " (second upload)") + f", leading team **{BOARD['first_place']['text']}**",
-        "**Receiver text:** the **shape of each piece** for the busiest receivers, as for the busiest senders",
+        "**Receiver text:** spread over many layouts, and one receiver is written differently from one payment to the next",
         f"**Scams:** anomaly type by sending bank, the largest Theil's U gap (**{by_bank['gap']:.3f}**, samples {by_bank['gap_two_swift_samples']:.3f})",
     ], 15, gap=8, max_h=BOT - end - .75)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
                   "which share few whole routes.")
     notes(slide, "12:35 to 13:20. Sender text is the largest gap we can still close, and it is where the leading team is ahead on the "
-          "leaderboard; storing the shapes of the busiest senders' text closed part of it, and the same method can serve the busiest "
-          "receivers. Whole routes are mostly a matter of which exact routes a sample holds. The cents became visible when we went "
-          "back to one rate per day. Close with the three next steps, then take questions.")
+          "leaderboard; storing the shapes of the busiest senders' text closed part of it. Receiver text is spread over many layouts, "
+          "because each sender writes the receiver in its own way. Whole routes look closer between two Swift samples than any generator "
+          "can be: almost every route of four or more banks is unique in the file, and two samples of a tenth share a tenth of their rows. "
+          "The cents moved closer once July's exchange rates came from July. Close with the three next steps, then take questions.")
 
 
 def references():
