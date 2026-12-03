@@ -1,0 +1,1853 @@
+{
+  "package": {
+    "sha256": "31db4b13b9a8b578fc307d97fab44d711ac1461608552b47b6ad6e18a244ff87",
+    "uncompressed_bytes": 4988505,
+    "files": 17
+  },
+  "traced_rows": 50000,
+  "summary": {
+    "numbered_rules": 21,
+    "numbered_rules_on": 20,
+    "numbered_rules_replaced": [
+      "R022"
+    ],
+    "numbered_rules_off": [],
+    "first_round_tables_on": 4,
+    "first_round_tables_off": 13,
+    "first_round_tables_replaced": 4,
+    "final_round_additions_on": 45,
+    "final_round_additions": 53,
+    "reduced": 2,
+    "unreached": 0,
+    "zero_in_the_model": 1
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "Route",
+      "sets": "The first and last bank, the number of banks and the banks in between"
+    },
+    {
+      "step": 2,
+      "name": "Customer banks",
+      "sets": "The bank named for each customer, which is sometimes not on the route"
+    },
+    {
+      "step": 3,
+      "name": "Customer types",
+      "sets": "Individual or business, for the sender and for the receiver"
+    },
+    {
+      "step": 4,
+      "name": "Currency",
+      "sets": "The currency of the payment"
+    },
+    {
+      "step": 5,
+      "name": "Day and hour",
+      "sets": "The day, the hour and the second"
+    },
+    {
+      "step": 6,
+      "name": "Accounts",
+      "sets": "Which sender and which receiver account"
+    },
+    {
+      "step": 7,
+      "name": "Amount",
+      "sets": "The amount in the payment currency and in USD"
+    },
+    {
+      "step": 8,
+      "name": "Duration",
+      "sets": "Seconds from the first bank to the last"
+    },
+    {
+      "step": 9,
+      "name": "Hidden route parts",
+      "sets": "Places on the route that the file does not show"
+    },
+    {
+      "step": 10,
+      "name": "Anomalies",
+      "sets": "Scam series, duplicates, typing mistakes and recalls"
+    },
+    {
+      "step": 11,
+      "name": "Receiver's country",
+      "sets": "Where the receiver lives"
+    },
+    {
+      "step": 12,
+      "name": "Route fields",
+      "sets": "Payment type, number of conversions, flag and bank count"
+    },
+    {
+      "step": 13,
+      "name": "Party details",
+      "sets": "Bank codes, accounts, names and addresses as the file writes them"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Route",
+      "steps": [
+        1,
+        9,
+        12
+      ]
+    },
+    {
+      "name": "Parties",
+      "steps": [
+        2,
+        3,
+        6,
+        11
+      ]
+    },
+    {
+      "name": "Currency and time",
+      "steps": [
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Amount and duration",
+      "steps": [
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Events",
+      "steps": [
+        10
+      ]
+    },
+    {
+      "name": "Fields",
+      "steps": [
+        13
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "step": 1,
+      "kind": "table",
+      "name": "Routes seen before July: the first and the last bank",
+      "short": "Routes seen before July",
+      "tables": [
+        "endpoint_p",
+        "endpoint_a",
+        "endpoint_b",
+        "endpoint_pc"
+      ],
+      "fit": "before July",
+      "reduced": "128,000 weighted draws of the route catalogue stand for the whole catalogue",
+      "replaced_by": [
+        "bank_network"
+      ],
+      "replaced_note": "every bank pair with two or more payments in the whole file, with its number of payments",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "bank_network"
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "Every pair of first and last bank with two or more payments in the file is stored with its number of payments, packed by first bank",
+      "short": "Stored bank pairs",
+      "tables": [
+        "bank_network"
+      ],
+      "calls": [
+        "bank_network.py:unpack"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "A pair with one payment in the file is drawn by rule: the first bank by what it sends on such pairs, the country of the last bank by the first bank's country, the last bank by its weight in that country, never a stored partner",
+      "short": "Pairs with one payment by rule",
+      "tables": [
+        "bank_network.rule"
+      ],
+      "calls": [
+        "bank_network.py:unlisted_pairs"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "The stored pairs are drawn by binomial counts of their payments, as in a sample of the file, and a pair outside the list is used only once",
+      "short": "Bank pairs by binomial counts",
+      "tables": [
+        "bank_network.binomial_pair_draw",
+        "bank_network.dedup_unlisted"
+      ],
+      "calls": [
+        "bank_network.py:draw_route_indices"
+      ],
+      "fit": "the stored pair counts, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "table",
+      "name": "Banks in between, drawn bank by bank from the next-bank steps",
+      "short": "Banks in between, step by step",
+      "tables": [
+        "middle_v4"
+      ],
+      "fit": "before July",
+      "reduced": "at most 9 next banks kept for each bank",
+      "replaced_by": [
+        "middle_weights"
+      ],
+      "replaced_note": "each middle bank is drawn by how busy it is as a middle bank",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "middle_weights"
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "The number of banks is two plus further banks, each added with probability 0.368, whatever the end banks",
+      "short": "Bank count by one probability",
+      "tables": [
+        "route_rule"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "Each middle bank is drawn on its own by how busy the bank is as a middle bank",
+      "short": "Middle banks by how busy they are",
+      "tables": [
+        "middle_weights"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "New bank pairs: part of the payments draw an unused pair in the same country corridor, ending at banks by how much they receive; pairs used once are drawn apart from pairs that recur",
+      "short": "New bank pairs in July",
+      "tables": [
+        "endpoint_novelty",
+        "endpoint_novelty.by_popularity"
+      ],
+      "calls": [
+        "endpoint_novelty.py:replace"
+      ],
+      "fit": "before July",
+      "replaced_by": [
+        "bank_network.rule"
+      ],
+      "replaced_note": "a pair's payments fall on days independently of the pair, so the stored pairs and the rule for pairs with one payment give the new pairs of July without a step of their own",
+      "rule": "",
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "bank_network.rule"
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "Pairs with one payment are rewired inside the same pair of countries until banks that share partners close triangles as often as in the file; every bank keeps its number of partners and of payments back",
+      "short": "One-payment pairs close triangles",
+      "tables": [
+        "bank_clustering_swap_s16",
+        "bank_network.rule"
+      ],
+      "calls": [
+        "bank_network.py:_prepare_clustered_unlisted"
+      ],
+      "fit": "whole file: average clustering 0.457 of the network of first and last banks",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 1,
+      "kind": "table",
+      "name": "Three-bank routes drawn as whole routes",
+      "short": "Three-bank routes as whole routes",
+      "tables": [
+        "three_bank_tables"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "three_bank_tables"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 119.4
+    },
+    {
+      "step": 2,
+      "kind": "rule",
+      "rule": "R017",
+      "name": "The customer's own bank is missing from the route about 1 time in 20, at each end",
+      "short": "Customer's bank missing from the route",
+      "tables": [
+        "omissions"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 2,
+      "kind": "final",
+      "name": "The bank named instead is drawn by how busy each bank of that country is on that side",
+      "short": "Named bank drawn by how busy it is",
+      "tables": [
+        "bank_popularity"
+      ],
+      "fit": "before July",
+      "replaced_by": [
+        "missing_customer_bank_weights"
+      ],
+      "replaced_note": "the missing customer's bank is drawn on its own, by how often each bank is named so in the file",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "missing_customer_bank_weights"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "kind": "final",
+      "name": "A customer's bank that is missing from the route is drawn on its own, by how often each bank is named so in the file; 1 in 20 shares the first bank's country. The currency and the hour stay with the first bank, the amount and the account go with the customer's bank",
+      "short": "Missing customer bank drawn on its own",
+      "tables": [
+        "missing_customer_bank_weights"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 2,
+      "kind": "table",
+      "name": "The bank named instead, from the fitted table of replacements",
+      "short": "Fitted table of replacement banks",
+      "tables": [
+        "omission_sender",
+        "omission_receiver"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "omission_sender",
+          "omission_receiver"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 10.6
+    },
+    {
+      "step": 3,
+      "kind": "rule",
+      "rule": "R012",
+      "name": "How often the customer is a business, at each customer bank",
+      "short": "Business share at each bank",
+      "tables": [
+        "roles",
+        "role_probability_by_bank"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 4,
+      "kind": "rule",
+      "rule": "R018",
+      "name": "The currency is the home currency of the first bank's country; part of the payments get another currency",
+      "short": "Currency follows the first bank",
+      "tables": [
+        "currency",
+        "currency_home_v4"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 4,
+      "kind": "table",
+      "name": "Currency along the route",
+      "short": "Currency along the route",
+      "tables": [
+        "currency_v4"
+      ],
+      "calls": [
+        "route_refinements.py:draw_route_currency"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 4,
+      "kind": "table",
+      "name": "Currency of two-bank payments from the bank pair",
+      "short": "Currency of two-bank payments",
+      "tables": [
+        "two_bank_currency_tables"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "two_bank_currency_tables"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 84.5
+    },
+    {
+      "step": 4,
+      "kind": "table",
+      "name": "Second currency refinement by route",
+      "short": "Currency refinement by route",
+      "tables": [
+        "v7_currency"
+      ],
+      "calls": [
+        "payment_fidelity.py:route_currency"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "v7_currency"
+        ],
+        "functions_not_reached": [
+          "payment_fidelity.py:route_currency"
+        ]
+      },
+      "left_out_megabytes": 9.3
+    },
+    {
+      "step": 5,
+      "kind": "final",
+      "name": "Daily volumes of the whole file, 93 days",
+      "short": "Daily volumes of the file",
+      "tables": [
+        "day_counts"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 5,
+      "kind": "rule",
+      "rule": "R022",
+      "name": "Each weekly total lies near a round target",
+      "short": "Weekly totals near round targets",
+      "tables": [
+        "v8_weeks"
+      ],
+      "replaced_by": [
+        "day_counts"
+      ],
+      "fit": "before July",
+      "replaced_note": "the daily volumes of the file carry its 13 weekly totals",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "day_counts"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "kind": "rule",
+      "rule": "R013",
+      "name": "Weekdays are busier than weekends; each sender-bank country has its own busy hours",
+      "short": "Weekday and hour profiles",
+      "tables": [
+        "hour",
+        "weekday_hours"
+      ],
+      "calls": [
+        "additive_fidelity.py:clock_hours"
+      ],
+      "fit": "before July",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "rule",
+      "rule": "R012",
+      "name": "An account keeps its customer type and its country",
+      "short": "Accounts keep type and country",
+      "tables": [
+        "slots"
+      ],
+      "fit": "exact",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Regular receivers: 68% of a bank's payments go to a few receivers chosen by rank, the rest spread over the bank's accounts",
+      "short": "Regular receivers",
+      "tables": [
+        "receiver_popularity"
+      ],
+      "calls": [
+        "synthetic_generator.py:popular_slots"
+      ],
+      "fit": "six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
+      "replaced_by": [
+        "receiver_structure"
+      ],
+      "replaced_note": "receivers drawn by bank and customer type replace the six shared numbers",
+      "rule": "",
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "receiver_structure"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Regular senders: most of a bank's payments come from a few senders chosen by rank, the rest spread over the bank's accounts; in a package fitted with the ranked shares the share of regulars falls with the size of the bank",
+      "short": "Regular senders",
+      "tables": [
+        "sender_popularity"
+      ],
+      "calls": [
+        "synthetic_generator.py:popular_slots"
+      ],
+      "fit": "six numbers fitted on the seven account checks by scripts/fit_account_reuse.py (first set from a teammate's package)",
+      "replaced_by": [
+        "sender_structure"
+      ],
+      "replaced_note": "senders drawn by bank and customer type replace the six shared numbers",
+      "rule": "",
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "sender_structure"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Receivers by bank and customer type: the busiest receiver takes its own share of the bank's payments, the others follow a long tail, and a sender often goes back to a receiver it paid before",
+      "short": "Receivers by bank: busiest and long tail",
+      "tables": [
+        "receiver_structure"
+      ],
+      "calls": [
+        "synthetic_generator.py:receiver_structure_slots"
+      ],
+      "fit": "before July, three numbers per bank and customer type, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "A bank's receiver accounts include its sender accounts, coupled by rank: its busiest senders are its busiest receivers",
+      "short": "Busiest senders also receive",
+      "tables": [
+        "rank_coupled_accounts",
+        "sender_structure",
+        "receiver_structure",
+        "role_probability_by_bank"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, by a teammate (fit record pkg10_s13_fit in the model)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Receiver accounts are swapped between receivers of the same bank, customer types, country, account format and number of zeros, so that more accounts pay each other back; every account keeps its number of payments",
+      "short": "Receivers swapped for payments back",
+      "tables": [
+        "account_swap_s16"
+      ],
+      "calls": [
+        "account_swap.py:plan_account_swaps",
+        "account_swap.py:change_account_line"
+      ],
+      "fit": "Swift sample of one million payments: payments back 0.83% of account pairs, triangles and rank correlation",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "Senders by bank and customer type: each bank has a fitted number of senders, and the busy ones send most of its payments",
+      "short": "Senders by bank: fitted count",
+      "tables": [
+        "sender_structure"
+      ],
+      "calls": [
+        "synthetic_generator.py:sender_structure_slots"
+      ],
+      "fit": "before July, two numbers per bank and customer type, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "A share of senders appear once only, apart from the fitted senders of their bank",
+      "short": "One-time senders",
+      "tables": [
+        "sender_structure.q_tail"
+      ],
+      "calls": [
+        "synthetic_generator.py:sender_structure_slots"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
+      "name": "A sender goes back to one of the busiest receivers and to the tail at different rates, with a tail exponent and a scale",
+      "short": "Receiver repeats: busiest and tail",
+      "tables": [
+        "receiver_structure.repeat_prob_whale",
+        "receiver_structure.repeat_prob_tail"
+      ],
+      "calls": [
+        "synthetic_generator.py:receiver_structure_slots"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "table",
+      "name": "Senders from the fitted roster of sender accounts and their activity",
+      "short": "Fitted roster of senders",
+      "tables": [
+        "global_sender",
+        "sender_activity"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "global_sender",
+          "sender_activity"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 29.8
+    },
+    {
+      "step": 6,
+      "kind": "table",
+      "name": "Receivers from the fitted roster, with the payees a sender returns to",
+      "short": "Fitted roster of receivers",
+      "tables": [
+        "global_receiver",
+        "receiver_activity"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "global_receiver",
+          "receiver_activity"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 187.3
+    },
+    {
+      "step": 7,
+      "kind": "rule",
+      "rule": "R005",
+      "name": "Each sender country has its typical amount; a business sender or receiver multiplies it",
+      "short": "Country level and business factor",
+      "tables": [
+        "levels",
+        "amount"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "rule",
+      "rule": "R001",
+      "name": "Payments between two businesses are the largest, between two individuals the smallest",
+      "short": "Customer types order the amounts",
+      "tables": [
+        "levels",
+        "amount"
+      ],
+      "fit": "follows from R005",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "rule",
+      "rule": "R006",
+      "name": "A sender-bank effect, and one bell curve on a logarithmic scale around the expected amount",
+      "short": "Bank effect and bell curve",
+      "tables": [
+        "bank_mu",
+        "amount"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "rule",
+      "rule": "R008",
+      "name": "Many amounts have no cents or are round in the payment currency",
+      "short": "Whole and round amounts",
+      "tables": [
+        "amount"
+      ],
+      "calls": [
+        "notebook_support.py:generate_amounts"
+      ],
+      "fit": "before July",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "rule",
+      "rule": "R007",
+      "name": "Amounts are converted with one rate per currency and day",
+      "short": "One rate per currency and day",
+      "tables": [
+        "v7_rates",
+        "v7_amount_offset"
+      ],
+      "calls": [
+        "payment_fidelity.py:reprice_ordinary"
+      ],
+      "fit": "before July",
+      "off_note": "amounts are converted with one fixed rate per currency",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "table",
+      "name": "Amount offset by sender country and customer types; share of one-cent amounts",
+      "short": "Amount offsets and one-cent amounts",
+      "tables": [
+        "v7_amount_offset",
+        "v7_cent"
+      ],
+      "calls": [
+        "payment_fidelity.py:reprice_ordinary"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "final",
+      "name": "Each payment's exchange rate varies by up to 0.2% around the day's rate",
+      "short": "Exchange-rate spread",
+      "tables": [
+        "fx_row_jitter"
+      ],
+      "calls": [
+        "payment_fidelity.py:reprice_ordinary"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "off_when_zero": true,
+      "off_note": "tested, left out: one rate per currency and day, as in the file",
+      "rule": "",
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [],
+        "functions_not_reached": [],
+        "zero_in_the_model": [
+          "fx_row_jitter"
+        ]
+      },
+      "left_out_megabytes": null
+    },
+    {
+      "step": 7,
+      "kind": "final",
+      "name": "Round amounts: a leading figure under 3.25 rounds to 1, under 7.55 to 5, otherwise to 10",
+      "short": "Cut points of round amounts",
+      "tables": [
+        "amount.cut_15"
+      ],
+      "calls": [
+        "notebook_support.py:generate_amounts"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "final",
+      "name": "Whole USD amounts are rounded to tens and hundreds at rates that depend on the size of the amount",
+      "short": "USD tens and hundreds by size",
+      "tables": [
+        "amount.usd_round_10_by_mag",
+        "amount.usd_round_100_by_mag"
+      ],
+      "calls": [
+        "notebook_support.py:generate_amounts"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "rule",
+      "rule": "R015",
+      "name": "Each bank on the route adds its own time; some bank pairs add a fixed delay",
+      "short": "Duration from bank times",
+      "tables": [
+        "bank_time",
+        "pair_delay_keys",
+        "pair_delay_values",
+        "noise",
+        "correction"
+      ],
+      "calls": [
+        "synthetic_generator.py:duration"
+      ],
+      "fit": "before July",
+      "reduced": "fixed delays kept only for the bank pairs left in the route catalogue",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "final",
+      "name": "Durations of 1 to 60 seconds without an anomaly label are spread as in the file, by number of banks",
+      "short": "Short durations by number of banks",
+      "tables": [
+        "short_duration_curves"
+      ],
+      "calls": [
+        "payment_fidelity.py:redistribute_short_durations"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "rule",
+      "rule": "R002",
+      "name": "With more banks on the route, the typical duration is longer",
+      "short": "More banks, longer duration",
+      "tables": [
+        "bank_time"
+      ],
+      "calls": [
+        "synthetic_generator.py:duration"
+      ],
+      "fit": "follows from R015",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "table",
+      "name": "Calibration of durations by number of banks",
+      "short": "Duration calibration",
+      "tables": [
+        "v7_duration"
+      ],
+      "calls": [
+        "payment_fidelity.py:calibrate_duration"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "final",
+      "name": "Duration curves fitted again for the 5 MB model and applied to labelled payments too",
+      "short": "Duration curves fitted for 5 MB",
+      "tables": [
+        "duration_calibration_fit",
+        "calibrate_labelled_durations"
+      ],
+      "calls": [
+        "payment_fidelity.py:calibrate_duration"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 8,
+      "kind": "table",
+      "name": "Timing of each bank and its next bank, from all route lengths",
+      "short": "Bank-and-next-bank timing",
+      "tables": [
+        "additive_timing"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "additive_timing"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 9.2
+    },
+    {
+      "step": 8,
+      "kind": "table",
+      "name": "Timing on routes seen before July",
+      "short": "Timing on known routes",
+      "tables": [
+        "supported_routes"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "supported_routes"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 4.5
+    },
+    {
+      "step": 9,
+      "kind": "rule",
+      "rule": "R011",
+      "name": "A hidden part appears at each place with a 5% chance; the flag is N exactly when a route has one",
+      "short": "Hidden route parts and the flag",
+      "tables": [
+        "gap_prob"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 9,
+      "kind": "final",
+      "name": "A hidden place hides a further bank again with the same 5% chance, written as ;...;...;",
+      "short": "Hidden parts repeat",
+      "tables": [
+        "hidden_repeat_share"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "rule",
+      "rule": "R016",
+      "name": "Duplicates and romance scams come in groups, with fitted group sizes and time gaps",
+      "short": "Duplicate groups and romance series",
+      "tables": [
+        "duplicate_sizes",
+        "romance_sizes",
+        "label_rates",
+        "v7_event_gaps"
+      ],
+      "calls": [
+        "payment_fidelity.py:event_times"
+      ],
+      "fit": "before July",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "table",
+      "name": "A romance series opens with its own small amount, then grows about 1.5 times per payment",
+      "short": "Romance first payment",
+      "tables": [
+        "v10_fit"
+      ],
+      "calls": [
+        "romance_first_payment.py:first_amount"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "A romance-scam victim banks where the victims live: the country of the first bank is drawn from the file's 500 series (India 96, China 86), then a bank of that country, and the currency and the hour of that country",
+      "short": "Romance victims by country, whole file",
+      "tables": [
+        "romance_victim_countries"
+      ],
+      "calls": [
+        "synthetic_generator.py:romance_victim_bank"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "romance_victim_countries"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": null
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "A romance-scam victim banks where the victims live: the country of the first bank is drawn from the 341 series before July, then a bank of that country, and the home currency in 95% of series",
+      "short": "Romance victims by country, before July",
+      "tables": [
+        "romance_sender_country"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, 80 countries, by a teammate",
+      "rule": "",
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "romance_sender_country"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": null
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "A romance-scam victim banks at one of the 215 banks of the 341 romance series before July, drawn by its number of series, and pays in the home currency in 94.7% of series",
+      "short": "Romance victims at their banks, home currency",
+      "tables": [
+        "romance_victim_banks",
+        "romance_home_currency_prob"
+      ],
+      "calls": [
+        "synthetic_generator.py:romance_victim_bank"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "final",
+      "name": "A CEO-scam amount is the expected amount for its banks and customer types plus a deviation drawn from the file's CEO scams",
+      "short": "CEO-scam amounts",
+      "tables": [
+        "ceo_amount_res_q"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 5,
+      "kind": "final",
+      "name": "The hour follows the country of the first bank on the route, not the country of ORDERING_BIC8",
+      "short": "Hour by the first bank's country",
+      "tables": [
+        "hour_fit"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 5,
+      "kind": "final",
+      "name": "The day of a payment follows the weekday profile of the first bank's country, matched to the file's daily volumes",
+      "short": "Weekday by the first bank's country",
+      "tables": [
+        "country_weekday_calendar",
+        "weekday_hours"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "rule",
+      "rule": "R014",
+      "name": "Romance scams are sent by individuals, CEO scams by businesses",
+      "short": "Sender types of scams",
+      "tables": [
+        "label_rates"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "rule",
+      "rule": "R019",
+      "name": "The three scam types pay into one shared pool of receiver accounts",
+      "short": "One pool of scam receivers",
+      "tables": [
+        "scam_activity"
+      ],
+      "calls": [
+        "synthetic_generator.py:assign_scam_receiver"
+      ],
+      "fit": "before July",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "rule",
+      "rule": "R020",
+      "name": "A typing mistake moves the decimal point of an ordinary amount",
+      "short": "Typing mistakes move the decimal point",
+      "tables": [
+        "typo_k",
+        "typo_p"
+      ],
+      "fit": "before July",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 10,
+      "kind": "table",
+      "name": "Scam senders chosen among the senders seen before",
+      "short": "Choice of scam senders",
+      "tables": [
+        "v9_fit",
+        "global_sender"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "v9_fit",
+          "global_sender"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 20.8
+    },
+    {
+      "step": 10,
+      "kind": "table",
+      "name": "Scam routes by event type",
+      "short": "Scam routes by event type",
+      "tables": [
+        "event_routing"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "event_routing"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 0.0
+    },
+    {
+      "step": 11,
+      "kind": "table",
+      "name": "The receiver's country, given the country of the receiving bank",
+      "short": "Receiver's country by bank country",
+      "tables": [
+        "residence"
+      ],
+      "fit": "before July",
+      "replaced_by": [
+        "residence_by_type"
+      ],
+      "replaced_note": "the receiver's customer type is added to the bank's country",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "residence_by_type"
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "kind": "final",
+      "name": "The receiver's country is drawn by the country of the receiving bank and the receiver's customer type",
+      "short": "Receiver's country by bank country and customer type",
+      "tables": [
+        "residence_by_type"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, 452 keys, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 11,
+      "kind": "final",
+      "name": "The 12 busiest receivers of each bank and customer type keep the country seen at their rank in the file",
+      "short": "Country of the busiest receivers",
+      "tables": [
+        "receiver_rank_residence"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, 1,163 banks and customer types, by a teammate (fit record pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 11,
+      "kind": "table",
+      "name": "The receiver's country, given the countries of both banks",
+      "short": "Receiver's country by both banks",
+      "tables": [
+        "joint_residence"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "joint_residence"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 7.2
+    },
+    {
+      "step": 11,
+      "kind": "table",
+      "name": "Receivers who also use a second bank",
+      "short": "Receivers with a second bank",
+      "tables": [
+        "affiliation_fit",
+        "receiver_multibank_v4"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "affiliation_fit",
+          "receiver_multibank_v4"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 2.0
+    },
+    {
+      "step": 12,
+      "kind": "rule",
+      "rule": "R003",
+      "name": "With three or more banks, the first and the last bank together decide Covered or Indirect",
+      "short": "Payment type from the end-bank pair",
+      "tables": [
+        "bank_network",
+        "pcovered"
+      ],
+      "calls": [
+        "bank_network.py:unpack"
+      ],
+      "fit": "whole file",
+      "reduced": "the type is stored with every stored bank pair that has a payment on three or more banks; other pairs draw from their first bank's Covered share",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 12,
+      "kind": "final",
+      "name": "A bank pair without a stored type is Covered with its first bank's share of Covered pairs",
+      "short": "Covered share of the first bank",
+      "tables": [
+        "covered_pair_share"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 12,
+      "kind": "rule",
+      "rule": "R004",
+      "name": "The number of conversions is the number of currency-zone changes along the route",
+      "short": "Conversions count zone changes",
+      "tables": [
+        "zones"
+      ],
+      "fit": "exact",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 12,
+      "kind": "rule",
+      "rule": "R011",
+      "name": "The bank count and the flag follow from the hidden parts",
+      "short": "Bank count and flag",
+      "tables": [
+        "gap_prob"
+      ],
+      "fit": "exact",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Bank codes of the Swift file: four digits, the country and two characters",
+      "short": "Swift bank codes",
+      "tables": [
+        "bank_codes"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "rule",
+      "rule": "R009",
+      "name": "Accounts follow the masked account formats of the file",
+      "short": "Account formats",
+      "tables": [
+        "account_formats",
+        "format_catalog"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "before July",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Every bank writes all its accounts in one format: IBAN, or one masked format, the same for senders and receivers",
+      "short": "One account format per bank",
+      "tables": [
+        "bank_format",
+        "bank_second_format",
+        "bank_second_format_share"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A bank's second account format is never its first account",
+      "short": "Second account format after the first",
+      "tables": [
+        "second_format_tail_only"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "before July, 465 banks, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "An IBAN is the country, two check digits, the bank's four digits, eight zeros and six digits",
+      "short": "IBAN body with the bank's digits",
+      "tables": [
+        "iban_bank_body"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The digits of an account are one six-digit number, padded with zeros on the left; IBAN check digits run from 00 to 96",
+      "short": "Account digits zero-padded",
+      "tables": [
+        "account_serial_digits"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The first digit of a receiver's six-digit number follows the file",
+      "short": "First digit of receiver numbers",
+      "tables": [
+        "recv_iban_d0_cdf"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The six-digit account number lies within the range seen for the bank's country",
+      "short": "Account numbers in the country's range",
+      "tables": [
+        "country_serial_lo",
+        "country_serial_hi"
+      ],
+      "calls": [
+        "generation_refinements.py:serial_pattern"
+      ],
+      "fit": "before July, 228 of 229 countries, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Every account starts with _FAKE_",
+      "short": "_FAKE_ account prefix",
+      "tables": [
+        "swift_account_prefix"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A short account format is written as it stands, so accounts in that format can share their text, as in the file",
+      "short": "Short account formats as written",
+      "tables": [
+        "account_mask_as_written"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "rule",
+      "rule": "R010",
+      "name": "Numbered name and address lines break after 33 characters; running text is cut every 35; the spaces at the cut are dropped and TOKENS marks a cut only inside a piece",
+      "short": "Lines of 33 and 35 characters",
+      "tables": [
+        "party_text",
+        "party_text.cut_between_pieces"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "whole file",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A sender's business name is drawn to one of 128 lengths of business names in the file; the first name is kept when the new one would change the lines or the cuts",
+      "short": "Sender business name lengths",
+      "tables": [
+        "party_text"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "table in the code, by a teammate; scripts/business_name_lengths.py rebuilds 109 of its 128 values",
+      "replaced_by": [
+        "party_text.piece_lengths"
+      ],
+      "replaced_note": "business names on both sides take the file's lengths for their side and customer type",
+      "rule": "",
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "party_text.piece_lengths"
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Business names, company keywords and free words take the file's lengths for their side and customer type (128 lengths each)",
+      "short": "Piece lengths from the file",
+      "tables": [
+        "party_text.piece_lengths"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A text that is one short code is the bank code of the party's own bank",
+      "short": "Party written as its bank code",
+      "tables": [
+        "party_text.bank_code_share"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "whole file",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Party text in the layouts of the file: uppercase, 2,500 layouts per side and customer type and 1,000 for a third detail line, Faker names and places of the party's country",
+      "short": "Party text in the Swift layout",
+      "tables": [
+        "party_text"
+      ],
+      "calls": [
+        "party_text.py:render",
+        "party_text.py:build_pool"
+      ],
+      "fit": "before July, 3,000,000 payments, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Post codes, words next to the street and free words follow the masks and lengths of the party's country",
+      "short": "Party text by country",
+      "tables": [
+        "party_text.country_post_code_masks",
+        "party_text.adj_street_masks_by_country",
+        "party_text.other_body_masks_by_country",
+        "party_text.country_piece_lengths"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, 1,500,000 payments, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Senders of banks in Arab countries carry Arabic-script names, and company names come from the full pool",
+      "short": "Arabic-script sender names",
+      "tables": [
+        "party_text.swift_v5_locales",
+        "party_text.full_company_pool"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, by a teammate",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Words between two pieces of party text take the length and kind of the pieces beside them",
+      "short": "Words placed by their neighbours",
+      "tables": [
+        "party_text.other_words_ctx_lengths"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, 18 groups, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "TOKENS mark a line break wherever a cut splits two characters that are not spaces; sender layouts follow the customer type and whether the account is an IBAN; countries are written with Swift's own names",
+      "short": "Line breaks, IBAN layouts, Swift country names",
+      "tables": [
+        "party_text.exact_line_breaks",
+        "party_text.swift_v5_text"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The 20 busiest senders of each bank write every piece of their name and address with the layout, length and character shape seen at their rank in the file, for every customer type and account format",
+      "short": "Sender text by account rank",
+      "tables": [
+        "party_text.sender_rank_layouts_all"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, about 1,800 banks, by a teammate (fit records pkg10_s13_fit, pkg10_s14_fit and pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Swiss, Luxembourg and Belgian parties take German and French names; company names are cut only between whole words",
+      "short": "Names by language and whole words",
+      "tables": [
+        "party_text.swift_v7_pools",
+        "party_text.safe_prefix_pool"
+      ],
+      "calls": [
+        "party_text.py:build_pool"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Business names keep their punctuation; numbered pieces, fixed characters and the third detail line as in the file",
+      "short": "Text punctuation and numbers",
+      "tables": [
+        "party_text.preserve_business_punct",
+        "party_text.exact_t3_index",
+        "party_text.fix_numbered_ow1"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "before July, by a teammate (fit record pkg10_s14_fit in the model)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "table",
+      "name": "Text layouts of the first round",
+      "short": "First-round text layouts",
+      "tables": [
+        "v7_text"
+      ],
+      "replaced_by": [
+        "party_text"
+      ],
+      "fit": "before July",
+      "replaced_note": "the layouts counted in the file replace them",
+      "rule": "",
+      "calls": [],
+      "status": "replaced",
+      "evidence": {
+        "replaced_by": [
+          "party_text"
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "kind": "table",
+      "name": "Long city layouts",
+      "short": "Long city layouts",
+      "tables": [
+        "city_layout_fit",
+        "long_city_counts"
+      ],
+      "fit": "before July",
+      "rule": "",
+      "calls": [],
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "city_layout_fit",
+          "long_city_counts"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": 0.4
+    }
+  ]
+}

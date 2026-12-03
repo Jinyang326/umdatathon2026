@@ -2,19 +2,20 @@
 
 | | |
 |---|---|
-| Package | s15, the second scored upload: **95.94 on the leaderboard**, third, 0.31 behind first (board as of 2 December 2026, 11:39 PM) |
-| SHA-256 | `7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47` |
-| Size | 4,894,207 bytes uncompressed, 2,245,017 bytes compressed |
-| Files | 16, all in the ZIP root |
+| Package | s18, the third and final upload; not scored yet. The second upload, s15, scored **95.94**, fourth on 3 December 2026, 0.31 behind first |
+| SHA-256 | `31db4b13b9a8b578fc307d97fab44d711ac1461608552b47b6ad6e18a244ff87` |
+| Size | 4,988,505 bytes uncompressed, 2,266,963 bytes compressed |
+| Files | 17, all in the ZIP root |
 | Output | 1,000,000 rows, 20 columns; writes output.csv and nothing else |
-| Local Linux run | 98 to 102 seconds on two cores, peak memory 882 MB |
-| Exact Swift record matches | None share even time, sender account and receiver account |
+| Local Linux run | 159 to 161 seconds on two cores, peak memory 1,186 MB |
+| Exact Swift record matches | None share even time and sender account |
 
-s15 is S11 with the scored entry point, accounts shared between roles and coupled by rank, sender text punctuation and
-numbers as in the file, and one exchange rate per currency and day. Local scores on seeds 2026, 7 and 42 are 93.87,
-93.85, 93.83.
+s18 is a teammate's pkg11_s16 (s15 with the busiest senders' text by rank, the country of the busiest receivers, USD
+amounts rounded by size and CEO-scam amounts, fitted before July) plus two parts of candidate e1841de4: receivers swapped
+between matching accounts for payments back, and one-payment bank pairs rewired to close triangles. Local scores on seeds
+2026, 7 and 42 are 93.91, 93.89, 93.86 (s15: 93.87, 93.85, 93.83).
 
-[Results](../reviews/final_generator_s15_20261203.md) · [Verification](../outputs/final_round_20261203/s15/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
+[Results](../reviews/final_generator_s18_20261203.md) · [Verification](../outputs/final_round_20261203/s18/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
 
 ## Keep this repository private
 
@@ -26,12 +27,13 @@ history before the repository is opened to anyone outside the team.
 
 | File | Purpose |
 |---|---|
-| `main.py` | Entry point: `__main__()` loads `model.pkl` and writes `output.csv` beside it, directly, with no temporary file; `main` is the same function |
-| `model.pkl` | Every fitted table (4,563,456 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
+| `main.py` | Entry point: `__main__()` loads `model.pkl`, plans the receiver swap in a first pass without text, and writes `output.csv` beside it, directly, with no temporary file; `main` is the same function |
+| `account_swap.py` | Plans swaps of receiver accounts between receivers of the same bank, customer types, country and account format |
+| `model.pkl` | Every fitted table (4,615,281 bytes), including the Swift bank list, each bank's account format and middle-bank weight, the receivers and senders of each bank, and the party-text layouts |
 | `synthetic_generator.py` | Builds each payment: route, parties, currency, amount, time and events |
 | `party_text.py` | Writes the DETAILS and TOKENS columns the way the Swift file writes them |
 | `endpoint_novelty.py` | Draws bank pairs outside the fitted route catalogue (not called since package 2; it still gives the weight of each bank) |
-| `bank_network.py` | The stored bank pairs, and the rule for pairs with one payment |
+| `bank_network.py` | The stored bank pairs, the rule for pairs with one payment, and the rewiring of those pairs inside the same countries |
 | `generation_refinements.py` | Activity, recurring payees and account numbers |
 | `route_refinements.py` | Route and currency tables |
 | `three_bank_routes.py` | Three-bank routes as whole routes (their table is not in the 5 MB model, so the draw is not called) |
@@ -58,16 +60,17 @@ The verified default entry point is `python main.py`. It writes `output.csv` bes
 
 ## Rebuild
 
-`model.pkl` of s15 comes from the teammates' s13 and s14 builds, which start from S11 (the build below), with
-`fx_row_jitter` set to 0. Their fit records are in the model; their fit scripts are not in this repository.
+`model.pkl` of s18 is pkg11_s16's model (a teammate's build on s15, fit record `pkg11_s16_fit`) with two tables added:
+`account_swap_s16` and `bank_clustering_swap_s16` (record `s18_fit`). The teammates' fit scripts are not in this
+repository. The ZIP rebuilds exactly from the root files of the repository:
 
 ```bash
-unzip -p PEARSEN_generator.zip model.pkl > s15.pkl
-python scripts/build_final_zip.py s15.pkl rebuilt.zip
+mkdir rebuild && cp *.py rebuild/ && unzip -p submission/PEARSEN_generator.zip model.pkl > rebuild/model.pkl
+python scripts/build_s18_zip.py rebuild rebuilt.zip   # SHA-256 31db4b13..., the committed ZIP
 ```
 
-This gives the same 16 files with the same bytes; the ZIP itself differs in compression, so the committed ZIP is the
-uploaded one.
+s15 (the second upload) came from the teammates' s13 and s14 builds, which start from S11 (the build below), with
+`fx_row_jitter` set to 0; `python scripts/build_final_zip.py s15.pkl rebuilt.zip` gives its 16 files.
 
 S11 was built from the Package 9 ZIP at commit `60c41ba` (its `model.pkl` saved as `s10.pkl`) on the local Swift
 Parquet file:

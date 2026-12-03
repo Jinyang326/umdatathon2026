@@ -1,8 +1,8 @@
 {
   "package": {
-    "sha256": "7ca0170f952656deceff986b3f371f74951581667e84aadfeb61db0b1dbf0f47",
-    "uncompressed_bytes": 4894207,
-    "files": 16
+    "sha256": "31db4b13b9a8b578fc307d97fab44d711ac1461608552b47b6ad6e18a244ff87",
+    "uncompressed_bytes": 4988505,
+    "files": 17
   },
   "traced_rows": 50000,
   "summary": {
@@ -15,8 +15,8 @@
     "first_round_tables_on": 4,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 4,
-    "final_round_additions_on": 38,
-    "final_round_additions": 46,
+    "final_round_additions_on": 45,
+    "final_round_additions": 53,
     "reduced": 2,
     "unreached": 0,
     "zero_in_the_model": 1
@@ -284,6 +284,23 @@
           "bank_network.rule"
         ]
       }
+    },
+    {
+      "step": 1,
+      "kind": "final",
+      "name": "Pairs with one payment are rewired inside the same pair of countries until banks that share partners close triangles as often as in the file; every bank keeps its number of partners and of payments back",
+      "short": "One-payment pairs close triangles",
+      "tables": [
+        "bank_clustering_swap_s16",
+        "bank_network.rule"
+      ],
+      "calls": [
+        "bank_network.py:_prepare_clustered_unlisted"
+      ],
+      "fit": "whole file: average clustering 0.457 of the network of first and last banks",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
     },
     {
       "step": 1,
@@ -621,6 +638,23 @@
     {
       "step": 6,
       "kind": "final",
+      "name": "Receiver accounts are swapped between receivers of the same bank, customer types, country, account format and number of zeros, so that more accounts pay each other back; every account keeps its number of payments",
+      "short": "Receivers swapped for payments back",
+      "tables": [
+        "account_swap_s16"
+      ],
+      "calls": [
+        "account_swap.py:plan_account_swaps",
+        "account_swap.py:change_account_line"
+      ],
+      "fit": "Swift sample of one million payments: payments back 0.83% of account pairs, triangles and rank correlation",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 6,
+      "kind": "final",
       "name": "Senders by bank and customer type: each bank has a fitted number of senders, and the busy ones send most of its payments",
       "short": "Senders by bank: fitted count",
       "tables": [
@@ -844,6 +878,23 @@
         "notebook_support.py:generate_amounts"
       ],
       "fit": "before July, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 7,
+      "kind": "final",
+      "name": "Whole USD amounts are rounded to tens and hundreds at rates that depend on the size of the amount",
+      "short": "USD tens and hundreds by size",
+      "tables": [
+        "amount.usd_round_10_by_mag",
+        "amount.usd_round_100_by_mag"
+      ],
+      "calls": [
+        "notebook_support.py:generate_amounts"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -1099,6 +1150,22 @@
       "evidence": {}
     },
     {
+      "step": 10,
+      "kind": "final",
+      "name": "A CEO-scam amount is the expected amount for its banks and customer types plus a deviation drawn from the file's CEO scams",
+      "short": "CEO-scam amounts",
+      "tables": [
+        "ceo_amount_res_q"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
       "step": 5,
       "kind": "final",
       "name": "The hour follows the country of the first bank on the route, not the country of ORDERING_BIC8",
@@ -1250,6 +1317,22 @@
         "synthetic_generator.py:chunk"
       ],
       "fit": "before July, 452 keys, by a teammate (fit record in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 11,
+      "kind": "final",
+      "name": "The 12 busiest receivers of each bank and customer type keep the country seen at their rank in the file",
+      "short": "Country of the busiest receivers",
+      "tables": [
+        "receiver_rank_residence"
+      ],
+      "calls": [
+        "synthetic_generator.py:chunk"
+      ],
+      "fit": "before July, 1,163 banks and customer types, by a teammate (fit record pkg11_s16_fit in the model)",
       "rule": "",
       "status": "on",
       "evidence": {}
@@ -1446,6 +1529,22 @@
       "fit": "whole file",
       "rule": "",
       "calls": [],
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "The first digit of a receiver's six-digit number follows the file",
+      "short": "First digit of receiver numbers",
+      "tables": [
+        "recv_iban_d0_cdf"
+      ],
+      "calls": [
+        "generation_refinements.py:account_representations"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "rule": "",
       "status": "on",
       "evidence": {}
     },
@@ -1656,7 +1755,7 @@
     {
       "step": 13,
       "kind": "final",
-      "name": "Sender text layouts and lengths by bank and account rank, for every customer type and account format",
+      "name": "The 20 busiest senders of each bank write every piece of their name and address with the layout, length and character shape seen at their rank in the file, for every customer type and account format",
       "short": "Sender text by account rank",
       "tables": [
         "party_text.sender_rank_layouts_all"
@@ -1664,7 +1763,25 @@
       "calls": [
         "party_text.py:render"
       ],
-      "fit": "before July, by a teammate (fit records pkg10_s13_fit and pkg10_s14_fit in the model)",
+      "fit": "before July, about 1,800 banks, by a teammate (fit records pkg10_s13_fit, pkg10_s14_fit and pkg11_s16_fit in the model)",
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "Swiss, Luxembourg and Belgian parties take German and French names; company names are cut only between whole words",
+      "short": "Names by language and whole words",
+      "tables": [
+        "party_text.swift_v7_pools",
+        "party_text.safe_prefix_pool"
+      ],
+      "calls": [
+        "party_text.py:build_pool"
+      ],
+      "fit": "before July, by a teammate (fit record pkg11_s16_fit in the model)",
+      "off_when_zero": true,
       "rule": "",
       "status": "on",
       "evidence": {}

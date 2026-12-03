@@ -69,6 +69,12 @@ SWIFT_V5_LOCALES = {
     "SX": ("nl_NL",),
     "IN": ("hi_IN", "en_IN"),
 }
+SWIFT_V7_LOCALES = {
+    **SWIFT_V5_LOCALES,
+    "CH": ("de_CH", "fr_CH"),
+    "LU": ("de_DE", "fr_FR"),
+    "BE": ("fr_FR", "fr_FR", "nl_BE"),
+}
 SWIFT_COUNTRY_NAMES = {
     "GB": "UNITED GREAT BRITAIN AND NORTHERN IRELAND",
     "AR": "ARGENTINE REPUBLIC",
@@ -107,19 +113,57 @@ UNORDERED_CITIES = {"it_IT"}
 RANK_PIECE_ORDER = ("business", "business_core", "city", "company_keyword", "first_name", "last_name", "street", "other_words")
 
 
-def _unpack_rank_entry(entry):
-    """Unpack compact rank entry (layout_idx, packed_lens_bytes[, t3_spec[, chr_tuple]]) to standard runtime tuple."""
+def _unpack_rank_entry(entry, compact_mode=1):
+    """Unpack compact rank entry to standard runtime tuple (mode 1=len, 2=len+shape, 3=len+spaces, 4=len+shape4)."""
     layout_idx = entry[0]
     raw_lens = entry[1]
+    shapes = {}
+    shapes4 = {}
+    spaces = {}
     if isinstance(raw_lens, (bytes, bytearray)):
-        fitted_lengths = {RANK_PIECE_ORDER[raw_lens[i]]: raw_lens[i + 1] for i in range(0, len(raw_lens), 2)}
+        if compact_mode == 2:
+            fitted_lengths = {}
+            for i in range(0, len(raw_lens), 3):
+                pname = RANK_PIECE_ORDER[raw_lens[i]]
+                fitted_lengths[pname] = raw_lens[i + 1]
+                sbyte = raw_lens[i + 2]
+                if sbyte != 255:
+                    shapes[pname] = (sbyte >> 4, sbyte & 0x0F)
+        elif compact_mode == 4:
+            fitted_lengths = {}
+            for i in range(0, len(raw_lens), 3):
+                pname = RANK_PIECE_ORDER[raw_lens[i]]
+                fitted_lengths[pname] = raw_lens[i + 1]
+                sbyte = raw_lens[i + 2]
+                if sbyte != 255:
+                    shapes4[pname] = ((sbyte >> 5) & 7, (sbyte >> 3) & 3, (sbyte >> 1) & 3, sbyte & 1)
+        elif compact_mode == 3:
+            fitted_lengths = {}
+            for i in range(0, len(raw_lens), 2):
+                b0 = raw_lens[i]
+                pname = RANK_PIECE_ORDER[b0 >> 4]
+                fitted_lengths[pname] = raw_lens[i + 1]
+                ns = b0 & 0x0F
+                if ns < 15:
+                    spaces[pname] = ns
+        else:
+            fitted_lengths = {RANK_PIECE_ORDER[raw_lens[i]]: raw_lens[i + 1] for i in range(0, len(raw_lens), 2)}
     else:
         fitted_lengths = dict(raw_lens)
     ow_len = fitted_lengths.pop("other_words", None)
+    shapes.pop("other_words", None)
+    shapes4.pop("other_words", None)
+    spaces.pop("other_words", None)
     t3_spec = entry[2] if len(entry) >= 3 else None
     extra = {}
     if ow_len is not None:
         extra["ow"] = ow_len
+    if shapes:
+        extra["shapes"] = shapes
+    if shapes4:
+        extra["shapes4"] = shapes4
+    if spaces:
+        extra["spaces"] = spaces
     if len(entry) >= 4 and entry[3] is not None:
         if isinstance(entry[3], dict):
             extra.update(entry[3])
@@ -162,7 +206,7 @@ def locales_for(country):
     return own or (NEAREST.get(country, "en_GB"),)
 
 
-def build_pool(locale, seed, full_company_pool=False, preserve_business_punct=False):
+def build_pool(locale, seed, full_company_pool=False, preserve_business_punct=False, swift_v7_pools=False):
     fake = Faker(locale)
     fake.seed_instance(seed)
 
@@ -197,10 +241,23 @@ def build_pool(locale, seed, full_company_pool=False, preserve_business_punct=Fa
             ]
 
     def company_lengths(values):
-        variants = sorted(set(values) | {value.split()[0] for value in values})
         by_length = {}
-        for value in variants:
-            by_length.setdefault(len(value), []).append(value)
+        if swift_v7_pools:
+            for value in sorted(set(values)):
+                if value:
+                    by_length.setdefault(len(value), []).append(value)
+            fallback = {}
+            for value in values:
+                head = value.split()[0].rstrip(",")
+                if head:
+                    fallback.setdefault(len(head), set()).add(head)
+            for n, cands in fallback.items():
+                if len(by_length.get(n, ())) < 3:
+                    by_length[n] = sorted(set(by_length.get(n, ())) | cands)
+        else:
+            variants = sorted(set(values) | {value.split()[0] for value in values})
+            for value in variants:
+                by_length.setdefault(len(value), []).append(value)
         return [by_length[min(by_length, key=lambda n: (abs(n - target), n))]
                 for target in range(max(BUSINESS_LENGTH_QUANTILES) + 1)]
 
@@ -211,10 +268,13 @@ def build_pool(locale, seed, full_company_pool=False, preserve_business_punct=Fa
         names = sorted({name for provider in fake.providers for name in getattr(provider, "cities", ()) if isinstance(name, str)})
         picks = iter(np.random.default_rng(seed).integers(0, len(names), POOL).tolist())
         city = lambda: names[next(picks)]
-    return {"business_by_length": company_lengths(business_pool or cores or companies),
-            "core_by_length": company_lengths(cores or whole or companies), "first_name": first, "last_name": last, "business": business_pool or cores or companies, "business_core": cores or whole or companies,
-            "company_keyword": keywords, "street": many(fake.street_name), "city": many(city), "post_code": many(fake.postcode),
-            "name": [a + " " + b for a, b in zip(first, last)]}
+    out_pool = {"business_by_length": company_lengths(business_pool or cores or companies),
+                "core_by_length": company_lengths(cores or whole or companies), "first_name": first, "last_name": last, "business": business_pool or cores or companies, "business_core": cores or whole or companies,
+                "company_keyword": keywords, "street": many(fake.street_name), "city": many(city), "post_code": many(fake.postcode),
+                "name": [a + " " + b for a, b in zip(first, last)]}
+    if swift_v7_pools:
+        out_pool["business_comma_words"] = sorted({v.split()[0] for v in (business_pool or companies or ()) if v and v.split()[0].endswith(",")})
+    return out_pool
 
 
 def compile_layout(blob, codes):
@@ -343,10 +403,12 @@ class PartyText:
         self.sender_t3_mix = table.get("sender_t3_mix")
         self.sender_rank_layouts = table.get("sender_rank_layouts", {})
         raw_rank_all = table.get("sender_rank_layouts_all", {})
-        if table.get("compact_rank_layouts") and raw_rank_all:
+        compact_mode = table.get("compact_rank_layouts")
+        if compact_mode and raw_rank_all:
+            mode_int = int(compact_mode)
             self.sender_rank_layouts_all = {
                 gk: {
-                    bank: tuple(None if e is None else _unpack_rank_entry(e) for e in entries)
+                    bank: tuple(None if e is None else _unpack_rank_entry(e, compact_mode=mode_int) for e in entries)
                     for bank, entries in bmap.items()
                 }
                 for gk, bmap in raw_rank_all.items()
@@ -393,6 +455,7 @@ class PartyText:
         self.exact_line_breaks = bool(table.get("exact_line_breaks"))
         self.fix_numbered_ow1 = bool(table.get("fix_numbered_ow1"))
         self.swift_v6_ow_numbered = bool(table.get("swift_v6_ow_numbered"))
+        self.swift_v7_pools = bool(table.get("swift_v7_pools"))
         # Final round: the length of each piece is drawn from the file's lengths for its side, customer type and
         # kind (128 quantiles), and the piece is the pool value of the nearest length.
         self.piece_lengths = {key: np.frombuffer(value, dtype=np.uint8) for key, value in table.get("piece_lengths", {}).items()}
@@ -453,6 +516,87 @@ class PartyText:
             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
         return found
 
+    def by_length_shaped(self, pool, name, values, target, tgt_spaces, tgt_punct):
+        """Return pool candidates at `target` length matching `(n_spaces, n_punct)` (or nearest shape)."""
+        shape_cache = pool.setdefault("_by_len_shape", {})
+        key = (name, target)
+        by_sp = shape_cache.get(key)
+        if by_sp is None:
+            options = self.by_length(pool, name, values)[target]
+            by_sp = {}
+            for cand in options:
+                sp = (cand.count(" "), sum(not (ch.isalnum() or ch == " ") for ch in cand))
+                by_sp.setdefault(sp, []).append(cand)
+            shape_cache[key] = by_sp
+        exact = by_sp.get((tgt_spaces, tgt_punct))
+        if exact is not None:
+            return exact
+        best_sp = min(
+            by_sp,
+            key=lambda sp: (
+                abs(sp[0] - tgt_spaces) * 3 + abs(sp[1] - tgt_punct) * 3 + abs((sp[0] + sp[1]) - (tgt_spaces + tgt_punct)),
+                sp[0],
+                sp[1],
+            ),
+        )
+        return by_sp[best_sp]
+
+    def by_length_shaped4(self, pool, name, values, target, tgt_spaces, tgt_hyphens, tgt_commas, tgt_other):
+        """Return pool candidates at `target` length matching `(n_spaces, n_hyphens, n_commas, has_other_punct)`."""
+        shape_cache = pool.setdefault("_by_len_shape4", {})
+        key = (name, target)
+        by_sp = shape_cache.get(key)
+        if by_sp is None:
+            options = list(self.by_length(pool, name, values)[target])
+            if self.swift_v7_pools and name in ("business", "business_core"):
+                cwords = [w for w in pool.get("business_comma_words", ()) if len(w) == target]
+                if cwords:
+                    options = sorted(set(options) | set(cwords))
+            by_sp = {}
+            for cand in options:
+                ns = cand.count(" ")
+                nh = cand.count("-")
+                nc = cand.count(",")
+                ho = 1 if any(not (ch.isalnum() or ch in " -,") for ch in cand) else 0
+                by_sp.setdefault((min(ns, 6), min(nh, 3), min(nc, 3), ho), []).append(cand)
+            shape_cache[key] = by_sp
+        tgt = (min(tgt_spaces, 6), min(tgt_hyphens, 3), min(tgt_commas, 3), 1 if tgt_other else 0)
+        exact = by_sp.get(tgt)
+        if exact is not None:
+            return exact
+        best_sp = min(
+            by_sp,
+            key=lambda sp: (
+                abs(sp[0] - tgt[0]) * 4
+                + abs(sp[1] - tgt[1]) * 4
+                + abs(sp[2] - tgt[2]) * 5
+                + abs(sp[3] - tgt[3]) * 3
+                + abs((sp[1] + sp[2] + sp[3]) - (tgt[1] + tgt[2] + tgt[3])) * 2,
+                sp[0],
+                sp[1],
+                sp[2],
+                sp[3],
+            ),
+        )
+        return by_sp[best_sp]
+
+    def by_length_spaced(self, pool, name, values, target, tgt_spaces):
+        """Return pool candidates at `target` length matching `n_spaces` (or nearest space count)."""
+        space_cache = pool.setdefault("_by_len_space", {})
+        key = (name, target)
+        by_s = space_cache.get(key)
+        if by_s is None:
+            options = self.by_length(pool, name, values)[target]
+            by_s = {}
+            for cand in options:
+                by_s.setdefault(cand.count(" "), []).append(cand)
+            space_cache[key] = by_s
+        exact = by_s.get(tgt_spaces)
+        if exact is not None:
+            return exact
+        best_s = min(by_s, key=lambda s: (abs(s - tgt_spaces), s))
+        return by_s[best_s]
+
     def sized(self, role, business, tag, pool, name, values, bits, country=None):
         """A value of the length drawn for this piece, or None when the table has no lengths for it."""
         lengths = None
@@ -470,8 +614,9 @@ class PartyText:
     def pool(self, country, key):
         locales = self.country_locales.get(country)
         if locales is None:
+            loc_map = SWIFT_V7_LOCALES if self.swift_v7_pools else SWIFT_V5_LOCALES
             locales = self.country_locales[country] = (
-                (SWIFT_V5_LOCALES.get(country) or locales_for(country)) if self.swift_v5_locales else locales_for(country)
+                (loc_map.get(country) or locales_for(country)) if self.swift_v5_locales else locales_for(country)
             )
         locale = locales[key % len(locales)]
         pool = self.pools.get(locale)
@@ -481,6 +626,7 @@ class PartyText:
                 self.seed * 1009 + sum(map(ord, locale)),
                 full_company_pool=self.full_company_pool,
                 preserve_business_punct=self.preserve_business_punct,
+                swift_v7_pools=self.swift_v7_pools,
             )
         return pool
 
@@ -609,10 +755,23 @@ class PartyText:
             if t3_group is not None and (t3_override is not None or t3_prob_arr is not None):
                 if t3_override is not None:
                     if self.exact_t3_index:
-                        has_t3 = t3_override >= 0
-                        t3_hash = key
-                        if has_t3 and t3_override < len(t3_group[0]):
-                            exact_t3_lines = t3_group[0][t3_override]
+                        if t3_override >= 0:
+                            has_t3 = True
+                            t3_hash = key
+                            if t3_override < len(t3_group[0]):
+                                exact_t3_lines = t3_group[0][t3_override]
+                        elif t3_override == -1:
+                            has_t3 = False
+                            t3_hash = key
+                        elif t3_override == -2:
+                            has_t3 = True
+                            t3_hash = rec_list[row]
+                        else:
+                            p_mix = min(1.0, (-(t3_override) - 2) / 100.0)
+                            rkey = rec_list[row]
+                            u_rec = ((rkey * 0x94D049BB133111EB) & MASK64) / float(1 << 64)
+                            has_t3 = u_rec < p_mix
+                            t3_hash = rkey
                     else:
                         has_t3 = bool(t3_override)
                         t3_hash = key
@@ -724,6 +883,9 @@ class PartyText:
             pc_override = slot_extra.get("pc") if slot_extra else None
             chr_overrides = slot_extra.get("chr") if slot_extra else None
             ow_override = slot_extra.get("ow") if slot_extra else None
+            shape4_overrides = slot_extra.get("shapes4") if slot_extra else None
+            shape_overrides = slot_extra.get("shapes") if slot_extra else None
+            space_overrides = slot_extra.get("spaces") if slot_extra else None
             base_chr_idx = 0
             if not handled:
                 for entry_idx, (numbered, steps, adj_mask, is_t3) in enumerate(line_entries):
@@ -764,7 +926,16 @@ class PartyText:
                                 bits = ((key * STABLE[kind]) & MASK64) >> 17
                                 target = fitted_lengths.get(tag) if not is_t3 else None
                                 if target is not None:
-                                    options = self.by_length(pool, kind, values)[target]
+                                    sp4 = shape4_overrides.get(tag) if shape4_overrides else None
+                                    sp = shape_overrides.get(tag) if shape_overrides else None
+                                    if sp4 is not None:
+                                        options = self.by_length_shaped4(pool, kind, values, target, *sp4)
+                                    elif sp is not None:
+                                        options = self.by_length_shaped(pool, kind, values, target, sp[0], sp[1])
+                                    elif space_overrides and tag in space_overrides:
+                                        options = self.by_length_spaced(pool, kind, values, target, space_overrides[tag])
+                                    else:
+                                        options = self.by_length(pool, kind, values)[target]
                                     sized = options[(bits >> 7) % len(options)]
                                 else:
                                     sized = self.sized(role, biz, size_tag, pool, kind, values, bits,

@@ -256,6 +256,24 @@ def generate_amounts(frame: pd.DataFrame, model: dict, seed: int):
     # rounding is therefore only applied where the unit is identified here (USD).
     whole = (frame.cur.to_numpy() == "USD") & (u >= cut) & (u < cut + model["pwhole"])
     written = np.where(whole, np.rint(written), written)
+    r_usd_10 = model.get("usd_round_10_by_mag")
+    r_usd_100 = model.get("usd_round_100_by_mag")
+    if (r_usd_10 is not None or r_usd_100 is not None) and np.any(whole):
+        # Partition within the existing `whole` USD interval [cut, cut + pwhole) so no RNG draws shift.
+        idx_w = np.flatnonzero(whole)
+        w_val = np.maximum(written[idx_w], 1.0)
+        mag = np.clip(np.floor(np.log10(w_val)).astype(np.int64), 0, 9)
+        u_sub = (u[idx_w] - cut) / max(float(model["pwhole"]), 1e-12)
+        p100 = np.asarray(r_usd_100, dtype=np.float64)[mag] if r_usd_100 is not None else np.zeros(len(idx_w))
+        p10 = np.asarray(r_usd_10, dtype=np.float64)[mag] if r_usd_10 is not None else np.zeros(len(idx_w))
+        do100 = (mag >= 2) & (u_sub < p100) & (w_val % 100.0 != 0.0)
+        do10 = (mag >= 1) & (~do100) & (u_sub < p100 + p10) & (w_val % 10.0 != 0.0)
+        if np.any(do100):
+            w_val = np.where(do100, np.maximum(100.0, np.rint(w_val / 100.0) * 100.0), w_val)
+        if np.any(do10):
+            w_val = np.where(do10, np.maximum(10.0, np.rint(w_val / 10.0) * 10.0), w_val)
+        written = written.copy()
+        written[idx_w] = w_val
     integrated = np.maximum(np.round(written * rate, 2), .01)
     return base, integrated
 

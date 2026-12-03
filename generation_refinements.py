@@ -395,6 +395,15 @@ def account_representations(model,ids,banks,business,countries,role,seed,record_
                     bank_digits=np.array([code[:4] for code in np.asarray(model['bank_codes'],dtype=object)[banks[take]]],dtype=object)
                     raw_six=mix64(ids[take]+eff_role[take].astype(np.uint64)*np.uint64(7919)+np.uint64(104729))
                     six=(s_lo+(raw_six%np.maximum(s_hi-s_lo+np.uint64(1),np.uint64(1)))) if has_serial_range else (raw_six%np.uint64(10**6))
+                    if 'recv_iban_d0_cdf' in model:
+                        ro_mask = eff_role[take] == 1
+                        if np.any(ro_mask):
+                            r6 = raw_six[ro_mask]
+                            u_d0 = ((mix64(r6 + np.uint64(331)) >> np.uint64(11)) / float(1 << 53))
+                            d0_ro = np.searchsorted(model['recv_iban_d0_cdf'], u_d0, side='right').clip(0, 9).astype(np.uint64)
+                            rem5 = mix64(r6 + np.uint64(773)) % np.uint64(100000)
+                            six = six.copy()
+                            six[ro_mask] = d0_ro * np.uint64(100000) + rem5
                     body=np.array([b[:4]+d+'00000000'+f'{int(s):06d}' for b,d,s in zip(body,bank_digits,six)],dtype=object)
                     if model.get('account_serial_digits'):
                         # The file's check digits take the 97 values from 00 to 96, about equally often.

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from account_swap import change_account_line, plan_account_swaps  # noqa: E402
 from synthetic_generator import COLUMNS, PaymentGenerator, rendered_select  # noqa: E402
 
 OUTPUT_COLUMNS = tuple(column for column in COLUMNS if column != "DISCLAIMER")
@@ -35,6 +36,7 @@ def final_select(variable_layout, whole="INTEGER", direct_text=False):
 
 def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHUNK_ROWS):
     """Render bounded batches through the same SQL as the research export, straight into output.csv."""
+    mapping = plan_account_swaps(model, rows, seed, chunk_size) if "account_swap_s16" in model else {}
     generator = PaymentGenerator(model, seed, rows)
     select = final_select("v7_text" in model, direct_text="party_text" in model).replace("chr(10)", "char(10)")
     query = f"SELECT {', '.join(OUTPUT_COLUMNS)} FROM ({select}) ORDER BY EPOCH_SECONDS"
@@ -47,6 +49,18 @@ def write_csv(model, output, *, rows=FINAL_ROWS, seed=FINAL_SEED, chunk_size=CHU
         writer.writerow(OUTPUT_COLUMNS)
         for offset in range(0, rows, chunk_size):
             frame = generator.chunk(min(chunk_size, rows - offset), offset)
+            if mapping:
+                replacements = frame["racc"].map(mapping)
+                changed = replacements.notna()
+                if changed.any():
+                    if "rdetails" in frame.columns:
+                        frame.loc[changed, "rdetails"] = [
+                            change_account_line(details, old, new)
+                            for details, old, new in zip(
+                                frame.loc[changed, "rdetails"], frame.loc[changed, "racc"], replacements[changed]
+                            )
+                        ]
+                    frame.loc[changed, "racc"] = replacements[changed]
             fields = ", ".join(f'"{name}"' for name in frame.columns)
             binds = ", ".join("?" for _ in frame.columns)
             connection.execute(f"CREATE TABLE IF NOT EXISTS chunk_frame ({fields})")

@@ -423,7 +423,7 @@ def sparse_lookup(keys, values, requested, default):
 
 class PaymentGenerator:
     """Generate every output column from a frozen model and a seed, without CSV access."""
-    def __init__(self,model,seed,rows,window_total=None):
+    def __init__(self,model,seed,rows,window_total=None,init_text=True):
         from faker import Faker
         import unicodedata
         self.bank_network=None
@@ -507,7 +507,7 @@ class PaymentGenerator:
             self.endpoint_novelty = EndpointNovelty(model, seed)
         self.scam_event_count=0
         self.party_text = None
-        if 'party_text' in model:
+        if init_text and 'party_text' in model:
             from party_text import PartyText
             self.party_text = PartyText(model['party_text'], seed)
         self.country=np.asarray(model['countries'],dtype=object)[model['bank_country']]
@@ -762,7 +762,7 @@ class PaymentGenerator:
                 slots=np.where(slots<0,NEW_SLOT+offset+np.arange(n),slots).astype(np.uint64)
             else:slots=np.uint64(NEW_SLOT)+offset+np.arange(n,dtype=np.uint64)
         elif role==1 and 'receiver_structure' in self.m:
-            slots=self.receiver_structure_slots(banks,business,sender_ids)
+            slots=self.receiver_structure_slots(banks,business,sender_ids,offset=offset)
         elif role==0 and 'sender_structure' in self.m:
             slots=self.sender_structure_slots(banks,business,offset)
         elif role==1 and 'receiver_popularity' in self.m:
@@ -813,7 +813,7 @@ class PaymentGenerator:
             slots=np.where(is_tail,tail_slots,slots)
         return slots
 
-    def receiver_structure_slots(self,banks,business,sender_ids=None):
+    def receiver_structure_slots(self,banks,business,sender_ids=None,offset=0):
         """Two-layer per-(bank, type) receiver selection: top-1 atom + shifted power-law tail + marginal-preserving repeat anchor."""
         rs=self.m['receiver_structure']
         n=len(banks);bi=banks.astype(np.int64);ti=business.astype(np.int64)
@@ -995,7 +995,7 @@ class PaymentGenerator:
         dur+=self.rng.choice(m['noise'],n)
         return np.maximum(1,np.rint(dur)).astype(np.int64)
 
-    def chunk(self,n,offset):
+    def chunk(self,n,offset,skip_text=False):
         m,rng=self.m,self.rng
         if 'endpoint_p' in m:
             if self.route_schedule is not None:
@@ -1085,8 +1085,10 @@ class PaymentGenerator:
         is_rc_dual=None
         if 'unified_accounts' in m and 'sender_activity' not in m and 'global_receiver' not in m:
             rid,rb=self.receiver_unified_slots(bb,rb,sender_ids=sid,offset=offset)
+            raw_r_slot=None
         else:
             rid=self.account_ids(bb,rb,1,offset,sender_ids=sid)
+            raw_r_slot=rid&np.uint64((1<<31)-1)
             if self.rc_key is not None:
                 pos=np.minimum(np.searchsorted(self.rc_key,rid),len(self.rc_key)-1)
                 is_rc_dual=(self.rc_key[pos]==rid)
@@ -1164,7 +1166,17 @@ class PaymentGenerator:
             if ix is None:continue
             label[ix]=kind
             if kind=='FAT_FINGER_MISTAKE':
-                amt[ix]=np.maximum(.01,np.round(amt[ix]*10.**rng.choice(m['typo_k'],len(ix),p=m['typo_p']),2))
+                if 'ff_amount_res_q' in m:
+                    _ = rng.choice(m['typo_k'],len(ix),p=m['typo_p'])  # preserve rng stream
+                    ff_q = np.asarray(m['ff_amount_res_q'], dtype=np.float64)
+                    u_ff = ((mix64(record_tags[ix] + np.uint64(self.seed + 71317)) >> np.uint64(11)) / float(1 << 53))
+                    base_exp = m['levels'][m['bank_country'][ob[ix]]] + m['amount']['sender_factor_log10']*sb[ix] + m['amount']['receiver_factor_log10']*rb[ix] + m['bank_mu'][ob[ix]]
+                    if 'v7_amount_offset' in m:
+                        base_exp = base_exp + m['v7_amount_offset'][m['bank_country'][ob[ix]], sb[ix].astype(int), rb[ix].astype(int)]
+                    res_draw = np.interp(u_ff, np.linspace(0.0, 1.0, len(ff_q)), ff_q)
+                    amt[ix] = np.maximum(.01, np.round(10.0 ** np.clip(base_exp + res_draw, -2.0, 9.8), 2))
+                else:
+                    amt[ix]=np.maximum(.01,np.round(amt[ix]*10.**rng.choice(m['typo_k'],len(ix),p=m['typo_p']),2))
             elif kind in ('CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'):
                 for base in ix:
                     if kind=='CEO_SCAM':
@@ -1176,8 +1188,17 @@ class PaymentGenerator:
                     dur[base]=self.duration(path[base:base+1],pc[base:base+1])[0]
                 # Changed sender/receiver attributes must feed the amount model.
                 revised=m['levels'][m['bank_country'][ob[ix]]]+m['amount']['sender_factor_log10']*sb[ix]+m['amount']['receiver_factor_log10']*rb[ix]+m['bank_mu'][ob[ix]]
-                updated=pd.DataFrame({'expected':revised,'rate':m['rates'][cur[ix]],'cur':np.asarray(m['currency_names'])[cur[ix]]})
-                _,amt[ix]=generate_amounts(updated,m['amount'],int(rng.integers(0,2**32)))
+                if kind=='CEO_SCAM' and 'ceo_amount_res_q' in m:
+                    _ = int(rng.integers(0, 2**32))  # preserve rng stream
+                    ceo_q = np.asarray(m['ceo_amount_res_q'], dtype=np.float64)
+                    u_ceo = ((mix64(record_tags[ix] + np.uint64(self.seed + 71329)) >> np.uint64(11)) / float(1 << 53))
+                    if 'v7_amount_offset' in m:
+                        revised = revised + m['v7_amount_offset'][m['bank_country'][ob[ix]], sb[ix].astype(int), rb[ix].astype(int)]
+                    res_draw = np.interp(u_ceo, np.linspace(0.0, 1.0, len(ceo_q)), ceo_q)
+                    amt[ix] = np.maximum(.01, np.round(10.0 ** np.clip(revised + res_draw, -2.0, 9.8), 2))
+                else:
+                    updated=pd.DataFrame({'expected':revised,'rate':m['rates'][cur[ix]],'cur':np.asarray(m['currency_names'])[cur[ix]]})
+                    _,amt[ix]=generate_amounts(updated,m['amount'],int(rng.integers(0,2**32)))
         changed=np.zeros(0,dtype=np.int64)
         if 'two_bank_currency_tables' in m:
             from two_bank_currency import draw_two_bank_currency
@@ -1222,6 +1243,23 @@ class PaymentGenerator:
             ri=m['residence_by_type'].draw_uniform(res_key,(h%2**32)/2**32,(h2%2**32)/2**32)
         else:
             ri=m['residence'].draw_uniform(m['bank_country'][bb],(h%2**32)/2**32,(h2%2**32)/2**32)
+        if 'receiver_rank_residence' in m and raw_r_slot is not None:
+            rrr=m['receiver_rank_residence']
+            vals=rrr['vals']
+            ord_mask=(label=='')&(raw_r_slot<vals.shape[1])
+            if np.any(ord_mask):
+                k_arr=rrr['keys']
+                q_key=bb[ord_mask].astype(np.int64)*2+rb[ord_mask].astype(np.int64)
+                pos=np.searchsorted(k_arr,q_key)
+                valid=pos<len(k_arr)
+                matched=valid.copy()
+                matched[valid]=(k_arr[pos[valid]]==q_key[valid])
+                if np.any(matched):
+                    m_idx=np.flatnonzero(ord_mask)[matched]
+                    v_res=vals[pos[matched],raw_r_slot[m_idx].astype(np.int64)]
+                    ok_v=v_res!=255
+                    if np.any(ok_v):
+                        ri[m_idx[ok_v]]=v_res[ok_v].astype(ri.dtype)
         if 'joint_residence' in m:
             ordinary=~np.isin(label,['ROMANCE_SCAM','CEO_SCAM','ACCOUNT_REPLACEMENT_SCAM'])
             context=m['bank_country'][ob[ordinary]]*len(m['countries'])+m['bank_country'][bb[ordinary]]
@@ -1316,7 +1354,7 @@ class PaymentGenerator:
                 account,tok,style=account_representations(m,ids,ob if side=='s' else receiver_format_bank,business,sc if side=='s' else rc,int(side=='r'),self.seed,record_tags,multibank,core_mask=(is_core_rid if side=='r' else None))
                 text_fields[side+'acc']=account;text_fields[side+'account_token']=tok;text_fields[side+'struct']=style
             else:text_fields[side+'account_token']=['/<chr:'+'9'*(len(s)-6)+'>' for s in out[side+'acc']]
-            if 'v7_text' in m:
+            if 'v7_text' in m and not skip_text:
                 if 'account_formats' not in m:
                     text_fields[side+'acc'] = out[side+'acc'].to_numpy()
                 from payment_fidelity import party_layout
@@ -1324,7 +1362,7 @@ class PaymentGenerator:
                 if 'city_layout_fit' in m:
                     from party_city_fidelity import decorate_cities
                     decorate_cities(self,text_fields,side,int(side=='r'),business,sc if side=='s' else rc,ids if side=='s' else record_tags)
-            if self.party_text is not None:
+            if self.party_text is not None and not skip_text:
                 # Final round: DETAILS and TOKENS follow the layouts counted in the Swift file.
                 role = int(side == 'r')
                 accounts = np.asarray(text_fields[side+'acc'] if side+'acc' in text_fields else out[side+'acc'], dtype=object)

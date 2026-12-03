@@ -11,6 +11,9 @@ last bank and the number of payments, one byte each. A byte of 255 points to a s
 
 `bank_network_version` in the model: 2 uses the stored pairs only, 3 adds the rule.
 """
+from collections import defaultdict
+from random import Random
+
 import numpy as np
 
 LONG = 255
@@ -97,6 +100,10 @@ class BankNetwork:
         self.share = 0.0
         self.binomial_pair_draw = bool(network.get("binomial_pair_draw"))
         self.dedup_unlisted = bool(network.get("dedup_unlisted"))
+        self.cluster_swap = bool(model.get("bank_clustering_swap_s16"))
+        self.seed = int(seed)
+        self._pre_unlisted = None
+        self._pre_cursor = 0
         self.stored_payments = payments.astype(np.int64)
         self.seen_unlisted = set() if self.dedup_unlisted else None
         rule = network.get("rule")
@@ -164,10 +171,206 @@ class BankNetwork:
         indices = np.repeat(np.arange(len(counts), dtype=np.int32), counts)
         if n_unlisted:
             indices = np.concatenate([indices, np.full(n_unlisted, -1, dtype=np.int32)])
-        return rng.permutation(indices)
+        perm = rng.permutation(indices)
+        if self.cluster_swap and n_unlisted > 1 and self.share > 0:
+            self._prepare_clustered_unlisted(perm)
+        return perm
+
+    def _prepare_clustered_unlisted(self, perm, chunk_size=100_000):
+        """Draw unlisted pairs in chunk order (matching baseline degrees exactly), then apply
+        degree- and reciprocity-preserving same-corridor triangle-closing swaps up to Swift's clustering target."""
+        ep_a0 = int(self.model["endpoint_a"][0])
+        ep_b0 = int(self.model["endpoint_b"][0])
+        uu, vv, placed_all = [], [], []
+        for off in range(0, len(perm), chunk_size):
+            sl = perm[off:off + chunk_size]
+            pos = np.flatnonzero(sl < 0)
+            if not len(pos):
+                continue
+            f0 = np.full(len(sl), ep_a0, dtype=np.int32)
+            t0 = np.full(len(sl), ep_b0, dtype=np.int32)
+            f1, t1 = self._draw_unlisted_raw(f0, t0, chosen=pos)
+            fu, tv = f1[pos], t1[pos]
+            uu.append(fu)
+            vv.append(tv)
+            placed_all.append((fu != ep_a0) | (tv != ep_b0))
+        if not uu:
+            return
+        u_un = np.concatenate(uu)
+        v_un = np.concatenate(vv)
+        placed = np.concatenate(placed_all)
+
+        stored_idx = perm[perm >= 0]
+        u_st = self.model["endpoint_a"][stored_idx]
+        v_st = self.model["endpoint_b"][stored_idx]
+        nb = self.banks
+        cc = self.country
+        stored_dir = set(zip(u_st.tolist(), v_st.tolist()))
+        un_u = u_un.tolist()
+        un_v = v_un.tolist()
+        un_dir = set()
+        swappable = []
+        for i, (a, b, ok) in enumerate(zip(un_u, un_v, placed.tolist())):
+            if ok and a != b and (a, b) not in stored_dir and (a, b) not in un_dir:
+                un_dir.add((a, b))
+                swappable.append(i)
+        all_dir = stored_dir | un_dir
+        u_mult = defaultdict(int)
+        adj = [set() for _ in range(nb)]
+        for a, b in all_dir:
+            if a != b:
+                e = (a, b) if a < b else (b, a)
+                u_mult[e] += 1
+                adj[a].add(b)
+                adj[b].add(a)
+
+        cur_recip = sum(1 for a, b in all_dir if a < b and (b, a) in all_dir)
+        target_recip = int(round(len(all_dir) * 0.2355 / 2.0))
+        target_clust = 0.4570
+
+        def fast_avg_clust():
+            deg = [len(adj[x]) for x in range(nb)]
+            tri_node = [0] * nb
+            for u in range(nb):
+                du = deg[u]
+                if du < 2:
+                    continue
+                fu = [v for v in adj[u] if (du, u) < (deg[v], v)]
+                k = len(fu)
+                for ii in range(k):
+                    vi = fu[ii]
+                    sv = adj[vi]
+                    for jj in range(ii + 1, k):
+                        vj = fu[jj]
+                        if vj in sv:
+                            tri_node[u] += 1
+                            tri_node[vi] += 1
+                            tri_node[vj] += 1
+            tot = 0.0
+            cnt = 0
+            for u in range(nb):
+                d = deg[u]
+                if d >= 2:
+                    tot += 2.0 * tri_node[u] / (d * (d - 1))
+                    cnt += 1
+                elif d == 1:
+                    cnt += 1
+            return tot / cnt if cnt else 0.0
+
+        by_cor = defaultdict(list)
+        for i in swappable:
+            by_cor[(int(cc[un_u[i]]), int(cc[un_v[i]]))].append(i)
+
+        def common(a, b):
+            sa, sb = adj[a], adj[b]
+            if len(sa) > len(sb):
+                sa, sb = sb, sa
+            return sum(1 for x in sa if x in sb)
+
+        def edge_score(a, b):
+            c = common(a, b)
+            if c == 0:
+                return 0.0
+            da, db = len(adj[a]), len(adj[b])
+            wa = 2.0 / (da * (da - 1)) if da >= 2 else 0.0
+            wb = 2.0 / (db * (db - 1)) if db >= 2 else 0.0
+            return c * (wa + wb + 0.0002)
+
+        prng = Random(self.seed + 91231)
+        cor_keys = [k for k, v in by_cor.items() if len(v) >= 2]
+        accepted = 0
+        stop = False
+        for _ in range(2):
+            if stop:
+                break
+            prng.shuffle(cor_keys)
+            for ck in cor_keys:
+                if stop:
+                    break
+                idxs = by_cor[ck]
+                k = len(idxs)
+                trials = min(k * 3, 2500)
+                for _ in range(trials):
+                    i = idxs[prng.randrange(k)]
+                    j = idxs[prng.randrange(k)]
+                    if i == j:
+                        continue
+                    u1, v1 = un_u[i], un_v[i]
+                    u2, v2 = un_u[j], un_v[j]
+                    if u1 == u2 or v1 == v2 or u1 == v2 or u2 == v1:
+                        continue
+                    if (u1, v2) in all_dir or (u2, v1) in all_dir:
+                        continue
+                    d_rec = (
+                        int((v2, u1) in all_dir)
+                        + int((v1, u2) in all_dir)
+                        - int((v1, u1) in all_dir)
+                        - int((v2, u2) in all_dir)
+                    )
+                    if cur_recip + d_rec < target_recip:
+                        continue
+                    e11 = (u1, v1) if u1 < v1 else (v1, u1)
+                    e22 = (u2, v2) if u2 < v2 else (v2, u2)
+                    e12 = (u1, v2) if u1 < v2 else (v2, u1)
+                    e21 = (u2, v1) if u2 < v1 else (v1, u2)
+                    rem1 = u_mult[e11] == 1
+                    rem2 = u_mult[e22] == 1
+                    add1 = u_mult[e12] == 0
+                    add2 = u_mult[e21] == 0
+                    if not (rem1 or rem2 or add1 or add2):
+                        continue
+                    before = (edge_score(u1, v1) if rem1 else 0.0) + (edge_score(u2, v2) if rem2 else 0.0)
+                    after = (edge_score(u1, v2) if add1 else 0.0) + (edge_score(u2, v1) if add2 else 0.0)
+                    if after > before:
+                        all_dir.remove((u1, v1))
+                        all_dir.remove((u2, v2))
+                        all_dir.add((u1, v2))
+                        all_dir.add((u2, v1))
+                        un_v[i] = v2
+                        un_v[j] = v1
+                        cur_recip += d_rec
+                        u_mult[e11] -= 1
+                        if u_mult[e11] == 0:
+                            adj[u1].remove(v1)
+                            adj[v1].remove(u1)
+                        u_mult[e22] -= 1
+                        if u_mult[e22] == 0:
+                            adj[u2].remove(v2)
+                            adj[v2].remove(u2)
+                        if u_mult[e12] == 0:
+                            adj[u1].add(v2)
+                            adj[v2].add(u1)
+                        u_mult[e12] += 1
+                        if u_mult[e21] == 0:
+                            adj[u2].add(v1)
+                            adj[v1].add(u2)
+                        u_mult[e21] += 1
+                        accepted += 1
+                        if accepted >= 15000 and accepted % 2000 == 1000:
+                            if fast_avg_clust() >= target_clust:
+                                stop = True
+                                break
+        self._pre_unlisted = (np.asarray(un_u, dtype=np.int32), np.asarray(un_v, dtype=np.int32))
+        self._pre_cursor = 0
 
     def unlisted_pairs(self, first, target, chosen=None):
         """Give a share of the payments a pair outside the stored list. Returns new first and last banks."""
+        if chosen is not None and self._pre_unlisted is not None:
+            chosen = np.asarray(chosen, dtype=np.int64)
+            k = len(chosen)
+            if not k:
+                return first, target
+            end = self._pre_cursor + k
+            u_all, v_all = self._pre_unlisted
+            if end <= len(u_all):
+                first, target = first.copy(), target.copy()
+                first[chosen] = u_all[self._pre_cursor:end]
+                target[chosen] = v_all[self._pre_cursor:end]
+                self._pre_cursor = end
+                return first, target
+        return self._draw_unlisted_raw(first, target, chosen)
+
+    def _draw_unlisted_raw(self, first, target, chosen=None):
         if chosen is None:
             if self.share <= 0:
                 return first, target
