@@ -1,0 +1,49 @@
+164a165,175
+> def _punct_class(text):
+>     """Punctuation class of a name, in the order the fit uses."""
+>     if text.endswith(","): return "trailing comma"
+>     if "," in text: return "comma"
+>     if "-" in text: return "hyphen"
+>     if "&" in text: return "ampersand"
+>     if "'" in text: return "apostrophe"
+>     if "." in text: return "dot"
+>     return "plain"
+> 
+> 
+395a407,408
+>         # Final round: punctuation inside business names (comma, hyphen, ...) in the file's shares for each length.
+>         self.business_punct = table.get("business_punct_factors")
+453c466,469
+<             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
+---
+>             found = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
+>             if self.business_punct and name in ("business", "business_core", "other_words:business"):
+>                 found = self.punctuated(pool, found)
+>             cache[name] = found
+454a471,496
+> 
+>     def punctuated(self, pool, found):
+>         """Same-length business names reweighted by punctuation class, so the classes come out in the file's shares.
+> 
+>         Each class keeps the values the locale's pool has; its weight is the file's share over the generator's share."""
+>         factors = self.business_punct
+>         result, done = [], {}
+>         for options in found:
+>             key = id(options)
+>             if key in done:
+>                 result.append(done[key]); continue
+>             groups = {}
+>             for value in options:
+>                 groups.setdefault(_punct_class(value), []).append(value)
+>             weights = {cls: len(members) * factors.get(cls, 1.0) for cls, members in groups.items()}
+>             total = sum(weights.values())
+>             if len(groups) < 2 or total <= 0:
+>                 done[key] = options; result.append(options); continue
+>             mixed = []
+>             for cls in sorted(groups):
+>                 members = groups[cls]
+>                 k = max(1, int(round(400 * weights[cls] / total)))
+>                 mixed += [members[i % len(members)] for i in range(k)]
+>             done[key] = mixed
+>             result.append(mixed)
+>         return result
