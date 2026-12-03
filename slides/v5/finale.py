@@ -51,7 +51,7 @@ def load(path):
 
 
 PACKAGE = NEW / "package_7"     # Swift-side records, and the rules not changed since package 7
-FINAL = ROOT / "outputs/final_round_20261203/s15"   # the package the slides describe: s15, scored 95.94 on the leaderboard
+FINAL = ROOT / "outputs/final_round_20261203/s18"   # the package the slides describe: s18, the third upload
 FIRST = NEW / "submitted"       # the first package of 1 December 2026, kept for comparison
 OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
 ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
@@ -69,12 +69,16 @@ EXPECTED = load(PACKAGE / "new_pairs_expected.json")
 NETWORK = load(PACKAGE / "bank_network_fit.json")
 LINES = load(FINAL / "text_lines.json")["share_of_texts_by_number_of_lines_percent"]
 TEXT_RULES = load(NEW / "bank_network/party_text_rules_fit.json")["party_text_rules_fit"]
-TARGETED = load(FINAL / "targeted_routes_from_package_9.json")["files"]["output-2026.csv"]   # s15 keeps package 9's routes
+TARGETED = load(FINAL / "targeted_routes.json")["files"]["output-2026.csv"]   # s18's routes; Swift values from the s15 record
 PREVIOUS = load(NEW / "previous/targeted.json")["files"]["output-2026.csv"]
 LEDGER = load(ROOT / "outputs/final/results_ledger.json")
 RULES = load(FINAL / "package_rules.json")
 RECEIVERS = load(FINAL / "receivers.json")
 BOARD = FACTS["leaderboard"]
+# SCORED is our latest scored upload. Until the package on the slides is scored, the slides name the upload the score belongs to.
+SCORED = BOARD["final_package"]
+SCORED_IS_FINAL = SCORED["package"] == FACTS["package"]["name"]
+BOARD_DATE = BOARD["as_of"]
 EVAL = {name: [load(OUT / f"{file}-{seed}.json") for seed in SEEDS]
         for name, file in (("full", "v10"), ("compact", "compact-text"), ("earlier", "v12-exposure"))}
 EVAL["submitted"] = [load(PACKAGE / f"evaluator-{seed}.json") for seed in SEEDS]   # used for the Swift samples only
@@ -232,11 +236,14 @@ def segments(slide, x, y, parts, unit=.36, h=.46):
     return x
 
 
-ORDINAL = {1: "first", 2: "second", 3: "third"}
+ORDINAL = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth"}
 TEAMS = {9: "nine", 10: "ten"}
 Q = ROUTES["one_probability_rule"]["probability_of_a_further_bank"]
 WHOLE = FACTS["account_network"]["whole_file"]
 ALSO_RECEIVE = 100 * WHOLE["in_both_roles"] / WHOLE["sender_accounts"]
+# How many times closer to the file than the preliminary-round generator cut to 5 MB, on our 70 checks, seed 2026.
+CLOSER = family(BEFORE, "all features") / family(AFTER[2026], "all features")
+assert 12 < CLOSER < 13
 
 
 # ---------------------------------------------------------------- slides
@@ -245,15 +252,15 @@ def opening():
     slide = frame("UMDAC Datathon 2026 · Swift final round", "Reconstructing a cross-border payment generator")
     first, now = family(BEFORE, "all features"), family(AFTER[2026], "all features")
     floor = family(AFTER[2026], "all features", "two_swift_samples")
-    assert 11.5 < first / now < 12.5
+    assert abs(first / now - CLOSER) < 1e-12
     top_receiver = measure("submitted", "receiver_top_one", "reference") * 100
     board = BOARD["final_package"]
     main = 100 * ROUTES["Swift file"]["account_formats"]["share_of_account_places_in_the_bank_main_format"]
     y = text(slide, LEFT, TOP + .10, 11.6,
              "We build each payment **from its route**: currency, payment type and duration follow from it.", 24, INK)
     y = text(slide, LEFT, y + .12, 11.6,
-         f"Distance to the file **{now:.3f}**, twelve times closer · Leaderboard **{board['total']:.2f}**, "
-         f"**{ORDINAL[board['place']]}**, {BOARD['behind_first']:.2f} behind first", 18, ACCENT)
+         f"Distance to the file **{now:.3f}**, {CLOSER:.1f} times closer · {'Leaderboard' if SCORED_IS_FINAL else 'Second upload'} "
+         f"**{board['total']:.2f}**, **{ORDINAL[board['place']]}**, {BOARD['behind_first']:.2f} behind first", 18, ACCENT)
     columns(slide, [
         ("Columns have fixed layouts", [f"**All {FORMATS['swift_banks']:,}** bank codes: four digits, country, two characters",
                                         f"**{main:.1f}%** of accounts use their bank's **main format**",
@@ -272,8 +279,11 @@ def opening():
           "the MT103 layout for names and addresses. Two: the route decides. We build it first, because the currency, the payment "
           f"type and the duration follow from it. Three: customers repeat. A bank's busiest receiver takes about {top_receiver:.0f}% "
           f"of its payments, and about {ALSO_RECEIVE:.0f}% of the accounts that send also receive. Built in that order, the generator "
-          "is about twelve times closer to the file than our preliminary-round generator cut to 5 MB, and scores "
-          f"{board['total']:.2f} on the leaderboard, {ORDINAL[board['place']]}, {BOARD['behind_first']:.2f} behind the first team.")
+          f"is about {CLOSER:.1f} times closer to the file than our preliminary-round generator cut to 5 MB"
+          + (f", and scores {board['total']:.2f} on the leaderboard, {ORDINAL[board['place']]}, {BOARD['behind_first']:.2f} behind the first team."
+             if SCORED_IS_FINAL else
+             f". Our second upload scored {board['total']:.2f}, {ORDINAL[board['place']]}, {BOARD['behind_first']:.2f} behind the first team; "
+             "the package on these slides is our third and final upload."))
 
 
 def changed():
@@ -478,7 +488,8 @@ def party_text():
     assert one_code == codes_["of_which_the_party_bank_code"] + codes_["of_which_the_party_bank_code_"]
     text(slide, x, TOP + 3.70, 5.38, [
         f"A text of one short code is the **party's own bank code**: **all {one_code:,}** such sender texts",
-        "Layouts drawn from the file, **Faker** names and places of the party's country"], 14, ACCENT, gap=8, max_h=1.25)
+        "Layouts from the file, **Faker** names and places; the **20 busiest senders** of a bank keep the shapes of their rank"],
+         14, ACCENT, gap=8, max_h=1.25)
     footer(slide, "Message layout: Deutsche Bank (2022), MT103 fields 50a and 59a.")
     cut = "party text: longest line exactly 35 characters"
     notes(slide, "4:25 to 5:10. In the file every name and address is uppercase, written as one string cut every 35 "
@@ -487,7 +498,9 @@ def party_text():
           "preliminary-round generator wrote mixed case, one field per line. The package now cuts the text where the file "
           f"does: the longest line has exactly 35 characters in {now[cut]:.0f}% of records against {swift[cut]:.0f}%. A third "
           f"detail line brings texts of five lines to {LINES['Submitted package']['ORDERING_DETAILS']['5']:.1f}% of sender texts, "
-          f"against {LINES['Swift file']['ORDERING_DETAILS']['5']:.1f}% in the file. Names are spelled with Unidecode, as in the file.")
+          f"against {LINES['Swift file']['ORDERING_DETAILS']['5']:.1f}% in the file. Names are spelled with Unidecode, as in the file. "
+          "The 20 busiest senders of each bank write every piece of their name and address with the length and character shape seen "
+          "at their rank before July.")
 
 
 def routing():
@@ -601,9 +614,12 @@ def receivers():
          14, gap=8, max_h=2.3)
     chip(slide, x, TOP + 2.85, "reading")
     text(slide, x, TOP + 3.23, 5.1, "**Payroll, suppliers and family support** pay the same accounts again and again.", 14, ACCENT)
-    text(slide, x, TOP + 4.05, 5.1,
-         f"**Limit:** payments back are still rarer, **{100 * ours['reciprocal_pairs']:.2f}%** of account pairs against "
-         f"**{100 * sw['reciprocal_pairs']:.2f}%**", 13, max_h=.8)
+    back = (f"**Payments back:** **{100 * ours['reciprocal_pairs']:.2f}%** of account pairs against **{100 * sw['reciprocal_pairs']:.2f}%**, "
+            "after **swapping receivers** between matching accounts"
+            if ours["reciprocal_pairs"] > .95 * sw["reciprocal_pairs"] else
+            f"**Limit:** payments back are still rarer, **{100 * ours['reciprocal_pairs']:.2f}%** of account pairs against "
+            f"**{100 * sw['reciprocal_pairs']:.2f}%**")
+    text(slide, x, TOP + 4.05, 5.1, back, 13, max_h=.8)
     footer(slide, "Busiest receiver: unlabelled July payments, weighted by payments; Swift and preliminary: median of three seeds; package: seed 2026. "
                   "Accounts in both roles: a Swift sample of a tenth of the file. Fitted on payments before July.")
     shares = [v * 100 for _, v, _ in chart]
@@ -613,6 +629,9 @@ def receivers():
           "rule: an account that sends usually also receives, at the same bank, and the busiest senders are the busiest receivers. "
           f"The package couples the two roles by rank: {ours['shared']:,} accounts in both roles against {sw['shared']:,} in a sample. "
           f"This raised the leaderboard's graph score from {BOARD['first_scored_upload']['graph']} to {BOARD['final_package']['graph']}. "
+          f"Payments back were still rare, {100 * net['scored_s15']['reciprocal_pairs']:.2f}% of account pairs; swapping receiver accounts "
+          "between receivers of the same bank, customer type, country and account format, each keeping its number of payments, "
+          f"brings them to {100 * ours['reciprocal_pairs']:.2f}%. "
           f"Repeat payments to an earlier payee: {100 * RECEIVERS['sender_payee_repeat_share']:.1f}% against "
           f"{100 * RECEIVERS['swift_sample']['sender_payee_repeat_share']:.1f}%.")
 
@@ -756,20 +775,21 @@ def budget():
 
 
 def evaluation():
-    slide = frame("Scores", "Twelve times closer on our checks, 95.94 on the leaderboard")
+    slide = frame("Scores", f"{CLOSER:.1f} times closer on our checks, {SCORED['total']:.2f} "
+                            + ("on the leaderboard" if SCORED_IS_FINAL else "for the second upload"))
     fams = ["ordinary fields", "bank codes", "account text", "party text", "graph shape", "all features"]
     labels = ["Ordinary fields (14)", "Bank codes (8)", "Account text (10)", "Party text (28)", "Graph shape (10)", "All 70 features"]
     floor = [family(BEFORE, f, "two_swift_samples") for f in fams]
     before = [family(BEFORE, f) for f in fams]
     after = [family(AFTER[2026], f) for f in fams]
     assert abs(family(AFTER[2026], "all features", "two_swift_samples") - floor[-1]) < 1e-9
-    assert f"{BOARD['final_package']['total']:.2f}" == "95.94"
+    assert SCORED_IS_FINAL or (SCORED["package"], f"{SCORED['total']:.2f}") == ("s15", "95.94")
     text(slide, LEFT, TOP + .02, 7.3, "Mean Jensen-Shannon distance to a Swift sample, lower is closer", 14, INK, True)
     series = [("Two Swift samples", floor, BLUE), ("Preliminary generator, 5 MB", before, GREY), ("Submitted package", after, ORANGE)]
     bars(slide, LEFT, TOP + .40, 7.3, 4.55, labels, series, [[f"{v:.3f}" for v in vals] for _, vals, _ in series], vmax=1.0, gap=45)
     x = LEFT + 7.75
     board, first = BOARD["final_package"], BOARD["first_scored_upload"]
-    text(slide, x, TOP + .02, 4.3, "Leaderboard", 16, INK, True)
+    text(slide, x, TOP + .02, 4.3, "Leaderboard" if SCORED_IS_FINAL else "Leaderboard, second upload", 16, INK, True)
     text(slide, x, TOP + .38, 4.3, f"**{board['total']:.2f}**", 36, ACCENT)
     text(slide, x + 1.95, TOP + .58, 2.35, f"**{ORDINAL[board['place']].capitalize()}**, {BOARD['behind_first']:.2f} behind first", 15, INK)
     text(slide, x, TOP + 1.18, 4.3, [
@@ -784,9 +804,10 @@ def evaluation():
         f"Graph: ours **{graph_ours:.1f}**, the leaderboard's **{first['graph']}**: ours missed the **account network**"],
          13, gap=7, max_h=BOT - TOP - 2.63)
     footer(slide, "One million payments, seed 2026. Bank codes: two Swift samples share few whole routes, so their own distance is high. "
-                  f"Leaderboard weights: graph {BOARD['weights']['graph']}%, features {BOARD['weights']['features']}%, text {BOARD['weights']['text']}%; board as of 2 December 2026, 11:39 PM.")
+                  f"Leaderboard weights: graph {BOARD['weights']['graph']}%, features {BOARD['weights']['features']}%, text {BOARD['weights']['text']}%; board as of {BOARD_DATE}.")
     notes(slide, "10:05 to 11:00. Two scorecards. The leaderboard, with Swift's own metrics: "
-          f"{board['total']:.2f}, third, {BOARD['behind_first']:.2f} behind first, with graph {board['graph']}, features {board['features']} "
+          f"{board['total']:.2f}{'' if SCORED_IS_FINAL else ' for our second upload'}, {ORDINAL[board['place']]}, {BOARD['behind_first']:.2f} "
+          f"behind first, with graph {board['graph']}, features {board['features']} "
           f"and text {board['text']}; the first team has {BOARD['first_place']['features']} and {BOARD['first_place']['text']} on features and text. "
           "And our 70 checks over all 20 columns, with the same two measures, Jensen-Shannon distance and Theil's U: "
           f"the preliminary-round generator cut to 5 MB was at {before[-1]:.2f}, the package is at {after[-1]:.3f}, two samples of the "
@@ -802,6 +823,8 @@ def progression():
     floor = family(AFTER[2026], "all features", "two_swift_samples")
     assert abs(values[-1] - family(AFTER[2026], "all features")) < 1e-12 and values[0] == family(BEFORE, "all features")
     shown = steps[1:]
+    party = [family(d, "party text") for _, d in steps[-3:-1]]
+    assert steps[-3][0] == "One rate per currency and day" and party[1] < party[0]
     names = [n for n, _ in shown] + ["Two Swift samples"]
     vals = values[1:] + [floor]
     colours = {len(vals) - 2: ORANGE, len(vals) - 1: BLUE}
@@ -813,14 +836,16 @@ def progression():
     text(slide, x, TOP + .42, 4.0, [
         f"Largest step: **layouts**, bank count and middle banks, **{values[0]:.3f}\u00a0→\u00a0{values[1]:.3f}**",
         f"Then **bank pairs** and account formats: **{values[1]:.3f}\u00a0→\u00a0{values[3]:.3f}**",
-        f"Last steps small here; **shared accounts** lifted the leaderboard's graph **{BOARD['first_scored_upload']['graph']}\u00a0→\u00a0"
+        f"**Busiest senders' text** by rank: party text **{party[0]:.4f}\u00a0→\u00a0{party[1]:.4f}**",
+        f"Small here, large on the leaderboard: **shared accounts** lifted its graph **{BOARD['first_scored_upload']['graph']}\u00a0→\u00a0"
         f"{BOARD['final_package']['graph']}**"], 14, gap=10, max_h=3.0)
     text(slide, x, TOP + 3.55, 4.0,
          f"Left to close: **{values[-1] - floor:.3f}** above the floor, from **{values[1] - floor:.3f}** after the first step", 15, ACCENT, max_h=1.0)
     footer(slide, "Each step against the same cached Swift sample. Orange: the submitted package. Blue: the floor, two Swift samples of one million payments.")
     notes(slide, "11:00 to 11:35. Every bar is one tested change, in the order we made them. The big steps came first: writing the "
-          "columns in the file's layouts and storing the bank network. The later steps are small on our checks, but they matter "
-          "on the leaderboard, as the account change showed.")
+          "columns in the file's layouts and storing the bank network. The later steps are small on our checks; the largest of them "
+          "stored the shape of the busiest senders' text by rank. Small steps here can matter on the leaderboard, as the account "
+          "change showed.")
 
 
 def attempts():
@@ -836,6 +861,15 @@ def attempts():
     graph_ours = FACTS["our_checks_first_scored_upload"]["graph_points"]
     pairs = FACTS["bank_pair_test"]
     usd = FACTS["exact_usd_amounts"]["eur_above_1000_sharing_an_exact_amount_that_day_percent"]
+    totals = FACTS["our_scale_totals"]
+    gain = lambda a, b: [totals[b][k] - totals[a][k] for k in totals[a] if k != "note"]
+    text_gain, swap_gain, bank_gain = gain("s15", "pkg11"), gain("pkg11", "pkg11_with_receiver_swap"), gain("pkg11_with_receiver_swap", "s18")
+    assert max(abs(g) for g in swap_gain) < 1e-9 and min(text_gain) > 0 and min(bank_gain) > 0
+    upper = "ORDERING_DETAILS, uppercase letters"
+    letters = [d["jensen_shannon_distance"][upper]["generated"] for d in steps[-3:-1]]
+    net = FACTS["account_network"]
+    back = [100 * net["scored_s15"]["reciprocal_pairs"], 100 * net["final_package"]["reciprocal_pairs"], 100 * net["swift_sample"]["reciprocal_pairs"]]
+    d_floor = AFTER[2026]["jensen_shannon_distance"][upper]["two_swift_samples"]
     rows = [("What a check showed", "What we tried", "Result", "Decision"),
             (f"Familiar pairs only: **{familiar:.1f}%** of July payments on new pairs, sample **{sample:.0f}%**",
              "A separate **new-pair step**", f"**{step:.1f}%**; the day ignores the pair, so one-payment pairs by rule: **{now:.1f}%**",
@@ -847,14 +881,20 @@ def attempts():
             (f"Graph: ours **{graph_ours:.1f}**, the leaderboard's **{first['graph']}**",
              "Accounts **shared** between roles, coupled by rank", f"Leaderboard graph **{board['graph']}**, total **{board['total']:.2f}**",
              "**Kept**"),
+            (f"Exact USD amounts shared that day: **{usd['with_the_spread']:.1f}%**, sample **{sum(usd['swift_samples']) / 2:.1f}%**",
+             "**One rate** per currency and day", f"**{usd['one_rate_per_day']:.1f}%**", "**Kept**"),
+            (f"Uppercase letters of sender text: distance **{letters[0]:.3f}**, floor **{d_floor:.3f}**",
+             "Store the **shape of each piece** for the 20 busiest senders of a bank",
+             f"**{letters[1]:.3f}**; total **+{min(text_gain):.3f}** to **+{max(text_gain):.3f}**", "**Kept**"),
             (f"One-off pairs share **{pairs['mean_stored_partners_shared']['swift']:.0f}** partners, "
              f"**{pairs['mean_stored_partners_shared']['draw_by_weight']:.0f}** by weight",
-             "Draw them among **partners of partners**",
-             f"Clustering closer, bank degrees further: total **{pairs['our_total']['without']:.2f}\u00a0→\u00a0{pairs['our_total']['walk']:.2f}**",
-             "**Dropped**"),
-            (f"Exact USD amounts shared that day: **{usd['with_the_spread']:.1f}%**, sample **{sum(usd['swift_samples']) / 2:.1f}%**",
-             "**One rate** per currency and day", f"**{usd['one_rate_per_day']:.1f}%**", "**Kept**")]
-    end = grid(slide, TOP, (3.85, 3.25, 3.78, 1.25), rows, body=13, head=13, row_h=.58,
+             "**Partners of partners**; then a **swap** that keeps each bank's partners",
+             f"First: bank degrees further, dropped. Swap: total **+{min(bank_gain):.3f}** to **+{max(bank_gain):.3f}**",
+             "**Swap kept**"),
+            (f"Payments back: **{back[0]:.2f}%** of account pairs, sample **{back[2]:.2f}%**",
+             "**Swap receivers** of the same bank, type, country and format",
+             f"**{back[1]:.2f}%**; our 70 checks unchanged", "**Kept**")]
+    end = grid(slide, TOP, (3.85, 3.25, 3.78, 1.25), rows, body=12, head=13, row_h=.50,
                styles=[(False, INK), (False, INK), (False, INK), (False, ACCENT)])
     text(slide, LEFT, end + .25, RIGHT - LEFT,
          "Our graph check missed the **account network**; the leaderboard's graph score pointed to it.", 15, ACCENT)
@@ -864,9 +904,12 @@ def attempts():
           f"New pairs: a separate step reached {step:.0f}%, but the file showed the day ignores the pair, so the step was replaced by "
           "one-payment pairs drawn by rule. Bank pairs: packing them let every pair with two or more payments fit. Receivers: a "
           "busiest receiver per bank and customer type. Shared accounts: our graph check said 99, the leaderboard said 88, so we "
-          "looked at what the leaderboard measures, the joined account network, and found that senders also receive. Two last tests: "
-          "one-off pairs among partners of partners brought clustering closer but bank degrees further, so we dropped it; one rate "
-          "per day made exact amounts repeat as in the file, so we kept it.")
+          "looked at what the leaderboard measures, the joined account network, and found that senders also receive. One rate per "
+          "day made exact amounts repeat as in the file. Sender text: storing the shape of each piece for the busiest senders of each "
+          "bank closed the largest gap left in the text. Bank pairs: drawing one-off pairs among partners of partners closed triangles but "
+          "moved bank degrees, so we dropped it; swapping pairs inside the same countries keeps every bank's partners and was kept. "
+          "Payments back: swapping receivers between accounts that look alike leaves our 70 checks unchanged and brings payments back "
+          "to the rate of the file.")
 
 
 def remaining():
@@ -886,14 +929,16 @@ def remaining():
     assert by_bank["gap"] == max(g["gap"] for g in AFTER[2026]["theil_u_gap"].values())
     text(slide, LEFT, end + .35, RIGHT - LEFT, "Next steps", 16, INK, True)
     text(slide, LEFT, end + .75, RIGHT - LEFT, [
-        f"**Sender text:** letters and words; leaderboard text **{BOARD['final_package']['text']}**, leading team **{BOARD['first_place']['text']}**",
-        "**Bank pairs:** a partner rule that **keeps the bank degrees**",
+        f"**Sender text:** letters and words; leaderboard text **{BOARD['final_package']['text']}**"
+        + ("" if SCORED_IS_FINAL else " (second upload)") + f", leading team **{BOARD['first_place']['text']}**",
+        "**Receiver text:** the **shape of each piece** for the busiest receivers, as for the busiest senders",
         f"**Scams:** anomaly type by sending bank, the largest Theil's U gap (**{by_bank['gap']:.3f}**, samples {by_bank['gap_two_swift_samples']:.3f})",
     ], 15, gap=8, max_h=BOT - end - .75)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
                   "which share few whole routes.")
     notes(slide, "12:35 to 13:20. Sender text is the largest gap we can still close, and it is where the leading team is ahead on the "
-          "leaderboard. Whole routes are mostly a matter of which exact routes a sample holds. The cents became visible when we went "
+          "leaderboard; storing the shapes of the busiest senders' text closed part of it, and the same method can serve the busiest "
+          "receivers. Whole routes are mostly a matter of which exact routes a sample holds. The cents became visible when we went "
           "back to one rate per day. Close with the three next steps, then take questions.")
 
 
@@ -916,7 +961,7 @@ def references():
 
 
 def verification():
-    slide = frame("Backup · Package checks", "The package runs in about 100 seconds and writes only output.csv")
+    slide = frame("Backup · Package checks", f"The package runs in about {10 * round(sum(VERIFY['run']['seconds']) / len(VERIFY['run']['seconds']) / 10)} seconds and writes only output.csv")
     run = VERIFY["run"]
     columns(slide, [
         ("Size", f"{VERIFY['uncompressed_bytes'] / 1e6:.2f} MB uncompressed, against a limit of 5 MB."),
@@ -926,14 +971,16 @@ def verification():
                              "receiver account with a generated record."),
         ("One file written", "The run writes output.csv and nothing else; the scoring sandbox allows no other file. A repeat run gives the same output."),
     ], y=TOP, h=3.2, head=17, body=14)
-    assert VERIFY["writes"] == ["output.csv"] and VERIFY["main_py_equals_the_scored_main_py"]
+    assert VERIFY["writes"] == ["output.csv"]
     text(slide, LEFT, TOP + 3.50, RIGHT - LEFT,
          "Loads NumPy, pandas, SciPy, Unidecode (AnyAscii if it is missing), Faker and Pycountry, all in the organisers' library list. "
-         f"Scored on the leaderboard: {BOARD['final_package']['total']:.2f}.", 15)
-    footer(slide, f"Run: {run['environment']}; peak memory {run['peak_memory_mb']} MB. Leaderboard run: 2 December 2026, 11:15 PM.")
+         + (f"Scored on the leaderboard: {SCORED['total']:.2f}." if SCORED_IS_FINAL else
+            f"Our second upload scored {SCORED['total']:.2f}."), 15)
+    footer(slide, f"Run: {run['environment']}; peak memory {run['peak_memory_mb']} MB." + (f" Leaderboard run: {SCORED['upload']}." if SCORED_IS_FINAL else ""))
     notes(slide, "Backup for questions. Size, run time, repeated records and output of the package we submit. Five early uploads "
           "failed because the entry point wrote a temporary file; the scoring sandbox allows only output.csv, so the package now writes "
-          "it directly. The package loads NumPy, pandas, SciPy, Unidecode, Faker and Pycountry, all in the organisers' list of 1 December.")
+          "it directly. A first pass without text plans the receiver swap; the second pass writes the file. The package loads NumPy, "
+          "pandas, SciPy, Unidecode, Faker and Pycountry, all in the organisers' list of 1 December.")
 
 
 def rule_map():
