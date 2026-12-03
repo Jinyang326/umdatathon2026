@@ -57,8 +57,8 @@ brackets). The handbook itself is not stored in this repository.
 |---|---|---|
 | Generator ZIP | [`submission/PEARSEN_generator.zip`](submission/README.md) | s20, the third and final upload, SHA-256 beginning `bd803117`, 4,988,396 of 5,000,000 bytes. Local scores on seeds 2026, 7 and 42 are 93.92, 93.90, 93.87 (s19: the same to two decimals, +0.0001 to +0.0007; s15: 93.87, 93.85, 93.83). Not scored yet; the second upload, s15, scored **95.94**, fifth on the board of 3 December (6:10 PM), 0.57 behind TEMPEH GEPREK (96.51). [Results](reviews/final_generator_s20_20261203.md) · [Verification](outputs/final_round_20261203/s20/verification.json). Upload deadline per the finalists' briefing is 4 December 2026 at midnight MYT. |
 | What the generator applies | [PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) | Rebuilt from s20: 20 of 21 numbered rules act, one replaced; 47 of 56 final-round additions act. |
-| Pitch, 15 minutes | [19 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [17-slide talk copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf) | Rebuilt on s20 on 3 December 2026; every number is read from the records of s20 and the earlier packages ([sources by slide](slides/v5/README.md)). The leaderboard numbers are those of the second upload until s20 is scored. |
-| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
+| Pitch: 10 minutes of talk, 5 minutes of questions | [Script by speaker](slides/v5/out/UMDAC_2026_PEARSEN_pitch_script.md), [19 slides with speaker notes](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) ([PowerPoint](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pptx)), [17-slide talk copy](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch_talk.pdf) | Rebuilt on s20 on 3 December 2026; every number is read from the records of s20 and the earlier packages ([sources by slide](slides/v5/README.md)). The leaderboard numbers are those of the second upload until s20 is scored. |
+| Test cards and results | [bank network](reviews/final_generator_bank_network_results_20261201.md), [party text](reviews/final_generator_party_text_results_20261201.md), [package 2](reviews/final_generator_package_2_20261201.md), [package 3](reviews/final_generator_package_3_20261201.md), [package 4](reviews/final_generator_package_4_20261201.md) with its [card](reviews/final_generator_gap_closing_card_20261201.md), [package 5](reviews/final_generator_package_5_20261201.md), [package 6](reviews/final_generator_package_6_20261201.md) with its [card](reviews/final_generator_package_6_card_20261201.md), [package 7](reviews/final_generator_package_7_20261201.md) with its [card](reviews/final_generator_teammate_s5_card_20261201.md), [first scored upload](reviews/final_generator_s11_20261202.md), [second scored upload, s15](reviews/final_generator_s15_20261203.md), s16 ([card](reviews/final_generator_s16_card_20261203.md), [results](reviews/final_generator_s16_results_20261203.md)), s17 ([card](reviews/final_generator_s17_card_20261203.md), [results](reviews/final_generator_s17_results_20261203.md)), [s18](reviews/final_generator_s18_20261203.md), [s19](reviews/final_generator_s19_20261203.md), [s20](reviews/final_generator_s20_20261203.md) | Each change tested on seeds 2026, 7 and 42 before it was kept. |
 | How to rebuild | [GENERATION.md](GENERATION.md) | Early build chain and fit scripts. See the [submission README](submission/README.md#rebuild) for the s20 package. |
 
 The preliminary-round PDFs are listed under [Competition Deliverables](#competition-deliverables).
@@ -71,9 +71,9 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
 
 - **Deliverables.** Swift’s final-round case study and the finalists’ briefing specify a Python generator ZIP
   (5 MB uncompressed including reference data) and a 15-minute pitch with no slide limit. The generator
-  must produce one million rows in 60 minutes or less. At the second workshop (30 November 2026) the organisers
-  named about 3 a.m. on Friday 4 December 2026, Malaysian time, as the latest upload time; it is not yet agreed
-  in writing.
+  must produce one million rows in 60 minutes or less. The finalists' briefing statement sets the upload deadline
+  at 4 December 2026, 12 AM. At the second workshop (30 November 2026) the organisers had spoken of about 3 a.m.
+  Malaysian time; the written deadline is the one we follow. The talk is 10 minutes and questions take the other 5.
   The [generator and pitch work plan](reviews/final_generator_and_pitch_plan_20261130.md) covers packaging,
   similarity tests, the proposed routing experiment and the live presentation.
   See the [release and verification notes](reviews/final_generator_release_20261130.md) and
@@ -115,6 +115,15 @@ The preliminary-round PDFs are listed under [Competition Deliverables](#competit
   its first account, cents, rates and durations fitted again, and post codes, street words and free words by country:
   93.49 to 93.51 on our scale, Theil's U mean gap 0.0011 to 0.0012, 52 seconds in the judging image, no record equal
   to a Swift record.
+  After package 7: the [first scored upload](reviews/final_generator_s11_20261202.md) of 2 December scored 95.83
+  on the leaderboard (five earlier uploads had crashed because the entry point wrote a temporary file; the scoring
+  sandbox allows only `output.csv`). [s15](reviews/final_generator_s15_20261203.md), the second scored upload, has
+  accounts that both send and receive, coupled by rank, sender text by account rank and one exchange rate per
+  currency and day: 95.94. [s18](reviews/final_generator_s18_20261203.md) adds the text shapes of the busiest
+  senders, rounded USD amounts, receivers' countries, a receiver swap that matches payments back, and one-payment
+  bank pairs that close triangles. [s19](reviews/final_generator_s19_20261203.md) writes text lengths exactly and
+  reads July's exchange rates from July. [s20](reviews/final_generator_s20_20261203.md) writes company keywords at
+  their fitted length: 93.92, 93.90 and 93.87 on our scale.
   The [plan for the next update](reviews/final_generator_next_update_plan_20261201.md) ranks what is left; a
   [check of the six digits that end an IBAN](reviews/account_six_digit_numbers_check_20261201.md) found that the
   file does not spread them evenly. The model inside the ZIP holds the Swift
@@ -151,32 +160,91 @@ The [15-slide pitch](slides/v5/out/UMDAC_2026_PEARSEN_slides_v5_15.pdf) gives th
 
 ## Remaining Gaps to Close
 
-### Generator: what package 7 does not yet match
+### Generator: what s20 does not yet match
 
-On our 100-point scale package 7 stands at 93.5 (seeds 2026, 7 and 42: 93.51, 93.51, 93.49). Two samples of the
-Swift file compared with each other score 94.3, so 0.81 points are still open on seed 2026. Package 6 scored 93.4,
-package 4 93.0, package 3 92.3, package 2 91.8 and the first package of 1 December (`215e7f8f`) 89.8. The scale is
-ours: 70 Jensen-Shannon checks on one million payments, weighted 65% features, 20% graph and 15% text, the weights
-of the leaderboard's three groups. The leaderboard's own list of checks is not published, so its scores will differ
-from these.
+On our 100-point scale s20 stands at 93.92 (seeds 2026, 7 and 42: 93.92, 93.90, 93.87). Two samples of the Swift
+file compared with each other score 94.32, so 0.40 points are still open on seed 2026. Earlier packages on seed 2026:
+the second scored upload (s15) 93.87, the first scored upload 93.81, package 7 93.51, package 4 93.0 and package 2
+91.8. The scale is ours: 70 Jensen-Shannon checks on one million payments, weighted 65% features, 20% graph and 15%
+text. The leaderboard weights its three groups 64%, 20% and 16%; its own list of checks is not published, so its
+scores differ from these.
 
 | Area | Points still open | What is behind it |
 |---|---:|---|
-| Party text | 0.39 | Characters, digits and uppercase letters of the sender's DETAILS and TOKENS. Arabic-script names are missing for the United Arab Emirates, Bahrain, Egypt, Jordan, Libya, Syria and Yemen: about half of their senders' texts carry `@` in the file, none in ours |
-| Bank codes | 0.21 | The full route (BIC8_PATH) and the single steps on it, which two Swift samples share little of. The first and last bank match |
-| Accounts (graph) | 0.16 | Receiver accounts per receiving bank, senders per receiver account |
-| Ordinary fields | 0.04 | 14 checks (time, currency, amount, duration, flags), each near the floor |
+| Whole routes and route steps | 0.18 | The full route (BIC8_PATH) 0.735 against 0.703 for two Swift samples, the single steps 0.503 against 0.482, the pair of end banks 0.490 against 0.480. A table of three-bank routes does not fit in 5 MB. The middle bank is a stored partner of either end bank for 88% of three-bank payments, in the file and in the package |
+| Sender text | 0.09 | Characters 0.040 against 0.008, digits 0.030 against 0.004, uppercase letters 0.032 against 0.006 |
+| Receiver text | 0.05 | Uppercase letters of the tokens 0.023 against 0.003 |
+| Ordinary fields | 0.03 | 14 checks; the cents of the amounts 0.0095 against 0.0060 |
+| Accounts (graph) | 0.03 | Payments per sender account 0.010 against 0.003: about 5% too many accounts with 4 to 7 payments |
 | Account text | 0.00 | At the floor |
-| Total | 0.81 | Seed 2026: 94.32 minus 93.51 |
+| Total | 0.40 | Seed 2026: 94.32 minus 93.92 |
 
-Theil's U (how far one column predicts another) is not part of those points. Its largest gaps are the anomaly type
-given the sending bank (0.048; two Swift samples 0.006), given the currency (0.039; 0.010) and given the receiving
-bank (0.034; 0.002). The romance-victim rule lowers the second and raises the first.
+18 of the 70 checks are at or under the floor and 38 are within twice the floor.
 
-Order of work: Arabic-script names for the countries above, anomaly types by bank, receiver accounts by bank.
-Records: [package 7](outputs/final_round_20261201/package_7/).
+Not part of those points:
 
-### Analysis: what the submitted rules do not yet explain
+- **Theil's U** (how far one column predicts another): mean gap 0.00085 over 182 pairs, two Swift samples 0.00041;
+  22 pairs are over three times the floor. The largest is the anomaly type given the sending bank (0.036; two Swift
+  samples 0.006): a generated million keeps scam series whole (184 romance payments from 38 victims), while a tenth of
+  the file splits them (246 payments from 200 victims).
+- **Keyword values in the party text** (measured on 3 December 2026). Counting every token with its value, such as a
+  city with its country and length, s20 is 0.070 (sender) and 0.086 (receiver) from a Swift sample; two Swift samples
+  are 0.019 and 0.018 apart. Token types and their order are near the floor (0.003 to 0.015). City length by country
+  is 35% of the sender gap and 57% of the receiver gap; post-code length by country is 25% of the sender gap. One
+  cause is found: Faker's list of Indian cities has no name of 14 to 21 characters, so cities of 14 to 17 characters
+  are written with 13 (cities of 13 characters are 0.003% of receiver tokens in the file and 0.074% in s20).
+- **IBAN check digits.** In the file the two check digits of an IBAN equal its last six digits modulo 97. s20 draws
+  them evenly from 00 to 96 without that link (0.64% of its IBAN accounts agree).
+- **A sender's reference line** is on every payment of a sender or on none in the file. The package has it come and
+  go; the fix is built and switched off because the digits of the sender text moved away
+  ([s20 review](reviews/final_generator_s20_20261203.md)).
+- **Account network.** 526,805 triangles against 588,227 and 590,957 in two tenths of the file.
+
+**Leaderboard against our scale.** First scored upload 95.83 (features 97.5, graph 87.7, text 99.2); second 95.94
+(97.5, 88.2, 99.2); first place on 3 December 2026, 6:10 PM: 96.51 (97.9, 89.5, 99.9). On our scale the gain between
+the two uploads was in text (98.01 to 98.48); on the leaderboard it was in graph, and it came from the accounts that
+both send and receive (212 in the first upload, 77,614 in the second, 75,397 in a Swift sample), which our ten graph
+checks do not measure. Our total rejects changes that make a check worse; it does not predict the leaderboard score.
+
+Records: [s20](outputs/final_round_20261203/s20/), [review](reviews/final_generator_s20_20261203.md).
+
+### Analysis: what the final-round work answered, and what is still open
+
+State on 3 December 2026 of the gaps listed on 28 November (the list itself follows as a record). Building the
+generator tested the rules again: a generator that follows a wrong rule shows it at once.
+
+| # | Gap | State on 3 December 2026 |
+|---|---|---|
+| 1 | Who pays whom | Largely answered and built. Receivers are drawn by bank and customer type; a bank's busiest receiver takes 18.1% of its payments in a Swift sample and 18.1% in the package. 253,120 of the file's 391,132 sender accounts (64.7%) also receive, almost always at the same bank (99.9%), and their ranks by payments sent and by payments received correlate at 0.71 (package 0.70). Payments back are 0.83% of account pairs (package 0.82%). A sender returns to an earlier payee for 8.3% of payments in a sample (package 8.2%) |
+| 2 | Covered routes on new bank pairs | Partly. The pair of end banks fixes the payment type (R003), and new pairs are not a July event: in a Swift sample of one million, 21.8% of July payments are on pairs without an earlier payment, in the package 22.0%. Which new pair is Covered is still open; the package uses the Covered share of the first bank |
+| 3 | Weekly volume targets | Replaced. Round weekly totals do not say on which day a payment falls, so the package uses the file's daily volumes. R022 is the one numbered rule that does not act in the package |
+| 4 | Scam victims | Partly. Romance victims follow bank volume (their numbers by bank correlate with the banks' volume at 0.98 for India and 0.96 for China) and 94.7% pay in their home currency. Account replacement scams fall on senders in proportion to their payments (T4). A scam series opens at an amount of its own. Still open: who becomes a CEO-scam victim |
+| 5 | Amounts | Partly. One rate per currency and day holds: 21.3% of EUR payments above 1,000 share their exact amount with another payment of the same day, 0.85% with one of the next day. Whole USD amounts are rounded to tens and hundreds at rates that depend on their size. Still open: which payment is round. The scatter of the amounts (61.7% of the variation in log amounts) is drawn at random |
+| 6 | Currency | Answered on 28 November (T6) |
+| 7 | Time | Answered on 28 November (T7). In the package the weekday follows the first bank's country |
+| 8 | Duration | Stated limit: each bank adds its own time, and why a bank is slow is not in the file |
+| 9 | Recalls | Stated limit: the file records no reason or outcome |
+| 11 | Deliverables | Done: the [pitch](slides/v5/out/UMDAC_2026_PEARSEN_final_pitch.pdf) and its [script](slides/v5/out/UMDAC_2026_PEARSEN_pitch_script.md) |
+
+Found during the final round and not in the list of 28 November:
+
+- **Text is cut every 35 characters** in 84% of the party texts; only numbered lines use 33 (R010 revised).
+- **One main account format per bank.** 94.6% of the 8,686 banks use a single format, and 99.6% of account places
+  are in the bank's main format.
+- **A route adds a further bank with one probability**, 0.368, which gives the file's share of every route length
+  to within a tenth of a percentage point.
+- **IBAN check digits** equal the last six digits modulo 97 (found on 3 December; not yet in the package).
+- **A sender's reference line** is on all of a sender's payments or on none (found, built, switched off).
+- **Company keywords** are up to 29 characters long; the package wrote at most 18 before s20.
+
+Sources: [`final_facts.json`](outputs/final_round_20261203/s20/final_facts.json),
+[`receivers.json`](outputs/final_round_20261203/s20/receivers.json),
+[`route_and_formats.json`](outputs/final_round_20261203/s20/route_and_formats.json),
+[`new_pairs_by_route_length.json`](outputs/final_round_20261203/s20/new_pairs_by_route_length.json),
+[PACKAGE_RULE_MAP.md](PACKAGE_RULE_MAP.md) and the [sources by slide](slides/v5/README.md).
+
+### Analysis gaps as listed on 28 November 2026 (record)
+
 
 What the submitted analysis does not yet explain. The table gives the final-round decision for each gap
 (proposed on 28 November 2026; owners are not assigned yet). A test is listed only for what the rule notebooks
@@ -206,7 +274,7 @@ hypothesis or a stated limit. A real-world rule counts only when it predicts som
 | 8 | Duration | Quick test | At the slowest banks: do durations bunch at regular values, and does the error grow with the bank's time? The hour of the day is already rejected (R015). | The same bunching in May, June and July, and none at fast banks. | Eugene | T8 rejected: no bunching at slow pairs (0.95 to 0.97 and 1.00 times chance). Half of the payments on a known pair are within 4 seconds of its earlier median time, as R015 describes. |
 | 9 | Recalls | Stated limit | None | None | None | The file records no reason or outcome |
 | 10 | Validation | Rule for every new test | Written down first; found before June, confirmed on June, July last. | None | None | Applies to gaps 1, 2 and 4 to 8 |
-| 11 | Deliverables | After the briefing | Explanation and source fixes; fewer words per page; the two lone words; the Tableau layout. | None | Not assigned | Open |
+| 11 | Deliverables | After the briefing | Explanation and source fixes; fewer words per page; the two lone words; the Tableau layout. | None | Not assigned | Replaced by the final-round pitch (see the table above) |
 
 Results of 28 November 2026: [reviews/final_round_results_20261128.md](reviews/final_round_results_20261128.md).
 The cards, written before the tests: [reviews/final_round_test_cards_20261128.md](reviews/final_round_test_cards_20261128.md).
@@ -277,8 +345,9 @@ version 10 stays the reference.
 
 ## Current Status
 
-The analysis is complete for the preliminary round; the submitted files are listed above. Final-round work is
-tracked under [Final Round](#final-round) and [Remaining Gaps to Close](#remaining-gaps-to-close).
+The analysis of the preliminary round is complete; the submitted files are listed above. The final-round
+generator, pitch and open gaps are under [Final Round](#final-round) and
+[Remaining Gaps to Close](#remaining-gaps-to-close). The bullets below describe the preliminary round.
 
 - **Data checks.** `read_data.ipynb` checks structure, blank values, numbers, timestamps, categories,
   surrounding spaces and the agreement between route gaps and the continuity flag on all 10,000,000
@@ -292,7 +361,8 @@ tracked under [Final Round](#final-round) and [Remaining Gaps to Close](#remaini
 - **Reconstruction.** `final_rules_rebuild.ipynb` re-creates every feature group from its rules and scores
   it on July; `amounts_rebuild_test.ipynb` does the same for the amount rules. Both use
   `notebook_support.py`. See [RECONSTRUCTION.md](RECONSTRUCTION.md).
-- **Generator.** Version 10 is the final standalone generator: it writes all 21 columns from a model fitted
+- **Generator.** The final-round package is s20 (see [Final Round](#final-round)). Version 10 is the standalone
+  generator of the preliminary round (761 MB): it writes all 21 columns from a model fitted
   on the payments before July, with NumPy draws and Faker placeholder names and addresses. Three files of
   10,000,000 payments (seeds 2026, 7 and 42) pass all 26 structural checks, and 39 of 44 distribution
   comparisons stay below one point in every run (slide 15). For the two largest comparisons, chance alone
