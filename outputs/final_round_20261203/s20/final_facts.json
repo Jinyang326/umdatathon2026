@@ -7,7 +7,7 @@
   "built_from": "s19 (96174e2a) with company keywords written at their fitted length, two surnames joined by a hyphen when the pool has no word that long; reviews/final_generator_s20_20261203.md"
  },
  "leaderboard": {
-  "checked": "screenshot from Eugene on 3 December 2026 (morning); ten teams and the organisers' test entry",
+  "checked": "screenshot from Eugene on 3 December 2026, 6:10:16 PM (scores as of 4:28:06 PM); ten teams and the organisers' test entry",
   "weights": {
    "graph": 20,
    "features": 64,
@@ -20,7 +20,7 @@
    "graph": 88.2,
    "features": 97.5,
    "text": 99.2,
-   "place": 4
+   "place": 5
   },
   "first_scored_upload": {
    "upload": "5:37:47 PM, the S11 package with the direct main.py (e2356757)",
@@ -31,11 +31,11 @@
   },
   "first_place": {
    "team": "TEMPEH GEPREK",
-   "total": 96.25,
-   "graph": 88.4,
-   "features": 97.8,
+   "total": 96.51,
+   "graph": 89.5,
+   "features": 97.9,
    "text": 99.9,
-   "reached": "2 December 2026, 11:39:09 PM"
+   "reached": "3 December 2026, 3:37:29 PM"
   },
   "source": "screenshots from Eugene",
   "second_place": {
@@ -43,9 +43,10 @@
    "total": 96.14,
    "graph": 88.6,
    "features": 97.6,
-   "text": 99.6
+   "text": 99.6,
+   "reached": "3 December 2026, 6:48:41 AM"
   },
-  "behind_first": 0.31,
+  "behind_first": 0.57,
   "final_upload": {
    "package": "s20",
    "zip_sha256": "bd803117ec557385bbdbcf0f225288797367b5be5e29609388bd5a2e6c3e5ce2",
@@ -59,13 +60,6 @@
    "features": 97.6,
    "text": 99.8,
    "reached": "2 December 2026, 12:42:57 AM"
-  },
-  "fifth_place": {
-   "team": "DDoS",
-   "total": 95.89,
-   "graph": 88.1,
-   "features": 97.5,
-   "text": 99.2
   },
   "teams": 10,
   "earlier_snapshots": [
@@ -85,9 +79,30 @@
     "checked": "2 December 2026, 11:39 PM",
     "place": 3,
     "first_place": "TEMPEH GEPREK 96.25"
+   },
+   {
+    "checked": "3 December 2026 (morning)",
+    "place": 4,
+    "first_place": "TEMPEH GEPREK 96.25",
+    "behind_first": 0.31
    }
   ],
-  "as_of": "3 December 2026"
+  "as_of": "3 December 2026, 6:10 PM",
+  "fourth_place": {
+   "team": "what yh?",
+   "total": 96.05,
+   "graph": 88.5,
+   "features": 97.5,
+   "text": 99.7,
+   "reached": "3 December 2026, 2:57:01 PM"
+  },
+  "sixth_place": {
+   "team": "DDoS",
+   "total": 95.89,
+   "graph": 88.1,
+   "features": 97.5,
+   "text": 99.2
+  }
  },
  "account_network": {
   "note": "joined sender and receiver accounts, one million payments, seed 2026; Swift samples: hash(blk, r) % 10 = 0 and 1 of the parquet copy; script scripts/graphm.py",

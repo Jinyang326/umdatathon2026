@@ -700,6 +700,9 @@ for name, nums in (('20', NUM), ('15', NUM)):
         assert ORDER.index(s16) + 1 == nums['rebuild'] and ORDER.index(s17) + 1 == nums['limits']
 if MODE == 'backup': SL.LABEL = 'B{n}'
 for fn in ORDER: fn()
+if MODE == 'finale':
+    assert finale.CLOCK[0] <= finale.TALK_LIMIT, f'the script runs {finale.CLOCK[0]} seconds at {finale.PACE} words a minute; the limit is {finale.TALK_LIMIT}'
+    print(f'script: {finale.CLOCK[0] // 60}:{finale.CLOCK[0] % 60:02d} at {finale.PACE} words a minute')
 assert len(prs.slides) == len(ORDER)
 cp = prs.core_properties; cp.title = 'UMDAC Datathon 2026, Swift payments: slides of Team PEARSEN'; cp.author = 'Team PEARSEN: Wei Min, Jinyang, Wee Ming'
 cp.subject = 'Reconstructed business rules of the provided payment file'; cp.keywords = ''; cp.comments = ''; cp.last_modified_by = 'Team PEARSEN'

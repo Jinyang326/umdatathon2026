@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Package | s20, the third and final upload; not scored yet. The second upload, s15, scored **95.94**, fourth on 3 December 2026, 0.31 behind first |
+| Package | s20, the third and final upload; not scored yet. The second upload, s15, scored **95.94**, fifth on the board of 3 December 2026 (6:10 PM), 0.57 behind first |
 | SHA-256 | `bd803117ec557385bbdbcf0f225288797367b5be5e29609388bd5a2e6c3e5ce2` |
 | Size | 4,988,396 bytes uncompressed, 2,275,015 bytes compressed |
 | Files | 17, all in the ZIP root |
