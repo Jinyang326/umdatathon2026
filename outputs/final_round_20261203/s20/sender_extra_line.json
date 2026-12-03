@@ -1,0 +1,90 @@
+{
+ "measure": "last line of ORDERING_TOKENS after the last line break: 'reference' when it is only characters or numbers (chr, numerical) with optional words, 'words' when it is only finance, stop or other words; per sender account with 8 or more payments, the share of its payments with that kind, rounded to tenths; payments counted",
+ "swift": {
+  "rows": "hash(blk, r) % 10 = 3 of the Swift file, 1,000,882 payments",
+  "kinds": {
+   "reference": 209229,
+   "none": 656644,
+   "words": 135009
+  },
+  "reference_share_per_account": {
+   "0.0": 594193,
+   "1.0": 156875
+  },
+  "words_share_per_account": {
+   "0.0": 292535,
+   "0.1": 85791,
+   "0.2": 294497,
+   "0.3": 51994,
+   "0.4": 8591,
+   "0.5": 1725,
+   "0.6": 276,
+   "0.7": 24,
+   "1.0": 15635
+  },
+  "reference_line_text_same_as_the_senders_most_common": 0.2005,
+  "reference_line_tokens_same_as_the_senders_most_common": 0.6046
+ },
+ "s19_and_s20": {
+  "kinds": {
+   "reference": 209848,
+   "none": 652273,
+   "words": 137879
+  },
+  "reference_share_per_account": {
+   "0.0": 192781,
+   "0.1": 305356,
+   "0.2": 73448,
+   "0.3": 13747,
+   "0.4": 6259,
+   "0.5": 18198,
+   "0.6": 79633,
+   "0.7": 26091,
+   "0.8": 6278,
+   "0.9": 1306,
+   "1.0": 21889
+  },
+  "words_share_per_account": {
+   "0.0": 260795,
+   "0.1": 305308,
+   "0.2": 26773,
+   "0.3": 32137,
+   "0.4": 80395,
+   "0.5": 17876,
+   "0.6": 3767,
+   "0.7": 788,
+   "0.8": 517,
+   "0.9": 1256,
+   "1.0": 15374
+  }
+ },
+ "tested_split": {
+  "setting": "party_text.sender_t3_split = (0.026, 0.75, 0.5, 0.965), seed 2026 without the receiver swap",
+  "kinds": {
+   "reference": 208062,
+   "none": 652438,
+   "words": 139500
+  },
+  "reference_share_per_account": {
+   "0.0": 590902,
+   "0.2": 69,
+   "0.3": 8,
+   "0.9": 90,
+   "1.0": 153917
+  },
+  "words_share_per_account": {
+   "0.0": 313494,
+   "0.1": 84989,
+   "0.2": 252716,
+   "0.3": 52759,
+   "0.4": 12649,
+   "0.5": 3296,
+   "0.6": 1093,
+   "0.7": 301,
+   "0.8": 219,
+   "0.9": 227,
+   "1.0": 23243
+  },
+  "decision": "left out: on three seeds of the whole package our totals moved +0.0004, -0.0014, +0.0009 against s19; sender digits (ORDERING_DETAILS, digits +0.0011 to +0.0032) and token letters moved away from the file"
+ }
+}

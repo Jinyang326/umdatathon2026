@@ -1,0 +1,43 @@
+{
+  "sample_records_per_file": 300000,
+  "swift_banks": 8686,
+  "Swift sample": {
+    "records": 300000,
+    "bank codes: four digits, country, two characters": 100.0,
+    "accounts starting with _FAKE_": 100.0,
+    "IBAN accounts with bank number, eight zeros and serial": 100.0,
+    "IBAN accounts passing the MOD-97 check": 1.23,
+    "party text: letters in lowercase": 0.0,
+    "party text: first line is a slash and an account": 94.14,
+    "party text: longest line exactly 35 characters": 53.31,
+    "party text: numbered lines 1/, 2/, 3/": 15.53,
+    "durations written with a decimal point": 100.0
+  },
+  "Earlier package": {
+    "records": 300000,
+    "bank codes: four digits, country, two characters": 0.0,
+    "bank codes found in the Swift file": 0.0,
+    "accounts starting with _FAKE_": 0.0,
+    "IBAN accounts with bank number, eight zeros and serial": null,
+    "IBAN accounts passing the MOD-97 check": null,
+    "party text: letters in lowercase": 78.21,
+    "party text: first line is a slash and an account": 100.0,
+    "party text: longest line exactly 35 characters": 6.81,
+    "party text: numbered lines 1/, 2/, 3/": 15.44,
+    "durations written with a decimal point": 0.0
+  },
+  "Submitted package": {
+    "records": 300000,
+    "bank codes: four digits, country, two characters": 100.0,
+    "bank codes found in the Swift file": 100.0,
+    "accounts starting with _FAKE_": 100.0,
+    "IBAN accounts with bank number, eight zeros and serial": 100.0,
+    "IBAN accounts passing the MOD-97 check": 1.1,
+    "party text: letters in lowercase": 0.0,
+    "party text: first line is a slash and an account": 93.88,
+    "party text: longest line exactly 35 characters": 53.37,
+    "party text: numbered lines 1/, 2/, 3/": 15.54,
+    "durations written with a decimal point": 0.0
+  },
+  "note": "'Earlier package' is copied from package_4/format_checks.json: the preliminary-round generator cut to 5 MB"
+}

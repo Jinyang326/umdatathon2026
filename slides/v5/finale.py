@@ -51,7 +51,7 @@ def load(path):
 
 
 PACKAGE = NEW / "package_7"     # Swift-side records, and the rules not changed since package 7
-FINAL = ROOT / "outputs/final_round_20261203/s19"   # the package the slides describe: s19, the third upload
+FINAL = ROOT / "outputs/final_round_20261203/s20"   # the package the slides describe: s20, the third upload
 FIRST = NEW / "submitted"       # the first package of 1 December 2026, kept for comparison
 OCCUPANCY = load(ROOT / "outputs/final_round_20261128/recovery_pair_occupancy.json")
 ROMANCE = load(ROOT / "outputs/generation_v10/independent.json")["runs"]
@@ -74,6 +74,8 @@ PREVIOUS = load(NEW / "previous/targeted.json")["files"]["output-2026.csv"]
 LEDGER = load(ROOT / "outputs/final/results_ledger.json")
 RULES = load(FINAL / "package_rules.json")
 RECEIVERS = load(FINAL / "receivers.json")
+KW = load(FINAL / "company_keyword_lengths.json")
+XLINE = load(FINAL / "sender_extra_line.json")
 BOARD = FACTS["leaderboard"]
 # SCORED is our latest scored upload. Until the package on the slides is scored, the slides name the upload the score belongs to.
 SCORED = BOARD["final_package"]
@@ -366,7 +368,8 @@ def payment():
               ("Party text by country", "Arabic-script sender names", "Party text by country, Arabic-script names"),
               ("Words placed by their neighbours", "Line breaks, IBAN layouts, Swift country names", "Words, line breaks and country names as in the file"),
               ("Sender text by account rank", "Text punctuation and numbers", "Sender text by rank, punctuation, numbers"),
-              ("Names by language and whole words", "Fitted lengths written exactly", "Names by language, whole words, exact lengths")]
+              ("Names by language and whole words", "Fitted lengths written exactly", "Names by language, whole words, exact lengths"),
+              ("Names by language, whole words, exact lengths", "Long company keywords", "Names by language, whole words, exact lengths")]
     for items in listed:
         for keep, drop, label in merges:
             k = [i for i, e in enumerate(items) if e["short"] == keep]
@@ -877,6 +880,7 @@ def attempts():
     net = FACTS["account_network"]
     back = [100 * net["scored_s15"]["reciprocal_pairs"], 100 * net["final_package"]["reciprocal_pairs"], 100 * net["swift_sample"]["reciprocal_pairs"]]
     d_floor = AFTER[2026]["jensen_shannon_distance"][upper]["two_swift_samples"]
+    kw = KW["files"]
     rows = [("What a check showed", "What we tried", "Result", "Decision"),
             (f"Familiar pairs only: **{familiar:.1f}%** of July payments on new pairs, sample **{sample:.0f}%**",
              "A separate **new-pair step**", f"**{step:.1f}%**; the day ignores the pair, so one-payment pairs by rule: **{now:.1f}%**",
@@ -901,8 +905,12 @@ def attempts():
              "**Swap kept**"),
             (f"Payments back: **{back[0]:.2f}%** of account pairs, sample **{back[2]:.2f}%**",
              "**Swap receivers** of the same bank, type, country and format",
-             f"**{back[1]:.2f}%**; our 70 checks unchanged", "**Kept**")]
-    end = grid(slide, TOP, (3.85, 3.25, 3.78, 1.25), rows, body=12, head=13, row_h=.50,
+             f"**{back[1]:.2f}%**; our 70 checks unchanged", "**Kept**"),
+            (f"Company keywords: ours **{kw['s19']['sender']['longest']}** characters at most, the file's **{KW['swift']['sender']['longest']}**",
+             "**Two surnames** joined by a hyphen at the fitted length",
+             f"Sender **{kw['s19']['sender']['distance']:.3f}\u00a0→\u00a0{kw['s20']['sender']['distance']:.3f}**, "
+             f"receiver **{kw['s19']['receiver']['distance']:.3f}\u00a0→\u00a0{kw['s20']['receiver']['distance']:.3f}**", "**Kept**")]
+    end = grid(slide, TOP, (3.85, 3.25, 3.78, 1.25), rows, body=12, head=13, row_h=.45,
                styles=[(False, INK), (False, INK), (False, INK), (False, ACCENT)])
     text(slide, LEFT, end + .25, RIGHT - LEFT,
          "Our graph check missed the **account network**; the leaderboard's graph score pointed to it.", 15, ACCENT)
@@ -917,7 +925,8 @@ def attempts():
           "bank closed the largest gap left in the text. Bank pairs: drawing one-off pairs among partners of partners closed triangles but "
           "moved bank degrees, so we dropped it; swapping pairs inside the same countries keeps every bank's partners and was kept. "
           "Payments back: swapping receivers between accounts that look alike leaves our 70 checks unchanged and brings payments back "
-          "to the rate of the file.")
+          "to the rate of the file. Company keywords: the file writes them up to 29 characters, ours stopped at 18; two surnames "
+          "joined by a hyphen now fill the long ones, as in names like Pantoja-Villegas.")
 
 
 def remaining():
@@ -940,6 +949,7 @@ def remaining():
         f"**Sender text:** letters and words; leaderboard text **{BOARD['final_package']['text']}**"
         + ("" if SCORED_IS_FINAL else " (second upload)") + f", leading team **{BOARD['first_place']['text']}**",
         "**Receiver text:** spread over many layouts, and one receiver is written differently from one payment to the next",
+        f"**Sender reference line:** in the file on every payment of a sender or on none ({100 * XLINE['swift']['kinds']['reference'] / sum(XLINE['swift']['kinds'].values()):.1f}% of payments carry one); tested, our digits moved away",
         f"**Scams:** anomaly type by sending bank, the largest Theil's U gap (**{by_bank['gap']:.3f}**, samples {by_bank['gap_two_swift_samples']:.3f})",
     ], 15, gap=8, max_h=BOT - end - .75)
     footer(slide, "Jensen-Shannon distance, one million payments, seed 2026. Floor: the same distance between two Swift samples, "
@@ -948,7 +958,9 @@ def remaining():
           "leaderboard; storing the shapes of the busiest senders' text closed part of it. Receiver text is spread over many layouts, "
           "because each sender writes the receiver in its own way. Whole routes look closer between two Swift samples than any generator "
           "can be: almost every route of four or more banks is unique in the file, and two samples of a tenth share a tenth of their rows. "
-          "The cents moved closer once July's exchange rates came from July. Close with the three next steps, then take questions.")
+          "The cents moved closer once July's exchange rates came from July. A sender's reference line, characters or numbers at "
+          "the end of the details, is in the file on every payment of that sender or on none; we tested that pattern, and it moved "
+          "the sender digits away, so it stays a next step. Close with the next steps, then take questions.")
 
 
 def references():

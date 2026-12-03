@@ -1,0 +1,11 @@
+{
+ "seed": 2026,
+ "receiver_top_one": 0.18064002316825947,
+ "sender_payee_repeat_share": 0.08165087639457752,
+ "swift_sample": {
+  "receiver_top_one": 0.18103742876177523,
+  "sender_payee_repeat_share": 0.08267258549449942
+ },
+ "corridor_jensen_shannon_from_package_10": 0.08354430320902513,
+ "note": "Routes and banks are those of package 10 (S11): s13, s14 and s15 change accounts, text and amounts only."
+}

@@ -401,6 +401,22 @@ class PartyText:
             weights = np.asarray(group["weights"], dtype=np.float64)
             self.t3_groups[key] = (layouts, np.cumsum(weights / weights.sum()).tolist())
         self.sender_t3_mix = table.get("sender_t3_mix")
+        # Final round: a sender's reference line (characters or numbers) is on every payment or on none; free words
+        # are added to some payments only. Each kind of extra line keeps its own layouts and weights.
+        self.sender_t3_split = table.get("sender_t3_split")
+        self.t3_kinds = {}
+        if self.sender_t3_split:
+            for key, (layouts, cdf) in self.t3_groups.items():
+                weights = np.diff(np.r_[0.0, np.asarray(cdf, dtype=np.float64)])
+                reference = np.array([any(not isinstance(step, str) and step[0] in ("chr", "numerical")
+                                          for _, steps in lines for step in steps) for lines in layouts])
+                kinds = {}
+                for name, mask in (("reference", reference), ("words", ~reference)):
+                    index = np.flatnonzero(mask)
+                    w = weights[index]
+                    kinds[name] = ([layouts[i] for i in index], np.cumsum(w / w.sum()).tolist()) if w.sum() > 0 else None
+                kinds["reference_share"] = float(weights[reference].sum())
+                self.t3_kinds[key] = kinds
         self.sender_rank_layouts = table.get("sender_rank_layouts", {})
         raw_rank_all = table.get("sender_rank_layouts_all", {})
         compact_mode = table.get("compact_rank_layouts")
@@ -453,6 +469,8 @@ class PartyText:
         self.swift_v5_text = bool(table.get("swift_v5_text"))
         self.safe_prefix_pool = bool(table.get("safe_prefix_pool"))
         self.exact_cut_lengths = bool(table.get("exact_cut_lengths"))
+        self.exact_join_lengths = int(table.get("exact_join_lengths") or 0)
+        self.exact_join_all = bool(table.get("exact_join_all"))
         self.exact_line_breaks = bool(table.get("exact_line_breaks"))
         self.fix_numbered_ow1 = bool(table.get("fix_numbered_ow1"))
         self.swift_v6_ow_numbered = bool(table.get("swift_v6_ow_numbered"))
@@ -530,6 +548,36 @@ class PartyText:
                                     break
                     if cut:
                         groups[target] = sorted(set(cut))
+            if self.exact_join_lengths and groups and (name == "company_keyword" or self.exact_join_all):
+                # A length longer than any value, or with no cut of its own, takes two values joined: two surnames
+                # with a hyphen for a company keyword, two words with a space for other pieces.
+                if name == "company_keyword":
+                    source, joiner = pool.get("last_name") or [], "-"
+                else:
+                    source, joiner = [v for vals in groups.values() for v in vals], " "
+                words = {}
+                for value in sorted(set(source)):
+                    if value and " " not in value and value[-1] not in ",-'&./" and value.count("<<") == value.count(">>"):
+                        words.setdefault(len(value), []).append(value)
+                for target in range(1, self.exact_join_lengths + 1):
+                    if target in groups:
+                        continue
+                    if name == "company_keyword" and target in words:
+                        groups[target] = words[target][:64]
+                        continue
+                    joined = []
+                    for la in sorted(words):
+                        lb = target - 1 - la
+                        if lb < la:
+                            break
+                        for x in words[la][:8]:
+                            for y in words.get(lb, ())[:8]:
+                                if x != y:
+                                    joined.append(x + joiner + y)
+                        if len(joined) >= 64:
+                            break
+                    if joined:
+                        groups[target] = sorted(set(joined))[:64]
             lengths = sorted(groups)
             found = cache[name] = [groups[min(lengths, key=lambda n: (abs(n - target), n))] for target in range(256)]
         return found
@@ -770,8 +818,32 @@ class PartyText:
             t3_prob_arr = t3_probs[gkey]
             t3_group = t3_groups[biz]
             exact_t3_lines = None
+            t3_kind = None
             if t3_group is not None and (t3_override is not None or t3_prob_arr is not None):
-                if t3_override is not None:
+                if t3_override is not None and role == 0 and self.sender_t3_split and self.exact_t3_index and self.t3_kinds.get((role, biz)):
+                    # The busiest senders keep their fitted line. A reference line keeps its layout and changes its
+                    # characters from one payment to the next; a line that comes and goes is free words.
+                    rkey = rec_list[row]
+                    always_words, capable, fixed_layout = self.sender_t3_split[:3]
+                    reference_when_always = self.sender_t3_split[3] if len(self.sender_t3_split) > 3 else 0.91
+                    if t3_override >= 0:
+                        has_t3, t3_hash = True, rkey
+                        if t3_override < len(t3_group[0]):
+                            exact_t3_lines = t3_group[0][t3_override]
+                    elif t3_override == -1:
+                        has_t3, t3_hash = False, key
+                    elif t3_override == -2:
+                        u_kind = ((key * 0xBF58476D1CE4E5B9) & MASK64) / float(1 << 64)
+                        u_keep = ((rkey * 0xD6E8FEB86659FD93) & MASK64) / float(1 << 64)
+                        has_t3, t3_hash = True, rkey
+                        t3_kind = "reference" if u_kind < reference_when_always else "words"
+                        t3_pick = key if u_keep < fixed_layout else rkey
+                    else:
+                        p_mix = min(1.0, (-(t3_override) - 2) / 100.0)
+                        u_rec = ((rkey * 0x94D049BB133111EB) & MASK64) / float(1 << 64)
+                        has_t3, t3_hash = u_rec < p_mix, rkey
+                        t3_kind, t3_pick = "words", rkey
+                elif t3_override is not None:
                     if self.exact_t3_index:
                         if t3_override >= 0:
                             has_t3 = True
@@ -801,6 +873,23 @@ class PartyText:
                             u_rec = ((rkey * 0x9E3779B97F4A7C15) & MASK64) / float(1 << 64)
                             has_t3 = u_rec < p
                             t3_hash = rkey
+                        elif self.sender_t3_split and self.t3_kinds.get((role, biz)):
+                            kinds = self.t3_kinds[(role, biz)]
+                            always_words, capable, fixed_layout = self.sender_t3_split[:3]
+                            p_ref = p * kinds["reference_share"]
+                            p_words = p * (1.0 - kinds["reference_share"]) / max(1e-9, 1.0 - p_ref)
+                            u_acct = ((key * 0xBF58476D1CE4E5B9) & MASK64) / float(1 << 64)
+                            u_rec = ((rkey * 0x94D049BB133111EB) & MASK64) / float(1 << 64)
+                            if u_acct < p_ref:
+                                has_t3, t3_kind = True, "reference"
+                                u_keep = ((rkey * 0xD6E8FEB86659FD93) & MASK64) / float(1 << 64)
+                                t3_pick = key if u_keep < fixed_layout else rkey
+                            else:
+                                u_two = ((key * 0xD6E8FEB86659FD93) & MASK64) / float(1 << 64)
+                                rate = min(1.0, max(0.0, (p_words - always_words) / capable)) if capable > 0 else 0.0
+                                has_t3 = u_two < always_words or (u_two < always_words + capable and u_rec < rate)
+                                t3_kind, t3_pick = "words", rkey
+                            t3_hash = rkey
                         else:
                             alpha_always, q_mixed, always_same = sender_mix[biz] if sender_mix else (0.62, 0.20, 0.15)
                             a = min(p, alpha_always * p)
@@ -824,6 +913,10 @@ class PartyText:
                         t3_layouts, t3_cdf = t3_group
                         if exact_t3_lines is not None:
                             t3_lines = exact_t3_lines
+                        elif t3_kind is not None and self.t3_kinds[(role, biz)].get(t3_kind):
+                            t3_layouts, t3_cdf = self.t3_kinds[(role, biz)][t3_kind]
+                            u_pick = (((t3_pick * 0x517CC1B727220A95) & MASK64) >> 11) / float(1 << 53)
+                            t3_lines = t3_layouts[min(bisect_right(t3_cdf, u_pick), len(t3_layouts) - 1)]
                         else:
                             u_pick = (((t3_hash * 0x517CC1B727220A95) & MASK64) >> 11) / float(1 << 53)
                             t3_lines = t3_layouts[min(bisect_right(t3_cdf, u_pick), len(t3_layouts) - 1)]

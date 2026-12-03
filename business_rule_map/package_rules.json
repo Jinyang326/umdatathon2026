@@ -1,7 +1,7 @@
 {
   "package": {
-    "sha256": "96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742",
-    "uncompressed_bytes": 4981783,
+    "sha256": "bd803117ec557385bbdbcf0f225288797367b5be5e29609388bd5a2e6c3e5ce2",
+    "uncompressed_bytes": 4988396,
     "files": 17
   },
   "traced_rows": 50000,
@@ -15,8 +15,8 @@
     "first_round_tables_on": 4,
     "first_round_tables_off": 13,
     "first_round_tables_replaced": 4,
-    "final_round_additions_on": 46,
-    "final_round_additions": 54,
+    "final_round_additions_on": 47,
+    "final_round_additions": 56,
     "reduced": 2,
     "unreached": 0,
     "zero_in_the_model": 1
@@ -1802,6 +1802,47 @@
       "rule": "",
       "status": "on",
       "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A company keyword longer than any word of the pool is two surnames joined by a hyphen, at its fitted length",
+      "short": "Long company keywords",
+      "tables": [
+        "party_text.exact_join_lengths"
+      ],
+      "calls": [
+        "party_text.py:by_length"
+      ],
+      "fit": "rule (s20_fit)",
+      "off_when_zero": true,
+      "rule": "",
+      "status": "on",
+      "evidence": {}
+    },
+    {
+      "step": 13,
+      "kind": "final",
+      "name": "A sender's reference line of characters or numbers is on every payment or on none and changes its characters per payment; free words come on some payments only",
+      "short": "Sender's extra line by kind",
+      "tables": [
+        "party_text.sender_t3_split"
+      ],
+      "calls": [
+        "party_text.py:render"
+      ],
+      "fit": "Swift file, sender side, a tenth of the payments",
+      "off_when_zero": true,
+      "off_note": "tested on three seeds and left out: the per-account pattern matched the file, but sender digits and token letters moved away from it",
+      "rule": "",
+      "status": "off",
+      "evidence": {
+        "tables_not_in_the_model": [
+          "party_text.sender_t3_split"
+        ],
+        "functions_not_reached": []
+      },
+      "left_out_megabytes": null
     },
     {
       "step": 13,

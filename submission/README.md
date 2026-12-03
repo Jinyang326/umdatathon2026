@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Package | s19, the third and final upload; not scored yet. The second upload, s15, scored **95.94**, fourth on 3 December 2026, 0.31 behind first |
-| SHA-256 | `96174e2ad99f5455361fee6d6b04beda1074730eeae2bf8dd6d62b114a8f2742` |
-| Size | 4,981,783 bytes uncompressed, 2,273,580 bytes compressed |
+| Package | s20, the third and final upload; not scored yet. The second upload, s15, scored **95.94**, fourth on 3 December 2026, 0.31 behind first |
+| SHA-256 | `bd803117ec557385bbdbcf0f225288797367b5be5e29609388bd5a2e6c3e5ce2` |
+| Size | 4,988,396 bytes uncompressed, 2,275,015 bytes compressed |
 | Files | 17, all in the ZIP root |
 | Output | 1,000,000 rows, 20 columns; writes output.csv and nothing else |
-| Local Linux run | 168 to 172 seconds on two cores, peak memory 1,183 MB |
+| Local Linux run | 201 to 208 seconds on two cores, peak memory 1,183 MB |
 | Exact Swift record matches | None share even time and sender account |
 
 s18 is a teammate's pkg11_s16 (s15 with the busiest senders' text by rank, the country of the busiest receivers, USD
@@ -20,7 +20,12 @@ lengths written exactly when no name of that length exists, and drops the unused
 scores 93.92, 93.90, 93.87. A higher share of one-time individual senders was tested and left out: it worsened the
 payment share by account rank of senders.
 
-[Results](../reviews/final_generator_s19_20261203.md) · [Verification](../outputs/final_round_20261203/s19/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
+s20 adds to s19: company keywords at their fitted length, a surname or two surnames joined by a hyphen when no word of
+the pool is that long (the file writes them up to 29 characters; s19 wrote at most 18). Every other column is the same
+as s19's. Local scores 93.92, 93.90, 93.87 (s19 +0.0007, +0.0001, +0.0003 unrounded). A sender's reference line on
+every payment or none, as in the file, was tested and left out: sender digits moved away from the file.
+
+[Results](../reviews/final_generator_s20_20261203.md) · [Verification](../outputs/final_round_20261203/s20/verification.json) · [Generator rules](../PACKAGE_RULE_MAP.md)
 
 ## Keep this repository private
 
@@ -65,13 +70,13 @@ The verified default entry point is `python main.py`. It writes `output.csv` bes
 
 ## Rebuild
 
-`model.pkl` of s19 is s18's model with the changes in record `s19_fit`; s18's is pkg11_s16's model (a teammate's build
+`model.pkl` of s20 is s19's model with the changes in record `s20_fit` (`scripts/make_s20_model.py`); s19's is s18's model with the changes in record `s19_fit`; s18's is pkg11_s16's model (a teammate's build
 on s15, fit record `pkg11_s16_fit`) with two tables added: `account_swap_s16` and `bank_clustering_swap_s16` (record `s18_fit`). The teammates' fit scripts are not in this
 repository. The ZIP rebuilds exactly from the root files of the repository:
 
 ```bash
 mkdir rebuild && cp *.py rebuild/ && unzip -p submission/PEARSEN_generator.zip model.pkl > rebuild/model.pkl
-python scripts/build_s18_zip.py rebuild rebuilt.zip   # SHA-256 96174e2a..., the committed ZIP
+python scripts/build_s18_zip.py rebuild rebuilt.zip   # SHA-256 bd803117..., the committed ZIP
 ```
 
 s15 (the second upload) came from the teammates' s13 and s14 builds, which start from S11 (the build below), with
